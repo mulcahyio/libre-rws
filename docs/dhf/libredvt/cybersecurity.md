@@ -155,6 +155,102 @@ origin over TLS (or loopback HTTP).
   0 so they can see whether a server still accepts them; the pinned image
   can offer both (shown against the Go test peer and DCMTK).
 
+### Implemented controls (card DVT-0.2/4, 2026-11-19, DRAFT for approval)
+
+- DICOMweb client in the worker on the standard library (`http.client`
+  over the same TLS context factory). One request per connection, the next
+  only after the previous one closed: a target never sees parallel traffic
+  (DVT-SRS-155; the Go test server measured at most 1 request in progress,
+  counted before any response byte is written; its own test shows parallel
+  requests are counted as parallel).
+- Redirects are never followed. A 3xx fails the step with its `Location`
+  recorded; a 307 on a STOW is not re-sent; the other origin receives
+  nothing (DVT-SRS-151).
+- The bearer token is read by the worker from its file, checked (one line,
+  RFC 6750 characters, at least 16), and sent only to the base URL's own
+  origin. Over `http://` it is sent only to a loopback host; the worker
+  checks this a third time after the target schema and the runner
+  (DVT-SRS-111, -112). Retrieve URLs from STOW responses are recorded and
+  never requested; one pointing to another origin gives a warning.
+- Every exchange records the `Authorization` value as `[REDACTED]` (and
+  `Set-Cookie` response headers likewise). Go refuses worker output with an
+  unredacted `Authorization` value as an engine error (DVT-SRS-118).
+- Refusal probes against DICOMweb targets send one bare `GET …/studies`
+  with no headers beyond Host, Accept and Connection: no token, no client
+  certificate (DVT-SRS-106). An HTTP 400 answer counts as a refusal (TLS
+  servers answer a clear-text request on their port with 400 and do not
+  serve it); any other HTTP status shows the request was served.
+- Size limits on the response body, DICOM JSON documents, multipart part
+  size and part count, and the page count; reaching one fails the step and
+  never truncates (DVT-SRS-154). A body shorter than its Content-Length is
+  a protocol error.
+- DICOMweb steps run only against `lab` targets; production and
+  unclassified targets receive no connection (DVT-SRS-134, shown with the
+  Go test server's connection count).
+- Shown end to end: the real worker against the Go test server echoing the
+  `Authorization` header into its error page: the token is caught,
+  redacted and the run fails; a clean run against Orthanc with a token
+  over loopback leaves no token form in any of 30 artefacts.
+- Known limitation: some HTTPS front ends (for example nginx with
+  `ssl_verify_client on`) answer a request without a client certificate
+  with HTTP 400 after the handshake; LibreDVT counts that as a refusal. A
+  plain-HTTP server that answers LibreDVT's bare search with 400 would also
+  count as refusing clear text; such a server is not known, and any other
+  status fails the probe.
+
+### Implemented controls (card DVT-0.2/5, 2026-11-22, DRAFT for approval)
+
+- Web target forms: secrets are file paths only. The forms have no field
+  for a secret value, and any field the server does not know (`token`,
+  `password`, `private_key`, a verification switch) refuses the whole form
+  (DVT-SRS-141, -103). Error messages name the field and never echo a value.
+- A referenced file (CA, client certificate, client key, token) outside
+  `secrets_dir` is refused when the target is saved, not only when it runs,
+  so a web user cannot point LibreDVT at an arbitrary host file. The target
+  table shows paths and the result of the run-time file check (`ok` or the
+  problem by field name); file contents are read only to check them and
+  never reach a page, log line or the registry (test: the token and the key
+  body appear in no page and no file of the data directory).
+- Login, sessions, CSRF tokens on every form (the new forms included), the
+  security headers and the content security policy are unchanged. Pages
+  stay server-rendered without JavaScript.
+- Reports now show HTTP headers and body excerpts from the evidence. The
+  `Authorization` value is `[REDACTED]` before it reaches the evidence, and
+  every artefact is still scanned for configured secrets before it is
+  written (DVT-SRS-152). Body excerpts can contain data returned by a
+  third-party target; the bundled *Generic DICOMweb audit* sets
+  `max_body_excerpt_bytes: 0`, and the README tells users to do the same on
+  systems that may hold real data (open decision in issue #34).
+
+### Release candidate 0.2.0-rc.1 (card DVT-0.2/6, 2026-11-23, DRAFT for approval)
+
+- No new network, authentication or storage path in this card. The only
+  code change is a print stylesheet for the HTML report (DVT-SRS-157); it
+  is part of the embedded stylesheet and adds no script, font or remote
+  resource, so the content security policy is unchanged.
+- Secret check on the release-candidate system run: the synthetic bearer
+  token (plain, base64 and base64url forms) and every private-key line of
+  the synthetic PKI were searched in all 56 artefacts (run JSON, HTML,
+  JUnit, logs, DCMTK and server logs): 0 hits
+  (`evidence/v0.2-rc/03-system-run.log`).
+- TLS behaviour against independent servers confirmed by their own logs:
+  DCMTK `storescp` with its default profile negotiated TLS 1.3 with
+  LibreDVT and recorded "unsupported protocol" / "wrong version number" for
+  the TLS 1.0, 1.1 and plaintext probes; the retired AES profile recorded
+  TLS 1.0 and 1.1 handshakes (reported by LibreDVT as findings) and "no
+  shared cipher" for LibreDVT's verified client; the wrong-host server
+  recorded "sslv3 alert bad certificate" (LibreDVT refused the certificate).
+- Operating rules for client audits are in the user guide
+  (`modules/dvt/README.md`, *Running a client audit safely*): lab targets
+  only, written consent that names the systems, the window and the tests,
+  secrets in files under `secrets_dir`, no body excerpts on systems that
+  may hold real data, reports shared only with the client.
+- Unchanged limits: no CRL/OCSP; LibreDVT is not a vulnerability scanner or
+  penetration test and does not test cipher-suite lists, renegotiation or
+  other TLS weaknesses beyond the checks in its plans.
+- gosec and govulncheck on the release-candidate commit: see the PR and
+  `evidence/v0.2-rc/05-local-gate.log`.
+
 ## Static analysis (2026-11-10)
 
 gosec v2.30.0 on `modules/dvt`: 26 findings, triaged to 0 open. Fixed: file
