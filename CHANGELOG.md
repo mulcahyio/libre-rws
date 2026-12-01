@@ -14,6 +14,184 @@ QMS and retrospective design-file work for LibreDCM (Kanban board
 LibreDCM's behaviour unless stated.
 
 ### Added
+- **LibreDVT 0.2.0 release candidate 1: tool validation and verification
+  (issue #34, card DVT-0.2/6, DRAFT for approval; not tagged).**
+  - All v0.2 requirements (DVT-SRS-090…156) are now `Active`; new
+    DVT-SRS-157: the HTML report prints cleanly to PDF (every evidence
+    section open, light colours, nothing clipped, step names broken only
+    between words). Print styles only; report markup unchanged.
+  - User guide: *Running a client audit safely* (written consent, lab
+    targets only, synthetic data, secrets in files, no response bodies from
+    real systems) and what a report proves and does not prove; how to make
+    a PDF.
+  - Release notes, pull-request merge order and an anonymised sample audit
+    report (HTML and PDF) under `docs/releases/`.
+  - Tool-validation record, residual-risk statement, cybersecurity notes,
+    architecture and manual-verification record updated for the release
+    candidate. No dependency change (SBOM and SOUP unchanged).
+  - Tested (2026-11-23, image `libre/dvt:0.2.0-rc.1`): real-engine test run
+    (every v0.2 requirement's tagged tests passed); all v0.2 mutation
+    checks re-run on one commit (121 of 121 applicable mutants killed); the bundled plans from the command line
+    against LibreDCM in TLS mode, LibreDCM plain (v0.1 plan unchanged) and
+    Orthanc + DICOMweb over HTTPS, all passing; the Generic DICOM TLS audit
+    cross-checked against DCMTK 3.6.7 (26 of 26 checks as expected,
+    including three set-ups where it must find problems); no token or key
+    line in any of the 56 artefacts; see
+    `docs/dhf/libredvt/evidence/v0.2-rc/`.
+- **LibreDVT v0.2 web UI, command line, reports and example plans for the
+  new protocols (issue #34, card DVT-0.2/5, DRAFT for approval).**
+  - Targets page: separate forms for DIMSE targets (with an optional DICOM
+    TLS block: minimum version, CA file, server name, client certificate
+    and key, the target's certificate on C-MOVE) and DICOMweb targets (base
+    URL, bearer token from a file, TLS settings). The forms use the target
+    file schema: an extra field such as an inline `token` refuses the form.
+    Secrets are file paths only and must lie under `secrets_dir` when the
+    target is saved. The table shows protocol, endpoint, TLS settings and
+    authentication by path, and checks the referenced files; it never shows
+    their contents. Any TLS field turns TLS on.
+  - Reports (HTML, JUnit, JSON): the target's protocol, endpoint and class;
+    an *Endpoint identity* section (TLS versions and ciphers, server
+    certificate subject, issuer, names, validity with days left, SHA-256,
+    verification, Implementation Class UID and Version Name); per step every
+    exchange, TLS details, association results per presentation context,
+    HTTP headers (`Authorization` always `[REDACTED]`), body facts,
+    multipart parts, per-instance results and every assertion. JUnit
+    carries the same facts as properties and every assertion in
+    `system-out`. Runs stored by v0.1 load and render as before.
+  - `libredvt run` prints the target and the endpoint identity. The web UI
+    and the command line build their runner the same way; tests run one
+    plan and target through both and compare the results.
+  - Bundled example plans: *LibreDCM smoke (DIMSE + TLS)*, *Generic DICOM
+    TLS audit* (sends no images) and *Generic DICOMweb audit* (keeps no
+    response-body excerpts in its evidence). The plans page lists each
+    bundled plan's step types.
+  - Fixed: the web UI failed to start when a report had already been
+    rendered in the same process (html/template cannot clone a used
+    template set); found by the parity test.
+  - Tested: unit tests, real-engine parity tests against the Go DIMSE TLS
+    peer and DICOMweb TLS server, the three bundled plans through the web UI
+    against LibreDCM (TLS) and Orthanc + DICOMweb (HTTPS), all passing with
+    no token in any artefact, screenshots in light and dark mode checked by
+    eye, mutation check; see
+    `docs/dhf/libredvt/evidence/v0.2-ui/`.
+- **LibreDVT v0.2 DICOMweb QIDO-RS, WADO-RS and STOW-RS tests (issue #34,
+  card DVT-0.2/4, DRAFT for approval).**
+  - New `qido` step: searches at study, series or instance level with
+    query keys (keywords or tags), checks the HTTP status, the
+    `application/dicom+json` content type, the JSON structure, each
+    object's unique key and the queried values, expected or absent UIDs,
+    required attributes and paging (`limit`/`offset`, a page larger than
+    asked fails). `from_store` searches one stored UID at a time.
+  - New `wado` step: retrieves a study, series or instance (or its
+    metadata) and checks the multipart response strictly (boundary only from
+    the Content-Type, closing delimiter required), each part's content type,
+    transfer syntax (header and file), Study/Series/SOP Instance UIDs,
+    missing, extra and duplicate instances, and, with `compare_pixels`,
+    pixel data byte for byte against the sent file. `from_store` retrieves
+    every stored study.
+  - New `stow` step (lab targets only): sends files in batches and accounts
+    for every instance in the response (Referenced SOP Sequence, Failed SOP
+    Sequence with its Failure Reason, warnings, extra or wrong references).
+    A failed instance fails the step even when the HTTP status says success;
+    instance warnings fail unless `allow_warnings: true`. `verify_retrieve` reads
+    each stored instance back and compares its pixel data.
+  - `tls_reject` now also works on DICOMweb targets.
+  - Security: bearer token read from its file and sent only to the base
+    URL's own origin (over `http://` only to a loopback host); every
+    recorded `Authorization` value is `[REDACTED]`; redirects are never
+    followed; one request at a time; size limits fail the step and never
+    truncate. No new dependency (the worker uses Python's standard library).
+  - Tested: unit tests with a fake engine; real-engine tests against a new
+    Go DICOMweb test server with about 50 fault switches (wrong boundary,
+    truncated multipart, wrong content type, wrong UIDs, failed instances
+    reported as success, redirects, oversized bodies, a token echoed into
+    an error page), each of which fails the step; mutation check; cross-check
+    against Orthanc 1.13.1 with the DICOMweb plugin 1.24 in a digest-pinned
+    test container (5 of 5 runs as expected, 6 of 6 stored files
+    byte-identical, no token or key in any of 30 artefacts). Evidence in
+    `docs/dhf/libredvt/evidence/v0.2-dicomweb/`.
+- **LibreDVT v0.2 association negotiation and DICOM TLS tests (issue #34,
+  card DVT-0.2/3, DRAFT for approval).**
+  - New `associate` step: proposes the plan's presentation contexts (with
+    optional role selection and asynchronous operations window) and checks
+    each accepted/rejected result and transfer syntax, an expected
+    A-ASSOCIATE-RJ (result, source, reason), max PDU, Implementation Class
+    UID and Version Name. Abort, closed connection, unparseable PDU and
+    silence fail the step; a failed release is a warning. The worker speaks
+    the association PDUs itself so nothing the target answered is hidden.
+  - New `tls_reject` step: passes only when the target clearly refuses
+    clear text, a TLS 1.0/1.1 handshake, or a client without a certificate.
+    Probes carry no certificate, key or token.
+  - DIMSE targets with a `tls` block now work for every step (the card 2
+    refusal is removed): TLS 1.2+, chain checked against the target's CA
+    (or the image trust store), host name against subjectAltName only, no
+    bypass, optional client certificate; TLS version, cipher and peer
+    certificate facts are in every report. A v0.1 step without verified TLS
+    facts fails. A `move` to a TLS target needs the new
+    `LIBRE_DVT_SCP_TLS_CERT`/`LIBRE_DVT_SCP_TLS_KEY`; the Storage SCP then
+    requires the target's client certificate by default.
+  - Servers offering only legacy cipher suites (no forward secrecy) fail
+    the TLS handshake; this is intended (fail closed).
+  - Tested: unit tests with fake engines; real-engine tests against a new
+    Go test peer and synthetic PKI (wrong host, CN-only names, unknown CA,
+    expired, not yet valid, incomplete chain, self-signed, TLS 1.0/1.1-only,
+    client-certificate cases, reject/abort/close/garbage/silence); mutation
+    check (host-name check off, TLS 1.1 accepted, rejected context ignored,
+    and more); cross-check against DCMTK 3.6.7 storescp/echoscu with and
+    without `+tls` and against LibreDCM in TLS mode. Evidence in
+    `docs/dhf/libredvt/evidence/v0.2-assoc-tls/`. No new dependency.
+- **LibreDVT v0.2 foundation (issue #34, card DVT-0.2/2, DRAFT for
+  approval).** First code of v0.2; v0.1 plans, targets and results behave
+  as before.
+  - Targets now have a protocol, `dimse` (default, so v0.1 records load
+    unchanged) or `dicomweb` (base URL, optional bearer token given as a
+    path to a token file), and an optional TLS block (CA, server name,
+    client certificate and key, TLS 1.2 or 1.3). There is no switch that
+    turns certificate checks off. The registry and the new
+    `libredvt run -targets FILE` are parsed strictly: unknown fields,
+    inline secrets and fields of the other protocol are refused. A bearer
+    token over `http://` is only allowed to a loopback host.
+  - Plans accept the v0.2 step types (`associate`, `tls_reject`, `qido`,
+    `wado`, `stow`) and a `limits` block with every rule of
+    `plan-schema.md`; a field of another step type is refused even with an
+    empty value, and a plan whose steps do not fit the target's protocol is
+    refused before any step runs. Their engines followed in card 3
+    (`associate`/`tls_reject`) and card 4 (DICOMweb).
+  - Production guard extended: `stow`, `qido` and `wado` run only against
+    `lab` targets.
+  - Protocol-neutral evidence model and one verdict rule
+    (`result.DecideStep`): a step with no assertion fails as "nothing was
+    checked"; any problem fails; warnings give "pass with warnings".
+  - Secrets: referenced files are checked before any connection (missing,
+    empty, not a regular file, outside `LIBRE_DVT_SECRETS_DIR` for web runs);
+    no process starts with a secret in its arguments or environment; step
+    results, the run and the JSON/HTML/JUnit files are scanned for the
+    configured secrets, and a hit is replaced by `[REDACTED]` and fails the
+    run.
+  - Tested: new unit tests for the target schema, plan rules, protocol
+    check, guard, secret preflight, verdict rule, redaction, argv/env
+    guard and artefact scan; mutation check 33 of 33 killed; real-engine
+    test stage green; the bundled LibreDCM plan gives identical results
+    with the v0.1 image and this build. Evidence in
+    `docs/dhf/libredvt/evidence/v0.2-foundation/`.
+- **LibreDVT v0.2 design inputs (issue #34, DRAFT for approval).** Patrick
+  approved v0.2 on 2026-11-19 with decisions D1–D5 (association + TLS tests,
+  DICOMweb QIDO-RS/WADO-RS/STOW-RS, bearer-token plumbing, TLS 1.2+ with no
+  insecure bypass, any vendor's lab systems, no workflow protocols). Design
+  documents only, no code change:
+  - `docs/dhf/libredvt/SRS.md` §6–§12: 57 new `Draft` requirements,
+    DVT-SRS-090…-156, each with acceptance criteria.
+  - Intended use extended to Mulcahy.io client interoperability audits of
+    other vendors' lab systems (user T4, needs UN-07…UN-11).
+  - Tool risk analysis: new hazards DVT-HAZ-006…-010 (false pass on TLS or
+    host name, secret leakage, store to production through new paths,
+    misparsed multipart/STOW responses, load on third-party systems) and
+    assurance activities 6–12.
+  - Threat model for the new outbound connections in `cybersecurity.md`;
+    new `plan-schema.md` (strict targets, plans, settings; secrets by
+    reference only) and `evidence-model.md` (protocol-neutral evidence,
+    verdict rule, redaction); `architecture.md` §7 with the settled design
+    decisions; `v0.2-plan.md` with the decisions and the card plan.
 - **LibreDCM DICOM Conformance Statement (issue #32, DRAFT for approval).**
   `docs/dhf/libredcm/dicom-conformance-statement.md` follows the DICOM PS3.2
   (2026d) Annex N template: SOP classes, transfer syntaxes, association

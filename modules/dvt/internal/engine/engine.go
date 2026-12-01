@@ -53,6 +53,9 @@ func run(ctx context.Context, timeout time.Duration, name string, args ...string
 	if timeout <= 0 {
 		timeout = 2 * time.Minute
 	}
+	if err := checkNoSecrets(ctx, name, args); err != nil {
+		return Output{ExitCode: -1}, err
+	}
 	ctx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
 	cmd := exec.CommandContext(ctx, name, args...) // #nosec G204 -- engine path from admin config; args are validated file paths and plan values, no shell
@@ -200,6 +203,7 @@ type ProbeFile struct {
 	SOPClassUID       string `json:"sop_class_uid"`
 	SOPInstanceUID    string `json:"sop_instance_uid"`
 	StudyInstanceUID  string `json:"study_instance_uid"`
+	SeriesInstanceUID string `json:"series_instance_uid"`
 	TransferSyntaxUID string `json:"transfer_syntax_uid"`
 }
 
