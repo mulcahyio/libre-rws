@@ -14,6 +14,465 @@ QMS and retrospective design-file work for LibreDCM (Kanban board
 LibreDCM's behaviour unless stated.
 
 ### Added
+- **LibreDVT 0.2.0 release candidate 1: tool validation and verification
+  (issue #34, card DVT-0.2/6, DRAFT for approval; not tagged).**
+  - All v0.2 requirements (DVT-SRS-090…156) are now `Active`; new
+    DVT-SRS-157: the HTML report prints cleanly to PDF (every evidence
+    section open, light colours, nothing clipped, step names broken only
+    between words). Print styles only; report markup unchanged.
+  - User guide: *Running a client audit safely* (written consent, lab
+    targets only, synthetic data, secrets in files, no response bodies from
+    real systems) and what a report proves and does not prove; how to make
+    a PDF.
+  - Release notes, pull-request merge order and an anonymised sample audit
+    report (HTML and PDF) under `docs/releases/`.
+  - Tool-validation record, residual-risk statement, cybersecurity notes,
+    architecture and manual-verification record updated for the release
+    candidate. No dependency change (SBOM and SOUP unchanged).
+  - Tested (2026-11-23, image `libre/dvt:0.2.0-rc.1`): real-engine test run
+    (every v0.2 requirement's tagged tests passed); all v0.2 mutation
+    checks re-run on one commit (121 of 121 applicable mutants killed); the bundled plans from the command line
+    against LibreDCM in TLS mode, LibreDCM plain (v0.1 plan unchanged) and
+    Orthanc + DICOMweb over HTTPS, all passing; the Generic DICOM TLS audit
+    cross-checked against DCMTK 3.6.7 (26 of 26 checks as expected,
+    including three set-ups where it must find problems); no token or key
+    line in any of the 56 artefacts; see
+    `docs/dhf/libredvt/evidence/v0.2-rc/`.
+- **LibreDVT v0.2 web UI, command line, reports and example plans for the
+  new protocols (issue #34, card DVT-0.2/5, DRAFT for approval).**
+  - Targets page: separate forms for DIMSE targets (with an optional DICOM
+    TLS block: minimum version, CA file, server name, client certificate
+    and key, the target's certificate on C-MOVE) and DICOMweb targets (base
+    URL, bearer token from a file, TLS settings). The forms use the target
+    file schema: an extra field such as an inline `token` refuses the form.
+    Secrets are file paths only and must lie under `secrets_dir` when the
+    target is saved. The table shows protocol, endpoint, TLS settings and
+    authentication by path, and checks the referenced files; it never shows
+    their contents. Any TLS field turns TLS on.
+  - Reports (HTML, JUnit, JSON): the target's protocol, endpoint and class;
+    an *Endpoint identity* section (TLS versions and ciphers, server
+    certificate subject, issuer, names, validity with days left, SHA-256,
+    verification, Implementation Class UID and Version Name); per step every
+    exchange, TLS details, association results per presentation context,
+    HTTP headers (`Authorization` always `[REDACTED]`), body facts,
+    multipart parts, per-instance results and every assertion. JUnit
+    carries the same facts as properties and every assertion in
+    `system-out`. Runs stored by v0.1 load and render as before.
+  - `libredvt run` prints the target and the endpoint identity. The web UI
+    and the command line build their runner the same way; tests run one
+    plan and target through both and compare the results.
+  - Bundled example plans: *LibreDCM smoke (DIMSE + TLS)*, *Generic DICOM
+    TLS audit* (sends no images) and *Generic DICOMweb audit* (keeps no
+    response-body excerpts in its evidence). The plans page lists each
+    bundled plan's step types.
+  - Fixed: the web UI failed to start when a report had already been
+    rendered in the same process (html/template cannot clone a used
+    template set); found by the parity test.
+  - Tested: unit tests, real-engine parity tests against the Go DIMSE TLS
+    peer and DICOMweb TLS server, the three bundled plans through the web UI
+    against LibreDCM (TLS) and Orthanc + DICOMweb (HTTPS), all passing with
+    no token in any artefact, screenshots in light and dark mode checked by
+    eye, mutation check; see
+    `docs/dhf/libredvt/evidence/v0.2-ui/`.
+- **LibreDVT v0.2 DICOMweb QIDO-RS, WADO-RS and STOW-RS tests (issue #34,
+  card DVT-0.2/4, DRAFT for approval).**
+  - New `qido` step: searches at study, series or instance level with
+    query keys (keywords or tags), checks the HTTP status, the
+    `application/dicom+json` content type, the JSON structure, each
+    object's unique key and the queried values, expected or absent UIDs,
+    required attributes and paging (`limit`/`offset`, a page larger than
+    asked fails). `from_store` searches one stored UID at a time.
+  - New `wado` step: retrieves a study, series or instance (or its
+    metadata) and checks the multipart response strictly (boundary only from
+    the Content-Type, closing delimiter required), each part's content type,
+    transfer syntax (header and file), Study/Series/SOP Instance UIDs,
+    missing, extra and duplicate instances, and, with `compare_pixels`,
+    pixel data byte for byte against the sent file. `from_store` retrieves
+    every stored study.
+  - New `stow` step (lab targets only): sends files in batches and accounts
+    for every instance in the response (Referenced SOP Sequence, Failed SOP
+    Sequence with its Failure Reason, warnings, extra or wrong references).
+    A failed instance fails the step even when the HTTP status says success;
+    instance warnings fail unless `allow_warnings: true`. `verify_retrieve` reads
+    each stored instance back and compares its pixel data.
+  - `tls_reject` now also works on DICOMweb targets.
+  - Security: bearer token read from its file and sent only to the base
+    URL's own origin (over `http://` only to a loopback host); every
+    recorded `Authorization` value is `[REDACTED]`; redirects are never
+    followed; one request at a time; size limits fail the step and never
+    truncate. No new dependency (the worker uses Python's standard library).
+  - Tested: unit tests with a fake engine; real-engine tests against a new
+    Go DICOMweb test server with about 50 fault switches (wrong boundary,
+    truncated multipart, wrong content type, wrong UIDs, failed instances
+    reported as success, redirects, oversized bodies, a token echoed into
+    an error page), each of which fails the step; mutation check; cross-check
+    against Orthanc 1.13.1 with the DICOMweb plugin 1.24 in a digest-pinned
+    test container (5 of 5 runs as expected, 6 of 6 stored files
+    byte-identical, no token or key in any of 30 artefacts). Evidence in
+    `docs/dhf/libredvt/evidence/v0.2-dicomweb/`.
+- **LibreDVT v0.2 association negotiation and DICOM TLS tests (issue #34,
+  card DVT-0.2/3, DRAFT for approval).**
+  - New `associate` step: proposes the plan's presentation contexts (with
+    optional role selection and asynchronous operations window) and checks
+    each accepted/rejected result and transfer syntax, an expected
+    A-ASSOCIATE-RJ (result, source, reason), max PDU, Implementation Class
+    UID and Version Name. Abort, closed connection, unparseable PDU and
+    silence fail the step; a failed release is a warning. The worker speaks
+    the association PDUs itself so nothing the target answered is hidden.
+  - New `tls_reject` step: passes only when the target clearly refuses
+    clear text, a TLS 1.0/1.1 handshake, or a client without a certificate.
+    Probes carry no certificate, key or token.
+  - DIMSE targets with a `tls` block now work for every step (the card 2
+    refusal is removed): TLS 1.2+, chain checked against the target's CA
+    (or the image trust store), host name against subjectAltName only, no
+    bypass, optional client certificate; TLS version, cipher and peer
+    certificate facts are in every report. A v0.1 step without verified TLS
+    facts fails. A `move` to a TLS target needs the new
+    `LIBRE_DVT_SCP_TLS_CERT`/`LIBRE_DVT_SCP_TLS_KEY`; the Storage SCP then
+    requires the target's client certificate by default.
+  - Servers offering only legacy cipher suites (no forward secrecy) fail
+    the TLS handshake; this is intended (fail closed).
+  - Tested: unit tests with fake engines; real-engine tests against a new
+    Go test peer and synthetic PKI (wrong host, CN-only names, unknown CA,
+    expired, not yet valid, incomplete chain, self-signed, TLS 1.0/1.1-only,
+    client-certificate cases, reject/abort/close/garbage/silence); mutation
+    check (host-name check off, TLS 1.1 accepted, rejected context ignored,
+    and more); cross-check against DCMTK 3.6.7 storescp/echoscu with and
+    without `+tls` and against LibreDCM in TLS mode. Evidence in
+    `docs/dhf/libredvt/evidence/v0.2-assoc-tls/`. No new dependency.
+- **LibreDVT v0.2 foundation (issue #34, card DVT-0.2/2, DRAFT for
+  approval).** First code of v0.2; v0.1 plans, targets and results behave
+  as before.
+  - Targets now have a protocol, `dimse` (default, so v0.1 records load
+    unchanged) or `dicomweb` (base URL, optional bearer token given as a
+    path to a token file), and an optional TLS block (CA, server name,
+    client certificate and key, TLS 1.2 or 1.3). There is no switch that
+    turns certificate checks off. The registry and the new
+    `libredvt run -targets FILE` are parsed strictly: unknown fields,
+    inline secrets and fields of the other protocol are refused. A bearer
+    token over `http://` is only allowed to a loopback host.
+  - Plans accept the v0.2 step types (`associate`, `tls_reject`, `qido`,
+    `wado`, `stow`) and a `limits` block with every rule of
+    `plan-schema.md`; a field of another step type is refused even with an
+    empty value, and a plan whose steps do not fit the target's protocol is
+    refused before any step runs. Their engines followed in card 3
+    (`associate`/`tls_reject`) and card 4 (DICOMweb).
+  - Production guard extended: `stow`, `qido` and `wado` run only against
+    `lab` targets.
+  - Protocol-neutral evidence model and one verdict rule
+    (`result.DecideStep`): a step with no assertion fails as "nothing was
+    checked"; any problem fails; warnings give "pass with warnings".
+  - Secrets: referenced files are checked before any connection (missing,
+    empty, not a regular file, outside `LIBRE_DVT_SECRETS_DIR` for web runs);
+    no process starts with a secret in its arguments or environment; step
+    results, the run and the JSON/HTML/JUnit files are scanned for the
+    configured secrets, and a hit is replaced by `[REDACTED]` and fails the
+    run.
+  - Tested: new unit tests for the target schema, plan rules, protocol
+    check, guard, secret preflight, verdict rule, redaction, argv/env
+    guard and artefact scan; mutation check 33 of 33 killed; real-engine
+    test stage green; the bundled LibreDCM plan gives identical results
+    with the v0.1 image and this build. Evidence in
+    `docs/dhf/libredvt/evidence/v0.2-foundation/`.
+- **LibreDVT v0.2 design inputs (issue #34, DRAFT for approval).** Patrick
+  approved v0.2 on 2026-11-19 with decisions D1–D5 (association + TLS tests,
+  DICOMweb QIDO-RS/WADO-RS/STOW-RS, bearer-token plumbing, TLS 1.2+ with no
+  insecure bypass, any vendor's lab systems, no workflow protocols). Design
+  documents only, no code change:
+  - `docs/dhf/libredvt/SRS.md` §6–§12: 57 new `Draft` requirements,
+    DVT-SRS-090…-156, each with acceptance criteria.
+  - Intended use extended to Mulcahy.io client interoperability audits of
+    other vendors' lab systems (user T4, needs UN-07…UN-11).
+  - Tool risk analysis: new hazards DVT-HAZ-006…-010 (false pass on TLS or
+    host name, secret leakage, store to production through new paths,
+    misparsed multipart/STOW responses, load on third-party systems) and
+    assurance activities 6–12.
+  - Threat model for the new outbound connections in `cybersecurity.md`;
+    new `plan-schema.md` (strict targets, plans, settings; secrets by
+    reference only) and `evidence-model.md` (protocol-neutral evidence,
+    verdict rule, redaction); `architecture.md` §7 with the settled design
+    decisions; `v0.2-plan.md` with the decisions and the card plan.
+- **LibreDCM DICOM Conformance Statement (issue #32, DRAFT for approval).**
+  `docs/dhf/libredcm/dicom-conformance-statement.md` follows the DICOM PS3.2
+  (2026d) Annex N template: SOP classes, transfer syntaxes, association
+  policies, C-FIND keys per level with matching types, C-MOVE destination
+  rules, C-GET role selection, status codes, character sets, configuration,
+  TLS, allow-list and audit, and an honest list of known deviations. No
+  change to LibreDCM's behaviour.
+  - Its tables are generated from the running code by
+    `TestConformanceStatementMatchesCode` (regenerate with `-update-dcs`) and
+    checked again, independently, by the new QMS tool `scripts/qms/dcs.py`
+    in the CI `verify` job (validated by 13 tests in
+    `scripts/qms/test_qms_tools.py`), so the statement cannot drift from the
+    code (DCM-SRS-101).
+  - Every behaviour statement was checked with DCMTK 3.6.7 and pynetdicom
+    3.0.4 against five LibreDCM containers; logs and the rerunnable script
+    are in `docs/dhf/libredcm/evidence/dcs-dcmtk/`.
+  - Found while writing it and recorded in `anomalies.md`, not fixed here:
+    ANOM-011 (C-GET stops without a final response when a matched SOP class
+    has no storage context, and the export audit overstates what was sent),
+    ANOM-012 (C-FIND result limit answers Success), ANOM-013 (C-CANCEL not
+    acted on during C-MOVE/C-GET), ANOM-014 (wrong Called AE Title logged but
+    not audited).
+- **Libre Systems DICOM UID root (issue #30, closes ANOM-007).** Libre
+  Systems' own UID root `1.3.6.1.4.1.67686` (IANA Private Enterprise Number
+  67686), with its layout as a controlled document
+  (`docs/qms/uid-registry.md`, QMS-REG-001, owner Patrick Mulcahy; layout
+  approved 2026-11-17).
+  - **Changed behaviour:** LibreDCM now identifies itself with
+    Implementation Class UID `1.3.6.1.4.1.67686.1.1.1.<major>.<minor>` and
+    Implementation Version Name `LIBREDCM_<major>_<minor>` (e.g.
+    `LIBREDCM_0_2`) in every association it accepts or requests and in the
+    File Meta (0002,0012)/(0002,0013) of every file it stores (DCM-SRS-098).
+    Before, it used gonetdicom's root `1.2.826.0.1.3680043.10.541.1` with
+    `LIBREDCM_020`, and its C-MOVE sub-operations, `-echo` and the control
+    API C-ECHO test sent `GONETDICOM_001`. Both values come from the build
+    version; development builds identify as 0.0. Stored data sets are not
+    changed.
+  - The build version now lives in package
+    `modules/dicom/internal/buildinfo` (one source for `-version`,
+    `/version`, licensing, the control API and the UID). Builders that set
+    `-X main.version` must use
+    `-X github.com/mulcahyio/libre-rws/modules/dicom/internal/buildinfo.Version`
+    (the Dockerfile and Makefile are updated); CI checks the image reports
+    its build version.
+  - LibreDVT's worker sends and writes LibreDVT's own values
+    (`1.3.6.1.4.1.67686.1.3.1.<major>.<minor>`, `LIBREDVT_<major>_<minor>`,
+    DVT-SRS-082) instead of pynetdicom's. Worker 0.1.1; tool re-validated.
+  - New package `platform/dicomuid`: the layout, a UID validity check and a
+    UID generator (`1.3.6.1.4.1.67686.2.<product>.<site>.<time>.<counter>`,
+    DCM-SRS-099) for the coming IHE work; no product uses it yet.
+  - Our own test data moved to the test-data arc `1.3.6.1.4.1.67686.9`; an
+    architecture test keeps that arc and gonetdicom's root out of shipped
+    code (DCM-SRS-100).
+  - Tested: unit and architecture tests, a test that reads the
+    A-ASSOCIATE-AC, a stored file and LibreDCM's C-MOVE A-ASSOCIATE-RQ, the
+    LibreDVT engine tests (57 passed), and DCMTK 3.6.7 `echoscu`,
+    `storescu`, `movescu` and `dcmdump` against a container built as
+    `0.2.0-uidroot.1` (all show `1.3.6.1.4.1.67686.1.1.1.0.2` /
+    `LIBREDCM_0_2`; logs in `docs/dhf/libredcm/evidence/uid-root-dcmtk/`).
+- **Libre WT 0.2 release candidate: system test, user guide, risk
+  management report (card WT-0.2/9, issue #20).**
+  - System test against real containers
+    (`scripts/e2e/wt-system-test.sh`, stack
+    `deploy/compose/docker-compose.wt-system.yml`): two LibreDCM nodes (a
+    source build and an unlicensed official build), Libre WT and DCMTK. 87
+    checks through the web pages as Viewer, Operator and Admin cover every
+    Libre WT function: first run, accounts, roles, CSRF, fleet, dashboard,
+    status, Study Exceptions with an edit, configuration, destination and
+    allow-list changes (the allow-list change takes effect on the node),
+    rollback, reload (blocked until the licence notice is acknowledged on
+    the unlicensed node), C-ECHO, studies, send of a study and of one series
+    to DCMTK `storescp` with every received data set byte-identical to the
+    stored one, licence acknowledgement and request file, backup (checksum
+    compared with the file on the node), LibreDCM audit records, logs, CSV
+    export, the Libre WT audit log and a scan for the admin tokens. Synthetic
+    data only. Record: `docs/releases/librewt-v0.2.0-rc.1-verification/`.
+  - User guide with screenshots of all 35 pages in light and dark
+    (`docs/librewt/user-guide.md`), made by `scripts/e2e/wt-screenshots.mjs`
+    (headless Chromium, no packages), which also fails when a page is
+    wider than its window.
+  - Install steps for Libre WT next to the workstation LibreDCM
+    (`deploy/workstation/INSTALL.md`), checked with the candidate images.
+  - Risk management report for Libre WT 0.2 with the residual risk of every
+    hazard and the benefit-risk statement (`docs/dhf/librewt/risk-management.md`),
+    system-level entries in both manual-verification files, tool validation
+    of the system test, and open decisions D59…D62.
+
+  No new dependency. No change to LibreDCM.
+- **Libre WT: study browser, send to a destination, LibreDCM audit records
+  and logs (card WT-0.2/8, issue #20; WT-SRS-025, -026, -029…034 and the
+  new -037 now `Active`).**
+  - Study search per instance (Operator, Admin): Patient ID and name with
+    `*` and `?`, study date range, modality, accession number, Study
+    Instance UID. Values go by `POST`, never in an address; a search without
+    a value (or `*` alone) is refused before it is sent. 50 studies per
+    page, with "more studies match" and a next page. Each search is in the
+    Libre WT audit log (with its values) before LibreDCM is asked, under the
+    user's name, and LibreDCM records it again.
+  - Study page (patient, study, series) and series page (instances by
+    identifier only). Libre WT shows no images; every page says it is not a
+    diagnostic viewer. Each opening is audited (no record, no page).
+  - Send a study, or chosen series, to a configured destination (Admin):
+    warning page with the patient's name, ID and birth date in the warning,
+    the table and the approval box, the study, the series and instance
+    counts and the destination's AE title and address, as LibreDCM plans
+    them. No approval when LibreDCM's plan names another patient, study or
+    destination, has no digest, holds nothing, or comes from another node;
+    no send form for a study held as a patient conflict or listed under two
+    patients. The approval is bound to the study and LibreDCM's plan
+    digest; LibreDCM refuses a send whose study changed. The result shows
+    complete, partial or failed with every failed instance.
+  - LibreDCM audit record page (Admin) and log page (Operator, Admin):
+    recent records or lines kept in the node's memory, newest first, with
+    filters (event type, outcome, level, period, number) and the statement
+    that the site's log collector holds the full record.
+  - CSV export of the audit records and logs shown (Admin): a download,
+    audited before the file is sent; cells a spreadsheet would run as a
+    formula get a leading apostrophe.
+
+  Kept against the card text: sending stays Admin only (D52; the card said
+  Operator and Admin, but Admin only is a listed risk control of
+  WT-HAZ-07). No new dependency. No change to LibreDCM.
+- **Libre WT: licence management and index backup (card WT-0.2/7, issue
+  #20; WT-SRS-027 and -028 now `Active`).**
+  - Licence page per instance (all roles): state, message, days left,
+    expiry, customer, site, term, machine fingerprint and acknowledgement.
+    The key shows only as its last four characters (Libre WT also cuts a
+    longer value LibreDCM might send). Every licence page says that DICOM
+    services keep running whatever the licence state.
+  - Licence actions (Admin), each through a warning page with the
+    single-use approval, the approval box and a reason: acknowledge the
+    unlicensed notice (the Admin types their own user name to sign;
+    LibreDCM records the logged-in user), install a licence file (upload,
+    text, at most 128 KiB; the warning page shows name, size and SHA-256;
+    LibreDCM checks it and a refused file leaves the installed licence),
+    activate online (key in a password field), and download an activation
+    request file for offline activation.
+  - The licence key is kept only in memory with the pending approval, shown
+    masked, sent once, removed from LibreDCM's error text, and never written
+    to the Libre WT log or audit log. The request file is a download only.
+  - Backup page per instance (Operator, Admin): the backup files on the
+    node and the backups started from Libre WT (from its audit log: user,
+    time, reason, file, size, SHA-256). Start a backup through a warning
+    page with a reason; the result shows file, size and checksum. No path,
+    file name, download or delete. The pages say the backup holds the index
+    only and images must be backed up separately. A node without a backup
+    directory offers nothing to approve.
+  - The licence-block message of configuration changes now links to the
+    licence page of the instance.
+  - The licence file upload is the only `multipart/form-data` address
+    (whole body at most 192 KiB, held in memory).
+
+  Changed against the 0.2 design: acknowledging the licence notice is for
+  Admins only (D47; the design had Operator and Admin). No new dependency.
+  No change to LibreDCM.
+- **Libre WT: configuration, destinations, allow-list, edit, reload,
+  rollback and C-ECHO test (card WT-0.2/6, issue #20; WT-SRS-019…022 and
+  -024 now `Active`).**
+  - Configuration page per instance (Operator, Admin): every setting the
+    node runs with, its source and whether it changes without a restart.
+    Secrets show only as "set" or "not set"; Libre WT also drops any value
+    of a setting LibreDCM marks as secret. Restart-only settings are
+    read-only, with the host procedure.
+  - Destinations and Allow-list pages (Operator, Admin): the C-MOVE
+    destinations and calling-AE rules in force, with their source. An empty
+    allow-list is shown as a warning (every calling AE may connect); an
+    invalid one as "refuses every association".
+  - Edit of the destinations and the allow-list (Admin): Libre WT sends the
+    new value to LibreDCM as a plan, shows LibreDCM's exact difference on a
+    warning page with a box for each warning that must be acknowledged,
+    and applies it only with the single-use approval of that page, the
+    approval box and a reason. A value LibreDCM refuses is shown with its
+    reason and the typed form is kept.
+  - Reload from the files and rollback to the previous console-made
+    version (Admin), each through a plan page. When an unlicensed node
+    blocks changes until the licence notice is acknowledged, Libre WT says
+    so and that DICOM keeps running.
+  - C-ECHO test from the node: to a configured destination (Operator,
+    Admin) or to another host, port and AE title (Admin), with the result
+    or the stage that failed and the duration.
+  - One action flow for these actions: what is sent is kept on the server
+    from the review (the browser can't change it); the approval is bound
+    to the session, instance, action and plan, used once, valid 10
+    minutes, at most 20 open per session; LibreDCM's plan digest, the
+    logged-in user as operator, the reason, a random request ID and the
+    expected node go with every action. The approval is written to the
+    audit log before sending; without the record nothing is sent. When
+    LibreDCM does not answer in 30 seconds the outcome is recorded as
+    "unknown" with the request ID.
+  - Audit: every opening of the configuration pages (without the record,
+    the page is not shown), every review, approval and result, with the
+    instance and the request ID.
+  - The dashboard and the instance tabs list only the pages the user's
+    role can open.
+
+  No new dependency. No change to LibreDCM.
+- **Libre WT: several LibreDCM instances, fleet page, dashboard, status and
+  about pages (card WT-0.2/5, issue #20; WT-SRS-013…018, -023, -035, -036
+  now `Active`).**
+  - Connections: an `instances:` list in the Libre WT configuration file,
+    each with a name, the address of that node's admin listener, its own
+    token (`token_file` or `token`), an optional `ca_file` and an optional
+    `cluster` label. The `dcm:` block and `LIBRE_WT_DCM_*` variables of 0.1
+    keep working as one instance named `default`. Libre WT refuses to start
+    on duplicate names (also when they differ only in case), other
+    characters than letters, digits, `-` and `_`, a missing token, or when
+    both forms are given.
+  - Every page of an instance has the instance in its address
+    (`/i/<name>/…`) and a banner with name, AE title, node ID and cluster
+    label. Nothing is "selected" in the session.
+  - Fleet page (`/`, all roles): all instances by cluster label with
+    health, version, uptime, licence state, open associations, stored and
+    not-stored counts, rejected associations, outbox depth and open
+    exceptions. An instance that can't be reached shows the time of the
+    last contact and no values. Inside a cluster label, instances with
+    other live settings or another version are flagged.
+  - Dashboard and status page per instance (all roles): identity, uptime,
+    backends, each readiness check, licence state, counters per DICOM
+    service, with the time of the reading. The status page names the host
+    procedure for start, stop and restart; Libre WT has no such button.
+  - About page: Libre WT version and, per instance, LibreDCM version, node
+    ID and AE title.
+  - Instance identity: Libre WT remembers the node ID and AE title each
+    instance reported first. When another node answers, every page of the
+    instance warns and no edit is sent until an Admin accepts the new
+    identity (warning page, approval box, reason, audit). Edits carry the
+    expected node ID and AE title, so LibreDCM refuses them on another
+    node.
+  - Warning on the pages and in the start-up log when an instance is
+    reached over plain HTTP on another machine.
+  - A LibreDCM without the newer control API still works for Study
+    Exceptions; its status is shown as not available.
+  - The Libre WT audit log names the instance and can be filtered by it.
+    `librewt.db` is upgraded in place.
+  - New setting `status_cache` (`LIBRE_WT_STATUS_CACHE`, default 5s): how
+    long a status reading is reused for all users.
+
+  No new dependency. No change to LibreDCM.
+- **LibreDCM control API: study query, send and configuration edit for
+  Libre WT (card WT-0.2/4, issue #20; DCM-SRS-091…096 now `Active`).** New
+  endpoints on the admin listener, all behind the admin token:
+  - `GET /control/v1/studies`: finds patients, studies, series or images in
+    the index with the matching rules and the patient-conflict visibility of
+    C-FIND (one shared function). Needs at least one matching key and the
+    name of the person in the header `X-Libre-Operator`. A key the node does
+    not match on is refused, not ignored. At most 200 rows per page, with a
+    cursor when more rows exist; four queries at a time. Each query writes
+    an audit record before rows are returned; the query values appear in no
+    other log line.
+  - `POST /control/v1/send/plan` and `POST /control/v1/send`: sends a study,
+    chosen series or chosen instances to a configured remote AE by name,
+    over the send path of C-MOVE. The Patient ID must be given and must be
+    the one the study is indexed under. The plan shows the destination
+    address, the patient, the study and the instances. The send needs
+    `confirm` and the digest of an unchanged plan and sends exactly the
+    instances of that plan. Instances recorded as a patient conflict are
+    never sent. One send at a time, at most 5000 instances, 30 minutes. The
+    answer lists the instances that failed or got a warning; when nothing
+    arrived it is `502`. Audited as `DICOMInstancesTransferred.sent` with
+    operator, destination, study and patient.
+  - `POST /control/v1/config/plan`, `POST /control/v1/config`,
+    `GET /control/v1/config/history`, `POST /control/v1/config/rollback/plan`
+    and `POST /control/v1/config/rollback`: change the C-MOVE destinations
+    and the calling-AE allow-list without a restart. No other setting can be
+    changed: every other key is refused. The change is validated by the
+    normal loader, written atomically to an overlay file that LibreDCM owns
+    (new setting `control.overlay_file`, `LIBRE_DCM_CONTROL_OVERLAY_FILE`;
+    default `./data/config-overlay.yaml`, in the container image
+    `/var/lib/libredcm/config-overlay.yaml`; empty = function off) and put
+    in force through the normal reload. `config.yaml` is never rewritten.
+    Loading order: defaults, `config.yaml`, overlay, environment. A failed
+    step leaves the files and the running settings as they were. One
+    previous version is kept and can be put back. Settings fixed by an
+    environment variable cannot be edited.
+  - A plan (reload, edit or rollback) now also warns when the new allow-list
+    would refuse a calling AE that was active in the last 24 hours. Like the
+    other warnings it must be acknowledged by its code.
+
+  No change to C-STORE, C-MOVE or C-GET. C-FIND now builds its filters
+  through the function it shares with the study query; its results are
+  unchanged (compared in the tests). No new dependency.
 - **LibreDCM control API: actions for Libre WT (card WT-0.2/3, issue #20;
   DCM-SRS-086…090 and -097 now `Active`).** New endpoints on the admin
   listener, all behind the admin token:
@@ -194,11 +653,31 @@ LibreDCM's behaviour unless stated.
   OS-package vulnerabilities; justified exceptions expire (`.trivyignore.yaml`).
 
 ### Changed
+- Libre WT: opening the Study Exceptions list or one exception is now
+  written to the Libre WT audit log, like every page with patient data;
+  when the record can't be written the page is not shown (D56, WT-SRS-033).
+- Libre WT: Study Exceptions moved from `/exceptions…` to
+  `/i/<instance>/exceptions…`. The old addresses lead to the same page when
+  there is one instance, and to the fleet page when there are several.
+  After login the first page is the fleet page. The footer no longer shows
+  the LibreDCM address (it is on the dashboard and the about page). An
+  approval of an edit is now also bound to the instance.
 - Configuration parsing uses `go.yaml.in/yaml/v3` v3.0.5 (maintained by the
   YAML organisation) instead of the archived `gopkg.in/yaml.v3`. No
   behaviour change: the example configuration decodes identically with both.
 
 ### Fixed
+- **Libre WT tests no longer expire (issue #30).** The fake LibreDCM used by
+  the Libre WT tests dated its audit records and log lines 2026-11-16, so
+  `TestLibreDCMAuditPage` and `TestLogsPage` failed from 2026-11-18 on (the
+  records fell outside the default 24-hour window). They are now dated an
+  hour before the test runs. Test code only.
+- Libre WT: tables on the configuration, LibreDCM audit record and log
+  pages could be wider than the page (the log page up to 4164 px), which cut
+  off the last column (for example "live"/"restart" on the configuration
+  page). Long values now wrap inside their cell; native form controls
+  follow the dark colour scheme. Found by the screenshot review of card
+  WT-0.2/9 (D62).
 - C-FIND: an identifier containing a command (0000) or file-meta (0002)
   group element made the response unencodable and dropped the association;
   such elements are now ignored (found by fuzzing, ANOM-008).
