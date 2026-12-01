@@ -171,6 +171,22 @@ func TestImageIsPinnedNonRootAndOffline(t *testing.T) {
 			t.Errorf("base image %s is not pinned by digest", img)
 		}
 	}
+	// OS packages added on top of the base image (security fixes not yet in
+	// any base digest) must be exact versions too: no unpinned install and
+	// no blanket upgrade.
+	if regexp.MustCompile(`apt-get\s+(-\S+\s+)*(dist-|full-)?upgrade`).MatchString(df) {
+		t.Error("Dockerfile runs a blanket apt-get upgrade; pin the packages instead")
+	}
+	for _, m := range regexp.MustCompile(`(?s)apt-get\s+install\s+(.*?)(&&|\n[^ 	]|$)`).FindAllStringSubmatch(df, -1) {
+		for _, f := range strings.Fields(strings.ReplaceAll(m[1], "\\", " ")) {
+			if strings.HasPrefix(f, "-") {
+				continue
+			}
+			if !regexp.MustCompile(`^[a-z0-9][a-z0-9+.-]*=[0-9][0-9A-Za-z.+:~-]*$`).MatchString(f) {
+				t.Errorf("apt package %q is not pinned to an exact version", f)
+			}
+		}
+	}
 	if !regexp.MustCompile(`(?m)^USER 10001`).MatchString(df) {
 		t.Error("runtime image does not switch to a non-root user")
 	}
