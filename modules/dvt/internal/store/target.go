@@ -2,7 +2,10 @@ package store
 
 import (
 	"bytes"
+	"crypto/tls"
+	"crypto/x509"
 	"encoding/json"
+	"encoding/pem"
 	"errors"
 	"fmt"
 	"io"
@@ -370,6 +373,50 @@ func checkAll(ts []Target) error {
 
 // --- secret and certificate files (DVT-SRS-141) ---
 
+// refs lists the files the target references, by field name.
+func (t Target) refs() [][2]string {
+	var out [][2]string
+	if t.Auth != nil && t.Auth.TokenFile != "" {
+		out = append(out, [2]string{"auth.token_file", t.Auth.TokenFile})
+	}
+	if t.TLS != nil {
+		for _, r := range [][2]string{{"tls.ca_file", t.TLS.CAFile}, {"tls.client_cert_file", t.TLS.ClientCertFile}, {"tls.client_key_file", t.TLS.ClientKeyFile}} {
+			if r[1] != "" {
+				out = append(out, r)
+			}
+		}
+	}
+	return out
+}
+
+// References reports whether the target references any file.
+func (t Target) References() bool { return len(t.refs()) > 0 }
+
+// CheckRefsUnder rejects a target whose referenced files lie outside dir,
+// so the web UI refuses such a target when it is saved, not only when it
+// runs (plan-schema.md §1). An empty dir allows any absolute path (command
+// line). It does not read the files.
+func (t Target) CheckRefsUnder(dir string) error {
+	if dir == "" {
+		return nil
+	}
+	var errs []error
+	for _, r := range t.refs() {
+		if !under(r[1], dir) {
+			errs = append(errs, fmt.Errorf("%s must lie under the secrets directory %s", r[0], dir))
+		}
+	}
+	return errors.Join(errs...)
+}
+
+func under(path, dir string) bool {
+	if !filepath.IsAbs(path) {
+		return false
+	}
+	rel, err := filepath.Rel(filepath.Clean(dir), filepath.Clean(path))
+	return err == nil && rel != ".." && !strings.HasPrefix(rel, ".."+string(filepath.Separator))
+}
+
 // tokenRe is the RFC 6750 b64token syntax. It also guarantees that JSON,
 // HTML and XML escaping never changes a token, so the artefact scan finds
 // it in every format (DVT-SRS-152).
@@ -394,6 +441,7 @@ func (t Target) LoadSecrets(secretsDir string, into *redact.Set) error {
 	if t.TLS != nil {
 		refs = append(refs, ref{"tls.ca_file", t.TLS.CAFile, 0}, ref{"tls.client_cert_file", t.TLS.ClientCertFile, 0}, ref{"tls.client_key_file", t.TLS.ClientKeyFile, 2})
 	}
+	got := map[string][]byte{}
 	for _, r := range refs {
 		if r.path == "" {
 			continue
@@ -402,6 +450,7 @@ func (t Target) LoadSecrets(secretsDir string, into *redact.Set) error {
 		if err != nil {
 			return fmt.Errorf("%s: %w", r.field, err)
 		}
+		got[r.field] = b
 		switch r.secret {
 		case 1:
 			tok := strings.TrimRight(string(b), "\r\n")
@@ -416,7 +465,45 @@ func (t Target) LoadSecrets(secretsDir string, into *redact.Set) error {
 			into.AddPEM(b)
 		}
 	}
+	return checkTLSFiles(got)
+}
+
+// checkTLSFiles makes sure the CA file holds certificates and the client
+// certificate and key form a usable pair, so a bad file fails the step
+// before any connection (DVT-SRS-101, DVT-SRS-104). Messages never quote
+// file contents.
+func checkTLSFiles(got map[string][]byte) error {
+	if ca, ok := got["tls.ca_file"]; ok && !ValidCAPEM(ca) {
+		return errors.New("tls.ca_file: no usable PEM CA certificate in the file")
+	}
+	cert, okc := got["tls.client_cert_file"]
+	key, okk := got["tls.client_key_file"]
+	if okc && okk {
+		if _, err := tls.X509KeyPair(cert, key); err != nil {
+			return errors.New("tls.client_cert_file, tls.client_key_file: the certificate and private key do not form a usable pair")
+		}
+	}
 	return nil
+}
+
+// ValidCAPEM reports whether b holds only PEM certificates, at least one.
+func ValidCAPEM(b []byte) bool {
+	n := 0
+	for {
+		var blk *pem.Block
+		blk, b = pem.Decode(b)
+		if blk == nil {
+			break
+		}
+		if blk.Type != "CERTIFICATE" {
+			return false
+		}
+		if _, err := x509.ParseCertificate(blk.Bytes); err != nil {
+			return false
+		}
+		n++
+	}
+	return n > 0 && len(bytes.TrimSpace(b)) == 0
 }
 
 // maxRefBytes bounds a referenced certificate, key or token file.
