@@ -161,6 +161,77 @@ Health endpoints: `/readyz`, `/healthz` (open), `/metrics`, `/version` (need
 the admin token) on `127.0.0.1:8081`, over HTTPS when TLS is on. The
 container restarts on its own after a crash or a reboot.
 
+**Libre WT (web console):** Libre WT shows this node on its fleet page,
+with a dashboard and a status page, and handles Study Exceptions. It shows
+the node's configuration, C-MOVE destinations and allow-list, and runs
+C-ECHO tests from the node. An administrator can change the destinations
+and the allow-list, reload the configuration and roll back the last change
+made from the console; each change shows LibreDCM's plan first and needs an
+approval and a reason. LibreDCM keeps such changes in its own overlay
+file (`config-overlay.yaml` in the data folder), never in your
+`config.yaml`; delete the overlay file and reload to drop them. One Libre
+WT can manage several LibreDCM nodes: give each node its own admin token and
+list the nodes in the Libre WT configuration file (`instances:`, see
+`modules/wt/README.md`). Libre WT remembers the node ID and AE title of each
+node. If you replace a node or change its AE title, Libre WT shows a warning
+and an administrator accepts the new identity in the console. Libre WT also
+shows the licence state of the node (with the statement that the licence
+never stops DICOM services) and lets an administrator acknowledge the
+unlicensed notice, install a licence file, activate online or download an
+activation request file. An operator or administrator can start an index
+backup from Libre WT when the backup folder below is set; Libre WT shows the
+file, its size and its SHA-256 checksum, and the list of backups. Operators
+and administrators can search the studies of the node and open a study and
+its series (no images: Libre WT is not a viewer); an administrator can send
+a study, or some of its series, to one of the node's configured C-MOVE
+destinations after checking the patient on a warning page. Administrators
+read the node's recent audit records, operators and administrators its
+recent log lines, and administrators can export both as CSV. Every search
+and every page with patient data is written to the Libre WT audit log
+(`librewt.db`, which then holds patient IDs: protect the Libre WT data
+folder). Libre WT does
+not start, stop or restart LibreDCM: use the commands above.
+
+**Install Libre WT on this workstation (container, DRAFT for approval).**
+The installer scripts do not install Libre WT yet; do it by hand. Libre WT
+runs next to LibreDCM on the same Docker network and is published on this
+PC only (`127.0.0.1:8090`). Synthetic example; use your own token.
+
+1. Give LibreDCM an admin token: put a long random value in `.env`
+   (`LIBRE_DCM_ADMIN_TOKEN=...`) and run `./LibreDCM.sh upgrade`
+   (Windows: `LibreDCM.ps1 upgrade`).
+2. Put the same token in a file only you can read, for example
+   `~/librewt/dcm.token` (mode 0644 is needed so the container user 65532
+   can read the mounted file; keep the folder itself private, mode 0700).
+3. Build and start Libre WT on LibreDCM's network (`libredcm_default` for
+   the workstation install):
+
+   ```sh
+   docker build -f deploy/docker/Dockerfile.wt --build-arg VERSION=0.2.0 -t libre/wt:0.2.0 .
+   docker run -d --name librewt --restart unless-stopped --network libredcm_default \
+     -e LIBRE_WT_DCM_URL=http://libredcm:8081 -e LIBRE_WT_DCM_TOKEN_FILE=/run/librewt/dcm.token \
+     -v "$HOME/librewt/dcm.token:/run/librewt/dcm.token:ro" -v librewt-data:/var/lib/librewt \
+     -p 127.0.0.1:8090:8090 --read-only --cap-drop ALL --security-opt no-new-privileges:true libre/wt:0.2.0
+   ```
+
+4. Open http://127.0.0.1:8090 and create the first administrator (there
+   is no default account). Then add Operator and Viewer accounts under
+   **Users**.
+5. Back up the `librewt-data` volume (`librewt.db`: accounts, audit log,
+   remembered node identities; it holds patient IDs from searches) with
+   your other records.
+
+The pages are described, with screenshots, in the
+[Libre WT user guide](../../docs/librewt/user-guide.md). Before you open
+Libre WT to other PCs, serve it over HTTPS (`LIBRE_WT_TLS_CERT`,
+`LIBRE_WT_TLS_KEY`) and give LibreDCM's admin listener TLS too; Libre WT
+warns on every page while it reaches a node by plain HTTP over a network.
+With the command above the warning shows even though both containers run
+on this PC: Docker's network name `libredcm` is not a loopback address.
+Several nodes: see `modules/wt/README.md`. (Checked 2026-11-17 with the
+release-candidate images: Libre WT started read-only, created the first
+administrator and showed the node `ready` on its fleet page.)
+
 **Control API (for Libre WT):** with the admin token, `/control/v1` on the
 same port shows the node's status and counters (`/control/v1/status`), the
 running settings with every secret hidden (`/control/v1/config`), the remote
