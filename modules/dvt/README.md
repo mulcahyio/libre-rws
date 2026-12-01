@@ -12,12 +12,15 @@ LibreDVT is a quality-system tool, not a medical device. Its results are used
 as verification records, so it is validated as a high-risk tool
 (QMS-SOP-011). Design file: [`docs/dhf/libredvt/`](../../docs/dhf/libredvt/SRS.md).
 
-> **v0.2 in progress (DRAFT).** Association negotiation and DICOM TLS tests
-> (card DVT-0.2/3) and DICOMweb QIDO-RS, WADO-RS and STOW-RS tests (card
-> DVT-0.2/4) are built.
-> See the [v0.2 plan](../../docs/dhf/libredvt/v0.2-plan.md). The v0.2
-> functions are not released for use until the v0.2 tool validation is
-> approved. The sections below describe v0.1 unless they say v0.2.
+> **v0.2 release candidate (0.2.0-rc.1, DRAFT for approval).** Association
+> negotiation and DICOM TLS tests, DICOMweb QIDO-RS, WADO-RS and STOW-RS
+> tests, the web UI, command line, reports and example plans for them are
+> built and verified (cards DVT-0.2/1 to /6, issue #34); see the
+> [release notes](../../docs/releases/libredvt-v0.2.0-rc.1.md) and the
+> [v0.2 plan](../../docs/dhf/libredvt/v0.2-plan.md). Use the v0.2 functions
+> for records or client work only after Patrick Mulcahy approves the v0.2
+> tool validation and the release is tagged. The sections below describe
+> v0.1 unless they say v0.2.
 
 ## What it does (v0.1)
 
@@ -168,6 +171,121 @@ file, sent only to the base URL's own origin (over `http://` only to a
 loopback host) and recorded as `[REDACTED]` everywhere. Retrieve URLs from
 STOW responses are recorded but never requested. `tls_reject` works on
 DICOMweb targets too.
+
+### Web UI, reports and example plans (v0.2, DRAFT)
+
+**Targets page.** Two forms: *DIMSE target* (host, port, AE titles, class,
+and an optional DICOM TLS block) and *DICOMweb target* (base URL, class,
+authentication none or bearer, optional TLS settings for an `https` URL).
+The forms use the same schema as a target file: what `run -targets`
+refuses, the web UI refuses too, including any extra field such as an
+inline `token`. Secrets are entered as **file paths** only (CA file, client
+certificate and key, token file). They must lie under `LIBRE_DVT_SECRETS_DIR`
+(default `/run/secrets`; mount your files there). The table shows each
+target's protocol, endpoint, TLS settings and authentication by path, and
+checks the referenced files (`ok`, or the problem by field name). It never
+shows a file's contents. Any TLS field turns TLS on, so a forgotten check box
+never means clear text.
+
+**Reports.** HTML, JUnit and JSON show, for v0.2 steps:
+
+- the target's protocol, endpoint and class;
+- an *Endpoint identity* section: TLS versions and cipher suites seen, the
+  server certificate (subject, issuer, subjectAltName, validity, SHA-256,
+  verified or not, days left at the start of the run) and the
+  Implementation Class UID and Version Name the system announced;
+- per step: every exchange (protocol, operation, endpoint, outcome, HTTP
+  status or association result, time), TLS details, association results
+  with each presentation context, HTTP request and response headers (the
+  `Authorization` value is always `[REDACTED]`), body size, hash and a short
+  excerpt, multipart parts, per-instance results (remote result and reason,
+  pixel comparison, Retrieve URL) and every assertion with expected value,
+  actual value and outcome.
+
+JUnit carries the same facts as properties (`target.*`, `identity.*`,
+`exchange.N.*`, `instance.N`) and every assertion in `system-out`.
+`libredvt run` prints the target and the endpoint identity. Runs stored by
+v0.1 load and render as before.
+
+Response excerpts can contain data the target returns. On a client system
+that holds real data, set `limits: {max_body_excerpt_bytes: 0}` in the plan
+(the bundled *Generic DICOMweb audit* does).
+
+**Bundled example plans** (in `/opt/libredvt/plans`, listed under
+*Test plans* with their step types):
+
+| Plan | Target it expects | What it checks |
+|---|---|---|
+| *LibreDCM smoke (DIMSE + TLS)* (`libredcm-smoke-tls.yaml`) | `libredcm-tls-lab`: dimse, class lab, `tls` with LibreDCM's CA | Verification and CT Image Storage accepted with Explicit VR Little Endian, Modality Worklist rejected; C-ECHO and C-STORE over TLS; plaintext and TLS 1.1 refused |
+| *Generic DICOM TLS audit* (`generic-dicom-tls-audit.yaml`) | `dicom-tls-lab`: dimse with `tls` | verified TLS 1.2+ association, C-ECHO, plaintext, TLS 1.0 and TLS 1.1 refused. Sends no images, so it also runs against a production-class target |
+| *Generic DICOMweb audit* (`generic-dicomweb-audit.yaml`) | `dicomweb-lab`: dicomweb, class lab, `https` base URL | plaintext and TLS 1.1 refused; STOW-RS of the six sample images with read-back; QIDO-RS at study, series and instance level and a no-match search; WADO-RS with byte-for-byte pixel comparison |
+
+Choose another target when you run a plan if yours has another name. Run
+audits only against systems you have written permission to test; plans that
+store images need a `lab` target.
+
+### Running a client audit safely (v0.2, DRAFT)
+
+LibreDVT can audit another vendor's DICOM or DICOMweb system for a client
+(for example as a Mulcahy.io interoperability or TLS audit). It connects to
+the client's system as an ordinary DICOM or DICOMweb client. Do it only
+like this:
+
+1. **Written consent first.** Get the client's written permission before
+   any connection. It names the systems (host, port or base URL, AE
+   titles), the time window, the tests (the plan files), whether images may
+   be stored, who receives the report, and a contact who can stop the test.
+   No consent, no test: LibreDVT cannot check this for you.
+2. **Lab or test systems only.** Register the client's system with class
+   `lab` only when it is a test system the client agreed may receive test
+   images. Anything else is `production` (the default when no class is
+   set): LibreDVT then refuses `store`, `move`, `stow`, `qido` and `wado`.
+   `echo`, `associate`, `tls_reject` and C-FIND still run against
+   production targets, so do not point them at a clinical system unless the
+   consent says so.
+3. **Synthetic data only.** The bundled plans use the public sample images
+   in the image (no patient data). Never load real patient files into
+   LibreDVT. Ask the client to delete the stored test studies afterwards, or
+   delete them yourself if the consent allows it.
+4. **Secrets in files.** Put the client's CA certificate, client
+   certificate and key, and bearer token in files under `secrets_dir`
+   (default `/run/secrets`), readable only by you. Never type a secret into
+   a plan, a target name or a note: LibreDVT redacts and scans for the
+   configured secrets, but cannot know a value you did not configure.
+5. **No response bodies from real systems.** On a system that may hold
+   real data, keep `limits: {max_body_excerpt_bytes: 0}` in the plan (the
+   bundled *Generic DICOMweb audit* does), so no returned data reaches the
+   report.
+6. **Gentle by design.** LibreDVT sends one association or HTTP request at
+   a time and caps paging and response sizes. Still agree the window with
+   the client and stop if they ask.
+7. **Keep and share carefully.** Give the report only to the people named
+   in the consent. Delete runs and uploads from LibreDVT when the job is
+   done (*Results* page).
+
+**What a report proves.** In that run, at that time, against that
+endpoint: which associations and presentation contexts the system accepted
+or refused, the TLS version, cipher and certificate it presented and
+whether that certificate verified for its host name against the CA you
+gave, whether it refused plaintext, TLS 1.0 and TLS 1.1 (and connections
+without a client certificate, if the plan asks), and, for DICOMweb, whether
+it stored, found and returned the sample images unchanged. Every check is
+listed with the expected and the actual value; anything LibreDVT could not
+check is a failure, never a pass.
+
+**What a report does not prove.** It is not a certification, a penetration
+test or a vulnerability scan. It does not show that the system is secure
+or DICOM-conformant in general, that other ports, AE titles, clients or
+configurations behave the same, or that the system will behave the same
+tomorrow. LibreDVT does not check certificate revocation (CRL/OCSP), cipher
+lists beyond what its own client and probes offer, or any DICOM service
+outside the plan. Say so in the audit's scope.
+
+**PDF.** The HTML report prints cleanly: open it in a browser and print to
+PDF, or use Chromium headless:
+`chromium --headless --no-pdf-header-footer --print-to-pdf=report.pdf report.html`.
+Every evidence section is printed open. A sample audit (HTML and PDF) is in
+[`docs/releases/libredvt-v0.2.0-rc.1-sample-audit/`](../../docs/releases/libredvt-v0.2.0-rc.1-sample-audit/README.md).
 
 ## Test plans
 
