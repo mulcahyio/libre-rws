@@ -161,13 +161,140 @@ Health endpoints: `/readyz`, `/healthz` (open), `/metrics`, `/version` (need
 the admin token) on `127.0.0.1:8081`, over HTTPS when TLS is on. The
 container restarts on its own after a crash or a reboot.
 
+**Libre WT (web console):** Libre WT shows this node on its fleet page,
+with a dashboard and a status page, and handles Study Exceptions. It shows
+the node's configuration, C-MOVE destinations and allow-list, and runs
+C-ECHO tests from the node. An administrator can change the destinations
+and the allow-list, reload the configuration and roll back the last change
+made from the console; each change shows LibreDCM's plan first and needs an
+approval and a reason. LibreDCM keeps such changes in its own overlay
+file (`config-overlay.yaml` in the data folder), never in your
+`config.yaml`; delete the overlay file and reload to drop them. One Libre
+WT can manage several LibreDCM nodes: give each node its own admin token and
+list the nodes in the Libre WT configuration file (`instances:`, see
+`modules/wt/README.md`). Libre WT remembers the node ID and AE title of each
+node. If you replace a node or change its AE title, Libre WT shows a warning
+and an administrator accepts the new identity in the console. Libre WT also
+shows the licence state of the node (with the statement that the licence
+never stops DICOM services) and lets an administrator acknowledge the
+unlicensed notice, install a licence file, activate online or download an
+activation request file. An operator or administrator can start an index
+backup from Libre WT when the backup folder below is set; Libre WT shows the
+file, its size and its SHA-256 checksum, and the list of backups. Operators
+and administrators can search the studies of the node and open a study and
+its series (no images: Libre WT is not a viewer); an administrator can send
+a study, or some of its series, to one of the node's configured C-MOVE
+destinations after checking the patient on a warning page. Administrators
+read the node's recent audit records, operators and administrators its
+recent log lines, and administrators can export both as CSV. Every search
+and every page with patient data is written to the Libre WT audit log
+(`librewt.db`, which then holds patient IDs: protect the Libre WT data
+folder). Libre WT does
+not start, stop or restart LibreDCM: use the commands above.
+
+**Install Libre WT on this workstation (container, DRAFT for approval).**
+The installer scripts do not install Libre WT yet; do it by hand. Libre WT
+runs next to LibreDCM on the same Docker network and is published on this
+PC only (`127.0.0.1:8090`). Synthetic example; use your own token.
+
+1. Give LibreDCM an admin token: put a long random value in `.env`
+   (`LIBRE_DCM_ADMIN_TOKEN=...`) and run `./LibreDCM.sh upgrade`
+   (Windows: `LibreDCM.ps1 upgrade`).
+2. Put the same token in a file only you can read, for example
+   `~/librewt/dcm.token` (mode 0644 is needed so the container user 65532
+   can read the mounted file; keep the folder itself private, mode 0700).
+3. Build and start Libre WT on LibreDCM's network (`libredcm_default` for
+   the workstation install):
+
+   ```sh
+   docker build -f deploy/docker/Dockerfile.wt --build-arg VERSION=0.2.0 -t libre/wt:0.2.0 .
+   docker run -d --name librewt --restart unless-stopped --network libredcm_default \
+     -e LIBRE_WT_DCM_URL=http://libredcm:8081 -e LIBRE_WT_DCM_TOKEN_FILE=/run/librewt/dcm.token \
+     -v "$HOME/librewt/dcm.token:/run/librewt/dcm.token:ro" -v librewt-data:/var/lib/librewt \
+     -p 127.0.0.1:8090:8090 --read-only --cap-drop ALL --security-opt no-new-privileges:true libre/wt:0.2.0
+   ```
+
+4. Open http://127.0.0.1:8090 and create the first administrator (there
+   is no default account). Then add Operator and Viewer accounts under
+   **Users**.
+5. Back up the `librewt-data` volume (`librewt.db`: accounts, audit log,
+   remembered node identities; it holds patient IDs from searches) with
+   your other records.
+
+The pages are described, with screenshots, in the
+[Libre WT user guide](../../docs/librewt/user-guide.md). Before you open
+Libre WT to other PCs, serve it over HTTPS (`LIBRE_WT_TLS_CERT`,
+`LIBRE_WT_TLS_KEY`) and give LibreDCM's admin listener TLS too; Libre WT
+warns on every page while it reaches a node by plain HTTP over a network.
+With the command above the warning shows even though both containers run
+on this PC: Docker's network name `libredcm` is not a loopback address.
+Several nodes: see `modules/wt/README.md`. (Checked 2026-11-17 with the
+release-candidate images: Libre WT started read-only, created the first
+administrator and showed the node `ready` on its fleet page.)
+
 **Control API (for Libre WT):** with the admin token, `/control/v1` on the
 same port shows the node's status and counters (`/control/v1/status`), the
 running settings with every secret hidden (`/control/v1/config`), the remote
 AEs and the allow-list in force, and the most recent audit records and log
 lines held in memory (`/control/v1/audit`, `/control/v1/logs`). These views
 only read. The in-memory records are lost at restart; the container log stays
-the full record. Example:
+the full record.
+
+The control API also has actions. Each one needs the name of the person
+(`operator`), a `reason` and a `request_id` (16 to 64 characters, new for
+each action; sending the same one again returns the first result and does
+nothing twice). Each action is written to the audit log before it starts
+and again with its outcome.
+
+| Action | What it does |
+|---|---|
+| `POST /control/v1/echo` | C-ECHO test from LibreDCM to a configured remote AE (`remote_ae`) or to `host`, `port`, `ae_title`. Sends no patient data |
+| `POST /control/v1/reload/plan`, `POST /control/v1/reload` | Shows what a configuration reload would change, then reloads (same as `SIGHUP`). The reload needs `confirm` and the `plan_digest` from the plan. A broken configuration is reported and changes nothing |
+| `GET /control/v1/license`, `POST /control/v1/license/ack`, `/request`, `/install`, `/activate` | Licence status and the same functions as `license-status`, `license-ack`, `license-request`, `license-install`, `license-activate`. Licensing never stops DICOM services |
+| `POST /control/v1/backup`, `GET /control/v1/backups` | Index snapshot into one fixed folder, and the list of snapshots there. Off until you set the folder (below) |
+| `GET /control/v1/studies` | Finds patients, studies, series or images in the index, with the matching rules of C-FIND. Needs at least one matching key and the header `X-Libre-Operator` (the name of the person). At most 200 rows per page. Each search is written to the audit log |
+| `POST /control/v1/send/plan`, `POST /control/v1/send` | Sends a study (or chosen series or images) to a configured remote AE. You name the destination, the study and the Patient ID; the plan shows what would go where; the send needs `confirm` and the `plan_digest` from the plan. Images held as a patient conflict are never sent. One send at a time, at most 5000 images |
+| `POST /control/v1/config/plan`, `POST /control/v1/config`, `GET /control/v1/config/history`, `POST /control/v1/config/rollback/plan`, `POST /control/v1/config/rollback` | Changes the C-MOVE destinations (`dicom.remote_aes`) and the allow-list (`dicom.allowed_aes`) without a restart, and puts the previous version back. No other setting can be changed this way |
+
+**Changing destinations and the allow-list through the control API.**
+LibreDCM writes such a change to its own file in the data volume
+(`config-overlay.yaml`), never to `.env` or `config.yaml`. Things to know:
+
+- A setting changed this way replaces the value from `config.yaml` as a
+  whole. `GET /control/v1/config` shows `overlay` as its source.
+- A value set in `.env` (`LIBRE_DCM_ALLOWED_AES`, `LIBRE_DCM_REMOTE_AES`)
+  still wins and can not be changed through the API. The workstation
+  installer writes these two settings to `.env`: to manage them from Libre
+  WT, leave them empty in `.env`.
+- Emptying the allow-list, removing a destination, pointing a destination
+  at another address, or a new allow-list that would refuse a modality that
+  was active in the last 24 hours gives a warning that must be
+  acknowledged.
+- One previous version is kept (`config-overlay.yaml.prev`) for the
+  rollback.
+- To drop every change made through the API: stop LibreDCM, delete
+  `config-overlay.yaml` in the data volume, start it again.
+- If that file is damaged or was edited by hand with other settings in it,
+  LibreDCM does not start and says so in its log. Delete the file (the
+  settings of `.env` and `config.yaml` then apply) and start again.
+- To turn the function off, set `control.overlay_file: ""` in
+  `config.yaml`.
+
+**Backups through the control API** are off by default. To turn them on,
+add this line to `.env` and run `restart`:
+
+```
+LIBRE_DCM_CONTROL_BACKUP_DIR=/var/lib/libredcm/backups
+```
+
+The folder is inside the container's data volume. LibreDCM chooses the file
+name (`index-<node>-<UTC time>.db`); a caller can not choose or change the
+path, and no file is ever overwritten. The snapshot holds the **index only**
+(patient and study data, no images). Copy it and the images to a safe place
+with `backup` as before; snapshots are not removed automatically, and they
+can not be downloaded or deleted through the API.
+
+Example:
 
 ```powershell
 curl.exe -s -H "Authorization: Bearer $env:LIBRE_DCM_ADMIN_TOKEN" http://127.0.0.1:8081/control/v1/status
