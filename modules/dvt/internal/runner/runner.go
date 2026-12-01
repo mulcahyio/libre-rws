@@ -4,6 +4,8 @@ package runner
 
 import (
 	"context"
+	"crypto/tls"
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -12,6 +14,7 @@ import (
 
 	"github.com/mulcahyio/libre-rws/modules/dvt/internal/engine"
 	"github.com/mulcahyio/libre-rws/modules/dvt/internal/plan"
+	"github.com/mulcahyio/libre-rws/modules/dvt/internal/redact"
 	"github.com/mulcahyio/libre-rws/modules/dvt/internal/result"
 	"github.com/mulcahyio/libre-rws/modules/dvt/internal/store"
 )
@@ -28,6 +31,12 @@ type Engines interface {
 	Find(ctx context.Context, p engine.Peer, studies []string) (engine.FindResult, string, error)
 	Move(ctx context.Context, p engine.Peer, scp engine.SCP, outDir string, studies []string, expected int) (engine.MoveResult, string, error)
 	Compare(ctx context.Context, sent []string, dir string) ([]engine.CompareFile, string, error)
+	Associate(ctx context.Context, p engine.Peer, req engine.AssociateRequest) (engine.AssociateResult, string, error)
+	TLSProbe(ctx context.Context, p engine.Peer, mode, version string) (engine.ProbeResult, string, error)
+	Qido(ctx context.Context, w engine.Web, q engine.QidoRequest) (engine.QidoResult, string, error)
+	Wado(ctx context.Context, w engine.Web, q engine.WadoRequest) (engine.WadoResult, string, error)
+	Stow(ctx context.Context, w engine.Web, study string, batchSize int, files []string) (engine.StowResult, string, error)
+	TLSProbeWeb(ctx context.Context, w engine.Web, mode, version string) (engine.ProbeResult, string, error)
 }
 
 // Runner runs plans.
@@ -36,12 +45,31 @@ type Runner struct {
 	SCP     engine.SCP
 	WorkDir string // scratch space for received instances (removed after each move step)
 	Version string // LibreDVT version, recorded in every run (DVT-SRS-008)
+	// SecretsDir, when set (web UI), is the only directory a target's
+	// certificate, key and token files may lie in (plan-schema.md §1).
+	SecretsDir string
 }
 
-// sent tracks what earlier store steps sent successfully.
+// sent tracks what earlier store and stow steps sent successfully.
 type sent struct {
 	files     []string            // successfully stored files
 	instances map[string][]string // study UID -> SOP instance UIDs
+	list      []sentInstance      // each stored instance once, in order
+}
+
+// sentInstance is one instance an earlier store or stow step stored
+// (DVT-SRS-135).
+type sentInstance struct {
+	File, Study, Series, SOP, Class string
+}
+
+func (st *sent) add(x sentInstance) {
+	for _, y := range st.list {
+		if y.SOP == x.SOP {
+			return
+		}
+	}
+	st.list = append(st.list, x)
 }
 
 // Run executes p against target t (t may be nil when the plan has no
@@ -50,23 +78,46 @@ func (rn *Runner) Run(ctx context.Context, id string, p *plan.Plan, t *store.Tar
 	r := &result.Run{ID: id, Plan: p.Name, PlanSHA256: p.SHA256, Target: p.Target, Started: time.Now().UTC(), Running: true}
 	r.Versions = rn.Engines.Versions(ctx)
 	r.Versions["libredvt"] = rn.Version
+	rejected := false // the plan does not fit the target: no step runs (DVT-SRS-142)
 	if t != nil {
 		r.TargetDesc = t.Describe()
+		info := t.Info()
+		r.TargetInfo = &info
+		if err := p.CheckTarget(t.Name, t.Proto(), t.HasTLS()); err != nil {
+			r.Error = "plan rejected for this target: " + err.Error()
+			rejected = true
+		}
 	} else if p.Target != "" {
 		r.Error = fmt.Sprintf("target %q is not registered", p.Target)
 	}
+	// Secrets of the target, filled as steps load them; every process start
+	// is checked against them (DVT-SRS-153) and every step result is
+	// scanned for them before anyone sees it (DVT-SRS-152).
+	secrets := &redact.Set{}
+	if t != nil {
+		// Known from the start, so every step is scanned; a file that cannot
+		// be read fails the network steps in preflight (DVT-SRS-141).
+		_ = t.LoadSecrets(rn.SecretsDir, secrets)
+	}
+	if rn.SCP.TLSKey != "" { // the Storage SCP's private key never reaches an artefact either
+		if b, err := os.ReadFile(rn.SCP.TLSKey); err == nil { // #nosec G304 -- path from LibreDVT's own configuration
+			secrets.AddPEM(b)
+		}
+	}
+	ctx = engine.WithSecrets(ctx, secrets)
 	st := &sent{instances: map[string][]string{}}
 	for _, ps := range p.Steps {
 		s := result.Step{ID: ps.ID, Type: ps.Type, Verifies: ps.Verifies, Status: result.StepNotRun, Started: time.Now().UTC()}
 		switch {
 		case ctx.Err() != nil:
 			s.Messages = append(s.Messages, "not run: run cancelled")
-		case r.Error != "" && ps.Type != plan.Validate:
+		case r.Error != "" && (rejected || ps.Type != plan.Validate):
 			s.Messages = append(s.Messages, "not run: "+r.Error)
 		default:
-			rn.step(ctx, p, ps, t, st, &s)
+			rn.step(ctx, p, ps, t, st, &s, secrets)
 		}
 		s.Duration = time.Since(s.Started)
+		s.Redact(secrets)
 		r.Steps = append(r.Steps, s)
 		if progress != nil {
 			progress(r)
@@ -74,11 +125,23 @@ func (rn *Runner) Run(ctx context.Context, id string, p *plan.Plan, t *store.Tar
 	}
 	r.Finished = time.Now().UTC()
 	r.Finish()
+	r.Redact(secrets)
 	return r
 }
 
+// SecretsFor loads the secret values a target references, for scanning
+// artefacts written after the run (DVT-SRS-152). Files that cannot be read
+// are skipped here; the run itself already failed on them.
+func SecretsFor(t *store.Target, secretsDir string) *redact.Set {
+	s := &redact.Set{}
+	if t != nil {
+		_ = t.LoadSecrets(secretsDir, s)
+	}
+	return s
+}
+
 func (rn *Runner) peer(p *plan.Plan, t *store.Target) engine.Peer {
-	return engine.Peer{Host: t.Host, Port: t.Port, CalledAET: t.CalledAET, CallingAET: t.CallingAET, Timeout: p.Timeout}
+	return engine.Peer{Host: t.Host, Port: t.Port, CalledAET: t.CalledAET, CallingAET: t.CallingAET, Timeout: p.Timeout, TLS: engineTLS(t)}
 }
 
 func statusText(st *int) string {
@@ -90,11 +153,110 @@ func statusText(st *int) string {
 
 func isSuccess(st *int) bool { return st != nil && *st == 0 }
 
-func (rn *Runner) step(ctx context.Context, p *plan.Plan, ps plan.Step, t *store.Target, st *sent, s *result.Step) {
+// v02 reports whether a step type uses the v0.2 evidence model.
+func v02(typ string) bool {
+	switch typ {
+	case plan.Associate, plan.TLSReject, plan.Qido, plan.Wado, plan.Stow:
+		return true
+	}
+	return false
+}
+
+// refuse fails a step before any connection: v0.1 step types with a
+// message, v0.2 step types with evidence holding one problem and no
+// exchange (evidence-model.md §4).
+func refuse(s *result.Step, typ string, t *store.Target, kind, msg string) {
+	if !v02(typ) {
+		s.Failf(msg)
+		return
+	}
+	info := result.TargetInfo{}
+	if t != nil {
+		info = t.Info()
+	}
+	ev := result.NewEvidence(info)
+	ev.Problemf(kind, "%s", msg)
+	s.ApplyEvidence(ev)
+}
+
+// preflight runs the checks every network step passes before it may
+// connect: production guard, secret and certificate files, and features
+// this build does not have. It returns false when the step was refused.
+func (rn *Runner) preflight(ps plan.Step, t *store.Target, s *result.Step, secrets *redact.Set) bool {
+	if t == nil {
+		refuse(s, ps.Type, t, result.ProblemConfig, "no target")
+		return false
+	}
+	// Production guard (DVT-SRS-028, DVT-SRS-134).
+	if plan.LabOnly(ps.Type) && t.Class != store.Lab {
+		refuse(s, ps.Type, t, result.ProblemGuard, fmt.Sprintf("refused: %s steps only run against targets of class lab; %s is %s", ps.Type, t.Name, t.Class))
+		return false
+	}
+	// Secret and certificate files (DVT-SRS-141).
+	if err := t.LoadSecrets(rn.SecretsDir, secrets); err != nil {
+		refuse(s, ps.Type, t, result.ProblemConfig, "configuration error, nothing was sent: "+err.Error())
+		return false
+	}
+	// DVT-SRS-112: no bearer token in clear text off the host (second line
+	// after the target schema).
+	if t.Proto() == store.DICOMweb {
+		if err := checkWebPreflight(t); err != nil {
+			refuse(s, ps.Type, t, result.ProblemConfig, "configuration error: "+err.Error())
+			return false
+		}
+	}
+	// DVT-SRS-108: a TLS move needs the Storage SCP's own certificate; it
+	// never falls back to clear text.
+	if ps.Type == plan.Move && t.TLS != nil {
+		if err := rn.checkSCPTLS(secrets); err != nil {
+			refuse(s, ps.Type, t, result.ProblemConfig, "configuration error, nothing was sent: "+err.Error())
+			return false
+		}
+	}
+	return true
+}
+
+// checkSCPTLS makes sure the Storage SCP's certificate and key are set and
+// form a usable pair, and keeps the key out of every artefact
+// (DVT-SRS-108, DVT-SRS-152).
+func (rn *Runner) checkSCPTLS(secrets *redact.Set) error {
+	if rn.SCP.TLSCert == "" || rn.SCP.TLSKey == "" {
+		return errors.New("the built-in Storage SCP has no TLS certificate (settings scp_tls_cert and scp_tls_key); a TLS move does not fall back to clear text")
+	}
+	cert, err := os.ReadFile(rn.SCP.TLSCert) // #nosec G304 -- path from LibreDVT's own configuration
+	if err != nil {
+		return errors.New("scp_tls_cert: file not readable")
+	}
+	key, err := os.ReadFile(rn.SCP.TLSKey) // #nosec G304 -- path from LibreDVT's own configuration
+	if err != nil {
+		return errors.New("scp_tls_key: file not readable")
+	}
+	secrets.AddPEM(key)
+	if _, err := tls.X509KeyPair(cert, key); err != nil {
+		return errors.New("scp_tls_cert, scp_tls_key: the certificate and private key do not form a usable pair")
+	}
+	return nil
+}
+
+// scpConnections records every TLS connection the built-in Storage SCP saw
+// during a TLS move (DVT-SRS-108).
+func scpConnections(s *result.Step, t *store.Target, conns []engine.SCPConnection) {
+	if t == nil || t.TLS == nil {
+		return
+	}
+	for _, c := range conns {
+		if c.Outcome == "completed" && c.TLS != nil {
+			s.Messages = append(s.Messages, fmt.Sprintf("Storage SCP: TLS connection from %s accepted (%s %s, client certificate %q, issuer %q)",
+				c.Peer, c.TLS.Version, c.TLS.Cipher, c.TLS.ClientSubject, c.TLS.ClientIssuer))
+			continue
+		}
+		s.Messages = append(s.Messages, fmt.Sprintf("Storage SCP: TLS connection from %s refused: %s", c.Peer, c.Error))
+	}
+}
+
+func (rn *Runner) step(ctx context.Context, p *plan.Plan, ps plan.Step, t *store.Target, st *sent, s *result.Step, secrets *redact.Set) {
 	s.Status = result.StepPassed // each branch must fail it explicitly
-	// Production guard (DVT-SRS-028).
-	if (ps.Type == plan.Store || ps.Type == plan.Move) && t.Class != store.Lab {
-		s.Failf(fmt.Sprintf("refused: %s steps only run against targets of class lab; %s is %s", ps.Type, t.Name, t.Class))
+	if plan.StepProtocol(ps.Type) != plan.ProtocolNone && !rn.preflight(ps, t, s, secrets) {
 		return
 	}
 	switch ps.Type {
@@ -125,6 +287,7 @@ func (rn *Runner) step(ctx context.Context, p *plan.Plan, ps plan.Step, t *store
 		switch {
 		case err != nil:
 			s.Failf("engine error: " + err.Error())
+		case !v01TLS(s, t, res.TLS, res.TLSError):
 		case !res.Associated:
 			s.Failf("association not established: " + res.Error)
 		case !isSuccess(res.Status):
@@ -146,6 +309,7 @@ func (rn *Runner) step(ctx context.Context, p *plan.Plan, ps plan.Step, t *store
 		switch {
 		case err != nil:
 			s.Failf("engine error: " + err.Error())
+		case !v01TLS(s, t, res.TLS, res.TLSError):
 		case res.Associated:
 			s.Failf(fmt.Sprintf("association with calling AE %q, called AE %q was accepted; expected a rejection", pe.CallingAET, pe.CalledAET))
 		case !res.Rejected:
@@ -164,6 +328,9 @@ func (rn *Runner) step(ctx context.Context, p *plan.Plan, ps plan.Step, t *store
 		s.Details = rawJSON(raw)
 		if err != nil {
 			s.Failf("engine error: " + err.Error())
+			return
+		}
+		if !v01TLS(s, t, res.TLS, res.TLSError) {
 			return
 		}
 		if !res.Associated {
@@ -188,6 +355,7 @@ func (rn *Runner) step(ctx context.Context, p *plan.Plan, ps plan.Step, t *store
 			ok++
 			st.files = append(st.files, f.File)
 			st.instances[f.StudyInstanceUID] = appendUnique(st.instances[f.StudyInstanceUID], f.SOPInstanceUID)
+			st.add(sentInstance{File: f.File, Study: f.StudyInstanceUID, Series: f.SeriesInstanceUID, SOP: f.SOPInstanceUID})
 		}
 		s.Messages = append(s.Messages, fmt.Sprintf("%d of %d files stored with status 0x0000", ok, len(files)))
 
@@ -204,6 +372,9 @@ func (rn *Runner) step(ctx context.Context, p *plan.Plan, ps plan.Step, t *store
 		s.Details = rawJSON(raw)
 		if err != nil {
 			s.Failf("engine error: " + err.Error())
+			return
+		}
+		if !v01TLS(s, t, res.TLS, res.TLSError) {
 			return
 		}
 		if !res.Associated {
@@ -230,6 +401,28 @@ func (rn *Runner) step(ctx context.Context, p *plan.Plan, ps plan.Step, t *store
 
 	case plan.Move:
 		rn.move(ctx, p, ps, t, st, s)
+
+	case plan.Associate:
+		rn.associate(ctx, p, ps, t, s)
+
+	case plan.TLSReject:
+		if t.Proto() == store.DICOMweb {
+			rn.tlsRejectWeb(ctx, p, ps, t, s)
+		} else {
+			rn.tlsReject(ctx, p, ps, t, s)
+		}
+
+	case plan.Qido:
+		rn.qido(ctx, p, ps, t, st, s)
+
+	case plan.Wado:
+		rn.wado(ctx, p, ps, t, st, s)
+
+	case plan.Stow:
+		rn.stow(ctx, p, ps, t, st, s)
+
+	default: // unreachable: plan.Parse rejects unknown types; fail safe anyway
+		s.Failf("engine error: step type " + ps.Type + " is not supported")
 	}
 }
 
@@ -293,6 +486,10 @@ func (rn *Runner) move(ctx context.Context, p *plan.Plan, ps plan.Step, t *store
 		s.Failf("engine error: " + err.Error())
 		return
 	}
+	if !v01TLS(s, t, res.TLS, res.TLSError) {
+		return
+	}
+	scpConnections(s, t, res.SCPConnections)
 	if !res.Associated {
 		s.Failf("association not established: " + res.Error)
 		return

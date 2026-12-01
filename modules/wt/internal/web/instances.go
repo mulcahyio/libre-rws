@@ -9,6 +9,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/mulcahyio/libre-rws/modules/wt/internal/accounts"
 	"github.com/mulcahyio/libre-rws/modules/wt/internal/dcmclient"
 	"github.com/mulcahyio/libre-rws/modules/wt/internal/fleet"
 )
@@ -52,6 +53,9 @@ func (s *Server) renderI(w http.ResponseWriter, r *http.Request, code int, page 
 	}
 	data["I"] = ic.snap
 	data["Base"] = ic.base()
+	if rc != nil {
+		data["Tabs"] = functionViews(ic.snap, rc.user.Role)
+	}
 	if _, ok := data["Back"]; !ok {
 		data["Back"] = ic.base() + "/"
 	}
@@ -135,12 +139,22 @@ func stored(c dcmclient.Counters) (ok, other uint64) {
 type function struct {
 	Feature string // name in LibreDCM's discovery answer
 	Label   string
-	Path    string // under /i/{inst}/
+	Path    string        // under /i/{inst}/
+	Min     accounts.Role // lowest role that may open it (as in the role table)
 }
 
 var functions = []function{
-	{"status", "Status", "status"},
-	{"conflicts", "Study Exceptions", "exceptions"},
+	{"status", "Status", "status", accounts.Viewer},
+	{"conflicts", "Study Exceptions", "exceptions", accounts.Viewer},
+	{"config", "Configuration", "config", accounts.Operator},
+	{"remote-aes", "Destinations", "remote-aes", accounts.Operator},
+	{"allow-list", "Allow-list", "allow-list", accounts.Operator},
+	{"echo", "C-ECHO test", "echo", accounts.Operator},
+	{"license", "Licence", "license", accounts.Viewer},
+	{"backup", "Backup", "backups", accounts.Operator},
+	{"studies", "Studies", "studies", accounts.Operator},
+	{"logs", "Logs", "logs", accounts.Operator},
+	{"audit", "LibreDCM audit", "audit", accounts.Admin},
 }
 
 type functionView struct {
@@ -148,9 +162,14 @@ type functionView struct {
 	Available bool
 }
 
-func functionViews(s fleet.Snapshot) []functionView {
+// functionViews lists the functions the role may use: a page shows no
+// control the user's role cannot use (WT-SRS-034).
+func functionViews(s fleet.Snapshot, role accounts.Role) []functionView {
 	out := make([]functionView, 0, len(functions))
 	for _, f := range functions {
+		if rank(role) < rank(f.Min) {
+			continue
+		}
 		out = append(out, functionView{f, s.Supports(f.Feature)})
 	}
 	return out
@@ -233,7 +252,7 @@ func (s *Server) legacyPath(w http.ResponseWriter, r *http.Request, _ *reqCtx) {
 // ---------------------------------------------------------------- dashboard, status
 
 func (s *Server) dashboard(w http.ResponseWriter, r *http.Request, rc *reqCtx, ic *instCtx) {
-	data := map[string]any{"Functions": functionViews(ic.snap), "Back": "/"}
+	data := map[string]any{"Functions": functionViews(ic.snap, rc.user.Role), "Back": "/"}
 	if st := ic.snap.Status; st != nil {
 		data["Stored"], data["NotStored"] = stored(st.Counters)
 	}
@@ -342,6 +361,10 @@ func (s *Server) exceptions(w http.ResponseWriter, r *http.Request, rc *reqCtx, 
 	if err != nil {
 		data["Error"] = err.Error()
 	}
+	// The list shows patient data: no record, no page (WT-SRS-033).
+	if !s.viewed(w, r, rc, ic, "exceptions.view", state) {
+		return
+	}
 	data["Conflicts"] = list
 	s.renderI(w, r, http.StatusOK, "exceptions", rc, ic, data)
 }
@@ -360,6 +383,9 @@ func (s *Server) exception(w http.ResponseWriter, r *http.Request, rc *reqCtx, i
 	actions := []string{"reject"}
 	if d.Conflict.Kind == "patient_id" {
 		actions = []string{"correct_incoming", "correct_existing", "reject"}
+	}
+	if !s.viewed(w, r, rc, ic, "exception.view", d.Conflict.ID) {
+		return
 	}
 	allowed, why := ic.snap.ActionsAllowed()
 	s.renderI(w, r, http.StatusOK, "exception", rc, ic, map[string]any{"D": d, "C": d.Conflict, "Actions": actions,
