@@ -1,0 +1,901 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.dvt
+#1 transferring dockerfile: 4.33kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.1s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/golang:1.26.10-bookworm@sha256:5de7c99eb78ca5e515a4c340235d0955ec5964a5071c492c15503d7c267da473
+#4 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#5 DONE 0.1s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 96B done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 DONE 0.0s
+
+#8 [engines 1/8] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#8 resolve docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.0s done
+#8 CACHED
+
+#9 [build 1/8] FROM docker.io/library/golang:1.26.10-bookworm@sha256:5de7c99eb78ca5e515a4c340235d0955ec5964a5071c492c15503d7c267da473
+#9 resolve docker.io/library/golang:1.26.10-bookworm@sha256:5de7c99eb78ca5e515a4c340235d0955ec5964a5071c492c15503d7c267da473 0.0s done
+#9 DONE 0.0s
+
+#10 [build 2/8] WORKDIR /src
+#10 CACHED
+
+#7 [internal] load build context
+#7 transferring context: 52.32kB 0.0s done
+#7 DONE 0.0s
+
+#11 [build 3/8] COPY go.mod go.sum ./
+#11 DONE 0.1s
+
+#12 [engines 2/8] RUN apt-get update  && apt-get install -y --no-install-recommends --only-upgrade       libpam0g=1.5.2-6+deb12u3 libpam-modules=1.5.2-6+deb12u3       libpam-modules-bin=1.5.2-6+deb12u3 libpam-runtime=1.5.2-6+deb12u3       libzstd1=1.5.4+dfsg2-5+deb12u1 zlib1g=1:1.2.13.dfsg-1+deb12u1  && rm -rf /var/lib/apt/lists/*
+#12 ...
+
+#13 [build 4/8] COPY third_party/ third_party/
+#13 DONE 0.1s
+
+#12 [engines 2/8] RUN apt-get update  && apt-get install -y --no-install-recommends --only-upgrade       libpam0g=1.5.2-6+deb12u3 libpam-modules=1.5.2-6+deb12u3       libpam-modules-bin=1.5.2-6+deb12u3 libpam-runtime=1.5.2-6+deb12u3       libzstd1=1.5.4+dfsg2-5+deb12u1 zlib1g=1:1.2.13.dfsg-1+deb12u1  && rm -rf /var/lib/apt/lists/*
+#12 0.209 Get:1 http://deb.debian.org/debian bookworm InRelease [151 kB]
+#12 0.291 Get:2 http://deb.debian.org/debian bookworm-updates InRelease [55.4 kB]
+#12 0.317 Get:3 http://deb.debian.org/debian-security bookworm-security InRelease [34.8 kB]
+#12 0.345 Get:4 http://deb.debian.org/debian bookworm/main amd64 Packages [8790 kB]
+#12 0.556 Get:5 http://deb.debian.org/debian bookworm-updates/main amd64 Packages [6924 B]
+#12 0.558 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 Packages [386 kB]
+#12 1.002 Fetched 9424 kB in 1s (11.2 MB/s)
+#12 1.002 Reading package lists...
+#12 1.213 Reading package lists...
+#12 1.424 Building dependency tree...
+#12 1.464 Reading state information...
+#12 1.520 Suggested packages:
+#12 1.520   libpam-doc
+#12 1.531 The following packages will be upgraded:
+#12 1.532   libpam-modules libpam-modules-bin libpam-runtime libpam0g libzstd1 zlib1g
+#12 1.567 6 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+#12 1.567 Need to get 1000 kB of archives.
+#12 1.567 After this operation, 5120 B of additional disk space will be used.
+#12 1.567 Get:1 http://deb.debian.org/debian-security bookworm-security/main amd64 libpam0g amd64 1.5.2-6+deb12u3 [92.4 kB]
+#12 1.608 Get:2 http://deb.debian.org/debian-security bookworm-security/main amd64 libpam-modules-bin amd64 1.5.2-6+deb12u3 [76.0 kB]
+#12 1.612 Get:3 http://deb.debian.org/debian-security bookworm-security/main amd64 libpam-modules amd64 1.5.2-6+deb12u3 [293 kB]
+#12 1.629 Get:4 http://deb.debian.org/debian-security bookworm-security/main amd64 libpam-runtime all 1.5.2-6+deb12u3 [161 kB]
+#12 1.637 Get:5 http://deb.debian.org/debian-security bookworm-security/main amd64 libzstd1 amd64 1.5.4+dfsg2-5+deb12u1 [290 kB]
+#12 1.644 Get:6 http://deb.debian.org/debian-security bookworm-security/main amd64 zlib1g amd64 1:1.2.13.dfsg-1+deb12u1 [86.9 kB]
+#12 1.698 debconf: delaying package configuration, since apt-utils is not installed
+#12 1.710 Fetched 1000 kB in 0s (9017 kB/s)
+#12 1.730 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6701 files and directories currently installed.)
+#12 1.732 Preparing to unpack .../libpam0g_1.5.2-6+deb12u3_amd64.deb ...
+#12 1.767 Unpacking libpam0g:amd64 (1.5.2-6+deb12u3) over (1.5.2-6+deb12u2) ...
+#12 1.801 Setting up libpam0g:amd64 (1.5.2-6+deb12u3) ...
+#12 1.842 debconf: unable to initialize frontend: Dialog
+#12 1.842 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#12 1.842 debconf: falling back to frontend: Readline
+#12 1.842 debconf: unable to initialize frontend: Readline
+#12 1.842 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#12 1.842 debconf: falling back to frontend: Teletype
+#12 1.869 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6701 files and directories currently installed.)
+#12 1.872 Preparing to unpack .../libpam-modules-bin_1.5.2-6+deb12u3_amd64.deb ...
+#12 1.879 Unpacking libpam-modules-bin (1.5.2-6+deb12u3) over (1.5.2-6+deb12u2) ...
+#12 1.906 Setting up libpam-modules-bin (1.5.2-6+deb12u3) ...
+#12 1.933 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6701 files and directories currently installed.)
+#12 1.936 Preparing to unpack .../libpam-modules_1.5.2-6+deb12u3_amd64.deb ...
+#12 1.978 debconf: unable to initialize frontend: Dialog
+#12 1.978 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#12 1.978 debconf: falling back to frontend: Readline
+#12 1.978 debconf: unable to initialize frontend: Readline
+#12 1.978 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#12 1.978 debconf: falling back to frontend: Teletype
+#12 1.989 Unpacking libpam-modules:amd64 (1.5.2-6+deb12u3) over (1.5.2-6+deb12u2) ...
+#12 2.035 Setting up libpam-modules:amd64 (1.5.2-6+deb12u3) ...
+#12 2.053 Installing new version of config file /etc/security/namespace.init ...
+#12 2.097 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6701 files and directories currently installed.)
+#12 2.099 Preparing to unpack .../libpam-runtime_1.5.2-6+deb12u3_all.deb ...
+#12 2.107 Unpacking libpam-runtime (1.5.2-6+deb12u3) over (1.5.2-6+deb12u2) ...
+#12 2.137 Setting up libpam-runtime (1.5.2-6+deb12u3) ...
+#12 2.183 debconf: unable to initialize frontend: Dialog
+#12 2.183 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#12 2.183 debconf: falling back to frontend: Readline
+#12 2.183 debconf: unable to initialize frontend: Readline
+#12 2.183 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC contains: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.36.0 /usr/local/share/perl/5.36.0 /usr/lib/x86_64-linux-gnu/perl5/5.36 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.36 /usr/share/perl/5.36 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 7.)
+#12 2.183 debconf: falling back to frontend: Teletype
+#12 2.237 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6701 files and directories currently installed.)
+#12 2.239 Preparing to unpack .../libzstd1_1.5.4+dfsg2-5+deb12u1_amd64.deb ...
+#12 2.248 Unpacking libzstd1:amd64 (1.5.4+dfsg2-5+deb12u1) over (1.5.4+dfsg2-5) ...
+#12 2.285 Setting up libzstd1:amd64 (1.5.4+dfsg2-5+deb12u1) ...
+#12 2.308 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6701 files and directories currently installed.)
+#12 2.310 Preparing to unpack .../zlib1g_1%3a1.2.13.dfsg-1+deb12u1_amd64.deb ...
+#12 2.318 Unpacking zlib1g:amd64 (1:1.2.13.dfsg-1+deb12u1) over (1:1.2.13.dfsg-1) ...
+#12 2.343 Setting up zlib1g:amd64 (1:1.2.13.dfsg-1+deb12u1) ...
+#12 2.359 Processing triggers for libc-bin (2.36-9+deb12u14) ...
+#12 DONE 2.4s
+
+#14 [engines 3/8] COPY modules/dvt/worker/requirements.txt /opt/libredvt/worker/requirements.txt
+#14 DONE 0.1s
+
+#15 [build 5/8] RUN go mod download
+#15 ...
+
+#16 [engines 4/8] RUN pip install --no-deps -r /opt/libredvt/worker/requirements.txt && pip check
+#16 0.839 Collecting dicom3tools==20260927 (from -r /opt/libredvt/worker/requirements.txt (line 4))
+#16 0.934   Downloading dicom3tools-20260927-py3-none-manylinux_2_17_x86_64.whl.metadata (18 kB)
+#16 0.978 Collecting dicom-validator==0.9.0 (from -r /opt/libredvt/worker/requirements.txt (line 5))
+#16 1.004   Downloading dicom_validator-0.9.0-py3-none-any.whl.metadata (13 kB)
+#16 1.034 Collecting pydicom==3.0.2 (from -r /opt/libredvt/worker/requirements.txt (line 6))
+#16 1.056   Downloading pydicom-3.0.2-py3-none-any.whl.metadata (9.4 kB)
+#16 1.097 Collecting pynetdicom==3.0.4 (from -r /opt/libredvt/worker/requirements.txt (line 7))
+#16 1.120   Downloading pynetdicom-3.0.4-py3-none-any.whl.metadata (24 kB)
+#16 1.297 Collecting lxml==6.1.3 (from -r /opt/libredvt/worker/requirements.txt (line 9))
+#16 1.317   Downloading lxml-6.1.3-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (3.3 kB)
+#16 1.346 Collecting pyparsing==3.3.3 (from -r /opt/libredvt/worker/requirements.txt (line 10))
+#16 1.367   Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+#16 1.411 Downloading dicom3tools-20260927-py3-none-manylinux_2_17_x86_64.whl (35.6 MB)
+#16 2.129    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.6/35.6 MB 52.6 MB/s eta 0:00:00
+#16 2.151 Downloading dicom_validator-0.9.0-py3-none-any.whl (90 kB)
+#16 2.169 Downloading pydicom-3.0.2-py3-none-any.whl (2.4 MB)
+#16 2.190    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.4/2.4 MB 117.2 MB/s eta 0:00:00
+#16 2.213 Downloading pynetdicom-3.0.4-py3-none-any.whl (1.7 MB)
+#16 2.227    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 130.6 MB/s eta 0:00:00
+#16 2.245 Downloading lxml-6.1.3-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.2 MB)
+#16 2.289    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.2/5.2 MB 121.0 MB/s eta 0:00:00
+#16 2.311 Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+#16 2.337 Installing collected packages: pyparsing, pynetdicom, pydicom, lxml, dicom3tools, dicom-validator
+#16 3.464 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#16 3.464 Successfully installed dicom-validator-0.9.0 dicom3tools-20260927 lxml-6.1.3 pydicom-3.0.2 pynetdicom-3.0.4 pyparsing-3.3.3
+#16 3.939 No broken requirements found.
+#16 DONE 4.1s
+
+#15 [build 5/8] RUN go mod download
+#15 ...
+
+#17 [engines 5/8] COPY modules/dvt/worker/build_assets.py /opt/libredvt/worker/build_assets.py
+#17 DONE 0.1s
+
+#18 [engines 6/8] RUN python /opt/libredvt/worker/build_assets.py /opt/libredvt "2026d"
+#18 0.399 Getting DICOM editions...
+#18 0.816 Downloading DICOM spec 2026d PS3.3...
+#18 1.496 Downloading DICOM spec 2026d PS3.4...
+#18 1.880 Downloading DICOM spec 2026d PS3.6...
+#18 2.620 Creating JSON excerpts from docbook files - this may take a while...
+#18 ...
+
+#15 [build 5/8] RUN go mod download
+#15 DONE 10.9s
+
+#19 [build 6/8] COPY platform/ platform/
+#19 DONE 0.1s
+
+#18 [engines 6/8] RUN python /opt/libredvt/worker/build_assets.py /opt/libredvt "2026d"
+#18 ...
+
+#20 [build 7/8] COPY modules/ modules/
+#20 DONE 0.1s
+
+#21 [build 8/8] RUN go build -ldflags "-s -w -X main.version=dev" -o /out/libredvt ./modules/dvt/cmd/libredvt
+#21 DONE 3.9s
+
+#18 [engines 6/8] RUN python /opt/libredvt/worker/build_assets.py /opt/libredvt "2026d"
+#18 23.60 Parsing docbooks took 21.0 seconds.
+#18 23.66 Writing json files took 0.1 seconds.
+#18 23.66 Done!
+#18 23.66 Using DICOM edition 2026d
+#18 23.67 standard 2026d -> /opt/libredvt/standard/2026d/json
+#18 23.67 fixtures: ['ct_explicit_le.dcm', 'ct_j2k.dcm', 'mr_jpeg_ls.dcm', 'mr_rle.dcm', 'sc_jpeg_baseline.dcm', 'sc_jpeg_lossless.dcm']
+#18 DONE 24.0s
+
+#22 [engines 7/8] COPY modules/dvt/worker/libredvt_worker.py /opt/libredvt/worker/libredvt_worker.py
+#22 DONE 0.1s
+
+#23 [engines 8/8] COPY modules/dvt/plans/ /opt/libredvt/plans/
+#23 DONE 0.1s
+
+#24 [test 1/9] COPY --from=build /usr/local/go /usr/local/go
+#24 DONE 0.6s
+
+#25 [test 2/9] COPY --from=build /go/pkg/mod /go/pkg/mod
+#25 DONE 0.6s
+
+#26 [test 3/9] WORKDIR /src
+#26 DONE 0.2s
+
+#27 [test 4/9] COPY go.mod go.sum ./
+#27 DONE 0.1s
+
+#28 [test 5/9] COPY third_party/ third_party/
+#28 DONE 0.1s
+
+#29 [test 6/9] COPY platform/ platform/
+#29 DONE 0.1s
+
+#30 [test 7/9] COPY modules/ modules/
+#30 DONE 0.1s
+
+#31 [test 8/9] COPY deploy/ deploy/
+#31 DONE 0.1s
+
+#32 [test 9/9] RUN go test -count=1 -v -tags engines ./modules/dvt/...
+#32 9.589 === RUN   TestNoLibreDCMDICOMLibraries
+#32 9.589 --- PASS: TestNoLibreDCMDICOMLibraries (0.00s)
+#32 9.589 === RUN   TestNoTLSVerificationBypass
+#32 9.589 --- PASS: TestNoTLSVerificationBypass (0.01s)
+#32 9.589 === RUN   TestFakePeerOnlyImportedByTests
+#32 9.589 --- PASS: TestFakePeerOnlyImportedByTests (0.00s)
+#32 9.589 === RUN   TestComposePublishesOnLocalhostByDefault
+#32 9.589 --- PASS: TestComposePublishesOnLocalhostByDefault (0.00s)
+#32 9.589 === RUN   TestImageIsPinnedNonRootAndOffline
+#32 9.589 --- PASS: TestImageIsPinnedNonRootAndOffline (0.00s)
+#32 9.589 === RUN   TestRunCommandExitStatusAndOutputs
+#32 9.589 passed   v                        validate  1 files: 0 errors, 0 warnings, 0 engine errors; verdict pass
+#32 9.589 verdict: pass (good)
+#32 9.589 failed   v                        validate  2 files: 1 errors, 0 warnings, 0 engine errors; verdict fail
+#32 9.589 verdict: fail (bad)
+#32 9.589 plan rejected: plan: yaml: unmarshal errors:
+#32 9.589   line 3: field filez not found in type plan.Step
+#32 9.589 not run  e                        echo      not run: target "nowhere" is not registered
+#32 9.589 run error: target "nowhere" is not registered
+#32 9.589 verdict: fail (n)
+#32 9.589 --- PASS: TestRunCommandExitStatusAndOutputs (0.01s)
+#32 9.589 === RUN   TestValidateCommandDirectories
+#32 9.589 pass               /tmp/TestValidateCommandDirectories3189698079/001/fx/good.dcm
+#32 9.589 verdict: pass (1 files, 0 errors, 0 warnings, 0 engine errors)
+#32 9.589 fail               /tmp/TestValidateCommandDirectories3189698079/001/fx/bad.dcm
+#32 9.589     error   dciodvfy        Modality(0008,0060) Missing attribute for Type 1
+#32 9.589 pass               /tmp/TestValidateCommandDirectories3189698079/001/fx/good.dcm
+#32 9.589 verdict: fail (2 files, 1 errors, 0 warnings, 0 engine errors)
+#32 9.589 --- PASS: TestValidateCommandDirectories (0.00s)
+#32 9.589 === RUN   TestRunWithTargetFileKeepsSecretsOutOfArtefacts
+#32 9.589 target: web (dicomweb https://pacs.lab.example/dicom-web, auth bearer, class lab)
+#32 9.589 failed   v                        validate  1 files: 1 errors, 0 warnings, 0 engine errors; verdict fail; engine error: 2 secret value(s) found in the output and replaced by [REDACTED]; the run fails (DVT-SRS-152)
+#32 9.589 failed   q                        qido      engine error: engine error: worker qido: unparseable output: EOF
+#32 9.589 verdict: fail (web)
+#32 9.589 target: web (h:104, called AE A, calling AE LIBREDVT, class lab)
+#32 9.589 not run  v                        validate  not run: plan rejected for this target: step 2 (q): a qido step needs a dicomweb target; web is dimse
+#32 9.589 not run  q                        qido      not run: plan rejected for this target: step 2 (q): a qido step needs a dicomweb target; web is dimse
+#32 9.589 run error: plan rejected for this target: step 2 (q): a qido step needs a dicomweb target; web is dimse
+#32 9.589 verdict: fail (web)
+#32 9.589 targets rejected: target file: yaml: unmarshal errors:
+#32 9.589   line 2: field token not found in type store.Auth
+#32 9.589 --- PASS: TestRunWithTargetFileKeepsSecretsOutOfArtefacts (0.01s)
+#32 9.589 === RUN   TestRealCLIAndWebGiveTheSameResult
+#32 9.589 === RUN   TestRealCLIAndWebGiveTheSameResult/dimse-tls
+#32 9.589 target: pacs (127.0.0.1:39019, called AE FAKEPEER, calling AE LIBREDVT, TLS 1.2+, class lab)
+#32 9.589 passed   negotiate                associate 9 assertion(s) checked; verdict pass; TLS: TLSv1.3 TLS_AES_128_GCM_SHA256, certificate verified; peer subject "O=LibreDVT test PKI,CN=peer", issuer "O=LibreDVT test PKI,CN=test-root-ca", SAN DNS [], SAN IP [127.0.0.1], valid 2026-12-01T14:19:57.000Z to 2026-12-02T15:19:57.000Z, SHA-256 5ad177ca9342a5953807156e55e02f7373fbfa6ff071602aad287c193e3cc917; client certificate offered: false; association accepted; max PDU 16384, Implementation Class UID "1.3.6.1.4.1.67686.9.3.146.9", Version Name "PARITY_PEER"
+#32 9.589 passed   plaintext-refused        tls_reject 1 assertion(s) checked; verdict pass
+#32 9.589 passed   tls11-refused            tls_reject 1 assertion(s) checked; verdict pass
+#32 9.589 identity: TLS TLSv1.3, cipher TLS_AES_128_GCM_SHA256
+#32 9.589 identity: certificate "O=LibreDVT test PKI,CN=peer" issued by "O=LibreDVT test PKI,CN=test-root-ca", valid until 2026-12-02T15:19:57.000Z (valid at the start of the run, 0 day(s) left), SHA-256 5ad177ca9342a5953807156e55e02f7373fbfa6ff071602aad287c193e3cc917, verified
+#32 9.589 identity: Implementation Class UID 1.3.6.1.4.1.67686.9.3.146.9, Version Name PARITY_PEER
+#32 9.589 verdict: pass (parity dimse)
+#32 9.589 2026/12/01 15:19:58 INFO login ip=127.0.0.1
+#32 9.589 2026/12/01 15:19:58 INFO target saved name=pacs protocol=dimse class=lab tls=true
+#32 9.589 2026/12/01 15:19:59 INFO run finished id=20261201-151958-8579c5be plan="parity dimse" verdict=pass
+#32 9.589     parity_engines_test.go:103: parity: 3 steps, 11 assertions, verdict pass, identical from CLI and web UI
+#32 9.589 === RUN   TestRealCLIAndWebGiveTheSameResult/dicomweb-tls-bearer
+#32 9.589 target: web (dicomweb https://127.0.0.1:42695/dicom-web, auth bearer, class lab)
+#32 9.589 2026/12/01 15:19:59 http: TLS handshake error from 127.0.0.1:35388: client sent an HTTP request to an HTTPS server
+#32 9.589 passed   plaintext-refused        tls_reject 1 assertion(s) checked; verdict pass
+#32 9.589 passed   qido-patient             qido      7 assertion(s) checked; verdict pass; 1 search request(s), 1 object(s) returned at level studies; TLS: TLSv1.3 TLS_AES_128_GCM_SHA256, certificate verified; peer subject "O=LibreDVT test PKI,CN=peer", issuer "O=LibreDVT test PKI,CN=test-root-ca", SAN DNS [], SAN IP [127.0.0.1], valid 2026-12-01T14:19:57.000Z to 2026-12-02T15:19:57.000Z, SHA-256 5ad177ca9342a5953807156e55e02f7373fbfa6ff071602aad287c193e3cc917; client certificate offered: false
+#32 9.589 passed   qido-instances           qido      5 assertion(s) checked; verdict pass; 1 search request(s), 1 object(s) returned at level instances; TLS: TLSv1.3 TLS_AES_128_GCM_SHA256, certificate verified; peer subject "O=LibreDVT test PKI,CN=peer", issuer "O=LibreDVT test PKI,CN=test-root-ca", SAN DNS [], SAN IP [127.0.0.1], valid 2026-12-01T14:19:57.000Z to 2026-12-02T15:19:57.000Z, SHA-256 5ad177ca9342a5953807156e55e02f7373fbfa6ff071602aad287c193e3cc917; client certificate offered: false
+#32 9.589 passed   qido-none                qido      1 assertion(s) checked; verdict pass; 1 search request(s), 0 object(s) returned at level studies; TLS: TLSv1.3 TLS_AES_128_GCM_SHA256, certificate verified; peer subject "O=LibreDVT test PKI,CN=peer", issuer "O=LibreDVT test PKI,CN=test-root-ca", SAN DNS [], SAN IP [127.0.0.1], valid 2026-12-01T14:19:57.000Z to 2026-12-02T15:19:57.000Z, SHA-256 5ad177ca9342a5953807156e55e02f7373fbfa6ff071602aad287c193e3cc917; client certificate offered: false
+#32 9.589 identity: TLS TLSv1.3, cipher TLS_AES_128_GCM_SHA256
+#32 9.589 identity: certificate "O=LibreDVT test PKI,CN=peer" issued by "O=LibreDVT test PKI,CN=test-root-ca", valid until 2026-12-02T15:19:57.000Z (valid at the start of the run, 0 day(s) left), SHA-256 5ad177ca9342a5953807156e55e02f7373fbfa6ff071602aad287c193e3cc917, verified
+#32 9.589 verdict: pass (parity dicomweb)
+#32 9.589 2026/12/01 15:20:00 INFO login ip=127.0.0.1
+#32 9.589 2026/12/01 15:20:00 INFO target saved name=web protocol=dicomweb class=lab tls=true
+#32 9.589 2026/12/01 15:20:01 http: TLS handshake error from 127.0.0.1:35422: client sent an HTTP request to an HTTPS server
+#32 9.589 2026/12/01 15:20:02 INFO run finished id=20261201-152000-1bc9a4d1 plan="parity dicomweb" verdict=pass
+#32 9.589     parity_engines_test.go:128: parity: 4 steps, 14 assertions, verdict pass, identical from CLI and web UI
+#32 9.589 --- PASS: TestRealCLIAndWebGiveTheSameResult (4.45s)
+#32 9.589     --- PASS: TestRealCLIAndWebGiveTheSameResult/dimse-tls (1.71s)
+#32 9.589     --- PASS: TestRealCLIAndWebGiveTheSameResult/dicomweb-tls-bearer (2.74s)
+#32 9.589 === RUN   TestCLIAndWebGiveTheSameResult
+#32 9.589 target: web (dicomweb https://pacs.lab.example/dicom-web, auth bearer, class lab)
+#32 9.589 passed   good                     validate  1 files: 0 errors, 0 warnings, 0 engine errors; verdict pass
+#32 9.589 failed   bad                      validate  1 files: 1 errors, 0 warnings, 0 engine errors; verdict fail
+#32 9.589 failed   q                        qido      engine error: engine error: worker qido: unparseable output: EOF
+#32 9.589 verdict: fail (parity)
+#32 9.589 2026/12/01 15:20:02 INFO login ip=127.0.0.1
+#32 9.589 2026/12/01 15:20:02 INFO target saved name=web protocol=dicomweb class=lab tls=true
+#32 9.589 2026/12/01 15:20:02 INFO run finished id=20261201-152002-73f9aa77 plan=parity verdict=fail
+#32 9.589     parity_test.go:199: parity: 3 steps, 0 assertions, verdict fail, identical from CLI and web UI
+#32 9.589 target: web (dicomweb https://pacs.lab.example/dicom-web, auth bearer, class lab)
+#32 9.589 passed   good                     validate  1 files: 0 errors, 0 warnings, 0 engine errors; verdict pass
+#32 9.589 failed   bad                      validate  1 files: 1 errors, 0 warnings, 0 engine errors; verdict fail
+#32 9.589 failed   q                        qido      engine error: engine error: worker qido: unparseable output: EOF
+#32 9.589 verdict: fail (parity)
+#32 9.589 2026/12/01 15:20:02 INFO login ip=127.0.0.1
+#32 9.589 2026/12/01 15:20:02 INFO target saved name=web protocol=dicomweb class=production tls=true
+#32 9.589 2026/12/01 15:20:02 INFO run finished id=20261201-152002-0155369e plan=parity verdict=fail
+#32 9.589 --- PASS: TestCLIAndWebGiveTheSameResult (0.03s)
+#32 9.589 PASS
+#32 9.589 ok  	github.com/mulcahyio/libre-rws/modules/dvt/cmd/libredvt	4.518s
+#32 69.38 === RUN   TestAssociateOutputSchemaFailsClosed
+#32 69.38 --- PASS: TestAssociateOutputSchemaFailsClosed (4.04s)
+#32 69.38 === RUN   TestAssociateTLSArgumentsArePathsOnly
+#32 69.38 --- PASS: TestAssociateTLSArgumentsArePathsOnly (0.00s)
+#32 69.38 === RUN   TestTLSProbeOutputSchemaAndNoCredentials
+#32 69.38 --- PASS: TestTLSProbeOutputSchemaAndNoCredentials (4.02s)
+#32 69.38 === RUN   TestQidoOutputSchemaFailsClosed
+#32 69.38 --- PASS: TestQidoOutputSchemaFailsClosed (0.02s)
+#32 69.38 === RUN   TestWadoOutputSchemaFailsClosed
+#32 69.38 --- PASS: TestWadoOutputSchemaFailsClosed (0.01s)
+#32 69.38 === RUN   TestStowOutputSchemaFailsClosed
+#32 69.38 --- PASS: TestStowOutputSchemaFailsClosed (0.01s)
+#32 69.38 === RUN   TestDICOMwebWorkerFailuresAreEngineErrors
+#32 69.38 --- PASS: TestDICOMwebWorkerFailuresAreEngineErrors (4.01s)
+#32 69.38 === RUN   TestTLSProbeWebSchema
+#32 69.38 --- PASS: TestTLSProbeWebSchema (0.01s)
+#32 69.38 === RUN   TestParseDciodvfyRealOutput
+#32 69.38 --- PASS: TestParseDciodvfyRealOutput (0.00s)
+#32 69.38 === RUN   TestParseDcentvfyRealOutput
+#32 69.38 --- PASS: TestParseDcentvfyRealOutput (0.00s)
+#32 69.38 === RUN   TestDicom3toolsUntrustworthyOutputIsEngineError
+#32 69.38 --- PASS: TestDicom3toolsUntrustworthyOutputIsEngineError (0.00s)
+#32 69.38 === RUN   TestValidateNonDICOMNotPassedToIODValidators
+#32 69.38 --- PASS: TestValidateNonDICOMNotPassedToIODValidators (0.00s)
+#32 69.38 === RUN   TestValidateEngineFailuresNeverPass
+#32 69.38 === RUN   TestValidateEngineFailuresNeverPass/dciodvfy_missing
+#32 69.38 === RUN   TestValidateEngineFailuresNeverPass/dciodvfy_crashes
+#32 69.38 === RUN   TestValidateEngineFailuresNeverPass/dciodvfy_hangs
+#32 69.38 === RUN   TestValidateEngineFailuresNeverPass/dciodvfy_garbage
+#32 69.38 === RUN   TestValidateEngineFailuresNeverPass/worker_crashes
+#32 69.38 === RUN   TestValidateEngineFailuresNeverPass/worker_garbage
+#32 69.38 === RUN   TestValidateEngineFailuresNeverPass/worker_hangs
+#32 69.38 === RUN   TestValidateEngineFailuresNeverPass/worker_drops_results
+#32 69.38 --- PASS: TestValidateEngineFailuresNeverPass (20.19s)
+#32 69.38     --- PASS: TestValidateEngineFailuresNeverPass/dciodvfy_missing (0.00s)
+#32 69.38     --- PASS: TestValidateEngineFailuresNeverPass/dciodvfy_crashes (0.16s)
+#32 69.38     --- PASS: TestValidateEngineFailuresNeverPass/dciodvfy_hangs (10.01s)
+#32 69.38     --- PASS: TestValidateEngineFailuresNeverPass/dciodvfy_garbage (0.00s)
+#32 69.38     --- PASS: TestValidateEngineFailuresNeverPass/worker_crashes (0.00s)
+#32 69.38     --- PASS: TestValidateEngineFailuresNeverPass/worker_garbage (0.00s)
+#32 69.38     --- PASS: TestValidateEngineFailuresNeverPass/worker_hangs (10.01s)
+#32 69.38     --- PASS: TestValidateEngineFailuresNeverPass/worker_drops_results (0.00s)
+#32 69.38 === RUN   TestVersionsReported
+#32 69.38 --- PASS: TestVersionsReported (0.00s)
+#32 69.38 === RUN   TestPeerTimeoutPassedAndBounded
+#32 69.38 --- PASS: TestPeerTimeoutPassedAndBounded (18.51s)
+#32 69.38 === RUN   TestWorkerSendsLibreDVTIdentification
+#32 69.38 --- PASS: TestWorkerSendsLibreDVTIdentification (2.34s)
+#32 69.38 === RUN   TestImplementationIdentification
+#32 69.38 --- PASS: TestImplementationIdentification (0.00s)
+#32 69.38 === RUN   TestEnginePositiveControlsPerFile
+#32 69.38 --- PASS: TestEnginePositiveControlsPerFile (8.81s)
+#32 69.38 === RUN   TestEnginePositiveControlConsistency
+#32 69.38 --- PASS: TestEnginePositiveControlConsistency (1.84s)
+#32 69.38 === RUN   TestEngineVersionsAndBuiltInStandard
+#32 69.38 --- PASS: TestEngineVersionsAndBuiltInStandard (0.47s)
+#32 69.38 === RUN   TestWorkerNeverGetsSecretsOnArgvOrEnv
+#32 69.38 === RUN   TestWorkerNeverGetsSecretsOnArgvOrEnv/raw_argument
+#32 69.38 === RUN   TestWorkerNeverGetsSecretsOnArgvOrEnv/base64_argument
+#32 69.38 === RUN   TestWorkerNeverGetsSecretsOnArgvOrEnv/environment
+#32 69.38 --- PASS: TestWorkerNeverGetsSecretsOnArgvOrEnv (0.00s)
+#32 69.38     --- PASS: TestWorkerNeverGetsSecretsOnArgvOrEnv/raw_argument (0.00s)
+#32 69.38     --- PASS: TestWorkerNeverGetsSecretsOnArgvOrEnv/base64_argument (0.00s)
+#32 69.38     --- PASS: TestWorkerNeverGetsSecretsOnArgvOrEnv/environment (0.00s)
+#32 69.38 PASS
+#32 69.38 ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/engine	64.305s
+#32 69.38 === RUN   TestWebConcurrencyMeasurement
+#32 69.38 --- PASS: TestWebConcurrencyMeasurement (0.53s)
+#32 69.38 PASS
+#32 69.38 ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/fakepeer	0.539s
+#32 69.38 === RUN   TestBundledExamplePlans
+#32 69.38 --- PASS: TestBundledExamplePlans (0.00s)
+#32 69.38 === RUN   TestParseGoodPlan
+#32 69.38 --- PASS: TestParseGoodPlan (0.00s)
+#32 69.38 === RUN   TestParseRejectsMistakesBeforeRunning
+#32 69.38 --- PASS: TestParseRejectsMistakesBeforeRunning (0.00s)
+#32 69.38 === RUN   TestResolveFilesEveryPatternMustMatch
+#32 69.38 --- PASS: TestResolveFilesEveryPatternMustMatch (0.00s)
+#32 69.38 === RUN   TestValidAET
+#32 69.38 --- PASS: TestValidAET (0.00s)
+#32 69.38 === RUN   TestParseV02StepTypes
+#32 69.38 --- PASS: TestParseV02StepTypes (0.00s)
+#32 69.38 === RUN   TestV02PlanRulesRejectBeforeRunning
+#32 69.38 --- PASS: TestV02PlanRulesRejectBeforeRunning (0.00s)
+#32 69.38 === RUN   TestCheckTargetMatchesStepTypeToProtocol
+#32 69.38 --- PASS: TestCheckTargetMatchesStepTypeToProtocol (0.00s)
+#32 69.38 === RUN   TestBundledV01PlanParsesUnchanged
+#32 69.38 --- PASS: TestBundledV01PlanParsesUnchanged (0.00s)
+#32 69.38 PASS
+#32 69.38 ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/plan	0.010s
+#32 69.38 === RUN   TestTokenAndEncodingsAreRedacted
+#32 69.38 --- PASS: TestTokenAndEncodingsAreRedacted (0.00s)
+#32 69.38 === RUN   TestPEMKeyIsRedacted
+#32 69.38 --- PASS: TestPEMKeyIsRedacted (0.00s)
+#32 69.38 === RUN   TestShortFormsAndNilSet
+#32 69.38 --- PASS: TestShortFormsAndNilSet (0.00s)
+#32 69.38 PASS
+#32 69.38 ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/redact	0.006s
+#32 69.38 === RUN   TestReportPrintsAllEvidence
+#32 69.38 --- PASS: TestReportPrintsAllEvidence (0.01s)
+#32 69.38 === RUN   TestRenderScansEveryArtefactBeforeWriting
+#32 69.38 --- PASS: TestRenderScansEveryArtefactBeforeWriting (0.00s)
+#32 69.38 === RUN   TestJUnit
+#32 69.38 --- PASS: TestJUnit (0.00s)
+#32 69.38 === RUN   TestHTMLReportSelfContained
+#32 69.38 --- PASS: TestHTMLReportSelfContained (0.00s)
+#32 69.38 === RUN   TestStoredV01RunLoadsAndRendersUnchanged
+#32 69.38 --- PASS: TestStoredV01RunLoadsAndRendersUnchanged (0.00s)
+#32 69.38 === RUN   TestReportsShowRealDIMSEAndTLSEvidence
+#32 69.38     report_v02_test.go:283: HTML fields checked: 80, JUnit fields checked: 38
+#32 69.38 --- PASS: TestReportsShowRealDIMSEAndTLSEvidence (0.00s)
+#32 69.38 === RUN   TestReportsShowRealDICOMwebEvidence
+#32 69.38     report_v02_test.go:313: HTML fields checked: 1124, JUnit fields checked: 437
+#32 69.38 --- PASS: TestReportsShowRealDICOMwebEvidence (0.01s)
+#32 69.38 === RUN   TestReportsShowFailuresTargetAndIdentity
+#32 69.38 --- PASS: TestReportsShowFailuresTargetAndIdentity (0.00s)
+#32 69.38 === RUN   TestEndpointIdentity
+#32 69.38 --- PASS: TestEndpointIdentity (0.00s)
+#32 69.38 PASS
+#32 69.38 ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/report	0.028s
+#32 69.38 === RUN   TestDecideStepVerdictRule
+#32 69.38 --- PASS: TestDecideStepVerdictRule (0.00s)
+#32 69.38 === RUN   TestApplyEvidenceSetsStatusFromVerdictOnly
+#32 69.38 --- PASS: TestApplyEvidenceSetsStatusFromVerdictOnly (0.00s)
+#32 69.38 === RUN   TestEvidenceCheckClosedValueSets
+#32 69.38 --- PASS: TestEvidenceCheckClosedValueSets (0.00s)
+#32 69.38 === RUN   TestEvidenceFieldNamesMatchTheModel
+#32 69.38 --- PASS: TestEvidenceFieldNamesMatchTheModel (0.00s)
+#32 69.38 === RUN   TestV01StepsKeepTheirJSON
+#32 69.38 --- PASS: TestV01StepsKeepTheirJSON (0.00s)
+#32 69.38 === RUN   TestDecideVerdictRules
+#32 69.38 --- PASS: TestDecideVerdictRules (0.00s)
+#32 69.38 === RUN   TestValidationFinish
+#32 69.38 --- PASS: TestValidationFinish (0.00s)
+#32 69.38 === RUN   TestRunFinish
+#32 69.38 --- PASS: TestRunFinish (0.00s)
+#32 69.38 PASS
+#32 69.38 ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/result	0.005s
+#32 141.8 === RUN   TestRealAssociateNegotiation
+#32 141.8 --- PASS: TestRealAssociateNegotiation (10.15s)
+#32 141.8 === RUN   TestRealAssociateRejectAbortCloseGarbageSilence
+#32 141.8 --- PASS: TestRealAssociateRejectAbortCloseGarbageSilence (5.43s)
+#32 141.8 === RUN   TestRealTLSVerification
+#32 141.8 --- PASS: TestRealTLSVerification (7.71s)
+#32 141.8 === RUN   TestRealTLSVersions
+#32 141.8 --- PASS: TestRealTLSVersions (2.88s)
+#32 141.8 === RUN   TestRealMutualTLS
+#32 141.8 --- PASS: TestRealMutualTLS (2.46s)
+#32 141.8 === RUN   TestRealV01EchoOverTLS
+#32 141.8 --- PASS: TestRealV01EchoOverTLS (1.54s)
+#32 141.8 === RUN   TestRealTLSReject
+#32 141.8 --- PASS: TestRealTLSReject (4.91s)
+#32 141.8 === RUN   TestRealSCPTLSDuringMove
+#32 141.8 --- PASS: TestRealSCPTLSDuringMove (5.98s)
+#32 141.8 === RUN   TestRealDICOMwebHappyPath
+#32 141.8     dicomweb_engines_test.go:147:   stow         pass     39 assertion(s) checked; verdict pass | 6 of 6 files stored and referenced by the target
+#32 141.8     dicomweb_engines_test.go:147:   qido-studies pass     18 assertion(s) checked; verdict pass | 4 search request(s), 4 object(s) returned at level studies
+#32 141.8     dicomweb_engines_test.go:147:   qido-series  pass     18 assertion(s) checked; verdict pass | 4 search request(s), 4 object(s) returned at level series
+#32 141.8     dicomweb_engines_test.go:147:   qido-instances pass     25 assertion(s) checked; verdict pass | 6 search request(s), 6 object(s) returned at level instances
+#32 141.8     dicomweb_engines_test.go:147:   qido-patient pass     6 assertion(s) checked; verdict pass | 1 search request(s), 1 object(s) returned at level studies
+#32 141.8     dicomweb_engines_test.go:147:   qido-paged   pass     12 assertion(s) checked; verdict pass | 3 search request(s), 4 object(s) returned at level studies
+#32 141.8     dicomweb_engines_test.go:147:   qido-none    pass     1 assertion(s) checked; verdict pass | 1 search request(s), 0 object(s) returned at level studies
+#32 141.8     dicomweb_engines_test.go:147:   wado-store   pass     27 assertion(s) checked; verdict pass
+#32 141.8     dicomweb_engines_test.go:147:   wado-ts      pass     7 assertion(s) checked; verdict pass
+#32 141.8     dicomweb_engines_test.go:147:   wado-meta    pass     8 assertion(s) checked; verdict pass
+#32 141.8 --- PASS: TestRealDICOMwebHappyPath (4.70s)
+#32 141.8 === RUN   TestRealQidoMalformedResponsesFail
+#32 141.8 === RUN   TestRealQidoMalformedResponsesFail//qido
+#32 141.8     dicomweb_engines_test.go:249:   q            pass     7 assertion(s) checked; verdict pass | 1 search request(s), 1 object(s) returned at level studies
+#32 141.8 === RUN   TestRealQidoMalformedResponsesFail//qido#01
+#32 141.8     dicomweb_engines_test.go:249:   q            pass     11 assertion(s) checked; verdict pass | 3 search request(s), 4 object(s) returned at level studies
+#32 141.8 === RUN   TestRealQidoMalformedResponsesFail/qido-drop-first/qido
+#32 141.8     dicomweb_engines_test.go:249:   q            fail     fail qido.status http://127.0.0.1:45441/dicom-web/studies?PatientID=1CT1: expected 200, got 204 PS3.18: 200 with matches; 204 means no match | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected present, got missing  | 1 search request(s), 0 object(s) returned at level studies
+#32 141.8 === RUN   TestRealQidoMalformedResponsesFail/qido-ctype-json/qido
+#32 141.8     dicomweb_engines_test.go:249:   q            fail     fail qido.content_type http://127.0.0.1:36377/dicom-web/studies?PatientID=1CT1: expected application/dicom+json, got application/json  | 1 search request(s), 1 object(s) returned at level studies
+#32 141.8 === RUN   TestRealQidoMalformedResponsesFail/qido-bad-json/qido
+#32 141.8     dicomweb_engines_test.go:249:   q            fail     fail qido.json http://127.0.0.1:45867/dicom-web/studies?PatientID=1CT1: expected JSON array of DICOM JSON objects, got invalid not JSON: JSONDecodeError PS3.18 Annex F | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected present, got missing  | 1 search request(s), 0 object(s) returned at level studies
+#32 141.8 === RUN   TestRealQidoMalformedResponsesFail/qido-html/qido
+#32 141.8     dicomweb_engines_test.go:249:   q            fail     fail qido.content_type http://127.0.0.1:46279/dicom-web/studies?PatientID=1CT1: expected application/dicom+json, got text/html  | fail qido.json http://127.0.0.1:46279/dicom-web/studies?PatientID=1CT1: expected JSON array of DICOM JSON objects, got invalid not JSON: JSONDecodeError PS3.18 Annex F | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected present, got missing  | 1 search request(s), 0 object(s) returned at level studies
+#32 141.8 === RUN   TestRealQidoMalformedResponsesFail/qido-204/qido
+#32 141.8     dicomweb_engines_test.go:249:   q            fail     fail qido.status http://127.0.0.1:40299/dicom-web/studies?PatientID=1CT1: expected 200, got 204 PS3.18: 200 with matches; 204 means no match | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected present, got missing  | 1 search request(s), 0 object(s) returned at level studies
+#32 141.8 === RUN   TestRealQidoMalformedResponsesFail/qido-500/qido
+#32 141.8     dicomweb_engines_test.go:249:   q            fail     fail qido.status http://127.0.0.1:36903/dicom-web/studies?PatientID=1CT1: expected 200, got 500 PS3.18: 200 with matches; 204 means no match | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected present, got missing  | 1 search request(s), 0 object(s) returned at level studies
+#32 141.8 === RUN   TestRealQidoMalformedResponsesFail/qido-no-unique-key/qido
+#32 141.8     dicomweb_engines_test.go:249:   q            fail     fail qido.object.unique_key object 1: expected 0020000D with a value, got missing  | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected present, got missing  | 1 search request(s), 1 object(s) returned at level studies
+#32 141.8 === RUN   TestRealQidoMalformedResponsesFail/qido-wrong-patient/qido
+#32 141.8     dicomweb_engines_test.go:249:   q            fail     fail qido.object.match 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected PatientID = 1CT1, got OTHER-PATIENT returned object does not match the query | 1 search request(s), 1 object(s) returned at level studies
+#32 141.8 === RUN   TestRealQidoMalformedResponsesFail/qido-ignore-limit/qido
+#32 141.8     dicomweb_engines_test.go:249:   q            fail     fail qido.page.size http://127.0.0.1:44481/dicom-web/studies?limit=2&offset=0: expected at most 2 objects, got 4  | 1 search request(s), 4 object(s) returned at level studies
+#32 141.8 === RUN   TestRealQidoMalformedResponsesFail/qido-endless/qido
+#32 141.8     dicomweb_engines_test.go:249:   q            fail     limit error: the target was still returning full pages after limits.max_pages (3) pages | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected present, got missing  | 3 search request(s), 6 object(s) returned at level studies
+#32 141.8 === RUN   TestRealQidoMalformedResponsesFail/qido-huge-json/qido
+#32 141.8     dicomweb_engines_test.go:249:   q            fail     limit error: GET http://127.0.0.1:40151/dicom-web/studies?PatientID=1CT1: DICOM JSON document larger than the limit (65536 bytes) | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected present, got missing  | 1 search request(s), 0 object(s) returned at level studies
+#32 141.8 === RUN   TestRealQidoMalformedResponsesFail/qido-stream-big/qido
+#32 141.8     dicomweb_engines_test.go:249:   q            fail     limit error: GET http://127.0.0.1:37811/dicom-web/studies?PatientID=1CT1: response body larger than the limit (1048576 bytes) | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected present, got missing  | 1 search request(s), 0 object(s) returned at level studies
+#32 141.8 === RUN   TestRealQidoMalformedResponsesFail/redirect/qido
+#32 141.8     dicomweb_engines_test.go:249:   q            fail     protocol error: GET http://127.0.0.1:39687/dicom-web/studies?PatientID=1CT1: HTTP 302 redirect to "http://127.0.0.1:44983/dicom-web/dicom-web/studies" was not followed | fail qido.status http://127.0.0.1:39687/dicom-web/studies?PatientID=1CT1: expected 200, got 302 PS3.18: 200 with matches; 204 means no match | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected present, got missing  | 1 search request(s), 0 object(s) returned at level studies
+#32 141.8 === RUN   TestRealQidoMalformedResponsesFail/http-malformed/qido
+#32 141.8     dicomweb_engines_test.go:249:   q            fail     protocol error: GET http://127.0.0.1:39873/dicom-web/studies?PatientID=1CT1: malformed HTTP response: BadStatusLine: SSH-2.0-not-http
+#32 141.8          | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected present, got missing  | 1 search request(s), 0 object(s) returned at level studies
+#32 141.8 === RUN   TestRealQidoMalformedResponsesFail/truncated-body/qido
+#32 141.8     dicomweb_engines_test.go:249:   q            fail     protocol error: GET http://127.0.0.1:36699/dicom-web/studies?PatientID=1CT1: truncated response body (13 bytes, more expected) | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected present, got missing  | 1 search request(s), 0 object(s) returned at level studies
+#32 141.8 --- PASS: TestRealQidoMalformedResponsesFail (11.47s)
+#32 141.8     --- PASS: TestRealQidoMalformedResponsesFail//qido (0.68s)
+#32 141.8     --- PASS: TestRealQidoMalformedResponsesFail//qido#01 (0.63s)
+#32 141.8     --- PASS: TestRealQidoMalformedResponsesFail/qido-drop-first/qido (0.67s)
+#32 141.8     --- PASS: TestRealQidoMalformedResponsesFail/qido-ctype-json/qido (0.68s)
+#32 141.8     --- PASS: TestRealQidoMalformedResponsesFail/qido-bad-json/qido (0.72s)
+#32 141.8     --- PASS: TestRealQidoMalformedResponsesFail/qido-html/qido (0.70s)
+#32 141.8     --- PASS: TestRealQidoMalformedResponsesFail/qido-204/qido (0.69s)
+#32 141.8     --- PASS: TestRealQidoMalformedResponsesFail/qido-500/qido (0.73s)
+#32 141.8     --- PASS: TestRealQidoMalformedResponsesFail/qido-no-unique-key/qido (0.69s)
+#32 141.8     --- PASS: TestRealQidoMalformedResponsesFail/qido-wrong-patient/qido (0.67s)
+#32 141.8     --- PASS: TestRealQidoMalformedResponsesFail/qido-ignore-limit/qido (0.58s)
+#32 141.8     --- PASS: TestRealQidoMalformedResponsesFail/qido-endless/qido (0.61s)
+#32 141.8     --- PASS: TestRealQidoMalformedResponsesFail/qido-huge-json/qido (0.69s)
+#32 141.8     --- PASS: TestRealQidoMalformedResponsesFail/qido-stream-big/qido (0.69s)
+#32 141.8     --- PASS: TestRealQidoMalformedResponsesFail/redirect/qido (0.69s)
+#32 141.8     --- PASS: TestRealQidoMalformedResponsesFail/http-malformed/qido (0.67s)
+#32 141.8     --- PASS: TestRealQidoMalformedResponsesFail/truncated-body/qido (0.68s)
+#32 141.8 === RUN   TestRealWadoMalformedResponsesFail
+#32 141.8 === RUN   TestRealWadoMalformedResponsesFail//a
+#32 141.8     dicomweb_engines_test.go:301:   w            pass     6 assertion(s) checked; verdict pass
+#32 141.8 === RUN   TestRealWadoMalformedResponsesFail//b
+#32 141.8     dicomweb_engines_test.go:301:   w            pass     7 assertion(s) checked; verdict pass
+#32 141.8 === RUN   TestRealWadoMalformedResponsesFail//c
+#32 141.8     dicomweb_engines_test.go:301:   w            pass     6 assertion(s) checked; verdict pass
+#32 141.8 === RUN   TestRealWadoMalformedResponsesFail/wado-boundary-in-data/d
+#32 141.8     dicomweb_engines_test.go:301:   w            pass     6 assertion(s) checked; verdict pass
+#32 141.8 === RUN   TestRealWadoMalformedResponsesFail/wado-truncated/e
+#32 141.8     dicomweb_engines_test.go:301:   w            fail     protocol error: GET http://127.0.0.1:46635/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: multipart: part 1: no closing boundary delimiter (truncated body) | fail wado.uid.set 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected received once, got missing 
+#32 141.8 === RUN   TestRealWadoMalformedResponsesFail/wado-bad-boundary/f
+#32 141.8     dicomweb_engines_test.go:301:   w            fail     protocol error: GET http://127.0.0.1:38835/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: multipart: the body does not contain the boundary from the Content-Type | fail wado.uid.set 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected received once, got missing 
+#32 141.8 === RUN   TestRealWadoMalformedResponsesFail/wado-octet/g
+#32 141.8     dicomweb_engines_test.go:301:   w            fail     protocol error: http://127.0.0.1:35453/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322 part 1: part Content-Type is application/octet-stream, not application/dicom | fail wado.part.content_type http://127.0.0.1:35453/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322 part 1: expected application/dicom, got application/octet-stream  | fail wado.uid.set 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected received once, got missing 
+#32 141.8 === RUN   TestRealWadoMalformedResponsesFail/wado-garbage-part/h
+#32 141.8     dicomweb_engines_test.go:301:   w            fail     protocol error: http://127.0.0.1:38009/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322 part 1: not a DICOM Part 10 object: InvalidDicomError | fail wado.uid.set 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected received once, got missing 
+#32 141.8 === RUN   TestRealWadoMalformedResponsesFail/wado-drop-one/i
+#32 141.8     dicomweb_engines_test.go:301:   w            fail     fail wado.uid.set 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected received once, got missing 
+#32 141.8 === RUN   TestRealWadoMalformedResponsesFail/wado-extra-one/j
+#32 141.8     dicomweb_engines_test.go:301:   w            fail     fail wado.uid.set 1.2.826.0.1.3680043.2.1143.6234428899086018376578420169896863246: expected not expected, got received unexpected instance
+#32 141.8 === RUN   TestRealWadoMalformedResponsesFail/wado-duplicate/k
+#32 141.8     dicomweb_engines_test.go:301:   w            fail     fail wado.uid.set 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected received once, got received 2 times 
+#32 141.8 === RUN   TestRealWadoMalformedResponsesFail/wado-ignore-ts/l
+#32 141.8     dicomweb_engines_test.go:301:   w            fail     fail wado.part.transfer_syntax 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected 1.2.840.10008.1.2.4.70, got 1.2.840.10008.1.2.1 File Meta Transfer Syntax UID | fail wado.part.ts_header 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected 1.2.840.10008.1.2.1, got 1.2.840.10008.1.2.4.70 transfer-syntax parameter of the part's Content-Type
+#32 141.8 === RUN   TestRealWadoMalformedResponsesFail/wado-ts-header/m
+#32 141.8     dicomweb_engines_test.go:301:   w            fail     fail wado.part.ts_header 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected 1.2.840.10008.1.2.1, got 1.2.840.10008.1.2 transfer-syntax parameter of the part's Content-Type
+#32 141.8 === RUN   TestRealWadoMalformedResponsesFail/wado-alter-pixel/n
+#32 141.8     dicomweb_engines_test.go:301:   w            fail     fail wado.pixels fixtures/ct_explicit_le.dcm: expected pixel data identical to the sent file, got pixel data differs 
+#32 141.8 === RUN   TestRealWadoMalformedResponsesFail/wado-206/o
+#32 141.8     dicomweb_engines_test.go:301:   w            fail     fail wado.status http://127.0.0.1:38921/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected 200, got 206  | fail wado.uid.set 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected received once, got missing 
+#32 141.8 === RUN   TestRealWadoMalformedResponsesFail/wado-404/p
+#32 141.8     dicomweb_engines_test.go:301:   w            fail     fail wado.status http://127.0.0.1:45933/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected 200, got 404  | fail wado.uid.set 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected received once, got missing 
+#32 141.8 === RUN   TestRealWadoMalformedResponsesFail/wado-503/q
+#32 141.8     dicomweb_engines_test.go:301:   w            fail     fail wado.status http://127.0.0.1:40237/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected 200, got 503  | fail wado.uid.set 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected received once, got missing 
+#32 141.8 === RUN   TestRealWadoMalformedResponsesFail/wado-not-multipart/r
+#32 141.8     dicomweb_engines_test.go:301:   w            fail     protocol error: GET http://127.0.0.1:39461/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: multipart: Content-Type is application/dicom, not multipart/related | fail wado.uid.set 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected received once, got missing 
+#32 141.8 === RUN   TestRealWadoMalformedResponsesFail/wado-many-parts/s
+#32 141.8     dicomweb_engines_test.go:301:   w            fail     limit error: GET http://127.0.0.1:34903/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: more than 2 parts (limit) | fail wado.uid.set 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected received once, got missing 
+#32 141.8 === RUN   TestRealWadoMalformedResponsesFail//t
+#32 141.8     dicomweb_engines_test.go:301:   w            fail     limit error: GET http://127.0.0.1:32969/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: part 1 is larger than the limit (1024 bytes) | fail wado.uid.set 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected received once, got missing 
+#32 141.8 === RUN   TestRealWadoMalformedResponsesFail/meta-drop-one/u
+#32 141.8     dicomweb_engines_test.go:301:   w            fail     fail wado.metadata.instance 1.2.826.0.1.3680043.8.498.33398961699581875222868204465690831265: expected in the metadata once, got 0 times  | fail wado.metadata.attribute 1.2.826.0.1.3680043.8.498.33398961699581875222868204465690831265 PatientID: expected ["4MR1"], got (instance missing) value in the original file vs. the metadata
+#32 141.8 === RUN   TestRealWadoMalformedResponsesFail/meta-wrong-patient/v
+#32 141.8     dicomweb_engines_test.go:301:   w            fail     fail wado.metadata.attribute 1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457 PatientID: expected ["4MR1"], got ["OTHER-PATIENT"] value in the original file vs. the metadata | fail wado.metadata.attribute 1.2.826.0.1.3680043.8.498.33398961699581875222868204465690831265 PatientID: expected ["4MR1"], got ["OTHER-PATIENT"] value in the original file vs. the metadata
+#32 141.8 === NAME  TestRealWadoMalformedResponsesFail
+#32 141.8     dicomweb_engines_test.go:321:   w            pass     6 assertion(s) checked; verdict pass
+#32 141.8     dicomweb_engines_test.go:321:   w            fail     fail wado.validate x001-p00001.dcm: expected no errors and no engine errors, got 2 errors, 0 engine errors 
+#32 141.8 --- PASS: TestRealWadoMalformedResponsesFail (24.96s)
+#32 141.8     --- PASS: TestRealWadoMalformedResponsesFail//a (1.17s)
+#32 141.8     --- PASS: TestRealWadoMalformedResponsesFail//b (1.16s)
+#32 141.8     --- PASS: TestRealWadoMalformedResponsesFail//c (0.92s)
+#32 141.8     --- PASS: TestRealWadoMalformedResponsesFail/wado-boundary-in-data/d (1.17s)
+#32 141.8     --- PASS: TestRealWadoMalformedResponsesFail/wado-truncated/e (0.89s)
+#32 141.8     --- PASS: TestRealWadoMalformedResponsesFail/wado-bad-boundary/f (0.85s)
+#32 141.8     --- PASS: TestRealWadoMalformedResponsesFail/wado-octet/g (0.88s)
+#32 141.8     --- PASS: TestRealWadoMalformedResponsesFail/wado-garbage-part/h (0.91s)
+#32 141.8     --- PASS: TestRealWadoMalformedResponsesFail/wado-drop-one/i (0.81s)
+#32 141.8     --- PASS: TestRealWadoMalformedResponsesFail/wado-extra-one/j (0.90s)
+#32 141.8     --- PASS: TestRealWadoMalformedResponsesFail/wado-duplicate/k (0.90s)
+#32 141.8     --- PASS: TestRealWadoMalformedResponsesFail/wado-ignore-ts/l (0.91s)
+#32 141.8     --- PASS: TestRealWadoMalformedResponsesFail/wado-ts-header/m (0.91s)
+#32 141.8     --- PASS: TestRealWadoMalformedResponsesFail/wado-alter-pixel/n (1.14s)
+#32 141.8     --- PASS: TestRealWadoMalformedResponsesFail/wado-206/o (0.81s)
+#32 141.8     --- PASS: TestRealWadoMalformedResponsesFail/wado-404/p (0.81s)
+#32 141.8     --- PASS: TestRealWadoMalformedResponsesFail/wado-503/q (0.82s)
+#32 141.8     --- PASS: TestRealWadoMalformedResponsesFail/wado-not-multipart/r (0.81s)
+#32 141.8     --- PASS: TestRealWadoMalformedResponsesFail/wado-many-parts/s (0.82s)
+#32 141.8     --- PASS: TestRealWadoMalformedResponsesFail//t (0.89s)
+#32 141.8     --- PASS: TestRealWadoMalformedResponsesFail/meta-drop-one/u (0.93s)
+#32 141.8     --- PASS: TestRealWadoMalformedResponsesFail/meta-wrong-patient/v (0.95s)
+#32 141.8 === RUN   TestRealStowControls
+#32 141.8 === RUN   TestRealStowControls//m,_fixtures/mr_rle.dcm]
+#32 141.8     dicomweb_engines_test.go:363:   s            pass     3 assertion(s) checked; verdict pass | 2 of 2 files stored and referenced by the target
+#32 141.8 === RUN   TestRealStowControls/stow-fail-one/m,_fixtures/mr_rle.dcm]
+#32 141.8     dicomweb_engines_test.go:363:   s            fail     fail stow.instance.failed 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected stored, got failed, Failure Reason 0xA700  | fail stow.status http://127.0.0.1:35383/dicom-web/studies: expected 200 with no failed instance, got 202 with 1 failed instance(s)  | 1 of 2 files stored and referenced by the target
+#32 141.8 === RUN   TestRealStowControls/stow-409/m,_fixtures/mr_rle.dcm]
+#32 141.8     dicomweb_engines_test.go:363:   s            fail     fail stow.instance.failed 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected stored, got failed, Failure Reason 0xA700  | fail stow.instance.failed 1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457: expected stored, got failed, Failure Reason 0xA700  | fail stow.status http://127.0.0.1:35827/dicom-web/studies: expected 200 with no failed instance, got 409 with 2 failed instance(s)  | 0 of 2 files stored and referenced by the target
+#32 141.8 === RUN   TestRealStowControls/stow-omit-one/m,_fixtures/mr_rle.dcm]
+#32 141.8     dicomweb_engines_test.go:363:   s            fail     fail stow.instance.referenced 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected in the Referenced SOP Sequence once, got missing  | 1 of 2 files stored and referenced by the target
+#32 141.8 === RUN   TestRealStowControls/stow-extra-ref/m,_fixtures/mr_rle.dcm]
+#32 141.8     dicomweb_engines_test.go:363:   s            fail     fail stow.instance.extra 1.2.3.4.5.6.7: expected not referenced, got referenced although not sent unexpected extra UID | 2 of 2 files stored and referenced by the target
+#32 141.8 === RUN   TestRealStowControls/stow-wrong-class/m,_fixtures/mr_rle.dcm]
+#32 141.8     dicomweb_engines_test.go:363:   s            fail     fail stow.instance.referenced 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected referenced with SOP Class 1.2.840.10008.5.1.4.1.1.2, got referenced with SOP Class 1.2.840.10008.5.1.4.1.1.7  | 1 of 2 files stored and referenced by the target
+#32 141.8 === RUN   TestRealStowControls/stow-200-with-failure/m,_fixtures/mr_rle.dcm]
+#32 141.8     dicomweb_engines_test.go:363:   s            fail     fail stow.instance.failed 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected stored, got failed, Failure Reason 0xC000  | fail stow.status http://127.0.0.1:40551/dicom-web/studies: expected 200 with no failed instance, got 200 with 1 failed instance(s)  | 1 of 2 files stored and referenced by the target
+#32 141.8 === RUN   TestRealStowControls/stow-warning/m,_fixtures/mr_rle.dcm]
+#32 141.8     dicomweb_engines_test.go:363:   s            fail     fail stow.instance.warning 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected no warning, got Warning Reason 0xB000 set allow_warnings to accept warnings | fail stow.status http://127.0.0.1:39679/dicom-web/studies: expected 200 with no failed instance, got 202 with 0 failed instance(s)  | 2 of 2 files stored and referenced by the target
+#32 141.8 === RUN   TestRealStowControls/stow-warning/],_allow_warnings:_true
+#32 141.8     dicomweb_engines_test.go:363:   s            pass with warnings warn stow.instance.warning 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected no warning, got Warning Reason 0xB000 allowed by allow_warnings | warn stow.status http://127.0.0.1:41435/dicom-web/studies: expected 200, got 202 accepted with warnings (allow_warnings) | 4 assertion(s) checked; verdict pass with warnings | 2 of 2 files stored and referenced by the target
+#32 141.8 === RUN   TestRealStowControls/stow-empty-200/m,_fixtures/mr_rle.dcm]
+#32 141.8     dicomweb_engines_test.go:363:   s            fail     protocol error: http://127.0.0.1:37141/dicom-web/studies: the STOW-RS response is not a DICOM JSON object (empty ) | fail stow.instance.referenced 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected in the Referenced SOP Sequence once, got missing  | fail stow.instance.referenced 1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457: expected in the Referenced SOP Sequence once, got missing  | 0 of 2 files stored and referenced by the target
+#32 141.8 === RUN   TestRealStowControls/stow-xml/m,_fixtures/mr_rle.dcm]
+#32 141.8     dicomweb_engines_test.go:363:   s            fail     protocol error: http://127.0.0.1:44933/dicom-web/studies: the STOW-RS response is not a DICOM JSON object (other_type Content-Type application/dicom+xml) | fail stow.instance.referenced 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected in the Referenced SOP Sequence once, got missing  | fail stow.instance.referenced 1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457: expected in the Referenced SOP Sequence once, got missing  | 0 of 2 files stored and referenced by the target
+#32 141.8 === RUN   TestRealStowControls/stow-json-array/m,_fixtures/mr_rle.dcm]
+#32 141.8     dicomweb_engines_test.go:363:   s            fail     protocol error: http://127.0.0.1:36413/dicom-web/studies: the STOW-RS response is not a DICOM JSON object (not_object a JSON list, not an object) | fail stow.instance.referenced 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected in the Referenced SOP Sequence once, got missing  | fail stow.instance.referenced 1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457: expected in the Referenced SOP Sequence once, got missing  | 0 of 2 files stored and referenced by the target
+#32 141.8 === RUN   TestRealStowControls/stow-bad-json/m,_fixtures/mr_rle.dcm]
+#32 141.8     dicomweb_engines_test.go:363:   s            fail     protocol error: http://127.0.0.1:40753/dicom-web/studies: the STOW-RS response is not a DICOM JSON object (invalid not JSON: JSONDecodeError) | fail stow.instance.referenced 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected in the Referenced SOP Sequence once, got missing  | fail stow.instance.referenced 1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457: expected in the Referenced SOP Sequence once, got missing  | 0 of 2 files stored and referenced by the target
+#32 141.8 === RUN   TestRealStowControls/stow-retrieve-other-origin/m,_fixtures/mr_rle.dcm]
+#32 141.8     dicomweb_engines_test.go:363:   s            pass with warnings warn stow.retrieve_url.origin http://127.0.0.1:46127/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected the target's own origin, got another origin (recorded, not requested)  | warn stow.retrieve_url.origin http://127.0.0.1:46127/dicom-web/studies/1.3.6.1.4.1.5962.1.2.4.20040826185059.5457: expected the target's own origin, got another origin (recorded, not requested)  | 5 assertion(s) checked; verdict pass with warnings | 2 of 2 files stored and referenced by the target
+#32 141.8 === RUN   TestRealStowControls/stow-307/m,_fixtures/mr_rle.dcm]
+#32 141.8     dicomweb_engines_test.go:363:   s            fail     protocol error: POST http://127.0.0.1:40399/dicom-web/studies: HTTP 307 redirect to "http://127.0.0.1:46127/dicom-web/dicom-web/studies" was not followed | protocol error: http://127.0.0.1:40399/dicom-web/studies: the STOW-RS response is not a DICOM JSON object (empty ) | fail stow.instance.referenced 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected in the Referenced SOP Sequence once, got missing  | fail stow.instance.referenced 1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457: expected in the Referenced SOP Sequence once, got missing  | fail stow.status http://127.0.0.1:40399/dicom-web/studies: expected 200 with no failed instance, got 307 with 0 failed instance(s)  | 0 of 2 files stored and referenced by the target
+#32 141.8 === RUN   TestRealStowControls/stow-alter-stored/,_verify_retrieve:_true
+#32 141.8     dicomweb_engines_test.go:363:   s            fail     fail stow.verify.pixels fixtures/ct_explicit_le.dcm: expected pixel data identical to the sent file, got pixel data differs  | fail stow.verify.pixels fixtures/mr_rle.dcm: expected pixel data identical to the sent file, got pixel data differs  | 2 of 2 files stored and referenced by the target
+#32 141.8 === NAME  TestRealStowControls
+#32 141.8     dicomweb_engines_test.go:389:   s            fail     config error: junk.dcm: not a readable DICOM Part 10 file (not a DICOM file); nothing was sent
+#32 141.8     dicomweb_engines_test.go:397:   stow         fail     guard error: refused: stow steps only run against targets of class lab; web is production
+#32 141.8     dicomweb_engines_test.go:397:   qido-studies fail     guard error: refused: qido steps only run against targets of class lab; web is production
+#32 141.8     dicomweb_engines_test.go:397:   qido-series  fail     guard error: refused: qido steps only run against targets of class lab; web is production
+#32 141.8     dicomweb_engines_test.go:397:   qido-instances fail     guard error: refused: qido steps only run against targets of class lab; web is production
+#32 141.8     dicomweb_engines_test.go:397:   qido-patient fail     guard error: refused: qido steps only run against targets of class lab; web is production
+#32 141.8     dicomweb_engines_test.go:397:   qido-paged   fail     guard error: refused: qido steps only run against targets of class lab; web is production
+#32 141.8     dicomweb_engines_test.go:397:   qido-none    fail     guard error: refused: qido steps only run against targets of class lab; web is production
+#32 141.8     dicomweb_engines_test.go:397:   wado-store   fail     guard error: refused: wado steps only run against targets of class lab; web is production
+#32 141.8     dicomweb_engines_test.go:397:   wado-ts      fail     guard error: refused: wado steps only run against targets of class lab; web is production
+#32 141.8     dicomweb_engines_test.go:397:   wado-meta    fail     guard error: refused: wado steps only run against targets of class lab; web is production
+#32 141.8     dicomweb_engines_test.go:397:   stow         fail     guard error: refused: stow steps only run against targets of class lab; web is 
+#32 141.8     dicomweb_engines_test.go:397:   qido-studies fail     guard error: refused: qido steps only run against targets of class lab; web is 
+#32 141.8     dicomweb_engines_test.go:397:   qido-series  fail     guard error: refused: qido steps only run against targets of class lab; web is 
+#32 141.8     dicomweb_engines_test.go:397:   qido-instances fail     guard error: refused: qido steps only run against targets of class lab; web is 
+#32 141.8     dicomweb_engines_test.go:397:   qido-patient fail     guard error: refused: qido steps only run against targets of class lab; web is 
+#32 141.8     dicomweb_engines_test.go:397:   qido-paged   fail     guard error: refused: qido steps only run against targets of class lab; web is 
+#32 141.8     dicomweb_engines_test.go:397:   qido-none    fail     guard error: refused: qido steps only run against targets of class lab; web is 
+#32 141.8     dicomweb_engines_test.go:397:   wado-store   fail     guard error: refused: wado steps only run against targets of class lab; web is 
+#32 141.8     dicomweb_engines_test.go:397:   wado-ts      fail     guard error: refused: wado steps only run against targets of class lab; web is 
+#32 141.8     dicomweb_engines_test.go:397:   wado-meta    fail     guard error: refused: wado steps only run against targets of class lab; web is 
+#32 141.8 --- PASS: TestRealStowControls (16.67s)
+#32 141.8     --- PASS: TestRealStowControls//m,_fixtures/mr_rle.dcm] (0.91s)
+#32 141.8     --- PASS: TestRealStowControls/stow-fail-one/m,_fixtures/mr_rle.dcm] (0.91s)
+#32 141.8     --- PASS: TestRealStowControls/stow-409/m,_fixtures/mr_rle.dcm] (0.91s)
+#32 141.8     --- PASS: TestRealStowControls/stow-omit-one/m,_fixtures/mr_rle.dcm] (0.91s)
+#32 141.8     --- PASS: TestRealStowControls/stow-extra-ref/m,_fixtures/mr_rle.dcm] (0.90s)
+#32 141.8     --- PASS: TestRealStowControls/stow-wrong-class/m,_fixtures/mr_rle.dcm] (0.92s)
+#32 141.8     --- PASS: TestRealStowControls/stow-200-with-failure/m,_fixtures/mr_rle.dcm] (0.96s)
+#32 141.8     --- PASS: TestRealStowControls/stow-warning/m,_fixtures/mr_rle.dcm] (0.94s)
+#32 141.8     --- PASS: TestRealStowControls/stow-warning/],_allow_warnings:_true (0.95s)
+#32 141.8     --- PASS: TestRealStowControls/stow-empty-200/m,_fixtures/mr_rle.dcm] (0.90s)
+#32 141.8     --- PASS: TestRealStowControls/stow-xml/m,_fixtures/mr_rle.dcm] (0.90s)
+#32 141.8     --- PASS: TestRealStowControls/stow-json-array/m,_fixtures/mr_rle.dcm] (0.91s)
+#32 141.8     --- PASS: TestRealStowControls/stow-bad-json/m,_fixtures/mr_rle.dcm] (0.91s)
+#32 141.8     --- PASS: TestRealStowControls/stow-retrieve-other-origin/m,_fixtures/mr_rle.dcm] (0.90s)
+#32 141.8     --- PASS: TestRealStowControls/stow-307/m,_fixtures/mr_rle.dcm] (0.91s)
+#32 141.8     --- PASS: TestRealStowControls/stow-alter-stored/,_verify_retrieve:_true (1.42s)
+#32 141.8 === RUN   TestRealDICOMwebOverTLS
+#32 141.8     dicomweb_engines_test.go:436:   q            pass     6 assertion(s) checked; verdict pass | 1 search request(s), 1 object(s) returned at level studies | TLS: TLSv1.3 TLS_AES_128_GCM_SHA256, certificate verified; peer subject "O=LibreDVT test PKI,CN=web", issuer "O=LibreDVT test PKI,CN=test-root-ca", SAN DNS [], SAN IP [127.0.0.1], valid 2026-12-01T14:21:36.000Z to 2026-12-02T15:21:36.000Z, SHA-256 1662d93d1f565aa538c01b83f6ba89fc8af917f4acecba829ac175f1664bd4ee; client certificate offered: false
+#32 141.8 2026/12/01 15:21:37 http: TLS handshake error from 127.0.0.1:54448: local error: tls: bad record MAC
+#32 141.8     dicomweb_engines_test.go:448:   q            fail     tls error: GET https://127.0.0.1:34881/dicom-web/studies?PatientID=1CT1: certificate verification failed: Hostname mismatch, certificate is not valid for 'other.test'. (code 62) | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected present, got missing  | 1 search request(s), 0 object(s) returned at level studies
+#32 141.8 2026/12/01 15:21:38 http: TLS handshake error from 127.0.0.1:54460: local error: tls: bad record MAC
+#32 141.8     dicomweb_engines_test.go:448:   q            fail     tls error: GET https://127.0.0.1:34881/dicom-web/studies?PatientID=1CT1: certificate verification failed: unable to get local issuer certificate (code 20) | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected present, got missing  | 1 search request(s), 0 object(s) returned at level studies
+#32 141.8     dicomweb_engines_test.go:455:   q            pass     6 assertion(s) checked; verdict pass | 1 search request(s), 1 object(s) returned at level studies | TLS: TLSv1.3 TLS_AES_128_GCM_SHA256, certificate verified; peer subject "O=LibreDVT test PKI,CN=web", issuer "O=LibreDVT test PKI,CN=test-root-ca", SAN DNS [], SAN IP [127.0.0.1], valid 2026-12-01T14:21:36.000Z to 2026-12-02T15:21:36.000Z, SHA-256 1662d93d1f565aa538c01b83f6ba89fc8af917f4acecba829ac175f1664bd4ee; client certificate offered: true
+#32 141.8 2026/12/01 15:21:40 http: TLS handshake error from 127.0.0.1:41318: tls: client didn't provide a certificate
+#32 141.8     dicomweb_engines_test.go:458:   q            fail     tls error: GET https://127.0.0.1:42717/dicom-web/studies?PatientID=1CT1: the target sent a TLS alert: TLSV13_ALERT_CERTIFICATE_REQUIRED | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected present, got missing  | 1 search request(s), 0 object(s) returned at level studies | TLS: TLSv1.3 TLS_AES_128_GCM_SHA256, certificate verified; peer subject "O=LibreDVT test PKI,CN=web", issuer "O=LibreDVT test PKI,CN=test-root-ca", SAN DNS [], SAN IP [127.0.0.1], valid 2026-12-01T14:21:36.000Z to 2026-12-02T15:21:36.000Z, SHA-256 1662d93d1f565aa538c01b83f6ba89fc8af917f4acecba829ac175f1664bd4ee; client certificate offered: false
+#32 141.8 2026/12/01 15:21:40 http: TLS handshake error from 127.0.0.1:38850: client sent an HTTP request to an HTTPS server
+#32 141.8     dicomweb_engines_test.go:476:   p            pass     1 assertion(s) checked; verdict pass
+#32 141.8     dicomweb_engines_test.go:476:   p            fail     fail tls_reject.refused plaintext: expected refused, got accepted http_reply: the target answered with HTTP status 200
+#32 141.8 2026/12/01 15:21:41 http: TLS handshake error from 127.0.0.1:38858: tls: client offered only unsupported versions: [302 301]
+#32 141.8     dicomweb_engines_test.go:476:   p            pass     1 assertion(s) checked; verdict pass
+#32 141.8     dicomweb_engines_test.go:476:   p            fail     fail tls_reject.refused TLS 1.1 only: expected refused, got accepted handshake_completed: handshake completed with TLSv1.1
+#32 141.8 2026/12/01 15:21:43 http: TLS handshake error from 127.0.0.1:41322: tls: client didn't provide a certificate
+#32 141.8     dicomweb_engines_test.go:476:   p            pass     1 assertion(s) checked; verdict pass
+#32 141.8     dicomweb_engines_test.go:476:   p            fail     fail tls_reject.refused no_client_cert: expected refused, got accepted http_reply: the target answered with HTTP status 200
+#32 141.8 --- PASS: TestRealDICOMwebOverTLS (7.13s)
+#32 141.8 === RUN   TestRealDICOMwebSecretsNeverInArtefacts
+#32 141.8     dicomweb_engines_test.go:498:   stow         pass     39 assertion(s) checked; verdict pass | 6 of 6 files stored and referenced by the target
+#32 141.8     dicomweb_engines_test.go:498:   qido-studies pass     18 assertion(s) checked; verdict pass | 4 search request(s), 4 object(s) returned at level studies
+#32 141.8     dicomweb_engines_test.go:498:   qido-series  pass     18 assertion(s) checked; verdict pass | 4 search request(s), 4 object(s) returned at level series
+#32 141.8     dicomweb_engines_test.go:498:   qido-instances pass     25 assertion(s) checked; verdict pass | 6 search request(s), 6 object(s) returned at level instances
+#32 141.8     dicomweb_engines_test.go:498:   qido-patient pass     6 assertion(s) checked; verdict pass | 1 search request(s), 1 object(s) returned at level studies
+#32 141.8     dicomweb_engines_test.go:498:   qido-paged   pass     12 assertion(s) checked; verdict pass | 3 search request(s), 4 object(s) returned at level studies
+#32 141.8     dicomweb_engines_test.go:498:   qido-none    pass     1 assertion(s) checked; verdict pass | 1 search request(s), 0 object(s) returned at level studies
+#32 141.8     dicomweb_engines_test.go:498:   wado-store   pass     27 assertion(s) checked; verdict pass
+#32 141.8     dicomweb_engines_test.go:498:   wado-ts      pass     7 assertion(s) checked; verdict pass
+#32 141.8     dicomweb_engines_test.go:498:   wado-meta    pass     8 assertion(s) checked; verdict pass
+#32 141.8     dicomweb_engines_test.go:498:   stow         fail     protocol error: http://127.0.0.1:41391/dicom-web/studies: the STOW-RS response is not a DICOM JSON object (other_type Content-Type text/plain) | protocol error: http://127.0.0.1:41391/dicom-web/studies: the STOW-RS response is not a DICOM JSON object (other_type Content-Type text/plain) | fail stow.instance.referenced 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected in the Referenced SOP Sequence once, got missing  | fail stow.instance.referenced 1.2.826.0.1.3680043.2.1143.6234428899086018376578420169896863246: expected in the Referenced SOP Sequence once, got missing  | fail stow.instance.referenced 1.2.826.0.1.3680043.8.498.33398961699581875222868204465690831265: expected in the Referenced SOP Sequence once, got missing  | fail stow.instance.referenced 1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457: expected in the Referenced SOP Sequence once, got missing  | fail stow.status http://127.0.0.1:41391/dicom-web/studies: expected 200 with no failed instance, got 500 with 0 failed instance(s)  | fail stow.instance.referenced 1.2.276.0.7230010.3.1.4.8323329.15150.1506363677.126194: expected in the Referenced SOP Sequence once, got missing  | fail stow.instance.referenced 1.2.826.0.1.3680043.8.498.49043964482360854182530167603505525116: expected in the Referenced SOP Sequence once, got missing  | fail stow.status http://127.0.0.1:41391/dicom-web/studies: expected 200 with no failed instance, got 500 with 0 failed instance(s)  | 0 of 6 files stored and referenced by the target | engine error: 2 secret value(s) found in the output and replaced by [REDACTED]; the run fails (DVT-SRS-152)
+#32 141.8     dicomweb_engines_test.go:498:   qido-studies fail     config error: nothing to search for: no earlier store or stow step sent an object at level studies
+#32 141.8     dicomweb_engines_test.go:498:   qido-series  fail     config error: nothing to search for: no earlier store or stow step sent an object at level series
+#32 141.8     dicomweb_engines_test.go:498:   qido-instances fail     config error: nothing to search for: no earlier store or stow step sent an object at level instances
+#32 141.8     dicomweb_engines_test.go:498:   qido-patient fail     fail qido.status http://127.0.0.1:41391/dicom-web/studies?PatientID=1CT1: expected 200, got 500 PS3.18: 200 with matches; 204 means no match | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected present, got missing  | 1 search request(s), 0 object(s) returned at level studies | engine error: 1 secret value(s) found in the output and replaced by [REDACTED]; the run fails (DVT-SRS-152)
+#32 141.8     dicomweb_engines_test.go:498:   qido-paged   fail     fail qido.status http://127.0.0.1:41391/dicom-web/studies?limit=2&offset=0: expected 200, got 500 PS3.18: 200 with matches; 204 means no match | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected present, got missing  | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.4.20040826185059.5457: expected present, got missing  | 1 search request(s), 0 object(s) returned at level studies | engine error: 1 secret value(s) found in the output and replaced by [REDACTED]; the run fails (DVT-SRS-152)
+#32 141.8     dicomweb_engines_test.go:498:   qido-none    fail     fail qido.none http://127.0.0.1:41391/dicom-web/studies?PatientID=NOBODY: expected 204, or 200 with an empty JSON array, got 500, invalid, 0 object(s)  | 1 search request(s), 0 object(s) returned at level studies | engine error: 1 secret value(s) found in the output and replaced by [REDACTED]; the run fails (DVT-SRS-152)
+#32 141.8     dicomweb_engines_test.go:498:   wado-store   fail     config error: nothing to retrieve: no earlier store or stow step sent an instance
+#32 141.8     dicomweb_engines_test.go:498:   wado-ts      fail     fail wado.status http://127.0.0.1:41391/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322/series/1.3.6.1.4.1.5962.1.3.1.1.20040119072730.12322/instances/1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected 200, got 500  | fail wado.uid.set 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected received once, got missing  | engine error: 1 secret value(s) found in the output and replaced by [REDACTED]; the run fails (DVT-SRS-152)
+#32 141.8     dicomweb_engines_test.go:498:   wado-meta    fail     fail wado.status http://127.0.0.1:41391/dicom-web/studies/1.3.6.1.4.1.5962.1.2.4.20040826185059.5457/metadata: expected 200, got 500  | fail wado.metadata.instance 1.2.826.0.1.3680043.8.498.33398961699581875222868204465690831265: expected in the metadata once, got 0 times  | fail wado.metadata.instance 1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457: expected in the metadata once, got 0 times  | fail wado.metadata.attribute 1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457 PatientID: expected ["4MR1"], got (instance missing) value in the original file vs. the metadata | fail wado.metadata.attribute 1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457 Modality: expected ["MR"], got (instance missing) value in the original file vs. the metadata | fail wado.metadata.attribute 1.2.826.0.1.3680043.8.498.33398961699581875222868204465690831265 PatientID: expected ["4MR1"], got (instance missing) value in the original file vs. the metadata | fail wado.metadata.attribute 1.2.826.0.1.3680043.8.498.33398961699581875222868204465690831265 Modality: expected ["MR"], got (instance missing) value in the original file vs. the metadata | engine error: 1 secret value(s) found in the output and replaced by [REDACTED]; the run fails (DVT-SRS-152)
+#32 141.8 --- PASS: TestRealDICOMwebSecretsNeverInArtefacts (7.14s)
+#32 141.8 === RUN   TestNetworkPositiveControls
+#32 141.8 === RUN   TestNetworkPositiveControls/ok
+#32 141.8     integration_test.go:126: [ok] echo    passed   C-ECHO status 0x0000 (Success)
+#32 141.8     integration_test.go:126: [ok] reject  passed   association with calling AE "LIBREDVT", called AE "NOT-FAKEPACS" rejected as expected
+#32 141.8     integration_test.go:126: [ok] store   passed   6 of 6 files stored with status 0x0000
+#32 141.8     integration_test.go:126: [ok] find    passed   1.2.276.0.7230010.3.1.2.296485376.1.1521713414.1800996: found (1 match(es)); 1.2.826.0.1.3680043.8.498.12406831542731051035295345080039845114: found (1 match(es)); 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: found (1 match(es)); 1.3.6.1.4.1.5962.1.2.4.20040826185059.5457: found (1 match(es))
+#32 141.8     integration_test.go:126: [ok] move    passed   6 of 6 expected instances received; pixel data identical for 6 of 6 sent files
+#32 141.8 === RUN   TestNetworkPositiveControls/refuse-store
+#32 141.8     integration_test.go:126: [refuse-store] echo    passed   C-ECHO status 0x0000 (Success)
+#32 141.8     integration_test.go:126: [refuse-store] reject  passed   association with calling AE "LIBREDVT", called AE "NOT-FAKEPACS" rejected as expected
+#32 141.8     integration_test.go:126: [refuse-store] store   failed   fixtures/ct_explicit_le.dcm: C-STORE status 0xA700 ; fixtures/ct_j2k.dcm: C-STORE status 0xA700 ; fixtures/mr_jpeg_ls.dcm: C-STORE status 0xA700 ; fixtures/mr_rle.dcm: C-STORE status 0xA700 ; fixtures/sc_jpeg_baseline.dcm: C-STORE status 0xA700 ; fixtures/sc_jpeg_lossless.dcm: C-STORE status 0xA700 ; 0 of 6 files stored with status 0x0000
+#32 141.8     integration_test.go:126: [refuse-store] find    failed   no studies to query (no earlier store step succeeded)
+#32 141.8     integration_test.go:126: [refuse-store] move    failed   no studies to retrieve (no earlier store step succeeded or no file matched)
+#32 141.8 === RUN   TestNetworkPositiveControls/drop-one
+#32 141.8     integration_test.go:126: [drop-one] echo    passed   C-ECHO status 0x0000 (Success)
+#32 141.8     integration_test.go:126: [drop-one] reject  passed   association with calling AE "LIBREDVT", called AE "NOT-FAKEPACS" rejected as expected
+#32 141.8     integration_test.go:126: [drop-one] store   passed   6 of 6 files stored with status 0x0000
+#32 141.8     integration_test.go:126: [drop-one] find    passed   1.2.276.0.7230010.3.1.2.296485376.1.1521713414.1800996: found (1 match(es)); 1.2.826.0.1.3680043.8.498.12406831542731051035295345080039845114: found (1 match(es)); 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: found (1 match(es)); 1.3.6.1.4.1.5962.1.2.4.20040826185059.5457: found (1 match(es))
+#32 141.8     integration_test.go:126: [drop-one] move    failed   4 expected instance(s) not received: [1.2.276.0.7230010.3.1.4.8323329.15150.1506363677.126194 1.2.826.0.1.3680043.2.1143.6234428899086018376578420169896863246 1.2.826.0.1.3680043.8.498.33398961699581875222868204465690831265 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322]; 2 of 6 expected instances received; fixtures/ct_explicit_le.dcm: not received; fixtures/ct_j2k.dcm: not received; fixtures/mr_jpeg_ls.dcm: not received; fixtures/sc_jpeg_baseline.dcm: not received; pixel data identical for 2 of 6 sent files
+#32 141.8 === RUN   TestNetworkPositiveControls/alter-pixels
+#32 141.8     integration_test.go:126: [alter-pixels] echo    passed   C-ECHO status 0x0000 (Success)
+#32 141.8     integration_test.go:126: [alter-pixels] reject  passed   association with calling AE "LIBREDVT", called AE "NOT-FAKEPACS" rejected as expected
+#32 141.8     integration_test.go:126: [alter-pixels] store   passed   6 of 6 files stored with status 0x0000
+#32 141.8     integration_test.go:126: [alter-pixels] find    passed   1.2.276.0.7230010.3.1.2.296485376.1.1521713414.1800996: found (1 match(es)); 1.2.826.0.1.3680043.8.498.12406831542731051035295345080039845114: found (1 match(es)); 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: found (1 match(es)); 1.3.6.1.4.1.5962.1.2.4.20040826185059.5457: found (1 match(es))
+#32 141.8     integration_test.go:126: [alter-pixels] move    failed   6 of 6 expected instances received; fixtures/ct_explicit_le.dcm: pixel data differs; fixtures/ct_j2k.dcm: pixel data differs; fixtures/mr_jpeg_ls.dcm: pixel data differs; fixtures/mr_rle.dcm: pixel data differs; fixtures/sc_jpeg_baseline.dcm: pixel data differs; fixtures/sc_jpeg_lossless.dcm: pixel data differs; pixel data identical for 0 of 6 sent files
+#32 141.8 === RUN   TestNetworkPositiveControls/accept-any
+#32 141.8     integration_test.go:126: [accept-any] echo    passed   C-ECHO status 0x0000 (Success)
+#32 141.8     integration_test.go:126: [accept-any] reject  failed   association with calling AE "LIBREDVT", called AE "NOT-FAKEPACS" was accepted; expected a rejection
+#32 141.8     integration_test.go:126: [accept-any] store   passed   6 of 6 files stored with status 0x0000
+#32 141.8     integration_test.go:126: [accept-any] find    passed   1.2.276.0.7230010.3.1.2.296485376.1.1521713414.1800996: found (1 match(es)); 1.2.826.0.1.3680043.8.498.12406831542731051035295345080039845114: found (1 match(es)); 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: found (1 match(es)); 1.3.6.1.4.1.5962.1.2.4.20040826185059.5457: found (1 match(es))
+#32 141.8     integration_test.go:126: [accept-any] move    passed   6 of 6 expected instances received; pixel data identical for 6 of 6 sent files
+#32 141.8 --- PASS: TestNetworkPositiveControls (20.52s)
+#32 141.8     --- PASS: TestNetworkPositiveControls/ok (4.72s)
+#32 141.8     --- PASS: TestNetworkPositiveControls/refuse-store (1.92s)
+#32 141.8     --- PASS: TestNetworkPositiveControls/drop-one (4.47s)
+#32 141.8     --- PASS: TestNetworkPositiveControls/alter-pixels (4.68s)
+#32 141.8     --- PASS: TestNetworkPositiveControls/accept-any (4.74s)
+#32 141.8 === RUN   TestNetworkTargetDownAndProductionGuard
+#32 141.8     integration_test.go:147: [down] echo    failed   association not established: association aborted
+#32 141.8     integration_test.go:147: [down] reject  failed   no association rejection received: no association rejection received (connection failed or aborted)
+#32 141.8     integration_test.go:147: [down] store   failed   association not established: association aborted
+#32 141.8     integration_test.go:147: [down] find    failed   no studies to query (no earlier store step succeeded)
+#32 141.8     integration_test.go:147: [down] move    failed   no studies to retrieve (no earlier store step succeeded or no file matched)
+#32 141.8     integration_test.go:154: [production] echo    passed   C-ECHO status 0x0000 (Success)
+#32 141.8     integration_test.go:154: [production] reject  passed   association with calling AE "LIBREDVT", called AE "NOT-FAKEPACS" rejected as expected
+#32 141.8     integration_test.go:154: [production] store   failed   refused: store steps only run against targets of class lab; fake is production
+#32 141.8     integration_test.go:154: [production] find    failed   no studies to query (no earlier store step succeeded)
+#32 141.8     integration_test.go:154: [production] move    failed   refused: move steps only run against targets of class lab; fake is production
+#32 141.8 --- PASS: TestNetworkTargetDownAndProductionGuard (2.96s)
+#32 141.8 === RUN   TestAssociatePositiveControls
+#32 141.8 --- PASS: TestAssociatePositiveControls (0.00s)
+#32 141.8 === RUN   TestAssociateExpectedRejection
+#32 141.8 --- PASS: TestAssociateExpectedRejection (0.00s)
+#32 141.8 === RUN   TestAssociateAbortCloseGarbageTimeoutAndRelease
+#32 141.8 --- PASS: TestAssociateAbortCloseGarbageTimeoutAndRelease (0.00s)
+#32 141.8 === RUN   TestProbeVerdictTable
+#32 141.8 --- PASS: TestProbeVerdictTable (0.00s)
+#32 141.8 === RUN   TestTLSRejectStep
+#32 141.8 --- PASS: TestTLSRejectStep (0.00s)
+#32 141.8 === RUN   TestTLSMoveNeedsSCPCertificate
+#32 141.8 --- PASS: TestTLSMoveNeedsSCPCertificate (0.00s)
+#32 141.8 === RUN   TestHappyPathPasses
+#32 141.8 --- PASS: TestHappyPathPasses (0.00s)
+#32 141.8 === RUN   TestProductionGuard
+#32 141.8 --- PASS: TestProductionGuard (0.00s)
+#32 141.8 === RUN   TestEchoAndRejectFailures
+#32 141.8 --- PASS: TestEchoAndRejectFailures (0.00s)
+#32 141.8 === RUN   TestStoreMoveCompareFailures
+#32 141.8 --- PASS: TestStoreMoveCompareFailures (0.00s)
+#32 141.8 === RUN   TestUnknownTargetMeansStepsNotRun
+#32 141.8 --- PASS: TestUnknownTargetMeansStepsNotRun (0.00s)
+#32 141.8 === RUN   TestNativeReencodingIsNotedNotFailed
+#32 141.8 --- PASS: TestNativeReencodingIsNotedNotFailed (0.00s)
+#32 141.8 === RUN   TestDICOMwebDataStepsLabOnly
+#32 141.8 --- PASS: TestDICOMwebDataStepsLabOnly (0.00s)
+#32 141.8 === RUN   TestPlanMustFitTargetProtocol
+#32 141.8 --- PASS: TestPlanMustFitTargetProtocol (0.00s)
+#32 141.8 === RUN   TestSecretFileProblemsFailBeforeConnecting
+#32 141.8 --- PASS: TestSecretFileProblemsFailBeforeConnecting (0.00s)
+#32 141.8 === RUN   TestSecretInjectedIntoOutputIsRedactedAndFailsTheRun
+#32 141.8 --- PASS: TestSecretInjectedIntoOutputIsRedactedAndFailsTheRun (0.00s)
+#32 141.8 === RUN   TestStepProtocolTableMatchesRunner
+#32 141.8 --- PASS: TestStepProtocolTableMatchesRunner (0.00s)
+#32 141.8 === RUN   TestQidoPositiveControls
+#32 141.8 --- PASS: TestQidoPositiveControls (0.00s)
+#32 141.8 === RUN   TestQidoNoMatchAndPaging
+#32 141.8 --- PASS: TestQidoNoMatchAndPaging (0.00s)
+#32 141.8 === RUN   TestStowPositiveControls
+#32 141.8 --- PASS: TestStowPositiveControls (0.00s)
+#32 141.8 === RUN   TestStowRefusesNonDICOMWithoutSending
+#32 141.8 --- PASS: TestStowRefusesNonDICOMWithoutSending (0.00s)
+#32 141.8 === RUN   TestStowThenQidoWadoFromStore
+#32 141.8 --- PASS: TestStowThenQidoWadoFromStore (0.00s)
+#32 141.8 === RUN   TestWadoMetadata
+#32 141.8 --- PASS: TestWadoMetadata (0.00s)
+#32 141.8 === RUN   TestStowVerifyRetrieve
+#32 141.8 --- PASS: TestStowVerifyRetrieve (0.00s)
+#32 141.8 === RUN   TestBearerOverClearTextRefusedBeforeEngine
+#32 141.8 --- PASS: TestBearerOverClearTextRefusedBeforeEngine (0.00s)
+#32 141.8 PASS
+#32 141.8 ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	136.655s
+#32 141.8 === RUN   TestTargetsDefaultToProduction
+#32 141.8 --- PASS: TestTargetsDefaultToProduction (0.00s)
+#32 141.8 === RUN   TestTargetValidation
+#32 141.8 --- PASS: TestTargetValidation (0.00s)
+#32 141.8 === RUN   TestResultsNewestFirstAndDelete
+#32 141.8 --- PASS: TestResultsNewestFirstAndDelete (0.00s)
+#32 141.8 === RUN   TestSafeName
+#32 141.8 --- PASS: TestSafeName (0.00s)
+#32 141.8 === RUN   TestSaveUploadZip
+#32 141.8 --- PASS: TestSaveUploadZip (0.00s)
+#32 141.8 === RUN   TestV01TargetRecordLoadsAsDIMSE
+#32 141.8 --- PASS: TestV01TargetRecordLoadsAsDIMSE (0.00s)
+#32 141.8 === RUN   TestDICOMwebBaseURLRules
+#32 141.8 --- PASS: TestDICOMwebBaseURLRules (0.00s)
+#32 141.8 === RUN   TestBearerOverHTTPOnlyToLoopback
+#32 141.8 --- PASS: TestBearerOverHTTPOnlyToLoopback (0.00s)
+#32 141.8 === RUN   TestTargetSchemaIsStrict
+#32 141.8 --- PASS: TestTargetSchemaIsStrict (0.00s)
+#32 141.8 === RUN   TestTargetFileYAMLSameSchema
+#32 141.8 --- PASS: TestTargetFileYAMLSameSchema (0.00s)
+#32 141.8 === RUN   TestLoadSecretsChecksEveryReferencedFile
+#32 141.8 --- PASS: TestLoadSecretsChecksEveryReferencedFile (0.00s)
+#32 141.8 === RUN   TestLoadSecretsChecksCAAndClientKeyPair
+#32 141.8 --- PASS: TestLoadSecretsChecksCAAndClientKeyPair (0.00s)
+#32 141.8 PASS
+#32 141.8 ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/store	0.009s
+#32 141.8 === RUN   TestRefusesToStartWithoutPassword
+#32 141.8 --- PASS: TestRefusesToStartWithoutPassword (0.00s)
+#32 141.8 === RUN   TestEverythingButLoginAndHealthNeedsSession
+#32 141.8 --- PASS: TestEverythingButLoginAndHealthNeedsSession (0.00s)
+#32 141.8 === RUN   TestSessionExpiresAfterIdle
+#32 141.8 2026/12/01 15:19:57 INFO login ip=127.0.0.1
+#32 141.8 --- PASS: TestSessionExpiresAfterIdle (0.00s)
+#32 141.8 === RUN   TestCSRFAndLoginRateLimit
+#32 141.8 2026/12/01 15:19:57 INFO login ip=127.0.0.1
+#32 141.8 2026/12/01 15:19:57 INFO target saved name=lab protocol=dimse class=lab tls=false
+#32 141.8 2026/12/01 15:19:57 WARN login failed ip=127.0.0.1
+#32 141.8 2026/12/01 15:19:57 WARN login failed ip=127.0.0.1
+#32 141.8 2026/12/01 15:19:57 WARN login failed ip=127.0.0.1
+#32 141.8 2026/12/01 15:19:57 WARN login failed ip=127.0.0.1
+#32 141.8 2026/12/01 15:19:57 WARN login failed ip=127.0.0.1
+#32 141.8 2026/12/01 15:19:57 WARN login rate limited ip=127.0.0.1
+#32 141.8 --- PASS: TestCSRFAndLoginRateLimit (0.00s)
+#32 141.8 === RUN   TestUploadValidateAndDelete
+#32 141.8 2026/12/01 15:19:57 INFO login ip=127.0.0.1
+#32 141.8 2026/12/01 15:19:57 INFO validation finished id=20261201-151957-6460ec59 files=1 verdict=pass
+#32 141.8 2026/12/01 15:19:57 INFO deleted id=20261201-151957-6460ec59
+#32 141.8 --- PASS: TestUploadValidateAndDelete (0.00s)
+#32 141.8 === RUN   TestTargetFormsUseTheTargetFileSchema
+#32 141.8 --- PASS: TestTargetFormsUseTheTargetFileSchema (0.00s)
+#32 141.8 === RUN   TestTargetsPageKeepsSecretsByReference
+#32 141.8 2026/12/01 15:19:57 INFO login ip=127.0.0.1
+#32 141.8 2026/12/01 15:19:57 INFO target saved name=vendor-web-lab protocol=dicomweb class=lab tls=true
+#32 141.8 2026/12/01 15:19:57 INFO target saved name=pacs-tls protocol=dimse class=production tls=true
+#32 141.8 2026/12/01 15:19:57 INFO target saved name=missing protocol=dicomweb class=lab tls=true
+#32 141.8 --- PASS: TestTargetsPageKeepsSecretsByReference (0.00s)
+#32 141.8 === RUN   TestPlansPageListsBundledExamplePlans
+#32 141.8 2026/12/01 15:19:57 INFO login ip=127.0.0.1
+#32 141.8 --- PASS: TestPlansPageListsBundledExamplePlans (0.00s)
+#32 141.8 PASS
+#32 141.8 ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/web	0.024s
+#32 DONE 142.0s
+
+#33 exporting to image
+#33 exporting layers
+#33 exporting layers 4.9s done
+#33 exporting manifest sha256:8f8c0a5b195e20b3dec5554b720c67844e7e18f56b572757e28e9b8590d643c3 0.0s done
+#33 exporting config sha256:26854e1a23667e7ae9d38b8ac627e74b1f3d9eb5f617ebc7df0ac8b58ac84850 0.0s done
+#33 exporting attestation manifest sha256:48e60ffa7d87e3c037eae23d401145677e4d7b971741a430eb511f75cab9b093 0.0s done
+#33 exporting manifest list sha256:2cd8a3e4f4805ed1a59696681320bce7be2c0cad27c745c2ec58d171d41227c4 0.0s done
+#33 naming to moby-dangling@sha256:2cd8a3e4f4805ed1a59696681320bce7be2c0cad27c745c2ec58d171d41227c4 done
+#33 unpacking to moby-dangling@sha256:2cd8a3e4f4805ed1a59696681320bce7be2c0cad27c745c2ec58d171d41227c4
+#33 unpacking to moby-dangling@sha256:2cd8a3e4f4805ed1a59696681320bce7be2c0cad27c745c2ec58d171d41227c4 3.8s done
+#33 DONE 8.7s

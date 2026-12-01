@@ -1,0 +1,10 @@
+baseline rc=0
+M1-unpinned-zstd: KILLED (rc=1)     arch_test.go:186: apt package "libzstd1" is not pinned to an exact version
+M2-unpinned-pam-first: KILLED (rc=1)     arch_test.go:186: apt package "libpam0g" is not pinned to an exact version
+M3-unpinned-zlib-last: KILLED (rc=1)     arch_test.go:186: apt package "zlib1g" is not pinned to an exact version
+M4-blanket-upgrade: KILLED (rc=1)     arch_test.go:178: Dockerfile runs a blanket apt-get upgrade; pin the packages instead
+M5-dist-upgrade: KILLED (rc=1)     arch_test.go:178: Dockerfile runs a blanket apt-get upgrade; pin the packages instead
+M6-extra-unpinned-pkg: KILLED (rc=1)     arch_test.go:186: apt package "curl" is not pinned to an exact version
+final rc=0
+Dockerfile restored to working version
+restored-ok
