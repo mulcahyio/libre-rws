@@ -112,8 +112,9 @@ workstation installer end to end.
    admin endpoint auth and an audit trail (ATNA) are still to do.
 5. Helm chart, config hot-reload for `remote_aes`, case-insensitive
    PatientName matching, StudyTime range matching.
-6. Replace `ImplementationClassUID` (currently gonetdicom's root) with an
-   Libre RWS-owned UID root.
+6. ~~Replace `ImplementationClassUID` (gonetdicom's root) with a Libre
+   Systems UID root~~ (done, issue #30: `1.3.6.1.4.1.67686`, see
+   `docs/qms/uid-registry.md`).
 
 ## Naming
 
@@ -123,7 +124,7 @@ The product family is **Libre**: "Libre" plus a short code for each module.
 |---|---|---|
 | **Libre RWS** | The platform. RWS = Radiology Workflow System. | RWS |
 | **Libre DCM** | The DICOM module (program `LibreDCM`). DCM = DICOM. | RWS DICOM (`rws-dicom`) |
-| **Libre WT** | Libre Watch Tower, the web management console (v0.1: accounts, Study Exceptions queue, audit log; see `modules/wt/README.md`). WT = Watch Tower. | RWS DICOM management console |
+| **Libre WT** | Libre Watch Tower, the web management console (accounts, one or more LibreDCM instances, fleet page, status, Study Exceptions queue, audit log; see `modules/wt/README.md`). WT = Watch Tower. | RWS DICOM management console |
 
 New modules follow the same pattern, e.g. Libre MWL for the modality
 worklist. Since 0.2.0 the code uses the new names: the `LibreDCM` binary, the
