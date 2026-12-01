@@ -38,6 +38,7 @@ type Config struct {
 	StandardPath string        // dicom-validator standard directory
 	Edition      string        // DICOM standard edition, e.g. 2026d
 	Timeout      time.Duration // per engine invocation
+	Version      string        // LibreDVT build version: sets the DICOM identification (DVT-SRS-082)
 }
 
 // Output of one process.
@@ -51,6 +52,9 @@ type Output struct {
 func run(ctx context.Context, timeout time.Duration, name string, args ...string) (Output, error) {
 	if timeout <= 0 {
 		timeout = 2 * time.Minute
+	}
+	if err := checkNoSecrets(ctx, name, args); err != nil {
+		return Output{ExitCode: -1}, err
 	}
 	ctx, cancel := context.WithTimeout(ctx, timeout)
 	defer cancel()
@@ -199,6 +203,7 @@ type ProbeFile struct {
 	SOPClassUID       string `json:"sop_class_uid"`
 	SOPInstanceUID    string `json:"sop_instance_uid"`
 	StudyInstanceUID  string `json:"study_instance_uid"`
+	SeriesInstanceUID string `json:"series_instance_uid"`
 	TransferSyntaxUID string `json:"transfer_syntax_uid"`
 }
 
