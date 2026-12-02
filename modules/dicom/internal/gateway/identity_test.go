@@ -27,7 +27,7 @@ func wantImplementation(t *testing.T) (classUID, versionName string) {
 	if buildinfo.Version != "dev" {
 		t.Skipf("expected values are spelled out for the dev build, not %q", buildinfo.Version)
 	}
-	return "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_0_0"
+	return "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"
 }
 
 // metaElements reads the File Meta group of a Part 10 file with its own
@@ -66,7 +66,7 @@ func metaElements(t *testing.T, file []byte) map[uint16][]byte {
 // the A-ASSOCIATE-RQ it sends as a C-MOVE requestor, and a Part 10 file it
 // stores, and checks the Implementation Class UID and Version Name in all
 // three (ANOM-007: they used to be gonetdicom's).
-// Verifies: DCM-SRS-098
+// Verifies: DCM-SRS-102
 func TestImplementationIdentification(t *testing.T) {
 	wantUID, wantName := wantImplementation(t)
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)

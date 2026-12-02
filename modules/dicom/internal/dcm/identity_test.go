@@ -13,9 +13,12 @@ import (
 	"github.com/mulcahyio/libre-rws/platform/dicomuid"
 )
 
-// Verifies: DCM-SRS-098
+// Verifies: DCM-SRS-102
 func TestImplementationFromBuildVersion(t *testing.T) {
 	uid, name := dicomuid.Implementation(dicomuid.LibreDCM, buildinfo.Version)
+	if bu, bn := buildinfo.Implementation(); bu != uid || bn != name {
+		t.Fatalf("buildinfo.Implementation() = %q / %q, build version %q gives %q / %q", bu, bn, buildinfo.Version, uid, name)
+	}
 	if ImplementationClassUID != uid || ImplementationVersionName != name {
 		t.Fatalf("dcm identifies as %q / %q, build version %q gives %q / %q",
 			ImplementationClassUID, ImplementationVersionName, buildinfo.Version, uid, name)
@@ -23,7 +26,7 @@ func TestImplementationFromBuildVersion(t *testing.T) {
 	if !strings.HasPrefix(ImplementationClassUID, "1.3.6.1.4.1.67686.1.1.1.") || !strings.HasPrefix(ImplementationVersionName, "LIBREDCM_") {
 		t.Fatalf("not under the LibreDCM product arc: %q / %q", ImplementationClassUID, ImplementationVersionName)
 	}
-	if buildinfo.Version == "dev" && (ImplementationClassUID != "1.3.6.1.4.1.67686.1.1.1.0.0" || ImplementationVersionName != "LIBREDCM_0_0") {
+	if buildinfo.Version == "dev" && (ImplementationClassUID != "1.3.6.1.4.1.67686.1.1.1.0.0" || ImplementationVersionName != "LIBREDCM_DEV") {
 		t.Fatalf("dev build identifies as %q / %q", ImplementationClassUID, ImplementationVersionName)
 	}
 	file, err := Part10("1.2.840.10008.5.1.4.1.1.7", "1.3.6.1.4.1.67686.9.1.99", ExplicitVRLittleEndian, "", nil)
@@ -85,7 +88,7 @@ func goFiles(t *testing.T, dirs ...string) []string {
 // (1.2.826.0.1.3680043.10.541.1, GONETDICOM_001) for a field left empty, so
 // every ae.Config and ae.ServerConfig literal in shipped code must set both
 // from package dcm.
-// Verifies: DCM-SRS-098
+// Verifies: DCM-SRS-102
 func TestEveryAssociationConfigSetsImplementation(t *testing.T) {
 	root := repoRoot(t)
 	n := 0

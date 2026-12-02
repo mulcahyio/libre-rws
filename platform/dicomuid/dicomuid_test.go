@@ -2,8 +2,10 @@ package dicomuid
 
 import (
 	"encoding/json"
+	"fmt"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strconv"
 	"strings"
 	"sync"
@@ -12,7 +14,7 @@ import (
 	"time"
 )
 
-// Verifies: DCM-SRS-098
+// Verifies: DCM-SRS-102
 func TestImplementationLayout(t *testing.T) {
 	cases := []struct {
 		p                  Product
@@ -23,15 +25,22 @@ func TestImplementationLayout(t *testing.T) {
 		{LibreDCM, "0.2.0-beta.1-12-gabc1234", "1.3.6.1.4.1.67686.1.1.1.0.2", "LIBREDCM_0_2"},
 		{LibreDCM, "1.10", "1.3.6.1.4.1.67686.1.1.1.1.10", "LIBREDCM_1_10"},
 		{LibreDCM, "999.999.0", "1.3.6.1.4.1.67686.1.1.1.999.999", "LIBREDCM_999_999"},
-		{LibreDCM, "dev", "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_0_0"},
-		{LibreDCM, "ci", "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_0_0"},
-		{LibreDCM, "", "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_0_0"},
-		{LibreDCM, "1000.1.0", "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_0_0"},
-		{LibreDCM, "01.2.0", "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_0_0"},
-		{LibreDCM, "0.2x", "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_0_0"},
+		{LibreDCM, "dev", "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"},
+		{LibreDCM, "ci", "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"},
+		{LibreDCM, "", "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"},
+		{LibreDCM, "1000.1.0", "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"},
+		{LibreDCM, "01.2.0", "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"},
+		{LibreDCM, "0.2x", "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"},
+		{LibreDCM, "0.0.1", "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"},
+		{LibreDCM, "v0.0.0-rc.1", "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"},
+		{LibreDCM, "0.1.0", "1.3.6.1.4.1.67686.1.1.1.0.1", "LIBREDCM_0_1"},
+		{LibreDCM, "1.0.0", "1.3.6.1.4.1.67686.1.1.1.1.0", "LIBREDCM_1_0"},
 		{LibreWT, "0.2.0", "1.3.6.1.4.1.67686.1.2.1.0.2", "LIBREWT_0_2"},
+		{LibreWT, "dev", "1.3.6.1.4.1.67686.1.2.1.0.0", "LIBREWT_DEV"},
 		{LibreDVT, "0.1.0", "1.3.6.1.4.1.67686.1.3.1.0.1", "LIBREDVT_0_1"},
+		{LibreDVT, "local", "1.3.6.1.4.1.67686.1.3.1.0.0", "LIBREDVT_DEV"},
 		{LibreKey, "2.3.4", "1.3.6.1.4.1.67686.1.4.1.2.3", "LIBREKEY_2_3"},
+		{LibreKey, "ci", "1.3.6.1.4.1.67686.1.4.1.0.0", "LIBREKEY_DEV"},
 	}
 	for _, c := range cases {
 		uid, name := Implementation(c.p, c.version)
@@ -52,6 +61,36 @@ func TestImplementationLayout(t *testing.T) {
 		}
 	}()
 	Implementation(Product(5), "0.2.0")
+}
+
+// A development build must never send a released-looking name, and a
+// release must never send the development name (decision 2 of 2026-12-01).
+// Released names match <NAME>_<major>_<minor> with a version other than 0.0;
+// every other version gives <NAME>_DEV with the Class UID of version 0.0.
+// Verifies: DCM-SRS-102
+func TestDevelopmentAndReleaseNamesNeverMix(t *testing.T) {
+	releasedRE := regexp.MustCompile(`^LIBRE(DCM|WT|DVT|KEY)_(0|[1-9][0-9]{0,2})_(0|[1-9][0-9]{0,2})$`)
+	versions := []string{"dev", "ci", "local", "", "test", "0.0", "0.0.0", "0.0.9-beta.1", "1000.0.0", "x1.2",
+		"0.1", "0.2.0", "v0.2.0-beta.1", "0.2.0-beta.1-12-gabc1234", "1.0", "3.14.15", "999.999"}
+	for _, p := range []Product{LibreDCM, LibreWT, LibreDVT, LibreKey} {
+		for _, v := range versions {
+			uid, name := Implementation(p, v)
+			if Released(v) {
+				if !releasedRE.MatchString(name) || strings.HasSuffix(name, "_0_0") || strings.HasSuffix(uid, ".1.0.0") {
+					t.Errorf("release %q of product %d identifies as %q / %q", v, p, uid, name)
+				}
+				continue
+			}
+			if name != p.name()+"_DEV" || uid != fmt.Sprintf("%s.%d.1.0.0", ProductsArc, p) {
+				t.Errorf("development build %q of product %d identifies as %q / %q", v, p, uid, name)
+			}
+		}
+	}
+	for v, want := range map[string]bool{"dev": false, "": false, "0.0.1": false, "0.1.0": true, "v1.0.0-rc.1": true, "1000.1": false} {
+		if got := Released(v); got != want {
+			t.Errorf("Released(%q) = %v, want %v", v, got, want)
+		}
+	}
 }
 
 // Verifies: DCM-SRS-099

@@ -15,7 +15,6 @@ import (
 	"github.com/godicom-dev/godicom"
 
 	"github.com/mulcahyio/libre-rws/modules/dicom/internal/buildinfo"
-	"github.com/mulcahyio/libre-rws/platform/dicomuid"
 )
 
 const (
@@ -26,11 +25,12 @@ const (
 
 // ImplementationClassUID and ImplementationVersionName identify LibreDCM in
 // every association it accepts or requests and in every Part 10 file it
-// writes (DCM-SRS-098): 1.3.6.1.4.1.67686.1.1.1.<major>.<minor> and
+// writes (DCM-SRS-102): 1.3.6.1.4.1.67686.1.1.1.<major>.<minor> and
 // LIBREDCM_<major>_<minor> under the Libre Systems UID root
-// (docs/qms/uid-registry.md). Both come from the build version in package
-// buildinfo; a build without a release version identifies as 0.0.
-var ImplementationClassUID, ImplementationVersionName = dicomuid.Implementation(dicomuid.LibreDCM, buildinfo.Version)
+// (docs/qms/uid-registry.md). Both come from package buildinfo, the one
+// source of truth; a development build identifies as …1.1.1.0.0 /
+// LIBREDCM_DEV.
+var ImplementationClassUID, ImplementationVersionName = buildinfo.Implementation()
 
 // IsUncompressed reports whether ts is a native (non-encapsulated) syntax the
 // library can safely re-encode between.

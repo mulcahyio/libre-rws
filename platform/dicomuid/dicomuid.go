@@ -67,7 +67,7 @@ var versionRE = regexp.MustCompile(`^v?(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:[.+-].
 // ParseVersion returns the major and minor numbers of a build version such
 // as "0.2.0", "v0.2.0-beta.1" or "0.2.0-beta.1-12-gabc123". A version that
 // is not of that form ("dev", "ci", "") or that has a part above 999 gives
-// 0.0, ok=false: such builds identify as the never-released version 0.0.
+// 0.0, ok=false: such builds are not released (see Released, Implementation).
 func ParseVersion(version string) (major, minor int, ok bool) {
 	m := versionRE.FindStringSubmatch(version)
 	if m == nil {
@@ -81,13 +81,32 @@ func ParseVersion(version string) (major, minor int, ok bool) {
 	return major, minor, true
 }
 
+// devSuffix ends the Implementation Version Name of a build without a release
+// version (uid-registry.md §4 rule 3; decision 2 of 2026-12-01 in
+// docs/dhf/libredvt/decision-log.md).
+const devSuffix = "_DEV"
+
+// Released reports whether version is a release version that identifies as
+// <major>.<minor>: it parses (ParseVersion) and is not 0.0, which is never
+// released. Builds such as "dev", "ci", "" or "0.0.1" are not released.
+func Released(version string) bool {
+	major, minor, ok := ParseVersion(version)
+	return ok && (major != 0 || minor != 0)
+}
+
 // Implementation returns the Implementation Class UID (PS3.7 D.3.3.2) and
 // Implementation Version Name of product p built as version:
-// 1.3.6.1.4.1.67686.1.<p>.1.<major>.<minor> and <NAME>_<major>_<minor>.
-// It panics for an unallocated product: that is a programming error.
+// 1.3.6.1.4.1.67686.1.<p>.1.<major>.<minor> and <NAME>_<major>_<minor> for a
+// release; 1.3.6.1.4.1.67686.1.<p>.1.0.0 and <NAME>_DEV for a build without
+// a release version (see Released), so such a build can never be mistaken
+// for a release. It panics for an unallocated product: that is a
+// programming error.
 func Implementation(p Product, version string) (classUID, versionName string) {
 	if !p.Valid() {
 		panic(fmt.Sprintf("dicomuid: product %d is not allocated", p))
+	}
+	if !Released(version) {
+		return fmt.Sprintf("%s.%d.1.0.0", ProductsArc, p), p.name() + devSuffix
 	}
 	major, minor, _ := ParseVersion(version)
 	classUID = fmt.Sprintf("%s.%d.1.%d.%d", ProductsArc, p, major, minor)

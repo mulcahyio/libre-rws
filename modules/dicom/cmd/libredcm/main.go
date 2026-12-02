@@ -26,7 +26,7 @@ import (
 )
 
 // The version and build date are set at build time with -ldflags -X in
-// package buildinfo, the one source of truth (DCM-SRS-057, DCM-SRS-098).
+// package buildinfo, the one source of truth (DCM-SRS-057, DCM-SRS-102).
 
 type Config struct {
 	Admin   runtime.AdminConfig `yaml:"admin"`

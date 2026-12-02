@@ -257,10 +257,11 @@ func dcsExpected(t *testing.T) map[string]string {
 	// Association parameters (defaults).
 	d := DefaultConfig()
 	icuid, ivn := dicomuid.Implementation(dicomuid.LibreDCM, "0.2.0")
+	devUID, devName := dicomuid.Implementation(dicomuid.LibreDCM, "dev")
 	blocks["association-parameters"] = dcsTable([]string{"Name", "Value"}, [][]string{
 		{"Application Context Name", "`" + pdu.ApplicationContextName + "`"},
-		{"Implementation Class UID", "`1.3.6.1.4.1.67686.1.1.1.<major>.<minor>` (version 0.2.x: `" + icuid + "`)"},
-		{"Implementation Version Name", "`LIBREDCM_<major>_<minor>` (version 0.2.x: `" + ivn + "`)"},
+		{"Implementation Class UID", "`1.3.6.1.4.1.67686.1.1.1.<major>.<minor>` (version 0.2.x: `" + icuid + "`; development builds: `" + devUID + "`)"},
+		{"Implementation Version Name", "`LIBREDCM_<major>_<minor>` (version 0.2.x: `" + ivn + "`; development builds: `" + devName + "`)"},
 		{"Maximum PDU length received", fmt.Sprintf("Default: %d bytes (`max_pdu_length`)", d.MaxPDULength)},
 		{"Association negotiation timeout (acceptor)", fmt.Sprintf("Default: %s (`handshake_timeout`)", d.HandshakeTimeout)},
 		{"Idle timeout per PDU read or write", fmt.Sprintf("Default: %s (`idle_timeout`)", d.IdleTimeout)},

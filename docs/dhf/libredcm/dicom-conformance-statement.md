@@ -982,8 +982,8 @@ send and C-ECHO.
 | Name | Value |
 |---|---|
 | Application Context Name | `1.2.840.10008.3.1.1.1` |
-| Implementation Class UID | `1.3.6.1.4.1.67686.1.1.1.<major>.<minor>` (version 0.2.x: `1.3.6.1.4.1.67686.1.1.1.0.2`) |
-| Implementation Version Name | `LIBREDCM_<major>_<minor>` (version 0.2.x: `LIBREDCM_0_2`) |
+| Implementation Class UID | `1.3.6.1.4.1.67686.1.1.1.<major>.<minor>` (version 0.2.x: `1.3.6.1.4.1.67686.1.1.1.0.2`; development builds: `1.3.6.1.4.1.67686.1.1.1.0.0`) |
+| Implementation Version Name | `LIBREDCM_<major>_<minor>` (version 0.2.x: `LIBREDCM_0_2`; development builds: `LIBREDCM_DEV`) |
 | Maximum PDU length received | Default: 131072 bytes (`max_pdu_length`) |
 | Association negotiation timeout (acceptor) | Default: 30s (`handshake_timeout`) |
 | Idle timeout per PDU read or write | Default: 5m0s (`idle_timeout`) |
@@ -996,8 +996,13 @@ send and C-ECHO.
 <!-- dcs:end association-parameters -->
 
 The Implementation Class UID and Version Name follow the Libre Systems UID
-registry and change with each minor version; a build without a release
-version sends `1.3.6.1.4.1.67686.1.1.1.0.0` / `LIBREDCM_0_0` (DCM-SRS-098).
+registry and change with each minor version. A development build (no
+release version: `dev`, `ci`, a local build) sends
+`1.3.6.1.4.1.67686.1.1.1.0.0` / `LIBREDCM_DEV`, so it can never be taken for
+a release (DCM-SRS-102; Patrick Mulcahy's decision 2 of 2026-12-01,
+[decision log](../libredvt/decision-log.md)). Until that change, development
+builds sent `LIBREDCM_0_0`; the DCMTK evidence below was recorded with a
+build that carried the version `0.2.0`.
 DCMTK saw `1.3.6.1.4.1.67686.1.1.1.0.2` / `LIBREDCM_0_2` in the
 A-ASSOCIATE-AC and in LibreDCM's own A-ASSOCIATE-RQ, and the same
 identification in all 11 stored files (evidence 10, 32, 70). LibreDCM never
