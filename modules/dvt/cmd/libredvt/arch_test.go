@@ -66,6 +66,77 @@ func TestNoLibreDCMDICOMLibraries(t *testing.T) {
 	}
 }
 
+// Verifies: DVT-SRS-103
+func TestNoTLSVerificationBypass(t *testing.T) {
+	root := filepath.Join(repoRoot(t), "modules", "dvt")
+	banned := []*regexp.Regexp{
+		regexp.MustCompile(`InsecureSkipVerify`),
+		regexp.MustCompile(`CERT_NONE`),
+		regexp.MustCompile(`check_hostname\s*=\s*False`),
+		regexp.MustCompile(`hostname_checks_common_name\s*=\s*True`),
+		regexp.MustCompile(`_create_unverified_context`),
+		regexp.MustCompile(`(?i)insecure[_-]?skip`),
+	}
+	n := 0
+	err := filepath.Walk(root, func(p string, info os.FileInfo, err error) error {
+		if err != nil {
+			return err
+		}
+		rel, _ := filepath.Rel(root, p)
+		if info.IsDir() {
+			// Test peers and test data may build weak servers on purpose.
+			if rel == filepath.Join("internal", "fakepeer") || rel == filepath.Join("worker", "testdata") {
+				return filepath.SkipDir
+			}
+			return nil
+		}
+		if strings.HasSuffix(p, "_test.go") || !(strings.HasSuffix(p, ".go") || strings.HasSuffix(p, ".py")) {
+			return nil
+		}
+		b, err := os.ReadFile(p) // #nosec G304 G122 -- walking the repository's own sources in a test
+		if err != nil {
+			return err
+		}
+		n++
+		for _, re := range banned {
+			if loc := re.FindIndex(b); loc != nil {
+				t.Errorf("%s holds %q: no code path may weaken TLS verification (DVT-SRS-103)", rel, b[loc[0]:loc[1]])
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if n < 15 {
+		t.Fatalf("only %d source files scanned; walk is broken", n)
+	}
+}
+
+// The test peers in internal/fakepeer build weak TLS servers on purpose;
+// only tests may import them.
+func TestFakePeerOnlyImportedByTests(t *testing.T) {
+	root := filepath.Join(repoRoot(t), "modules", "dvt")
+	err := filepath.Walk(root, func(p string, info os.FileInfo, err error) error {
+		if err != nil || info.IsDir() || !strings.HasSuffix(p, ".go") || strings.HasSuffix(p, "_test.go") {
+			return err
+		}
+		f, err := parser.ParseFile(token.NewFileSet(), p, nil, parser.ImportsOnly)
+		if err != nil {
+			return err
+		}
+		for _, imp := range f.Imports {
+			if strings.Trim(imp.Path.Value, `"`) == "github.com/mulcahyio/libre-rws/modules/dvt/internal/fakepeer" {
+				t.Errorf("%s imports the test peer package", p)
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+}
+
 // Verifies: DVT-SRS-063
 func TestComposePublishesOnLocalhostByDefault(t *testing.T) {
 	b, err := os.ReadFile(filepath.Join(repoRoot(t), "deploy", "compose", "docker-compose.dvt.yml"))
@@ -98,6 +169,22 @@ func TestImageIsPinnedNonRootAndOffline(t *testing.T) {
 		}
 		if !strings.Contains(img, "@sha256:") {
 			t.Errorf("base image %s is not pinned by digest", img)
+		}
+	}
+	// OS packages added on top of the base image (security fixes not yet in
+	// any base digest) must be exact versions too: no unpinned install and
+	// no blanket upgrade.
+	if regexp.MustCompile(`apt-get\s+(-\S+\s+)*(dist-|full-)?upgrade`).MatchString(df) {
+		t.Error("Dockerfile runs a blanket apt-get upgrade; pin the packages instead")
+	}
+	for _, m := range regexp.MustCompile(`(?s)apt-get\s+install\s+(.*?)(&&|\n[^ 	]|$)`).FindAllStringSubmatch(df, -1) {
+		for _, f := range strings.Fields(strings.ReplaceAll(m[1], "\\", " ")) {
+			if strings.HasPrefix(f, "-") {
+				continue
+			}
+			if !regexp.MustCompile(`^[a-z0-9][a-z0-9+.-]*=[0-9][0-9A-Za-z.+:~-]*$`).MatchString(f) {
+				t.Errorf("apt package %q is not pinned to an exact version", f)
+			}
 		}
 	}
 	if !regexp.MustCompile(`(?m)^USER 10001`).MatchString(df) {

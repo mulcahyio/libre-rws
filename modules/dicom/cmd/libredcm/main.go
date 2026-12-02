@@ -15,6 +15,7 @@ import (
 	"time"
 
 	"github.com/mulcahyio/libre-rws/modules/dicom/internal/blob"
+	"github.com/mulcahyio/libre-rws/modules/dicom/internal/buildinfo"
 	"github.com/mulcahyio/libre-rws/modules/dicom/internal/control"
 	"github.com/mulcahyio/libre-rws/modules/dicom/internal/events"
 	"github.com/mulcahyio/libre-rws/modules/dicom/internal/gateway"
@@ -24,12 +25,8 @@ import (
 	"github.com/mulcahyio/libre-rws/platform/runtime"
 )
 
-// version and buildDate (YYYY-MM-DD, the release date checked against a
-// license's update period) are set at build time with -ldflags -X.
-var (
-	version   = "dev"
-	buildDate = ""
-)
+// The version and build date are set at build time with -ldflags -X in
+// package buildinfo, the one source of truth (DCM-SRS-057, DCM-SRS-098).
 
 type Config struct {
 	Admin   runtime.AdminConfig `yaml:"admin"`
@@ -45,6 +42,17 @@ type Config struct {
 	} `yaml:"index"`
 	Events  events.Config    `yaml:"events"`
 	License licensing.Config `yaml:"license"`
+	Control struct {
+		// BackupDir is the only place POST /control/v1/backup writes index
+		// snapshots to (DCM-SRS-090). Empty: backups through the control
+		// API are off. A client can never choose or change this path.
+		BackupDir string `yaml:"backup_dir" env:"LIBRE_DCM_CONTROL_BACKUP_DIR"`
+		// OverlayFile is the file LibreDCM writes configuration changes
+		// from the control API to (DCM-SRS-093). It can hold only the two
+		// settings that change without a restart. Empty: configuration
+		// edit through the control API is off.
+		OverlayFile string `yaml:"overlay_file" env:"LIBRE_DCM_CONTROL_OVERLAY_FILE"`
+	} `yaml:"control"`
 }
 
 func defaults() Config {
@@ -56,6 +64,7 @@ func defaults() Config {
 	c.Events.Driver = "log"
 	c.Events.LegacySubjects = true
 	c.License.File = "./data/license.lic"
+	c.Control.OverlayFile = "./data/config-overlay.yaml"
 	return c
 }
 
@@ -80,7 +89,7 @@ func main() {
 	backupTo := flag.String("backup", "", "write a consistent snapshot of the SQLite index to PATH and exit (safe while the module runs)")
 	flag.Parse()
 	if *showVersion {
-		fmt.Println(version)
+		fmt.Println(buildinfo.Version)
 		return
 	}
 	if *healthcheck != "" {
@@ -113,26 +122,12 @@ func main() {
 	}
 }
 
-// loadConfig reads the YAML file, applies environment overrides and merges
+// loadConfig reads the YAML file, then the overlay file the control API
+// writes (overlay.go), applies environment overrides and merges
 // LIBRE_DCM_REMOTE_AES (or the old RWS_DICOM_REMOTE_AES) into the destination table (environment wins per entry).
 func loadConfig(cfgPath string) (Config, error) {
-	cfg := defaults()
-	if err := config.Load(cfgPath, &cfg); err != nil {
-		return cfg, err
-	}
-	if v := config.Getenv("LIBRE_DCM_REMOTE_AES", "RWS_DICOM_REMOTE_AES"); v != "" {
-		aes, err := parseRemoteAEs(v)
-		if err != nil {
-			return cfg, err
-		}
-		if cfg.DICOM.RemoteAEs == nil {
-			cfg.DICOM.RemoteAEs = map[string]gateway.RemoteAE{}
-		}
-		for k, a := range aes {
-			cfg.DICOM.RemoteAEs[k] = a
-		}
-	}
-	return cfg, nil
+	cfg, _, err := loadConfigOverlay(cfgPath, nil, nil)
+	return cfg, err
 }
 
 // backup snapshots the index without stopping a running module. Images are
@@ -155,12 +150,46 @@ func backup(cfgPath, dest string) error {
 	return idx.Backup(ctx, dest)
 }
 
+// app is a built, not yet running, node: the chassis, its components and
+// what must be closed when it stops.
+type app struct {
+	rt         *runtime.Runtime
+	gw         *gateway.Gateway
+	components []runtime.Component
+	closers    []func()
+}
+
+func (a *app) close() {
+	for i := len(a.closers) - 1; i >= 0; i-- {
+		a.closers[i]()
+	}
+}
+
 func run(cfgPath string) error {
-	cfg, err := loadConfig(cfgPath)
+	a, err := build(cfgPath)
+	if a != nil {
+		defer a.close()
+	}
 	if err != nil {
 		return err
 	}
-	rt := runtime.New("LibreDCM", version, cfg.Admin)
+	return a.rt.Run(context.Background(), a.components...)
+}
+
+// build loads the configuration and wires the node together without
+// starting any listener (tests use it to exercise the real wiring).
+func build(cfgPath string) (*app, error) {
+	cfg, use, err := loadConfigOverlay(cfgPath, nil, nil)
+	if err != nil {
+		return nil, err
+	}
+	fileKeys, err := config.FileKeys(cfgPath)
+	if err != nil {
+		return nil, err
+	}
+	a := &app{}
+	rt := runtime.New("LibreDCM", buildinfo.Version, cfg.Admin)
+	a.rt = rt
 	log := rt.Logger
 	ctx := context.Background()
 
@@ -174,7 +203,7 @@ func run(cfgPath string) error {
 		err = fmt.Errorf("storage driver %q not supported (fs, s3)", cfg.Storage.Driver)
 	}
 	if err != nil {
-		return err
+		return a, err
 	}
 
 	if cfg.Index.Driver == "sqlite" {
@@ -184,32 +213,55 @@ func run(cfgPath string) error {
 	}
 	idx, err := index.Open(ctx, cfg.Index.Driver, cfg.Index.DSN)
 	if err != nil {
-		return err
+		return a, err
 	}
-	defer idx.Close()
+	a.closers = append(a.closers, func() { _ = idx.Close() })
 
 	pub, err := events.New(ctx, cfg.Events, log)
 	if err != nil {
-		return err
+		return a, err
 	}
-	defer pub.Close()
+	a.closers = append(a.closers, func() { _ = pub.Close() })
 
 	rt.AddReadinessCheck("storage", blobs.Check)
 	rt.AddReadinessCheck("index", idx.Ping)
 	rt.AddReadinessCheck("events", pub.Check)
 
 	gw := gateway.New(cfg.DICOM, rt.NodeID, log, rt.Registry, blobs, idx, pub)
-	// Control API for Libre WT (DCM-SRS-077); refused unless an admin token is set.
-	(&control.API{Index: idx, Resolver: gw}).Register(rt)
-	lic, err := licensing.New(cfg.License, version, parseBuildDate(), log, rt.Registry)
+	a.gw = gw
+	lic, err := licensing.New(cfg.License, buildinfo.Version, parseBuildDate(), log, rt.Registry)
 	if err != nil {
-		return fmt.Errorf("license: %w", err)
+		return a, fmt.Errorf("license: %w", err)
 	}
 	// Licensing never touches the DICOM gateway (DCM-SRS-058). An unlicensed,
 	// unacknowledged node only blocks configuration reloads (DCM-SRS-060).
-	rl := &reloader{path: cfgPath, gw: gw, log: log}
+	rl := &reloader{path: cfgPath, overlayPath: cfg.Control.OverlayFile, gw: gw, log: log, use: use}
+	if use.RemoteAEs || use.AllowedAEs {
+		log.Info("live settings taken from the configuration overlay", "file", cfg.Control.OverlayFile,
+			"remote_aes", use.RemoteAEs, "allowed_aes", use.AllowedAEs)
+	}
+	// Control API for Libre WT (DCM-SRS-077, -080…097); refused unless an
+	// admin token is set. It reads the licence state and offers the licence
+	// functions but lives outside the gateway: licensing never touches DICOM
+	// services (DCM-SRS-058).
+	settings := config.Describe(&cfg, fileKeys)
+	api := &control.API{
+		Index: idx, Resolver: gw, Live: gw,
+		Node: control.Node{ID: rt.NodeID, AETitle: cfg.DICOM.AETitle, Version: buildinfo.Version, Started: rt.Started(),
+			DICOMListen: cfg.DICOM.Listen, DICOMTLS: cfg.DICOM.TLSCertFile != "", AdminTLS: rt.AdminTLS(),
+			Storage: cfg.Storage.Driver, Index: cfg.Index.Driver, Events: cfg.Events.Driver,
+			AuditLogOff: cfg.DICOM.AuditLogOff},
+		Ready: rt.Readiness, Metrics: rt.Registry, License: lic.Summary,
+		Settings: settings, RemoteAEEnv: remoteAEsFromEnv(),
+		Secrets: append(control.SecretValues(settings), rt.AdminSecrets()...),
+		Logs:    rt.Logs, Audit: rt.Audit,
+		AuditLog: log, Echo: control.DICOMEcho, Reloader: rl, Data: gw, Editor: rl,
+		Backup: &control.Backup{Dir: cfg.Control.BackupDir, Driver: cfg.Index.Driver, Snapshot: idx.Backup,
+			IndexBytes: func() (int64, error) { return sqliteSize(cfg.Index.DSN) }},
+	}
 	components := []runtime.Component{gw, rl}
 	if lic != nil {
+		api.Licence = lic // a nil *Licensing must stay a nil interface (source build)
 		rl.gate = lic.ConfigChangesAllowed
 		rt.AddVersionInfo(lic.Info)
 		components = append(components, lic)
@@ -220,12 +272,29 @@ func run(cfgPath string) error {
 		gw.UseOutbox(relay)
 		components = append(components, relay)
 	}
+	api.Register(rt)
 	for old, repl := range config.DeprecatedInUse() {
 		log.Warn("deprecated setting; rename it", "old", old, "new", repl)
 	}
-	log.Info("LibreDCM starting", "version", version,
+	log.Info("LibreDCM starting", "version", buildinfo.Version,
 		"storage", cfg.Storage.Driver, "index", cfg.Index.Driver, "events", cfg.Events.Driver)
-	return rt.Run(ctx, components...)
+	a.components = components
+	return a, nil
+}
+
+// remoteAEsFromEnv names the destinations that LIBRE_DCM_REMOTE_AES (or its
+// old name) supplies. The environment is fixed while the process runs, so
+// this also holds after a reload.
+func remoteAEsFromEnv() map[string]bool {
+	out := map[string]bool{}
+	if v := config.Getenv("LIBRE_DCM_REMOTE_AES", "RWS_DICOM_REMOTE_AES"); v != "" {
+		if aes, err := parseRemoteAEs(v); err == nil {
+			for name := range aes {
+				out[name] = true
+			}
+		}
+	}
+	return out
 }
 
 // probe lets distroless images (no curl/wget) run a container health check.
@@ -260,6 +329,21 @@ func sqlitePath(dsn string) string {
 		}
 	}
 	return p
+}
+
+// sqliteSize is the size of a SQLite index on disk: the database file plus
+// its write-ahead log.
+func sqliteSize(dsn string) (int64, error) {
+	p := sqlitePath(dsn)
+	st, err := os.Stat(p)
+	if err != nil {
+		return 0, err
+	}
+	n := st.Size()
+	if wal, err := os.Stat(p + "-wal"); err == nil {
+		n += wal.Size()
+	}
+	return n, nil
 }
 
 func envOr(def string, names ...string) string {

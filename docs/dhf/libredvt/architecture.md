@@ -4,7 +4,7 @@
 |---|---|
 | Document | DHF-DVT-ARCH |
 | Status | **DRAFT for approval** (written 2026-11-10 by Hermes/Claude) |
-| Related | `SRS.md`, `risk-management.md`, `cybersecurity.md`; research: vault note *LibreDCMTK Research* |
+| Related | `SRS.md`, `risk-management.md`, `cybersecurity.md`, `plan-schema.md`, `evidence-model.md`; research: vault note *LibreDCMTK Research* |
 
 ## 1. Purpose
 
@@ -61,13 +61,19 @@ Go packages under `modules/dvt/`:
 | `internal/report` | JUnit XML and self-contained HTML (DVT-SRS-043, -044) |
 | `internal/store` | Targets, uploads and results in the data directory (DVT-SRS-020, -045) |
 | `internal/web` | HTTP handlers, sessions, CSRF, login rate limit, embedded templates and CSS (DVT-SRS-060…-062, -066) |
+| `internal/redact` | Secret scan and redaction of artefacts before writing (v0.2, DVT-SRS-152) |
+| `internal/fakepeer` | Test only: synthetic PKI and scripted DICOM upper-layer/TLS peer for the association and TLS controls (v0.2) |
 
 Python worker `modules/dvt/worker/libredvt_worker.py`: one process per
 request, arguments on the command line, one JSON document on stdout, non-zero
 exit only for worker failures (a failed DICOM check is a normal JSON result).
 Commands: `versions`, `probe`, `iod`, `echo`, `store`, `find`, `move`,
 `reject`. The worker never decides a verdict; Go applies the rules, so the
-pass/fail logic lives in one tested place.
+pass/fail logic lives in one tested place. Network commands also get
+`--impl-uid`/`--impl-version`: LibreDVT's own Implementation Class UID and
+Version Name, computed in Go from the build version (`engine.Implementation`,
+DVT-SRS-082, `docs/qms/uid-registry.md`); the worker sends them instead of
+pynetdicom's and writes them in received files.
 
 ## 4. Test plans
 
@@ -115,7 +121,7 @@ LibreDVT is a QMS tool, so these are recorded as tool configuration items
 
 | Item | Version | Purpose | Licence |
 |---|---|---|---|
-| python:3.12-slim-bookworm | pinned by digest in `Dockerfile.dvt` | runtime base | PSF / Debian |
+| python:3.12-slim-bookworm | pinned by digest in `Dockerfile.dvt` (since 2026-12-01 `sha256:44cf1793…`, Python 3.12.16), plus six Debian security updates pinned to exact versions until a base digest ships them (issue #42) | runtime base | PSF / Debian |
 | golang | as LibreDCM | build | BSD-3 |
 | dicom3tools (PyPI wheel) | 20260927 (dicom3tools 1.00.snapshot.20260927113651) | `dciodvfy`, `dcentvfy` | BSD-style; wheel Apache-2.0 |
 | dicom-validator | 0.9.0 | IOD validation | MIT |
@@ -128,3 +134,211 @@ LibreDVT is a QMS tool, so these are recorded as tool configuration items
 
 All are compatible with LibreDVT's Apache-2.0 licence. DVTk (LGPL) and
 Wireshark (GPL) are not used in v0.1.
+
+## 7. v0.2 design (DRAFT for approval)
+
+Written 2026-11-19 by Hermes/Claude for issue #34 (decisions D1–D5 in
+`v0.2-plan.md`). Details: `plan-schema.md` (targets, plans, settings) and
+`evidence-model.md` (results). Requirements: `SRS.md` §6–§12.
+
+```mermaid
+flowchart TB
+  subgraph Go["Go (modules/dvt), never decodes DICOM"]
+    CLI["cmd/libredvt: run -targets FILE"]
+    WEB["internal/web: targets with protocol, TLS and secret refs"]
+    PLAN["internal/plan: strict schema, step type vs protocol"]
+    TGT["internal/store: targets (dimse, dicomweb), strict JSON"]
+    RUN["internal/runner: guards (lab only), one request at a time"]
+    ENG["internal/engine: worker client, output schema check"]
+    RES["internal/result: Evidence, assertions, DecideStep"]
+    RED["internal/redact, result.Redact, report.Render: secret scan before write"]
+    REP["internal/report: HTML, JUnit, JSON"]
+  end
+  subgraph Py["Python worker (libredvt_worker.py)"]
+    ASSOC["associate, tls_reject"]
+    DIMSE["echo, store, find, move, reject (TLS optional)"]
+    WEBC["qido, wado, stow: http.client + ssl, strict multipart parser"]
+  end
+  CLI --> PLAN
+  WEB --> TGT
+  WEB --> PLAN
+  PLAN --> RUN
+  TGT --> RUN
+  RUN --> ENG
+  ENG --> ASSOC
+  ENG --> DIMSE
+  ENG --> WEBC
+  ENG --> RES
+  RUN --> RES
+  RES --> RED
+  RED --> REP
+```
+
+Design decisions (settled here so later cards do not decide them again):
+
+1. **The worker does all network I/O, Go decides.** New worker commands:
+   `associate`, `tls-probe`, `qido`, `wado`, `stow`. Each prints facts as
+   JSON (`evidence-model.md` §3); Go checks the output's shape, builds the
+   assertions and decides (DVT-SRS-143, -144). This keeps the v0.1 split and
+   keeps DICOM decoding out of Go.
+2. **DICOMweb client from the Python standard library.** `http.client` and
+   `ssl`, with LibreDVT's own strict multipart parser (DVT-SRS-120). No new
+   Python package is planned; DICOM JSON is read with pydicom (already
+   pinned). If a card needs a new package, that is a SOUP change with its
+   own evaluation.
+3. **TLS from Python `ssl`.** One context factory used by every command:
+   `minimum_version` TLS 1.2 (or 1.3), `check_hostname = True`,
+   `verify_mode = CERT_REQUIRED`, CA file or system store. pynetdicom gets
+   that context for DIMSE TLS. Refusal probes build their own narrow context
+   and never carry credentials (DVT-SRS-105, -106).
+4. **Secrets.** Go passes file paths only; the worker reads the files
+   (DVT-SRS-153). Go also reads the configured secrets, only to scan
+   artefacts before writing them (DVT-SRS-152).
+5. **Independent test peers.** A tester must not share the libraries of
+   what it tests, so LibreDVT's own controls avoid the worker's libraries
+   (pynetdicom, Python `ssl`/OpenSSL, `http.client`) on the peer side:
+   DICOMweb and TLS positive controls use test servers written in Go
+   (`net/http`, `crypto/tls`) for the tests only; association controls use
+   DCMTK peers (`storescp` with association profiles, `+tls`) and a Go
+   raw-socket peer that sends scripted PDUs for abort, close, garbage and
+   silence. Cross-check: Orthanc with its DICOMweb plugin, digest-pinned,
+   test container only, never shipped. LibreDCM's libraries stay excluded
+   (DVT-SRS-080, architecture test).
+6. **Compatibility.** Target records without `protocol` are DIMSE; v0.1
+   plans, results and reports are unchanged (DVT-SRS-110, -142, -145).
+
+Implementation notes, card DVT-0.2/3 (2026-11-19, Hermes/Claude, DRAFT for
+approval). They settle details the decisions above left open:
+
+1. **`associate` uses a raw PS3.8 client in the worker, not pynetdicom.**
+   pynetdicom hides what the target answered (for example a context missing
+   from the A-ASSOCIATE-AC, an unparseable PDU, or role and asynchronous
+   operations replies). The worker writes and reads the association PDUs
+   itself with the standard library and reports every field; Go checks the
+   shape (`engine.checkAssociate`) and decides (`runner/assoc.go`). v0.1
+   steps keep pynetdicom.
+2. **One TLS client context factory** (`tls_client_context` in the worker) for
+   `associate`, the v0.1 DIMSE steps and later DICOMweb: TLS 1.2 or the
+   target's 1.3 minimum, `CERT_REQUIRED`, `check_hostname`,
+   `hostname_checks_common_name = False`, CA file or the image's trust
+   store, optional client certificate. A policy check refuses any context
+   that does not hold these values, so a code change that weakens one fails
+   the step as an engine error before any connection. The cipher list is
+   OpenSSL's default for the pinned image; a server that offers only legacy
+   suites (for example RSA key exchange with CBC) fails the handshake. That
+   is a fail-closed outcome, recorded in the evidence.
+3. **Refusal probes** (`tls-probe`) build their own narrow context: no
+   client certificate, no token, the old version offered at OpenSSL security
+   level 0 so the image can really offer TLS 1.0 and 1.1. They report an
+   observation (`handshake_completed`, `handshake_alert`, `dicom_reply`, …);
+   `runner.probeVerdict` maps it, and only a clear refusal passes.
+4. **Built-in Storage SCP with TLS** during a `move` to a TLS target uses
+   `scp_tls_cert`/`scp_tls_key`, verifies the target's client certificate
+   against the target's CA and requires it unless the target sets
+   `move_client_cert: optional`. Without the SCP certificate the step fails;
+   there is no clear-text fallback.
+5. **Go test peer `internal/fakepeer`** (test only; an architecture test
+   allows only `_test.go` files to import it): a synthetic PKI built with
+   `crypto/x509` (root, intermediate, unrelated CA; good, wrong-host,
+   CN-only, expired, not-yet-valid, self-signed and client leaves) and a
+   scripted upper-layer peer on `crypto/tls`/`net` that can accept, reject,
+   abort, close, send garbage, stay silent, drop or add a context, answer
+   roles and asynchronous operations, misbehave on release, connect back
+   for a move, and record what it received. It shares no code
+   with the worker (Python `ssl`/OpenSSL), so a defect in one cannot hide a
+   defect in the other.
+6. **No verification bypass anywhere in non-test code**
+   (`TestNoTLSVerificationBypass` scans the Go and Python sources outside
+   `internal/fakepeer` and test files for `InsecureSkipVerify`, `CERT_NONE`,
+   `_create_unverified_context`, a Common Name fallback and a disabled
+   host-name check).
+
+Implementation notes, card DVT-0.2/4 (2026-11-19, Hermes/Claude, DRAFT for
+approval):
+
+1. **DICOMweb client on the standard library.** The worker's `qido`,
+   `wado` and `stow` commands use `http.client` over a socket wrapped by
+   the one TLS context factory, one connection per request
+   (`Connection: close`), no redirect following, and a strict multipart
+   parser written for LibreDVT (RFC 2046/2387: boundary only from the
+   Content-Type, CRLF-anchored delimiters, closing delimiter required).
+   No new dependency.
+2. **Facts in the worker, decisions in Go.** The worker reports exchanges
+   (`HTTPInfo` with status, headers, body size/SHA-256/excerpt, part
+   facts), resolved query keys and keywords (it has the DICOM dictionary;
+   Go has none, DVT-SRS-080), the values of the checked tags per QIDO
+   object, per-part DICOM facts, metadata values and STOW response items.
+   `engine/dicomweb.go` holds the output to its schema (exchange order,
+   closed value sets, redacted `Authorization`, TLS facts on every https
+   request); `runner/dicomweb.go` builds every assertion. Pixel comparison
+   and object validation reuse the v0.1 `compare` and validation engines on
+   the received parts.
+3. **`from_store` searches one UID at a time** on the level's unique key,
+   so an archive's default page size cannot hide an object; `wado
+   from_store` retrieves each stored study and expects exactly the stored
+   instances (as v0.1 `move`). With `compare_pixels` and no
+   `transfer_syntax`, LibreDVT asks for `transfer-syntax=*` (stored syntax):
+   without a parameter PS3.18 lets a server answer Explicit VR Little
+   Endian, which the pixel check would report as a transcode.
+4. **Go DICOMweb test server** `internal/fakepeer/web.go` (test only, same
+   import restriction): `net/http`, `mime/multipart` and `encoding/json`
+   with about 50 fault switches (wrong boundary, truncated multipart,
+   non-DICOM part, wrong UIDs, failed instances reported as success,
+   redirects, oversized bodies, a token echoed into an error page). It
+   records each request's `Authorization`, the SHA-256 of each STOW part and
+   the maximum number of requests in progress at once (counted before any
+   response byte is written, so a sequential client can never be reported
+   as parallel; `TestWebConcurrencyMeasurement` shows parallel requests are
+   caught).
+5. **`tls_reject` on DICOMweb targets** reuses the probe with one bare HTTP
+   request (`--base-url`); see `cybersecurity.md` for the HTTP 400 rule.
+
+Implementation notes, card DVT-0.2/5 (2026-11-22, Hermes/Claude, DRAFT for
+approval):
+
+1. **One runner for CLI and web.** `Config.runner` in `cmd/libredvt` builds
+   the plan runner for both `libredvt serve` and `libredvt run`; only the
+   secrets directory differs (web: `secrets_dir`; CLI: none). Parity tests
+   run one plan and one target through both paths and compare verdicts,
+   assertions, problems, exchanges and instances (DVT-SRS-146).
+2. **Target forms on the target-file schema.** `web.TargetFromForm` maps
+   the two forms (DIMSE, DICOMweb) to `store.Target` and calls the same
+   `Normalize` as a target file; fields of the other protocol are copied so
+   they are rejected as in a file. Unknown form fields are refused, so an
+   inline secret cannot be posted. Saving also checks that every referenced
+   file lies under `secrets_dir` (`Target.CheckRefsUnder`, no file read);
+   the page shows the run-time file check (`LoadSecrets`, values dropped).
+3. **Reports.** `report.EndpointIdentity` collects TLS versions, ciphers,
+   distinct peer certificates (with validity at the start of the run) and
+   Implementation Class UID/Version Name pairs from the evidence. The HTML
+   template renders it and each step's evidence; JUnit gets the same facts
+   as properties and every assertion in `system-out`. `result.Run` gained
+   `target_info` (omitted when empty), so v0.1 runs round-trip unchanged
+   (golden files from the v0.1 code in `report/testdata`).
+4. **Template set per server.** `report.Template()` parses a fresh template
+   set: html/template cannot clone a set that has already rendered, which
+   failed the web UI when a report had been written earlier in the same
+   process (found by the parity test).
+5. **Bundled example plans** in `modules/dvt/plans/`: `libredcm-smoke-tls`,
+   `generic-dicom-tls-audit` (no lab-only step), `generic-dicomweb-audit`
+   (keeps no response-body excerpts).
+
+Test-only configuration items added by v0.2 (recorded in the tool
+validation when first used): Orthanc and its DICOMweb plugin (GPL-3.0 /
+AGPL-3.0, used only as an unmodified test container, not distributed with
+LibreDVT; first used in card DVT-0.2/4: `orthancteam/orthanc:26.11.1@sha256:25738bcd515926ac8d33cacf09729a410a32c0a65d6cb8e61bd86fce81a4cd30`,
+Orthanc 1.13.1, DICOMweb plugin 1.24), DCMTK 3.6.7 (BSD, already used for
+LibreDCM conformance).
+
+**Printable reports (card DVT-0.2/6, DRAFT for approval).**
+
+The HTML report is self-contained (inline stylesheet, no script). For a PDF
+deliverable the user prints it from a browser. The embedded stylesheet has
+one `@media print` block: light colours whatever the reader's colour scheme,
+every `<details>` section open (Chromium's `::details-content`), no scroll
+boxes or height limits that would clip content, rows and headings kept
+together, and the first (step name) column broken only between words
+(DVT-SRS-157). No PDF library is added: the PDF of the sample audit was
+printed with Chromium 155 headless (`--print-to-pdf`), a documentation tool
+outside the product. Report markup is unchanged, so v0.1 reports still
+render identically (DVT-SRS-145).

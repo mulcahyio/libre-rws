@@ -1,0 +1,69 @@
+commit dafec14a8e997b822ef4375772922b507b7f6383 dirty=0
+engine tests (docker build --target test) rc=0
+image build rc=0
+offline validate rc=0
+libpam-modules:amd64	1.5.2-6+deb12u3
+libpam-modules-bin	1.5.2-6+deb12u3
+libpam-runtime	1.5.2-6+deb12u3
+libpam0g:amd64	1.5.2-6+deb12u3
+libzstd1:amd64	1.5.4+dfsg2-5+deb12u1
+zlib1g:amd64	1:1.2.13.dfsg-1+deb12u1
+3.12.16 zlib 1.2.13 OpenSSL 3.0.22 25 Aug 2026
+== libre/dvt:ci rc=0
+== libre/dcm:ci rc=0
+== libre/wt:ci rc=0
+0
+PASS lines: 195 FAIL: 0 SKIP: 0
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/cmd/libredvt	4.518s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/engine	64.305s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/fakepeer	0.539s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/plan	0.010s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/redact	0.006s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/report	0.028s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/result	0.005s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	136.655s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/store	0.009s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/web	0.024s
+DONE
+== libre/dvt:ci
+
+Report Summary
+
+┌─────────────────────────────┬────────┬─────────────────┬─────────┐
+│           Target            │  Type  │ Vulnerabilities │ Secrets │
+├─────────────────────────────┼────────┼─────────────────┼─────────┤
+│ libre/dvt:ci (debian 12.15) │ debian │        0        │    -    │
+└─────────────────────────────┴────────┴─────────────────┴─────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+== libre/dvt:ci rc=0
+== libre/dcm:ci
+
+Report Summary
+
+┌─────────────────────────────┬────────┬─────────────────┬─────────┐
+│           Target            │  Type  │ Vulnerabilities │ Secrets │
+├─────────────────────────────┼────────┼─────────────────┼─────────┤
+│ libre/dcm:ci (debian 12.15) │ debian │        0        │    -    │
+└─────────────────────────────┴────────┴─────────────────┴─────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+== libre/dcm:ci rc=0
+== libre/wt:ci
+
+Report Summary
+
+┌────────────────────────────┬────────┬─────────────────┬─────────┐
+│           Target           │  Type  │ Vulnerabilities │ Secrets │
+├────────────────────────────┼────────┼─────────────────┼─────────┤
+│ libre/wt:ci (debian 12.15) │ debian │        0        │    -    │
+└────────────────────────────┴────────┴─────────────────┴─────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+== libre/wt:ci rc=0

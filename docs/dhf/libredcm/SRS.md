@@ -98,3 +98,71 @@ Research: vault `Projects/Libre RWS/Patient ID Conflict Handling Research.md`.
 | DCM-SRS-077 | LibreDCM shall offer a REST control API on the admin listener (`/control/v1/conflicts`: list, detail, plan, resolve) that refuses every request unless an admin token is configured and presented. Resolve shall require an action, an operator name, a reason and an explicit confirmation, shall act only on unresolved conflicts, and shall write an audit record (`PatientRecord.conflict-resolved`) with operator, action and reason. Plan shall describe the change without making it. | Active | HAZ-013, HAZ-008, HAZ-009 |
 | DCM-SRS-078 | For Patient ID conflicts, `correct_incoming` shall set the held instances' patient attributes to the study's indexed values and index them in the study; `correct_existing` shall set every archived instance of the study and the study row to the incoming patient's values, then index the held instances. Each rewritten file shall get an Original Attributes Sequence item (reason CORRECT) with pixel data and other elements unchanged. A correction shall be resumable after a failure. | Active | HAZ-013, HAZ-014 |
 | DCM-SRS-079 | `reject` shall close the conflict and keep its instances archived but never returned by query or retrieve. | Active | HAZ-013 |
+
+## 7. Control API v1 extension for Libre WT 0.2
+
+Added 2026-11-14 as **Draft** (issue #20; scope approved by Patrick Mulcahy
+on 2026-11-14: "Build Libre WT to support all LibreDCM functions developed to
+date"). The interface contract is `control-api-v1.md`. Each row becomes
+`Active` in the pull request that implements and verifies it
+(DCM-SRS-080…085: card WT-0.2/2; DCM-SRS-086…090 and -097: card WT-0.2/3;
+DCM-SRS-091…096: card WT-0.2/4; all issue #20). Hazards HAZ-015 and HAZ-016 are in `risk-management.md` §2a.
+
+Wording made exact when the rows became `Active` (card WT-0.2/3; the IDs and
+their meaning are unchanged): -086 names the endpoints it covers and the two
+audit records; -087 adds that the answer carries no error text of the peer;
+-088 adds the confirmation and the plan digest; -089 adds the source build;
+-090 adds the case that free space cannot be read.
+
+Wording made exact when the last six rows became `Active` (card WT-0.2/4,
+2026-11-16; the IDs and their meaning are unchanged): -091 names the three
+refusals and says that the audit record is written before a row is
+returned; -092 adds chosen instances, names the outcome per sub-operation
+and says "recorded as a patient conflict" where it said "held"; -093 adds
+that an overlay file with any other setting is refused as a whole; -095
+says "would refuse a calling AE that was active in the last 24 hours"
+where it said "an entry of a recently active peer is removed" (it also
+covers a list that starts to be enforced); -096 adds the number of study
+queries and the size of one send.
+
+| ID | Requirement | Status | Risk control for |
+|---|---|---|---|
+| DCM-SRS-080 | Every `/control/v1` endpoint shall refuse requests unless an admin token is configured and presented. Request bodies shall be JSON with unknown fields refused and a size limit; responses shall carry `Cache-Control: no-store`; `GET` requests shall never change state; error texts shall contain no secret. `GET /control/v1` shall list the features this node supports. | Active | HAZ-009, HAZ-015 |
+| DCM-SRS-081 | `GET /control/v1/status` shall report the node's identity (node ID, AE title, version), time, uptime, backends, readiness with the result of each check, licence state and the live counters for associations, rejected associations, stored instances by result, queries, retrieve sub-operations, pending outbox events, event publish failures and open patient conflicts. Check errors shall not contain credentials. | Active | HAZ-004, HAZ-006 |
+| DCM-SRS-082 | `GET /control/v1/config` shall return the running configuration with, for each setting, its source (default, file, overlay, environment) and whether it can be changed without a restart. Secrets (admin token, S3 access and secret keys, user and password in the index DSN and the event bus URL, TLS private keys, licence keys and licence file content) shall never be returned by any control endpoint. A setting that is not on the list of safe settings shall be returned as redacted. | Active | HAZ-009 |
+| DCM-SRS-083 | `GET /control/v1/remote-aes` and `GET /control/v1/allow-list` shall return the C-MOVE destinations and the calling-AE allow-list that are in force now, each entry with its source, and shall say whether the allow-list is enforced. | Active | HAZ-005, HAZ-007 |
+| DCM-SRS-084 | `GET /control/v1/audit` shall return recent audit records from a fixed-size in-memory buffer, filtered by event type, outcome and time and limited in number. The records shall hold no more patient data than the audit log and shall honour the patient-ID omission setting. | Active | HAZ-008, HAZ-009 |
+| DCM-SRS-085 | `GET /control/v1/logs` shall return recent log lines from a fixed-size in-memory buffer, filtered by minimum level and time and limited in number, without audit records. | Active | HAZ-004, HAZ-009 |
+| DCM-SRS-086 | Every action endpoint of the control API v1 extension (`control-api-v1.md` §4 and §5; the conflict resolve endpoint keeps the rules of DCM-SRS-077) shall carry an operator name, a reason and a request ID, and shall be refused without them. Each such request shall write an audit record with operator, reason and request ID before the action starts and a second record with the outcome; a refused request shall write a refusal record. When the record before the action cannot be written, the action shall not be done. A request ID repeated within 10 minutes shall return the first result without acting again, and a request ID used for a different request shall be refused. | Active | HAZ-008, HAZ-015 |
+| DCM-SRS-087 | `POST /control/v1/echo` shall send a DICOM C-ECHO to a configured remote AE given by name, or to a given host, port and AE title, within a timeout, and report success or the stage that failed and the duration. An unknown remote AE name shall be refused. No patient data shall be sent. The answer shall carry no error text from the peer or the operating system. | Active | HAZ-004, HAZ-005 |
+| DCM-SRS-088 | `POST /control/v1/reload` shall reload the configuration through the same path as SIGHUP, including the licence acknowledgement block, and report what changed. Its plan shall show the difference between the running settings and the settings a reload would load. A configuration that fails to load or validate shall be reported and shall leave the running settings unchanged. The reload shall act only when the request carries an explicit confirmation and the digest of an unchanged plan. | Active | HAZ-005, HAZ-007, HAZ-015 |
+| DCM-SRS-089 | The control API shall offer the licence functions: status, acknowledgement by the named operator, activation request, licence file installation and online activation, using the existing licensing code. An invalid licence shall be refused and the installed licence kept. Licence keys shall not be logged, audited or returned in full. No licence endpoint shall be able to refuse, delay or interrupt DICOM services. A build that needs no licence shall say so and refuse the licence actions. | Active | HAZ-010, HAZ-008 |
+| DCM-SRS-090 | `POST /control/v1/backup` shall write a consistent snapshot of the SQLite index into the directory configured on the node, under a file name made by LibreDCM, and report file name, size and SHA-256. It shall accept no path from the client, never overwrite an existing file, refuse when the directory is not configured, when free space is too low or cannot be determined, or when another backup is running, and `GET /control/v1/backups` shall list the snapshots. No endpoint shall download or delete a snapshot. | Active | HAZ-001, HAZ-004, HAZ-009 |
+| DCM-SRS-091 | `GET /control/v1/studies` shall query the index at patient, study, series and image level with the same matching rules and the same patient-conflict visibility rules as C-FIND. It shall refuse a query without a matching key, a key it does not match on and a key that does not apply at the level; limit and page the result; say when more rows exist; require the name of the operator; write a query audit record naming the operator before a row is returned; and keep the query values out of the log outside that audit record. | Active | HAZ-002, HAZ-009, HAZ-013 |
+| DCM-SRS-092 | `POST /control/v1/send` shall send a study, chosen series or chosen instances of it to a configured remote AE given by name, over the same send path as C-MOVE. It shall require the Patient ID and refuse when it does not match the study's indexed Patient ID; refuse an unknown destination; never send instances that are recorded as a patient conflict; and act only when the request carries the digest of an unchanged plan and an explicit confirmation. The plan shall show destination address, patient, study and instance count. The result shall give the outcome per sub-operation (counts, and the SOP Instance UIDs that failed or got a warning) and shall be audited with operator, destination, study and patient. | Active | HAZ-016, HAZ-005, HAZ-008, HAZ-013 |
+| DCM-SRS-093 | The control API shall allow editing only the settings that can change without a restart (remote AEs, calling-AE allow-list). The change shall be validated by the normal configuration loader, written atomically to an overlay file owned by LibreDCM (the administrator's configuration file is never rewritten), and applied through the normal reload. An invalid change or a failed reload shall leave the running settings and the overlay unchanged. A setting fixed by an environment variable shall be refused. An overlay file that holds any other setting shall be refused as a whole. Apply shall require the digest of an unchanged plan and an explicit confirmation. | Active | HAZ-015, HAZ-005, HAZ-007 |
+| DCM-SRS-094 | LibreDCM shall keep the previous overlay version with time, operator and reason, and shall offer a rollback to it through the same plan and apply steps. | Active | HAZ-015 |
+| DCM-SRS-095 | A planned change that weakens a risk control (the allow-list becomes empty; the allow-list would refuse a calling AE that was active in the last 24 hours; a destination is removed or pointed at another address) shall carry a warning, and apply shall be refused unless the request acknowledges each such warning by its code. | Active | HAZ-015, HAZ-007, HAZ-005 |
+| DCM-SRS-096 | Control requests shall not degrade DICOM services: results and buffers shall be bounded, at most one backup, one send and four study queries shall run at a time per node, one send shall hold at most 5000 instances, and every action shall have a timeout. | Active | HAZ-004 |
+| DCM-SRS-097 | Every control response shall identify the node (node ID, AE title, version and a digest of the running live-reloadable settings). A state-changing request that carries an expected node ID or AE title that does not match shall be refused without any change. | Active | HAZ-015, HAZ-016 |
+
+## 8. DICOM identification and UIDs
+
+Added 2026-11-18 (issue #30; UID root and layout approved by Patrick Mulcahy
+on 2026-11-17). The UID layout is the controlled document
+`docs/qms/uid-registry.md` (QMS-REG-001). Closes ANOM-007.
+
+| ID | Requirement | Status | Risk control for |
+|---|---|---|---|
+| DCM-SRS-098 | LibreDCM shall identify itself in every association it accepts or requests (A-ASSOCIATE-AC and A-ASSOCIATE-RQ) and in the File Meta of every Part 10 file it writes with Implementation Class UID `1.3.6.1.4.1.67686.1.1.1.<major>.<minor>` and Implementation Version Name `LIBREDCM_<major>_<minor>`, both derived from the build version reported by `-version`; a build without a release version shall identify as version 0.0. | Active | |
+| DCM-SRS-099 | UIDs that Libre Systems products generate shall be made by the shared UID generator as `1.3.6.1.4.1.67686.2.<product>.<site>.<time>.<counter>` (uid-registry.md §5). Every generated UID shall be valid (digits and dots only, at most 64 characters, no empty component, no leading zero), unique when generated concurrently, strictly increasing within a generator, and, with a state file, unique and increasing across restarts even when the clock is set back; the generator shall refuse to issue a UID when it cannot record its state. | Active | |
+| DCM-SRS-100 | Shipped code shall not contain UIDs under the test-data arc `1.3.6.1.4.1.67686.9` or gonetdicom's UID root `1.2.826.0.1.3680043.10.541`. | Active | |
+
+## 9. DICOM Conformance Statement
+
+Added 2026-11-18 (issue #32, Kanban card t_c3527a34). The statement is
+`dicom-conformance-statement.md` (DHF-DCM-DCS, DRAFT for approval).
+
+| ID | Requirement | Status | Risk control for |
+|---|---|---|---|
+| DCM-SRS-101 | The DICOM Conformance Statement shall list exactly the Verification, Query/Retrieve and Storage SOP classes, storage transfer syntaxes, association parameters, DICOM listener settings and C-FIND keys per level (with matching types and whether each key is returned) that LibreDCM implements, and a check run in CI shall fail when the statement and the code disagree. | Active | |
