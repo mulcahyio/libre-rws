@@ -1,0 +1,62 @@
+commit d0cbf9bc3bbde9549ed1e8df92ae707d9266bbb7 (worktree 0 changed paths) 2026-12-01T20:34:10-05:00
+== rws-go fmt ./... (must list no files)
+
+fmt: exit 0, files changed: 0
+== rws-go vet ./...
+vet: exit 0
+== rws-go vet -tags official ./modules/...
+vet official: exit 0
+== rws-go test -race -count=1 ./...
+race: exit 0, ok packages 26, FAIL lines 0
+== third_party race tests
+ok  	github.com/godicom-dev/gonetdicom/dimse	1.016s
+ok  	github.com/godicom-dev/gonetdicom/pdu	1.022s
+ok  	github.com/godicom-dev/gonetdicom/status	1.013s
+gonetdicom: exit 0
+ok  	github.com/mulcahyio/librekey/fingerprint	1.009s
+ok  	github.com/mulcahyio/librekey/license	1.025s
+?   	github.com/mulcahyio/librekey/request	[no test files]
+librekey: exit 0
+== rws-go test -count=1 -tags official ./modules/...
+official: exit 0, ok packages 23, FAIL lines 0
+== gosec v2.30.0 -exclude-dir=third_party ./...
+gosec: exit 0
+== govulncheck v1.9.0
+This scan also found 0 vulnerabilities in packages you import and 4
+vulnerabilities in modules you require, but your code doesn't appear to call
+these vulnerabilities.
+Use '-show verbose' for more details.
+govulncheck: exit 0
+== trace.py --write --check (libredcm)
+wrote docs/dhf/libredcm/generated/trace-matrix.md
+Requirements: 76 (71 active). Active with verification: 71. Active without verification: 0. Tags pointing at unknown IDs: 0. Tags pointing at retired IDs: 0.
+trace dcm: exit 0
+== trace.py libredvt
+wrote docs/dhf/libredvt/generated/trace-matrix.md
+Requirements: 94 (93 active). Active with verification: 93. Active without verification: 0. Tags pointing at unknown IDs: 0. Tags pointing at retired IDs: 0.
+trace dvt: exit 0
+== trace.py librewt
+Requirements: 37 (37 active). Active with verification: 37. Active without verification: 0. Tags pointing at unknown IDs: 0. Tags pointing at retired IDs: 0.
+trace wt: exit 0
+== needs.py
+User needs: 19. Requirements: 76 (74 not retired). Not traced to a need: 0. Unknown or retired citations: 0.
+needs dcm: exit 0
+User needs: 11. Requirements: 94 (93 not retired). Not traced to a need: 0. Unknown or retired citations: 0.
+needs dvt: exit 0
+User needs: 14. Requirements: 37 (37 not retired). Not traced to a need: 0. Unknown or retired citations: 0.
+needs wt: exit 0
+== mdlinks.py
+checked 84 files, 0 broken links
+mdlinks: exit 0
+== dcs.py
+dcs: dimse 7, storage 170, transfer syntaxes 14, settings 21, patient keys 5, study keys 14, series keys 16, image keys 18; 0 problems
+dcs: exit 0
+== unittest test_qms_tools
+Ran 26 tests in 0.673s
+
+OK
+unittest: exit 0
+== bash -n evidence scripts
+engine-tests.sh: exit 0
+wire-check.sh: exit 0
+== gate done 2026-12-01T20:36:13-05:00

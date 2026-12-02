@@ -34,10 +34,9 @@ a build without a release version sends the Implementation Version Name
 | `02b-image-offline.log` | LibreDVT image built with `VERSION=ci`; offline `validate` check (no network) exit 0 |
 | `03-wire-check.log` and `03-*.log` | `scripts/wire-check.sh`, DCMTK 3.6.7 as the independent peer. LibreDCM `VERSION=ci` announced `1.3.6.1.4.1.67686.1.1.1.0.0` / `LIBREDCM_DEV` and `VERSION=0.2.0` announced `…1.1.1.0.2` / `LIBREDCM_0_2` in the A-ASSOCIATE-AC (`echoscu -d`); LibreDVT `VERSION=ci` announced `1.3.6.1.4.1.67686.1.3.1.0.0` / `LIBREDVT_DEV` in its A-ASSOCIATE-RQ (`storescp -d`). No `_0_0` name in the development-build logs. Negative control: the check rejects the release log for the development expectation. Expectations were written in the script before the run, from `docs/qms/uid-registry.md` §4 |
 | `scripts/` | The scripts above and the echo plan |
+| `04-local-gate.log` | Full local gate on `d0cbf9b`: fmt (0 files), vet and vet with `official` tags exit 0, race tests 26 packages ok / 0 FAIL, third-party fork tests ok, official-tag tests 23 packages ok / 0 FAIL, gosec v2.30.0 exit 0, govulncheck v1.9.0 exit 0 (no called vulnerabilities), trace checks LibreDCM 71/71, LibreDVT 93/93, Libre WT 37/37 active requirements verified, needs checks 0 untraced and 0 retired citations, mdlinks 84 files 0 broken, dcs.py 0 problems, QMS tool tests 26 OK, `bash -n` on the evidence scripts |
 
-The full local gate (fmt, vet, race tests, official-tag tests, gosec,
-govulncheck, trace/needs/mdlinks/dcs, QMS tool tests) is reported in the
-pull request.
+The pull request reports the GitHub CI result.
 
 ## Not re-run
 
