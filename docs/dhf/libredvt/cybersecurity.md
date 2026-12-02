@@ -251,6 +251,24 @@ origin over TLS (or loopback HTTP).
 - gosec and govulncheck on the release-candidate commit: see the PR and
   `evidence/v0.2-rc/05-local-gate.log`.
 
+### Vulnerability intake: base image OS packages (issue #42, 2026-12-01, DRAFT for approval)
+
+QMS-SOP-010 intake record. All three CVEs are public with Debian fixes, so
+this record is not confidential.
+
+| | |
+|---|---|
+| Found | 2026-12-01, CI job `libredvt`, blocking Trivy 0.76.2 OS-package gate (run 46674457769 on PR #21). The same tree passed on 2026-11-23; Debian published the fixes after that |
+| Image | `libre/dvt:ci` on `python:3.12-slim-bookworm@sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df` (Debian 12.15) |
+| CVE-2025-6020 (HIGH) | libpam0g, libpam-modules, libpam-modules-bin, libpam-runtime 1.5.2-6+deb12u2, fixed in 1.5.2-6+deb12u3. Directory traversal in PAM modules. LibreDVT does not use PAM (no login, no `su`; the entrypoint runs as uid 10001), so not reachable in normal use |
+| CVE-2026-124851 (HIGH) | libzstd1 1.5.4+dfsg2-5, fixed in 1.5.4+dfsg2-5+deb12u1. Information disclosure. Not used by LibreDVT's code paths that we know of |
+| CVE-2026-85091 (HIGH) | zlib1g 1:1.2.13.dfsg-1, fixed in 1:1.2.13.dfsg-1+deb12u1. Heap overflow in `gz_vacate()`. Python links zlib, so a reachable path cannot be ruled out (for example compressed data in a test object) |
+| Assessment | LibreDVT is a QMS tool on a lab network, not a device. Fixed anyway because the fixes exist and the gate requires it (SOP-010 §3); no exception was considered |
+| Fix | Base bumped to the current upstream digest `sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64` (built 2026-11-24; Python 3.12.16 as before). That digest still ships the old packages, so `Dockerfile.dvt` upgrades exactly these six packages to exactly the fixed versions from `bookworm-security`. No blanket upgrade: the build fails if a version is gone, and `TestImageIsPinnedNonRootAndOffline` now rejects unpinned apt packages and `apt-get upgrade` (DVT-SRS-065) |
+| Fixed | 2026-12-01 (branch `fix/dvt-image-cves`). Local Trivy run with the CI image and flags: `libre/dvt:ci` 0 findings, exit 0; before the fix 6 findings, exit 1 (`evidence/image-cves-2026-12/`) |
+| Other images | Same check on 2026-12-01: `libre/dcm:ci` 0 (with the existing libssl3 entry in `.trivyignore.yaml`), `libre/wt:ci` 0. No change needed |
+| Follow-up | Remove the package pins when an upstream base digest contains the fixes (the pinned versions then fail to install once Debian supersedes them, which forces the review) |
+
 ## Static analysis (2026-11-10)
 
 gosec v2.30.0 on `modules/dvt`: 26 findings, triaged to 0 open. Fixed: file

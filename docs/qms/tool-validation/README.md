@@ -29,7 +29,7 @@ command output from 2026-11-10 unless stated.
 | DCMTK | 3.6.7 (image `rws-e2e-dcmtk`) | Medium | Reference implementation; behaviour cross-checked by Go end-to-end tests | Fit |
 | Orthanc + DICOMweb plugin | Orthanc 1.13.1, DICOMweb plugin 1.24 (`orthancteam/orthanc:26.11.1@sha256:25738bcd515926ac8d33cacf09729a410a32c0a65d6cb8e61bd86fce81a4cd30`) | Medium | Independent DICOMweb reference for the LibreDVT cross-check; stored files checked byte for byte through Orthanc's own REST API | Fit as a cross-check peer (test container only, not distributed) |
 | LibreDVT | 0.1.0-dev (branch `feat/libredvt-v0.1`; engines pinned in `modules/dvt/worker/requirements.txt`) | High | Scripted positive controls with the real engines (CI job `libredvt`), failure injection, mutation check, end-to-end comparison with DCMTK | Fit for v0.1 use, pending review |
-| LibreDVT 0.2 | 0.2.0-rc.1 (branch `feat/libredvt-0.2-rc`, image `libre/dvt:0.2.0-rc.1`; engines unchanged) | High | Positive and negative controls with the real engines, failure injection, mutation re-run of every v0.2 card on one commit, requirement-by-requirement test evidence, independent cross-checks against DCMTK 3.6.7, Orthanc + DICOMweb and LibreDCM | Fit for v0.2 use, pending Patrick's review and approval (card DVT-0.2/6) |
+| LibreDVT 0.2 | 0.2.0-rc.1 (branch `feat/libredvt-0.2-rc`, image `libre/dvt:0.2.0-rc.1`; engines unchanged) | High | Positive and negative controls with the real engines, failure injection, mutation re-run of every v0.2 card on one commit, requirement-by-requirement test evidence, independent cross-checks against DCMTK 3.6.7, Orthanc + DICOMweb and LibreDCM | Fit for v0.2 use, pending Patrick's review and approval (card DVT-0.2/6); re-validated 2026-12-01 after the base-image security fix (issue #42): unchanged |
 | Chromium headless (PDF printing) | 155.0.8059.84 (Arch Linux package) | Low (documentation only) | PDF of the sample audit checked by eye against the HTML | Fit for printing reports |
 | Libre WT system test (`scripts/e2e/wt-system-test.sh`, `.py`, `wt_make_data.py`, `wt_compare.py`) | repo version (card WT-0.2/9) | High | Positive control of the comparison, failure injection (no console; already-used console), tightened vacuous checks, independence from the product code, failures on real discrepancies during development | Fit for Libre WT 0.2 verification, pending review |
 | `scripts/e2e/wt-screenshots.mjs` | repo version (card WT-0.2/9) | Low (documentation only) | Negative control of its page-width check | Fit |
@@ -501,6 +501,26 @@ evidence in `docs/dhf/libredvt/evidence/v0.2-rc/`)
   job `libredvt` re-runs the real-engine tests), any engine, Python
   package or base-image change, a new step type or protocol, and a change
   of a peer image used in the cross-checks.
+
+### Re-validation after the base-image security fix (issue #42, 2026-12-01)
+
+(added 2026-12-01 by Hermes/Claude, DRAFT for approval; evidence in
+`docs/dhf/libredvt/evidence/image-cves-2026-12/`)
+
+- **Trigger:** base-image change. The `python:3.12-slim-bookworm` digest
+  moved from `935c3c5b…` to `44cf1793…`, and six Debian packages are
+  upgraded to exact fixed versions (PAM, libzstd1, zlib1g; CVE-2025-6020,
+  CVE-2026-124851, CVE-2026-85091). Engines, Python packages, Go modules
+  and the DICOM edition are unchanged.
+- **Activities and results (real output):** real-engine tests on the new
+  base, 10 packages ok, 122 tests passed, 0 failed (same counts as the
+  release candidate); offline `validate` check passed; the release-candidate
+  system run repeated unchanged, 26 of 26 checks as expected, 0 secret leaks
+  in 56 artefacts; Trivy (CI settings) 0 findings, exit 0, after 6 findings,
+  exit 1, before; the new apt-pinning check in the architecture test killed
+  6 of 6 mutants.
+- **Conclusion:** behaviour unchanged; still fit for the v0.2 intended use,
+  pending review.
 
 ## Chromium headless (PDF printing)
 

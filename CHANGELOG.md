@@ -667,6 +667,26 @@ LibreDCM's behaviour unless stated.
   behaviour change: the example configuration decodes identically with both.
 
 ### Fixed
+- **LibreDVT image: Debian security fixes for PAM, zstd and zlib (issue
+  #42, DRAFT for approval).** The blocking Trivy gate of CI job `libredvt`
+  found six HIGH OS-package findings with fixes published after 2026-11-23:
+  CVE-2025-6020 (libpam0g, libpam-modules, libpam-modules-bin,
+  libpam-runtime), CVE-2026-124851 (libzstd1), CVE-2026-85091 (zlib1g).
+  The `python:3.12-slim-bookworm` base moves to the current upstream digest
+  (`935c3c5b…` → `44cf1793…`, Python 3.12.16 unchanged); because that
+  digest still has the old packages, `Dockerfile.dvt` upgrades exactly
+  those six packages to exactly the fixed versions. No Trivy exception. The
+  architecture test now rejects unpinned apt packages and a blanket
+  `apt-get upgrade` (DVT-SRS-065). LibreDCM and Libre WT images: same scan,
+  0 findings, unchanged. Engines, Python packages and Go modules unchanged
+  (SBOM and SOUP unchanged).
+  - Tested (2026-12-01): Trivy with the CI image and flags, 6 findings and
+    exit 1 before, 0 and exit 0 after; real-engine tests 10 packages ok,
+    122 tests (195 PASS lines) passed, 0 failed; the v0.2 release-candidate
+    system run repeated on the new image (26 of 26 checks as expected, 0
+    secret leaks); apt pinning check
+    mutation-tested (6 of 6 mutants killed); see
+    `docs/dhf/libredvt/evidence/image-cves-2026-12/`.
 - **Libre WT tests no longer expire (issue #30).** The fake LibreDCM used by
   the Libre WT tests dated its audit records and log lines 2026-11-16, so
   `TestLibreDCMAuditPage` and `TestLogsPage` failed from 2026-11-18 on (the
