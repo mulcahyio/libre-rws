@@ -31,7 +31,10 @@ called as `AUDITOR`; the target was registered as
 wrote it. The Implementation Class UID and Version Name
 (`1.3.6.1.4.1.67686.1.1.1.0.0`, `LIBREDCM_0_0`) are what the system
 announced; they show the system under test was LibreDCM (a development
-build). When you show it to prospects, say it was made against a lab
+build). Since 2026-12-01 development builds announce `LIBREDCM_DEV`
+instead (decision 2); the sample is kept unedited, as Patrick Mulcahy
+approved (decision 26, [decision log](../../dhf/libredvt/decision-log.md)).
+When you show it to prospects, say it was made against a lab
 system.
 
 ## What the sample shows

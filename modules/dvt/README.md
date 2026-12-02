@@ -12,15 +12,28 @@ LibreDVT is a quality-system tool, not a medical device. Its results are used
 as verification records, so it is validated as a high-risk tool
 (QMS-SOP-011). Design file: [`docs/dhf/libredvt/`](../../docs/dhf/libredvt/SRS.md).
 
-> **v0.2 release candidate (0.2.0-rc.1, DRAFT for approval).** Association
+> **v0.2 release candidate (0.2.0-rc.1).** Association
 > negotiation and DICOM TLS tests, DICOMweb QIDO-RS, WADO-RS and STOW-RS
 > tests, the web UI, command line, reports and example plans for them are
 > built and verified (cards DVT-0.2/1 to /6, issue #34); see the
 > [release notes](../../docs/releases/libredvt-v0.2.0-rc.1.md) and the
-> [v0.2 plan](../../docs/dhf/libredvt/v0.2-plan.md). Use the v0.2 functions
-> for records or client work only after Patrick Mulcahy approves the v0.2
-> tool validation and the release is tagged. The sections below describe
-> v0.1 unless they say v0.2.
+> [v0.2 plan](../../docs/dhf/libredvt/v0.2-plan.md). Patrick Mulcahy
+> approved the v0.2 tool validation and residual-risk statement on
+> 2026-12-01 and the tag name `libredvt-v0.2.0`; use the v0.2 functions for
+> records or client work once that release is tagged. His decisions on the
+> defaults below are in the
+> [decision log](../../docs/dhf/libredvt/decision-log.md); several TLS and
+> report defaults are kept as they are while he evaluates them further.
+> The sections below describe v0.1 unless they say v0.2.
+>
+> **Known limitation (v0.2):** LibreDVT does **not** check certificate
+> revocation (CRL/OCSP). A revoked certificate that is otherwise valid
+> passes. State this in every audit's scope. Revocation checking is planned
+> for the next version.
+>
+> Development builds (version `dev`, `ci`, a local build) identify on the
+> DICOM network as `1.3.6.1.4.1.67686.1.3.1.0.0` / `LIBREDVT_DEV`; released
+> builds send `LIBREDVT_<major>_<minor>` (e.g. `LIBREDVT_0_2`).
 
 ## What it does (v0.1)
 
@@ -127,7 +140,10 @@ handshake. A `move` to a TLS target needs `LIBRE_DVT_SCP_TLS_CERT` and
 `LIBRE_DVT_SCP_TLS_KEY`; the built-in Storage SCP then requires the
 target's client certificate unless the target sets
 `move_client_cert: optional`. Certificate revocation (CRL/OCSP) is not
-checked.
+checked (known limitation of v0.2). The legacy-cipher and client-certificate
+defaults are kept while Patrick Mulcahy evaluates per-connection settings
+(decisions 13 and 14 in the
+[decision log](../../docs/dhf/libredvt/decision-log.md)).
 
 ### DICOMweb tests (v0.2, DRAFT)
 

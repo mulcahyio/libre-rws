@@ -1,0 +1,8 @@
+# Issue #44 wire check: one C-ECHO so the peer's log shows LibreDVT's
+# Implementation Class UID and Version Name. Run with an ad-hoc target.
+name: Identification wire check (issue 44)
+target: dcmtk-storescp
+timeout: 30s
+steps:
+  - id: echo
+    type: echo
