@@ -50,6 +50,16 @@ run on `master`.
 
 ## Before merging
 
+Done on 2026-12-01: the stack above was merged into `master` that day, and
+Patrick Mulcahy answered every open decision (status report
+DVT-MSR-2026-11-adhoc-1026; recorded in the
+[decision log](../dhf/libredvt/decision-log.md), issue #44). Tool
+validation and residual-risk statement approved (decision 24); tag name
+`libredvt-v0.2.0` approved (decision 25); the defaults listed below are
+approved or, for items 13–17 and 21–23, kept while he evaluates them.
+
+The list as it stood before the decisions:
+
 - Approve or correct the open decisions in issue #34 (each has a safe
   default in the code): C-FIND against production targets stays allowed;
   bearer tokens over `http://` only to loopback; a TLS-version probe the
@@ -63,7 +73,7 @@ run on `master`.
   `secrets_dir` refused when saved; any TLS field turns TLS on.
 - Approve or correct the tool validation (`docs/qms/tool-validation/README.md`,
   section *LibreDVT 0.2 release candidate*) and the residual-risk statement
-  (`docs/dhf/libredvt/risk-management.md` §5).
-- Tag only after the merge: `libredvt-v0.2.0` is the proposed tag name
-  (LibreDVT has no tag yet; open decision for Patrick), from the merge
-  commit on `master`, with the image built with `VERSION=0.2.0`.
+  (`docs/dhf/libredvt/risk-management.md` §5). *Approved 2026-12-01.*
+- Tag only after the merge: `libredvt-v0.2.0` is the tag name (approved
+  2026-12-01, decision 25), from the merge commit on `master`, with the
+  image built with `VERSION=0.2.0`.

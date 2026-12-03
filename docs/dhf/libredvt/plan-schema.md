@@ -129,7 +129,7 @@ must match the target's protocol (DVT-SRS-142).
 | `validate` | none | no | `files` |
 | `echo` | dimse | no | none |
 | `store` | dimse | yes (DVT-SRS-028) | `files` |
-| `find` | dimse | no (v0.1 rule; open decision) | `studies` or `from_store` |
+| `find` | dimse | no (v0.1 rule; approved 2026-12-01, decision 6 in `decision-log.md`) | `studies` or `from_store` |
 | `move` | dimse | yes (DVT-SRS-028) | `from_store` or `files`/`studies`, `compare_pixels` |
 | `reject` | dimse | no | `calling_aet`, `called_aet` |
 | `associate` | dimse | no | `contexts`, `expect`, `async_ops` |

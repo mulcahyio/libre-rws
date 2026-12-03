@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | Document | DHF-DVT-RISK |
-| Status | **DRAFT for approval** (written 2026-11-10 by Hermes/Claude) |
+| Status | **DRAFT for approval** (written 2026-11-10 by Hermes/Claude). The v0.2 residual-risk statement (§5) was **approved by Patrick Mulcahy on 2026-12-01** (decision 24, [decision log](decision-log.md)) |
 | Procedure | QMS-SOP-011 (risk-based tool validation); QMS-SOP-003 used for the structure only |
-| Related | `SRS.md`, `architecture.md`, `docs/qms/tool-validation/README.md` (LibreDVT section) |
+| Related | `SRS.md`, `architecture.md`, `docs/qms/tool-validation/README.md` (LibreDVT section), [`decision-log.md`](decision-log.md) (DHF-DVT-DECLOG, Patrick Mulcahy's decisions of 2026-12-01; source Google Doc `105SeQ3hOAHBQeHPIZ_1NC2hrXDQPKRECYsxDBy0_gpo`, last edited 2026-12-01 09:55 EST) |
 
 ## 1. Scope and classification
 
@@ -142,8 +142,9 @@ LibreDCM in TLS mode and against Orthanc with its DICOMweb plugin; the
 formal cross-check with DCMTK is part of card DVT-0.2/6. New residual point
 (DVT-HAZ-003, -010): HTML reports now show response-body excerpts, which can
 hold data returned by a client's system; the generic DICOMweb audit keeps
-none, and the README says how to switch them off (open decision in issue
-#34).
+none, and the README says how to switch them off (decision 21 of
+2026-12-01: interim default pending evaluation card `t_f2b91699`,
+`decision-log.md`).
 
 Status 2026-11-23 (card DVT-0.2/6, DRAFT for approval): all twelve
 activities are done for the release candidate 0.2.0-rc.1, re-run on one
@@ -164,18 +165,23 @@ commit; results in `docs/qms/tool-validation/README.md` (section *LibreDVT
   expected);
 - no token or private-key line in any of the 56 artefacts of that run.
 
-## 5. v0.2 residual risk (DRAFT for approval)
+## 5. v0.2 residual risk (approved 2026-12-01)
 
 Statement for LibreDVT 0.2.0-rc.1, written 2026-11-23 by Hermes/Claude after
-card DVT-0.2/6. It needs review and approval by Patrick Mulcahy.
+card DVT-0.2/6. **Approved by Patrick Mulcahy on 2026-12-01** (decision 24
+of status report DVT-MSR-2026-11-adhoc-1026; source and record in
+[`decision-log.md`](decision-log.md)). When the approval was recorded
+(issue #44), references to the 2026-12-01 decisions were added to the
+DVT-HAZ-006 and -010 rows and to the last paragraph; the assessment itself
+is unchanged.
 
 | Hazard | Controls verified | What remains | Residual risk |
 |---|---|---|---|
-| DVT-HAZ-006 false pass on TLS or host name | TLS 1.2+, chain and SAN checks, no bypass (architecture test), refusal probes fail closed, engine error when an old version cannot be offered; positive controls (wrong host, CN-only, unknown CA, expired, incomplete chain, old-version servers); mutants that switch host-name checking off or accept TLS 1.1 are caught; DCMTK cross-check agrees | No CRL or OCSP check (a revoked but unexpired certificate passes); LibreDVT tests what the target offers to LibreDVT's client, not every client the target might accept | Acceptable. Revocation is stated as a limit in the README and in every audit's scope |
+| DVT-HAZ-006 false pass on TLS or host name | TLS 1.2+, chain and SAN checks, no bypass (architecture test), refusal probes fail closed, engine error when an old version cannot be offered; positive controls (wrong host, CN-only, unknown CA, expired, incomplete chain, old-version servers); mutants that switch host-name checking off or accept TLS 1.1 are caught; DCMTK cross-check agrees | No CRL or OCSP check (a revoked but unexpired certificate passes); LibreDVT tests what the target offers to LibreDVT's client, not every client the target might accept | Acceptable. Revocation is stated as a known limitation in the README, the release notes, the cybersecurity notes and every audit's scope (decision 16 of 2026-12-01; revocation checking is planned for the next version, cards `t_05481380` and `t_14d8327d`). Legacy-only cipher servers fail closed (decision 13, interim pending card `t_3cb6c112`) |
 | DVT-HAZ-007 secret leakage | Secrets only as file references; `Authorization` always `[REDACTED]`; scan-before-write fails the run on any configured secret; no secrets on the worker command line or environment; no redirects; bearer over `http://` only to loopback; artefact greps in every card (0 hits) | An operator who pastes a secret into a free-text field is caught by the scan (it searches values, not field names), but the secret is still in their own plan file | Acceptable |
 | DVT-HAZ-008 store to production | `stow`, `qido`, `wado` (and v0.1 `store`, `move`) only against `lab` targets; missing class means production; no redirects; Retrieve URLs on another origin never requested | Depends on the operator classifying the client's system correctly | Acceptable with the operating rules in the README (lab targets only, written consent naming the systems) |
 | DVT-HAZ-009 misparsed multipart or STOW | Boundary from the header only, closing delimiter required, UID sets compared, failed and warning instances counted, size limits fail; malformed-response controls and mutants caught; Orthanc cross-check | Only the media types and transfer syntaxes listed in the README are claimed | Acceptable |
-| DVT-HAZ-010 load on or data from a third-party system | One request at a time (measured), page maximum, size limits, data steps only against `lab`, the DICOMweb audit keeps no body excerpts | HTML reports of user plans may hold response-body excerpts (default 64 KiB; open decision in issue #34); `echo`, `associate`, `tls_reject` and C-FIND still run against `production` targets (v0.1 behaviour, open decision) | Acceptable with the operating rules in the README |
+| DVT-HAZ-010 load on or data from a third-party system | One request at a time (measured), page maximum, size limits, data steps only against `lab`, the DICOMweb audit keeps no body excerpts | HTML reports of user plans may hold response-body excerpts (default 64 KiB; decision 21, interim default pending evaluation card `t_f2b91699`); `echo`, `associate`, `tls_reject` and C-FIND still run against `production` targets (v0.1 behaviour; C-FIND to production approved 2026-12-01, decision 6) | Acceptable with the operating rules in the README |
 | DVT-HAZ-001…005 (v0.1) | Unchanged; the v0.1 positive controls and the LibreDCM plan pass unchanged on the release candidate | As in §3 | Acceptable |
 
 **Overall:** with the controls verified as recorded, the residual risk of
@@ -188,5 +194,9 @@ client asks) and on two limits stated in every report's scope (no
 revocation checking; a report shows what the target did in that run, not
 that it is secure or conformant in general). LibreDCM's own tests and the
 DCMTK conformance script stay in release verification as independent
-checks. Open decisions in issue #34 (C-FIND to production, body excerpts,
-TLS form behaviour) do not change this conclusion; each has a safe default.
+checks. Patrick Mulcahy's decisions of 2026-12-01 ([`decision-log.md`](decision-log.md))
+approved C-FIND to production (6) and kept the other earlier defaults only
+item by item (27): body excerpts (21), files outside `secrets_dir` refused on
+save (22) and the TLS form behaviour (23), as well as the TLS items 13–15
+and 17, stay on their current, safer defaults until each evaluation card is
+decided. None of them changes this conclusion.

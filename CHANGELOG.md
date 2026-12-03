@@ -14,6 +14,30 @@ QMS and retrospective design-file work for LibreDCM (Kanban board
 LibreDCM's behaviour unless stated.
 
 ### Added
+- **Patrick Mulcahy's decisions of 2026-12-01 recorded (issue #44).** His
+  answers to the 27 open decisions of LibreDVT status report
+  DVT-MSR-2026-11-adhoc-1026 (Google Doc
+  `105SeQ3hOAHBQeHPIZ_1NC2hrXDQPKRECYsxDBy0_gpo`, last edited 2026-12-01
+  09:55 EST; hand-signed report REC-0002) are in a new controlled decision
+  log, `docs/dhf/libredvt/decision-log.md` (DHF-DVT-DECLOG), linked from the
+  LibreDVT SRS, risk analysis, cybersecurity notes, tool validation, release
+  notes and the UID registry.
+  - 16 defaults approved and now final; LibreDVT 0.2 tool validation and
+    residual-risk statement **approved** (decision 24); tag name
+    `libredvt-v0.2.0` approved (decision 25; no tag made yet).
+  - UID registry (QMS-REG-001): LibreDVT arc and test-data sub-arcs
+    approved; the `<site>` rule of the UID generator is an interim default
+    pending evaluation (decision 4).
+  - Certificate revocation (CRL/OCSP) is a documented known limitation of
+    LibreDVT 0.2 in the user guide, release notes, cybersecurity notes and
+    risk analysis (decision 16).
+  - Nine decisions (4, 13–17, 21–23) keep their current, safer default
+    until evaluated; each has an unassigned Kanban card (`libre-qms`:
+    `t_df8e830c`; `libredvt-v02`: `t_3cb6c112`, `t_f4a11c8c`, `t_b31c3bb8`,
+    `t_05481380`, `t_bb9a41fb`, `t_f2b91699`, `t_4e4f195b`, `t_1f5efeae`),
+    plus `t_14d8327d` to add CRL/OCSP checking in the next LibreDVT
+    version. No blanket approval of earlier defaults (decision 27).
+  - Records index: REC-0002 (the signed status report).
 - **LibreDVT 0.2.0 release candidate 1: tool validation and verification
   (issue #34, card DVT-0.2/6, DRAFT for approval; not tagged).**
   - All v0.2 requirements (DVT-SRS-090…156) are now `Active`; new
@@ -227,8 +251,9 @@ LibreDCM's behaviour unless stated.
     Before, it used gonetdicom's root `1.2.826.0.1.3680043.10.541.1` with
     `LIBREDCM_020`, and its C-MOVE sub-operations, `-echo` and the control
     API C-ECHO test sent `GONETDICOM_001`. Both values come from the build
-    version; development builds identify as 0.0. Stored data sets are not
-    changed.
+    version; development builds identify as 0.0 (`…1.1.1.0.0`; their
+    Version Name is `LIBREDCM_DEV` since issue #44, see above). Stored data
+    sets are not changed.
   - The build version now lives in package
     `modules/dicom/internal/buildinfo` (one source for `-version`,
     `/version`, licensing, the control API and the UID). Builders that set
@@ -653,6 +678,19 @@ LibreDCM's behaviour unless stated.
   OS-package vulnerabilities; justified exceptions expire (`.trivyignore.yaml`).
 
 ### Changed
+- **Development builds identify as `LIBREDCM_DEV` / `LIBREDVT_DEV`
+  (issue #44, Patrick Mulcahy's decision 2 of 2026-12-01).** A build without
+  a release version (`dev`, `ci`, a local build, version 0.0.x) now sends
+  the Implementation Version Name `LIBREDCM_DEV` (LibreDVT: `LIBREDVT_DEV`)
+  instead of `LIBREDCM_0_0`, in associations and in the File Meta of stored
+  files. The Implementation Class UID stays `…1.1.1.0.0` (`…1.3.1.0.0`).
+  Released builds are unchanged: `LIBREDCM_<major>_<minor>`. LibreDCM takes
+  both values from `buildinfo.Implementation()`; DCM-SRS-098 and
+  DVT-SRS-082 are retired and replaced by DCM-SRS-102 and DVT-SRS-158.
+  Conformance Statement table regenerated. Tested: unit tests for released,
+  development and out-of-range versions of every product; mutation check
+  10 of 10 mutants killed
+  (`docs/dhf/libredvt/evidence/decisions-2026-12/`).
 - Libre WT: opening the Study Exceptions list or one exception is now
   written to the Libre WT audit log, like every page with patient data;
   when the record can't be written the page is not shown (D56, WT-SRS-033).

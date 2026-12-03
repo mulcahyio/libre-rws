@@ -152,11 +152,20 @@ Added 2026-11-18 (issue #30; UID root and layout approved by Patrick Mulcahy
 on 2026-11-17). The UID layout is the controlled document
 `docs/qms/uid-registry.md` (QMS-REG-001). Closes ANOM-007.
 
+Changed 2026-12-01 (issue #44): Patrick Mulcahy's decision 2 of 2026-12-01
+(approved alternative, recorded in `docs/dhf/libredvt/decision-log.md`,
+DHF-DVT-DECLOG) gives development builds the distinct Implementation Version
+Name `LIBREDCM_DEV`. DCM-SRS-098 is retired and replaced by DCM-SRS-102. The
+`<site>` rule of the UID generator (DCM-SRS-099) is under evaluation
+(decision 4, Kanban card t_df8e830c on board `libre-qms`); the current rule
+stays until then, and no product uses the generator yet.
+
 | ID | Requirement | Status | Risk control for |
 |---|---|---|---|
-| DCM-SRS-098 | LibreDCM shall identify itself in every association it accepts or requests (A-ASSOCIATE-AC and A-ASSOCIATE-RQ) and in the File Meta of every Part 10 file it writes with Implementation Class UID `1.3.6.1.4.1.67686.1.1.1.<major>.<minor>` and Implementation Version Name `LIBREDCM_<major>_<minor>`, both derived from the build version reported by `-version`; a build without a release version shall identify as version 0.0. | Active | |
+| DCM-SRS-098 | ~~LibreDCM shall identify itself in every association it accepts or requests (A-ASSOCIATE-AC and A-ASSOCIATE-RQ) and in the File Meta of every Part 10 file it writes with Implementation Class UID `1.3.6.1.4.1.67686.1.1.1.<major>.<minor>` and Implementation Version Name `LIBREDCM_<major>_<minor>`, both derived from the build version reported by `-version`; a build without a release version shall identify as version 0.0.~~ Replaced by DCM-SRS-102 (issue #44, 2026-12-01): development builds now send `LIBREDCM_DEV` instead of `LIBREDCM_0_0` (decision 2). | Retired | |
 | DCM-SRS-099 | UIDs that Libre Systems products generate shall be made by the shared UID generator as `1.3.6.1.4.1.67686.2.<product>.<site>.<time>.<counter>` (uid-registry.md §5). Every generated UID shall be valid (digits and dots only, at most 64 characters, no empty component, no leading zero), unique when generated concurrently, strictly increasing within a generator, and, with a state file, unique and increasing across restarts even when the clock is set back; the generator shall refuse to issue a UID when it cannot record its state. | Active | |
 | DCM-SRS-100 | Shipped code shall not contain UIDs under the test-data arc `1.3.6.1.4.1.67686.9` or gonetdicom's UID root `1.2.826.0.1.3680043.10.541`. | Active | |
+| DCM-SRS-102 | LibreDCM shall identify itself in every association it accepts or requests (A-ASSOCIATE-AC and A-ASSOCIATE-RQ) and in the File Meta of every Part 10 file it writes with an Implementation Class UID and Implementation Version Name taken from package `buildinfo`, the one source of truth for the build version reported by `-version`. A release build (version `<major>.<minor>[...]`, each part at most 999, not 0.0) shall send `1.3.6.1.4.1.67686.1.1.1.<major>.<minor>` and `LIBREDCM_<major>_<minor>`. Any other build (`dev`, `ci`, a local build, version 0.0.x or out of range) shall send `1.3.6.1.4.1.67686.1.1.1.0.0` and `LIBREDCM_DEV`, never a name of the form `LIBREDCM_<major>_<minor>` (decision 2 of 2026-12-01). | Active | |
 
 ## 9. DICOM Conformance Statement
 

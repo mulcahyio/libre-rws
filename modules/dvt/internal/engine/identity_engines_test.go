@@ -3,7 +3,7 @@
 // LibreDVT's DICOM identification with the real pynetdicom worker: the
 // A-ASSOCIATE-RQ it sends and the Part 10 files its built-in Storage SCP
 // writes carry LibreDVT's Implementation Class UID and Version Name, not
-// pynetdicom's (DVT-SRS-082). Runs in the LibreDVT test image only.
+// pynetdicom's (DVT-SRS-158). Runs in the LibreDVT test image only.
 
 package engine
 
@@ -97,7 +97,7 @@ func freeTCPPort(t *testing.T) int {
 	return l.Addr().(*net.TCPAddr).Port
 }
 
-// Verifies: DVT-SRS-082
+// Verifies: DVT-SRS-158
 func TestWorkerSendsLibreDVTIdentification(t *testing.T) {
 	c := RealConfig(t)
 	c.Version = "0.2.0"

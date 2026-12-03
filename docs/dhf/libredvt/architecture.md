@@ -72,7 +72,8 @@ Commands: `versions`, `probe`, `iod`, `echo`, `store`, `find`, `move`,
 pass/fail logic lives in one tested place. Network commands also get
 `--impl-uid`/`--impl-version`: LibreDVT's own Implementation Class UID and
 Version Name, computed in Go from the build version (`engine.Implementation`,
-DVT-SRS-082, `docs/qms/uid-registry.md`); the worker sends them instead of
+DVT-SRS-158, `docs/qms/uid-registry.md`; `LIBREDVT_DEV` for a development
+build since issue #44); the worker sends them instead of
 pynetdicom's and writes them in received files.
 
 ## 4. Test plans

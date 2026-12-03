@@ -1,0 +1,131 @@
+﻿LibreDVT Monthly Status Report — 2026-10-26 to 2026-11-25
+ANSWERS TO:
+8. Open questions and decisions
+Each was given a safe default by the build so work could continue. Approve or change each.
+#
+	PR
+	Decision (default taken)
+	Approve / change
+	1
+	#31
+	LibreDVT arc 1.3.6.1.4.1.67686.1.3.1.<major>.<minor> / LIBREDVT_<major>_<minor> follows the LibreDCM pattern; marked proposed in the allocation log. Default: keep.
+	APPROVE
+	2
+	#31
+	Development builds (dev, ci, local) identify as version 0.0 (…1.1.1.0.0, LIBREDCM_0_0), never released, so they cannot be mistaken for a release. Alternative: a distinct name such as LIBREDCM_DEV (outside the approved name pattern). Default: 0.0.
+	APPROVE ALTERNATIVE
+	3
+	#31
+	Test-data sub-arcs .9.1 LibreDCM, .9.2 Libre WT, .9.3 LibreDVT, .9.4 LibreKey (inside the approved .9 arc). Default: keep.
+	APPROVE
+	4
+	#31
+	Generator `<site>`: configured sites 1–999999 from the allocation log; otherwise a random 1000000…2^40−1 kept in the state file (disjoint ranges). Default: keep; the configuration key is defined when a product first uses the generator.
+	CHANGE
+Need to further evaluate implications of this decision and alternatives.
+	5
+	#31
+	Released 0.2.0-beta.1 still carries the old UID; the fix ships with the next release. #29's branch needs the test-fixture fix from this PR for its CI to pass after 2026-11-17.
+	APPROVE
+	6
+	#35
+	C-FIND against production targets stays allowed as in v0.1; the new DICOMweb data steps run only against lab. Default: yes.
+	APPROVE
+	7
+	#35
+	Bearer tokens over plain http:// only to loopback hosts. Default: yes.
+	APPROVE
+	8
+	#35
+	A TLS-version refusal check the image cannot perform is an engine error (fail), never a pass or skip. Default: yes.
+	APPROVE
+	9
+	#36
+	Bearer tokens must be ≥ 16 characters of the RFC 6750 token set, one line (needed for reliable redaction and against header injection). Default: yes.
+	APPROVE
+	10
+	#36
+	QIDO keyword existence is checked by the worker in card 4 (Go has no DICOM dictionary); Go checks syntax only. Default: yes.
+	APPROVE
+	11
+	#36
+	With expect.association: rejected, contexts carry no expect. Default: yes.
+	APPROVE
+	12
+	#36
+	Until the engines exist, a DIMSE target with a tls block fails every step (no clear-text fallback). Default: yes.
+	APPROVE
+	13
+	#37
+	Servers offering only legacy (non-forward-secret) cipher suites fail the TLS handshake; no option to allow them. Default: keep it so.
+	CHANGE
+Need to further evaluate implications of this decision and alternatives. Initial thoughts are to have the Default: Not Allow, but there needs to be a way to easily and quickly identify the TLS handshake failure by AE title, then allow this to be administratively changed per AE Title. Meaning that this should not be a global setting and should be applied per allowed connection.
+	14
+	#37
+	Storage SCP requires the target's client certificate during a TLS move unless the target sets move_client_cert: optional. Default: required.
+	CHANGE
+Need to further evaluate implications of this decision and alternatives. Initial thoughts are to have the Default: Required, but this probably should not be a global setting and should be applied per allowed connection based on AE Title.
+	15
+	#37
+	Refusal probes offer TLS 1.0/1.1 at OpenSSL security level 0 (needed to see old-version acceptance; they carry no credentials). Default: yes.
+	CHANGE
+Need to further evaluate implications of this decision and alternatives. Initial thoughts are to have the Default: Yes, but this probably should not be a global setting and should be applied per allowed connection based on AE Title.
+
+
+	16
+	#37
+	Certificate revocation (CRL/OCSP) is not checked in v0.2. Default: document as a limitation.
+	CHANGE
+Default: document as a limitation. Put in cards for adding this in next version.
+Need to further evaluate implications of this decision and alternatives. Initial thoughts are to have the Default: Required, but this probably should not be a global setting and should be applied per allowed connection based on AE Title.
+
+
+	17
+	#38
+	tls_reject on DICOMweb counts an HTTP 400 answer as a refusal (TLS servers answer clear text on their port with 400). Default: keep; any other status fails.
+	CHANGE
+Need to further evaluate implications of this decision and alternatives. 
+	18
+	#38
+	STOW instance warnings fail the step unless the plan sets allow_warnings: true. Default: keep (fail-safe).
+	APPROVE
+	19
+	#38
+	A STOW Retrieve URL on another origin is a warning (never requested), not a failure. Default: keep.
+	APPROVE
+	20
+	#38
+	A STOW 202 whose problems are all warnings passes with warnings only under allow_warnings (recorded as a deviation from the plan's "202" control wording in risk-management.md). Default: keep.
+	APPROVE
+	21
+	#39
+	HTML reports show response-body excerpts (bounded by max_body_excerpt_bytes). Default kept at 64 KiB for user plans; the bundled Generic DICOMweb audit sets 0. Alternative: default 0 everywhere.
+	CHANGE
+Need to further evaluate implications of this decision and alternatives.
+	22
+	#39
+	Referenced files outside secrets_dir are refused when a target is saved in the web UI (not only at run time). Alternative: allow saving and fail only at run time.
+	CHANGE
+Need to further evaluate implications of this decision and alternatives.
+	23
+	#39
+	Any TLS field in the DIMSE form turns TLS on even without the check box (never clear text by mistake).
+	CHANGE
+Need to further evaluate implications of this decision and alternatives.
+	24
+	#40
+	Approve the tool validation and the residual-risk statement (needed before v0.2 is used for records or client work).
+	APPROVE
+	25
+	#40
+	Tag name for the release after merging: proposed libredvt-v0.2.0 (LibreDVT has no tag yet).
+	APPROVE
+	26
+	#40
+	The sample audit shows LibreDCM's Implementation Version Name (LIBREDCM_0_0); kept as is, because the report is not edited after LibreDVT writes it.
+	APPROVE
+	27
+	#40
+	Earlier open decisions of cards 1–5 stay on their defaults (C-FIND to production allowed, body excerpts 64 KiB for user plans, files outside secrets_dir refused on save, any TLS field turns TLS on, etc.).
+	CHANGE
+These should be based on the individual open question pertaining to item.

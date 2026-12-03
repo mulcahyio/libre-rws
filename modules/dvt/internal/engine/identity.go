@@ -9,26 +9,33 @@ import (
 // LibreDVT's DICOM identification under the Libre Systems UID root
 // (docs/qms/uid-registry.md): product arc 1.3.6.1.4.1.67686.1.3, Implementation
 // Class UID 1.3.6.1.4.1.67686.1.3.1.<major>.<minor>, Implementation Version
-// Name LIBREDVT_<major>_<minor> (DVT-SRS-082). This is LibreDVT's own copy of
-// the rule: it must not share code with LibreDCM (DVT-SRS-080).
+// Name LIBREDVT_<major>_<minor> for a release and LIBREDVT_DEV for a
+// development build (DVT-SRS-158; decision 2 of 2026-12-01 in
+// docs/dhf/libredvt/decision-log.md). This is LibreDVT's own copy of the
+// rule: it must not share code with LibreDCM (DVT-SRS-080).
 const implementationArc = "1.3.6.1.4.1.67686.1.3.1"
+
+// devVersionName is the Implementation Version Name of a build without a
+// release version.
+const devVersionName = "LIBREDVT_DEV"
 
 var dvtVersionRE = regexp.MustCompile(`^v?(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:[.+-].*)?$`)
 
 // Implementation returns the Implementation Class UID and Version Name for a
 // LibreDVT build version. A version that is not MAJOR.MINOR[...] ("dev",
-// "ci", "test") or has a part above 999 identifies as 0.0, so the Version
-// Name always fits VR SH (16 characters).
+// "ci", "test", a local build), has a part above 999 (the Version Name must
+// fit VR SH, 16 characters) or is 0.0 (never released) is a development
+// build: Class UID …1.3.1.0.0 and Version Name LIBREDVT_DEV, so it can never
+// be mistaken for a release.
 func Implementation(version string) (classUID, versionName string) {
-	major, minor := 0, 0
 	if m := dvtVersionRE.FindStringSubmatch(version); m != nil {
 		a, err1 := strconv.Atoi(m[1])
 		b, err2 := strconv.Atoi(m[2])
-		if err1 == nil && err2 == nil && a <= 999 && b <= 999 {
-			major, minor = a, b
+		if err1 == nil && err2 == nil && a <= 999 && b <= 999 && (a != 0 || b != 0) {
+			return fmt.Sprintf("%s.%d.%d", implementationArc, a, b), fmt.Sprintf("LIBREDVT_%d_%d", a, b)
 		}
 	}
-	return fmt.Sprintf("%s.%d.%d", implementationArc, major, minor), fmt.Sprintf("LIBREDVT_%d_%d", major, minor)
+	return implementationArc + ".0.0", devVersionName
 }
 
 // peerArgs is the worker argument vector for a network command: the peer

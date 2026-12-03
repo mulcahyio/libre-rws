@@ -2,6 +2,9 @@
 
 **DRAFT for approval.** Written by Hermes (Claude), 2026-11-23. This is a
 release candidate for review, not a release: no tag, no images published.
+Updated 2026-12-01 with Patrick Mulcahy's decisions (section *Decisions
+after the release candidate*): tool validation approved, tag name
+`libredvt-v0.2.0` approved.
 LibreDVT is a quality-system tool (QMS-SOP-011, high risk), not a medical
 device. Verification record:
 [`docs/dhf/libredvt/evidence/v0.2-rc/`](../dhf/libredvt/evidence/v0.2-rc/README.md).
@@ -58,14 +61,49 @@ v0.1 behaviour and plans are unchanged.
 
 ## Known limits
 
-- No certificate revocation check (CRL/OCSP).
+- **No certificate revocation check (CRL/OCSP).** A revoked certificate
+  that is otherwise valid passes. Known limitation of v0.2, confirmed by
+  Patrick Mulcahy on 2026-12-01 (decision 16); revocation checking is
+  planned for the next version (Kanban cards `t_05481380`, `t_14d8327d`).
+  State it in every audit's scope.
 - Not a vulnerability scanner or penetration test; cipher-suite lists
   beyond what LibreDVT's own client offers are not tested.
 - DICOMweb: the resources, media types and transfer syntaxes listed in the
   README only; no OAuth or basic auth (D2).
 - No Storage Commitment, MPPS, MWL or emulators (D1, D5).
 - `echo`, `associate`, `tls_reject` and C-FIND run against production-class
-  targets (open decision in issue #34, v0.1 behaviour kept).
+  targets (v0.1 behaviour; C-FIND to production approved 2026-12-01,
+  decision 6).
+
+## Decisions after the release candidate (2026-12-01)
+
+Patrick Mulcahy answered the 27 open decisions of status report
+DVT-MSR-2026-11-adhoc-1026 on 2026-12-01 (Google Doc
+`105SeQ3hOAHBQeHPIZ_1NC2hrXDQPKRECYsxDBy0_gpo`, last edited 09:55 EST). All
+are recorded in the [decision log](../dhf/libredvt/decision-log.md)
+(DHF-DVT-DECLOG). For this release:
+
+- **Tool validation and residual-risk statement: approved** by Patrick
+  Mulcahy, 2026-12-01 (decision 24).
+- **Tag name: `libredvt-v0.2.0`** (decision 25). The tag is made only after
+  the merge, from the merge commit on `master`, with the image built with
+  `VERSION=0.2.0`. It has not been created yet.
+- **Development builds** now identify as `LIBREDVT_DEV` (and LibreDCM as
+  `LIBREDCM_DEV`) instead of `…_0_0` (decision 2, issue #44). The released
+  0.2.0 build sends `1.3.6.1.4.1.67686.1.3.1.0.2` / `LIBREDVT_0_2`, as the
+  release candidate did.
+- **Kept on the current, safer default while Patrick evaluates them**
+  (decisions 13–15, 17, 21–23): legacy-only cipher servers fail; the Storage
+  SCP requires the target's client certificate on TLS moves unless the
+  target sets `move_client_cert: optional`; refusal probes at OpenSSL
+  security level 0 without credentials; HTTP 400 counts as a DICOMweb
+  plaintext refusal; HTML body excerpts 64 KiB for user plans (0 in the
+  bundled DICOMweb audit); referenced files outside `secrets_dir` refused
+  when a target is saved; any TLS field turns TLS on. Each has a Kanban
+  evaluation card listed in the decision log.
+- All other defaults taken during the build are approved (decisions 1, 3,
+  5–12, 18–20, 26). There is no blanket approval: each was decided on its
+  own (decision 27).
 
 ## Upgrade from LibreDVT 0.1
 

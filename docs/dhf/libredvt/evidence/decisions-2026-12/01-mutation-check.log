@@ -1,0 +1,74 @@
+# Mutation check, issue #44, commit d6e4399853e87877460bbdac1a9f0dc850709491, 2026-12-01T20:23:32-05:00
+# A mutant is KILLED when it builds and at least one test fails; a build failure proves nothing (counted as INVALID).
+M1 dev suffix reverted to _0_0: KILLED (exit 1)
+    --- FAIL: TestImplementationLayout (0.00s)
+    dicomuid_test.go:48: Implementation(1, "dev") = "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_0_0"; want "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"
+    dicomuid_test.go:48: Implementation(1, "ci") = "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_0_0"; want "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"
+    dicomuid_test.go:48: Implementation(1, "") = "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_0_0"; want "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"
+    dicomuid_test.go:48: Implementation(1, "1000.1.0") = "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_0_0"; want "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"
+    dicomuid_test.go:48: Implementation(1, "01.2.0") = "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_0_0"; want "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"
+M2 version 0.0.x counted as released: KILLED (exit 1)
+    --- FAIL: TestImplementationLayout (0.00s)
+    dicomuid_test.go:48: Implementation(1, "0.0.1") = "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_0_0"; want "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"
+    dicomuid_test.go:48: Implementation(1, "v0.0.0-rc.1") = "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_0_0"; want "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"
+    --- FAIL: TestDevelopmentAndReleaseNamesNeverMix (0.00s)
+    dicomuid_test.go:80: release "0.0" of product 1 identifies as "1.3.6.1.4.1.67686.1.1.1.0.0" / "LIBREDCM_0_0"
+    dicomuid_test.go:80: release "0.0.0" of product 1 identifies as "1.3.6.1.4.1.67686.1.1.1.0.0" / "LIBREDCM_0_0"
+M3 dev branch skipped (old 0.0 behaviour): KILLED (exit 1)
+    --- FAIL: TestImplementationLayout (0.00s)
+    dicomuid_test.go:48: Implementation(1, "dev") = "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_0_0"; want "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"
+    dicomuid_test.go:48: Implementation(1, "ci") = "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_0_0"; want "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"
+    dicomuid_test.go:48: Implementation(1, "") = "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_0_0"; want "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"
+    dicomuid_test.go:48: Implementation(1, "1000.1.0") = "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_0_0"; want "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"
+    dicomuid_test.go:48: Implementation(1, "01.2.0") = "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_0_0"; want "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"
+M4 releases forced to the dev name: KILLED (exit 1)
+    --- FAIL: TestImplementationLayout (0.00s)
+    dicomuid_test.go:48: Implementation(1, "0.2.0") = "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"; want "1.3.6.1.4.1.67686.1.1.1.0.2", "LIBREDCM_0_2"
+    dicomuid_test.go:48: Implementation(1, "v0.2.0-beta.1") = "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"; want "1.3.6.1.4.1.67686.1.1.1.0.2", "LIBREDCM_0_2"
+    dicomuid_test.go:48: Implementation(1, "0.2.0-beta.1-12-gabc1234") = "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"; want "1.3.6.1.4.1.67686.1.1.1.0.2", "LIBREDCM_0_2"
+    dicomuid_test.go:48: Implementation(1, "1.10") = "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"; want "1.3.6.1.4.1.67686.1.1.1.1.10", "LIBREDCM_1_10"
+    dicomuid_test.go:48: Implementation(1, "999.999.0") = "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"; want "1.3.6.1.4.1.67686.1.1.1.999.999", "LIBREDCM_999_999"
+M5 buildinfo uses the wrong product: KILLED (exit 1)
+    --- FAIL: TestImplementationFromBuildVersion (0.00s)
+    identity_test.go:20: buildinfo.Implementation() = "1.3.6.1.4.1.67686.1.3.1.0.0" / "LIBREDVT_DEV", build version "dev" gives "1.3.6.1.4.1.67686.1.1.1.0.0" / "LIBREDCM_DEV"
+    --- FAIL: TestImplementationIdentification (0.02s)
+    identity_test.go:123: A-ASSOCIATE-AC carries "1.3.6.1.4.1.67686.1.3.1.0.0" / "LIBREDVT_DEV", want "1.3.6.1.4.1.67686.1.1.1.0.0" / "LIBREDCM_DEV"
+    identity_test.go:144: (0002,0012) = "1.3.6.1.4.1.67686.1.3.1.0.0", want "1.3.6.1.4.1.67686.1.1.1.0.0"
+    identity_test.go:147: (0002,0013) = "LIBREDVT_DEV", want "LIBREDCM_DEV"
+M6 buildinfo ignores the build version: KILLED (exit 1)
+    --- FAIL: TestImplementationFromBuildVersion (0.00s)
+    identity_test.go:20: buildinfo.Implementation() = "1.3.6.1.4.1.67686.1.1.1.0.2" / "LIBREDCM_0_2", build version "dev" gives "1.3.6.1.4.1.67686.1.1.1.0.0" / "LIBREDCM_DEV"
+    --- FAIL: TestImplementationIdentification (0.01s)
+    identity_test.go:123: A-ASSOCIATE-AC carries "1.3.6.1.4.1.67686.1.1.1.0.2" / "LIBREDCM_0_2", want "1.3.6.1.4.1.67686.1.1.1.0.0" / "LIBREDCM_DEV"
+    identity_test.go:144: (0002,0012) = "1.3.6.1.4.1.67686.1.1.1.0.2", want "1.3.6.1.4.1.67686.1.1.1.0.0"
+    identity_test.go:147: (0002,0013) = "LIBREDCM_0_2", want "LIBREDCM_DEV"
+D1 LibreDVT dev name reverted to LIBREDVT_0_0: KILLED (exit 1)
+    --- FAIL: TestImplementationIdentification (0.00s)
+    identity_test.go:30: Implementation("0.1 x") = "1.3.6.1.4.1.67686.1.3.1.0.0", "LIBREDVT_0_0"; want "1.3.6.1.4.1.67686.1.3.1.0.0", "LIBREDVT_DEV"
+    identity_test.go:36: "0.1 x": version name "LIBREDVT_0_0" uses the never-released 0.0
+    identity_test.go:30: Implementation("0.0.3") = "1.3.6.1.4.1.67686.1.3.1.0.0", "LIBREDVT_0_0"; want "1.3.6.1.4.1.67686.1.3.1.0.0", "LIBREDVT_DEV"
+    identity_test.go:36: "0.0.3": version name "LIBREDVT_0_0" uses the never-released 0.0
+    identity_test.go:30: Implementation("v0.0.0-rc.1") = "1.3.6.1.4.1.67686.1.3.1.0.0", "LIBREDVT_0_0"; want "1.3.6.1.4.1.67686.1.3.1.0.0", "LIBREDVT_DEV"
+D2 LibreDVT version 0.0.x counted as released: KILLED (exit 1)
+    --- FAIL: TestImplementationIdentification (0.00s)
+    identity_test.go:30: Implementation("0.0.3") = "1.3.6.1.4.1.67686.1.3.1.0.0", "LIBREDVT_0_0"; want "1.3.6.1.4.1.67686.1.3.1.0.0", "LIBREDVT_DEV"
+    identity_test.go:36: "0.0.3": version name "LIBREDVT_0_0" uses the never-released 0.0
+    identity_test.go:30: Implementation("1000.0") = "1.3.6.1.4.1.67686.1.3.1.1000.0", "LIBREDVT_1000_0"; want "1.3.6.1.4.1.67686.1.3.1.0.0", "LIBREDVT_DEV"
+    identity_test.go:30: Implementation("v0.0.0-rc.1") = "1.3.6.1.4.1.67686.1.3.1.0.0", "LIBREDVT_0_0"; want "1.3.6.1.4.1.67686.1.3.1.0.0", "LIBREDVT_DEV"
+    identity_test.go:36: "v0.0.0-rc.1": version name "LIBREDVT_0_0" uses the never-released 0.0
+D3 LibreDVT releases forced to the dev name: KILLED (exit 1)
+    --- FAIL: TestImplementationIdentification (0.00s)
+    identity_test.go:30: Implementation("1.12.3-4-gabc") = "1.3.6.1.4.1.67686.1.3.1.1.12", "LIBREDVT_DEV"; want "1.3.6.1.4.1.67686.1.3.1.1.12", "LIBREDVT_1_12"
+    identity_test.go:30: Implementation("999.999") = "1.3.6.1.4.1.67686.1.3.1.999.999", "LIBREDVT_DEV"; want "1.3.6.1.4.1.67686.1.3.1.999.999", "LIBREDVT_999_999"
+    identity_test.go:30: Implementation("v0.2.0-beta.1") = "1.3.6.1.4.1.67686.1.3.1.0.2", "LIBREDVT_DEV"; want "1.3.6.1.4.1.67686.1.3.1.0.2", "LIBREDVT_0_2"
+    identity_test.go:30: Implementation("1.0") = "1.3.6.1.4.1.67686.1.3.1.1.0", "LIBREDVT_DEV"; want "1.3.6.1.4.1.67686.1.3.1.1.0", "LIBREDVT_1_0"
+    identity_test.go:30: Implementation("0.1.0") = "1.3.6.1.4.1.67686.1.3.1.0.1", "LIBREDVT_DEV"; want "1.3.6.1.4.1.67686.1.3.1.0.1", "LIBREDVT_0_1"
+D4 LibreDVT worker arguments ignore the build version: KILLED (exit 1)
+    --- FAIL: TestImplementationIdentification (0.00s)
+    identity_test.go:50: echo (0.1.0): worker arguments lack LibreDVT's identification: echo --host h --port 104 --called-aet A --calling-aet B --timeout 30 --impl-uid 1.3.6.1.4.1.67686.1.3.1.0.0 --impl-version LIBREDVT_DEV
+    identity_test.go:50: reject (0.1.0): worker arguments lack LibreDVT's identification: reject --host h --port 104 --called-aet A --calling-aet B --timeout 30 --impl-uid 1.3.6.1.4.1.67686.1.3.1.0.0 --impl-version LIBREDVT_
+    identity_test.go:50: store (0.1.0): worker arguments lack LibreDVT's identification: store --host h --port 104 --called-aet A --calling-aet B --timeout 30 --impl-uid 1.3.6.1.4.1.67686.1.3.1.0.0 --impl-version LIBREDVT_DE
+    identity_test.go:50: find (0.1.0): worker arguments lack LibreDVT's identification: find --host h --port 104 --called-aet A --calling-aet B --timeout 30 --impl-uid 1.3.6.1.4.1.67686.1.3.1.0.0 --impl-version LIBREDVT_DEV
+    identity_test.go:50: move (0.1.0): worker arguments lack LibreDVT's identification: move --host h --port 104 --called-aet A --calling-aet B --timeout 30 --impl-uid 1.3.6.1.4.1.67686.1.3.1.0.0 --impl-version LIBREDVT_DEV
+# Result: 10 of 10 mutants killed
+# Source restored: clean

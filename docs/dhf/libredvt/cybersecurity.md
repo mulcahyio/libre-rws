@@ -4,7 +4,7 @@
 |---|---|
 | Document | DHF-DVT-CYBER |
 | Status | **DRAFT for approval** (written 2026-11-10 by Hermes/Claude) |
-| Related | `risk-management.md` (DVT-HAZ-002, DVT-HAZ-003), `architecture.md` |
+| Related | `risk-management.md` (DVT-HAZ-002, DVT-HAZ-003), `architecture.md`, [`decision-log.md`](decision-log.md) (decisions of 2026-12-01) |
 
 LibreDVT is an internal test tool, not a cyber device under FD&C §524B. It
 still handles possibly sensitive files and talks DICOM to other systems, so
@@ -91,7 +91,41 @@ origin over TLS (or loopback HTTP).
   operator never configured (e.g. typed into a plan name) cannot be known;
   the user guide says not to.
 - Certificate revocation (CRL/OCSP) is not checked in v0.2. Recorded as a
-  known limitation in the user documentation.
+  known limitation in the user documentation, the release notes and the
+  tool risk analysis (Patrick Mulcahy's decision 16 of 2026-12-01,
+  [`decision-log.md`](decision-log.md)). Revocation checking is planned for
+  the next version: policy card `t_05481380`, implementation card
+  `t_14d8327d` (board `libredvt-v02`).
+
+### Decisions of 2026-12-01 affecting security behaviour
+
+Source: Patrick Mulcahy's answers to status report
+DVT-MSR-2026-11-adhoc-1026 (Google Doc
+`105SeQ3hOAHBQeHPIZ_1NC2hrXDQPKRECYsxDBy0_gpo`, last edited 2026-12-01
+09:55 EST), recorded in [`decision-log.md`](decision-log.md).
+
+- **Final:** bearer tokens over `http://` only to loopback (7); a TLS-version
+  probe the image cannot perform is an engine error (8); bearer tokens ≥ 16
+  characters of the RFC 6750 set, one line (9); no clear-text fallback for a
+  target with a `tls` block (12); STOW warnings fail unless
+  `allow_warnings` (18); Retrieve URLs on another origin are never
+  requested (19).
+- **Interim, current safer default kept until evaluated:** legacy-only
+  cipher servers fail the handshake with no option to allow them (13, card
+  `t_3cb6c112`); the Storage SCP requires the target's client certificate
+  on TLS moves unless the target sets `move_client_cert: optional` (14,
+  `t_f4a11c8c`); refusal probes at OpenSSL security level 0 without
+  credentials (15, `t_b31c3bb8`); HTTP 400 counts as a DICOMweb plaintext
+  refusal (17, `t_bb9a41fb`); body excerpts 64 KiB for user plans, 0 in the
+  bundled DICOMweb audit (21, `t_f2b91699`); referenced files outside
+  `secrets_dir` refused on save (22, `t_4e4f195b`); any TLS field turns TLS
+  on (23, `t_1f5efeae`). Patrick asked for settings 13–16 to be per allowed
+  connection (by AE title), not global; whether that means LibreDVT
+  per-target settings, LibreDCM per-calling-AE settings or both is to be
+  confirmed in the cards.
+- **Development builds** now identify as `LIBREDVT_DEV` / `LIBREDCM_DEV`
+  (decision 2, issue #44). Identification only; no change to any network,
+  TLS or secret path.
 
 ### Implemented controls (card DVT-0.2/2, 2026-11-19, DRAFT for approval)
 
@@ -220,7 +254,8 @@ origin over TLS (or loopback HTTP).
   written (DVT-SRS-152). Body excerpts can contain data returned by a
   third-party target; the bundled *Generic DICOMweb audit* sets
   `max_body_excerpt_bytes: 0`, and the README tells users to do the same on
-  systems that may hold real data (open decision in issue #34).
+  systems that may hold real data (decision 21 of 2026-12-01: interim
+  default pending evaluation card `t_f2b91699`).
 
 ### Release candidate 0.2.0-rc.1 (card DVT-0.2/6, 2026-11-23, DRAFT for approval)
 
@@ -245,7 +280,7 @@ origin over TLS (or loopback HTTP).
   only, written consent that names the systems, the window and the tests,
   secrets in files under `secrets_dir`, no body excerpts on systems that
   may hold real data, reports shared only with the client.
-- Unchanged limits: no CRL/OCSP; LibreDVT is not a vulnerability scanner or
+- Unchanged limits: no CRL/OCSP (known limitation, decision 16); LibreDVT is not a vulnerability scanner or
   penetration test and does not test cipher-suite lists, renegotiation or
   other TLS weaknesses beyond the checks in its plans.
 - gosec and govulncheck on the release-candidate commit: see the PR and

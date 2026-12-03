@@ -1,0 +1,102 @@
+commit d6e4399853e87877460bbdac1a9f0dc850709491 2026-12-01T20:30:01-05:00
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.dvt
+#1 transferring dockerfile: 4.33kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.2s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/golang:1.26.10-bookworm@sha256:5de7c99eb78ca5e515a4c340235d0955ec5964a5071c492c15503d7c267da473
+#4 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#5 DONE 0.0s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 96B done
+#6 DONE 0.0s
+
+#7 [engines 1/8] FROM docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
+#7 resolve docker.io/library/python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 0.0s done
+#7 DONE 0.0s
+
+#8 [build 1/8] FROM docker.io/library/golang:1.26.10-bookworm@sha256:5de7c99eb78ca5e515a4c340235d0955ec5964a5071c492c15503d7c267da473
+#8 resolve docker.io/library/golang:1.26.10-bookworm@sha256:5de7c99eb78ca5e515a4c340235d0955ec5964a5071c492c15503d7c267da473 0.0s done
+#8 DONE 0.0s
+
+#9 [internal] load build context
+#9 transferring context: 48.03kB done
+#9 DONE 0.0s
+
+#10 [build 5/8] RUN go mod download
+#10 CACHED
+
+#11 [build 3/8] COPY go.mod go.sum ./
+#11 CACHED
+
+#12 [build 4/8] COPY third_party/ third_party/
+#12 CACHED
+
+#13 [build 2/8] WORKDIR /src
+#13 CACHED
+
+#14 [build 6/8] COPY platform/ platform/
+#14 CACHED
+
+#15 [build 7/8] COPY modules/ modules/
+#15 DONE 0.1s
+
+#16 [build 8/8] RUN go build -ldflags "-s -w -X main.version=ci" -o /out/libredvt ./modules/dvt/cmd/libredvt
+#16 DONE 4.0s
+
+#17 [engines 4/8] RUN pip install --no-deps -r /opt/libredvt/worker/requirements.txt && pip check
+#17 CACHED
+
+#18 [engines 3/8] COPY modules/dvt/worker/requirements.txt /opt/libredvt/worker/requirements.txt
+#18 CACHED
+
+#19 [engines 5/8] COPY modules/dvt/worker/build_assets.py /opt/libredvt/worker/build_assets.py
+#19 CACHED
+
+#20 [engines 6/8] RUN python /opt/libredvt/worker/build_assets.py /opt/libredvt "2026d"
+#20 CACHED
+
+#21 [engines 2/8] RUN apt-get update  && apt-get install -y --no-install-recommends --only-upgrade       libpam0g=1.5.2-6+deb12u3 libpam-modules=1.5.2-6+deb12u3       libpam-modules-bin=1.5.2-6+deb12u3 libpam-runtime=1.5.2-6+deb12u3       libzstd1=1.5.4+dfsg2-5+deb12u1 zlib1g=1:1.2.13.dfsg-1+deb12u1  && rm -rf /var/lib/apt/lists/*
+#21 CACHED
+
+#22 [engines 7/8] COPY modules/dvt/worker/libredvt_worker.py /opt/libredvt/worker/libredvt_worker.py
+#22 CACHED
+
+#23 [engines 8/8] COPY modules/dvt/plans/ /opt/libredvt/plans/
+#23 CACHED
+
+#24 [stage-3 1/2] RUN useradd --system --uid 10001 --home-dir /var/lib/libredvt --shell /usr/sbin/nologin libredvt  && mkdir -p /var/lib/libredvt && chown 10001:10001 /var/lib/libredvt
+#24 CACHED
+
+#25 [stage-3 2/2] COPY --from=build /out/libredvt /usr/local/bin/libredvt
+#25 DONE 0.1s
+
+#26 exporting to image
+#26 exporting layers
+#26 exporting layers 0.2s done
+#26 exporting manifest sha256:c38b2b41a1c4d0045f23f5acc39ebc2712829c63f36d1e963eb3d4c6a5d467cc 0.0s done
+#26 exporting config sha256:73013f46dfec5b765cfe120b3d3fca419d0ddd79507dc866de9bf291af74361e 0.0s done
+#26 exporting attestation manifest sha256:1fc090961d999a078dd191a3cc366f5b1f7000c14ec0bf83b81a28c2cedff66c 0.0s done
+#26 exporting manifest list sha256:981913aa35392fe3ee2b3aa465ed2f93611eb2ba60e2bd7d095891b1bf374a5b 0.0s done
+#26 naming to docker.io/libre/dvt:ci-dec44 done
+#26 unpacking to docker.io/libre/dvt:ci-dec44 0.1s done
+#26 DONE 0.4s
+image build exit: 0
+pass with warnings /opt/libredvt/plans/fixtures/ct_explicit_le.dcm
+    warning dciodvfy        PatientWeight(0010,1030)[1] Value is zero
+    warning dciodvfy        Laterality(0020,0060) is only permitted to be empty when actually unknown; should be absent (not empty) if an unpaired body part, and have a value if a paired body part
+    warning dicom-validator (FFFC,FFFC) Module General: (FFFC,FFFC) (Data Set Trailing Padding) is unexpected
+verdict: pass with warnings (1 files, 0 errors, 3 warnings, 0 engine errors)
+offline validate exit: 0
+DONE 0 0 0

@@ -1,0 +1,108 @@
+# LibreDVT decision log
+
+| | |
+|---|---|
+| Document | DHF-DVT-DECLOG |
+| Status | **Controlled record.** It records Patrick Mulcahy's decisions; it is not a draft for approval. Each entry is final as written; an item marked *interim default pending evaluation* stays on its current default until its evaluation card is decided and a new entry is added here |
+| Owner | Patrick Mulcahy (decides); Hermes (Claude) records |
+| Procedure | QMS-SOP-001 (document and record control), QMS-SOP-002 (design control), QMS-SOP-011 (tool validation) |
+| Related | [SRS](SRS.md), [tool risk analysis](risk-management.md), [cybersecurity notes](cybersecurity.md), [tool validation](../../qms/tool-validation/README.md), [UID registry](../../qms/uid-registry.md) (QMS-REG-001), [LibreDVT 0.2.0-rc.1 release notes](../../releases/libredvt-v0.2.0-rc.1.md), issues [#34](https://github.com/mulcahyio/libre-rws/issues/34) and [#44](https://github.com/mulcahyio/libre-rws/issues/44) |
+
+## Version history
+
+| Version | Date | Change | By |
+|---|---|---|---|
+| 1.0 | 2026-12-01 | Created. Records Patrick Mulcahy's answers of 2026-12-01 to the 27 open decisions of status report DVT-MSR-2026-11-adhoc-1026 §8 (issue #44) | Hermes (Claude), on Patrick Mulcahy's instruction "Merge my answers into the official documentation" |
+
+## Rules
+
+1. Entries are permanent. A later decision on the same subject adds a new
+   entry that names the one it replaces; the old entry is never edited
+   except to add "superseded by …".
+2. Each entry names its source. The decision text is copied from the
+   source in substance; Patrick's own notes are quoted verbatim.
+3. Status is **Final** (the decision applies) or **Interim default pending
+   evaluation card `<id>`** (Patrick asked for a further evaluation; the
+   default named in the entry stays in force until that card is decided).
+4. There is no blanket approval: each subject is decided by its own entry
+   (decision 27 below).
+
+## Source of the 2026-12-01 decisions
+
+- **Answers:** Google Doc "LibreDVT Monthly Status Report — 2026-10-26 to
+  2026-11-25: Approvals", owner patrick@mulcahy.io, Doc ID
+  `105SeQ3hOAHBQeHPIZ_1NC2hrXDQPKRECYsxDBy0_gpo`, last edited 2026-12-01
+  09:55 EST. Plain-text copy (line endings normalised to LF, otherwise
+  unchanged): [`evidence/decisions-2026-12-01.txt`](evidence/decisions-2026-12-01.txt).
+- **Signed report:** DVT-MSR-2026-11-adhoc-1026 v1.1, §8 (each decision with
+  its answer) and §10 (reviewer sign-off: Patrick Mulcahy, 2026-12-01,
+  "Accepted with comments: 16 approved, 1 alternative approved, 10 marked
+  CHANGE"). The controlling record is the scanned, hand-signed copy
+  `DVT-MSR-2026-11-adhoc-1026-v1.1-WetSigned.pdf` (5 pages, initialled and
+  dated 12/1/26; SHA-256
+  `b4de2504e836ade1ba52fa8c039ad077fcd3e8e9506f642834ac2a163f86f58c`),
+  stored in Google Drive (file ID `1BbfrwN92qA30kPOhTWiQKWUzXaT8mF1m`) and
+  listed in [`records-index.md`](../../qms/records-index.md) as REC-0002. Working copy in
+  the vault: `Projects/Libre RWS/LibreDVT Status Reports/DVT-MSR-2026-11-adhoc-1026.md`.
+- **Instruction:** "Merge my answers into the official documentation."
+  (Patrick Mulcahy, Telegram, 2026-12-01 10:00 EST.)
+
+All entries below: date **2026-12-01**, decided by **Patrick Mulcahy**,
+source as above. "PR" is the pull request in which the default was taken.
+
+## Decisions of 2026-12-01 (DVT-MSR-2026-11-adhoc-1026 §8)
+
+| # | PR | Decision (default taken by the build) | Answer | Status | Where applied |
+|---|---|---|---|---|---|
+| 1 | #31 | LibreDVT arc `1.3.6.1.4.1.67686.1.3.1.<major>.<minor>` / `LIBREDVT_<major>_<minor>` follows the LibreDCM pattern. Default: keep | APPROVE | Final. Allocation marked Active, approved | QMS-REG-001 §4, §8 |
+| 2 | #31 | Development builds (`dev`, `ci`, local) identify as version 0.0 (`…1.1.1.0.0`, `LIBREDCM_0_0`). Alternative: a distinct name such as `LIBREDCM_DEV`. Default: 0.0 | APPROVE ALTERNATIVE | Final. Development builds send Implementation Version Name `LIBREDCM_DEV`; the Implementation Class UID stays `…1.1.1.0.0`. LibreDVT follows the same rule (`LIBREDVT_DEV`, `…1.3.1.0.0`) for consistency. Released builds still send `<NAME>_<major>_<minor>`. Implemented in issue #44 | DCM-SRS-102 (replaces DCM-SRS-098), DVT-SRS-158 (replaces DVT-SRS-082), QMS-REG-001 §4 rule 3, Conformance Statement §7.1 |
+| 3 | #31 | Test-data sub-arcs `.9.1` LibreDCM, `.9.2` Libre WT, `.9.3` LibreDVT, `.9.4` LibreKey (inside the approved `.9` arc). Default: keep | APPROVE | Final. Allocations marked Active / Reserved, approved | QMS-REG-001 §6, §8 |
+| 4 | #31 | Generator `<site>`: configured sites 1–999999 from the allocation log; otherwise a random 1000000…2^40−1 kept in the state file (disjoint ranges). The configuration key is defined when a product first uses the generator. Default: keep | CHANGE. "Need to further evaluate implications of this decision and alternatives." | **Interim default pending evaluation card `t_df8e830c`** (board `libre-qms`). No product uses the generator yet | QMS-REG-001 §5, DCM-SRS-099 |
+| 5 | #31 | Released 0.2.0-beta.1 still carries the old UID; the fix ships with the next release. #29's branch needs the test-fixture fix from #31 for its CI to pass after 2026-11-17 | APPROVE | Final | CHANGELOG, LibreDCM release notes |
+| 6 | #35 | C-FIND against `production` targets stays allowed as in v0.1; the new DICOMweb data steps run only against `lab`. Default: yes | APPROVE | Final | DVT-SRS-028, -134; plan schema; user guide |
+| 7 | #35 | Bearer tokens over plain `http://` only to loopback hosts. Default: yes | APPROVE | Final | DVT-SRS-112 |
+| 8 | #35 | A TLS-version refusal check the image cannot perform is an engine error (fail), never a pass or skip. Default: yes | APPROVE | Final | DVT-SRS-105 |
+| 9 | #36 | Bearer tokens must be ≥ 16 characters of the RFC 6750 token set, one line (reliable redaction; no header injection). Default: yes | APPROVE | Final | plan schema (target rules), DVT-SRS-111 |
+| 10 | #36 | QIDO keyword existence is checked by the worker (Go has no DICOM dictionary); Go checks syntax only. Default: yes | APPROVE | Final | plan schema (rule 4), architecture §7 |
+| 11 | #36 | With `expect.association: rejected`, contexts carry no `expect`. Default: yes | APPROVE | Final | plan schema |
+| 12 | #36 | Until the engines exist, a DIMSE target with a `tls` block fails every step (no clear-text fallback). Default: yes | APPROVE | Final (the engines now exist; the rule "never clear text when TLS is configured" stays) | DVT-SRS-100…102 |
+| 13 | #37 | Servers offering only legacy (non-forward-secret) cipher suites fail the TLS handshake; no option to allow them. Default: keep it so | CHANGE. "Need to further evaluate implications of this decision and alternatives. Initial thoughts are to have the Default: Not Allow, but there needs to be a way to easily and quickly identify the TLS handshake failure by AE title, then allow this to be administratively changed per AE Title. Meaning that this should not be a global setting and should be applied per allowed connection." | **Interim default pending evaluation card `t_3cb6c112`**: legacy-only servers fail; no option | cybersecurity notes, user guide |
+| 14 | #37 | Storage SCP requires the target's client certificate during a TLS move unless the target sets `move_client_cert: optional`. Default: required | CHANGE. "Need to further evaluate implications of this decision and alternatives. Initial thoughts are to have the Default: Required, but this probably should not be a global setting and should be applied per allowed connection based on AE Title." | **Interim default pending evaluation card `t_f4a11c8c`**: required, per-target `optional` | DVT-SRS-108, user guide |
+| 15 | #37 | Refusal probes offer TLS 1.0/1.1 at OpenSSL security level 0 (needed to see old-version acceptance; they carry no credentials). Default: yes | CHANGE. "Need to further evaluate implications of this decision and alternatives. Initial thoughts are to have the Default: Yes, but this probably should not be a global setting and should be applied per allowed connection based on AE Title." | **Interim default pending evaluation card `t_b31c3bb8`**: probes as described | DVT-SRS-105, cybersecurity notes |
+| 16 | #37 | Certificate revocation (CRL/OCSP) is not checked in v0.2. Default: document as a limitation | CHANGE. "Default: document as a limitation. Put in cards for adding this in next version. Need to further evaluate implications of this decision and alternatives. Initial thoughts are to have the Default: Required, but this probably should not be a global setting and should be applied per allowed connection based on AE Title." | **Final for v0.2**: no revocation check, documented as a known limitation. **Interim default pending evaluation card `t_05481380`** for the policy of the next version; implementation card `t_14d8327d` ("CRL/OCSP revocation checking (next version)") | user guide, release notes, cybersecurity notes, risk analysis §5 |
+| 17 | #38 | `tls_reject` on DICOMweb counts an HTTP 400 answer as a refusal (TLS servers answer clear text on their port with 400). Default: keep; any other status fails | CHANGE. "Need to further evaluate implications of this decision and alternatives." | **Interim default pending evaluation card `t_bb9a41fb`**: 400 = refused | user guide, plan schema |
+| 18 | #38 | STOW instance warnings fail the step unless the plan sets `allow_warnings: true`. Default: keep (fail-safe) | APPROVE | Final | DVT-SRS-130 |
+| 19 | #38 | A STOW Retrieve URL on another origin is a warning (never requested), not a failure. Default: keep | APPROVE | Final | DVT-SRS-132 |
+| 20 | #38 | A STOW 202 whose problems are all warnings passes with warnings only under `allow_warnings` (a recorded deviation from the plan's "202" control wording). Default: keep | APPROVE | Final | DVT-SRS-130, risk analysis §4 |
+| 21 | #39 | HTML reports show response-body excerpts (bounded by `max_body_excerpt_bytes`). Default 64 KiB for user plans; the bundled Generic DICOMweb audit sets 0. Alternative: 0 everywhere | CHANGE. "Need to further evaluate implications of this decision and alternatives." | **Interim default pending evaluation card `t_f2b91699`**: 64 KiB for user plans, 0 in the bundled audit | plan schema, risk analysis §5, user guide |
+| 22 | #39 | Referenced files outside `secrets_dir` are refused when a target is saved in the web UI (not only at run time). Alternative: allow saving and fail only at run time | CHANGE. "Need to further evaluate implications of this decision and alternatives." | **Interim default pending evaluation card `t_4e4f195b`**: refused on save and at run time | cybersecurity notes, user guide |
+| 23 | #39 | Any TLS field in the DIMSE form turns TLS on even without the check box (never clear text by mistake) | CHANGE. "Need to further evaluate implications of this decision and alternatives." | **Interim default pending evaluation card `t_1f5efeae`**: any TLS field turns TLS on | user guide |
+| 24 | #40 | Approve the tool validation and the residual-risk statement (needed before v0.2 is used for records or client work) | APPROVE | Final. Tool-validation record *LibreDVT 0.2 release candidate* and the residual-risk statement (risk analysis §5) **Approved by Patrick Mulcahy, 2026-12-01** | tool validation, risk analysis §5 |
+| 25 | #40 | Tag name for the release after merging: proposed `libredvt-v0.2.0` | APPROVE | Final. Tag name `libredvt-v0.2.0` (the tag is made only at release, from the merge commit on `master`) | release notes, PR-stack note |
+| 26 | #40 | The sample audit shows LibreDCM's Implementation Version Name (`LIBREDCM_0_0`); kept as is, because the report is not edited after LibreDVT writes it | APPROVE | Final. The sample audit stays unedited; it was recorded before decision 2, so it shows the old development name | sample-audit README |
+| 27 | #40 | Earlier open decisions of cards 1–5 stay on their defaults (C-FIND to production allowed, body excerpts 64 KiB for user plans, files outside `secrets_dir` refused on save, any TLS field turns TLS on, etc.) | CHANGE. "These should be based on the individual open question pertaining to item." | Final: **no blanket approval**. Each earlier default is decided by its own entry above (6 approved; 21, 22, 23 interim pending their cards) | this log |
+
+## Scope note for items 13–16
+
+Patrick's notes on 13–16 ask for settings "per allowed connection based on
+AE Title", not global, and for TLS handshake failures to be easy to
+identify by AE title. In LibreDVT the equivalent of an allowed connection is
+a **target**. Each evaluation card states that it must first be confirmed
+whether Patrick means LibreDVT per-target settings, LibreDCM per-calling-AE
+(allow-list) settings, or both. For LibreDCM, the TLS handshake takes place
+before the A-ASSOCIATE-RQ, so a failed handshake can only be tied to an
+allow-list entry through the peer's address or client certificate.
+
+## Evaluation cards (all unassigned by intent; Patrick decides who evaluates)
+
+| Item | Card | Board |
+|---|---|---|
+| 4 | `t_df8e830c` | `libre-qms` |
+| 13 | `t_3cb6c112` | `libredvt-v02` |
+| 14 | `t_f4a11c8c` | `libredvt-v02` |
+| 15 | `t_b31c3bb8` | `libredvt-v02` |
+| 16 | `t_05481380` (decision), `t_14d8327d` (`[Hermes-code]` CRL/OCSP for the next version, waits for `t_05481380`) | `libredvt-v02` |
+| 17 | `t_bb9a41fb` | `libredvt-v02` |
+| 21 | `t_f2b91699` | `libredvt-v02` |
+| 22 | `t_4e4f195b` | `libredvt-v02` |
+| 23 | `t_1f5efeae` | `libredvt-v02` |

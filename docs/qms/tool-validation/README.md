@@ -29,7 +29,7 @@ command output from 2026-11-10 unless stated.
 | DCMTK | 3.6.7 (image `rws-e2e-dcmtk`) | Medium | Reference implementation; behaviour cross-checked by Go end-to-end tests | Fit |
 | Orthanc + DICOMweb plugin | Orthanc 1.13.1, DICOMweb plugin 1.24 (`orthancteam/orthanc:26.11.1@sha256:25738bcd515926ac8d33cacf09729a410a32c0a65d6cb8e61bd86fce81a4cd30`) | Medium | Independent DICOMweb reference for the LibreDVT cross-check; stored files checked byte for byte through Orthanc's own REST API | Fit as a cross-check peer (test container only, not distributed) |
 | LibreDVT | 0.1.0-dev (branch `feat/libredvt-v0.1`; engines pinned in `modules/dvt/worker/requirements.txt`) | High | Scripted positive controls with the real engines (CI job `libredvt`), failure injection, mutation check, end-to-end comparison with DCMTK | Fit for v0.1 use, pending review |
-| LibreDVT 0.2 | 0.2.0-rc.1 (branch `feat/libredvt-0.2-rc`, image `libre/dvt:0.2.0-rc.1`; engines unchanged) | High | Positive and negative controls with the real engines, failure injection, mutation re-run of every v0.2 card on one commit, requirement-by-requirement test evidence, independent cross-checks against DCMTK 3.6.7, Orthanc + DICOMweb and LibreDCM | Fit for v0.2 use, pending Patrick's review and approval (card DVT-0.2/6); re-validated 2026-12-01 after the base-image security fix (issue #42): unchanged |
+| LibreDVT 0.2 | 0.2.0-rc.1 (branch `feat/libredvt-0.2-rc`, image `libre/dvt:0.2.0-rc.1`; engines unchanged) | High | Positive and negative controls with the real engines, failure injection, mutation re-run of every v0.2 card on one commit, requirement-by-requirement test evidence, independent cross-checks against DCMTK 3.6.7, Orthanc + DICOMweb and LibreDCM | Fit for v0.2 use. **Approved by Patrick Mulcahy, 2026-12-01** (decision 24, [decision log](../../dhf/libredvt/decision-log.md)); re-validated 2026-12-01 after the base-image security fix (issue #42): unchanged; re-validated 2026-12-01 after the development-build name change (issue #44): release builds unchanged |
 | Chromium headless (PDF printing) | 155.0.8059.84 (Arch Linux package) | Low (documentation only) | PDF of the sample audit checked by eye against the HTML | Fit for printing reports |
 | Libre WT system test (`scripts/e2e/wt-system-test.sh`, `.py`, `wt_make_data.py`, `wt_compare.py`) | repo version (card WT-0.2/9) | High | Positive control of the comparison, failure injection (no console; already-used console), tightened vacuous checks, independence from the product code, failures on real discrepancies during development | Fit for Libre WT 0.2 verification, pending review |
 | `scripts/e2e/wt-screenshots.mjs` | repo version (card WT-0.2/9) | Low (documentation only) | Negative control of its page-width check | Fit |
@@ -397,8 +397,20 @@ command output from 2026-11-10 unless stated.
 
 ## LibreDVT 0.2 release candidate (card DVT-0.2/6, 2026-11-23)
 
-(added 2026-11-23 by Hermes/Claude for issue #34, DRAFT for approval;
-evidence in `docs/dhf/libredvt/evidence/v0.2-rc/`)
+(added 2026-11-23 by Hermes/Claude for issue #34; evidence in
+`docs/dhf/libredvt/evidence/v0.2-rc/`)
+
+**Approval: Approved** by Patrick Mulcahy, owner / management
+representative, on 2026-12-01 — this record and the residual-risk
+statement (`docs/dhf/libredvt/risk-management.md` §5), decision 24 of
+status report DVT-MSR-2026-11-adhoc-1026. Source: Google Doc
+`105SeQ3hOAHBQeHPIZ_1NC2hrXDQPKRECYsxDBy0_gpo` (owner patrick@mulcahy.io,
+last edited 2026-12-01 09:55 EST; copy in
+`docs/dhf/libredvt/evidence/decisions-2026-12-01.txt`) and the hand-signed
+report (records index REC-0002). Recorded in the
+[decision log](../../dhf/libredvt/decision-log.md) (DHF-DVT-DECLOG). The
+approval covers LibreDVT 0.2 with the defaults recorded there; items under
+evaluation (13–17, 21–23) keep their current, safer defaults until decided.
 
 - **Intended use (v0.2):** as for v0.1, plus association-negotiation and
   DICOM TLS tests and DICOMweb QIDO-RS, WADO-RS and STOW-RS tests of
@@ -493,10 +505,12 @@ evidence in `docs/dhf/libredvt/evidence/v0.2-rc/`)
   WADO results come from LibreDVT's own read-back and pixel comparison,
   and card DVT-0.2/4 compared stored files byte for byte through Orthanc's
   REST API).
-- **Conclusion:** LibreDVT 0.2.0-rc.1 is fit for its v0.2 intended use,
-  pending Patrick Mulcahy's review and approval of this record and the
-  residual-risk statement. Use for records or client work starts with the
-  approved, tagged release.
+- **Conclusion:** LibreDVT 0.2.0-rc.1 is fit for its v0.2 intended use.
+  Approved by Patrick Mulcahy on 2026-12-01 (see *Approval* above). Use for
+  records or client work starts with the tagged release (`libredvt-v0.2.0`,
+  tag name approved 2026-12-01, decision 25). Known limitation stated in
+  every audit's scope: no certificate revocation check (CRL/OCSP; decision
+  16, planned for the next version).
 - **Re-validate:** any change under `modules/dvt/` or `Dockerfile.dvt` (CI
   job `libredvt` re-runs the real-engine tests), any engine, Python
   package or base-image change, a new step type or protocol, and a change
@@ -521,6 +535,33 @@ evidence in `docs/dhf/libredvt/evidence/v0.2-rc/`)
   6 of 6 mutants.
 - **Conclusion:** behaviour unchanged; still fit for the v0.2 intended use,
   pending review.
+
+### Re-validation after the development-build name change (issue #44, 2026-12-01)
+
+(added 2026-12-01 by Hermes/Claude; evidence in
+`docs/dhf/libredvt/evidence/decisions-2026-12/`)
+
+- **Trigger:** change under `modules/dvt/` (`internal/engine/identity.go`):
+  following Patrick Mulcahy's decision 2 of 2026-12-01, a LibreDVT build
+  without a release version now sends the Implementation Version Name
+  `LIBREDVT_DEV` instead of `LIBREDVT_0_0` (DVT-SRS-158 replaces
+  DVT-SRS-082). Release builds are unchanged (`0.2.0` → `LIBREDVT_0_2`).
+  Engines, worker, Python packages, base image, Go modules and verdict
+  logic are unchanged.
+- **Activities and results (real output):** unit tests for released,
+  development and out-of-range versions, including the worker argument
+  vector for both; mutation check 10 of 10 mutants killed (4 in LibreDVT,
+  6 in the shared/LibreDCM code; `01-mutation-check.log`); real-engine
+  tests in the image's test stage: 10 packages ok, 122 distinct tests
+  passed (195 PASS lines), 0 failed, 0 skipped, exit 0 — the same counts as
+  the release candidate (`02-engine-tests.log`); image built with
+  `VERSION=ci`, offline `validate` check exit 0 (`02b-image-offline.log`);
+  wire check against DCMTK 3.6.7 `storescp`: the `VERSION=ci` image
+  announced `1.3.6.1.4.1.67686.1.3.1.0.0` / `LIBREDVT_DEV`
+  (`03-wire-check.log`, with a negative control).
+- **Conclusion:** release-build behaviour, and so the approved validation
+  of LibreDVT 0.2, is unchanged; development builds identify as intended.
+  Fit for the v0.2 intended use.
 
 ## Chromium headless (PDF printing)
 

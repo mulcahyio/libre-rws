@@ -155,6 +155,7 @@ card WT-0.2/4. Same scales as §3.
 | Spoofing | Any DICOM peer can claim any Implementation Class UID; LibreDCM makes no decision on a peer's values. Unchanged |
 | Generator state file | Holds only a random site number and a time mark; written atomically with mode 0600. A damaged file stops the generator rather than risk repeated UIDs. Not used by any product yet |
 | New attack surface | None: no new port, endpoint, setting, credential or dependency |
+| Change 2026-12-01 (issue #44) | Development builds (no release version) now send `LIBREDCM_DEV` instead of `LIBREDCM_0_0`; the Class UID stays `…1.1.1.0.0` (DCM-SRS-102 replaces DCM-SRS-098; Patrick Mulcahy's decision 2, `docs/dhf/libredvt/decision-log.md`). It reveals only that a peer talks to a development build, which `…0.0` already showed. No new attack surface. The generator `<site>` rule is under evaluation (decision 4); no product uses the generator yet |
 
 ## 4. FDA security control categories (Appendix 1 of the 2026 guidance)
 
