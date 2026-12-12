@@ -11,3 +11,16 @@ vulnerabilities:
       the issue is in DTLS, which LibreDCM does not use. Assessed 2026-11-10,
       Hermes/Claude, for approval. Remove when the base image digest is updated.
     expired_at: 2026-12-15
+  - id: CVE-2026-136270
+    statement: >-
+      libc6 2.36-9+deb12u14 in gcr.io/distroless/base-debian12:nonroot (fix
+      2.36-9+deb12u15 not yet in any distroless build: the newest digest checked on
+      2026-12-11 is still sha256:7f0c72cd…). Not reachable: the flaw is a privilege
+      escalation in AT_SECURE (setuid/setgid/file-capability) programs through the
+      OUTPUT_CHARSET environment; the LibreDCM image contains no setuid or setgid
+      file (checked with `docker export | tar -tv`: 0) and runs the single libredcm
+      binary as the nonroot user, so no AT_SECURE exec happens. The LibreDVT image
+      upgrades libc6 directly (Dockerfile.dvt); the Libre WT image (distroless
+      static) has no glibc. Assessed 2026-12-11, Hermes/Claude, for approval.
+      Remove when the base image digest is updated.
+    expired_at: 2027-01-11

@@ -355,6 +355,18 @@ SDP §4.2 cryptography rule.
   limitation (no revocation check) stands.
 - ML-DSA certificates are not tested in 0.3 (no peer to test against yet;
   LS-PQC-PLAN-001 L9).
+### Vulnerability intake: Go 1.26.12 and base image OS packages (issue #51, 2026-12-11, DRAFT for approval)
+
+QMS-SOP-010 intake record. All advisories are public with fixes available.
+
+| | |
+|---|---|
+| Found | 2026-12-11, CI run 48914610606 on PR #49 (documents only): jobs `verify` (govulncheck), `image-scan` and `libredvt` (Trivy 0.76.2 OS-package gate). `master` passed before the upstream releases |
+| Go | GO-2026-7037 and -7039 (multipart/form parsing; reachable from the LibreDVT web UI: `web.Server.loginPost`, `validatePost`), GO-2026-7049, -7051, -7052 (net/http client and HTTP/2; reachable only from test peers in LibreDVT). Fixed in go1.26.12 and `golang.org/x/net` v0.64.0 |
+| OS packages | CVE-2026-136270 (glibc `libc6`, `libc-bin` 2.36-9+deb12u14 → deb12u15) and CVE-2026-53613 (util-linux: `bsdutils`, `libblkid1`, `libmount1`, `libsmartcols1`, `libuuid1`, `mount`, `util-linux`, `util-linux-extra` 2.38.1-5+deb12u3 → deb12u4) in `python:3.12-slim-bookworm@sha256:44cf1793…` (still the newest digest on 2026-12-11) |
+| Assessment | LibreDVT is a QMS tool on a lab network with login, CSRF and a login rate limit; the Go issues are resource-exhaustion class. Fixed because fixes exist and the gate requires it (SOP-010 §3); no exception |
+| Fix | Go 1.26.12 for CI and the build stage (digest `sha256:3b99e9aa…`); x/net v0.64.0; the ten OS packages upgraded to exact fixed versions in `Dockerfile.dvt` next to the issue #42 pins |
+| Follow-up | Remove the package pins when an upstream base digest contains the fixes; the trixie base planned for LibreDVT 0.3 (card L4b) replaces this image anyway |
 
 ## Static analysis (2026-11-10)
 
