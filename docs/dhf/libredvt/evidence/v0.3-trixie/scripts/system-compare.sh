@@ -178,3 +178,5 @@ done
 echo "orthanc stored instances (REST): $(docker exec dvt06-orthanc curl -sk https://localhost:8042/statistics 2>/dev/null | tr -d '\n ' )"
 python3 $E/scripts/compare.py "$OUT"
 echo "compare exit $?"
+python3 $E/scripts/secret-check.py "$OUT" "$PKI"
+echo "secret check exit $?"
