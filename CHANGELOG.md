@@ -14,6 +14,36 @@ QMS and retrospective design-file work for LibreDCM (Kanban board
 LibreDCM's behaviour unless stated.
 
 ### Added
+- **Post-quantum cryptography, Phase 0 (issue #48; LS-PQC-PLAN-001 v1.0,
+  approved 2026-12-05).** Documents only; no behaviour change.
+  - Vulnerability intake **VULN-2026-001** for the NSA advisory of
+    2026-12-02 (`docs/qms/security/`): scope from a code inventory
+    (LibreDCM and Libre WT TLS fall back silently to X25519/P-256 with
+    non-PQ peers; `-gen-cert` and the LibreDVT test PKI use P-256; LibreKey
+    licences use Ed25519; the LibreDVT worker has OpenSSL 3.0.22 with no
+    ML-KEM), assessed as a controlled risk, response = Phase 1 items
+    L1–L11. QMS-SOP-010 records row points to the new folder.
+  - SDP §4.2 **cryptography rule**: no new P-256, X25519-only, Ed25519 or
+    pairing-based uses where we control both ends; interim P-384 or
+    RSA-3072; ML-KEM/ML-DSA hybrids first; negotiated TLS group logged
+    (§4.1 rule 9 points to it).
+  - **LibreDVT 0.3 scope** (Patrick Mulcahy, 2026-12-11):
+    `docs/dhf/libredvt/v0.3-plan.md` and decision-log entries 28–29. 0.3 is
+    post-quantum readiness; Storage Commitment, MPPS, MWL and emulators
+    move to 0.4.
+- **LibreDVT 0.3 design inputs (Draft; issue #48, card L4a).** SRS §13–§17
+  (DVT-SRS-160…185: OpenSSL 3.5 platform with no verdict drift, probe
+  handshakes with exact-format group parsing, certificate-algorithm
+  evidence, `tls_pq` step with levels `compatible` / `pq-preferred` /
+  `pq-required` / `cnsa`, per-target `legacy_ciphers` and
+  `old_version_probes`, handshake failures listed by target and AE title,
+  revocation checking, bundled *PQC readiness audit* plan), user need
+  UN-12, tool hazards DVT-HAZ-011…013, threat model and architecture §8.
+  Design spike on Debian trixie recorded in
+  `docs/dhf/libredvt/evidence/v0.3-design/`: TLS 1.0/1.1 probes still work
+  on OpenSSL 3.5; Python's `ssl` cannot report the negotiated group, so the
+  `openssl` tool is the probe engine. Revocation default `check` decided by
+  Patrick Mulcahy (decision log entry 30). No code change.
 - **Patrick Mulcahy's decisions of 2026-12-01 recorded (issue #44).** His
   answers to the 27 open decisions of LibreDVT status report
   DVT-MSR-2026-11-adhoc-1026 (Google Doc

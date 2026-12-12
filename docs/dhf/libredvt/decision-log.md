@@ -13,6 +13,9 @@
 | Version | Date | Change | By |
 |---|---|---|---|
 | 1.0 | 2026-12-01 | Created. Records Patrick Mulcahy's answers of 2026-12-01 to the 27 open decisions of status report DVT-MSR-2026-11-adhoc-1026 §8 (issue #44) | Hermes (Claude), on Patrick Mulcahy's instruction "Merge my answers into the official documentation" |
+| 1.1 | 2026-12-11 | Entries 28–29 added: LibreDVT 0.3 scope (PQC readiness) and 0.4 deferrals; evaluation cards 13–16 re-homed into the 0.3 work (issue #48) | Hermes (Claude), on Patrick Mulcahy's decision of 2026-12-11 |
+| 1.2 | 2026-12-11 | Entry 30 added: revocation default `check` (decides evaluation card `t_05481380`, item 16) | Hermes (Claude), on Patrick Mulcahy's decision of 2026-12-11 |
+| 1.3 | 2026-12-11 | Dates corrected: versions 1.1–1.2 and entries 28–30 had been written as 2026-12-07; the decisions were made and recorded on 2026-12-11 (commit and issue timestamps). No decision changed | Hermes (Claude) |
 
 ## Rules
 
@@ -106,3 +109,36 @@ allow-list entry through the peer's address or client certificate.
 | 21 | `t_f2b91699` | `libredvt-v02` |
 | 22 | `t_4e4f195b` | `libredvt-v02` |
 | 23 | `t_1f5efeae` | `libredvt-v02` |
+
+## Decisions of 2026-12-11 (LibreDVT 0.3 scope)
+
+Source: Patrick Mulcahy in the Hermes desktop chat, 2026-12-11. Proposal
+put to him: "make PQC readiness and CRL/OCSP the headline of LibreDVT 0.3
+and move the workflow items to 0.4?" His answer, verbatim: "Yes PQC should
+be the headline and we push everything else to 0.4". Context: LS-PQC-PLAN-001
+v1.0 (approved by wet signature 2026-12-05, decisions LS-Q-01…06) and
+vulnerability intake VULN-2026-001. Plan: [`v0.3-plan.md`](v0.3-plan.md);
+issue [#48](https://github.com/mulcahyio/libre-rws/issues/48).
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 28 | LibreDVT 0.3 headline is post-quantum readiness: worker on OpenSSL 3.5+, negotiated-group and certificate-algorithm evidence, classical-fallback finding, bundled PQC readiness audit plan, P-384 test PKI, decisions 13–16 as per-connection settings, CRL/OCSP revocation checking | Final | `v0.3-plan.md` D1 |
+| 29 | Storage Commitment, MPPS, MWL and emulators move from 0.3 to 0.4 (Kanban board `libredvt-v04`) | Final | `v0.3-plan.md` D2 |
+
+Effect on the evaluation cards above: items 13–16 and the CRL/OCSP card are
+now evaluated and built inside the 0.3 work (board `libre-pqc`, card L4d
+`t_2c2a21da` for 13–16 and L4e `t_5818aea1` for revocation). Their interim
+defaults stay in force until a new entry records the outcome. Items 4, 17
+and 21–23 are unchanged.
+
+## Decision of 2026-12-11 (revocation default)
+
+Source: Patrick Mulcahy in the Hermes desktop chat, 2026-12-11, answering
+the proposal "by default a revoked certificate fails, but an unknown
+status only warns (`check`); `require` would fail most lab setups that have
+no revocation lists". His answer, verbatim: "I accept your "Revocation
+default" recomendations."
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 30 | Default of a target's `tls.revocation` is `check`: a revoked leaf or intermediate certificate fails the step; a status that cannot be determined adds a warning finding. `require` (unknown status fails) and `off` are set per target. Decides evaluation card `t_05481380` (item 16); replaces the interim default "no revocation check" of item 16 from LibreDVT 0.3 on. Implementation: card L4e (`t_5818aea1`, board `libre-pqc`) | Final | DVT-SRS-180; architecture §8.4; cybersecurity notes (v0.3) |

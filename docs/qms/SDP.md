@@ -101,6 +101,41 @@ the PR names the tool, and a human reviews and approves it.
 8. Fill in the whole PR template, name the AI tool, report real test results
    (`make vet test`, `scripts/qms/trace.py --check`), update CHANGELOG and
    user documentation.
+9. Choose cryptographic algorithms only as §4.2 allows.
+
+### 4.2 Cryptography rule (post-quantum)
+
+Decided by Patrick Mulcahy on 2026-12-05 (LS-PQC-PLAN-001 v1.0, decision
+LS-Q-01, wet-signed), after the NSA advisory of 2026-12-02 that flags every
+elliptic curve except P-384 and P-521, EdDSA and pairing-based cryptography
+(vulnerability intake VULN-2026-001, `security/VULN-2026-001-nsa-pqc-advisory.md`).
+Applies to every Libre Systems product and to the release process.
+
+1. **No new use** of P-256, X25519 on its own, Ed25519, secp256k1 on its
+   own, or pairing-based signatures **where Libre Systems controls both
+   ends** (our certificates, our licence format, our signing). Where a
+   peer we don't control needs them (a modality, an older PACS), they are
+   allowed only as a logged fallback under the product's TLS policy.
+2. **Target:** ML-KEM for key exchange and ML-DSA for signatures (FIPS 203,
+   FIPS 204). **Hybrids first** (classical + post-quantum, both checked), so
+   a weakness in either half alone is not fatal. CNSA 2.0 strength, where a
+   customer asks for it: ML-KEM-1024, ML-DSA-87, AES-256, SHA-384.
+3. **Interim classical choice:** P-384 or RSA-3072 (RSA-4096 is also
+   acceptable).
+4. **TLS:** offer a PQ hybrid group first (Go: `X25519MLKEM768`, then
+   `SecP384r1MLKEM1024`, then `CurveP384`). Setting Go's `CurvePreferences`
+   replaces its default list, so a list that omits the hybrids is a
+   defect. Every TLS endpoint records the negotiated group
+   (`tls.ConnectionState().CurveID`) so a classical fallback is visible.
+5. **Not affected:** SHA-256/384/512, argon2id and AES. Don't change them
+   for post-quantum reasons.
+6. A third-party post-quantum library (for example for ML-DSA, which Go's
+   standard library does not have yet) is SOUP (§5) and is used only
+   inside a hybrid.
+7. The list of flagged algorithms in rule 1 is the list the cryptographic
+   bill of materials (CBOM) check in CI fails on, once it exists. An
+   exception needs a written risk assessment in the PR and an entry in the
+   module's `cybersecurity.md`.
 
 ## 5. SOUP / off-the-shelf software
 
