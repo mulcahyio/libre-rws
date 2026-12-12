@@ -1,0 +1,47 @@
+== gate 2026-12-12 15:15 EST branch feat/pqc-l3-p384 (uncommitted work tree)
+== vet
+VET_OK
+== race
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/cmd/libredcm	2.443s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/blob	1.039s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/control	5.420s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/dcm	1.187s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/events	1.343s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/gateway	4.138s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/index	2.579s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/licensing	1.043s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/cmd/libredvt	1.274s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/engine	51.872s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/fakepeer	1.861s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/plan	1.075s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/redact	1.030s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/report	1.154s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/result	1.023s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	1.353s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/store	1.118s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/web	1.166s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/cmd/librewt	3.457s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/accounts	1.645s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/dcmclient	1.313s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/fleet	1.631s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/web	15.848s
+ok  	github.com/mulcahyio/libre-rws/platform/config	1.032s
+ok  	github.com/mulcahyio/libre-rws/platform/dicomuid	2.237s
+ok  	github.com/mulcahyio/libre-rws/platform/runtime	1.089s
+race exit=0
+== official
+official exit=0
+== gosec
+gosec exit=0
+== govulncheck
+No vulnerabilities found.
+== trace/needs
+Requirements: 77 (72 active). Active with verification: 72. Active without verification: 0. Tags pointing at unknown IDs: 0. Tags pointing at retired IDs: 0.
+User needs: 19. Requirements: 77 (75 not retired). Not traced to a need: 0. Unknown or retired citations: 0.
+Requirements: 108 (93 active). Active with verification: 93. Active without verification: 0. Tags pointing at unknown IDs: 0. Tags pointing at retired IDs: 0.
+checked 89 files, 0 broken links
+dcs: dimse 7, storage 170, transfer syntaxes 14, settings 21, patient keys 5, study keys 14, series keys 16, image keys 18; 0 problems
+== engines
+engine build exit=0
+PASS lines: 197  FAIL: 0  pkgs ok: 10  distinct passed: 124
+== correction 2026-12-12 15:20 EST: 'gosec exit' above is tail's status (script flaw). Re-run with the real status: gosec v2.30.0 -quiet -exclude-dir=third_party ./... exit 0, 0 output lines.

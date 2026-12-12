@@ -1,0 +1,12 @@
+image libre/dcm:l3 sha256:b656a3d6e61abca59ff409a779e11cae5f83e8198f7e47978e3f09ef0f378b06; dcmtk rws-e2e-dcmtk sha256:a43f0e598a80880690838e1c6537342e7301aca6f181766cfa2d94a76bbe6487; 2026-12-12 15:14 EST
+self-signed certificate written: /out/p384/tls.crt
+self-signed certificate written: /out/rsa3072/tls.crt
+unknown key type p256: exit 1 ; directory created: no
+p384: NIST CURVE: P-384;Public-Key: (384 bit field, 192 bit security level);Public Key Algorithm: id-ecPublicKey;Signature Algorithm: ecdsa-with-SHA384;Signature Algorithm: ecdsa-with-SHA384
+rsa3072: Public-Key: (3072 bit);Public Key Algorithm: rsaEncryption;Signature Algorithm: sha384WithRSAEncryption;Signature Algorithm: sha384WithRSAEncryption
+l3-p384 health: healthy
+l3-rsa health: healthy
+echoscu p384 (host libredcm-p384, trusts p384): exit 0 :: Received Echo Response (Success)
+echoscu rsa3072 (host libredcm-rsa3072, trusts rsa3072): exit 0 :: Received Echo Response (Success)
+echoscu p384-trusts-rsa-cert (host libredcm-p384, trusts rsa3072): exit 1 :: F: Association Request Failed: 000b:0886 TLS error: certificate verify failed
+echoscu rsa-trusts-p384-cert (host libredcm-rsa3072, trusts p384): exit 1 :: F: Association Request Failed: 000b:0886 TLS error: certificate verify failed

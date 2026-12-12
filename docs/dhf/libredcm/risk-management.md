@@ -246,7 +246,7 @@ purpose (148 mutants in all); every mutant made a named test fail.
 | HAZ-007 | Allow-list, fails closed (DCM-SRS-015) | Protective | `TestParseAllowRule`, `TestAllowListEndToEnd` |
 | HAZ-007, -009 | DICOM TLS only, ≥ 1.2 (DCM-SRS-043) | Protective | `TestDICOMListenerTLSOnly`; Windows run (manual, pre-QMS) |
 | HAZ-008 | Audit records (DCM-SRS-040), source AE (-017), licence acknowledgement audited (-061) | Protective | `TestAuditRecords`, `TestAllowListEndToEnd`, `TestUnlicensedNagAndAcknowledgement` |
-| HAZ-009 | Admin token, HTTPS, patient-ID omission (DCM-SRS-041, -042, -032) | Protective | `TestAdminToken`, `TestAdminTokenFile`, `TestAdminNoTokenIsOpen`, `TestGenCert`, `TestOmitPatientID` |
+| HAZ-009 | Admin token, HTTPS, patient-ID omission (DCM-SRS-041, -042, -032); self-signed certificates on P-384 or RSA-3072 only (DCM-SRS-103) | Protective | `TestAdminToken`, `TestAdminTokenFile`, `TestAdminNoTokenIsOpen`, `TestGenCert`, `TestGenCertKeyTypes`, `TestGenCertRefusesOtherKeyTypes`, `TestOmitPatientID` |
 | HAZ-010 | No licence dependency in the gateway (DCM-SRS-058); reminders (-059–061) | Inherent (architecture) | `TestGatewayHasNoLicenseDependency`; licensing tests; reload test |
 | HAZ-012 | SCA, SAST, fuzzing in CI; SBOM | Protective | CI `verify` job (govulncheck, gosec blocking, fuzz seed corpus), `generated/sbom.cdx.json` |
 | HAZ-013 | Conflict detection in the index transaction; existing associations never change (DCM-SRS-070) | Design | `TestUpsertNeverReassignsStudy`, `TestUpsertNeverMovesSeriesOrInstance` (the ANOM-002/009 probes), `TestConcurrentFirstRegistration` (8 writers, SQLite and PostgreSQL); mutation-checked (removing the check fails them) |

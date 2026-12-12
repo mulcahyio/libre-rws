@@ -56,7 +56,11 @@ Run `configure` to answer them again. For unattended installs, fill in `.env`
 - **TLS** covers both DICOM and the admin endpoint. *Self-signed* creates
   `tls.crt` / `tls.key` in the data area and keeps them on later runs, so
   peers that trusted the certificate keep working. Add the names and IPs
-  other devices use in `LIBRE_DCM_TLS_HOSTS`. *Files* copies your certificate
+  other devices use in `LIBRE_DCM_TLS_HOSTS`. The key is ECDSA P-384 (from
+  issue #56; earlier installs got P-256 and keep it). To replace an older
+  certificate, run `libredcm -gen-cert DIR -gen-cert-force` (add
+  `-gen-cert-key rsa3072` for a modality that cannot use elliptic-curve
+  certificates) and import the new `tls.crt` on every peer. *Files* copies your certificate
   (PEM, full chain) and key into `.\tls`.
 - **Patient ID conflicts**: when images arrive for a study that is already
   stored under a different patient ID (for example the technologist picked

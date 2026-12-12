@@ -708,6 +708,17 @@ LibreDCM's behaviour unless stated.
   OS-package vulnerabilities; justified exceptions expire (`.trivyignore.yaml`).
 
 ### Changed
+- **Self-signed certificates on P-384 (issue #56, PQC plan item L3).**
+  `libredcm -gen-cert` now creates an ECDSA **P-384** key with an
+  ECDSA-SHA384 signature (was P-256); `-gen-cert-key rsa3072` creates
+  RSA-3072 with SHA384-RSA instead; any other key type is refused before
+  anything is written (DCM-SRS-103). Existing certificates are kept as
+  before; to move an install to P-384 run `-gen-cert DIR -gen-cert-force`
+  and give peers the new certificate. Interoperability with DCMTK 3.6.7
+  checked for both key types. The LibreDVT test PKI (`internal/fakepeer`)
+  and the LibreDCM DICOM TLS test certificate also moved to P-384; the
+  test PKI can issue RSA-3072, and P-256, RSA-2048 and Ed25519 leaves for
+  positive controls only.
 - **LibreDVT worker on Debian trixie / OpenSSL 3.5 (issue #54, LibreDVT 0.3
   card L4b).** Base image `python:3.12-slim-bookworm` (OpenSSL 3.0.22) →
   `python:3.12-slim-trixie` (Python 3.12.16 as before), pinned by digest;

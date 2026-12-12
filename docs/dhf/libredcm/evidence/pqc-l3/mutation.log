@@ -1,0 +1,7 @@
+M1-p256-default: killed :: --- FAIL: TestGenCertKeyTypes (0.15s) gencert_test.go:72: "": key *ecdsa.PublicKey, signature ECDSA-SHA384; want ECDSA-SHA384
+M2-rsa-2048: killed :: --- FAIL: TestGenCertKeyTypes (0.03s) gencert_test.go:72: "rsa3072": key *rsa.PublicKey, signature SHA384-RSA; want SHA384-RSA
+M3-rsa-sha256: killed :: --- FAIL: TestGenCertKeyTypes (0.17s) gencert_test.go:72: "rsa3072": key *rsa.PublicKey, signature SHA256-RSA; want SHA384-RSA
+M4-ecdsa-sha256: killed :: --- FAIL: TestGenCertKeyTypes (0.10s) gencert_test.go:72: "": key *ecdsa.PublicKey, signature ECDSA-SHA256; want ECDSA-SHA384
+M5-accept-p256: killed :: --- FAIL: TestGenCertRefusesOtherKeyTypes (0.00s) gencert_test.go:115: key type "p256": /tmp/TestGenCertRefusesOtherKeyTypes250618619/001/tls was created (want nothing written)
+M6-no-early-check: killed :: --- FAIL: TestGenCertRefusesOtherKeyTypes (0.00s) gencert_test.go:115: key type "p256": /tmp/TestGenCertRefusesOtherKeyTypes3913877200/001/tls was created (want nothing written)
+restored: identical to the file before the run

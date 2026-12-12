@@ -1,9 +1,11 @@
 package main
 
 import (
+	"crypto"
 	"crypto/ecdsa"
 	"crypto/elliptic"
 	"crypto/rand"
+	"crypto/rsa"
 	"crypto/x509"
 	"crypto/x509/pkix"
 	"encoding/pem"
@@ -16,13 +18,54 @@ import (
 	"time"
 )
 
+// Key types for -gen-cert (DCM-SRS-103). P-384 and RSA-3072 are the interim
+// classical choices of the SDP cryptography rule (SDP §4.2): no P-256 and no
+// RSA below 3072 bits. Both are signed with SHA-384.
+const (
+	certKeyP384    = "p384"
+	certKeyRSA3072 = "rsa3072"
+)
+
+// checkCertKeyType refuses any key type other than p384 (or empty, meaning
+// p384) and rsa3072.
+func checkCertKeyType(keyType string) error {
+	switch keyType {
+	case "", certKeyP384, certKeyRSA3072:
+		return nil
+	}
+	return fmt.Errorf("unknown key type %q (use %s or %s)", keyType, certKeyP384, certKeyRSA3072)
+}
+
+// newCertKey returns a key of the requested type and the signature
+// algorithm for the self-signed certificate.
+func newCertKey(keyType string) (crypto.Signer, x509.SignatureAlgorithm, error) {
+	if err := checkCertKeyType(keyType); err != nil {
+		return nil, 0, err
+	}
+	switch keyType {
+	case "", certKeyP384:
+		k, err := ecdsa.GenerateKey(elliptic.P384(), rand.Reader)
+		return k, x509.ECDSAWithSHA384, err
+	case certKeyRSA3072:
+		k, err := rsa.GenerateKey(rand.Reader, 3072)
+		return k, x509.SHA384WithRSA, err
+	}
+	return nil, 0, fmt.Errorf("unknown key type %q", keyType) // unreachable after checkCertKeyType
+}
+
 // genCert writes a self-signed certificate and key (tls.crt, tls.key) to dir,
 // for installs that choose "self-signed" TLS. hosts lists DNS names and IP
 // addresses for the certificate; the machine's hostname and localhost are
-// always included. Existing files are kept unless force is set, so re-running
-// the installer doesn't change a certificate peers may have pinned.
-func genCert(dir, hosts string, force bool) error {
+// always included. keyType is p384 (default) or rsa3072. Existing files are
+// kept unless force is set, so re-running the installer doesn't change a
+// certificate peers may have pinned.
+func genCert(dir, hosts, keyType string, force bool) error {
 	crt, key := filepath.Join(dir, "tls.crt"), filepath.Join(dir, "tls.key")
+	// Check the key type before anything else, so a typo never leaves a
+	// half-written or default certificate behind (DCM-SRS-103).
+	if err := checkCertKeyType(keyType); err != nil {
+		return err
+	}
 	if !force {
 		if _, err := os.Stat(crt); err == nil {
 			fmt.Println("certificate exists, kept:", crt)
@@ -32,7 +75,7 @@ func genCert(dir, hosts string, force bool) error {
 	if err := os.MkdirAll(dir, 0o750); err != nil {
 		return err
 	}
-	priv, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+	priv, sigAlg, err := newCertKey(keyType)
 	if err != nil {
 		return err
 	}
@@ -46,6 +89,7 @@ func genCert(dir, hosts string, force bool) error {
 		Subject:               pkix.Name{CommonName: "LibreDCM " + hn, Organization: []string{"Libre RWS"}},
 		NotBefore:             time.Now().Add(-time.Hour),
 		NotAfter:              time.Now().AddDate(0, 0, 825),
+		SignatureAlgorithm:    sigAlg,
 		KeyUsage:              x509.KeyUsageDigitalSignature,
 		ExtKeyUsage:           []x509.ExtKeyUsage{x509.ExtKeyUsageServerAuth, x509.ExtKeyUsageClientAuth},
 		BasicConstraintsValid: true,
@@ -61,7 +105,7 @@ func genCert(dir, hosts string, force bool) error {
 			tmpl.DNSNames = append(tmpl.DNSNames, h)
 		}
 	}
-	der, err := x509.CreateCertificate(rand.Reader, &tmpl, &tmpl, &priv.PublicKey, priv)
+	der, err := x509.CreateCertificate(rand.Reader, &tmpl, &tmpl, priv.Public(), priv)
 	if err != nil {
 		return err
 	}

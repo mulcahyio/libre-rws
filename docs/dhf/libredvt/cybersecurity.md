@@ -387,6 +387,15 @@ QMS-SOP-010 intake record. All advisories are public with fixes available.
 - Comparison run artefacts: 0 secret leaks in 101 files
   (`06-secret-check.log`, with negative control).
 
+### Implemented: P-384 test PKI (card L3, issue #56, 2026-12-12, DRAFT for approval)
+
+The synthetic test PKI of `internal/fakepeer` (test only, never shipped)
+issues P-384 authorities and leaves by default (was P-256), so LibreDVT's
+TLS positive controls now run against the interim classical choice of SDP
+§4.2. Leaves can be RSA-3072, or, for positive controls of DVT-SRS-167,
+P-256, RSA-2048 or Ed25519. All engine tests and TLS positive controls pass
+unchanged on the P-384 PKI.
+
 ## Static analysis (2026-11-10)
 
 gosec v2.30.0 on `modules/dvt`: 26 findings, triaged to 0 open. Fixed: file
