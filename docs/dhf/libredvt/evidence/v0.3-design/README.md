@@ -1,4 +1,4 @@
-# LibreDVT 0.3 design spike: OpenSSL 3.5 on Debian trixie (2026-12-07)
+# LibreDVT 0.3 design spike: OpenSSL 3.5 on Debian trixie (2026-12-11)
 
 Card L4b pre-check, run by Hermes (Claude) before the 0.3 design inputs were
 written, to answer two questions that decide the design: do the TLS 1.0/1.1

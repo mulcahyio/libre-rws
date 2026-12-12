@@ -13,8 +13,12 @@
 | Version | Date | Change | By |
 |---|---|---|---|
 | 1.0 | 2026-12-01 | Created. Records Patrick Mulcahy's answers of 2026-12-01 to the 27 open decisions of status report DVT-MSR-2026-11-adhoc-1026 §8 (issue #44) | Hermes (Claude), on Patrick Mulcahy's instruction "Merge my answers into the official documentation" |
-| 1.1 | 2026-12-07 | Entries 28–29 added: LibreDVT 0.3 scope (PQC readiness) and 0.4 deferrals; evaluation cards 13–16 re-homed into the 0.3 work (issue #48) | Hermes (Claude), on Patrick Mulcahy's decision of 2026-12-07 |
-| 1.2 | 2026-12-07 | Entry 30 added: revocation default `check` (decides evaluation card `t_05481380`, item 16) | Hermes (Claude), on Patrick Mulcahy's decision of 2026-12-07 |
+<<<<<<< HEAD
+| 1.1 | 2026-12-11 | Entries 28–29 added: LibreDVT 0.3 scope (PQC readiness) and 0.4 deferrals; evaluation cards 13–16 re-homed into the 0.3 work (issue #48) | Hermes (Claude), on Patrick Mulcahy's decision of 2026-12-11 |
+| 1.2 | 2026-12-11 | Entry 30 added: revocation default `check` (decides evaluation card `t_05481380`, item 16) | Hermes (Claude), on Patrick Mulcahy's decision of 2026-12-11 |
+=======
+| 1.1 | 2026-12-11 | Entries 28–29 added: LibreDVT 0.3 scope (PQC readiness) and 0.4 deferrals; evaluation cards 13–16 re-homed into the 0.3 work (issue #48) | Hermes (Claude), on Patrick Mulcahy's decision of 2026-12-11 |
+>>>>>>> docs/pqc-phase0
 
 ## Rules
 
@@ -109,9 +113,9 @@ allow-list entry through the peer's address or client certificate.
 | 22 | `t_4e4f195b` | `libredvt-v02` |
 | 23 | `t_1f5efeae` | `libredvt-v02` |
 
-## Decisions of 2026-12-07 (LibreDVT 0.3 scope)
+## Decisions of 2026-12-11 (LibreDVT 0.3 scope)
 
-Source: Patrick Mulcahy in the Hermes desktop chat, 2026-12-07. Proposal
+Source: Patrick Mulcahy in the Hermes desktop chat, 2026-12-11. Proposal
 put to him: "make PQC readiness and CRL/OCSP the headline of LibreDVT 0.3
 and move the workflow items to 0.4?" His answer, verbatim: "Yes PQC should
 be the headline and we push everything else to 0.4". Context: LS-PQC-PLAN-001
@@ -130,9 +134,9 @@ now evaluated and built inside the 0.3 work (board `libre-pqc`, card L4d
 defaults stay in force until a new entry records the outcome. Items 4, 17
 and 21–23 are unchanged.
 
-## Decision of 2026-12-07 (revocation default)
+## Decision of 2026-12-11 (revocation default)
 
-Source: Patrick Mulcahy in the Hermes desktop chat, 2026-12-07, answering
+Source: Patrick Mulcahy in the Hermes desktop chat, 2026-12-11, answering
 the proposal "by default a revoked certificate fails, but an unknown
 status only warns (`check`); `require` would fail most lab setups that have
 no revocation lists". His answer, verbatim: "I accept your "Revocation

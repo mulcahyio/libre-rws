@@ -48,7 +48,7 @@ validation was recorded; the controls below count from then on.
 
 ### 2.2 v0.3 hazards (DRAFT)
 
-Added 2026-12-07 by Hermes/Claude for LibreDVT 0.3 (post-quantum readiness,
+Added 2026-12-11 by Hermes/Claude for LibreDVT 0.3 (post-quantum readiness,
 `v0.3-plan.md`, issue #48, card L4a). The v0.3 requirements are `Draft`;
 these controls count once they are `Active` (card L4g).
 

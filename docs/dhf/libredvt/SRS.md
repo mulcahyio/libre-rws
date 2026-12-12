@@ -6,7 +6,7 @@
 | Status | **DRAFT for approval** (written 2026-11-10 by Hermes/Claude from issue #12 and Patrick Mulcahy's decisions of 2026-11-10) |
 | Software item | LibreDVT (DICOM Validation & Test), a module of the libre-rws repository |
 | Regulatory role | Not a medical device and not part of the LibreRWS PACS. A software tool used in the quality system to produce verification records (ISO 13485 §4.1.6, QMS-SOP-011). Validated as a **high-risk tool** (see `risk-management.md`) |
-| Release | v0.1 scope (§1–§5, Active). v0.2 additions (§6–§12) written 2026-11-19 by Hermes/Claude from issue #34 and Patrick Mulcahy's decisions D1–D5 of 2026-11-19 (`v0.2-plan.md`); set `Active` on 2026-11-23 in card DVT-0.2/6 after verification (tool-validation record, `docs/qms/tool-validation/README.md`). v0.3 additions (§13–§17, Draft) written 2026-12-07 by Hermes/Claude from issue #48 and Patrick Mulcahy's decisions of 2026-12-07 (`v0.3-plan.md`) |
+| Release | v0.1 scope (§1–§5, Active). v0.2 additions (§6–§12) written 2026-11-19 by Hermes/Claude from issue #34 and Patrick Mulcahy's decisions D1–D5 of 2026-11-19 (`v0.2-plan.md`); set `Active` on 2026-11-23 in card DVT-0.2/6 after verification (tool-validation record, `docs/qms/tool-validation/README.md`). v0.3 additions (§13–§17, Draft) written 2026-12-11 by Hermes/Claude from issue #48 and Patrick Mulcahy's decisions of 2026-12-11 (`v0.3-plan.md`) |
 | Decisions | Patrick Mulcahy's answers of 2026-12-01 to the 27 open decisions of status report DVT-MSR-2026-11-adhoc-1026 are recorded in the [decision log](decision-log.md) (DHF-DVT-DECLOG; source: Google Doc ID `105SeQ3hOAHBQeHPIZ_1NC2hrXDQPKRECYsxDBy0_gpo`, last edited 2026-12-01 09:55 EST, copy in `evidence/decisions-2026-12-01.txt`). Requirements whose behaviour rests on an item marked "interim default pending evaluation" there (items 13–17, 21–23) keep the current, safer behaviour until that item is decided. DVT-SRS-082 is retired and replaced by DVT-SRS-158 (issue #44) |
 
 Rules: the same as the LibreDCM SRS. IDs are permanent; never renumber or
@@ -195,8 +195,8 @@ Terms used below:
 ## v0.3 additions
 
 **DRAFT.** Sections 13 to 17 are the v0.3 design inputs (issue #48, card L4a
-of board `libre-pqc`), written 2026-12-07 by Hermes/Claude from Patrick
-Mulcahy's decisions of 2026-12-07 (`v0.3-plan.md` D1–D2, decision log
+of board `libre-pqc`), written 2026-12-11 by Hermes/Claude from Patrick
+Mulcahy's decisions of 2026-12-11 (`v0.3-plan.md` D1–D2, decision log
 entries 28–29) and the design spike in `evidence/v0.3-design/`. The rows stay
 `Draft` until their cards build and verify them; they become `Active` in
 card L4g with the tool validation. Unused numbers stay free for later rows.

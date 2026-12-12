@@ -346,7 +346,7 @@ render identically (DVT-SRS-145).
 
 ## 8. v0.3 design (DRAFT)
 
-Written 2026-12-07 by Hermes/Claude (issue #48, card L4a) from the design
+Written 2026-12-11 by Hermes/Claude (issue #48, card L4a) from the design
 spike in `evidence/v0.3-design/`. Scope: `v0.3-plan.md`; requirements
 DVT-SRS-160…185 (SRS §13–§17).
 

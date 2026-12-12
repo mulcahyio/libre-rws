@@ -306,7 +306,7 @@ this record is not confidential.
 
 ## v0.3 threat model additions (DRAFT)
 
-Added 2026-12-07 by Hermes/Claude (issue #48, card L4a). Context:
+Added 2026-12-11 by Hermes/Claude (issue #48, card L4a). Context:
 vulnerability intake VULN-2026-001 (NSA PQC advisory of 2026-12-02) and the
 SDP §4.2 cryptography rule.
 
@@ -349,7 +349,7 @@ SDP §4.2 cryptography rule.
 - LibreDVT's own connections still fall back to classical groups with
   classical targets; this is needed to test them, and audits use synthetic
   data only (intended use). Recorded, not changed.
-- Default of `revocation` is `check` (decision log entry 30, 2026-12-07):
+- Default of `revocation` is `check` (decision log entry 30, 2026-12-11):
   a revoked certificate fails, an undeterminable status warns; `require`
   per target fails on unknown status too. Until 0.3 ships, the v0.2
   limitation (no revocation check) stands.
