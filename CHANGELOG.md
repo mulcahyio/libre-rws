@@ -749,9 +749,9 @@ LibreDCM's behaviour unless stated.
   fixed Debian versions, pinned like issue #42. LibreDCM image: time-limited
   Trivy exception for CVE-2026-136270 (distroless has no fixed digest yet;
   the image contains no setuid/setgid program, so the flaw is not
-  reachable), expires 2027-01-11, approved by Patrick Mulcahy 2026-12-11.
+  reachable), expires 2027-01-11, approved by Patrick Mulcahy 2026-12-12.
   The libssl3 exception (CVE-2026-84782) was re-assessed (binary still
-  loads no libssl) and extended to 2027-01-11, also approved 2026-12-11.
+  loads no libssl) and extended to 2027-01-11, also approved 2026-12-12.
 - **LibreDVT image: Debian security fixes for PAM, zstd and zlib (issue
   #42, DRAFT for approval).** The blocking Trivy gate of CI job `libredvt`
   found six HIGH OS-package findings with fixes published after 2026-11-23:
