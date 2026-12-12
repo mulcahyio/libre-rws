@@ -1,0 +1,19 @@
+# Image equivalence, 2026-12-12 12:54 EST
+# The comparison run (04) used libre/dvt:0.3.0-dev built from the working tree before the first commit (log header shows HEAD e20c4a9).
+# Rebuilt from commit e838b39 (git diff --stat e838b39 HEAD -- modules deploy go.mod go.sum: empty) as libre/dvt:0.3.0-dev-verify.
+# Image IDs differ (apt layers are not byte-reproducible); content compared:
+== libre/dvt:0.3.0-dev sha256:df3e7b904177be78f243100efe35e8f7fd4814352095624904e223f51ffbf406
+e236a1c8015fa488049785336814c2880a8edd9d6da7032552f81635bb0f1a95  /usr/local/bin/libredvt
+c771a22c38abed40a655ffb5876a986172ce6ec64c5fd12dc0a115117b5980c5  /opt/libredvt/worker/libredvt_worker.py
+c35b845f534dea1bee4b62d7cf5551d0e5833bbb3620d73624a19c6f2f76310d  plans
+e4165f80ffb929cdb314271c43a4daa1f9183c694b1e8a752987a065624f3084  pip-freeze
+94fa55883127f512a84e0c4dfee64da349ecb192e4b35afdc8b0b02db4fc4988  dpkg-package-set
+5a96736e97670bf9758f6fcc95531f9bdabe85617b39dd943d041b58a94b0069  standard-json
+== libre/dvt:0.3.0-dev-verify sha256:2b96172ffdb81f5c79419be875f118bd4f9bd087fdc664fd175ab931b4628333
+e236a1c8015fa488049785336814c2880a8edd9d6da7032552f81635bb0f1a95  /usr/local/bin/libredvt
+c771a22c38abed40a655ffb5876a986172ce6ec64c5fd12dc0a115117b5980c5  /opt/libredvt/worker/libredvt_worker.py
+c35b845f534dea1bee4b62d7cf5551d0e5833bbb3620d73624a19c6f2f76310d  plans
+e4165f80ffb929cdb314271c43a4daa1f9183c694b1e8a752987a065624f3084  pip-freeze
+94fa55883127f512a84e0c4dfee64da349ecb192e4b35afdc8b0b02db4fc4988  dpkg-package-set
+5a96736e97670bf9758f6fcc95531f9bdabe85617b39dd943d041b58a94b0069  standard-json
+Result: all six content hashes identical.

@@ -37,7 +37,7 @@ PKI=$(mktemp -d "${TMPDIR:-/tmp}/dvt06-pki.XXXXXX")
 mkdir -p "$OUT"; chmod 777 "$OUT"
 echo "commit $(git rev-parse --short HEAD), $(date -u +%Y-%m-%dT%H:%M:%SZ)"
 for i in "$IMG_A" "$IMG_B" "$DCM_IMG" "$DCMTK_IMG" "$ORTHANC_IMG"; do echo "image $i $(docker inspect -f '{{.Id}}' "$i")"; done
-echo "libredvt version: $(docker run --rm "$DVT_IMG" version 2>&1 | head -3 | paste -sd' ')"
+for i in "$IMG_A" "$IMG_B"; do echo "libredvt version ($i): $(docker run --rm "$i" version 2>&1 | head -3 | paste -sd" " -)"; done
 
 echo "== synthetic PKI (openssl $(openssl version | cut -d' ' -f2))"
 cd "$PKI" || exit 1
