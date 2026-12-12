@@ -708,6 +708,19 @@ LibreDCM's behaviour unless stated.
   OS-package vulnerabilities; justified exceptions expire (`.trivyignore.yaml`).
 
 ### Changed
+- **LibreDVT worker on Debian trixie / OpenSSL 3.5 (issue #54, LibreDVT 0.3
+  card L4b).** Base image `python:3.12-slim-bookworm` (OpenSSL 3.0.22) →
+  `python:3.12-slim-trixie` (Python 3.12.16 as before), pinned by digest;
+  OpenSSL library, `openssl` tool and legacy provider pinned together to
+  Debian 3.5.10-1~deb13u1; `libzstd1` pinned to its security fix. The
+  bookworm package pins of issues #42 and #51 are removed with the bookworm
+  base. The worker's own TLS now offers the post-quantum hybrid
+  X25519MLKEM768 first. The `versions` self-check (every result) records
+  `openssl-library`, `openssl-tool` and `openssl-tls-groups` (DVT-SRS-160,
+  part; new engine test `TestOpenSSLSelfCheck`, which fails on the bookworm
+  base as a negative control). Comparison run of every bundled plan and the
+  DCMTK/Orthanc cross-checks on 0.2.0 vs this build (DVT-SRS-161):
+  `docs/dhf/libredvt/evidence/v0.3-trixie/`.
 - **Development builds identify as `LIBREDCM_DEV` / `LIBREDVT_DEV`
   (issue #44, Patrick Mulcahy's decision 2 of 2026-12-01).** A build without
   a release version (`dev`, `ci`, a local build, version 0.0.x) now sends
