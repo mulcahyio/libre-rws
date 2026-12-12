@@ -25,7 +25,7 @@ as verification records, so it is validated as a high-risk tool
 > [decision log](../../docs/dhf/libredvt/decision-log.md); several TLS and
 > report defaults are kept as they are while he evaluates them further.
 >
-> **Next: v0.3 = post-quantum readiness** (decided 2026-12-07): worker on
+> **Next: v0.3 = post-quantum readiness** (decided 2026-12-11): worker on
 > OpenSSL 3.5, negotiated key-exchange group and certificate algorithms in
 > every TLS report, a classical-fallback finding and a *PQC readiness audit*
 > plan; Storage Commitment, MPPS, MWL and emulators move to v0.4. See the

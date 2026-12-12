@@ -27,7 +27,7 @@ LibreDCM's behaviour unless stated.
     pairing-based uses where we control both ends; interim P-384 or
     RSA-3072; ML-KEM/ML-DSA hybrids first; negotiated TLS group logged
     (§4.1 rule 9 points to it).
-  - **LibreDVT 0.3 scope** (Patrick Mulcahy, 2026-12-07):
+  - **LibreDVT 0.3 scope** (Patrick Mulcahy, 2026-12-11):
     `docs/dhf/libredvt/v0.3-plan.md` and decision-log entries 28–29. 0.3 is
     post-quantum readiness; Storage Commitment, MPPS, MWL and emulators
     move to 0.4.

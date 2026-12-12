@@ -4,7 +4,7 @@
 |---|---|
 | Record | VULN-2026-001 (QMS-SOP-010 vulnerability intake) |
 | Status | **Open: assessed, response planned.** Closed when the Phase 1 items below are released |
-| Opened | 2026-12-07 (Hermes/Claude, on the approval of LS-Q-02) |
+| Opened | 2026-12-11 (Hermes/Claude, on the approval of LS-Q-02) |
 | Source | Threat intelligence (QMS-SOP-010 §3), not an external report: no reporter, no embargo |
 | Decision | LS-PQC-PLAN-001 v1.0, decision LS-Q-02 "Treat the NSA advisory as a vulnerability intake under SOP-010", approved by Patrick Mulcahy by wet signature on 2026-12-05 |
 | Products | LibreDCM, Libre WT, LibreDVT (QMS tool), LibreKey (client copy `third_party/librekey`) |
@@ -31,7 +31,7 @@ regulatory context: LS-PQC-PLAN-001 §2.
 
 ## 2. Scope: where our products use the flagged algorithms
 
-Code inventory on `master` at `875d395` (2026-12-07), excluding tests:
+Code inventory on `master` at `875d395` (2026-12-11), excluding tests:
 `grep -rn "CurvePreferences\|CipherSuites\|MinVersion\|ed25519\.\|ecdsa\.\|elliptic\.\|rsa\.Generate\|CurveID" --include=*.go modules platform third_party/librekey`
 and `grep -rn "ssl\.\|SSLContext\|set_ciphers\|SECLEVEL" modules/dvt/worker`.
 
@@ -112,4 +112,4 @@ note (L10) explains what LibreDCM negotiates.
 
 | Date | Entry | By |
 |---|---|---|
-| 2026-12-07 | Intake opened, scoped from the code inventory, assessed as controlled; response = Phase 1 of LS-PQC-PLAN-001 | Hermes (Claude) |
+| 2026-12-11 | Intake opened, scoped from the code inventory, assessed as controlled; response = Phase 1 of LS-PQC-PLAN-001 | Hermes (Claude) |
