@@ -4,9 +4,9 @@
 # Build from the repository root:
 #   docker build -f deploy/docker/Dockerfile.wt --build-arg VERSION=0.1.0-dev -t libre/wt:0.1.0-dev .
 
-ARG GO_VERSION=1.26.10
+ARG GO_VERSION=1.26.12
 # Base images pinned by digest (same as Dockerfile.dicom); update deliberately.
-FROM golang:${GO_VERSION}-bookworm@sha256:5de7c99eb78ca5e515a4c340235d0955ec5964a5071c492c15503d7c267da473 AS build
+FROM golang:${GO_VERSION}-bookworm@sha256:3b99e9aac875be108f84977411858dff8155b1ee26f154a4c025139f7b3353ff AS build
 WORKDIR /src
 ENV CGO_ENABLED=0 GOFLAGS=-trimpath GOTOOLCHAIN=auto
 COPY go.mod go.sum ./
