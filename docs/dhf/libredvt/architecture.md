@@ -403,7 +403,7 @@ for all other steps.
 
 New fields in a target's `tls` block, with defaults that keep v0.2
 behaviour: `legacy_ciphers: refuse`, `old_version_probes: allowed`,
-`revocation: <decision pending, proposed check>`; existing
+`revocation: check` (decision log entry 30); existing
 `move_client_cert: required` already applies per target (decision 14).
 `plan-schema.md` is updated with the fields when cards L4d/L4e build them.
 Revocation uses CRL files configured for the target, and, when the target

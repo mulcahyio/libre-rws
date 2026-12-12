@@ -42,7 +42,8 @@ LibreDCM's behaviour unless stated.
   Design spike on Debian trixie recorded in
   `docs/dhf/libredvt/evidence/v0.3-design/`: TLS 1.0/1.1 probes still work
   on OpenSSL 3.5; Python's `ssl` cannot report the negotiated group, so the
-  `openssl` tool is the probe engine. No code change.
+  `openssl` tool is the probe engine. Revocation default `check` decided by
+  Patrick Mulcahy (decision log entry 30). No code change.
 - **Patrick Mulcahy's decisions of 2026-12-01 recorded (issue #44).** His
   answers to the 27 open decisions of LibreDVT status report
   DVT-MSR-2026-11-adhoc-1026 (Google Doc

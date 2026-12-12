@@ -349,9 +349,10 @@ SDP §4.2 cryptography rule.
 - LibreDVT's own connections still fall back to classical groups with
   classical targets; this is needed to test them, and audits use synthetic
   data only (intended use). Recorded, not changed.
-- Default of `revocation` is pending Patrick's evaluation (card
-  `t_05481380`); until then the v0.2 limitation (no revocation check)
-  stands.
+- Default of `revocation` is `check` (decision log entry 30, 2026-12-07):
+  a revoked certificate fails, an undeterminable status warns; `require`
+  per target fails on unknown status too. Until 0.3 ships, the v0.2
+  limitation (no revocation check) stands.
 - ML-DSA certificates are not tested in 0.3 (no peer to test against yet;
   LS-PQC-PLAN-001 L9).
 
