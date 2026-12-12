@@ -135,8 +135,8 @@ and 21–23 are unchanged.
 Source: Patrick Mulcahy in the Hermes desktop chat, 2026-12-07, answering
 the proposal "by default a revoked certificate fails, but an unknown
 status only warns (`check`); `require` would fail most lab setups that have
-no revocation lists". His answer, verbatim: "I accept your \"Revocation
-default\" recomendations."
+no revocation lists". His answer, verbatim: "I accept your "Revocation
+default" recomendations."
 
 | # | Decision | Status | Where applied |
 |---|---|---|---|
