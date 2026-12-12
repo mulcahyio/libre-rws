@@ -46,6 +46,26 @@ validation was recorded; the controls below count from then on.
 | DVT-HAZ-009 | **Misparsed multipart or STOW response giving a false pass** | Boundary taken from the body instead of the header; truncated body without closing delimiter accepted; parts counted instead of SOP Instance UIDs compared; a part that is not DICOM skipped; STOW Failed SOP Sequence or Warning Reason ignored; HTTP 200 trusted over the body; 202/206 treated as success; a size limit cutting the read short and the partial result checked | A DICOMweb server that loses, duplicates or corrupts instances, or refuses stores, is reported as conformant | DVT-SRS-120, -121, -122, -125, -129, -130, -150, -154; malformed-response positive controls (truncated, wrong boundary, wrong part type, failed and warning instances); mutation that ignores failed STOW instances must be caught |
 | DVT-HAZ-010 | **Unintended load on, or data pulled from, a third-party system** during an audit | Parallel requests; runaway QIDO paging; huge WADO responses; WADO or QIDO run against a production system and pulling patient data into the results store | Disruption of a client's system; patient data in LibreDVT's data directory (also DVT-HAZ-003) | DVT-SRS-117 (page maximum), -134 (data steps only against `lab`), -154 (size limits), -155 (one request at a time); policy: audits run against lab/test systems with the client's written authorisation (user documentation) |
 
+### 2.2 v0.3 hazards (DRAFT)
+
+Added 2026-12-11 by Hermes/Claude for LibreDVT 0.3 (post-quantum readiness,
+`v0.3-plan.md`, issue #48, card L4a). The v0.3 requirements are `Draft`;
+these controls count once they are `Active` (card L4g).
+
+| ID | Hazard | Cause | Consequence | Controls (requirements) |
+|---|---|---|---|---|
+| DVT-HAZ-011 | **False post-quantum claim**: a report shows, or suggests, that a target negotiates post-quantum key exchange, refuses classical-only connections, or presents no flagged certificate algorithm, when it does not | `openssl` output in a new format misread; substring matching of group names (`X25519` read as `X25519MLKEM768`); the default offer changing with an OpenSSL update; a probe refused for another reason (client certificate, SNI, timeout, a server that refuses everything) counted as "classical refused"; probe results presented as properties of the data connections; marketing words ("quantum-safe") in a report | A client or Libre Systems believes PHI in transit is protected against harvest-now-decrypt-later when it is not; a LibreDCM TLS-policy defect is released | DVT-SRS-160 (OpenSSL ≥ 3.5, versions recorded, engine error otherwise), -165 (probe groups cross-checked against the test peer's own log), -166 (exact formats and exact group table; anything else is an engine error), -167, -168 (refusal credited only after an accepted PQ probe in the same step), -169 (wording), -170 (information only), -185; mutation checks of the parser and the refusal rule |
+| DVT-HAZ-012 | **Wrong revocation result**: a revoked certificate reported as valid, or an unknown status reported as good | Soft-fail when a responder is unreachable; an expired CRL or an OCSP response for another certificate accepted; revocation silently skipped for intermediates; lookups sent to third parties with credentials | A client is told a compromised certificate is trusted; credential leakage to a CA's responder | DVT-SRS-180 (revoked = fail; unknown = fail under `require`, warning under `check`; status, source and validity recorded), -181 (one lookup at a time, recorded URLs, no credentials, size limits) |
+| DVT-HAZ-013 | **Verdict drift from the platform change**: moving the worker from OpenSSL 3.0 / bookworm to OpenSSL 3.5 / trixie silently changes the result of a v0.1 or v0.2 check | Different OpenSSL defaults (security level, cipher suites, groups, certificate checks), a different Python `ssl` behaviour, engine packages (dicom3tools, DCMTK, pydicom) rebuilt against new libraries | Old and new reports disagree without explanation; a defect found by 0.2 is no longer found | DVT-SRS-160, -161 (identical verdicts on every bundled plan and positive control, 0.2.0 image vs 0.3 image; every difference fixed or approved), -170 (new evidence never changes a verdict); DCMTK and Orthanc cross-checks repeated on OpenSSL 3.5 |
+
+v0.3 assurance activities (added to §4 when the cards are built): parser
+tests on recorded real `openssl` output; probe cross-check against the test
+peers' own logs; positive controls for every `tls_pq` level and certificate
+expectation; revocation positive controls (revoked, expired CRL, wrong OCSP
+response, unreachable responder); a 0.2.0-vs-0.3 comparison run of every
+bundled plan and positive control; mutation checks on the parser, the
+refusal rule and the revocation rule.
+
 ## 3. Residual risk
 
 With the controls verified, residual risk is acceptable for a test tool:

@@ -31,6 +31,19 @@ LibreDCM's behaviour unless stated.
     `docs/dhf/libredvt/v0.3-plan.md` and decision-log entries 28–29. 0.3 is
     post-quantum readiness; Storage Commitment, MPPS, MWL and emulators
     move to 0.4.
+- **LibreDVT 0.3 design inputs (Draft; issue #48, card L4a).** SRS §13–§17
+  (DVT-SRS-160…185: OpenSSL 3.5 platform with no verdict drift, probe
+  handshakes with exact-format group parsing, certificate-algorithm
+  evidence, `tls_pq` step with levels `compatible` / `pq-preferred` /
+  `pq-required` / `cnsa`, per-target `legacy_ciphers` and
+  `old_version_probes`, handshake failures listed by target and AE title,
+  revocation checking, bundled *PQC readiness audit* plan), user need
+  UN-12, tool hazards DVT-HAZ-011…013, threat model and architecture §8.
+  Design spike on Debian trixie recorded in
+  `docs/dhf/libredvt/evidence/v0.3-design/`: TLS 1.0/1.1 probes still work
+  on OpenSSL 3.5; Python's `ssl` cannot report the negotiated group, so the
+  `openssl` tool is the probe engine. Revocation default `check` decided by
+  Patrick Mulcahy (decision log entry 30). No code change.
 - **Patrick Mulcahy's decisions of 2026-12-01 recorded (issue #44).** His
   answers to the 27 open decisions of LibreDVT status report
   DVT-MSR-2026-11-adhoc-1026 (Google Doc

@@ -47,7 +47,8 @@ is not used on patient data, for diagnosis, or to operate a clinical system.
 | UN-05 | Make it impossible to fill a clinical archive with test data by mistake | T2, T3, T4 | DVT-SRS-020, -028, -110, -134, -151 |
 | UN-06 | Keep the tool and anything uploaded to it private | T2, T3 | DVT-SRS-060, -061, -062, -063, -066 |
 | UN-07 | Show me exactly how a system negotiates DICOM associations: what it accepts, what it refuses, and why | T1, T3, T4 | DVT-SRS-090, -091, -092, -093, -094, -095, -096 |
-| UN-08 | Prove that a system's DICOM and DICOMweb traffic is protected by TLS that really verifies, and that it refuses weaker connections | T1, T4 | DVT-SRS-100, -101, -102, -103, -104, -105, -106, -107, -108 |
+| UN-08 | Prove that a system's DICOM and DICOMweb traffic is protected by TLS that really verifies, and that it refuses weaker connections | T1, T4 | DVT-SRS-100, -101, -102, -103, -104, -105, -106, -107, -108, -175, -176, -177, -180, -181 |
 | UN-09 | Tell me whether a DICOMweb server finds, returns and stores images correctly | T3, T4 | DVT-SRS-111, -113, -114, -115, -116, -117, -118, -119, -120, -121, -122, -123, -124, -125, -126, -127, -128, -129, -130, -131, -132, -133, -135, -136 |
 | UN-10 | Never put a client's credentials or keys into my reports or logs | T4 | DVT-SRS-111, -112, -141, -152, -153 |
 | UN-11 | Do not overload or change a client's system while I audit it | T4 | DVT-SRS-134, -151, -154, -155 |
+| UN-12 | Tell me which key-exchange and certificate algorithms a system really uses, whether it negotiates post-quantum key exchange and refuses classical-only connections, without claiming more than was observed | T1, T4 | DVT-SRS-160, -161, -165, -166, -167, -168, -169, -170, -185 |
