@@ -9,8 +9,12 @@ vulnerabilities:
       pure Go with crypto/tls and does not load libssl (the binary references only
       libc, libdl, libm, libpthread, libgcc_s, libstdc++ and the codec libraries);
       the issue is in DTLS, which LibreDCM does not use. Assessed 2026-11-10,
-      Hermes/Claude, for approval. Remove when the base image digest is updated.
-    expired_at: 2026-12-15
+      Hermes/Claude. Re-assessed 2026-12-11 (issue #51): newest distroless digest
+      still sha256:7f0c72cd… with libssl3 3.0.20; the LibreDCM binary (/LibreDCM,
+      Go 1.26.12) needs only libdl.so.2, libpthread.so.0 and libc.so.6 (readelf -d)
+      and contains no libssl/libcrypto reference. Extension approved by Patrick
+      Mulcahy on 2026-12-11. Remove when the base image digest is updated.
+    expired_at: 2027-01-11
   - id: CVE-2026-136270
     statement: >-
       libc6 2.36-9+deb12u14 in gcr.io/distroless/base-debian12:nonroot (fix
@@ -21,6 +25,7 @@ vulnerabilities:
       file (checked with `docker export | tar -tv`: 0) and runs the single libredcm
       binary as the nonroot user, so no AT_SECURE exec happens. The LibreDVT image
       upgrades libc6 directly (Dockerfile.dvt); the Libre WT image (distroless
-      static) has no glibc. Assessed 2026-12-11, Hermes/Claude, for approval.
+      static) has no glibc. Assessed 2026-12-11, Hermes/Claude; exception
+      approved by Patrick Mulcahy on 2026-12-11.
       Remove when the base image digest is updated.
     expired_at: 2027-01-11
