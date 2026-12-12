@@ -13,12 +13,9 @@
 | Version | Date | Change | By |
 |---|---|---|---|
 | 1.0 | 2026-12-01 | Created. Records Patrick Mulcahy's answers of 2026-12-01 to the 27 open decisions of status report DVT-MSR-2026-11-adhoc-1026 §8 (issue #44) | Hermes (Claude), on Patrick Mulcahy's instruction "Merge my answers into the official documentation" |
-<<<<<<< HEAD
 | 1.1 | 2026-12-11 | Entries 28–29 added: LibreDVT 0.3 scope (PQC readiness) and 0.4 deferrals; evaluation cards 13–16 re-homed into the 0.3 work (issue #48) | Hermes (Claude), on Patrick Mulcahy's decision of 2026-12-11 |
 | 1.2 | 2026-12-11 | Entry 30 added: revocation default `check` (decides evaluation card `t_05481380`, item 16) | Hermes (Claude), on Patrick Mulcahy's decision of 2026-12-11 |
-=======
-| 1.1 | 2026-12-11 | Entries 28–29 added: LibreDVT 0.3 scope (PQC readiness) and 0.4 deferrals; evaluation cards 13–16 re-homed into the 0.3 work (issue #48) | Hermes (Claude), on Patrick Mulcahy's decision of 2026-12-11 |
->>>>>>> docs/pqc-phase0
+| 1.3 | 2026-12-11 | Dates corrected: versions 1.1–1.2 and entries 28–30 had been written as 2026-12-07; the decisions were made and recorded on 2026-12-11 (commit and issue timestamps). No decision changed | Hermes (Claude) |
 
 ## Rules
 
