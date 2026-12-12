@@ -304,6 +304,57 @@ this record is not confidential.
 | Other images | Same check on 2026-12-01: `libre/dcm:ci` 0 (with the existing libssl3 entry in `.trivyignore.yaml`), `libre/wt:ci` 0. No change needed |
 | Follow-up | Remove the package pins when an upstream base digest contains the fixes (the pinned versions then fail to install once Debian supersedes them, which forces the review) |
 
+## v0.3 threat model additions (DRAFT)
+
+Added 2026-12-07 by Hermes/Claude (issue #48, card L4a). Context:
+vulnerability intake VULN-2026-001 (NSA PQC advisory of 2026-12-02) and the
+SDP §4.2 cryptography rule.
+
+### What changes
+
+1. **Worker OpenSSL 3.0 → 3.5.** Python's `ssl` does not set the group
+   list, so the worker's TLS client uses OpenSSL 3.5's default list.
+   Verified in the design spike (`evidence/v0.3-design/hs3.sh`, `s_server
+   -trace`): the Python 3.12 client on trixie offered `X25519MLKEM768,
+   x25519, secp256r1, x448, secp384r1, secp521r1, ffdhe2048, ffdhe3072`
+   and the server selected X25519MLKEM768. LibreDVT's own connections to
+   PQ-capable targets therefore get harvest-now-decrypt-later protection.
+   `SecP384r1MLKEM1024` is not in this default list. Classical groups stay in the offer,
+   because most targets don't support PQ yet (the tool must still connect to
+   them to test them).
+2. **New outbound connections: probe handshakes** (DVT-SRS-165). They carry
+   no DICOM data, HTTP request or bearer token. They present the target's
+   configured client certificate when asked; the private key reaches the
+   `openssl` tool only as a file path (DVT-SRS-153).
+3. **New outbound connections: revocation lookups** (DVT-SRS-180, -181) to
+   CRL distribution points and OCSP responders named in certificates: a new
+   trust boundary (third-party CA infrastructure). Controls: only URLs from
+   the certificate or the target configuration, one at a time, size limits,
+   no credentials, every URL recorded; the target decides whether network
+   lookups are allowed (air-gapped audits use CRL files).
+4. **New engine:** the `openssl` command-line tool, run as a subprocess with
+   a fixed argument vector (architecture §8.2).
+
+### Threats and controls
+
+| Threat | Control |
+|---|---|
+| Misreported post-quantum status gives a client false assurance (DVT-HAZ-011) | Exact parsing and group table, engine error on anything unknown, refusal credited only after an accepted PQ probe, probe results cross-checked against test peers' logs, report wording rule (DVT-SRS-166, -168, -169) |
+| Revocation responder used to track audits or leak credentials | No credentials, recorded URLs, lookups optional per target (DVT-SRS-181) |
+| Hostile `openssl` output (a target echoing crafted text into the handshake output) confuses the parser | Only fixed-format lines from `s_client`'s own report section are read; contradicting lines are an engine error (DVT-SRS-166) |
+| Legacy cipher suites allowed for one target leak into others | Setting is per target, default `refuse`, recorded and warned on every step that used one (DVT-SRS-175) |
+
+### Residual risk and open points
+
+- LibreDVT's own connections still fall back to classical groups with
+  classical targets; this is needed to test them, and audits use synthetic
+  data only (intended use). Recorded, not changed.
+- Default of `revocation` is pending Patrick's evaluation (card
+  `t_05481380`); until then the v0.2 limitation (no revocation check)
+  stands.
+- ML-DSA certificates are not tested in 0.3 (no peer to test against yet;
+  LS-PQC-PLAN-001 L9).
+
 ## Static analysis (2026-11-10)
 
 gosec v2.30.0 on `modules/dvt`: 26 findings, triaged to 0 open. Fixed: file

@@ -343,3 +343,90 @@ together, and the first (step name) column broken only between words
 printed with Chromium 155 headless (`--print-to-pdf`), a documentation tool
 outside the product. Report markup is unchanged, so v0.1 reports still
 render identically (DVT-SRS-145).
+
+## 8. v0.3 design (DRAFT)
+
+Written 2026-12-07 by Hermes/Claude (issue #48, card L4a) from the design
+spike in `evidence/v0.3-design/`. Scope: `v0.3-plan.md`; requirements
+DVT-SRS-160…185 (SRS §13–§17).
+
+### 8.1 Platform
+
+- Worker base image moves from `python:3.12-slim-bookworm` (OpenSSL 3.0.22)
+  to `python:3.12-slim-trixie` (OpenSSL 3.5), pinned by digest. Python stays
+  at 3.12 so the only platform variable is the OS and OpenSSL (DVT-HAZ-013).
+  The Debian `openssl` package is added for the command-line tool; its
+  version must equal the library's (DVT-SRS-160).
+- The Go build stage is unchanged (`golang:<v>-bookworm`): Go's TLS stack is
+  not used for any check.
+- The 0.2.0 image stays available for the comparison run of DVT-SRS-161.
+
+### 8.2 Why the probe uses the `openssl` command-line tool
+
+Python's `ssl` module (3.12, 3.13 and 3.14) cannot report the negotiated
+key-exchange group or set the offered groups (spike result). The options
+were:
+
+| Option | Verdict |
+|---|---|
+| `openssl s_client` from the image, run by the worker as a subprocess | **Chosen.** Same OpenSSL as the worker; independent of LibreDCM; offer set exactly with `-groups`; output formats pinned by parser tests on recorded real output (DVT-SRS-166) |
+| Go `crypto/tls` in the Go backend | Rejected: LibreDCM uses the same TLS stack, so a defect in it would hide in both the product and the tester (independence rule, DVT-SRS-080) |
+| ctypes calls into libssl through Python's SSL object | Rejected: depends on CPython internals, can crash the worker, hard to validate |
+| Waiting for a Python version with a group API | Rejected: not available in any released Python checked |
+
+Rules for the subprocess (same as the other engines): fixed argument vector,
+no shell; the host, port, server name and offer come from the validated
+target; the client key reaches `openssl` only as a file path (DVT-SRS-153);
+timeout and output cap; the exit status and both output streams are kept in
+the evidence. The Go side decides every verdict from the worker's JSON, as
+for all other steps.
+
+### 8.3 Probe and verdict logic
+
+- One probe per offer (`default`, `classical`, `pq`, `cnsa`), sequentially
+  (DVT-SRS-155). A probe ends after the handshake: for DIMSE no
+  A-ASSOCIATE-RQ is sent, so the target logs a TLS connection without an
+  association.
+- Group names are mapped by an exact table to `pq-hybrid`, `pq` or
+  `classical`; unknown names and unknown output formats are engine errors
+  (DVT-SRS-166).
+- "Classical refused" is credited only when a `pq` or `cnsa` probe to the
+  same target completed in the same step (DVT-SRS-168), so a target that
+  refuses every handshake cannot pass `pq-required`.
+- Certificate algorithms come from the chain the target presents (`openssl
+  s_client -showcerts`, parsed with `openssl x509`), so they are the same
+  certificates the data connections verify (DVT-SRS-167).
+- The *Endpoint identity* probe (DVT-SRS-170) is information only and is
+  never an input to a verdict.
+
+### 8.4 Per-target TLS settings and revocation
+
+New fields in a target's `tls` block, with defaults that keep v0.2
+behaviour: `legacy_ciphers: refuse`, `old_version_probes: allowed`,
+`revocation: <decision pending, proposed check>`; existing
+`move_client_cert: required` already applies per target (decision 14).
+`plan-schema.md` is updated with the fields when cards L4d/L4e build them.
+Revocation uses CRL files configured for the target, and, when the target
+allows network lookups, the certificate's CRL distribution points and OCSP
+responder; the method details are settled in card L4e.
+
+### 8.5 Test peers
+
+Test-only, never shipped: the Go `internal/fakepeer` server with
+`CurvePreferences` set to hybrid-only, classical-only or Go's default, and
+certificates on P-384 (new default, card L3), RSA-3072, and, as positive
+controls, P-256, RSA-2048 and Ed25519; OpenSSL 3.5 `s_server` (default,
+hybrid-only, `SecP384r1MLKEM1024`); OpenSSL 3.0 `s_server` from the 0.2.0
+image as a real classical peer; DCMTK from Debian trixie (linked to OpenSSL
+3.5) for the DICOM TLS cross-check. Go peers log
+`ConnectionState().CurveID`, which is the independent reference for every
+probe result (DVT-SRS-165).
+
+### 8.6 Tool configuration items that change
+
+| Item | Change |
+|---|---|
+| Worker base image | `python:3.12-slim-bookworm` → `python:3.12-slim-trixie`, digest-pinned |
+| OpenSSL (library and `openssl` tool) | 3.0 → 3.5 (Debian trixie); tool newly used as an engine |
+| dicom3tools, dicom-validator, pydicom, pynetdicom | Same versions, reinstalled on the new base; covered by DVT-SRS-161 |
+| DCMTK (test-only cross-check peer) | Debian trixie package, OpenSSL 3.5 |

@@ -6,7 +6,7 @@
 | Status | **DRAFT for approval** (written 2026-11-10 by Hermes/Claude from issue #12 and Patrick Mulcahy's decisions of 2026-11-10) |
 | Software item | LibreDVT (DICOM Validation & Test), a module of the libre-rws repository |
 | Regulatory role | Not a medical device and not part of the LibreRWS PACS. A software tool used in the quality system to produce verification records (ISO 13485 §4.1.6, QMS-SOP-011). Validated as a **high-risk tool** (see `risk-management.md`) |
-| Release | v0.1 scope (§1–§5, Active). v0.2 additions (§6–§12) written 2026-11-19 by Hermes/Claude from issue #34 and Patrick Mulcahy's decisions D1–D5 of 2026-11-19 (`v0.2-plan.md`); set `Active` on 2026-11-23 in card DVT-0.2/6 after verification (tool-validation record, `docs/qms/tool-validation/README.md`) |
+| Release | v0.1 scope (§1–§5, Active). v0.2 additions (§6–§12) written 2026-11-19 by Hermes/Claude from issue #34 and Patrick Mulcahy's decisions D1–D5 of 2026-11-19 (`v0.2-plan.md`); set `Active` on 2026-11-23 in card DVT-0.2/6 after verification (tool-validation record, `docs/qms/tool-validation/README.md`). v0.3 additions (§13–§17, Draft) written 2026-12-07 by Hermes/Claude from issue #48 and Patrick Mulcahy's decisions of 2026-12-07 (`v0.3-plan.md`) |
 | Decisions | Patrick Mulcahy's answers of 2026-12-01 to the 27 open decisions of status report DVT-MSR-2026-11-adhoc-1026 are recorded in the [decision log](decision-log.md) (DHF-DVT-DECLOG; source: Google Doc ID `105SeQ3hOAHBQeHPIZ_1NC2hrXDQPKRECYsxDBy0_gpo`, last edited 2026-12-01 09:55 EST, copy in `evidence/decisions-2026-12-01.txt`). Requirements whose behaviour rests on an item marked "interim default pending evaluation" there (items 13–17, 21–23) keep the current, safer behaviour until that item is decided. DVT-SRS-082 is retired and replaced by DVT-SRS-158 (issue #44) |
 
 Rules: the same as the LibreDCM SRS. IDs are permanent; never renumber or
@@ -191,3 +191,68 @@ Terms used below:
 | DVT-SRS-154 | LibreDVT shall cap HTTP response bodies, multipart part counts, part sizes and DICOM JSON documents at configurable limits (defaults in `plan-schema.md`), and shall fail the step when a limit is reached, never pass on a partial read. | Active | DVT-HAZ-009, DVT-HAZ-010 | A test server streaming past each limit fails the step with the limit named. |
 | DVT-SRS-155 | LibreDVT shall send at most one association or HTTP request at a time to a target, and steps shall run one after another, so a plan cannot load a third-party system with parallel traffic. | Active | DVT-HAZ-010 | A test peer records the maximum number of concurrent connections during a full plan run: 1. |
 | DVT-SRS-156 | LibreDVT shall ship a LibreDCM smoke plan covering association negotiation (Verification and CT Image Storage accepted with Explicit VR Little Endian, an unsupported abstract syntax rejected) and TLS (echo and store over TLS pass; plaintext and TLS 1.1 refused), plus example plans for generic targets: a DICOM TLS audit and a DICOMweb audit. | Active | | The smoke plan passes against a LibreDCM container with TLS configured; the DICOM TLS audit plan passes against the same LibreDCM and agrees with DCMTK `+tls`; the DICOMweb audit plan passes against the digest-pinned independent DICOMweb server used in the tool validation. |
+
+## v0.3 additions
+
+**DRAFT.** Sections 13 to 17 are the v0.3 design inputs (issue #48, card L4a
+of board `libre-pqc`), written 2026-12-07 by Hermes/Claude from Patrick
+Mulcahy's decisions of 2026-12-07 (`v0.3-plan.md` D1–D2, decision log
+entries 28–29) and the design spike in `evidence/v0.3-design/`. The rows stay
+`Draft` until their cards build and verify them; they become `Active` in
+card L4g with the tool validation. Unused numbers stay free for later rows.
+
+Terms used below:
+
+- **Probe handshake:** a separate TLS handshake to the target, made only to
+  observe what the target negotiates. It sends no DICOM PDU, no HTTP request
+  and no bearer token, and is closed right after the handshake.
+- **Offer:** the list of key-exchange groups LibreDVT sends in a probe
+  handshake: `default` (the worker's OpenSSL default list, recorded in the
+  evidence, post-quantum hybrid first), `classical` (X25519, P-256, P-384,
+  P-521 only), `pq` (X25519MLKEM768, SecP256r1MLKEM768, SecP384r1MLKEM1024
+  only), `cnsa` (SecP384r1MLKEM1024 only).
+- **Group class:** `pq-hybrid` (X25519MLKEM768, SecP256r1MLKEM768,
+  SecP384r1MLKEM1024), `pq` (MLKEM512, MLKEM768, MLKEM1024) or `classical`
+  (every other group).
+- **Flagged algorithm:** the algorithms of SDP §4.2 rule 1 (P-256, Ed25519 and
+  other EdDSA, secp256k1, pairing-based signatures) and RSA keys shorter than
+  3072 bits (below the interim classical choice of SDP §4.2 rule 3).
+
+## 13. Platform
+
+| ID | Requirement | Status | Tool hazard | Acceptance criteria |
+|---|---|---|---|---|
+| DVT-SRS-160 | The worker image shall run on an OpenSSL of version 3.5 or later, with the `openssl` command-line tool of the same version. The engine self-check shall record the OpenSSL library and tool versions and the TLS groups they support in every result. A post-quantum step or probe shall fail as an engine error when the OpenSSL version is below 3.5, the library and tool versions differ, or a group its offer needs is not supported. | Draft | DVT-HAZ-011, DVT-HAZ-013 | On the 0.3 image the self-check shows OpenSSL ≥ 3.5 for both and lists X25519MLKEM768 and SecP384r1MLKEM1024. A fake worker reporting 3.0.22, and one reporting differing library and tool versions, make a `tls_pq` step fail with an engine error. |
+| DVT-SRS-161 | Moving the worker to the new platform shall not change the result of any v0.1 or v0.2 check: every bundled plan and every v0.1/v0.2 positive control shall give the same step verdicts and assertion outcomes on the 0.3 image as on the 0.2.0 image. New evidence fields may be added. | Draft | DVT-HAZ-013 | A comparison run of all bundled plans and engine positive controls on `libre/dvt:0.2.0` and the 0.3 image (LibreDCM plain and TLS, Orthanc + DICOMweb, DCMTK peers) shows identical verdicts and assertion outcomes; differences are listed and each is either fixed or approved as a change. |
+
+## 14. Post-quantum key exchange and certificate evidence
+
+| ID | Requirement | Status | Tool hazard | Acceptance criteria |
+|---|---|---|---|---|
+| DVT-SRS-165 | LibreDVT shall be able to make a probe handshake to any TLS target (DIMSE or DICOMweb) with a given offer, and shall record for each probe: the offer, the protocol version, the negotiated group and its class, or that the target refused (with the TLS alert when one was received), and the time. A probe presents the target's configured client certificate when the target asks for one; it never sends other data or credentials. | Draft | DVT-HAZ-011, DVT-HAZ-007 | Against Go and OpenSSL 3.5 test peers configured hybrid-only, classical-only and default, every probe's recorded group equals the group the test peer logs for that connection (`ConnectionState().CurveID` in the Go peer, `s_server` output in the OpenSSL peer). A recording peer receives no data after the handshake and no `Authorization` header. |
+| DVT-SRS-166 | The worker shall read the negotiated group only from output lines of known, exact formats (`Negotiated TLS1.3 group: <name>`; `Peer Temp Key: <name>, <bits> bits`; `Peer Temp Key: ECDH, <curve>, <bits> bits`; `<NULL>` for none) and shall classify it only through an exact-match table of group names. Output in any other format, a missing line, two contradicting lines, or a group name not in the table shall fail the step as an engine error, never pass it. | Draft | DVT-HAZ-011 | Parser tests use the real outputs recorded in `evidence/v0.3-design/`: each maps to the expected group and class; unknown format, missing line, contradicting lines and an unknown group name each give an engine error. Mutation checks: substring matching (X25519 taken as X25519MLKEM768) and treating `Peer Temp Key` as post-quantum must be caught. |
+| DVT-SRS-167 | For every TLS target LibreDVT shall record the key algorithm and size or curve, and the signature algorithm, of every certificate the target presents (leaf and chain), and the TLS 1.3 handshake signature type, and shall mark each that is a flagged algorithm. | Draft | DVT-HAZ-011 | Test peers with P-256, P-384, RSA-2048, RSA-3072 and Ed25519 leaf certificates and a P-256 intermediate: each algorithm and size is recorded and the flagged ones are marked (P-256, RSA-2048, Ed25519, the P-256 intermediate); P-384 and RSA-3072 are not. |
+| DVT-SRS-168 | LibreDVT shall provide a `tls_pq` step with a `level` of `compatible`, `pq-preferred`, `pq-required` or `cnsa` (the levels of the LibreDCM TLS policy, LS-PQC-PLAN-001 L2) and an optional `certificates` expectation of `any` (default), `no-flagged` or `cnsa`. It shall pass only when: `compatible`: the `default` probe completes; `pq-preferred`: the `default` probe negotiates a `pq-hybrid` or `pq` group; `pq-required`: as `pq-preferred`, and the `classical` probe is refused; `cnsa`: the `cnsa` probe negotiates SecP384r1MLKEM1024 and the `classical` probe is refused. A refused `classical` probe counts only when a `pq` or `cnsa` probe to the same target in the same step completed. `no-flagged` fails on any flagged certificate algorithm; `cnsa` additionally requires P-384 or RSA-3072+ keys and SHA-384 or stronger signatures. | Draft | DVT-HAZ-011 | Positive controls fail: classical-only peer at `pq-preferred`; default OpenSSL 3.5 peer (accepts classical) at `pq-required`; a peer that refuses every handshake at `pq-required` (refusal not credited); default 3.5 peer at `cnsa` (no SecP384r1MLKEM1024); P-256 certificate at `no-flagged`. A hybrid-only peer with a P-384 certificate passes `pq-required` + `no-flagged`; a SecP384r1MLKEM1024 peer with P-384/SHA-384 passes `cnsa`. |
+| DVT-SRS-169 | Reports shall state that key-exchange results come from probe handshakes, not from the connections of other steps, and shall name the offer, group and time of each probe. Reports shall not call a target "quantum-safe", "quantum-resistant" or "post-quantum secure"; they state which algorithms were negotiated and presented. | Draft | DVT-HAZ-011 | A report test finds the probe statement and per-probe fields in HTML, JUnit and JSON, and none of the forbidden phrases in any report or template. |
+| DVT-SRS-170 | Every run against a TLS target shall record one `default`-offer probe in the report's *Endpoint identity* together with the certificate algorithms (DVT-SRS-167), as information only: it shall never change a step verdict, and a probe that fails shall be recorded as "not determined" with the reason. | Draft | DVT-HAZ-011, DVT-HAZ-013 | A v0.2 plan run against a classical-only peer shows the classical group in *Endpoint identity* and the same verdicts as on 0.2.0 (DVT-SRS-161); a peer that drops the probe shows "not determined" and unchanged verdicts. |
+
+## 15. Per-target TLS settings (decisions 13–15)
+
+| ID | Requirement | Status | Tool hazard | Acceptance criteria |
+|---|---|---|---|---|
+| DVT-SRS-175 | A target's TLS block may set `legacy_ciphers: refuse` (default) or `allow`. With `refuse`, LibreDVT's TLS 1.2 offer contains only forward-secret AEAD cipher suites (v0.2 behaviour). With `allow`, it also offers non-forward-secret suites, and every step whose connection used one shall get a warning finding naming the suite. The setting shall appear in the report. | Draft | DVT-HAZ-006 | A legacy-only test peer fails the handshake under `refuse` and passes with a warning under `allow`; a modern peer gives no warning under either; the setting is in every report format. |
+| DVT-SRS-176 | Every failed TLS handshake shall be recorded with the target name, the called AE title (DIMSE) or base URL (DICOMweb), host and port, the TLS alert or error class, and the offer. The run summary shall list failed handshakes by target and AE title. | Draft | DVT-HAZ-004 | A plan against two targets, one with an unknown CA and one refusing the offer, lists both failures with the right target, AE title, host:port and error class in the summary of every report format. |
+| DVT-SRS-177 | A target's TLS block may set `old_version_probes: allowed` (default) or `refused`. With `refused`, a `tls_reject` step in mode `tls_version` against that target shall fail with the reason "old-version probes disabled for this target", never pass or skip (decision 8); no TLS 1.0/1.1 offer is sent. The setting shall appear in the report. | Draft | DVT-HAZ-006, DVT-HAZ-010 | With `refused`, a recording test peer receives no TLS 1.0/1.1 ClientHello and the step fails with the reason; with `allowed`, v0.2 behaviour (DVT-SRS-105) is unchanged. |
+
+## 16. Certificate revocation (decision 16)
+
+| ID | Requirement | Status | Tool hazard | Acceptance criteria |
+|---|---|---|---|---|
+| DVT-SRS-180 | A target's TLS block may set `revocation: off`, `check` or `require` (default to be recorded in the decision log after evaluation card `t_05481380`; proposed `check`). With `check` or `require`, LibreDVT shall determine the revocation status of the target's leaf and intermediate certificates from the CRL files configured for the target and, where the target allows network lookups, the CRL distribution points or OCSP responder named in the certificates. A revoked certificate shall fail the step. A status that cannot be determined shall fail the step under `require` and add a warning finding under `check`. The status, its source and the CRL or OCSP response's validity times shall be recorded. | Draft | DVT-HAZ-012 | Positive controls: revoked leaf (CRL file and OCSP) fails under `check` and `require`; expired CRL and an OCSP response for another certificate count as "cannot be determined"; unreachable responder fails under `require` and warns under `check`; `off` records "not checked". |
+| DVT-SRS-181 | Revocation lookups shall be made one at a time, only to the URLs named in the certificate or configured for the target, over HTTP(S) with the size limits of DVT-SRS-154, and shall never carry the target's bearer token or client credentials. Each URL contacted shall be recorded. | Draft | DVT-HAZ-007, DVT-HAZ-010, DVT-HAZ-012 | A recording OCSP/CRL test server sees one request at a time, no `Authorization` header and no client certificate; an oversize CRL fails with the limit named; every URL is in the evidence. |
+
+## 17. Bundled PQC readiness audit
+
+| ID | Requirement | Status | Tool hazard | Acceptance criteria |
+|---|---|---|---|---|
+| DVT-SRS-185 | LibreDVT shall ship a *PQC readiness audit* plan for DIMSE and for DICOMweb targets: `tls_pq` at `pq-required` with `certificates: no-flagged`, probes with every offer, and the v0.2 TLS checks (chain, host name, plaintext and TLS 1.0/1.1 refused). Its report shall list every flagged algorithm found and the probe results per offer. | Draft | DVT-HAZ-011 | The plan fails against an OpenSSL 3.0 (bookworm) peer, a Go peer limited to classical groups and a default OpenSSL 3.5 peer, naming each finding; it passes against an OpenSSL 3.5 peer restricted to hybrid groups with a P-384 certificate. The same results are reached through the web UI and the command line. |
