@@ -24,6 +24,13 @@ as verification records, so it is validated as a high-risk tool
 > defaults below are in the
 > [decision log](../../docs/dhf/libredvt/decision-log.md); several TLS and
 > report defaults are kept as they are while he evaluates them further.
+>
+> **Next: v0.3 = post-quantum readiness** (decided 2026-12-07): worker on
+> OpenSSL 3.5, negotiated key-exchange group and certificate algorithms in
+> every TLS report, a classical-fallback finding and a *PQC readiness audit*
+> plan; Storage Commitment, MPPS, MWL and emulators move to v0.4. See the
+> [v0.3 plan](../../docs/dhf/libredvt/v0.3-plan.md). Until then, LibreDVT
+> 0.2 cannot show whether a target negotiates post-quantum key exchange.
 > The sections below describe v0.1 unless they say v0.2.
 >
 > **Known limitation (v0.2):** LibreDVT does **not** check certificate
