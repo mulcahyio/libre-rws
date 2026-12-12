@@ -74,7 +74,22 @@ Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)` and the TLS groups, including
 (`system-run/b-*-run.json`, key `versions`); the 0.2.0 results have none of
 these keys.
 
-**Mutation re-run.** See below (filled in when the run finished).
+**Mutation re-run** (`mutation/`, `scripts/mutation-all.sh`, test image
+`libre/dvt-test:0.3-trixie` `sha256:c611daac…`, worktree of `aaf4f8a`, worker
+mutants with the real engines on OpenSSL 3.5; worktree clean afterwards).
+Same results as on 0.2.0-rc.1:
+
+| Card | Log | trixie | 0.2.0-rc.1 |
+|---|---|---|---|
+| DVT-0.2/2 foundation | `mutation/card2-foundation.log` | 32 of 33 (M18 not applicable, as in 0.2) | 32 of 33 |
+| DVT-0.2/3 association and TLS | `mutation/card3-assoc-tls.log` | 23 of 23 | 23 of 23 |
+| DVT-0.2/4 DICOMweb | `mutation/card4-dicomweb.log` | 41 of 41 | 41 of 41 |
+| DVT-0.2/5 UI, CLI, reports, plans | `mutation/card5-ui.log` | 21 of 21 | 21 of 21 |
+| DVT-0.2/6 printable report | `mutation/card6-print.log` | 4 of 4 | 4 of 4 |
+| **Total** | | **121 of 121 applicable killed** | 121 of 121 |
+
+The TLS mutants (card 3: expired certificate accepted, host-name check
+off, plaintext fallback, …) are still caught with OpenSSL 3.5.
 
 ## Deviations
 
