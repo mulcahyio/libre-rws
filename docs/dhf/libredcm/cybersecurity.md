@@ -203,6 +203,17 @@ First scan, 2026-11-10 (`gcr.io/distroless/base-debian12:nonroot` digest
 Checks: without the ignore entry, and with an expired entry, the blocking
 step fails (rc 1); with it, rc 0.
 
+Scan of 2026-12-11 (issue #51; same base digest `7f0c72cd…`, still the newest
+published build that day):
+
+| Finding | Verdict |
+|---|---|
+| CVE-2026-136270, libc6 2.36-9+deb12u14 (HIGH, fixed in deb12u15): privilege escalation in AT_SECURE programs through `OUTPUT_CHARSET` | Not reachable: AT_SECURE applies only when a setuid, setgid or file-capability program is executed; the image contains no setuid or setgid file (`docker export … \| tar -tv`: 0) and runs only the `libredcm` binary as the nonroot user. Time-limited exception in `.trivyignore.yaml`, expires 2027-01-11, **approved by Patrick Mulcahy 2026-12-11** |
+| Go standard library GO-2026-7037, -7039, -7049, -7051, -7052 | Fixed: build stage on go1.26.12, `golang.org/x/net` v0.64.0 (govulncheck §5 gate) |
+| Go binary: CVE-2026-116591, `github.com/klauspost/compress` v1.20.0 (zstd DoS, HIGH; report-only scan) | Not called (govulncheck); upgraded to v1.20.2 anyway. After the change govulncheck reports "No vulnerabilities found" |
+| Negative control | With only the libssl3 entry in the ignore file the blocking step fails on CVE-2026-136270 (rc 1); with the new entry rc 0 |
+| CVE-2026-84782 (libssl3) entry | Re-assessed 2026-12-11: no fixed distroless digest (newest still `7f0c72cd…`); `/LibreDCM` needs only `libdl.so.2`, `libpthread.so.0`, `libc.so.6` (`readelf -d`) and has no libssl/libcrypto reference. Expiry extended from 2026-12-15 to 2027-01-11, **approved by Patrick Mulcahy 2026-12-11** |
+
 ## 6. Static analysis (SAST), gosec v2.30.0 (added 2026-11-10)
 
 CI runs gosec on every pull request. Libre RWS code (`modules/`, `platform/`)

@@ -19,8 +19,8 @@ Go language version: `1.26.0`. Runtime image: see `deploy/docker/Dockerfile.dico
 | `github.com/prometheus/client_golang` | v1.24.1 | see SBOM | SOUP | Not linked into Libre WT (LibreDCM dependency in the shared `go.mod`) | None for Libre WT | n/a | n/a |
 | `github.com/prometheus/client_model` | v0.6.2 | see SBOM | SOUP | Not linked into Libre WT (LibreDCM dependency in the shared `go.mod`) | None for Libre WT | n/a | n/a |
 | `go.yaml.in/yaml/v3` | v3.0.5 | see SBOM | SOUP | Configuration file parsing (through `platform/config`) | Mis-parse → wrong LibreDCM URL or listen address (connection fails visibly) | govulncheck 2026-11-10: none | Maintained by the YAML organisation |
-| `golang.org/x/crypto` | v0.57.0 | see SBOM | SOUP | argon2id password hashing (`argon2.IDKey`) | Fault → passwords not verifiable (lock-out) or weak hashes (WT-HAZ-02) | govulncheck 2026-11-10: none called; argon2 package has no open advisories | Go project, follows Go support policy |
-| `golang.org/x/sync` | v0.23.0 | see SBOM | SOUP | Not linked into Libre WT (LibreDCM dependency in the shared `go.mod`) | None for Libre WT | n/a | n/a |
+| `golang.org/x/crypto` | v0.60.0 | see SBOM | SOUP | argon2id password hashing (`argon2.IDKey`) | Fault → passwords not verifiable (lock-out) or weak hashes (WT-HAZ-02) | govulncheck 2026-12-11 (go1.26.12): none called; argon2 package has no open advisories | Go project, follows Go support policy |
+| `golang.org/x/sync` | v0.25.0 | see SBOM | SOUP | Not linked into Libre WT (LibreDCM dependency in the shared `go.mod`) | None for Libre WT | n/a | n/a |
 | `modernc.org/sqlite` | v1.60.1 | see SBOM | SOUP | Account and audit database | Fault → lost accounts or audit records (WT-HAZ-02, HAZ-008) | govulncheck 2026-11-10: none. Same version as LibreDCM | Active, single primary maintainer |
 
 ## Indirect dependencies (36)
@@ -40,7 +40,7 @@ Covered through the direct dependency that pulls them in, the SBOM and the vulne
 | github.com/jackc/pgpassfile | v1.0.0 | see SBOM |
 | github.com/jackc/pgservicefile | v0.0.0-20240606120523-5a60cdf6a761 | see SBOM |
 | github.com/jackc/puddle/v2 | v2.2.2 | see SBOM |
-| github.com/klauspost/compress | v1.20.0 | see SBOM |
+| github.com/klauspost/compress | v1.20.2 | see SBOM |
 | github.com/klauspost/cpuid/v2 | v2.4.0 | see SBOM |
 | github.com/klauspost/crc32 | v1.3.0 | see SBOM |
 | github.com/mattn/go-isatty | v0.0.24 | see SBOM |
@@ -57,9 +57,9 @@ Covered through the direct dependency that pulls them in, the SBOM and the vulne
 | github.com/rs/xid | v1.6.0 | see SBOM |
 | github.com/tinylib/msgp | v1.6.4 | see SBOM |
 | github.com/zeebo/xxh3 | v1.1.0 | see SBOM |
-| golang.org/x/net | v0.60.0 | see SBOM |
-| golang.org/x/sys | v0.48.0 | see SBOM |
-| golang.org/x/text | v0.42.0 | see SBOM |
+| golang.org/x/net | v0.64.0 | see SBOM |
+| golang.org/x/sys | v0.50.0 | see SBOM |
+| golang.org/x/text | v0.44.0 | see SBOM |
 | google.golang.org/protobuf | v1.36.12 | see SBOM |
 | gopkg.in/ini.v1 | v1.67.3 | see SBOM |
 | modernc.org/libc | v1.77.1 | see SBOM |

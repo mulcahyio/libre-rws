@@ -705,6 +705,23 @@ LibreDCM's behaviour unless stated.
   behaviour change: the example configuration decodes identically with both.
 
 ### Fixed
+- **Security updates (issue #51).** Go **1.26.12** (GO-2026-7037, -7039,
+  -7049, -7051, -7052 in net/http, net/http/httputil and mime/multipart;
+  reachable from LibreDCM, Libre WT and LibreDVT HTTP handling): CI pins
+  1.26.12 exactly and the image build stages use `golang:1.26.12-bookworm`
+  by digest (they were still on 1.26.10). `golang.org/x/net` v0.64.0, which
+  also moves `x/crypto` to v0.60.0, `x/sync` to v0.25.0, `x/sys` to v0.50.0
+  and `x/text` to v0.44.0; `github.com/klauspost/compress` v1.20.2
+  (CVE-2026-116591, zstd decompression DoS; govulncheck: not called, Trivy's
+  binary scan reported it). govulncheck now finds no vulnerabilities at all.
+  SBOM and SOUP lists regenerated. LibreDVT image:
+  glibc (CVE-2026-136270) and util-linux (CVE-2026-53613) upgraded to the
+  fixed Debian versions, pinned like issue #42. LibreDCM image: time-limited
+  Trivy exception for CVE-2026-136270 (distroless has no fixed digest yet;
+  the image contains no setuid/setgid program, so the flaw is not
+  reachable), expires 2027-01-11, approved by Patrick Mulcahy 2026-12-11.
+  The libssl3 exception (CVE-2026-84782) was re-assessed (binary still
+  loads no libssl) and extended to 2027-01-11, also approved 2026-12-11.
 - **LibreDVT image: Debian security fixes for PAM, zstd and zlib (issue
   #42, DRAFT for approval).** The blocking Trivy gate of CI job `libredvt`
   found six HIGH OS-package findings with fixes published after 2026-11-23:
