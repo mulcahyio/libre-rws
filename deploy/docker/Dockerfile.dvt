@@ -27,25 +27,21 @@ ARG VERSION=dev
 RUN go build -ldflags "-s -w -X main.version=${VERSION}" -o /out/libredvt ./modules/dvt/cmd/libredvt
 
 # ---- engines ------------------------------------------------------------------
-FROM python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 AS engines
+FROM python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 AS engines
 ARG DICOM_EDITION
-# Debian security fixes not yet in any upstream python:3.12-slim-bookworm
-# digest (checked 2026-12-01, issue #42): CVE-2025-6020 (PAM),
-# CVE-2026-124851 (zstd), CVE-2026-85091 (zlib); and (checked 2026-12-11,
-# PR fixing GO-2026-7037…7052) CVE-2026-136270 (glibc) and CVE-2026-53613
-# (util-linux). Exactly these packages at
-# exactly these versions: the build fails if a version is not available, and
-# nothing else is upgraded. Remove when the base digest ships them.
+# LibreDVT 0.3 (issue #54, DVT-SRS-160): Debian trixie for OpenSSL 3.5
+# (ML-KEM hybrids). The OpenSSL library, the openssl command-line tool (the
+# probe engine of DVT-SRS-165) and the legacy provider are pinned to one exact
+# Debian version, so the tool and the library cannot differ; the build fails
+# if that version is not available. libzstd1 is pinned to its Debian
+# security fix (CVE-2026-124851, not yet in the base digest on 2026-12-12).
+# The bookworm package pins of issues #42
+# and #51 are gone with the bookworm base.
 RUN apt-get update \
  && apt-get install -y --no-install-recommends --only-upgrade \
-      libpam0g=1.5.2-6+deb12u3 libpam-modules=1.5.2-6+deb12u3 \
-      libpam-modules-bin=1.5.2-6+deb12u3 libpam-runtime=1.5.2-6+deb12u3 \
-      libzstd1=1.5.4+dfsg2-5+deb12u1 zlib1g=1:1.2.13.dfsg-1+deb12u1 \
-      libc6=2.36-9+deb12u15 libc-bin=2.36-9+deb12u15 \
-      bsdutils=1:2.38.1-5+deb12u4 libblkid1=2.38.1-5+deb12u4 \
-      libmount1=2.38.1-5+deb12u4 libsmartcols1=2.38.1-5+deb12u4 \
-      libuuid1=2.38.1-5+deb12u4 mount=2.38.1-5+deb12u4 \
-      util-linux=2.38.1-5+deb12u4 util-linux-extra=2.38.1-5+deb12u4 \
+      openssl=3.5.10-1~deb13u1 libssl3t64=3.5.10-1~deb13u1 \
+      openssl-provider-legacy=3.5.10-1~deb13u1 \
+      libzstd1=1.5.7+dfsg-1+deb13u1 \
  && rm -rf /var/lib/apt/lists/*
 ENV PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 COPY modules/dvt/worker/requirements.txt /opt/libredvt/worker/requirements.txt

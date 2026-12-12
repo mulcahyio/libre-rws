@@ -1,0 +1,8 @@
+# Negative control for TestOpenSSLSelfCheck (DVT-SRS-160), 2026-12-12 12:49 EST
+# Same branch, but the engines stage uses master's bookworm base (OpenSSL 3.0.22); only TestOpenSSLSelfCheck runs. Expected: FAIL.
+#32 3.186     integration_test.go:137: worker OpenSSL OpenSSL 3.0.22  is older than 3.5 (no ML-KEM): "OpenSSL 3.0.22 25 Aug 2026"
+#32 3.186 --- FAIL: TestOpenSSLSelfCheck (0.56s)
+#32 ERROR: process "/bin/sh -c go test -count=1 -v -tags engines -run TestOpenSSLSelfCheck ./modules/dvt/internal/engine" did not complete successfully: exit code: 1
+3.186     integration_test.go:137: worker OpenSSL OpenSSL 3.0.22  is older than 3.5 (no ML-KEM): "OpenSSL 3.0.22 25 Aug 2026"
+3.186 --- FAIL: TestOpenSSLSelfCheck (0.56s)
+ERROR: failed to build: failed to solve: process "/bin/sh -c go test -count=1 -v -tags engines -run TestOpenSSLSelfCheck ./modules/dvt/internal/engine" did not complete successfully: exit code: 1

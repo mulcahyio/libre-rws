@@ -82,7 +82,35 @@ def cmd_versions(args):
     }
     if args.standard_path and args.edition:
         doc["standard-edition"] = args.edition if _edition_present(args.standard_path, args.edition) else "missing"
+    # DVT-SRS-160: record the OpenSSL library the worker's TLS uses, the
+    # openssl command-line tool (probe engine, DVT-SRS-165) and the TLS groups
+    # they support, so every result shows which post-quantum groups existed.
+    doc["openssl-library"] = ssl.OPENSSL_VERSION
+    doc["openssl-tool"] = _openssl_tool("version")
+    doc["openssl-tls-groups"] = _openssl_tool("list", "-tls-groups")
     out(doc)
+
+
+OPENSSL_BIN = "/usr/bin/openssl"
+
+
+def _openssl_tool(*argv):
+    """Run the openssl tool with a fixed argument vector (no shell, bounded
+    time and output). Failures are reported as "unavailable: ...", never
+    hidden (DVT-SRS-008)."""
+    import subprocess
+
+    try:
+        r = subprocess.run([OPENSSL_BIN, *argv], capture_output=True, text=True,
+                           timeout=10, check=False, env={"PATH": "/usr/bin:/bin"})
+    except (OSError, subprocess.SubprocessError) as e:
+        return "unavailable: " + type(e).__name__
+    if r.returncode != 0:
+        return "unavailable: exit %d" % r.returncode
+    text = r.stdout.strip()
+    if not text or len(text) > 4096:
+        return "unavailable: unexpected output"
+    return text.splitlines()[0]
 
 
 def _edition_present(path, edition):

@@ -368,6 +368,25 @@ QMS-SOP-010 intake record. All advisories are public with fixes available.
 | Fix | Go 1.26.12 for CI and the build stage (digest `sha256:3b99e9aa…`); x/net v0.64.0; the ten OS packages upgraded to exact fixed versions in `Dockerfile.dvt` next to the issue #42 pins |
 | Follow-up | Remove the package pins when an upstream base digest contains the fixes; the trixie base planned for LibreDVT 0.3 (card L4b) replaces this image anyway |
 
+### Implemented: worker on Debian trixie / OpenSSL 3.5 (card L4b, issue #54, 2026-12-12, DRAFT for approval)
+
+- Base image `python:3.12-slim-trixie` (digest-pinned); OpenSSL library,
+  `openssl` tool and legacy provider pinned together to Debian
+  3.5.10-1~deb13u1, so the probe engine and the worker's TLS always share one
+  OpenSSL. `libzstd1` pinned to its security fix (CVE-2026-124851). The
+  bookworm pins of issues #42 and #51 (PAM, zstd, zlib, glibc, util-linux)
+  no longer apply. Trivy OS gate: 0 findings; library scan: 0 HIGH/CRITICAL
+  (`evidence/v0.3-trixie/05-trivy.log`).
+- The worker's own TLS client now offers X25519MLKEM768 first (spike,
+  `evidence/v0.3-design/hs3.sh`); with the targets of the comparison run
+  the negotiated TLS version and cipher were unchanged.
+- The `versions` self-check runs `/usr/bin/openssl version` and `openssl
+  list -tls-groups` with a fixed argument vector, a minimal `PATH`, a 10 s
+  timeout and a 4 KiB output cap; a failure is reported as
+  "unavailable: ...", never hidden.
+- Comparison run artefacts: 0 secret leaks in 101 files
+  (`06-secret-check.log`, with negative control).
+
 ## Static analysis (2026-11-10)
 
 gosec v2.30.0 on `modules/dvt`: 26 findings, triaged to 0 open. Fixed: file

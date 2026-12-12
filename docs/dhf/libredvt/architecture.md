@@ -122,7 +122,8 @@ LibreDVT is a QMS tool, so these are recorded as tool configuration items
 
 | Item | Version | Purpose | Licence |
 |---|---|---|---|
-| python:3.12-slim-bookworm | pinned by digest in `Dockerfile.dvt` (since 2026-12-01 `sha256:44cf1793…`, Python 3.12.16), plus six Debian security updates pinned to exact versions until a base digest ships them (issue #42) | runtime base | PSF / Debian |
+| python:3.12-slim-trixie (LibreDVT 0.3 on, issue #54) | pinned by digest in `Dockerfile.dvt` (`sha256:5b5fe805…`, Debian 13.8, Python 3.12.16); `openssl`, `libssl3t64` and `openssl-provider-legacy` pinned together to Debian `3.5.10-1~deb13u1` (library and command-line tool always the same version, DVT-SRS-160); `libzstd1` pinned to its security fix `1.5.7+dfsg-1+deb13u1` until a base digest ships it | runtime base; OpenSSL 3.5 brings the ML-KEM hybrid TLS groups and the `openssl` probe engine (DVT-SRS-165) | PSF / Debian; OpenSSL Apache-2.0 |
+| python:3.12-slim-bookworm (LibreDVT 0.1–0.2; replaced in 0.3) | pinned by digest in `Dockerfile.dvt` (since 2026-12-01 `sha256:44cf1793…`, Python 3.12.16), plus six Debian security updates pinned to exact versions until a base digest ships them (issue #42) | runtime base | PSF / Debian |
 | golang | as LibreDCM | build | BSD-3 |
 | dicom3tools (PyPI wheel) | 20260927 (dicom3tools 1.00.snapshot.20260927113651) | `dciodvfy`, `dcentvfy` | BSD-style; wheel Apache-2.0 |
 | dicom-validator | 0.9.0 | IOD validation | MIT |

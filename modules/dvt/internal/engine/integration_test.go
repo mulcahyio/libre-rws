@@ -13,6 +13,8 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -117,6 +119,37 @@ func TestEnginePositiveControlConsistency(t *testing.T) {
 	v := c.Validate(context.Background(), []string{f["conflict_a"], f["conflict_b"]}, nil)
 	if v.Verdict != result.Fail || !hasFinding(v.SetFindings, Dcentvfy, "Different PatientID") {
 		t.Fatalf("conflicting Patient IDs not detected: %+v / %+v", v.SetFindings, v.SetErrors)
+	}
+}
+
+// Verifies: DVT-SRS-160
+func TestOpenSSLSelfCheck(t *testing.T) {
+	c := RealConfig(t)
+	v := c.Versions(context.Background())
+	lib, tool, groups := v["openssl-library"], v["openssl-tool"], v["openssl-tls-groups"]
+	m := regexp.MustCompile(`^OpenSSL (\d+)\.(\d+)\.(\d+) `).FindStringSubmatch(lib)
+	if m == nil {
+		t.Fatalf("openssl-library %q", lib)
+	}
+	major, _ := strconv.Atoi(m[1])
+	minor, _ := strconv.Atoi(m[2])
+	if major < 3 || (major == 3 && minor < 5) {
+		t.Fatalf("worker OpenSSL %s is older than 3.5 (no ML-KEM): %q", m[0], lib)
+	}
+	// The tool reports its own and the library version; both must equal the
+	// library the worker's ssl module loaded.
+	ver := m[1] + "." + m[2] + "." + m[3]
+	if !strings.HasPrefix(tool, "OpenSSL "+ver+" ") || !strings.Contains(tool, "(Library: OpenSSL "+ver+" ") {
+		t.Fatalf("openssl tool %q does not match library %q", tool, lib)
+	}
+	have := map[string]bool{}
+	for _, g := range strings.Split(groups, ":") {
+		have[g] = true
+	}
+	for _, g := range []string{"X25519MLKEM768", "SecP256r1MLKEM768", "SecP384r1MLKEM1024", "x25519", "secp384r1"} {
+		if !have[g] {
+			t.Fatalf("TLS group %s missing from %q", g, groups)
+		}
 	}
 }
 

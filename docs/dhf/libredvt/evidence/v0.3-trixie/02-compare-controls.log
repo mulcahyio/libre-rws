@@ -1,0 +1,11 @@
+# compare.py controls, 2026-12-12 12:45 EST, inputs: v0.2-rc system-run *-run.json copied as both a- and b-
+identical inputs: exit=0
+== m1 (flip first assertion outcome in b-xc-audit-dcmtk-aes)
+- xc-audit-dcmtk-aes/plaintext-refused: assertion tls_reject.refused [plaintext] expected 'refused': ['pass'] -> ['fail']
+exit=1
+== m2 (flip first step status in b-rc-libredcm-smoke)
+- rc-libredcm-smoke/negotiate: status passed -> failed
+exit=1
+== m3 (drop one assertion in b-rc-dicomweb-audit)
+- rc-dicomweb-audit/plaintext-refused: assertion tls_reject.refused [plaintext] expected 'refused': ['pass'] -> []
+exit=1
