@@ -18,22 +18,25 @@ func ip(v int) *int { return &v }
 
 // fake is a configurable Engines; zero value = everything succeeds.
 type fake struct {
-	echo    engine.EchoResult
-	reject  engine.RejectResult
-	storeFn func(files []string) engine.StoreResult
-	find    func(studies []string) engine.FindResult
-	move    func(studies []string) engine.MoveResult
-	compare func(sent []string) []engine.CompareFile
-	assoc   func(p engine.Peer, req engine.AssociateRequest) engine.AssociateResult
-	probe   func(p engine.Peer, mode, version string) engine.ProbeResult
-	qidoFn  func(w engine.Web, q engine.QidoRequest) engine.QidoResult
-	wadoFn  func(w engine.Web, q engine.WadoRequest) engine.WadoResult
-	stowFn  func(w engine.Web, study string, batch int, files []string) engine.StowResult
-	probeW  func(w engine.Web, mode, version string) engine.ProbeResult
-	webs    []engine.Web
-	peers   []engine.Peer
-	err     error
-	calls   []string
+	echo     engine.EchoResult
+	reject   engine.RejectResult
+	storeFn  func(files []string) engine.StoreResult
+	find     func(studies []string) engine.FindResult
+	move     func(studies []string) engine.MoveResult
+	compare  func(sent []string) []engine.CompareFile
+	assoc    func(p engine.Peer, req engine.AssociateRequest) engine.AssociateResult
+	probe    func(p engine.Peer, mode, version string) engine.ProbeResult
+	qidoFn   func(w engine.Web, q engine.QidoRequest) engine.QidoResult
+	wadoFn   func(w engine.Web, q engine.WadoRequest) engine.WadoResult
+	stowFn   func(w engine.Web, study string, batch int, files []string) engine.StowResult
+	probeW   func(w engine.Web, mode, version string) engine.ProbeResult
+	pqFn     func(t engine.PQTarget, offer string) (engine.PQProbeResult, error)
+	versions map[string]string // nil = {"fake": "1"}
+	targets  []engine.PQTarget
+	webs     []engine.Web
+	peers    []engine.Peer
+	err      error
+	calls    []string
 }
 
 func (f *fake) Qido(_ context.Context, w engine.Web, q engine.QidoRequest) (engine.QidoResult, string, error) {
@@ -90,7 +93,26 @@ func (f *fake) TLSProbe(_ context.Context, p engine.Peer, mode, version string) 
 	return engine.ProbeResult{}, "{}", f.err
 }
 
-func (f *fake) Versions(context.Context) map[string]string { return map[string]string{"fake": "1"} }
+func (f *fake) PQProbe(_ context.Context, t engine.PQTarget, offer string) (engine.PQProbeResult, string, error) {
+	f.calls = append(f.calls, "pq-probe "+offer)
+	f.targets = append(f.targets, t)
+	if f.pqFn != nil {
+		r, err := f.pqFn(t, offer)
+		return r, "{}", err
+	}
+	return engine.PQProbeResult{}, "{}", errors.New("fake: no pq-probe configured")
+}
+
+func (f *fake) Versions(context.Context) map[string]string {
+	if f.versions != nil {
+		v := map[string]string{}
+		for k, x := range f.versions {
+			v[k] = x
+		}
+		return v
+	}
+	return map[string]string{"fake": "1"}
+}
 func (f *fake) Validate(_ context.Context, files []string, _ map[string]string) result.Validation {
 	v := result.Validation{Files: []result.FileResult{{File: files[0]}}}
 	v.Finish()

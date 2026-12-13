@@ -37,6 +37,7 @@ type Engines interface {
 	Wado(ctx context.Context, w engine.Web, q engine.WadoRequest) (engine.WadoResult, string, error)
 	Stow(ctx context.Context, w engine.Web, study string, batchSize int, files []string) (engine.StowResult, string, error)
 	TLSProbeWeb(ctx context.Context, w engine.Web, mode, version string) (engine.ProbeResult, string, error)
+	PQProbe(ctx context.Context, t engine.PQTarget, offer string) (engine.PQProbeResult, string, error)
 }
 
 // Runner runs plans.
@@ -52,6 +53,7 @@ type Runner struct {
 
 // sent tracks what earlier store and stow steps sent successfully.
 type sent struct {
+	versions  map[string]string   // the run's engine versions (tls_pq checks OpenSSL, DVT-SRS-160)
 	files     []string            // successfully stored files
 	instances map[string][]string // study UID -> SOP instance UIDs
 	list      []sentInstance      // each stored instance once, in order
@@ -105,7 +107,7 @@ func (rn *Runner) Run(ctx context.Context, id string, p *plan.Plan, t *store.Tar
 		}
 	}
 	ctx = engine.WithSecrets(ctx, secrets)
-	st := &sent{instances: map[string][]string{}}
+	st := &sent{instances: map[string][]string{}, versions: r.Versions}
 	for _, ps := range p.Steps {
 		s := result.Step{ID: ps.ID, Type: ps.Type, Verifies: ps.Verifies, Status: result.StepNotRun, Started: time.Now().UTC()}
 		switch {
@@ -122,6 +124,11 @@ func (rn *Runner) Run(ctx context.Context, id string, p *plan.Plan, t *store.Tar
 		if progress != nil {
 			progress(r)
 		}
+	}
+	// Endpoint identity probe (DVT-SRS-170): only when the plan was accepted
+	// for a TLS target and the run was not cancelled; information only.
+	if t != nil && !rejected && t.HasTLS() && ctx.Err() == nil {
+		r.IdentityProbe = rn.identityProbe(ctx, p, t, r.Versions)
 	}
 	r.Finished = time.Now().UTC()
 	r.Finish()
@@ -156,7 +163,7 @@ func isSuccess(st *int) bool { return st != nil && *st == 0 }
 // v02 reports whether a step type uses the v0.2 evidence model.
 func v02(typ string) bool {
 	switch typ {
-	case plan.Associate, plan.TLSReject, plan.Qido, plan.Wado, plan.Stow:
+	case plan.Associate, plan.TLSReject, plan.TLSPQ, plan.Qido, plan.Wado, plan.Stow:
 		return true
 	}
 	return false
@@ -411,6 +418,9 @@ func (rn *Runner) step(ctx context.Context, p *plan.Plan, ps plan.Step, t *store
 		} else {
 			rn.tlsReject(ctx, p, ps, t, s)
 		}
+
+	case plan.TLSPQ:
+		rn.tlsPQ(ctx, p, ps, t, st, s)
 
 	case plan.Qido:
 		rn.qido(ctx, p, ps, t, st, s)
