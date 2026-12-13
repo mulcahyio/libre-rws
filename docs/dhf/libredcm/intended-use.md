@@ -167,7 +167,7 @@ requirements on to tests.
 | UN-04 | I can pull a study to my workstation or viewer when I need it | U4 | DCM-SRS-010, -012, -055 |
 | UN-05 | Images only go to destinations we configured | U1 | DCM-SRS-011, -013 |
 | UN-06 | Only systems we approve can store or retrieve images | U1, U5 | DCM-SRS-014, -015, -044 |
-| UN-07 | Patient data is protected on the network and in logs | U5 | DCM-SRS-032, -041, -042, -043, -044 |
+| UN-07 | Patient data is protected on the network and in logs | U5 | DCM-SRS-032, -041, -042, -043, -044, -103 |
 | UN-08 | We can see who sent, searched for and exported which images | U5 | DCM-SRS-017, -040, -045 |
 | UN-09 | I can change settings without interrupting image traffic, and a mistake does not break the running system | U1 | DCM-SRS-016, -050, -051 |
 | UN-10 | Other systems (worklist, routing, reporting) learn about every new image, even after an outage | U1 | DCM-SRS-030, -031 |

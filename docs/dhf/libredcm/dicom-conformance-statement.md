@@ -1424,7 +1424,7 @@ N/A.
 |---|---|
 | TLS versions | 1.2 and 1.3 (1.1 and older refused; evidence 60) |
 | Cipher suites | Go `crypto/tls` defaults. Negotiated in the test: `ECDHE-ECDSA-AES128-GCM-SHA256` (TLS 1.2), `TLS_AES_128_GCM_SHA256` (TLS 1.3; evidence 40, 60) |
-| Server certificate | PEM files (`tls_cert_file`, `tls_key_file`). `libredcm -gen-cert DIR` writes a self-signed ECDSA P-256 certificate valid 825 days and keeps existing files unless forced (DCM-SRS-042) |
+| Server certificate | PEM files (`tls_cert_file`, `tls_key_file`). `libredcm -gen-cert DIR` writes a self-signed certificate valid 825 days with an ECDSA P-384 key and an ECDSA-SHA384 signature, or with `-gen-cert-key rsa3072` an RSA-3072 key and a SHA384-RSA signature, and keeps existing files unless forced (DCM-SRS-042, DCM-SRS-103). Certificates created by LibreDCM before issue #56 are ECDSA P-256 and stay in place until replaced with `-gen-cert-force` |
 | Client certificate | Not requested |
 | TLS for outgoing associations | Not supported (C-MOVE sub-operations are plain); the C-ECHO test can use TLS without verifying the peer |
 

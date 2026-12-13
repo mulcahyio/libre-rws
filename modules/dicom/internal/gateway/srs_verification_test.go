@@ -90,10 +90,11 @@ func storeContexts() []ae.PresentationContext {
 }
 
 // writeTestCert writes a self-signed certificate for 127.0.0.1/localhost and
-// returns the file paths and a pool that trusts it.
+// returns the file paths and a pool that trusts it. P-384 per the SDP §4.2
+// cryptography rule (issue #56).
 func writeTestCert(t *testing.T) (certFile, keyFile string, pool *x509.CertPool) {
 	t.Helper()
-	key, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+	key, err := ecdsa.GenerateKey(elliptic.P384(), rand.Reader)
 	if err != nil {
 		t.Fatal(err)
 	}

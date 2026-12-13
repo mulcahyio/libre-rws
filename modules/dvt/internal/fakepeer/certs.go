@@ -7,9 +7,12 @@
 package fakepeer
 
 import (
+	"crypto"
 	"crypto/ecdsa"
+	"crypto/ed25519"
 	"crypto/elliptic"
 	"crypto/rand"
+	"crypto/rsa"
 	"crypto/tls"
 	"crypto/x509"
 	"crypto/x509/pkix"
@@ -23,10 +26,40 @@ import (
 	"time"
 )
 
+// Key algorithms for the synthetic PKI. P-384 is the default for every
+// authority and leaf (SDP §4.2 cryptography rule, issue #56); RSA-3072 is the
+// other interim classical choice. P-256, RSA-2048 and Ed25519 exist only so
+// tests can build positive controls with flagged algorithms (DVT-SRS-167).
+const (
+	KeyP384    = "p384"
+	KeyRSA3072 = "rsa3072"
+	KeyP256    = "p256"
+	KeyRSA2048 = "rsa2048"
+	KeyEd25519 = "ed25519"
+)
+
+// newKey returns a private key of the given algorithm ("" = P-384).
+func newKey(alg string) (crypto.Signer, error) {
+	switch alg {
+	case "", KeyP384:
+		return ecdsa.GenerateKey(elliptic.P384(), rand.Reader)
+	case KeyRSA3072:
+		return rsa.GenerateKey(rand.Reader, 3072)
+	case KeyP256:
+		return ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+	case KeyRSA2048:
+		return rsa.GenerateKey(rand.Reader, 2048)
+	case KeyEd25519:
+		_, k, err := ed25519.GenerateKey(rand.Reader)
+		return k, err
+	}
+	return nil, fmt.Errorf("fakepeer: unknown key algorithm %q", alg)
+}
+
 // Authority is a synthetic certificate authority.
 type Authority struct {
 	Cert *x509.Certificate
-	Key  *ecdsa.PrivateKey
+	Key  crypto.Signer
 	DER  []byte
 	File string // PEM file of the certificate
 }
@@ -56,6 +89,7 @@ type LeafOpts struct {
 	IPs        []net.IP
 	NotBefore  time.Time // zero = an hour ago
 	NotAfter   time.Time // zero = a day from now
+	KeyAlg     string    // "" = KeyP384; see the Key* constants
 	Client     bool      // client-auth usage instead of server-auth
 	WithIssuer bool      // serve the issuing (intermediate) certificate in the chain
 }
@@ -71,7 +105,7 @@ func writePEM(path, typ string, der []byte) error {
 }
 
 func newAuthority(dir, name string, parent *Authority) (*Authority, error) {
-	key, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+	key, err := newKey(KeyP384)
 	if err != nil {
 		return nil, err
 	}
@@ -88,7 +122,7 @@ func newAuthority(dir, name string, parent *Authority) (*Authority, error) {
 	if parent != nil {
 		signer, signerKey = parent.Cert, parent.Key
 	}
-	der, err := x509.CreateCertificate(rand.Reader, tmpl, signer, &key.PublicKey, signerKey)
+	der, err := x509.CreateCertificate(rand.Reader, tmpl, signer, key.Public(), signerKey)
 	if err != nil {
 		return nil, err
 	}
@@ -118,7 +152,7 @@ func NewPKI(dir string) (*PKI, error) {
 
 // Issue creates a leaf certificate and writes name.pem and name.key.
 func (p *PKI) Issue(name string, o LeafOpts) (*Leaf, error) {
-	key, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
+	key, err := newKey(o.KeyAlg)
 	if err != nil {
 		return nil, err
 	}
@@ -145,9 +179,9 @@ func (p *PKI) Issue(name string, o LeafOpts) (*Leaf, error) {
 	}
 	var der []byte
 	if o.Issuer == nil {
-		der, err = x509.CreateCertificate(rand.Reader, tmpl, tmpl, &key.PublicKey, key)
+		der, err = x509.CreateCertificate(rand.Reader, tmpl, tmpl, key.Public(), key)
 	} else {
-		der, err = x509.CreateCertificate(rand.Reader, tmpl, o.Issuer.Cert, &key.PublicKey, o.Issuer.Key)
+		der, err = x509.CreateCertificate(rand.Reader, tmpl, o.Issuer.Cert, key.Public(), o.Issuer.Key)
 	}
 	if err != nil {
 		return nil, fmt.Errorf("issue %s: %w", name, err)

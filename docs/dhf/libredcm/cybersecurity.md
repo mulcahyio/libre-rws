@@ -214,6 +214,28 @@ published build that day):
 | Negative control | With only the libssl3 entry in the ignore file the blocking step fails on CVE-2026-136270 (rc 1); with the new entry rc 0 |
 | CVE-2026-84782 (libssl3) entry | Re-assessed 2026-12-12: no fixed distroless digest (newest still `7f0c72cd…`); `/LibreDCM` needs only `libdl.so.2`, `libpthread.so.0`, `libc.so.6` (`readelf -d`) and has no libssl/libcrypto reference. Expiry extended from 2026-12-15 to 2027-01-11, **approved by Patrick Mulcahy 2026-12-12** |
 
+## 5b. Self-signed certificate key type (issue #56, 2026-12-12, PQC plan item L3)
+
+After the NSA advisory of 2026-12-02 (intake VULN-2026-001) and the SDP §4.2
+cryptography rule, `-gen-cert` no longer creates ECDSA P-256 keys:
+
+| | Before | Now (DCM-SRS-103) |
+|---|---|---|
+| Default | ECDSA P-256, ECDSA-SHA256 | ECDSA **P-384**, ECDSA-SHA384 |
+| Option | none | `-gen-cert-key rsa3072`: RSA-3072, SHA384-RSA |
+| Other values | n/a | refused before anything is written (also with an existing certificate and `-gen-cert-force`) |
+
+Existing installations keep their certificate (re-running the installer
+never replaces it, DCM-SRS-042), so peers that pinned it keep working. To
+move an existing install to P-384, run `libredcm -gen-cert DIR
+-gen-cert-force` and give peers the new certificate. Verified by
+`TestGenCertKeyTypes` (key, curve or size, signature algorithm,
+self-signature, a TLS 1.3 handshake with the certificate as the only root)
+and `TestGenCertRefusesOtherKeyTypes`; mutation check 6 of 6 killed
+(`evidence/pqc-l3/mutation.log`); DICOM TLS interoperability with DCMTK for
+both key types in `evidence/pqc-l3/`. The negotiated key-exchange group is
+unchanged by this card (TLS policy levels come with item L2).
+
 ## 6. Static analysis (SAST), gosec v2.30.0 (added 2026-11-10)
 
 CI runs gosec on every pull request. Libre RWS code (`modules/`, `platform/`)
