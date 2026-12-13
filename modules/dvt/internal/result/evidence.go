@@ -79,6 +79,11 @@ type Exchange struct {
 	Probe       *ProbeInfo       `json:"probe,omitempty"` // TLS-PROBE exchanges (DVT-SRS-165)
 }
 
+// ProbeStatement is the sentence every report shows with probe results
+// (DVT-SRS-169). Reports never call a target "quantum-safe" or similar;
+// they state the algorithms that were negotiated and presented.
+const ProbeStatement = "Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps."
+
 // ProbeInfo is what one post-quantum probe handshake showed (DVT-SRS-165,
 // -167). It is about the probe only, never about the connections of other
 // steps (DVT-SRS-169).

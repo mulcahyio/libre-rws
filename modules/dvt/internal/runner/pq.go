@@ -22,7 +22,7 @@ const OpTLSProbe = "TLS-PROBE"
 
 // ProbeStatement is the sentence every report shows with probe results
 // (DVT-SRS-169).
-const ProbeStatement = "Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps."
+const ProbeStatement = result.ProbeStatement
 
 // pqTarget is the TLS endpoint of a target for a probe: host and port of
 // a DIMSE target, or of an https base URL.

@@ -255,7 +255,7 @@ func TestTLSPQMessages(t *testing.T) {
 //
 // Verifies: DVT-SRS-170
 func TestIdentityProbe(t *testing.T) {
-	echoPlan, err := plan.Parse([]byte("name: e\ntarget: " + lab().Name + "\nsteps:\n  - id: e\n    type: echo\n"), t.TempDir())
+	echoPlan, err := plan.Parse([]byte("name: e\ntarget: "+lab().Name+"\nsteps:\n  - id: e\n    type: echo\n"), t.TempDir())
 	if err != nil {
 		t.Fatal(err)
 	}

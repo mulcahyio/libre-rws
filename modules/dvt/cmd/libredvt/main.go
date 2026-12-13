@@ -337,6 +337,14 @@ func printIdentity(r *result.Run) {
 	for _, m := range id.Impl {
 		fmt.Printf("identity: Implementation Class UID %s, Version Name %s\n", m.UID, m.Version)
 	}
+	if k := id.KeyExchange; k != nil {
+		fmt.Printf("identity: key exchange %s (information only; %s)\n", report.KeyExchangeLine(k), id.Statement)
+		if k.Probe != nil {
+			for _, c := range k.Probe.Certificates {
+				fmt.Printf("identity: certificate algorithms %s\n", report.CertAlgLine(c))
+			}
+		}
+	}
 }
 
 // writeOutputs writes the requested artefacts, each scanned for the

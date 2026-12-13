@@ -164,7 +164,18 @@ var Funcs = template.FuncMap{
 		return fmt.Sprintf("%d errors, %d warnings, %d engine errors", e, w, ee)
 	},
 	// v0.2 evidence (DVT-SRS-145)
-	"identity":    EndpointIdentity,
+	"identity":       EndpointIdentity,
+	"kxline":         KeyExchangeLine,
+	"probeStatement": func() string { return result.ProbeStatement },
+	"probes": func(e *result.Evidence) bool {
+		for _, x := range e.Exchanges {
+			if x.Probe != nil {
+				return true
+			}
+		}
+		return false
+	},
+	"certalg":     CertAlgLine,
 	"xresult":     ExchangeResult,
 	"acounts":     AssertionCounts,
 	"headers":     headerLines,
