@@ -14,6 +14,22 @@ QMS and retrospective design-file work for LibreDCM (Kanban board
 LibreDCM's behaviour unless stated.
 
 ### Added
+- **LibreDVT 0.3: post-quantum checks (issue #58, PQC plan card L4c).**
+  New `tls_pq` step with levels `compatible`, `pq-preferred`,
+  `pq-required` and `cnsa`, and certificate expectations `any`,
+  `no-flagged` and `cnsa` (DVT-SRS-168). Each step makes four probe
+  handshakes with `openssl s_client` (offers `default`, `classical`, `pq`,
+  `cnsa`) that send no DICOM or HTTP data; Go reads the output through
+  exact formats and an exact group table, and anything unknown is an
+  engine error (DVT-SRS-165, -166). Every presented certificate's key and
+  signature algorithm and the handshake signature type are recorded and
+  flagged ones marked (DVT-SRS-167). A classical refusal counts only after
+  a completed post-quantum probe. Engine error when OpenSSL is older than
+  3.5, library and tool differ, or a group is missing (DVT-SRS-160).
+  Every run against a TLS target records one `default` probe under
+  *Endpoint identity*, information only (DVT-SRS-170). Reports say that
+  key-exchange results come from probes and never call a target
+  "quantum-safe" (DVT-SRS-169).
 - **Post-quantum cryptography, Phase 0 (issue #48; LS-PQC-PLAN-001 v1.0,
   approved 2026-12-05).** Documents only; no behaviour change.
   - Vulnerability intake **VULN-2026-001** for the NSA advisory of

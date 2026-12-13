@@ -295,3 +295,24 @@ func TestIdentityProbe(t *testing.T) {
 		t.Fatalf("plain target probed: %+v %v", r.IdentityProbe, f.calls)
 	}
 }
+
+// An algorithm LibreDVT does not recognise is never counted as "not
+// flagged" (DVT-HAZ-011): no-flagged fails on it.
+//
+// Verifies: DVT-SRS-167
+func TestTLSPQUnrecognisedNeverPasses(t *testing.T) {
+	for _, tc := range []struct{ cert, sig string }{
+		{engine.AlgUnrecognised, engine.AlgOK},
+		{engine.AlgOK, engine.AlgUnrecognised},
+	} {
+		info := &result.ProbeInfo{Offer: "default", Outcome: engine.ProbeCompleted, Version: "TLSv1.3", Group: "X25519MLKEM768",
+			GroupClass: engine.ClassPQHybrid, SignatureType: "mldsa99", SignatureTypeStatus: tc.sig,
+			Certificates: []result.CertAlgInfo{{Subject: "CN=x", Key: "ML-DSA-87", Signature: "ML-DSA-87", Status: tc.cert, SHA256: "aa"}}}
+		pr := &probe{offer: "default", obs: engine.PQObservation{Outcome: engine.ProbeCompleted}, info: info}
+		ev := result.NewEvidence(result.TargetInfo{Name: "t"})
+		assertCertificates(ev, plan.CertsNoFlagged, map[string]*probe{"default": pr})
+		if result.DecideStep(ev).Passed() {
+			t.Errorf("cert %s / signature %s passed no-flagged", tc.cert, tc.sig)
+		}
+	}
+}

@@ -1,0 +1,333 @@
+{
+  "id": "20261213-042513-d1ab3b66",
+  "plan": "Generic DICOM TLS audit",
+  "plan_sha256": "e1b389667114cf6b92f7b479c83abaf4da3e1d05964d058d288100b1887390ac",
+  "target": "libredcm-tls-lab",
+  "target_desc": "libredcm-tls-lab (libredcm:11112, called AE LIBREDCM, calling AE LIBREDVT, TLS 1.2+, class lab)",
+  "target_info": {
+    "name": "libredcm-tls-lab",
+    "class": "lab",
+    "protocol": "dimse",
+    "endpoint": "libredcm:11112"
+  },
+  "started": "2026-12-13T04:25:13.65121761Z",
+  "finished": "2026-12-13T04:25:15.106943007Z",
+  "steps": [
+    {
+      "id": "negotiate-verification",
+      "type": "associate",
+      "status": "passed",
+      "messages": [
+        "3 assertion(s) checked; verdict pass",
+        "TLS: TLSv1.3 TLS_AES_128_GCM_SHA256, certificate verified; peer subject \"O=LibreDVT RC verification,CN=libredcm\", issuer \"O=LibreDVT RC verification,CN=dvt06-test-ca\", SAN DNS [libredcm], SAN IP [], valid 2026-12-13T04:24:36.000Z to 2026-12-15T04:24:36.000Z, SHA-256 3b3469e2a89803923bc4cf81722a4efc8403e9806909b9415c9abaf5f90dede2; client certificate offered: false",
+        "association accepted; max PDU 131072, Implementation Class UID \"1.3.6.1.4.1.67686.1.1.1.0.0\", Version Name \"LIBREDCM_DEV\""
+      ],
+      "started": "2026-12-13T04:25:14.101565873Z",
+      "duration": 170219088,
+      "verdict": "pass",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "libredcm-tls-lab",
+          "class": "lab",
+          "protocol": "dimse",
+          "endpoint": "libredcm:11112"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "tls",
+            "operation": "TLS-HANDSHAKE",
+            "endpoint": "libredcm:11112",
+            "started": "2026-12-13T04:25:14.221Z",
+            "duration_ms": 6,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_128_GCM_SHA256",
+              "verified": true,
+              "peer": {
+                "subject": "O=LibreDVT RC verification,CN=libredcm",
+                "issuer": "O=LibreDVT RC verification,CN=dvt06-test-ca",
+                "san_dns": [
+                  "libredcm"
+                ],
+                "not_before": "2026-12-13T04:24:36.000Z",
+                "not_after": "2026-12-15T04:24:36.000Z",
+                "sha256": "3b3469e2a89803923bc4cf81722a4efc8403e9806909b9415c9abaf5f90dede2"
+              },
+              "client_cert_sent": false
+            }
+          },
+          {
+            "seq": 2,
+            "protocol": "dimse",
+            "operation": "A-ASSOCIATE",
+            "endpoint": "libredcm:11112",
+            "started": "2026-12-13T04:25:14.227Z",
+            "duration_ms": 36,
+            "outcome": "completed",
+            "association": {
+              "result": "accepted",
+              "max_pdu": 131072,
+              "impl_class_uid": "1.3.6.1.4.1.67686.1.1.1.0.0",
+              "impl_version": "LIBREDCM_DEV",
+              "contexts": [
+                {
+                  "id": 1,
+                  "abstract_syntax": "1.2.840.10008.1.1",
+                  "proposed_transfer_syntaxes": [
+                    "1.2.840.10008.1.2.1",
+                    "1.2.840.10008.1.2"
+                  ],
+                  "result": "accepted",
+                  "accepted_transfer_syntax": "1.2.840.10008.1.2.1"
+                }
+              ],
+              "released": true
+            }
+          },
+          {
+            "seq": 3,
+            "protocol": "dimse",
+            "operation": "A-RELEASE",
+            "endpoint": "libredcm:11112",
+            "started": "2026-12-13T04:25:14.264Z",
+            "duration_ms": 0,
+            "outcome": "completed"
+          }
+        ],
+        "assertions": [
+          {
+            "id": "assoc.result",
+            "subject": "libredcm:11112",
+            "expected": "accepted",
+            "actual": "accepted",
+            "outcome": "pass"
+          },
+          {
+            "id": "assoc.context.result",
+            "subject": "context 1 (1.2.840.10008.1.1)",
+            "expected": "accepted",
+            "actual": "accepted",
+            "outcome": "pass"
+          },
+          {
+            "id": "assoc.release",
+            "subject": "libredcm:11112",
+            "expected": "released",
+            "actual": "released",
+            "outcome": "pass"
+          }
+        ],
+        "redactions": 0
+      }
+    },
+    {
+      "id": "echo-over-tls",
+      "type": "echo",
+      "status": "passed",
+      "messages": [
+        "TLS: TLSv1.3 TLS_AES_128_GCM_SHA256, certificate verified; peer subject \"O=LibreDVT RC verification,CN=libredcm\", issuer \"O=LibreDVT RC verification,CN=dvt06-test-ca\", SAN DNS [libredcm], SAN IP [], valid 2026-12-13T04:24:36.000Z to 2026-12-15T04:24:36.000Z, SHA-256 3b3469e2a89803923bc4cf81722a4efc8403e9806909b9415c9abaf5f90dede2; client certificate offered: false",
+        "C-ECHO status 0x0000 (Success)"
+      ],
+      "started": "2026-12-13T04:25:14.271801252Z",
+      "duration": 327467440,
+      "details": "{\"associated\": true, \"status\": 0, \"tls\": {\"cipher\": \"TLS_AES_128_GCM_SHA256\", \"client_cert_sent\": false, \"peer\": {\"issuer\": \"O=LibreDVT RC verification,CN=dvt06-test-ca\", \"not_after\": \"2026-12-15T04:24:36.000Z\", \"not_before\": \"2026-12-13T04:24:36.000Z\", \"san_dns\": [\"libredcm\"], \"san_ip\": [], \"sha256\": \"3b3469e2a89803923bc4cf81722a4efc8403e9806909b9415c9abaf5f90dede2\", \"subject\": \"O=LibreDVT RC verification,CN=libredcm\"}, \"verified\": true, \"version\": \"TLSv1.3\"}}\n"
+    },
+    {
+      "id": "plaintext-refused",
+      "type": "tls_reject",
+      "status": "passed",
+      "messages": [
+        "1 assertion(s) checked; verdict pass"
+      ],
+      "started": "2026-12-13T04:25:14.59928692Z",
+      "duration": 123658339,
+      "verdict": "pass",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "libredcm-tls-lab",
+          "class": "lab",
+          "protocol": "dimse",
+          "endpoint": "libredcm:11112"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "dimse",
+            "operation": "A-ASSOCIATE",
+            "endpoint": "libredcm:11112",
+            "started": "2026-12-13T04:25:14.716Z",
+            "duration_ms": 0,
+            "outcome": "refused",
+            "association": {
+              "result": "no_response",
+              "released": false
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "id": "tls_reject.refused",
+            "subject": "plaintext",
+            "expected": "refused",
+            "actual": "refused",
+            "outcome": "pass",
+            "message": "connection_closed: the target closed the connection without answering"
+          }
+        ],
+        "redactions": 0
+      }
+    },
+    {
+      "id": "tls10-refused",
+      "type": "tls_reject",
+      "status": "passed",
+      "messages": [
+        "1 assertion(s) checked; verdict pass"
+      ],
+      "started": "2026-12-13T04:25:14.722957252Z",
+      "duration": 122597863,
+      "verdict": "pass",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "libredcm-tls-lab",
+          "class": "lab",
+          "protocol": "dimse",
+          "endpoint": "libredcm:11112"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "tls",
+            "operation": "TLS-HANDSHAKE",
+            "endpoint": "libredcm:11112",
+            "started": "2026-12-13T04:25:14.839Z",
+            "duration_ms": 0,
+            "outcome": "refused",
+            "error": {
+              "kind": "tls",
+              "message": "the target sent a TLS alert: TLSV1_ALERT_PROTOCOL_VERSION"
+            },
+            "tls": {
+              "version": "",
+              "cipher": "",
+              "verified": false,
+              "client_cert_sent": false
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "id": "tls_reject.refused",
+            "subject": "TLS 1.0 only",
+            "expected": "refused",
+            "actual": "refused",
+            "outcome": "pass",
+            "message": "handshake_alert: the target sent a TLS alert: TLSV1_ALERT_PROTOCOL_VERSION"
+          }
+        ],
+        "redactions": 0
+      }
+    },
+    {
+      "id": "tls11-refused",
+      "type": "tls_reject",
+      "status": "passed",
+      "messages": [
+        "1 assertion(s) checked; verdict pass"
+      ],
+      "started": "2026-12-13T04:25:14.84556468Z",
+      "duration": 127249668,
+      "verdict": "pass",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "libredcm-tls-lab",
+          "class": "lab",
+          "protocol": "dimse",
+          "endpoint": "libredcm:11112"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "tls",
+            "operation": "TLS-HANDSHAKE",
+            "endpoint": "libredcm:11112",
+            "started": "2026-12-13T04:25:14.965Z",
+            "duration_ms": 0,
+            "outcome": "refused",
+            "error": {
+              "kind": "tls",
+              "message": "the target sent a TLS alert: TLSV1_ALERT_PROTOCOL_VERSION"
+            },
+            "tls": {
+              "version": "",
+              "cipher": "",
+              "verified": false,
+              "client_cert_sent": false
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "id": "tls_reject.refused",
+            "subject": "TLS 1.1 only",
+            "expected": "refused",
+            "actual": "refused",
+            "outcome": "pass",
+            "message": "handshake_alert: the target sent a TLS alert: TLSV1_ALERT_PROTOCOL_VERSION"
+          }
+        ],
+        "redactions": 0
+      }
+    }
+  ],
+  "versions": {
+    "dicom-validator": "0.9.0",
+    "dicom3tools": "1.00.snapshot.20260927113651",
+    "libredvt": "0.3.0-dev",
+    "openssl-library": "OpenSSL 3.5.10 1 Dec 2026",
+    "openssl-tls-groups": "secp256r1:secp384r1:secp521r1:x25519:x448:brainpoolP256r1tls13:brainpoolP384r1tls13:brainpoolP512r1tls13:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192:MLKEM512:MLKEM768:MLKEM1024:SecP256r1MLKEM768:X25519MLKEM768:SecP384r1MLKEM1024",
+    "openssl-tool": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+    "pydicom": "3.0.2",
+    "pynetdicom": "3.0.4",
+    "python": "3.12.16",
+    "standard-edition": "2026d",
+    "worker": "0.2.0"
+  },
+  "verdict": "pass",
+  "identity_probe": {
+    "endpoint": "libredcm:11112",
+    "started": "2026-12-13T04:25:15.091Z",
+    "probe": {
+      "offer": "default",
+      "groups": "*X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072",
+      "outcome": "completed",
+      "version": "TLSv1.3",
+      "cipher": "TLS_AES_128_GCM_SHA256",
+      "group": "X25519MLKEM768",
+      "group_class": "pq-hybrid",
+      "group_source": "Negotiated TLS1.3 group",
+      "signature_type": "rsa_pss_rsae_sha256",
+      "signature_type_status": "ok",
+      "certificates": [
+        {
+          "subject": "CN=libredcm,O=LibreDVT RC verification",
+          "key": "RSA 2048",
+          "signature": "SHA256-RSA",
+          "status": "flagged",
+          "reasons": [
+            "RSA-2048 key (below 3072 bits, SDP §4.2 rule 3)"
+          ],
+          "cnsa": false,
+          "sha256": "3b3469e2a89803923bc4cf81722a4efc8403e9806909b9415c9abaf5f90dede2"
+        }
+      ],
+      "client_cert_sent": false
+    }
+  }
+}

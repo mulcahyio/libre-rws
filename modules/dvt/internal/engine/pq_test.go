@@ -1,12 +1,14 @@
 package engine
 
 import (
+	"context"
 	"crypto/x509"
 	"os"
 	"path/filepath"
 	"strconv"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/mulcahyio/libre-rws/modules/dvt/internal/fakepeer"
 	"github.com/mulcahyio/libre-rws/modules/dvt/internal/result"
@@ -43,9 +45,12 @@ func TestParseSClientRecordedOutput(t *testing.T) {
 		{"classical-x25519-tls12", ProbeCompleted, "x25519", ClassClassical, "Peer Temp Key", "TLSv1.2", "", 0},
 		{"classical-p384", ProbeCompleted, "secp384r1", ClassClassical, "Peer Temp Key", "TLSv1.3", "", 0},
 		{"classical-ffdhe2048", ProbeCompleted, "ffdhe2048", ClassClassical, "Peer Temp Key", "TLSv1.3", "", 0},
-		{"refused-alert40", ProbeRefused, "", "", "", "(NONE)", "", 40},
-		{"noninteractive-refused", ProbeRefused, "", "", "", "(NONE)", "", 40},
-		{"cnsa-refused-by-default-server", ProbeRefused, "", "", "", "(NONE)", "", 40},
+		{"refused-alert40", ProbeRefused, "", "", "", "TLSv1.3", "", 40},
+		{"noninteractive-refused", ProbeRefused, "", "", "", "TLSv1.3", "", 40},
+		{"cnsa-refused-by-default-server", ProbeRefused, "", "", "", "TLSv1.3", "", 40},
+		// The `New,` line names the cipher's version; the protocol line counts.
+		{"classical-x25519-tls12-cbc", ProbeCompleted, "x25519", ClassClassical, "Peer Temp Key", "TLSv1.2", "", 0},
+		{"classical-rsa-key-transport-tls12", ProbeCompleted, "RSA", ClassClassical, "cipher suite (RSA key transport, no ephemeral key)", "TLSv1.2", "", 0},
 		// Verification failed: s_client still prints a group, which must not be used.
 		{"verify-failed-group-shown", ProbeProblem, "", "", "", "TLSv1.3", result.ProblemTLS, 0},
 		{"hostname-mismatch", ProbeProblem, "", "", "", "TLSv1.3", result.ProblemTLS, 0},
@@ -61,7 +66,7 @@ func TestParseSClientRecordedOutput(t *testing.T) {
 			t.Errorf("%s: got outcome %q group %q class %q source %q version %q kind %q alert %d", tc.name,
 				o.Outcome, o.Group, o.GroupClass, o.GroupSource, o.Version, o.ProblemKind, o.Alert)
 		}
-		if tc.outcome == ProbeCompleted && (len(o.Chain) != 1 || o.PeerSigType == "") {
+		if tc.outcome == ProbeCompleted && (len(o.Chain) != 1 || (o.PeerSigType == "" && o.Group != "RSA")) {
 			t.Errorf("%s: chain %d, signature type %q", tc.name, len(o.Chain), o.PeerSigType)
 		}
 	}
@@ -84,19 +89,37 @@ func TestParseSClientEngineErrors(t *testing.T) {
 	add := func(line string) PQProbeResult { r := ok; r.Stdout += line + "\n"; return r }
 	one := 1
 	for name, r := range map[string]PQProbeResult{
-		"unknown group name":         edit("group: X25519MLKEM768", "group: X25519MLKEM2048"),
-		"group name by substring":    edit("group: X25519MLKEM768", "group: X25519MLKEM768x"),
-		"unknown group line format":  edit("Negotiated TLS1.3 group: X25519MLKEM768", "Negotiated TLS 1.3 group: X25519MLKEM768"),
-		"missing group line":         edit("Negotiated TLS1.3 group: X25519MLKEM768\n", ""),
-		"contradicting group lines":  add("Negotiated TLS1.3 group: x25519"),
-		"group and temp key":         add("Peer Temp Key: X25519, 253 bits"),
-		"OpenSSL 3.0 temp key line":  edit("Negotiated TLS1.3 group: X25519MLKEM768", "Server Temp Key: X25519, 253 bits"),
-		"temp key with wrong bits":   edit("Negotiated TLS1.3 group: X25519MLKEM768", "Peer Temp Key: X25519, 256 bits"),
-		"temp key unknown curve":     edit("Negotiated TLS1.3 group: X25519MLKEM768", "Peer Temp Key: ECDH, brainpoolP256r1, 256 bits"),
-		"NULL group with exit 0":     edit("group: X25519MLKEM768", "group: <NULL>"),
-		"contradicting session":      add("New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384"),
-		"session line format":        edit("New, TLSv1.3, Cipher is", "New, TLSv1.3, cipher is"),
-		"no session":                 edit("New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\n", ""),
+		"unknown group name":        edit("group: X25519MLKEM768", "group: X25519MLKEM2048"),
+		"group name by substring":   edit("group: X25519MLKEM768", "group: X25519MLKEM768x"),
+		"unknown group line format": edit("Negotiated TLS1.3 group: X25519MLKEM768", "Negotiated TLS 1.3 group: X25519MLKEM768"),
+		"unknown group line next to a temp key": func() PQProbeResult {
+			r := fixture(t, "classical-x25519-tls13")
+			r.Stdout += "Negotiated TLS1.3 group : X25519MLKEM768\n"
+			return r
+		}(),
+		"missing group line":        edit("Negotiated TLS1.3 group: X25519MLKEM768\n", ""),
+		"contradicting group lines": add("Negotiated TLS1.3 group: x25519"),
+		"group and temp key":        add("Peer Temp Key: X25519, 253 bits"),
+		"OpenSSL 3.0 temp key line": edit("Negotiated TLS1.3 group: X25519MLKEM768", "Server Temp Key: X25519, 253 bits"),
+		"temp key with wrong bits":  edit("Negotiated TLS1.3 group: X25519MLKEM768", "Peer Temp Key: X25519, 256 bits"),
+		"temp key unknown curve":    edit("Negotiated TLS1.3 group: X25519MLKEM768", "Peer Temp Key: ECDH, brainpoolP256r1, 256 bits"),
+		"NULL group with exit 0":    edit("group: X25519MLKEM768", "group: <NULL>"),
+		"contradicting session":     add("New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384"),
+		"session line format":       edit("New, TLSv1.3, Cipher is", "New, TLSv1.3, cipher is"),
+		"no session":                edit("New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\n", ""),
+		"no protocol line":          edit("Protocol: TLSv1.3\n", ""),
+		"contradicting protocol":    add("Protocol: TLSv1.2"),
+		"TLS 1.1 session":           edit("Protocol: TLSv1.3", "Protocol: TLSv1.1"),
+		"TLS 1.3 without a group": func() PQProbeResult {
+			r := fixture(t, "classical-rsa-key-transport-tls12")
+			r.Stdout = strings.Replace(r.Stdout, "Protocol: TLSv1.2", "Protocol: TLSv1.3", 1)
+			return r
+		}(),
+		"TLS 1.2 ECDHE suite without a temp key": func() PQProbeResult {
+			r := fixture(t, "classical-x25519-tls12-cbc")
+			r.Stdout = strings.Replace(r.Stdout, "Peer Temp Key: X25519, 253 bits\n", "", 1)
+			return r
+		}(),
 		"exit 0 verify not ok":       edit("Verify return code: 0 (ok)", "Verify return code: 18 (self-signed certificate)"),
 		"exit 0 no verify line":      edit("Verify return code: 0 (ok)\n", ""),
 		"exit 0 without certificate": edit("-----BEGIN CERTIFICATE-----", "-----BEGIN NOTHING-----"),
@@ -283,5 +306,45 @@ func TestSigTypeStatus(t *testing.T) {
 		if s, c := SigTypeStatus(tc.name, tc.version); s != tc.status || c != tc.cnsa {
 			t.Errorf("%s/%s: %s %v", tc.name, tc.version, s, c)
 		}
+	}
+}
+
+// PQProbe passes the offer, trust settings and client certificate as
+// paths, and refuses worker output that does not belong to the request or
+// still holds session state (DVT-SRS-152, -153, -165).
+//
+// Verifies: DVT-SRS-165
+func TestPQProbeWorkerContract(t *testing.T) {
+	good := `{"offer":"pq","groups":"X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024","endpoint":"h:2762","started":"2026-12-12T23:00:00.000Z",
+"duration_ms":5,"exit":0,"timed_out":false,"stdout":"x","stderr":"","truncated":false,"client_cert_sent":true,"argv":["s_client"]}`
+	tl := &TLS{CAFile: "/pki/ca.pem", ServerName: "pacs.test", ClientCert: "/pki/c.pem", ClientKey: "/pki/c.key", MinVersion: "1.3"}
+	target := PQTarget{Host: "h", Port: 2762, TLS: tl, Timeout: 3 * time.Second}
+	c, dir := jsonWorker(t, good)
+	r, _, err := c.PQProbe(context.Background(), target, OfferPQ)
+	if err != nil || r.Offer != OfferPQ {
+		t.Fatalf("good output refused: %v", err)
+	}
+	argv, _ := os.ReadFile(filepath.Join(dir, "argv"))
+	want := "pq-probe\n--host\nh\n--port\n2762\n--timeout\n3\n--offer\npq\n--groups\nX25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024\n" +
+		"--tls-min\n1.3\n--ca-file\n/pki/ca.pem\n--server-name\npacs.test\n--client-cert\n/pki/c.pem\n--client-key\n/pki/c.key\n"
+	if string(argv) != want {
+		t.Errorf("argv:\n%s\nwant:\n%s", argv, want)
+	}
+	for name, out := range map[string]string{
+		"other offer":        strings.Replace(good, `"offer":"pq"`, `"offer":"cnsa"`, 1),
+		"other groups":       strings.Replace(good, `SecP256r1MLKEM768:`, ``, 1),
+		"other endpoint":     strings.Replace(good, `"h:2762"`, `"h:104"`, 1),
+		"client cert unsent": strings.Replace(good, `"client_cert_sent":true`, `"client_cert_sent":false`, 1),
+		"master key":         strings.Replace(good, `"stdout":"x"`, `"stdout":"    Master-Key: 00AA"`, 1),
+		"resumption secret":  strings.Replace(good, `"stdout":"x"`, `"stdout":"    Resumption PSK: 00AA"`, 1),
+		"unknown field":      strings.Replace(good, `"argv"`, `"extra":1,"argv"`, 1),
+	} {
+		c, _ := jsonWorker(t, out)
+		if _, _, err := c.PQProbe(context.Background(), target, OfferPQ); err == nil {
+			t.Errorf("%s: accepted", name)
+		}
+	}
+	if _, _, err := c.PQProbe(context.Background(), target, "everything"); err == nil {
+		t.Error("unknown offer accepted")
 	}
 }

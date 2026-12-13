@@ -1,0 +1,9 @@
+b-rc-dicom-tls-audit-libredcm-run.json pass TLSv1.3 X25519MLKEM768 pq-hybrid
+b-rc-dicomweb-audit-run.json pass TLSv1.3 X25519MLKEM768 pq-hybrid
+b-rc-libredcm-conformance-v01-run.json pass no identity probe
+b-rc-libredcm-smoke-run.json pass TLSv1.3 X25519MLKEM768 pq-hybrid
+b-sample-dicom-tls-audit-run.json pass TLSv1.3 X25519MLKEM768 pq-hybrid
+b-xc-audit-dcmtk-aes-run.json fail TLSv1.2 RSA classical
+b-xc-audit-dcmtk-plain-run.json fail problem: the target closed the connection during the handshake
+b-xc-audit-dcmtk-tls-run.json pass TLSv1.3 secp256r1 classical
+b-xc-audit-dcmtk-wrong-host-run.json fail problem: certificate verification failed: 62 hostname mismatch

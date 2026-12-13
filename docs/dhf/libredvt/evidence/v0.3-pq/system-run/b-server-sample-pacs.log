@@ -1,0 +1,12 @@
+time=2026-12-13T04:25:05.122Z level=INFO msg="LibreDCM starting" module=LibreDCM node=12d3ef40a5ea version=ci storage=fs index=sqlite events=log
+time=2026-12-13T04:25:05.122Z level=INFO msg="component starting" module=LibreDCM node=12d3ef40a5ea component=config-reload
+time=2026-12-13T04:25:05.122Z level=INFO msg="admin endpoint listening" module=LibreDCM node=12d3ef40a5ea addr=:8081
+time=2026-12-13T04:25:05.122Z level=INFO msg="component starting" module=LibreDCM node=12d3ef40a5ea component=event-outbox
+time=2026-12-13T04:25:05.122Z level=INFO msg="component starting" module=LibreDCM node=12d3ef40a5ea component=dimse-gateway
+time=2026-12-13T04:25:05.123Z level=INFO msg="DICOM listener started" module=LibreDCM node=12d3ef40a5ea component=dimse addr=[::]:11112 ae_title=LABPACS tls=true
+time=2026-12-13T04:25:31.417Z level=INFO msg="scp accepted connection" module=LibreDCM node=12d3ef40a5ea component=dimse remote=172.26.0.10:42172
+time=2026-12-13T04:25:31.731Z level=INFO msg="scp accepted connection" module=LibreDCM node=12d3ef40a5ea component=dimse remote=172.26.0.10:36035
+time=2026-12-13T04:25:31.928Z level=INFO msg="scp accepted connection" module=LibreDCM node=12d3ef40a5ea component=dimse remote=172.26.0.10:42180
+time=2026-12-13T04:25:32.054Z level=INFO msg="scp accepted connection" module=LibreDCM node=12d3ef40a5ea component=dimse remote=172.26.0.10:42194
+time=2026-12-13T04:25:32.180Z level=INFO msg="scp accepted connection" module=LibreDCM node=12d3ef40a5ea component=dimse remote=172.26.0.10:42196
+time=2026-12-13T04:25:32.310Z level=INFO msg="scp accepted connection" module=LibreDCM node=12d3ef40a5ea component=dimse remote=172.26.0.10:42212

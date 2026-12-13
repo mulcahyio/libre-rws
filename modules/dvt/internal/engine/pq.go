@@ -171,11 +171,15 @@ var (
 	reTempX      = regexp.MustCompile(`^Peer Temp Key: (X25519|X448), ([0-9]+) bits$`)
 	reTempECDH   = regexp.MustCompile(`^Peer Temp Key: ECDH, ([A-Za-z0-9]+), ([0-9]+) bits$`)
 	reTempDH     = regexp.MustCompile(`^Peer Temp Key: DH, ([0-9]+) bits$`)
-	reNew        = regexp.MustCompile(`^New, (TLSv1\.2|TLSv1\.3|\(NONE\)), Cipher is (\S+)$`)
-	reVerify     = regexp.MustCompile(`^Verify return code: ([0-9]+) \((.*)\)$`)
-	reSigType    = regexp.MustCompile(`^Peer signature type: ([A-Za-z0-9_]+)$`)
-	reAlert      = regexp.MustCompile(`:SSL alert number ([0-9]+)$`)
-	reErrno      = regexp.MustCompile(`^connect:errno=([0-9]+)$`)
+	// The `New,` line names the cipher's protocol version (`SSLv3` for
+	// AES128-SHA, `TLSv1.0` for ECDHE-RSA-AES128-SHA even in a TLS 1.2
+	// session); the negotiated version is on the `Protocol:` line.
+	reNew      = regexp.MustCompile(`^New, (SSLv3|TLSv1\.[0-3]|TLSv1|\(NONE\)), Cipher is (\S+)$`)
+	reProtocol = regexp.MustCompile(`^Protocol: (TLSv1\.[0-3]|TLSv1|SSLv3)$`)
+	reVerify   = regexp.MustCompile(`^Verify return code: ([0-9]+) \((.*)\)$`)
+	reSigType  = regexp.MustCompile(`^Peer signature type: ([A-Za-z0-9_]+)$`)
+	reAlert    = regexp.MustCompile(`:SSL alert number ([0-9]+)$`)
+	reErrno    = regexp.MustCompile(`^connect:errno=([0-9]+)$`)
 )
 
 // tempKeys maps a `Peer Temp Key` line to the group name and the bit size
@@ -277,7 +281,16 @@ func ParseSClient(r PQProbeResult) (PQObservation, error) {
 			if err := single(seen, "session", m[1]+" "+m[2]); err != nil {
 				return o, err
 			}
-			o.Version, o.Cipher = m[1], m[2]
+			o.Cipher = m[2]
+		case strings.HasPrefix(line, "Protocol"):
+			m := reProtocol.FindStringSubmatch(line)
+			if m == nil {
+				return o, errFormat("%q", line)
+			}
+			if err := single(seen, "protocol", m[1]); err != nil {
+				return o, err
+			}
+			o.Version = m[1]
 		case strings.HasPrefix(line, "Verify return code:"):
 			m := reVerify.FindStringSubmatch(line)
 			if m == nil {
@@ -319,11 +332,15 @@ func ParseSClient(r PQProbeResult) (PQObservation, error) {
 	}
 	neg, hasNeg := seen["negotiated"]
 	verify, hasVerify := seen["verify"]
+	_, hasSession := seen["session"]
+	noSession := o.Cipher == "(NONE)"
 
 	if *r.Exit == 0 {
 		switch {
-		case !connected || o.Version == "" || o.Version == "(NONE)" || o.Cipher == "(NONE)":
+		case !connected || !hasSession || noSession:
 			return o, errFormat("exit 0 without an established session")
+		case o.Version != "TLSv1.2" && o.Version != "TLSv1.3":
+			return o, errFormat("exit 0 with protocol %q (LibreDVT offers TLS 1.2 and 1.3 only)", o.Version)
 		case !hasVerify || verify != "0 ok":
 			return o, errFormat("exit 0 with verification result %q", verify)
 		case noPeerCert || len(chain) == 0:
@@ -338,6 +355,11 @@ func ParseSClient(r PQProbeResult) (PQObservation, error) {
 			return o, errFormat("TLS 1.3 group line in a %s session", o.Version)
 		case hasNeg:
 			o.Group, o.GroupSource = neg, "Negotiated TLS1.3 group"
+		case tempGroup == "" && o.Version == "TLSv1.2" && !strings.HasPrefix(o.Cipher, "ECDHE-") && !strings.HasPrefix(o.Cipher, "DHE-"):
+			// TLS 1.2 static RSA key transport: no ephemeral key at all
+			// (testdata/sclient/classical-rsa-key-transport-tls12).
+			o.Group, o.GroupClass, o.GroupSource, o.Outcome = "RSA", ClassClassical, "cipher suite (RSA key transport, no ephemeral key)", ProbeCompleted
+			return o, nil
 		case tempGroup != "":
 			o.Group, o.GroupSource = tempGroup, "Peer Temp Key"
 			if strings.HasPrefix(tempGroup, "DH-") {
@@ -367,11 +389,11 @@ func ParseSClient(r PQProbeResult) (PQObservation, error) {
 		// Certificate or host-name verification failed. A group line may
 		// still be printed; it is never used (testdata/sclient/hostname-mismatch).
 		o.Outcome, o.ProblemKind, o.Detail = ProbeProblem, result.ProblemTLS, "certificate verification failed: "+verify
-	case o.Alert == 40 && connected && noPeerCert && (o.Version == "(NONE)") && (!hasNeg || neg == "<NULL>") && tempGroup == "":
+	case o.Alert == 40 && connected && noPeerCert && noSession && (!hasNeg || neg == "<NULL>") && tempGroup == "":
 		o.Outcome, o.Detail = ProbeRefused, "the target refused the offer (TLS alert 40, handshake_failure)"
 	case o.Alert != 0:
 		o.Outcome, o.ProblemKind, o.Detail = ProbeProblem, result.ProblemTLS, fmt.Sprintf("the target sent TLS alert %d", o.Alert)
-	case connected && o.Version == "(NONE)":
+	case connected && noSession:
 		o.Outcome, o.ProblemKind, o.Detail = ProbeProblem, result.ProblemConnectionClosed, "the target closed the connection during the handshake"
 	default:
 		return o, errFormat("exit status %d with no recognised failure", *r.Exit)

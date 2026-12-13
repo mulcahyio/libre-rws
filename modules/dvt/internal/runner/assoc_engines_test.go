@@ -53,6 +53,27 @@ func runReal(t *testing.T, src string, tg *store.Target, scp engine.SCP) *result
 
 func msgs(r *result.Run) string { return strings.Join(r.Steps[0].Messages, " | ") }
 
+// stepConns returns the connections the peer saw for the plan's steps: the
+// last connection of a run against a TLS target is the Endpoint identity
+// probe (v0.3, DVT-SRS-170), which is checked here to have sent nothing
+// after the handshake and is then left out, so the v0.2 checks below stay
+// as they were.
+func stepConns(t *testing.T, r *result.Run, p *fakepeer.Peer) []fakepeer.Conn {
+	t.Helper()
+	c := p.Conns()
+	if r.IdentityProbe == nil || strings.HasPrefix(r.IdentityProbe.NotDetermined, "engine:") {
+		return c
+	}
+	if len(c) == 0 {
+		t.Fatalf("identity probe recorded (%+v) but the peer saw no connection", r.IdentityProbe)
+	}
+	last := c[len(c)-1]
+	if last.RQ != nil || len(last.PDUs) > 0 || last.PData != 0 {
+		t.Fatalf("the identity probe sent data after the handshake: %+v", last)
+	}
+	return c[:len(c)-1]
+}
+
 // goodScript meets every expectation of assocPlan.
 func goodScript() fakepeer.Script {
 	return fakepeer.Script{
@@ -355,7 +376,7 @@ func TestRealMutualTLS(t *testing.T) {
 	p := startPeer(t, cfg, fakepeer.Script{})
 	pair := &store.TLS{CAFile: k.Root.File, ClientCertFile: k.client.CertFile, ClientKeyFile: k.client.KeyFile}
 	r := runReal(t, echoAssocPlan, peerTarget(p, pair), engine.SCP{})
-	if r.Verdict != result.Pass || len(p.Conns()) != 1 || !p.Conns()[0].ClientCert {
+	if c := stepConns(t, r, p); r.Verdict != result.Pass || len(c) != 1 || !c[0].ClientCert {
 		t.Fatalf("configured pair: %s %s %+v", r.Verdict, msgs(r), p.Conns())
 	}
 	if r := runReal(t, echoAssocPlan, peerTarget(p, &store.TLS{CAFile: k.Root.File}), engine.SCP{}); r.Verdict != result.Fail {
@@ -390,8 +411,8 @@ func TestRealV01EchoOverTLS(t *testing.T) {
 	if r.Verdict != result.Pass || !strings.Contains(msgs(r), "TLS: TLSv1.3") || !strings.Contains(msgs(r), "C-ECHO status 0x0000") {
 		t.Fatalf("echo over TLS: %s %s", r.Verdict, msgs(r))
 	}
-	if c := p.Conns(); len(c) != 1 || c[0].PData == 0 {
-		t.Fatalf("peer saw %+v", c)
+	if c := stepConns(t, r, p); len(c) != 1 || c[0].PData == 0 {
+		t.Fatalf("peer saw %+v", p.Conns())
 	}
 	p2 := startPeer(t, srv(k.wrongHost, tls.VersionTLS12, 0), fakepeer.Script{})
 	r = runReal(t, src, peerTarget(p2, &store.TLS{CAFile: k.Root.File}), engine.SCP{})
@@ -448,7 +469,7 @@ func TestRealTLSReject(t *testing.T) {
 			t.Errorf("%s: %s %+v %s", name, r.Verdict, ev.Assertions, msgs(r))
 		}
 		// DVT-SRS-106: no client certificate, no P-DATA, no release, ever.
-		for _, cn := range p.Conns() {
+		for _, cn := range stepConns(t, r, p) {
 			if cn.ClientCert || cn.PData != 0 || strings.ContainsRune(string(cn.PDUs), rune(fakepeer.PDUReleaseRQ)) {
 				t.Errorf("%s: the probe sent more than allowed: %+v", name, cn)
 			}

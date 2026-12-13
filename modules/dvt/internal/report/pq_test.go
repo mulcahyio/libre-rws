@@ -73,6 +73,20 @@ func TestReportsShowProbes(t *testing.T) {
 			}
 		}
 	}
+	// The statement stands with the probe table and with the identity
+	// probe, not only somewhere in the page; refused probes show the alert
+	// in the exchange line of every format.
+	for _, id := range []string{"evidence-pq", "endpoint-identity"} {
+		if sec := card(t, h, id); !strings.Contains(sec, "Key-exchange results come from probe handshakes") {
+			t.Errorf("HTML section %s lacks the probe statement", id)
+		}
+	}
+	if sec := card(t, h, "evidence-pq"); !strings.Contains(sec, "Probe handshakes") || !strings.Contains(sec, "offer cnsa: refused (TLS alert 40)") {
+		t.Error("HTML probe section lacks the probe table or the refused probe's alert")
+	}
+	if !strings.Contains(j, "offer cnsa: refused (TLS alert 40)") {
+		t.Error("JUnit exchange line lacks the refused probe's alert")
+	}
 	if !strings.Contains(h, "2026-12-12 23:00:01 UTC") || !strings.Contains(h, "2026-12-12 23:00:04 UTC") {
 		t.Error("HTML lacks the probe start times")
 	}
@@ -142,4 +156,18 @@ func TestNoQuantumSafeWording(t *testing.T) {
 			t.Errorf("pattern misses %q", s)
 		}
 	}
+}
+
+// card returns the HTML of the card with the given id, up to the next card.
+func card(t *testing.T, h, id string) string {
+	t.Helper()
+	i := strings.Index(h, `id="`+id+`"`)
+	if i < 0 {
+		t.Fatalf("no card %s", id)
+	}
+	rest := h[i:]
+	if j := strings.Index(rest[1:], `<div class="card`); j >= 0 {
+		rest = rest[:j+1]
+	}
+	return rest
 }
