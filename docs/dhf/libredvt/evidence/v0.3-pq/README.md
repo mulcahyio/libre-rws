@@ -105,6 +105,11 @@ no data after the handshake.
 - `TestPQProbe*` engine tests use the image's own `openssl` 3.5.10 for the
   `s_server` peers; the classical OpenSSL 3.0 peer and the bundled audit
   plan come with card L4f.
-- The tested images and this evidence were made from the uncommitted work
-  tree; `07-image-equivalence.log` compares the tested image with a
-  rebuild from the commit.
+- The tested images and this evidence were made from a snapshot of the
+  uncommitted work tree. Before committing, every non-doc file of the
+  snapshot was compared with the work tree (`cmp`, no differences). The
+  image-equivalence check against a rebuild from the commit
+  (`07-image-equivalence.log`, as in card L4b) is **still open**: the
+  rebuild exists (`libre/dvt:0.3.0-dev-pq-verify`), but the hash
+  comparison command waited for an approval that did not come in time,
+  so it did not run. It runs before the push.
