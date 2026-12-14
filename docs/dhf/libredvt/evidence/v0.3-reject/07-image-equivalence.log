@@ -1,0 +1,18 @@
+# Image equivalence, 2026-12-13 23:05 EST
+# Repetition (02) and comparison (04) used libre/dvt:0.3.0-dev-rj, built from a snapshot of the work tree taken before the test-only changes (fake peer WrongPDU, message checks); engine tests (01) and mutation (03) used a later snapshot whose non-doc files equal commit a28400a (cmp before committing).
+# libre/dvt:0.3.0-dev-rj-verify rebuilt from git archive of a28400a. Content compared:
+== libre/dvt:0.3.0-dev-rj sha256:d0dbeefa8ba0e9a76d5f5c27316a6c5af25e92824cac0755c03e81b5df37a2c2
+0c44d466c30128086264ce857b221bfb372e7fbad1138e4e64d3d7605e2cab5c  /usr/local/bin/libredvt
+678269445065a2956c0fe027919241dfb9ffccad5cc018001ba92cd49944e5b1  /opt/libredvt/worker/libredvt_worker.py
+2c069f5407b3b6dbfaa7dcef6c86715d879f672c3e510b48ecf483902957a13f  plans
+e4165f80ffb929cdb314271c43a4daa1f9183c694b1e8a752987a065624f3084  pip-freeze
+1370a11a210217634b52297652c0ad87d1aed3fbb7538949ba12542f937fc38a  dpkg-package-set
+080c83671ce35b469451f035d8fc62f0206ad33ebc26d4ae93b93cedc69f7c3c  standard-json
+== libre/dvt:0.3.0-dev-rj-verify sha256:fb15c69d4e6fb890fa66e7b99fdc0a12ac996196a4eec7dbcd640ce05e7b9a30
+0c44d466c30128086264ce857b221bfb372e7fbad1138e4e64d3d7605e2cab5c  /usr/local/bin/libredvt
+678269445065a2956c0fe027919241dfb9ffccad5cc018001ba92cd49944e5b1  /opt/libredvt/worker/libredvt_worker.py
+2c069f5407b3b6dbfaa7dcef6c86715d879f672c3e510b48ecf483902957a13f  plans
+e4165f80ffb929cdb314271c43a4daa1f9183c694b1e8a752987a065624f3084  pip-freeze
+1370a11a210217634b52297652c0ad87d1aed3fbb7538949ba12542f937fc38a  dpkg-package-set
+080c83671ce35b469451f035d8fc62f0206ad33ebc26d4ae93b93cedc69f7c3c  standard-json
+Result: all six content hashes identical.
