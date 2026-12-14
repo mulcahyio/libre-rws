@@ -1,0 +1,18 @@
+# Image equivalence, 2026-12-14 11:14 EST
+# Engine tests (01), comparison (04) and interop (05) used libre/dvt:0.3.0-dev-tls, built from a snapshot of the work tree whose non-doc files equal commit 6839138 (cmp before committing).
+# libre/dvt:0.3.0-dev-tls-verify rebuilt from git archive of 6839138. Content compared:
+== libre/dvt:0.3.0-dev-tls sha256:571d504b4165039f5c0247527bf6a5ec3548ba157995dffc2ac16b3c401f2407
+74f03d4935df9a12bb95f765c3ed9e3949811bdfbf458618ac8981a864b7f254  /usr/local/bin/libredvt
+393bfe2aa5b9aa83f31fbf67cfe0c21099c9b282ef30f971c3f93142cc862277  /opt/libredvt/worker/libredvt_worker.py
+2c069f5407b3b6dbfaa7dcef6c86715d879f672c3e510b48ecf483902957a13f  plans
+e4165f80ffb929cdb314271c43a4daa1f9183c694b1e8a752987a065624f3084  pip-freeze
+1370a11a210217634b52297652c0ad87d1aed3fbb7538949ba12542f937fc38a  dpkg-package-set
+080c83671ce35b469451f035d8fc62f0206ad33ebc26d4ae93b93cedc69f7c3c  standard-json
+== libre/dvt:0.3.0-dev-tls-verify sha256:10f62652892fe0fe6ad86205fbe628ac3e8092f3a9119b6a9315a5d1954104b4
+74f03d4935df9a12bb95f765c3ed9e3949811bdfbf458618ac8981a864b7f254  /usr/local/bin/libredvt
+393bfe2aa5b9aa83f31fbf67cfe0c21099c9b282ef30f971c3f93142cc862277  /opt/libredvt/worker/libredvt_worker.py
+2c069f5407b3b6dbfaa7dcef6c86715d879f672c3e510b48ecf483902957a13f  plans
+e4165f80ffb929cdb314271c43a4daa1f9183c694b1e8a752987a065624f3084  pip-freeze
+1370a11a210217634b52297652c0ad87d1aed3fbb7538949ba12542f937fc38a  dpkg-package-set
+080c83671ce35b469451f035d8fc62f0206ad33ebc26d4ae93b93cedc69f7c3c  standard-json
+Result: all six content hashes identical.
