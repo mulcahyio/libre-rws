@@ -107,9 +107,8 @@ no data after the handshake.
   plan come with card L4f.
 - The tested images and this evidence were made from a snapshot of the
   uncommitted work tree. Before committing, every non-doc file of the
-  snapshot was compared with the work tree (`cmp`, no differences). The
-  image-equivalence check against a rebuild from the commit
-  (`07-image-equivalence.log`, as in card L4b) is **still open**: the
-  rebuild exists (`libre/dvt:0.3.0-dev-pq-verify`), but the hash
-  comparison command waited for an approval that did not come in time,
-  so it did not run. It runs before the push.
+  snapshot was compared with the work tree (`cmp`, no differences);
+  `07-image-equivalence.log` compares the tested image with a rebuild from
+  commit 547f074: all six content hashes identical. (A first attempt at
+  this check timed out waiting for approval and did not run; it ran on
+  Patrick's go-ahead.)
