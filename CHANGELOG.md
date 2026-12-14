@@ -776,7 +776,7 @@ LibreDCM's behaviour unless stated.
 
 ### Fixed
 - **LibreDCM: after rejecting an association, wait for the requestor to
-  close the connection (ANOM-015).** LibreDCM closed the connection
+  close the connection (issue #62, ANOM-015).** LibreDCM closed the connection
   straight after the A-ASSOCIATE-RJ; PS3.8 has the acceptor wait for the
   requestor's close under the ARTIM timer. LibreDCM now waits up to 10 s,
   then closes (gonetdicom fork change 3). Rejection reasons are unchanged.

@@ -17,7 +17,7 @@ Changes carried in this fork (each should be offered upstream as a PR):
    called AE and peer address. (Was planned item 4.)
 
 3. ARTIM after an A-ASSOCIATE-RJ (`ServerConfig.ARTIMTimeout`, default
-   `DefaultARTIMTimeout` = 10 s; ANOM-015, found investigating issue #59,
+   `DefaultARTIMTimeout` = 10 s; issue #62, ANOM-015, found investigating #59,
    2026-12-13). Upstream closes the
    connection straight after sending the RJ. PS3.8 state Sta13 (action
    AE-8) has the acceptor start the ARTIM timer and wait for the requestor
