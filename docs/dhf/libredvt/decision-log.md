@@ -16,6 +16,8 @@
 | 1.1 | 2026-12-11 | Entries 28–29 added: LibreDVT 0.3 scope (PQC readiness) and 0.4 deferrals; evaluation cards 13–16 re-homed into the 0.3 work (issue #48) | Hermes (Claude), on Patrick Mulcahy's decision of 2026-12-11 |
 | 1.2 | 2026-12-11 | Entry 30 added: revocation default `check` (decides evaluation card `t_05481380`, item 16) | Hermes (Claude), on Patrick Mulcahy's decision of 2026-12-11 |
 | 1.3 | 2026-12-11 | Dates corrected: versions 1.1–1.2 and entries 28–30 had been written as 2026-12-07; the decisions were made and recorded on 2026-12-11 (commit and issue timestamps). No decision changed | Hermes (Claude) |
+| 1.4 | 2026-12-14 | Catch-up row: entries 31 (issue #59 reject engine, PR #64), 32 (L4d per-target TLS settings, PR #66) and 33–38 (L4e revocation, PR #68) were added in those PRs without a version row | Hermes (Claude) |
+| 1.5 | 2026-12-14 | Entries 39–41 added: release-signing keys stay outside LibreDVT; certificate management and a lab-only test-PKI generator in 0.4 (issue #69) | Hermes (Claude), on Patrick Mulcahy's decision of 2026-12-14 |
 
 ## Rules
 
@@ -198,3 +200,17 @@ yes."
 |---|---|---|---|
 | 37 | How sources combine: a CRL or OCSP response counts only when signed by the certificate's issuer (OCSP: or by an issuer-signed responder with the OCSP-signing EKU; `x/crypto/ocsp` does not check the EKU, LibreDVT does), for that serial, and current (`thisUpdate` at most 5 minutes ahead, `nextUpdate` present and not passed). A revocation listed in any valid source wins, even in an expired CRL (a revocation is permanent). Otherwise a certificate is good if any source says so validly. Self-signed certificates the server sends along are not checked. The issuer of an intermediate is looked up in the target's CA file or the image trust store. Lookups use the plan's `limits.max_response_bytes` (DVT-SRS-154). A CRL file that cannot be read counts as a source that could not tell, never as absent. When the leaf was checked but an intermediate had no source, reports say "partly checked" | Final | DVT-SRS-180, -181, -182; `engine/revocation.go`, `runner/revocation.go` |
 | 38 | Under `require`, every checked certificate needs a source: an intermediate with no CRL file covering it and no lookups fails the run's steps, even when the leaf was checked. This follows DVT-SRS-180 ("leaf and intermediate certificates") literally. Confirmed by Patrick 2026-12-14 | Final | DVT-SRS-180; `TestRealRevocation` case "good, lookups" |
+
+## Decision of 2026-12-14 (keys and certificate management)
+
+Source: Patrick Mulcahy in the Hermes desktop chat, 2026-12-14, answering
+three questions Hermes put after he asked whether LibreDVT should create
+self-signed keys and import keys. His answer, verbatim: "Decisions 1.
+release-signing keys stay outside LibreDVT 2. Add "Certificate Management"
+to the 0.4 plan 3. Lab-only test-PKI generator to be included in 0.4".
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 39 | Release-signing keys (hybrid `ssh-mldsa44-ed25519` and RSA-3072, PQC plan LS-Q-06) stay outside LibreDVT: made and held by Patrick (card L7a), never generated, stored or used by LibreDVT, so the tool never vouches for its own releases | Final | PQC cards L7a/L7b; issue #69 (out of scope) |
+| 40 | LibreDVT 0.4 adds certificate management for its own TLS identities and trust material: key pair + CSR generation (key never leaves LibreDVT; P-384 default, RSA-3072 for older devices), import of CA certificates, CRLs and signed certificates, and guarded private-key import (HTTPS or loopback only, stored owner-only, never shown again, logged; file references stay). Private-key import changes DVT-SRS-141 and needs a written risk assessment | Final (scope); design in 0.4 | issue #69; future `v0.4-plan.md` |
+| 41 | LibreDVT 0.4 includes a lab-only test-PKI generator (test CA and leaf certificates), clearly marked TEST, low priority | Final (scope) | issue #69 |

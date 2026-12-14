@@ -14,6 +14,10 @@ QMS and retrospective design-file work for LibreDCM (Kanban board
 LibreDCM's behaviour unless stated.
 
 ### Added
+- **LibreDVT: 0.4 scope adds certificate management (issue #69,
+  decisions 39–41).** Key + CSR generation, certificate/CA/CRL import,
+  guarded private-key import and a lab-only test-PKI generator are planned
+  for 0.4. Release-signing keys stay outside LibreDVT. Documents only.
 - **LibreDVT: certificate revocation checking (issue #67, PQC card L4e,
   decisions 30, 33–36).** A target's `tls` block can set
   `revocation: off | check | require` (default `check`), `crl_files` and
