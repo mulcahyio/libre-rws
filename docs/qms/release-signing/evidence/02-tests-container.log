@@ -1,0 +1,21 @@
+# libre/sigtest (sha256:58290c60ea68ab1ac7efaa04d1fb57eabff7d60cfecb46f717e879a2eb6339b5, deploy/docker/Dockerfile.sigtest), 2026-12-14 17:30 EST
+OpenSSH_10.6p2, OpenSSL 4.1.1 1 Dec 2026
+test_sign_refuses_unlisted_key (scripts.qms.test_release_signing.ReleaseSigning.test_sign_refuses_unlisted_key) ... ok
+test_sums_good (scripts.qms.test_release_signing.ReleaseSigning.test_sums_good) ... ok
+test_sums_old_openssh_uses_rsa (scripts.qms.test_release_signing.ReleaseSigning.test_sums_old_openssh_uses_rsa) ... ok
+test_sums_one_key_cannot_stand_in_for_both (scripts.qms.test_release_signing.ReleaseSigning.test_sums_one_key_cannot_stand_in_for_both) ... ok
+test_sums_one_signature_missing (scripts.qms.test_release_signing.ReleaseSigning.test_sums_one_signature_missing) ... ok
+test_sums_outside_validity (scripts.qms.test_release_signing.ReleaseSigning.test_sums_outside_validity) ... ok
+test_sums_tampered (scripts.qms.test_release_signing.ReleaseSigning.test_sums_tampered) ... ok
+test_sums_unlisted_key (scripts.qms.test_release_signing.ReleaseSigning.test_sums_unlisted_key) ... ok
+test_sums_wrong_namespace (scripts.qms.test_release_signing.ReleaseSigning.test_sums_wrong_namespace) ... ok
+test_tag_good_and_renamed (scripts.qms.test_release_signing.ReleaseSigning.test_tag_good_and_renamed) ... ok
+test_tag_old_openssh_cannot_check (scripts.qms.test_release_signing.ReleaseSigning.test_tag_old_openssh_cannot_check) ... ok
+test_tag_signed_with_rsa_key_refused (scripts.qms.test_release_signing.ReleaseSigning.test_tag_signed_with_rsa_key_refused) ... ok
+test_tag_unsigned_or_unlisted (scripts.qms.test_release_signing.ReleaseSigning.test_tag_unsigned_or_unlisted) ... ok
+test_allowed_signers_matches_published_keys (scripts.qms.test_release_signing.RepositoryKeys.test_allowed_signers_matches_published_keys) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.336s
+
+OK

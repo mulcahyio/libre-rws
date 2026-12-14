@@ -1,0 +1,11 @@
+# Test environment for release signing (issue #71): OpenSSH 10.6, which has
+# the hybrid ssh-mldsa44-ed25519 key type that Ubuntu 24.04 (9.6, the CI
+# runner) and Debian 13 (10.0) lack. Reproducible: the base image is pinned
+# by digest and packages come from the Arch Linux Archive snapshot of
+# 2026-12-14, never from a live mirror. Test-only; nothing here ships.
+FROM archlinux@sha256:41533ff3bb032b592d715e3b9cb77853bb2135778af096eb618cec6e80eac08c
+RUN echo 'Server=https://archive.archlinux.org/repos/2026/12/14/$repo/os/$arch' > /etc/pacman.d/mirrorlist \
+ && pacman -Sy --noconfirm openssh git python \
+ && pacman -Scc --noconfirm \
+ && ssh -V && ssh -Q key | grep -qx ssh-mldsa44-ed25519
+WORKDIR /repo

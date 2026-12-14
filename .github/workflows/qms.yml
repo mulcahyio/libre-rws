@@ -64,6 +64,15 @@ jobs:
         run: python3 scripts/qms/dcs.py
       - name: QMS script validation tests (QMS-SOP-011)
         run: python3 -m unittest scripts/qms/test_qms_tools.py
+      - name: Release-signing tests in OpenSSH 10.6 (hybrid ML-DSA-44+Ed25519 key type; issue #71)
+        # The runner's OpenSSH (9.6) lacks the hybrid key type, so the tests
+        # run in a pinned container that has it; a skipped test fails here.
+        shell: bash
+        run: |
+          docker build -q -f deploy/docker/Dockerfile.sigtest -t libre/sigtest . >/dev/null
+          docker run --rm -v "$PWD":/repo:ro libre/sigtest python3 -m unittest -v scripts/qms/test_release_signing.py 2>&1 | tee release-signing-tests.txt
+          test "${PIPESTATUS[0]}" -eq 0
+          if grep -q "skipped" release-signing-tests.txt; then echo "release-signing tests were skipped"; exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -71,6 +80,7 @@ jobs:
           path: |
             sbom.cdx.json
             gosec-*.txt
+            release-signing-tests.txt
 
   image-scan:
     # Container image scan (Trivy) for OS packages of the runtime image

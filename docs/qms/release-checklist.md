@@ -22,7 +22,11 @@ and tick each item. A release without a complete record is not a release.
 - [ ] Design review held with at least one reviewer independent of the work; minutes recorded
 - [ ] Release notes, CHANGELOG, INSTALL, DICOM Conformance Statement and security notes updated
 - [ ] Labeling: version and (after clearance) UDI shown by `-version` and the admin `/version` endpoint
-- [ ] Signed tag pushed; GitHub release with SBOM, checksums and release record attached
+- [ ] `SHA256SUMS` lists every release asset, including the source archive (`git archive` of the tag)
+- [ ] Tag signed with `scripts/qms/release-sign.sh tag` (hybrid ML-DSA-44+Ed25519 key) and `SHA256SUMS` signed with `scripts/qms/release-sign.sh sums` (hybrid and RSA-3072), by the key holder only ([release signing](release-signing/README.md))
+- [ ] Both checked with `scripts/qms/release-verify-signatures.sh` (`tag` and `sums`), output saved in the release record
+- [ ] Signed tag pushed; GitHub release with SBOM, `SHA256SUMS`, both `.sig` files and release record attached
+- [ ] Downloaded assets checked again: `release-verify-signatures.sh sums` and `sha256sum -c SHA256SUMS`
 - [ ] Release record approved (signature) by QA
 
 ## After release
