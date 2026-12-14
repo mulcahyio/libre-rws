@@ -133,6 +133,12 @@ type ServerConfig struct {
 	// nothing: without a bound, opening connections and staying silent is enough
 	// to exhaust the server.
 	HandshakeTimeout time.Duration
+	// ARTIMTimeout is how long the SCP waits, after sending an
+	// A-ASSOCIATE-RJ, for the requestor to close the connection before
+	// closing it itself (PS3.8 state Sta13, action AE-8 and the ARTIM timer).
+	// 0 uses DefaultARTIMTimeout, negative closes at once (the old
+	// behaviour). RWS fork change 3.
+	ARTIMTimeout time.Duration
 	// IdleTimeout bounds each PDU read and write on an established association.
 	// 0 (the default) means no limit.
 	//
@@ -179,6 +185,9 @@ func (c ServerConfig) withDefaults() ServerConfig {
 	}
 	if c.IdleTimeout < 0 {
 		c.IdleTimeout = 0
+	}
+	if c.ARTIMTimeout == 0 {
+		c.ARTIMTimeout = DefaultARTIMTimeout
 	}
 	return c
 }
@@ -269,11 +278,13 @@ func handleAssociation(ctx context.Context, conn net.Conn, cfg ServerConfig) err
 	if rq.UserInformation.UserIdentityRQ != nil && cfg.OnUserIdentity != nil {
 		ok, resp := cfg.OnUserIdentity(*rq.UserInformation.UserIdentityRQ)
 		if !ok {
-			_ = writePDUConn(ctx, conn, &pdu.AAssociateRJ{
+			if writePDUConn(ctx, conn, &pdu.AAssociateRJ{
 				Result:           pdu.RejectResultTransient,
 				Source:           pdu.RejectSourceServiceProviderACSE,
 				ReasonDiagnostic: pdu.RejectReasonNoReasonGiven, // pynetdicom
-			})
+			}) == nil {
+				awaitPeerClose(conn, cfg.ARTIMTimeout)
+			}
 			return fmt.Errorf("%w: user identity verification failed", ErrRejected)
 		}
 		req := rq.UserInformation.UserIdentityRQ

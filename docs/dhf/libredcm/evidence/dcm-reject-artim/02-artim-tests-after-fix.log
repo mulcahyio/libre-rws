@@ -1,0 +1,31 @@
+=== RUN   TestSCPWaitsForPeerCloseAfterReject
+=== PAUSE TestSCPWaitsForPeerCloseAfterReject
+=== RUN   TestSCPRejectEndsWhenPeerCloses
+=== PAUSE TestSCPRejectEndsWhenPeerCloses
+=== RUN   TestSCPNegativeARTIMClosesAtOnce
+=== PAUSE TestSCPNegativeARTIMClosesAtOnce
+=== RUN   TestSCPRejectDiscardsLateDataWithinARTIM
+=== PAUSE TestSCPRejectDiscardsLateDataWithinARTIM
+=== RUN   TestSCPOverloadRejectWaitsForPeerClose
+=== PAUSE TestSCPOverloadRejectWaitsForPeerClose
+=== CONT  TestSCPWaitsForPeerCloseAfterReject
+=== CONT  TestSCPOverloadRejectWaitsForPeerClose
+=== RUN   TestSCPWaitsForPeerCloseAfterReject/wrong_called_AE_title
+=== CONT  TestSCPNegativeARTIMClosesAtOnce
+=== CONT  TestSCPRejectEndsWhenPeerCloses
+=== CONT  TestSCPRejectDiscardsLateDataWithinARTIM
+=== PAUSE TestSCPWaitsForPeerCloseAfterReject/wrong_called_AE_title
+=== RUN   TestSCPWaitsForPeerCloseAfterReject/unsupported_protocol_version
+=== PAUSE TestSCPWaitsForPeerCloseAfterReject/unsupported_protocol_version
+=== CONT  TestSCPWaitsForPeerCloseAfterReject/unsupported_protocol_version
+=== CONT  TestSCPWaitsForPeerCloseAfterReject/wrong_called_AE_title
+--- PASS: TestSCPNegativeARTIMClosesAtOnce (0.00s)
+--- PASS: TestSCPRejectEndsWhenPeerCloses (0.20s)
+--- PASS: TestSCPRejectDiscardsLateDataWithinARTIM (0.65s)
+--- PASS: TestSCPOverloadRejectWaitsForPeerClose (1.50s)
+--- PASS: TestSCPWaitsForPeerCloseAfterReject (0.00s)
+    --- PASS: TestSCPWaitsForPeerCloseAfterReject/wrong_called_AE_title (1.50s)
+    --- PASS: TestSCPWaitsForPeerCloseAfterReject/unsupported_protocol_version (1.50s)
+PASS
+ok  	github.com/godicom-dev/gonetdicom/ae	2.521s
+exit=0

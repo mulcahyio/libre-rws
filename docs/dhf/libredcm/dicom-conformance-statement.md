@@ -1148,6 +1148,7 @@ Sections 5.2.7.7 to 5.2.7.9.
 | Calling AE not on the allow-list | A-ASSOCIATE-RJ: rejected-permanent, service-user, calling-AE-title-not-recognized; audit record `SecurityAlert.association-rejected` (evidence 13, 80) |
 | Unrecognized Called AE Title | A-ASSOCIATE-RJ: rejected-permanent, service-user, called-AE-title-not-recognized; warning log line (evidence 11; deviation 6) |
 | `max_associations` reached | A-ASSOCIATE-RJ: rejected-transient, service-provider (presentation), local-limit-exceeded |
+| After any A-ASSOCIATE-RJ above | LibreDCM waits for the requestor to close the connection, at most 10 s (ARTIM, PS3.8 Sta13), then closes it; anything the requestor still sends is discarded (ANOM-015, issue #62) |
 | A-ASSOCIATE-RQ not completed within `handshake_timeout` | Connection closed |
 | No PDU read or written for `idle_timeout` | Connection closed |
 | Failure while processing a DIMSE message (malformed command or identifier, C-GET store without a context) | Connection closed (deviation 1) |

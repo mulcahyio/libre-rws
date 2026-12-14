@@ -1,0 +1,12 @@
+== libre/dcm:ci sha256:2f7e4973be0bb8c3f96a21bb4055390b339ef188944db196bb8019f60fcd3903
+wrong called AE, try 1: exit 1, 0.35s (incl. container start): F: Association Rejected:
+wrong called AE, try 2: exit 1, 0.35s (incl. container start): F: Association Rejected:
+wrong called AE, try 3: exit 1, 0.33s (incl. container start): F: Association Rejected:
+correct called AE: exit 0 
+LibreDCM log lines "scp rejected association": 3
+== libre/dcm:artim sha256:0fff117a2191eeb52e17b991303b11d570c4d2ece5ca13bb5d2689c6a0eecddb
+wrong called AE, try 1: exit 1, 0.35s (incl. container start): F: Association Rejected:
+wrong called AE, try 2: exit 1, 0.32s (incl. container start): F: Association Rejected:
+wrong called AE, try 3: exit 1, 0.32s (incl. container start): F: Association Rejected:
+correct called AE: exit 0 
+LibreDCM log lines "scp rejected association": 3
