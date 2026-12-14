@@ -78,6 +78,7 @@ JSON field names are fixed here; Go types in `internal/result` follow them.
 | `association` | `AssociationInfo` | for `A-ASSOCIATE` |
 | `http` | `HTTPInfo` | for HTTP requests |
 | `dimse_status` | string | final status, `0x0000` style, for DIMSE operations |
+| `probe` | `ProbeInfo` | v0.3: for `TLS-PROBE` exchanges of a `tls_pq` step |
 
 `TLSInfo`: `version`, `cipher`, `verified` (bool), `verify_error`,
 `peer` = {`subject`, `issuer`, `san_dns` (list), `san_ip` (list),
@@ -91,6 +92,24 @@ material, ever (DVT-SRS-107).
 `abstract_syntax`, `proposed_transfer_syntaxes`, `result` (`accepted`,
 `rejected`, `missing`), `accepted_transfer_syntax`, `reason`, `roles` =
 {`scu`, `scp`}}, `released` (bool) (DVT-SRS-090…-096).
+
+`ProbeInfo` (v0.3, DVT-SRS-165, -167): `offer` (`default`, `classical`,
+`pq`, `cnsa`), `groups` (exactly what was offered), `outcome`
+(`completed`, `refused` = TLS alert 40, `problem`), `detail`, `version`,
+`cipher`, `group` (exact OpenSSL name), `group_class` (`pq-hybrid`, `pq`,
+`classical`), `group_source` (the `s_client` line it was read from),
+`alert`, `signature_type` and `signature_type_status`, `certificates` =
+list of {`subject`, `key`, `signature`, `status` (`ok`, `flagged`,
+`unrecognised`), `reasons`, `cnsa`, `sha256`}, `client_cert_sent`. A probe
+that did not complete has no group. The raw `s_client` output of each
+probe is kept in the step's `details` (session secrets removed by the
+worker; Go discards any output that still holds one).
+
+A run against a TLS target also carries `identity_probe` = {`endpoint`,
+`started`, `probe` (`ProbeInfo` of one `default` probe) or
+`not_determined` (the reason)}: information for *Endpoint identity*,
+never an input to a verdict (DVT-SRS-170). Both additions are optional
+fields; the schema stays `libredvt.evidence/1`.
 
 `HTTPInfo`: `method`, `url`, `request_headers` (map of lists; the value of
 `Authorization` is `[REDACTED]`), `status`, `response_headers`, `body` =

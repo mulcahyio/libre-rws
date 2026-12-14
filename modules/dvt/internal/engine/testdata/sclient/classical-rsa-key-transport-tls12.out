@@ -1,0 +1,46 @@
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:CN=peer.test
+   i:CN=peer.test
+   a:PKEY: RSA, 2048 (bit); sigalg: sha256WithRSAEncryption
+   v:NotBefore: Dec 13 03:28:00 2026 GMT; NotAfter: Dec 15 03:28:00 2026 GMT
+-----BEGIN CERTIFICATE-----
+MIIDHzCCAgegAwIBAgIUPWbM0OnTMEPpO9/ZmIg2o5bLVYIwDQYJKoZIhvcNAQEL
+BQAwFDESMBAGA1UEAwwJcGVlci50ZXN0MB4XDTI2MTIxMzAzMjgwMFoXDTI2MTIx
+NTAzMjgwMFowFDESMBAGA1UEAwwJcGVlci50ZXN0MIIBIjANBgkqhkiG9w0BAQEF
+AAOCAQ8AMIIBCgKCAQEAw9tiXZQ/0dQlG54UTCSo2wLQl6wW+dsGaUp8Y7CRk/of
+HuP+bQCvvjedxTCtAHeW0LkTilNI9CA9fH9Uh2tSVkHpKiKUFRp6kbnlN7IkxRXc
+ts8LFlPKYdsa3D2vBUlJfzkdRlr9QCgYdNUSFqLZd/5HkSp2i+OW+RwUypz6R61A
+N8pjETNtvqCIdyNAJz18Xc93dZax3SvwQdJpr4GXRK3ekdBF7m87UK4NjG3xXDLM
+46f7aa7Ms5x+i/1Z/KkBvcc9xZu5TgcDJOtrYbswDC93mYsWZ+DCAsThd+SJ3f3A
+xigmfGf/EzExpQYMlAwDQj9KJu4Ko4g/VmtzmutOvQIDAQABo2kwZzAdBgNVHQ4E
+FgQUfGK//nJTe7EbBdI9IylB85oGlXowHwYDVR0jBBgwFoAUfGK//nJTe7EbBdI9
+IylB85oGlXowDwYDVR0TAQH/BAUwAwEB/zAUBgNVHREEDTALgglwZWVyLnRlc3Qw
+DQYJKoZIhvcNAQELBQADggEBAI+AzRo+a/Eq01kkmZxBqRQv29LZ591GAmT5xd3W
+fvMGHMG/RtP/nNvnAchuwLPK5lvO5B4ZTE6VrpuRhNdXCEKfx2VY0ygIRVdsd2oh
+a5CJOf2clSre1MyQUd0ZyiQmhuV0WuZCKNM11crlxyckWQYfvCSChcAXt+Bhx9Bx
+qhTQicKzKfdfdMLIG698fnoTM0hMSrQ1nCRrXWZ7Ai+i4TcFk6IgRoA3dThN8Dzh
+2VCxBjO+KrzC63zfX6+Svx8knpCLhIPSwDaWmzzC47uzKdH87B78uEt1V8A+jZnq
+VJi9D2q91xRCm80tz2QaACSuFSElXdsxd1gfEkhZFqQbexQ=
+-----END CERTIFICATE-----
+---
+Server certificate
+subject=CN=peer.test
+issuer=CN=peer.test
+---
+No client certificate CA names sent
+---
+SSL handshake has read 1000 bytes and written 1893 bytes
+Verification: OK
+Verified peername: peer.test
+---
+New, SSLv3, Cipher is AES128-SHA
+Protocol: TLSv1.2
+Server public key is 2048 bit
+Secure Renegotiation IS supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+Verify return code: 0 (ok)
+---

@@ -1,0 +1,39 @@
+# Recorded `openssl s_client` output (DVT-SRS-166)
+
+Real output of `openssl s_client` (OpenSSL 3.5.10, image `libre/dvt:0.3.0-dev`,
+Debian trixie) against OpenSSL 3.5.10 `s_server` peers, recorded on
+2026-12-12 by Hermes (Claude) for issue #58 and cleaned with the worker's
+own `_pq_clean` (session block, tickets and resumption secrets removed;
+the raw TLS 1.2 and ticket output held `Master-Key` / `Resumption PSK`
+lines). Each case has `.out` (stdout), `.err` (stderr) and `.exit`. The
+certificates are throw-away self-signed test certificates (CN=peer.test).
+
+| Case | Server | Offer |
+|---|---|---|
+| `hybrid-default` | default 3.5 | default |
+| `hybrid-pq-offer` | default 3.5 | pq |
+| `noninteractive-hybrid` | default 3.5 | default, with `-no-interactive -no_ticket` (as the worker runs it) |
+| `noninteractive-refused` | `-groups X25519:P-256` | pq, with `-no-interactive -no_ticket` |
+| `cnsa-with-tickets` | `-groups SecP384r1MLKEM1024` | cnsa (post-handshake tickets in the raw output) |
+| `cnsa-refused-by-default-server` | default 3.5 | cnsa: refused, alert 40 |
+| `classical-x25519-tls13` | `-groups X25519:P-256` | default |
+| `classical-x25519-tls12` | `-tls1_2` | default (TLS 1.2: `SSL-Session` block in the main output) |
+| `classical-p384` | `-groups P-384` | classical |
+| `classical-ffdhe2048` | `-groups ffdhe2048 -tls1_3` | default |
+| `refused-alert40` | `-groups X25519:P-256` | pq |
+| `verify-failed-group-shown` | RSA-2048 certificate, client trusts another CA | default: verification fails, yet a group line is printed |
+| `hostname-mismatch` | default 3.5 | `-verify_hostname wrong.test`: verification fails, group and session lines printed |
+| `connect-refused` | nothing listening | default |
+
+Recording scripts: `docs/dhf/libredvt/evidence/v0.3-pq/scripts/record-sclient.sh`.
+
+Added the same day after the comparison run's DCMTK "AES" peer gave
+`New, SSLv3, Cipher is AES128-SHA` (the `New,` line names the *cipher's*
+protocol version; the negotiated version is on the `Protocol:` line):
+
+| Case | Server | Offer |
+|---|---|---|
+| `classical-rsa-key-transport-tls12` | RSA-2048 certificate, `-tls1_2 -cipher AES128-SHA` | default: static RSA key transport, no ephemeral key, `New, SSLv3` |
+| `classical-x25519-tls12-cbc` | RSA-2048 certificate, `-tls1_2 -cipher ECDHE-RSA-AES128-SHA` | default: `New, TLSv1.0` although the protocol is TLS 1.2 |
+
+Recorded with `docs/dhf/libredvt/evidence/v0.3-pq/scripts/record-sclient-rsa.sh`.

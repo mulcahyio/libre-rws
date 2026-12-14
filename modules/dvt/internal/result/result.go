@@ -182,6 +182,18 @@ type Run struct {
 	Steps      []Step            `json:"steps"`
 	Versions   map[string]string `json:"versions"`
 	Verdict    Verdict           `json:"verdict"`
+	// IdentityProbe is the one default-offer probe of a run against a TLS
+	// target: information only, never an input to a verdict (DVT-SRS-170).
+	IdentityProbe *IdentityProbe `json:"identity_probe,omitempty"`
+}
+
+// IdentityProbe records the Endpoint identity probe of a run. Exactly one
+// of Probe and NotDetermined is set.
+type IdentityProbe struct {
+	Endpoint      string     `json:"endpoint"`
+	Started       time.Time  `json:"started"`
+	Probe         *ProbeInfo `json:"probe,omitempty"`
+	NotDetermined string     `json:"not_determined,omitempty"` // why no key-exchange fact was obtained
 }
 
 // Finish applies DVT-SRS-042: the run passes only if it has steps, no

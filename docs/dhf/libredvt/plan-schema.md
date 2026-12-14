@@ -134,6 +134,7 @@ must match the target's protocol (DVT-SRS-142).
 | `reject` | dimse | no | `calling_aet`, `called_aet` |
 | `associate` | dimse | no | `contexts`, `expect`, `async_ops` |
 | `tls_reject` | dimse or dicomweb | no | `mode`, `tls_version` |
+| `tls_pq` (v0.3) | dimse or dicomweb | no | `level`, `certificates` |
 | `qido` | dicomweb | yes (DVT-SRS-134) | `level`, `study`, `series`, `query`, `includefield`, `fuzzymatching`, `limit`, `offset`, `expect_uids`, `from_store`, `expect_none`, `require_attributes` |
 | `wado` | dicomweb | yes (DVT-SRS-134) | `level`, `study`, `series`, `instance`, `from_store`, `transfer_syntax`, `compare_pixels`, `metadata`, `compare_attributes`, `validate`, `files` |
 | `stow` | dicomweb | yes (DVT-SRS-134) | `files`, `study`, `batch_size`, `allow_warnings`, `verify_retrieve` |
@@ -159,6 +160,29 @@ must match the target's protocol (DVT-SRS-142).
 
 The target must have TLS (a `tls` block or an `https` base URL), otherwise
 the plan is rejected.
+
+#### `tls_pq` (v0.3, DVT-SRS-165…-169)
+
+| Field | Type | Rule |
+|---|---|---|
+| `level` | `compatible`, `pq-preferred`, `pq-required` or `cnsa` | required |
+| `certificates` | `any`, `no-flagged` or `cnsa` | optional, default `any` |
+
+The step makes four probe handshakes, one per offer (`default`,
+`classical`, `pq`, `cnsa`, SRS §12), in that order, each a TLS handshake
+only: no DICOM PDU, no HTTP request, no token. The target's client
+certificate is presented when the target has one configured. The target
+must have TLS (a `tls` block or an `https` base URL). The step fails with
+an engine error when the OpenSSL check of DVT-SRS-160 fails. What each
+level requires is in DVT-SRS-168; a refused `classical` probe counts only
+after a completed `pq` or `cnsa` probe in the same step.
+
+```yaml
+  - id: pq-audit
+    type: tls_pq
+    level: pq-required
+    certificates: no-flagged
+```
 
 #### `qido` (DVT-SRS-113…-118)
 

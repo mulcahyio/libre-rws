@@ -37,9 +37,11 @@ never prints their contents (DVT-SRS-153, DVT-SRS-107).
 import argparse
 import datetime
 import hashlib
+import ipaddress
 import json
 import logging
 import os
+import re
 import socket
 import ssl
 import struct
@@ -1959,6 +1961,102 @@ def cmd_stow(args):
     out(web_doc(web, base))
 
 
+# ---------------------------------------------------------------- pq-probe (DVT-SRS-165, -166)
+#
+# One probe handshake with the openssl command-line tool: the only way to
+# offer an exact list of key-exchange groups and see which one the target
+# chose (Python's ssl module has no API for either; Go's TLS stack is not
+# used because LibreDCM uses it). The worker only runs the tool and returns
+# what it printed; Go parses the output with exact formats and decides
+# (architecture §8.2, §8.3).
+
+PQ_GROUPS_RE = re.compile(r"^[A-Za-z0-9*:/-]{1,256}$")
+PQ_MAX_STDOUT = 256 << 10
+PQ_MAX_STDERR = 16 << 10
+# s_client prints session state in an "SSL-Session:" block (TLS 1.2: in
+# the main output, with the master key) and after "Post-Handshake New
+# Session Ticket arrived:" (TLS 1.3: tickets and resumption secrets). The
+# worker keeps nothing after the ticket marker and, from a session block,
+# only its "Verify return code:" line; lines naming secret fields are
+# dropped wherever they appear (DVT-SRS-152).
+PQ_STOP = "Post-Handshake New Session Ticket arrived:"
+PQ_SECRET = ("Master-Key", "Resumption PSK", "Session-ID", "session ticket", "PSK identity", "Key-Arg")
+
+
+def _pq_clean(text):
+    keep, in_session = [], False
+    for line in text.splitlines():
+        t = line.strip()
+        if t == PQ_STOP:
+            break
+        if t == "SSL-Session:":
+            in_session = True
+            continue
+        if in_session:
+            if t == "---":
+                in_session = False
+                keep.append(line)
+            elif t.startswith("Verify return code:"):
+                keep.append(t)
+            continue
+        if any(k in line for k in PQ_SECRET):
+            continue
+        keep.append(line)
+    return "\n".join(keep) + ("\n" if keep else "")
+
+
+def cmd_pq_probe(args):
+    """Facts for one probe handshake: the argument vector, exit status and
+    both output streams of openssl s_client. stdin is empty and
+    -no-interactive is set, so nothing is sent after the handshake: no
+    DICOM PDU, no HTTP request, no token (DVT-SRS-165)."""
+    import subprocess
+
+    doc = {"offer": args.offer, "groups": args.groups, "endpoint": f"{args.host}:{args.port}",
+           "started": _rfc3339(_now()), "duration_ms": 0, "exit": None, "timed_out": False,
+           "stdout": "", "stderr": "", "truncated": False, "client_cert_sent": bool(args.client_cert),
+           "argv": []}
+    if not PQ_GROUPS_RE.match(args.groups):
+        doc["stderr"] = "refused before running: groups argument has characters outside [A-Za-z0-9*:/-]"
+        out(doc)
+        return
+    name = args.server_name or args.host
+    try:
+        is_ip = bool(ipaddress.ip_address(name))
+    except ValueError:
+        is_ip = False
+    argv = [OPENSSL_BIN, "s_client", "-connect", f"{args.host}:{args.port}",
+            "-no-interactive", "-no_ticket", "-showcerts", "-verify_return_error",
+            "-min_protocol", "TLSv1.3" if args.tls_min == "1.3" else "TLSv1.2",
+            "-groups", args.groups]
+    if is_ip:
+        argv += ["-verify_ip", name, "-noservername"]
+    else:
+        argv += ["-servername", name, "-verify_hostname", name]
+    if args.ca_file:
+        argv += ["-CAfile", args.ca_file]
+    else:
+        argv += ["-CApath", "/etc/ssl/certs"]
+    if args.client_cert:
+        argv += ["-cert", args.client_cert, "-key", args.client_key]
+    doc["argv"] = argv[1:]
+    t0 = time.monotonic()
+    try:
+        r = subprocess.run(argv, input=b"", capture_output=True, timeout=args.timeout,
+                           check=False, env={"PATH": "/usr/bin:/bin"})
+        so, se, doc["exit"] = r.stdout, r.stderr, r.returncode
+    except subprocess.TimeoutExpired as e:
+        so, se, doc["timed_out"] = e.stdout or b"", e.stderr or b"", True
+    except OSError as e:
+        so, se = b"", ("could not run openssl: " + type(e).__name__).encode()
+    doc["duration_ms"] = int((time.monotonic() - t0) * 1000)
+    if len(so) > PQ_MAX_STDOUT or len(se) > PQ_MAX_STDERR:
+        doc["truncated"] = True
+    doc["stdout"] = _pq_clean(so[:PQ_MAX_STDOUT].decode("utf-8", "replace"))
+    doc["stderr"] = _pq_clean(se[:PQ_MAX_STDERR].decode("utf-8", "replace"))
+    out(doc)
+
+
 # ---- tls-probe over HTTP (DVT-SRS-105, -106)
 
 def _probe_http(sock, args, xs, web_host, target):
@@ -2061,6 +2159,17 @@ def main(argv=None):
     tp.add_argument("--base-url")  # DICOMweb target: probe with one bare HTTP request
     tp.add_argument("--mode", choices=["plaintext", "tls_version", "no_client_cert"], required=True)
     tp.add_argument("--tls-version", choices=sorted(OLD_TLS))
+    pq = sub.add_parser("pq-probe")
+    pq.add_argument("--host", required=True)
+    pq.add_argument("--port", type=int, required=True)
+    pq.add_argument("--timeout", type=float, default=30)
+    pq.add_argument("--offer", choices=["default", "classical", "pq", "cnsa"], required=True)
+    pq.add_argument("--groups", required=True)
+    pq.add_argument("--tls-min", choices=sorted(TLS_MIN), default="1.2")
+    pq.add_argument("--ca-file")
+    pq.add_argument("--server-name")
+    pq.add_argument("--client-cert")
+    pq.add_argument("--client-key")
 
     def web(sp):
         # A DICOMweb target: base URL, TLS by its scheme, a token by file path
@@ -2109,6 +2218,8 @@ def main(argv=None):
             p.error("--tls-version is required with --mode tls_version and not allowed otherwise")
         if not args.base_url and not (args.host and args.port and args.called_aet and args.calling_aet):
             p.error("tls-probe needs --base-url or --host, --port, --called-aet and --calling-aet")
+    if args.cmd == "pq-probe" and bool(args.client_cert) != bool(args.client_key):
+        p.error("--client-cert and --client-key go together")
     if args.cmd == "qido" and args.limit is not None and not 1 <= args.limit <= 1000:
         p.error("--limit must be 1-1000")
     if args.cmd == "stow" and not 1 <= args.batch_size <= 100:
@@ -2116,6 +2227,7 @@ def main(argv=None):
     {"versions": cmd_versions, "probe": cmd_probe, "iod": cmd_iod, "echo": cmd_echo,
      "reject": cmd_reject, "store": cmd_store, "find": cmd_find, "move": cmd_move,
      "compare": cmd_compare, "associate": cmd_associate, "tls-probe": cmd_tls_probe,
+     "pq-probe": cmd_pq_probe,
      "qido": cmd_qido, "wado": cmd_wado, "stow": cmd_stow}[args.cmd](args)
 
 

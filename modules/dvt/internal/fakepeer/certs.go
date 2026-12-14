@@ -105,7 +105,17 @@ func writePEM(path, typ string, der []byte) error {
 }
 
 func newAuthority(dir, name string, parent *Authority) (*Authority, error) {
-	key, err := newKey(KeyP384)
+	return newAuthorityAlg(dir, name, parent, KeyP384)
+}
+
+// NewCA creates an extra authority with the given key algorithm, for
+// positive controls such as a P-256 intermediate (DVT-SRS-167).
+func (p *PKI) NewCA(name string, parent *Authority, keyAlg string) (*Authority, error) {
+	return newAuthorityAlg(p.Dir, name, parent, keyAlg)
+}
+
+func newAuthorityAlg(dir, name string, parent *Authority, keyAlg string) (*Authority, error) {
+	key, err := newKey(keyAlg)
 	if err != nil {
 		return nil, err
 	}

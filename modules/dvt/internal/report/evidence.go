@@ -18,6 +18,10 @@ type Identity struct {
 	Ciphers     []string   // distinct, in order of appearance
 	Certs       []CertSeen // distinct leaf certificates (by SHA-256)
 	Impl        []ImplSeen // distinct Implementation Class UID / Version Name pairs
+	// KeyExchange is the run's Endpoint identity probe (DVT-SRS-170):
+	// information only.
+	KeyExchange *result.IdentityProbe
+	Statement   string // result.ProbeStatement when KeyExchange is set (DVT-SRS-169)
 }
 
 // CertSeen is a peer certificate with what LibreDVT concluded about it.
@@ -71,7 +75,10 @@ func EndpointIdentity(r *result.Run) *Identity {
 			}
 		}
 	}
-	if len(id.TLSVersions) == 0 && len(id.Certs) == 0 && len(id.Impl) == 0 {
+	if r.IdentityProbe != nil {
+		id.KeyExchange, id.Statement = r.IdentityProbe, result.ProbeStatement
+	}
+	if len(id.TLSVersions) == 0 && len(id.Certs) == 0 && len(id.Impl) == 0 && id.KeyExchange == nil {
 		return nil
 	}
 	return id
@@ -111,6 +118,8 @@ func validity(c result.PeerCert, at time.Time) string {
 func ExchangeResult(x result.Exchange) string {
 	var out string
 	switch {
+	case x.Probe != nil:
+		out = ProbeLine(x.Probe)
 	case x.HTTP != nil && x.HTTP.Status != 0:
 		out = fmt.Sprintf("HTTP %d", x.HTTP.Status)
 	case x.Association != nil:
@@ -124,6 +133,36 @@ func ExchangeResult(x result.Exchange) string {
 		out = strings.TrimSpace(out + " " + x.Error.Kind + " error: " + x.Error.Message)
 	}
 	return out
+}
+
+// ProbeLine is one probe on one line: offer, outcome and group
+// (DVT-SRS-169).
+func ProbeLine(p *result.ProbeInfo) string {
+	switch p.Outcome {
+	case "completed":
+		return fmt.Sprintf("offer %s: %s, group %s (%s)", p.Offer, p.Version, p.Group, p.GroupClass)
+	case "refused":
+		return fmt.Sprintf("offer %s: refused (TLS alert %d)", p.Offer, p.Alert)
+	}
+	return fmt.Sprintf("offer %s: no result", p.Offer)
+}
+
+// KeyExchangeLine is the Endpoint identity probe on one line.
+func KeyExchangeLine(ip *result.IdentityProbe) string {
+	if ip.Probe == nil {
+		return "not determined (" + ip.NotDetermined + ")"
+	}
+	p := ip.Probe
+	return fmt.Sprintf("%s, group %s (%s), by a probe with the default offer at %s", p.Version, p.Group, p.GroupClass, ip.Started.UTC().Format(time.RFC3339))
+}
+
+// CertAlgLine is one presented certificate's algorithms (DVT-SRS-167).
+func CertAlgLine(c result.CertAlgInfo) string {
+	s := fmt.Sprintf("%s: key %s, signature %s, %s", c.Subject, c.Key, c.Signature, c.Status)
+	if len(c.Reasons) > 0 {
+		s += " (" + strings.Join(c.Reasons, "; ") + ")"
+	}
+	return s
 }
 
 // exchangeLine is one exchange on one line (JUnit).
@@ -246,6 +285,12 @@ func junitIdentity(r *result.Run) []junitProperty {
 		p := fmt.Sprintf("identity.implementation.%d.", i+1)
 		ps = append(ps, junitProperty{p + "class_uid", m.UID}, junitProperty{p + "version_name", m.Version})
 	}
+	if k := id.KeyExchange; k != nil {
+		ps = append(ps, junitProperty{"identity.key_exchange", KeyExchangeLine(k)}, junitProperty{"identity.key_exchange.statement", id.Statement})
+		if k.Probe != nil {
+			ps = append(ps, probeProps("identity.key_exchange", k.Probe)...)
+		}
+	}
 	return ps
 }
 
@@ -272,6 +317,9 @@ func junitEvidence(s result.Step) []junitProperty {
 				ps = append(ps, junitProperty{p + ".tls.peer_subject", c.Subject}, junitProperty{p + ".tls.peer_issuer", c.Issuer},
 					junitProperty{p + ".tls.peer_not_after", c.NotAfter}, junitProperty{p + ".tls.peer_sha256", c.SHA256})
 			}
+		}
+		if x.Probe != nil {
+			ps = append(ps, probeProps(p+".probe", x.Probe)...)
 		}
 		if a := x.Association; a != nil {
 			ps = append(ps, junitProperty{p + ".association.result", a.Result})
@@ -308,6 +356,26 @@ func junitEvidence(s result.Step) []junitProperty {
 	}
 	for i, p := range e.Errors {
 		ps = append(ps, junitProperty{fmt.Sprintf("problem.%d", i+1), p.Kind + ": " + p.Message})
+	}
+	return ps
+}
+
+// probeProps are a probe's facts as JUnit properties (DVT-SRS-165, -167,
+// -169).
+func probeProps(p string, pr *result.ProbeInfo) []junitProperty {
+	ps := []junitProperty{{p + ".offer", pr.Offer}, {p + ".offered_groups", pr.Groups}, {p + ".outcome", pr.Outcome}}
+	if pr.Group != "" {
+		ps = append(ps, junitProperty{p + ".version", pr.Version}, junitProperty{p + ".group", pr.Group},
+			junitProperty{p + ".group_class", pr.GroupClass}, junitProperty{p + ".group_source", pr.GroupSource})
+	}
+	if pr.Alert != 0 {
+		ps = append(ps, junitProperty{p + ".alert", fmt.Sprint(pr.Alert)})
+	}
+	if pr.SignatureType != "" {
+		ps = append(ps, junitProperty{p + ".signature_type", pr.SignatureType + " (" + pr.SignatureTypeStatus + ")"})
+	}
+	for i, c := range pr.Certificates {
+		ps = append(ps, junitProperty{fmt.Sprintf("%s.certificate.%d", p, i), CertAlgLine(c)})
 	}
 	return ps
 }

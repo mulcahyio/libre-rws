@@ -1,0 +1,19 @@
+== gate 2026-12-12 23:37 EST branch feat/libredvt-0.3-pq (work tree before the commit)
+== vet
+VET_OK
+== race
+race exit=0
+== official
+official exit=0
+== gosec
+gosec exit=0 output lines=0
+== govulncheck
+No vulnerabilities found.
+== trace/needs
+Requirements: 77 (72 active). Active with verification: 72. Active without verification: 0. Tags pointing at unknown IDs: 0. Tags pointing at retired IDs: 0.
+User needs: 19. Requirements: 77 (75 not retired). Not traced to a need: 0. Unknown or retired citations: 0.
+Requirements: 108 (93 active). Active with verification: 93. Active without verification: 0. Tags pointing at unknown IDs: 0. Tags pointing at retired IDs: 0.
+checked 93 files, 0 broken links
+dcs: dimse 7, storage 170, transfer syntaxes 14, settings 21, patient keys 5, study keys 14, series keys 16, image keys 18; 0 problems
+== python
+worker compiles

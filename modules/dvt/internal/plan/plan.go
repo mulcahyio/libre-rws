@@ -34,6 +34,7 @@ const (
 const (
 	Associate = "associate"
 	TLSReject = "tls_reject"
+	TLSPQ     = "tls_pq" // v0.3 (DVT-SRS-168)
 	Qido      = "qido"
 	Wado      = "wado"
 	Stow      = "stow"
@@ -54,7 +55,7 @@ func StepProtocol(typ string) string {
 		return ProtocolDIMSE
 	case Qido, Wado, Stow:
 		return ProtocolDICOMweb
-	case TLSReject:
+	case TLSReject, TLSPQ:
 		return ProtocolAny
 	}
 	return ProtocolNone
@@ -107,6 +108,9 @@ type Step struct {
 	// tls_reject (DVT-SRS-105, -106)
 	Mode       string `yaml:"mode"`
 	TLSVersion string `yaml:"tls_version"`
+
+	// tls_pq (DVT-SRS-168): Level is also the tls_pq level
+	Certificates string `yaml:"certificates"`
 
 	// qido, wado, stow (DVT-SRS-113…-136)
 	Level             string            `yaml:"level"`
@@ -329,6 +333,7 @@ var (
 		Reject:    v01Fields,
 		Associate: {"contexts", "expect", "async_ops"},
 		TLSReject: {"mode", "tls_version"},
+		TLSPQ:     {"level", "certificates"},
 		Qido:      {"level", "study", "series", "query", "includefield", "fuzzymatching", "limit", "offset", "expect_uids", "from_store", "expect_none", "require_attributes"},
 		Wado:      {"level", "study", "series", "instance", "from_store", "transfer_syntax", "compare_pixels", "metadata", "compare_attributes", "validate", "files"},
 		Stow:      {"files", "study", "batch_size", "allow_warnings", "verify_retrieve"},
@@ -431,6 +436,8 @@ func (p *Plan) check() error {
 			s.checkAssociate(where, add)
 		case TLSReject:
 			s.checkTLSReject(where, add)
+		case TLSPQ:
+			s.checkTLSPQ(where, add)
 		case Qido:
 			s.checkQido(where, stored, add)
 		case Wado:
@@ -579,6 +586,33 @@ func validReject(r RejectIn) bool {
 		return r.Reason == 1 || r.Reason == 2
 	}
 	return false
+}
+
+// tls_pq levels (the LibreDCM TLS policy levels, LS-PQC-PLAN-001 L2) and
+// certificate expectations (DVT-SRS-168).
+const (
+	LevelCompatible  = "compatible"
+	LevelPQPreferred = "pq-preferred"
+	LevelPQRequired  = "pq-required"
+	LevelCNSA        = "cnsa"
+	CertsAny         = "any"
+	CertsNoFlagged   = "no-flagged"
+	CertsCNSA        = "cnsa"
+)
+
+func (s *Step) checkTLSPQ(where string, add func(string, ...any)) {
+	switch s.Level {
+	case LevelCompatible, LevelPQPreferred, LevelPQRequired, LevelCNSA:
+	case "":
+		add("%s: tls_pq needs level", where)
+	default:
+		add("%s: level must be compatible, pq-preferred, pq-required or cnsa", where)
+	}
+	switch s.Certificates {
+	case "", CertsAny, CertsNoFlagged, CertsCNSA:
+	default:
+		add("%s: certificates must be any, no-flagged or cnsa", where)
+	}
 }
 
 func (s *Step) checkTLSReject(where string, add func(string, ...any)) {

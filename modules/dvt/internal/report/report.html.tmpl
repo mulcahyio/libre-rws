@@ -79,6 +79,16 @@
     {{range .Impl}}<dt>Implementation Class UID</dt><dd class="mono">{{.UID}}</dd>
     <dt>Implementation Version Name</dt><dd class="mono">{{.Version}}</dd>{{end}}
   </dl>
+  {{with .KeyExchange}}
+  <h3>Key exchange</h3>
+  <p class="muted">{{$.Statement}} Information only: this probe never changes a verdict.</p>
+  <dl class="meta">
+    <dt>Key exchange</dt><dd>{{kxline .}}</dd>
+    {{with .Probe}}<dt>Offered groups</dt><dd class="mono wrap">{{.Groups}}</dd>
+    {{if .SignatureType}}<dt>Handshake signature type</dt><dd class="mono">{{.SignatureType}} ({{.SignatureTypeStatus}})</dd>{{end}}
+    {{range .Certificates}}<dt>Certificate algorithms</dt><dd class="mono wrap">{{certalg .}}</dd>{{end}}{{end}}
+  </dl>
+  {{end}}
   {{range $i, $c := .Certs}}
   <h3>Server certificate</h3>
   {{template "cert-dl" $c.PeerCert}}
@@ -118,6 +128,17 @@
     {{range $e.Exchanges}}<tr><td>{{.Seq}}</td><td>{{.Protocol}}</td><td class="mono">{{.Operation}}</td><td class="mono wrap">{{.Endpoint}}</td>
     <td><span class="badge {{if eq .Outcome "error"}}fail{{else}}muted{{end}}">{{.Outcome}}</span></td><td>{{xresult .}}</td><td class="nowrap">{{.DurationMS}} ms</td></tr>{{end}}
   </table></div>
+  {{if probes $e}}
+  <h3>Probe handshakes</h3>
+  <p class="muted">{{probeStatement}}</p>
+  <div class="scroll"><table>
+    <tr><th>Offer</th><th>Offered groups</th><th>Started</th><th>Outcome</th><th>Version</th><th>Group</th><th>Class</th><th>Signature type</th><th>Certificates</th></tr>
+    {{range $e.Exchanges}}{{$x := .}}{{with .Probe}}<tr><td class="mono">{{.Offer}}</td><td class="mono wrap">{{.Groups}}</td><td class="nowrap">{{ts $x.Started}}</td>
+    <td>{{.Outcome}}{{if .Alert}} (alert {{.Alert}}){{end}}{{if .Detail}}: {{.Detail}}{{end}}</td><td>{{.Version}}</td><td class="mono">{{.Group}}</td><td>{{.GroupClass}}</td>
+    <td class="mono">{{.SignatureType}}{{if .SignatureTypeStatus}} ({{.SignatureTypeStatus}}){{end}}</td>
+    <td class="mono wrap">{{range .Certificates}}<div>{{certalg .}}</div>{{end}}</td></tr>{{end}}{{end}}
+  </table></div>
+  {{end}}
   {{range $e.Exchanges}}{{$x := .}}
   {{with .TLS}}
   <h3>TLS, exchange {{$x.Seq}} ({{$x.Operation}})</h3>

@@ -382,6 +382,27 @@ timeout and output cap; the exit status and both output streams are kept in
 the evidence. The Go side decides every verdict from the worker's JSON, as
 for all other steps.
 
+*Implemented in card L4c (issue #58):* the worker command `pq-probe` runs
+`s_client -no-interactive -no_ticket -showcerts -verify_return_error
+-min_protocol … -groups <offer>` with `-servername`/`-verify_hostname` (or
+`-verify_ip`), the target's CA file and, when configured, its client
+certificate. It removes session state (`SSL-Session:` block, tickets,
+resumption secrets) before returning the output; Go parses it
+(`internal/engine/pq.go`: exact line formats, exact group table, every
+other output an engine error) and decides (`internal/runner/pq.go`). The
+`default` offer is OpenSSL 3.5's default list written out
+(`*X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072`),
+so an OpenSSL update cannot change it unnoticed. Recorded real outputs
+in `internal/engine/testdata/sclient/` pin the formats. One finding from
+them: when certificate or host-name verification fails, `s_client` still
+prints the negotiated group and a session line; such a probe is a TLS
+problem and its group is never used. A second, from the comparison run's
+DCMTK "AES" peer: the `New, …, Cipher is …` line names the *cipher's*
+protocol version (`SSLv3` for AES128-SHA, `TLSv1.0` for
+ECDHE-RSA-AES128-SHA in a TLS 1.2 session), so the version is read from
+the `Protocol:` line, and a TLS 1.2 session with a static-RSA suite (no
+ephemeral key) is recorded as key exchange `RSA`, class `classical`.
+
 ### 8.3 Probe and verdict logic
 
 - One probe per offer (`default`, `classical`, `pq`, `cnsa`), sequentially
@@ -394,9 +415,15 @@ for all other steps.
 - "Classical refused" is credited only when a `pq` or `cnsa` probe to the
   same target completed in the same step (DVT-SRS-168), so a target that
   refuses every handshake cannot pass `pq-required`.
-- Certificate algorithms come from the chain the target presents (`openssl
-  s_client -showcerts`, parsed with `openssl x509`), so they are the same
-  certificates the data connections verify (DVT-SRS-167).
+- Certificate algorithms come from the chain the target presents
+  (`openssl s_client -showcerts`), so they are the same certificates the
+  data connections verify (DVT-SRS-167). *Changed in card L4c:* the PEM
+  blocks are parsed in Go with `crypto/x509` instead of reading the text
+  of `openssl x509`, because a structured parse cannot misread a changed
+  text layout (a DVT-HAZ-011 cause). Independence is kept: this reads
+  certificate fields, it is not the TLS stack under test, and the key
+  types are checked against certificates made by OpenSSL (`s_server`
+  peers, recorded fixtures) as well as by Go.
 - The *Endpoint identity* probe (DVT-SRS-170) is information only and is
   never an input to a verdict.
 

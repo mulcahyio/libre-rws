@@ -76,6 +76,44 @@ type Exchange struct {
 	Association *AssociationInfo `json:"association,omitempty"`
 	HTTP        *HTTPInfo        `json:"http,omitempty"`
 	DIMSEStatus string           `json:"dimse_status,omitempty"`
+	Probe       *ProbeInfo       `json:"probe,omitempty"` // TLS-PROBE exchanges (DVT-SRS-165)
+}
+
+// ProbeStatement is the sentence every report shows with probe results
+// (DVT-SRS-169). Reports never call a target "quantum-safe" or similar;
+// they state the algorithms that were negotiated and presented.
+const ProbeStatement = "Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps."
+
+// ProbeInfo is what one post-quantum probe handshake showed (DVT-SRS-165,
+// -167). It is about the probe only, never about the connections of other
+// steps (DVT-SRS-169).
+type ProbeInfo struct {
+	Offer               string        `json:"offer"`   // default, classical, pq or cnsa
+	Groups              string        `json:"groups"`  // exactly what was offered
+	Outcome             string        `json:"outcome"` // completed, refused or problem
+	Detail              string        `json:"detail,omitempty"`
+	Version             string        `json:"version,omitempty"`
+	Cipher              string        `json:"cipher,omitempty"`
+	Group               string        `json:"group,omitempty"`
+	GroupClass          string        `json:"group_class,omitempty"` // pq-hybrid, pq or classical
+	GroupSource         string        `json:"group_source,omitempty"`
+	Alert               int           `json:"alert,omitempty"`
+	SignatureType       string        `json:"signature_type,omitempty"`
+	SignatureTypeStatus string        `json:"signature_type_status,omitempty"` // ok, flagged or unrecognised
+	Certificates        []CertAlgInfo `json:"certificates,omitempty"`
+	ClientCertSent      bool          `json:"client_cert_sent"`
+}
+
+// CertAlgInfo is the key and signature algorithm of one presented
+// certificate (DVT-SRS-167).
+type CertAlgInfo struct {
+	Subject   string   `json:"subject"`
+	Key       string   `json:"key"`
+	Signature string   `json:"signature"`
+	Status    string   `json:"status"` // ok, flagged or unrecognised
+	Reasons   []string `json:"reasons,omitempty"`
+	CNSA      bool     `json:"cnsa"`
+	SHA256    string   `json:"sha256"` // of the certificate, to tell certificates apart
 }
 
 // TLSInfo describes a TLS handshake. It never holds key material
@@ -303,6 +341,17 @@ func (e *Evidence) Check() error {
 		}
 		if x.Operation == "" || x.Endpoint == "" {
 			add("exchange %d: operation and endpoint are required", i+1)
+		}
+		if pr := x.Probe; pr != nil {
+			if !oneOf(pr.Offer, "default", "classical", "pq", "cnsa") || !oneOf(pr.Outcome, "completed", "refused", "problem") {
+				add("exchange %d: probe offer %q, outcome %q", i+1, pr.Offer, pr.Outcome)
+			}
+			if pr.Outcome == "completed" && (pr.Group == "" || !oneOf(pr.GroupClass, "pq-hybrid", "pq", "classical")) {
+				add("exchange %d: completed probe without a group and class", i+1)
+			}
+			if pr.Outcome != "completed" && (pr.Group != "" || pr.GroupClass != "") {
+				add("exchange %d: probe that did not complete has a group", i+1)
+			}
 		}
 	}
 	for i, a := range e.Assertions {

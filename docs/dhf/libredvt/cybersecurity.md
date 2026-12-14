@@ -396,6 +396,34 @@ TLS positive controls now run against the interim classical choice of SDP
 P-256, RSA-2048 or Ed25519. All engine tests and TLS positive controls pass
 unchanged on the P-384 PKI.
 
+### Implemented: post-quantum checks (card L4c, issue #58, 2026-12-12, DRAFT for approval)
+
+New engine and step, against the v0.3 threats above (DVT-HAZ-011):
+
+| Threat / cause | Control in the code | Verified by |
+|---|---|---|
+| `openssl` output in a new format misread | Go reads only exact line formats; anything else, a missing line or two contradicting lines is an engine error (`internal/engine/pq.go`) | `TestParseSClientRecordedOutput` on 16 recorded real outputs, `TestParseSClientEngineErrors` (26 malformed variants); mutants M04, M05, M09 |
+| Substring matching of group names | Exact group table; `x25519` is never `X25519MLKEM768` | `TestGroupClassTable`; mutants M01, M02 |
+| `Peer Temp Key` (classical) read as post-quantum | Only `Negotiated TLS1.3 group:` names reach the table as PQ; temp keys map to classical names only | mutant M03 |
+| Wrong protocol version from the `New,` line (it names the cipher's version: `SSLv3`, `TLSv1.0`), found when the identity probe met DCMTK's AES-profile peer | Version read from the `Protocol:` line only; static-RSA TLS 1.2 recorded as `RSA` (classical, no ephemeral key) | fixtures `classical-x25519-tls12-cbc`, `classical-rsa-key-transport-tls12`; engine-error variants for a missing or contradicting `Protocol:` line |
+| A group printed although verification failed (found in the recorded output: `s_client` prints the group and a session line after a host-name mismatch) | Verification result checked first; such a probe is a TLS problem, its group is never used | fixtures `hostname-mismatch`, `verify-failed-group-shown`; mutants M06, M07 |
+| A probe refused for another reason counted as "classical refused" | Only TLS alert 40 (handshake_failure) is a refusal; any other alert, close or timeout is a problem; a refusal counts only after a completed `pq`/`cnsa` probe in the same step | `TestTLSPQLevels` (server that refuses everything), `TestPQProbeOpenSSLPeers/refuses_everything`; mutants M08, M17 |
+| Default offer changing with an OpenSSL update | `default` written out (OpenSSL 3.5's list), not taken from the build; OpenSSL ≥ 3.5, library = tool, every offered group supported, else engine error | `TestCheckOpenSSL`, `TestTLSPQOpenSSLEngineError`; mutants M10–M12, M22 |
+| Probe results presented as properties of the data connections; "quantum-safe" wording | Statement in every report format, per-probe offer/group/time; template and source scan for the forbidden phrases | `TestReportsShowProbes`, `TestNoQuantumSafeWording`; mutants M26–M28 |
+| Session secrets in the evidence | Worker drops the session block, tickets and resumption secrets; Go discards any output that still holds one | `TestPQProbeWorkerContract`; mutant M16 |
+| Probe sends data or credentials | `s_client -no-interactive` with empty stdin; DICOMweb probes send no HTTP request and no token; client certificate only as file paths | Go peers record no PDU after the handshake; the DICOMweb peer records 0 requests (`TestPQProbeDICOMweb`); mTLS peer sees the configured certificate (`TestPQProbeMutualTLS`) |
+| Flagged certificate algorithm missed | Exact key/curve/size rules (only P-384/P-521, RSA ≥ 3072, no EdDSA, no SHA-1); unrecognised algorithms never count as not flagged | `TestCertAlgorithms`, `TestPQCertificatesGoPeers` (P-384, RSA-3072, P-256, RSA-2048, Ed25519, P-256 intermediate), `TestTLSPQUnrecognisedNeverPasses`; mutants M13–M15, M21 |
+
+Reference for every probe result: the peer's own record of the group it
+chose (Go `ConnectionState().CurveID`, OpenSSL 3.5 `s_server -trace`
+ServerHello key share), compared probe by probe in the engine tests
+(DVT-SRS-165). Evidence: `evidence/v0.3-pq/`.
+
+Residual: `s_client` is SOUP (Debian `openssl` 3.5.10, already in the SOUP
+list with the library). Its text output can change in a later OpenSSL;
+the pinned version and the recorded-output tests make such a change an
+engine error, not a wrong result.
+
 ## Static analysis (2026-11-10)
 
 gosec v2.30.0 on `modules/dvt`: 26 findings, triaged to 0 open. Fixed: file

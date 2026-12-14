@@ -1,0 +1,350 @@
+package engine
+
+import (
+	"context"
+	"crypto/x509"
+	"os"
+	"path/filepath"
+	"strconv"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/mulcahyio/libre-rws/modules/dvt/internal/fakepeer"
+	"github.com/mulcahyio/libre-rws/modules/dvt/internal/result"
+)
+
+// fixture loads a recorded real s_client run (testdata/sclient/README.md).
+func fixture(t *testing.T, name string) PQProbeResult {
+	t.Helper()
+	read := func(ext string) string {
+		b, err := os.ReadFile(filepath.Join("testdata", "sclient", name+ext))
+		if err != nil {
+			t.Fatal(err)
+		}
+		return string(b)
+	}
+	code, err := strconv.Atoi(strings.TrimSpace(read(".exit")))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return PQProbeResult{Stdout: read(".out"), Stderr: read(".err"), Exit: &code}
+}
+
+// Verifies: DVT-SRS-166
+func TestParseSClientRecordedOutput(t *testing.T) {
+	for _, tc := range []struct {
+		name, outcome, group, class, source, version, kind string
+		alert                                              int
+	}{
+		{"hybrid-default", ProbeCompleted, "X25519MLKEM768", ClassPQHybrid, "Negotiated TLS1.3 group", "TLSv1.3", "", 0},
+		{"hybrid-pq-offer", ProbeCompleted, "X25519MLKEM768", ClassPQHybrid, "Negotiated TLS1.3 group", "TLSv1.3", "", 0},
+		{"noninteractive-hybrid", ProbeCompleted, "X25519MLKEM768", ClassPQHybrid, "Negotiated TLS1.3 group", "TLSv1.3", "", 0},
+		{"cnsa-with-tickets", ProbeCompleted, "SecP384r1MLKEM1024", ClassPQHybrid, "Negotiated TLS1.3 group", "TLSv1.3", "", 0},
+		{"classical-x25519-tls13", ProbeCompleted, "x25519", ClassClassical, "Peer Temp Key", "TLSv1.3", "", 0},
+		{"classical-x25519-tls12", ProbeCompleted, "x25519", ClassClassical, "Peer Temp Key", "TLSv1.2", "", 0},
+		{"classical-p384", ProbeCompleted, "secp384r1", ClassClassical, "Peer Temp Key", "TLSv1.3", "", 0},
+		{"classical-ffdhe2048", ProbeCompleted, "ffdhe2048", ClassClassical, "Peer Temp Key", "TLSv1.3", "", 0},
+		{"refused-alert40", ProbeRefused, "", "", "", "TLSv1.3", "", 40},
+		{"noninteractive-refused", ProbeRefused, "", "", "", "TLSv1.3", "", 40},
+		{"cnsa-refused-by-default-server", ProbeRefused, "", "", "", "TLSv1.3", "", 40},
+		// The `New,` line names the cipher's version; the protocol line counts.
+		{"classical-x25519-tls12-cbc", ProbeCompleted, "x25519", ClassClassical, "Peer Temp Key", "TLSv1.2", "", 0},
+		{"classical-rsa-key-transport-tls12", ProbeCompleted, "RSA", ClassClassical, "cipher suite (RSA key transport, no ephemeral key)", "TLSv1.2", "", 0},
+		// Verification failed: s_client still prints a group, which must not be used.
+		{"verify-failed-group-shown", ProbeProblem, "", "", "", "TLSv1.3", result.ProblemTLS, 0},
+		{"hostname-mismatch", ProbeProblem, "", "", "", "TLSv1.3", result.ProblemTLS, 0},
+		{"connect-refused", ProbeProblem, "", "", "", "", result.ProblemConnectionClosed, 0},
+	} {
+		o, err := ParseSClient(fixture(t, tc.name))
+		if err != nil {
+			t.Errorf("%s: %v", tc.name, err)
+			continue
+		}
+		if o.Outcome != tc.outcome || o.Group != tc.group || o.GroupClass != tc.class || o.GroupSource != tc.source ||
+			o.Version != tc.version || o.ProblemKind != tc.kind || o.Alert != tc.alert {
+			t.Errorf("%s: got outcome %q group %q class %q source %q version %q kind %q alert %d", tc.name,
+				o.Outcome, o.Group, o.GroupClass, o.GroupSource, o.Version, o.ProblemKind, o.Alert)
+		}
+		if tc.outcome == ProbeCompleted && (len(o.Chain) != 1 || (o.PeerSigType == "" && o.Group != "RSA")) {
+			t.Errorf("%s: chain %d, signature type %q", tc.name, len(o.Chain), o.PeerSigType)
+		}
+	}
+}
+
+// Anything that is not a known format, is missing, or contradicts itself
+// is an engine error, never a pass (DVT-SRS-166).
+//
+// Verifies: DVT-SRS-166
+func TestParseSClientEngineErrors(t *testing.T) {
+	ok := fixture(t, "hybrid-default")
+	edit := func(old, new string) PQProbeResult {
+		r := ok
+		if !strings.Contains(r.Stdout, old) {
+			t.Fatalf("fixture lacks %q", old)
+		}
+		r.Stdout = strings.Replace(r.Stdout, old, new, 1)
+		return r
+	}
+	add := func(line string) PQProbeResult { r := ok; r.Stdout += line + "\n"; return r }
+	one := 1
+	for name, r := range map[string]PQProbeResult{
+		"unknown group name":        edit("group: X25519MLKEM768", "group: X25519MLKEM2048"),
+		"group name by substring":   edit("group: X25519MLKEM768", "group: X25519MLKEM768x"),
+		"unknown group line format": edit("Negotiated TLS1.3 group: X25519MLKEM768", "Negotiated TLS 1.3 group: X25519MLKEM768"),
+		"unknown group line next to a temp key": func() PQProbeResult {
+			r := fixture(t, "classical-x25519-tls13")
+			r.Stdout += "Negotiated TLS1.3 group : X25519MLKEM768\n"
+			return r
+		}(),
+		"missing group line":        edit("Negotiated TLS1.3 group: X25519MLKEM768\n", ""),
+		"contradicting group lines": add("Negotiated TLS1.3 group: x25519"),
+		"group and temp key":        add("Peer Temp Key: X25519, 253 bits"),
+		"OpenSSL 3.0 temp key line": edit("Negotiated TLS1.3 group: X25519MLKEM768", "Server Temp Key: X25519, 253 bits"),
+		"temp key with wrong bits":  edit("Negotiated TLS1.3 group: X25519MLKEM768", "Peer Temp Key: X25519, 256 bits"),
+		"temp key unknown curve":    edit("Negotiated TLS1.3 group: X25519MLKEM768", "Peer Temp Key: ECDH, brainpoolP256r1, 256 bits"),
+		"NULL group with exit 0":    edit("group: X25519MLKEM768", "group: <NULL>"),
+		"contradicting session":     add("New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384"),
+		"session line format":       edit("New, TLSv1.3, Cipher is", "New, TLSv1.3, cipher is"),
+		"no session":                edit("New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\n", ""),
+		"no protocol line":          edit("Protocol: TLSv1.3\n", ""),
+		"contradicting protocol":    add("Protocol: TLSv1.2"),
+		"TLS 1.1 session":           edit("Protocol: TLSv1.3", "Protocol: TLSv1.1"),
+		"TLS 1.3 without a group": func() PQProbeResult {
+			r := fixture(t, "classical-rsa-key-transport-tls12")
+			r.Stdout = strings.Replace(r.Stdout, "Protocol: TLSv1.2", "Protocol: TLSv1.3", 1)
+			return r
+		}(),
+		"TLS 1.2 ECDHE suite without a temp key": func() PQProbeResult {
+			r := fixture(t, "classical-x25519-tls12-cbc")
+			r.Stdout = strings.Replace(r.Stdout, "Peer Temp Key: X25519, 253 bits\n", "", 1)
+			return r
+		}(),
+		"exit 0 verify not ok":       edit("Verify return code: 0 (ok)", "Verify return code: 18 (self-signed certificate)"),
+		"exit 0 no verify line":      edit("Verify return code: 0 (ok)\n", ""),
+		"exit 0 without certificate": edit("-----BEGIN CERTIFICATE-----", "-----BEGIN NOTHING-----"),
+		"truncated":                  func() PQProbeResult { r := ok; r.Truncated = true; return r }(),
+		"did not run":                func() PQProbeResult { r := ok; r.Exit = nil; return r }(),
+		"exit 1 nothing recognised":  {Stdout: "", Stderr: "something else\n", Exit: &one},
+		"two alerts": func() PQProbeResult {
+			r := fixture(t, "refused-alert40")
+			r.Stderr += "x:SSL alert number 70\n"
+			return r
+		}(),
+	} {
+		if o, err := ParseSClient(r); err == nil {
+			t.Errorf("%s: accepted as %+v", name, o.Outcome)
+		}
+	}
+	// A timeout is a problem, not an engine error and not a refusal.
+	r := ok
+	r.TimedOut = true
+	if o, err := ParseSClient(r); err != nil || o.Outcome != ProbeProblem || o.ProblemKind != result.ProblemTimeout {
+		t.Errorf("timeout: %+v, %v", o, err)
+	}
+	// Another alert than 40 is a TLS problem, never a refusal.
+	r = fixture(t, "refused-alert40")
+	r.Stderr = strings.Replace(r.Stderr, "SSL alert number 40", "SSL alert number 116", 1)
+	if o, err := ParseSClient(r); err != nil || o.Outcome != ProbeProblem || o.Alert != 116 {
+		t.Errorf("alert 116: %+v, %v", o, err)
+	}
+}
+
+// The class table is exact (DVT-SRS-166): classical names are never
+// post-quantum and unknown names have no class.
+//
+// Verifies: DVT-SRS-166
+func TestGroupClassTable(t *testing.T) {
+	for g, want := range map[string]string{
+		"X25519MLKEM768": ClassPQHybrid, "SecP256r1MLKEM768": ClassPQHybrid, "SecP384r1MLKEM1024": ClassPQHybrid,
+		"MLKEM512": ClassPQ, "MLKEM768": ClassPQ, "MLKEM1024": ClassPQ,
+		"x25519": ClassClassical, "secp256r1": ClassClassical, "secp384r1": ClassClassical, "ffdhe2048": ClassClassical,
+	} {
+		if c, ok := GroupClass(g); !ok || c != want {
+			t.Errorf("%s: %q %v, want %q", g, c, ok, want)
+		}
+	}
+	for _, g := range []string{"X25519", "X25519MLKEM", "MLKEM", "x25519mlkem768", "P-256", "", "<NULL>"} {
+		if c, ok := GroupClass(g); ok {
+			t.Errorf("%q has class %q", g, c)
+		}
+	}
+	// Every group an offer sends is in the table, and the offers hold only
+	// the groups their definition names (SRS §12).
+	want := map[string]string{OfferClassical: ClassClassical, OfferPQ: ClassPQHybrid, OfferCNSA: ClassPQHybrid}
+	for off, spec := range OfferGroups {
+		for _, g := range strings.FieldsFunc(spec, func(r rune) bool { return r == ':' || r == '/' }) {
+			c, ok := GroupClass(strings.TrimPrefix(g, "*"))
+			if !ok {
+				t.Errorf("offer %s: group %s not in the table", off, g)
+			}
+			if w, ok := want[off]; ok && c != w {
+				t.Errorf("offer %s: group %s is %s", off, g, c)
+			}
+		}
+	}
+	if !strings.HasPrefix(OfferGroups[OfferDefault], "*X25519MLKEM768/") {
+		t.Error("default offer does not start with the hybrid group")
+	}
+}
+
+// Verifies: DVT-SRS-160
+func TestCheckOpenSSL(t *testing.T) {
+	groups := "secp256r1:secp384r1:secp521r1:x25519:x448:brainpoolP256r1tls13:brainpoolP384r1tls13:brainpoolP512r1tls13:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192:MLKEM512:MLKEM768:MLKEM1024:SecP256r1MLKEM768:X25519MLKEM768:SecP384r1MLKEM1024"
+	good := map[string]string{
+		"openssl-library":    "OpenSSL 3.5.10 1 Dec 2026",
+		"openssl-tool":       "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+		"openssl-tls-groups": groups,
+	}
+	if err := CheckOpenSSL(good, Offers...); err != nil {
+		t.Fatalf("0.3 image versions refused: %v", err)
+	}
+	with := func(k, v string) map[string]string {
+		m := map[string]string{}
+		for a, b := range good {
+			m[a] = b
+		}
+		m[k] = v
+		return m
+	}
+	for name, v := range map[string]map[string]string{
+		"OpenSSL 3.0.22 (0.2.0 image)": {"openssl-library": "OpenSSL 3.0.22 1 Jul 2026", "openssl-tool": "OpenSSL 3.0.22 1 Jul 2026 (Library: OpenSSL 3.0.22 1 Jul 2026)", "openssl-tls-groups": groups},
+		"library differs from tool":    with("openssl-library", "OpenSSL 3.5.9 1 Oct 2026"),
+		"tool's library differs":       with("openssl-tool", "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.9 1 Oct 2026)"),
+		"tool unavailable":             with("openssl-tool", "unavailable: FileNotFoundError"),
+		"group missing":                with("openssl-tls-groups", strings.Replace(groups, ":SecP384r1MLKEM1024", "", 1)),
+		"groups unavailable":           with("openssl-tls-groups", "unavailable: exit 1"),
+		"no versions":                  {},
+	} {
+		if err := CheckOpenSSL(v, Offers...); err == nil {
+			t.Errorf("%s: accepted", name)
+		}
+	}
+}
+
+// Verifies: DVT-SRS-167
+func TestCertAlgorithms(t *testing.T) {
+	p, err := fakepeer.NewPKI(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	p256CA, err := p.NewCA("p256-intermediate", p.Root, fakepeer.KeyP256)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		alg, key, status string
+		cnsa             bool
+	}{
+		{fakepeer.KeyP384, "EC P-384", AlgOK, true},
+		{fakepeer.KeyRSA3072, "RSA 3072", AlgOK, true},
+		{fakepeer.KeyP256, "EC P-256", AlgFlagged, false},
+		{fakepeer.KeyRSA2048, "RSA 2048", AlgFlagged, false},
+		{fakepeer.KeyEd25519, "Ed25519", AlgFlagged, false},
+	} {
+		l, err := p.Issue("leaf-"+tc.alg, fakepeer.LeafOpts{Issuer: p.Root, CN: "x", DNS: []string{"x.test"}, KeyAlg: tc.alg})
+		if err != nil {
+			t.Fatal(err)
+		}
+		c, _ := x509.ParseCertificate(l.DER)
+		a := CertAlgorithms([]*x509.Certificate{c})[0]
+		if a.Key != tc.key || a.Status != tc.status {
+			t.Errorf("%s: key %q status %q (%v); want %q %q", tc.alg, a.Key, a.Status, a.Reasons, tc.key, tc.status)
+		}
+		if a.Status == AlgFlagged && len(a.Reasons) == 0 {
+			t.Errorf("%s: flagged without a reason", tc.alg)
+		}
+		if a.Signature != "ECDSA-SHA384" {
+			t.Errorf("%s: signature %q, want ECDSA-SHA384 (P-384 root)", tc.alg, a.Signature)
+		}
+		if a.CNSA != tc.cnsa {
+			t.Errorf("%s: CNSA %v", tc.alg, a.CNSA)
+		}
+	}
+	// A P-384 leaf under a P-256 intermediate: the leaf is fine, the
+	// intermediate is flagged, and so is any chain that contains it.
+	l, err := p.Issue("under-p256", fakepeer.LeafOpts{Issuer: p256CA, CN: "x", DNS: []string{"x.test"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	leaf, _ := x509.ParseCertificate(l.DER)
+	got := CertAlgorithms([]*x509.Certificate{leaf, p256CA.Cert})
+	if got[0].Status != AlgOK || got[0].Signature != "ECDSA-SHA256" || got[0].CNSA {
+		t.Errorf("leaf under P-256 CA: %+v", got[0])
+	}
+	if got[1].Key != "EC P-256" || got[1].Status != AlgFlagged {
+		t.Errorf("P-256 intermediate: %+v", got[1])
+	}
+	// An RSA-3072 key signed with SHA-384 meets CNSA; with SHA-256 it does not.
+	rsaCA, err := p.NewCA("rsa-ca", nil, fakepeer.KeyRSA3072)
+	if err != nil {
+		t.Fatal(err)
+	}
+	r, _ := p.Issue("rsa-leaf", fakepeer.LeafOpts{Issuer: rsaCA, CN: "x", DNS: []string{"x.test"}, KeyAlg: fakepeer.KeyRSA3072})
+	rc, _ := x509.ParseCertificate(r.DER)
+	if a := CertAlgorithms([]*x509.Certificate{rc})[0]; a.Status != AlgOK || a.CNSA || a.Signature != "SHA256-RSA" {
+		t.Errorf("RSA-3072 leaf signed SHA256-RSA: %+v", a)
+	}
+}
+
+// Verifies: DVT-SRS-167
+func TestSigTypeStatus(t *testing.T) {
+	for _, tc := range []struct {
+		name, version, status string
+		cnsa                  bool
+	}{
+		{"ecdsa_secp384r1_sha384", "TLSv1.3", AlgOK, true},
+		{"ecdsa_secp256r1_sha256", "TLSv1.3", AlgFlagged, false},
+		{"ecdsa_secp256r1_sha256", "TLSv1.2", AlgOK, false}, // hash-only naming in TLS 1.2
+		{"rsa_pss_rsae_sha256", "TLSv1.3", AlgOK, false},
+		{"rsa_pss_rsae_sha384", "TLSv1.3", AlgOK, true},
+		{"ed25519", "TLSv1.3", AlgFlagged, false},
+		{"mldsa87", "TLSv1.3", AlgOK, true},
+		{"mldsa87x", "TLSv1.3", AlgUnrecognised, false},
+		{"", "TLSv1.3", AlgUnrecognised, false},
+	} {
+		if s, c := SigTypeStatus(tc.name, tc.version); s != tc.status || c != tc.cnsa {
+			t.Errorf("%s/%s: %s %v", tc.name, tc.version, s, c)
+		}
+	}
+}
+
+// PQProbe passes the offer, trust settings and client certificate as
+// paths, and refuses worker output that does not belong to the request or
+// still holds session state (DVT-SRS-152, -153, -165).
+//
+// Verifies: DVT-SRS-165
+func TestPQProbeWorkerContract(t *testing.T) {
+	good := `{"offer":"pq","groups":"X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024","endpoint":"h:2762","started":"2026-12-12T23:00:00.000Z",
+"duration_ms":5,"exit":0,"timed_out":false,"stdout":"x","stderr":"","truncated":false,"client_cert_sent":true,"argv":["s_client"]}`
+	tl := &TLS{CAFile: "/pki/ca.pem", ServerName: "pacs.test", ClientCert: "/pki/c.pem", ClientKey: "/pki/c.key", MinVersion: "1.3"}
+	target := PQTarget{Host: "h", Port: 2762, TLS: tl, Timeout: 3 * time.Second}
+	c, dir := jsonWorker(t, good)
+	r, _, err := c.PQProbe(context.Background(), target, OfferPQ)
+	if err != nil || r.Offer != OfferPQ {
+		t.Fatalf("good output refused: %v", err)
+	}
+	argv, _ := os.ReadFile(filepath.Join(dir, "argv"))
+	want := "pq-probe\n--host\nh\n--port\n2762\n--timeout\n3\n--offer\npq\n--groups\nX25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024\n" +
+		"--tls-min\n1.3\n--ca-file\n/pki/ca.pem\n--server-name\npacs.test\n--client-cert\n/pki/c.pem\n--client-key\n/pki/c.key\n"
+	if string(argv) != want {
+		t.Errorf("argv:\n%s\nwant:\n%s", argv, want)
+	}
+	for name, out := range map[string]string{
+		"other offer":        strings.Replace(good, `"offer":"pq"`, `"offer":"cnsa"`, 1),
+		"other groups":       strings.Replace(good, `SecP256r1MLKEM768:`, ``, 1),
+		"other endpoint":     strings.Replace(good, `"h:2762"`, `"h:104"`, 1),
+		"client cert unsent": strings.Replace(good, `"client_cert_sent":true`, `"client_cert_sent":false`, 1),
+		"master key":         strings.Replace(good, `"stdout":"x"`, `"stdout":"    Master-Key: 00AA"`, 1),
+		"resumption secret":  strings.Replace(good, `"stdout":"x"`, `"stdout":"    Resumption PSK: 00AA"`, 1),
+		"unknown field":      strings.Replace(good, `"argv"`, `"extra":1,"argv"`, 1),
+	} {
+		c, _ := jsonWorker(t, out)
+		if _, _, err := c.PQProbe(context.Background(), target, OfferPQ); err == nil {
+			t.Errorf("%s: accepted", name)
+		}
+	}
+	if _, _, err := c.PQProbe(context.Background(), target, "everything"); err == nil {
+		t.Error("unknown offer accepted")
+	}
+}
