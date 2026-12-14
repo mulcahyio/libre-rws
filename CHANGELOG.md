@@ -14,6 +14,12 @@ QMS and retrospective design-file work for LibreDCM (Kanban board
 LibreDCM's behaviour unless stated.
 
 ### Added
+- **Release signing (issue #71, PQC card L7b, LS-Q-06).** Release tags are
+  signed with a hybrid ML-DSA-44+Ed25519 key and `SHA256SUMS` with that key
+  and an RSA-3072 key, by the key holder only (`scripts/qms/release-sign.sh`).
+  Anyone can check a release with `scripts/qms/release-verify-signatures.sh`
+  and the public keys in `docs/qms/release-signing/`. OpenSSH older than 10.6
+  checks the RSA-3072 signature. Release checklist updated.
 - **LibreDVT: 0.4 scope adds certificate management (issue #69,
   decisions 39–41).** Key + CSR generation, certificate/CA/CRL import,
   guarded private-key import and a lab-only test-PKI generator are planned

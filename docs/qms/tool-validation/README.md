@@ -26,6 +26,8 @@ command output from 2026-11-10 unless stated.
 | `scripts/qms/soup.py` | repo version | Medium | Scripted tests (regeneration identical; new dependency flagged); one defect fixed | Fit |
 | `scripts/qms/part11_check.py` | repo version | Medium | Live run (10/10) and negative test | Fit |
 | `scripts/qms/release-verify.sh` | repo version | High | Used for 0.2.0-beta.1; review of the script | Fit with findings |
+| `scripts/qms/release-sign.sh`, `release-verify-signatures.sh` | repo version (issue #71) | High | Scripted positive and negative controls with throwaway keys (`test_release_signing.py`, 14 tests), mutation check (11/11), run in CI in a pinned OpenSSH 10.6 container; RSA-3072 fallback checked on Ubuntu 24.04 (OpenSSH 9.6) | Fit, pending review |
+| OpenSSH (`ssh-keygen -Y`, `git` SSH signing) | 10.6p2 (workstation; CI: `deploy/docker/Dockerfile.sigtest`, Arch Linux Archive snapshot 2026-12-14) | High | Through the release-signing tests above: bad, foreign, expired, wrong-namespace and wrong-type signatures rejected | Fit |
 | DCMTK | 3.6.7 (image `rws-e2e-dcmtk`) | Medium | Reference implementation; behaviour cross-checked by Go end-to-end tests | Fit |
 | Orthanc + DICOMweb plugin | Orthanc 1.13.1, DICOMweb plugin 1.24 (`orthancteam/orthanc:26.11.1@sha256:25738bcd515926ac8d33cacf09729a410a32c0a65d6cb8e61bd86fce81a4cd30`) | Medium | Independent DICOMweb reference for the LibreDVT cross-check; stored files checked byte for byte through Orthanc's own REST API | Fit as a cross-check peer (test container only, not distributed) |
 | LibreDVT | 0.1.0-dev (branch `feat/libredvt-v0.1`; engines pinned in `modules/dvt/worker/requirements.txt`) | High | Scripted positive controls with the real engines (CI job `libredvt`), failure injection, mutation check, end-to-end comparison with DCMTK | Fit for v0.1 use, pending review |
@@ -145,6 +147,23 @@ command output from 2026-11-10 unless stated.
 - **Intended use:** re-check the GitHub settings that VAL-0001 relies on.
 - **Results:** live run 10/10 PASS; against a branch without protection it
   reports FAIL and exits 1 ✓.
+
+## Release signing scripts (`release-sign.sh`, `release-verify-signatures.sh`)
+
+- **Intended use:** sign release tags and `SHA256SUMS` with the release
+  keys (PQC plan LS-Q-06) and let anyone check them.
+- **Risk: high**: a verifier that passes a forged or tampered release would
+  defeat the control; a signer that used the wrong key would publish
+  releases nobody can check.
+- **Activities:** `scripts/qms/test_release_signing.py` (14 tests with
+  throwaway keys: good signatures; tampered, missing, foreign, expired,
+  wrong-namespace and wrong-key-type signatures; renamed, unsigned and
+  foreign tags; old-OpenSSH fallback); mutation check (11 mutants, all
+  killed); CI runs the tests in `deploy/docker/Dockerfile.sigtest` and
+  fails on any skip; fallback run on Ubuntu 24.04.
+- **Results and findings:** [`release-signing/evidence/`](../release-signing/evidence/README.md).
+  Found while building: the first verifier accepted either key for either
+  signature file (fixed); a test checked only the verdict (tightened).
 
 ## `scripts/qms/release-verify.sh`
 

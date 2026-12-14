@@ -1,0 +1,18 @@
+# ubuntu:24.04, OpenSSH_9.6p1 Ubuntu-3ubuntu13.20, OpenSSL 3.0.13 30 Jan 2024
+## unit tests (hybrid cases must skip with the reason)
+----------------------------------------------------------------------
+Ran 14 tests in 0.002s
+
+OK (skipped=13)
+## RSA fallback with the repository allowed_signers hybrid line plus a throwaway RSA key
+GOOD RSA-3072 signature: Good "file" signature for release@librerws with RSA key SHA256:QkgA02JTAJoxyTrRscDKVS5umPRpmLMj9a+AY2/lj1A
+NOTE hybrid ML-DSA-44+Ed25519 signature not checked: OpenSSH_9.6p1 Ubuntu-3ubuntu13.20, OpenSSL 3.0.13 30 Jan 2024 lacks ssh-mldsa44-ed25519 (OpenSSH 10.6 has it)
+Signatures good. Now check the files: sha256sum -c SHA256SUMS
+exit=0
+BAD  RSA-3072 signature: Signature verification failed: incorrect signature  Could not verify signature. 
+NOTE hybrid ML-DSA-44+Ed25519 signature not checked: OpenSSH_9.6p1 Ubuntu-3ubuntu13.20, OpenSSL 3.0.13 30 Jan 2024 lacks ssh-mldsa44-ed25519 (OpenSSH 10.6 has it)
+tampered exit=1
+## tag on old OpenSSH
+CANNOT CHECK tag v-any: it is signed with the hybrid key and OpenSSH_9.6p1 Ubuntu-3ubuntu13.20, OpenSSL 3.0.13 30 Jan 2024 lacks ssh-mldsa44-ed25519.
+Check SHA256SUMS instead (its RSA-3072 signature covers the source archive of the tag).
+exit=2

@@ -1,0 +1,14 @@
+# Mutation run on a snapshot, 2026-12-14 17:30 EST, OpenSSH_10.6p2, OpenSSL 4.1.1 1 Dec 2026
+baseline: pass (OK)
+V1 key type not checked: killed :: FAIL: test_sums_one_key_cannot_stand_in_for_both (scripts.qms.test_release_signing.ReleaseSigning.test_sums_one_key_cannot_stand_in_for_both)
+V2 bad signature accepted: killed :: FAIL: test_sums_tampered (scripts.qms.test_release_signing.ReleaseSigning.test_sums_tampered)
+V3 missing signature file accepted: killed :: FAIL: test_sums_one_signature_missing (scripts.qms.test_release_signing.ReleaseSigning.test_sums_one_signature_missing)
+V4 RSA failure not counted: killed :: FAIL: test_sums_old_openssh_uses_rsa (scripts.qms.test_release_signing.ReleaseSigning.test_sums_old_openssh_uses_rsa)
+V5 hybrid failure not counted: killed :: FAIL: test_sums_one_key_cannot_stand_in_for_both (scripts.qms.test_release_signing.ReleaseSigning.test_sums_one_key_cannot_stand_in_for_both)
+V6 old OpenSSH skips RSA too: killed :: FAIL: test_sums_old_openssh_uses_rsa (scripts.qms.test_release_signing.ReleaseSigning.test_sums_old_openssh_uses_rsa)
+V7 renamed tag accepted: killed :: FAIL: test_tag_good_and_renamed (scripts.qms.test_release_signing.ReleaseSigning.test_tag_good_and_renamed)
+V8 tag key type not checked: killed :: FAIL: test_tag_signed_with_rsa_key_refused (scripts.qms.test_release_signing.ReleaseSigning.test_tag_signed_with_rsa_key_refused)
+V10 cannot-check reported as good: killed :: FAIL: test_tag_old_openssh_cannot_check (scripts.qms.test_release_signing.ReleaseSigning.test_tag_old_openssh_cannot_check)
+V11 wrong principal accepted: killed :: FAIL: test_sums_good (scripts.qms.test_release_signing.ReleaseSigning.test_sums_good)
+S1 signer key not checked against allowed_signers: killed :: FAIL: test_sign_refuses_unlisted_key (scripts.qms.test_release_signing.ReleaseSigning.test_sign_refuses_unlisted_key)
+total 11: killed 11, survived 0, invalid 0; files restored byte-identical: yes
