@@ -169,3 +169,32 @@ connection is a target). Instruction to start the card, 2026-12-14: "Merge
 | # | Decision | Status | Where applied |
 |---|---|---|---|
 | 32 | Decisions 13–15 become per-target settings with Patrick's stated defaults: `tls.legacy_ciphers: refuse` (13; `allow` per target, warned on every step that used a legacy suite), `tls.move_client_cert: required` (14; already per target since v0.2, now shown in every report), `tls.old_version_probes: allowed` (15; `refused` per target makes old-version `tls_reject` steps fail as not tested). Failed TLS handshakes are listed by target and called AE title (13: "easily and quickly identify the TLS handshake failure by AE title"). Replaces the interim defaults of items 13–15 from LibreDVT 0.3 on; the `refuse` offer is the v0.2 offer, unchanged | Final | DVT-SRS-175, -176, -177; issue #65; `plan-schema.md` §2.4; evidence `v0.3-tls-settings/` |
+
+## Decision of 2026-12-14 (revocation method, card L4e)
+
+Source: Patrick Mulcahy in the Hermes desktop chat, 2026-12-14, answering
+four questions (sent to his Twring chat after the in-app question timed
+out) about how decision 30 works in practice. Decision 30 (`check` warns on
+an unknown status) and plan default 2 (0.2 plans keep their verdicts)
+conflicted for targets without any revocation source. His answer, verbatim:
+"defaults OK".
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 33 | A target with no revocation source (no CRL file, network lookups off, no OCSP response stapled to the handshake) is recorded as "not checked: no revocation source", as information in every report; under `check` a warning is added only when a source exists but the status still cannot be determined; `require` fails in both cases. 0.2 plans keep their verdicts | Final | DVT-SRS-180, -182 |
+| 34 | Network lookups (CRL distribution points, OCSP responder named in the certificate) are off by default; a target turns them on with `tls.revocation_lookups: allowed` | Final | DVT-SRS-180, -181 |
+| 35 | The certificates checked come from one extra handshake at the end of each run (`openssl s_client`, no data sent, like the Endpoint identity probe); Go decides; the result applies to every step whose connection presented the same leaf certificate (SHA-256) | Final | DVT-SRS-182; architecture §8.4 |
+| 36 | An OCSP response the server staples to its handshake counts as a revocation source by default (it adds no traffic) | Final | DVT-SRS-180 |
+
+## Implementation of 2026-12-14 (revocation, card L4e)
+
+Source: decisions 30 and 33–36 above; choices made while building card L4e
+(issue #67) that follow from them or from DVT-SRS-180…-182, recorded so a
+reviewer can check them. Entry 38 was confirmed by Patrick on 2026-12-14
+in the Hermes desktop chat, verbatim: "Decision 38, yes make the default =
+yes."
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 37 | How sources combine: a CRL or OCSP response counts only when signed by the certificate's issuer (OCSP: or by an issuer-signed responder with the OCSP-signing EKU; `x/crypto/ocsp` does not check the EKU, LibreDVT does), for that serial, and current (`thisUpdate` at most 5 minutes ahead, `nextUpdate` present and not passed). A revocation listed in any valid source wins, even in an expired CRL (a revocation is permanent). Otherwise a certificate is good if any source says so validly. Self-signed certificates the server sends along are not checked. The issuer of an intermediate is looked up in the target's CA file or the image trust store. Lookups use the plan's `limits.max_response_bytes` (DVT-SRS-154). A CRL file that cannot be read counts as a source that could not tell, never as absent. When the leaf was checked but an intermediate had no source, reports say "partly checked" | Final | DVT-SRS-180, -181, -182; `engine/revocation.go`, `runner/revocation.go` |
+| 38 | Under `require`, every checked certificate needs a source: an intermediate with no CRL file covering it and no lookups fails the run's steps, even when the leaf was checked. This follows DVT-SRS-180 ("leaf and intermediate certificates") literally. Confirmed by Patrick 2026-12-14 | Final | DVT-SRS-180; `TestRealRevocation` case "good, lookups" |

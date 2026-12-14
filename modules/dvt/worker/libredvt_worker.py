@@ -48,6 +48,8 @@ import struct
 import sys
 import threading
 import time
+import urllib.error
+import urllib.request
 
 # Nothing is logged to stderr: the root logger gets a null handler, and
 # pynetdicom's errors are captured (TLS failures are reported as facts).
@@ -2130,6 +2132,146 @@ def cmd_pq_probe(args):
     out(doc)
 
 
+# ---- revocation-probe and fetch (DVT-SRS-180, -181, -182)
+
+REV_MSG_RE = re.compile(r"^<<< (TLS 1\.[23]), Handshake \[length ([0-9a-f]{4,6})\], (Certificate|CertificateStatus)$")
+REV_HEX_RE = re.compile(r"^    ([0-9a-f]{2}(?: [0-9a-f]{2})*)$")
+REV_MAX_MSG = 256 << 10
+
+
+def _rev_messages(text):
+    """The server's Certificate and CertificateStatus handshake messages as
+    openssl s_client -msg prints them (direction <<<), as hex, plus the lines
+    Go needs. Nothing else of the output leaves the worker: it holds the
+    session block and, in TLS 1.2, the master key."""
+    doc = {"messages": [], "verify": "", "protocol": "", "ocsp_line": ""}
+    lines = text.splitlines()
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        if line.startswith(PQ_STOP):
+            break
+        m = REV_MSG_RE.match(line)
+        if m:
+            hexes = []
+            i += 1
+            while i < len(lines) and REV_HEX_RE.match(lines[i]):
+                hexes.append(REV_HEX_RE.match(lines[i]).group(1).replace(" ", ""))
+                i += 1
+            if len(doc["messages"]) < 4:
+                doc["messages"].append({"version": m.group(1), "type": m.group(3), "length": m.group(2),
+                                        "hex": "".join(hexes)[:2 * REV_MAX_MSG]})
+            continue
+        if line.startswith("Verify return code: ") or line.startswith("    Verify return code: "):
+            doc["verify"] = doc["verify"] or line.strip()[len("Verify return code: "):]
+        elif line.startswith("Protocol: ") or line.startswith("    Protocol  : "):
+            doc["protocol"] = doc["protocol"] or line.split(":", 1)[1].strip()
+        elif line.startswith("OCSP response: "):
+            doc["ocsp_line"] = line[len("OCSP response: "):].strip() or "present"
+        i += 1
+    return doc
+
+
+def cmd_revocation_probe(args):
+    """One handshake with the default offer that asks for a stapled OCSP
+    response (-status) and prints the handshake messages (-msg). stdin is
+    empty and -no-interactive is set: nothing is sent after the handshake
+    (decision 35). The worker returns facts only; Go decides."""
+    import subprocess
+
+    doc = {"endpoint": f"{args.host}:{args.port}", "started": _rfc3339(_now()), "duration_ms": 0,
+           "exit": None, "timed_out": False, "truncated": False, "client_cert_sent": bool(args.client_cert),
+           "argv": [], "stderr": ""}
+    name = args.server_name or args.host
+    try:
+        is_ip = bool(ipaddress.ip_address(name))
+    except ValueError:
+        is_ip = False
+    argv = [OPENSSL_BIN, "s_client", "-connect", f"{args.host}:{args.port}",
+            "-no-interactive", "-no_ticket", "-status", "-msg", "-verify_return_error",
+            "-min_protocol", "TLSv1.3" if args.tls_min == "1.3" else "TLSv1.2"]
+    if is_ip:
+        argv += ["-verify_ip", name, "-noservername"]
+    else:
+        argv += ["-servername", name, "-verify_hostname", name]
+    argv += ["-CAfile", args.ca_file] if args.ca_file else ["-CApath", "/etc/ssl/certs"]
+    if args.client_cert:
+        argv += ["-cert", args.client_cert, "-key", args.client_key]
+    doc["argv"] = argv[1:]
+    t0 = time.monotonic()
+    try:
+        r = subprocess.run(argv, input=b"", capture_output=True, timeout=args.timeout,
+                           check=False, env={"PATH": "/usr/bin:/bin"})
+        so, se, doc["exit"] = r.stdout, r.stderr, r.returncode
+    except subprocess.TimeoutExpired as e:
+        so, se, doc["timed_out"] = e.stdout or b"", e.stderr or b"", True
+    except OSError as e:
+        so, se = b"", ("could not run openssl: " + type(e).__name__).encode()
+    doc["duration_ms"] = int((time.monotonic() - t0) * 1000)
+    if len(so) > 4 * PQ_MAX_STDOUT:
+        doc["truncated"] = True
+    doc.update(_rev_messages(so[:4 * PQ_MAX_STDOUT].decode("utf-8", "replace")))
+    doc["stderr"] = _pq_clean(se[:PQ_MAX_STDERR].decode("utf-8", "replace"))
+    out(doc)
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise _Redirected(code, newurl)
+
+
+class _Redirected(Exception):
+    def __init__(self, code, url):
+        super().__init__(code, url)
+        self.code, self.url = code, url
+
+
+def cmd_fetch(args):
+    """One revocation lookup (DVT-SRS-181): an HTTP GET of a CRL or a POST of
+    an OCSP request to a URL Go took from the certificate. No proxy, no
+    redirect, no Authorization header, no client certificate; the body is
+    read up to --max-bytes. Facts only; Go decides."""
+    import base64
+
+    doc = {"url": args.url, "method": args.method, "status": 0, "content_type": "", "size": 0,
+           "body_b64": "", "truncated": False, "error": "", "redirect": ""}
+    if not (args.url.startswith("http://") or args.url.startswith("https://")):
+        doc["error"] = "refused: only http and https URLs are fetched"
+        out(doc)
+        return
+    data = bytes.fromhex(args.body_hex) if args.body_hex else None
+    req = urllib.request.Request(args.url, data=data, method=args.method)
+    if args.content_type:
+        req.add_header("Content-Type", args.content_type)
+    req.add_header("Accept", args.accept)
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect(),
+                                         urllib.request.HTTPSHandler(context=ssl.create_default_context()))
+    try:
+        with opener.open(req, timeout=args.timeout) as r:
+            body = r.read(args.max_bytes + 1)
+            doc["status"], doc["content_type"] = r.status, r.headers.get("Content-Type", "")
+    except _Redirected as e:
+        doc["status"], doc["redirect"] = e.code, e.url
+        doc["error"] = f"redirect to {e.url} not followed"
+        out(doc)
+        return
+    except urllib.error.HTTPError as e:
+        doc["status"], doc["error"] = e.code, f"HTTP {e.code}"
+        out(doc)
+        return
+    except Exception as e:
+        doc["error"] = classify_error(e)[2] if isinstance(e, OSError) else f"{type(e).__name__}: {e}"
+        out(doc)
+        return
+    if len(body) > args.max_bytes:
+        doc["truncated"], doc["size"] = True, len(body)
+        doc["error"] = f"response larger than {args.max_bytes} bytes"
+        out(doc)
+        return
+    doc["size"], doc["body_b64"] = len(body), base64.b64encode(body).decode()
+    out(doc)
+
+
 # ---- tls-probe over HTTP (DVT-SRS-105, -106)
 
 def _probe_http(sock, args, xs, web_host, target):
@@ -2244,6 +2386,23 @@ def main(argv=None):
     pq.add_argument("--server-name")
     pq.add_argument("--client-cert")
     pq.add_argument("--client-key")
+    rp = sub.add_parser("revocation-probe")
+    rp.add_argument("--host", required=True)
+    rp.add_argument("--port", type=int, required=True)
+    rp.add_argument("--timeout", type=float, default=30)
+    rp.add_argument("--tls-min", choices=sorted(TLS_MIN), default="1.2")
+    rp.add_argument("--ca-file")
+    rp.add_argument("--server-name")
+    rp.add_argument("--client-cert")
+    rp.add_argument("--client-key")
+    fe = sub.add_parser("fetch")
+    fe.add_argument("--url", required=True)
+    fe.add_argument("--method", choices=["GET", "POST"], required=True)
+    fe.add_argument("--body-hex")
+    fe.add_argument("--content-type")
+    fe.add_argument("--accept", required=True)
+    fe.add_argument("--max-bytes", type=int, required=True)
+    fe.add_argument("--timeout", type=float, default=30)
 
     def web(sp):
         # A DICOMweb target: base URL, TLS by its scheme, a token by file path
@@ -2303,6 +2462,8 @@ def main(argv=None):
      "reject": cmd_reject, "store": cmd_store, "find": cmd_find, "move": cmd_move,
      "compare": cmd_compare, "associate": cmd_associate, "tls-probe": cmd_tls_probe,
      "pq-probe": cmd_pq_probe,
+     "revocation-probe": cmd_revocation_probe,
+     "fetch": cmd_fetch,
      "qido": cmd_qido, "wado": cmd_wado, "stow": cmd_stow}[args.cmd](args)
 
 

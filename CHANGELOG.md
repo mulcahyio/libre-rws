@@ -14,6 +14,20 @@ QMS and retrospective design-file work for LibreDCM (Kanban board
 LibreDCM's behaviour unless stated.
 
 ### Added
+- **LibreDVT: certificate revocation checking (issue #67, PQC card L4e,
+  decisions 30, 33–36).** A target's `tls` block can set
+  `revocation: off | check | require` (default `check`), `crl_files` and
+  `revocation_lookups: allowed` (default `off`). One extra handshake per
+  run reads the server's chain and any stapled OCSP response; Go checks
+  the leaf and the intermediates against verified, current CRLs and OCSP
+  responses. A revoked certificate fails the steps that used it; an
+  undetermined status warns (`check`) or fails (`require`); under
+  `require` every checked certificate, intermediates included, needs a
+  revocation source (decision 38). With no
+  revocation source the reports say so and verdicts are unchanged.
+  Lookups carry no credentials, follow no redirects and are each listed.
+  The web UI's target form now also sets `legacy_ciphers` and
+  `old_version_probes`.
 - **LibreDVT: per-target TLS settings (issue #65, PQC card L4d,
   decisions 13–15).** A target's `tls` block can set
   `legacy_ciphers: allow` (RSA key-transport suites for that target only;

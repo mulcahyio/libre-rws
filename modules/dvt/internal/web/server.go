@@ -12,6 +12,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"reflect"
 	"sort"
 	"strconv"
 	"strings"
@@ -337,6 +338,8 @@ var targetFields = map[string]bool{
 	"base_url": true, "auth_type": true, "token_file": true,
 	"tls": true, "tls_min_version": true, "tls_ca_file": true, "tls_server_name": true,
 	"tls_client_cert_file": true, "tls_client_key_file": true, "tls_move_client_cert": true,
+	"tls_legacy_ciphers": true, "tls_old_version_probes": true, "tls_revocation": true,
+	"tls_revocation_lookups": true, "tls_crl_files": true,
 }
 
 // TargetFromForm builds a target from the web form with the same schema
@@ -367,7 +370,14 @@ func TargetFromForm(f url.Values) (store.Target, error) {
 		t.Auth = &store.Auth{Type: g("auth_type"), TokenFile: g("token_file")}
 	}
 	tl := store.TLS{MinVersion: g("tls_min_version"), CAFile: g("tls_ca_file"), ServerName: g("tls_server_name"),
-		ClientCertFile: g("tls_client_cert_file"), ClientKeyFile: g("tls_client_key_file"), MoveClientCert: g("tls_move_client_cert")}
+		ClientCertFile: g("tls_client_cert_file"), ClientKeyFile: g("tls_client_key_file"), MoveClientCert: g("tls_move_client_cert"),
+		LegacyCiphers: g("tls_legacy_ciphers"), OldVersionProbes: g("tls_old_version_probes"),
+		Revocation: g("tls_revocation"), RevocationLookups: g("tls_revocation_lookups")}
+	for _, f := range strings.Split(g("tls_crl_files"), ",") {
+		if f = strings.TrimSpace(f); f != "" {
+			tl.CRLFiles = append(tl.CRLFiles, f)
+		}
+	}
 	switch g("tls") {
 	case "", "on":
 	default:
@@ -375,7 +385,7 @@ func TargetFromForm(f url.Values) (store.Target, error) {
 	}
 	// Any TLS setting turns TLS on, so a forgotten checkbox never means
 	// clear text.
-	if g("tls") == "on" || tl != (store.TLS{}) {
+	if g("tls") == "on" || !reflect.DeepEqual(tl, store.TLS{}) {
 		t.TLS = &tl
 	}
 	return t, t.Normalize()

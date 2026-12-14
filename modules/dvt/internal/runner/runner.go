@@ -39,6 +39,8 @@ type Engines interface {
 	Stow(ctx context.Context, w engine.Web, study string, batchSize int, files []string) (engine.StowResult, string, error)
 	TLSProbeWeb(ctx context.Context, w engine.Web, mode, version string) (engine.ProbeResult, string, error)
 	PQProbe(ctx context.Context, t engine.PQTarget, offer string) (engine.PQProbeResult, string, error)
+	RevocationProbe(ctx context.Context, t engine.PQTarget) (engine.RevocationProbeResult, string, error)
+	Fetch(ctx context.Context, url, method string, body []byte, contentType, accept string, maxBytes int64, timeout time.Duration) (engine.FetchResult, string, error)
 }
 
 // Runner runs plans.
@@ -127,6 +129,12 @@ func (rn *Runner) Run(ctx context.Context, id string, p *plan.Plan, t *store.Tar
 		if progress != nil {
 			progress(r)
 		}
+	}
+	// Certificate revocation (DVT-SRS-180, decision 35): one probe after
+	// the steps, its result applied to the steps that saw the same leaf.
+	if t != nil && !rejected && t.HasTLS() && ctx.Err() == nil {
+		r.Revocation = rn.revocation(ctx, p, t)
+		applyRevocation(r, r.Revocation)
 	}
 	// Endpoint identity probe (DVT-SRS-170): only when the plan was accepted
 	// for a TLS target and the run was not cancelled; information only.

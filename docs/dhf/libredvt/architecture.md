@@ -134,6 +134,7 @@ LibreDVT is a QMS tool, so these are recorded as tool configuration items
 | lxml | 6.1.3 | indirect, dicom-validator (DocBook parsing at build time) | BSD-3 |
 | pyparsing | 3.3.3 | indirect, dicom-validator | MIT |
 | go.yaml.in/yaml/v3 | already a libre-rws dependency | plan parsing | MIT/Apache-2.0 |
+| golang.org/x/crypto (package `ocsp` only) | v0.60.0, already a libre-rws dependency (LibreWT); no change to `go.mod`/`go.sum` | parse and verify OCSP responses for revocation (LibreDVT 0.3, issue #67, DVT-SRS-180); its missing responder-EKU check is done by LibreDVT itself (decision log entry 37) | BSD-3 |
 
 All are compatible with LibreDVT's Apache-2.0 licence. DVTk (LGPL) and
 Wireshark (GPL) are not used in v0.1.
@@ -445,9 +446,35 @@ is Python's default list, the v0.2 offer, unchanged. `old_version_probes`
 is enforced in Go before the worker is called. The run records the
 target's TLS settings and its failed handshakes (`tls_settings`,
 `handshake_failures`, evidence model §3).
-Revocation uses CRL files configured for the target, and, when the target
-allows network lookups, the certificate's CRL distribution points and OCSP
-responder; the method details are settled in card L4e.
+Revocation was built in card L4e (issue #67; decision log entries 33–36).
+Once per run, after the steps, the worker runs one more handshake,
+`openssl s_client -status -msg`, with empty stdin and
+`-no-interactive` (no application data sent), and returns only the hex of
+the server's Certificate and CertificateStatus handshake messages, the
+verify result, the protocol and the OCSP summary line. Go decodes the
+messages exactly (RFC 8446 §4.4.2 and RFC 5246 §7.4.2 / RFC 6066 §8):
+every length must add up, and any surplus, unknown type or contradiction
+with OpenSSL's own summary is an engine error. The chain and the stapled
+OCSP response come from those bytes, never from OpenSSL's text. Go then
+checks the leaf and each intermediate (not self-signed anchors) against
+three sources. The first is a stapled OCSP response (`x/crypto/ocsp`;
+signature by the issuer or by an issuer-signed responder with the
+OCSP-signing EKU; serial; thisUpdate/nextUpdate). The second is the
+target's CRL files (`crypto/x509`; issuer signature; currency). The third,
+only with `revocation_lookups: allowed`, is the certificate's own HTTP(S)
+CRL distribution points and OCSP URLs. For lookups the worker's `fetch`
+command makes one request at a time, with no proxy, no redirects, no
+Authorization header, no client certificate, and the plan's
+`max_response_bytes`. A revocation in any valid source wins. Otherwise a
+certificate is good if any source says so validly, undetermined if
+sources existed but none could tell, and `no_source` if there were none.
+The chain takes the worst status. The result applies to each step whose
+own connection verified the same leaf (SHA-256 recorded by the step):
+v0.2 steps get the assertion `tls.revocation`, and v0.1 steps get a
+message and, for a warning, the verdict pass with warnings. `no_source`
+under `check` adds nothing to steps (entry 33), so 0.2 plans keep their
+verdicts. The issuer of an intermediate is looked up in the target's CA
+file or the image trust store.
 
 ### 8.5 Test peers
 

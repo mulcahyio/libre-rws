@@ -2,11 +2,13 @@ package runner
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/mulcahyio/libre-rws/modules/dvt/internal/engine"
 	"github.com/mulcahyio/libre-rws/modules/dvt/internal/plan"
@@ -31,6 +33,10 @@ type fake struct {
 	stowFn   func(w engine.Web, study string, batch int, files []string) engine.StowResult
 	probeW   func(w engine.Web, mode, version string) engine.ProbeResult
 	pqFn     func(t engine.PQTarget, offer string) (engine.PQProbeResult, error)
+	revFn    func(t engine.PQTarget) (engine.RevocationProbeResult, string, error)
+	fetchFn  func(url, method string, body []byte) engine.FetchResult
+	fetched  []string          // revocation lookups, in order
+	revCalls int               // revocation probes (run-level, like the identity probe, not in calls)
 	versions map[string]string // nil = {"fake": "1"}
 	targets  []engine.PQTarget
 	webs     []engine.Web
@@ -91,6 +97,30 @@ func (f *fake) TLSProbe(_ context.Context, p engine.Peer, mode, version string) 
 		return f.probe(p, mode, version), "{}", f.err
 	}
 	return engine.ProbeResult{}, "{}", f.err
+}
+
+// RevocationProbe: by default a recorded handshake without a stapled
+// response, so a target with no CRL file and no lookups has no revocation
+// source and nothing changes on its steps (decision 33).
+func (f *fake) RevocationProbe(_ context.Context, t engine.PQTarget) (engine.RevocationProbeResult, string, error) {
+	f.revCalls++
+	if f.revFn != nil {
+		return f.revFn(t)
+	}
+	var r engine.RevocationProbeResult
+	b, err := os.ReadFile(filepath.Join("..", "engine", "testdata", "revocation", "tls13-no-staple.json"))
+	if err == nil {
+		err = json.Unmarshal(b, &r)
+	}
+	return r, "{}", err
+}
+
+func (f *fake) Fetch(_ context.Context, url, method string, body []byte, ctype, accept string, maxBytes int64, timeout time.Duration) (engine.FetchResult, string, error) {
+	f.fetched = append(f.fetched, url)
+	if f.fetchFn != nil {
+		return f.fetchFn(url, method, body), "{}", nil
+	}
+	return engine.FetchResult{URL: url, Method: method, Error: "connection refused"}, "{}", nil
 }
 
 func (f *fake) PQProbe(_ context.Context, t engine.PQTarget, offer string) (engine.PQProbeResult, string, error) {

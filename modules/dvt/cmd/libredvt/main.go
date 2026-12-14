@@ -330,6 +330,15 @@ func printTLS(r *result.Run) {
 	for _, f := range r.HandshakeFailures {
 		fmt.Printf("failed TLS handshake: %s\n", report.HandshakeFailureLine(f))
 	}
+	if rv := r.Revocation; rv != nil {
+		fmt.Printf("revocation: %s\n", report.RevocationLine(rv))
+		for _, c := range rv.Certificates {
+			fmt.Printf("revocation: certificate %s\n", report.RevocationCertLine(c))
+		}
+		for _, f := range rv.Fetches {
+			fmt.Printf("revocation: lookup %s\n", report.RevocationFetchLine(f))
+		}
+	}
 }
 
 // printIdentity prints what the run learned about the endpoint, as the

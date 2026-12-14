@@ -383,8 +383,8 @@ func probeProps(p string, pr *result.ProbeInfo) []junitProperty {
 // TLSSettingsLine is the target's per-target TLS settings on one line
 // (DVT-SRS-175, -177, decision 14).
 func TLSSettingsLine(t *result.TLSSettings) string {
-	s := fmt.Sprintf("TLS %s or later; legacy cipher suites: %s; old-version probes: %s; client certificate: %s; trust: %s",
-		t.MinVersion, t.LegacyCiphers, t.OldVersionProbes, yesno(t.ClientCert), t.Trust)
+	s := fmt.Sprintf("TLS %s or later; legacy cipher suites: %s; old-version probes: %s; client certificate: %s; trust: %s; revocation: %s (lookups %s, %d CRL file(s))",
+		t.MinVersion, t.LegacyCiphers, t.OldVersionProbes, yesno(t.ClientCert), t.Trust, t.Revocation, t.RevocationLookups, t.CRLFiles)
 	if t.MoveClientCert != "" {
 		s += "; client certificate on C-MOVE to LibreDVT: " + t.MoveClientCert
 	}
@@ -410,6 +410,83 @@ func junitTLS(r *result.Run) []junitProperty {
 	ps = append(ps, junitProperty{"tls.handshake_failures", fmt.Sprint(len(r.HandshakeFailures))})
 	for i, f := range r.HandshakeFailures {
 		ps = append(ps, junitProperty{fmt.Sprintf("tls.handshake_failure.%d", i+1), HandshakeFailureLine(f)})
+	}
+	return ps
+}
+
+// revocationText says what each run-level revocation status means.
+var revocationText = map[string]string{
+	"good":         "not revoked: every checked certificate is good",
+	"revoked":      "REVOKED",
+	"undetermined": "could not be determined",
+	"no_source":    "not checked: no revocation source (no CRL file, no lookups allowed, no OCSP response stapled)",
+	"off":          "not checked (tls.revocation: off)",
+	"engine_error": "engine error",
+}
+
+// RevocationLine is the run's revocation check on one line (DVT-SRS-180).
+func RevocationLine(rv *result.Revocation) string {
+	text := firstNonEmpty(revocationText[rv.Status], rv.Status)
+	if rv.Status == "no_source" {
+		var none []string
+		for _, c := range rv.Certificates {
+			if c.Status == "no_source" {
+				none = append(none, c.Subject)
+			}
+		}
+		if len(none) < len(rv.Certificates) {
+			text = fmt.Sprintf("partly checked: no revocation source for %s; the other certificates are not revoked", strings.Join(none, ", "))
+		}
+	}
+	s := fmt.Sprintf("%s (policy %s", text, rv.Policy)
+	if rv.Probed {
+		s += fmt.Sprintf(", OCSP response stapled: %s", yesno(rv.Stapled))
+	}
+	s += ")"
+	if rv.Detail != "" {
+		s += ": " + rv.Detail
+	}
+	return s
+}
+
+// RevocationCertLine is one checked certificate with its sources.
+func RevocationCertLine(c result.CertRevocation) string {
+	s := fmt.Sprintf("%s: %s", c.Subject, c.Status)
+	for _, x := range c.Sources {
+		s += fmt.Sprintf("; %s %s: %s", x.Kind, x.Ref, x.Outcome)
+		if x.Detail != "" {
+			s += " (" + x.Detail + ")"
+		}
+		if !x.NextUpdate.IsZero() {
+			s += fmt.Sprintf(", valid %s to %s", x.ThisUpdate.UTC().Format(time.RFC3339), x.NextUpdate.UTC().Format(time.RFC3339))
+		}
+		if !x.RevokedAt.IsZero() {
+			s += ", revoked at " + x.RevokedAt.UTC().Format(time.RFC3339)
+		}
+	}
+	return s
+}
+
+// RevocationFetchLine is one lookup LibreDVT made (DVT-SRS-181).
+func RevocationFetchLine(f result.RevocationFetch) string {
+	s := fmt.Sprintf("%s %s", f.Method, f.URL)
+	if f.Status != 0 {
+		s += fmt.Sprintf(": HTTP %d, %d bytes", f.Status, f.Size)
+	}
+	if f.Error != "" {
+		s += ": " + f.Error
+	}
+	return s
+}
+
+// junitRevocation are the run's revocation facts as properties.
+func junitRevocation(rv *result.Revocation) []junitProperty {
+	ps := []junitProperty{{"revocation", RevocationLine(rv)}, {"revocation.status", rv.Status}}
+	for i, c := range rv.Certificates {
+		ps = append(ps, junitProperty{fmt.Sprintf("revocation.certificate.%d", i+1), RevocationCertLine(c)})
+	}
+	for i, f := range rv.Fetches {
+		ps = append(ps, junitProperty{fmt.Sprintf("revocation.lookup.%d", i+1), RevocationFetchLine(f)})
 	}
 	return ps
 }

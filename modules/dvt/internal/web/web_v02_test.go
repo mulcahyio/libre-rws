@@ -113,6 +113,12 @@ func TestTargetFormsUseTheTargetFileSchema(t *testing.T) {
 		{"DICOMweb https bearer", "{name: w, class: lab, protocol: dicomweb, base_url: \"https://pacs.lab.example/dicom-web/\", auth: {type: bearer, token_file: /run/secrets/tok}, tls: {ca_file: /run/secrets/ca.pem}}",
 			vals("protocol", "dicomweb", "name", "w", "class", "lab", "base_url", "https://pacs.lab.example/dicom-web/", "auth_type", "bearer", "token_file", "/run/secrets/tok",
 				"tls_min_version", "", "tls_ca_file", "/run/secrets/ca.pem", "tls_server_name", "", "tls_client_cert_file", "", "tls_client_key_file", "")},
+		{"DIMSE v0.3 TLS settings", "{name: a, class: lab, protocol: dimse, host: h, port: 2762, called_aet: P, calling_aet: L, tls: {ca_file: /run/secrets/ca.pem, legacy_ciphers: allow, old_version_probes: refused, revocation: require, revocation_lookups: allowed, crl_files: [/run/secrets/a.crl, /run/secrets/b.crl]}}",
+			vals("protocol", "dimse", "name", "a", "class", "lab", "host", "h", "port", "2762", "called_aet", "P", "calling_aet", "L", "tls_ca_file", "/run/secrets/ca.pem",
+				"tls_legacy_ciphers", "allow", "tls_old_version_probes", "refused", "tls_revocation", "require", "tls_revocation_lookups", "allowed",
+				"tls_crl_files", " /run/secrets/a.crl, /run/secrets/b.crl ,")},
+		{"DICOMweb revocation off", "{name: w, protocol: dicomweb, base_url: \"https://pacs.lab.example/dicom-web\", auth: {type: none}, tls: {revocation: \"off\"}}",
+			vals("protocol", "dicomweb", "name", "w", "base_url", "https://pacs.lab.example/dicom-web", "auth_type", "none", "tls_revocation", "off")},
 		{"DICOMweb no auth", "{name: w, protocol: dicomweb, base_url: \"https://pacs.lab.example/dicom-web\", auth: {type: none}}",
 			vals("protocol", "dicomweb", "name", "w", "class", "", "base_url", "https://pacs.lab.example/dicom-web", "auth_type", "none", "token_file", "")},
 		{"DICOMweb loopback http bearer", "{name: w, class: lab, protocol: dicomweb, base_url: \"http://127.0.0.1:8042/dicom-web\", auth: {type: bearer, token_file: /run/secrets/tok}}",
@@ -248,7 +254,8 @@ func TestTargetsPageKeepsSecretsByReference(t *testing.T) {
 	if strings.Contains(page, `type="password"`) || strings.Contains(page, `name="token"`) || strings.Contains(page, `name="private_key"`) || strings.Contains(strings.ToLower(page), "<script") {
 		t.Error("targets page has a secret-value field or script")
 	}
-	for _, f := range []string{"tls_ca_file", "tls_client_key_file", "token_file", "base_url", "tls_move_client_cert", `name="protocol" value="dimse"`, `name="protocol" value="dicomweb"`} {
+	for _, f := range []string{"tls_ca_file", "tls_client_key_file", "token_file", "base_url", "tls_move_client_cert",
+		"tls_legacy_ciphers", "tls_old_version_probes", "tls_revocation", "tls_revocation_lookups", "tls_crl_files", `id="w_tls_crl_files"`, `name="protocol" value="dimse"`, `name="protocol" value="dicomweb"`} {
 		if !strings.Contains(page, f) {
 			t.Errorf("targets page lacks form field %s", f)
 		}

@@ -121,6 +121,22 @@ connection that used a suite without forward secrecy under
 outcome `warn` (v0.2 steps) or a message starting "warning: legacy cipher
 suite" and the verdict pass with warnings (v0.1 steps).
 
+Since card L4e a run against a TLS target also carries `revocation` =
+{`endpoint`, `started`, `policy`, `lookups`, `crl_files`, `status`
+(`good`, `revoked`, `undetermined`, `no_source`, `off` or
+`engine_error`), `detail`, `leaf_sha256`, `probed`, `stapled`,
+`certificates` = list of {`subject`, `sha256`, `status`, `sources` = list
+of {`kind` (`stapled_ocsp`, `crl_file`, `crl_lookup`, `ocsp_lookup`),
+`ref`, `outcome`, `detail`, `this_update`, `next_update`, `revoked_at`}},
+`fetches` = list of {`url`, `method`, `status`, `size`, `error`}}, and
+`tls_settings` gains `revocation`, `revocation_lookups` and `crl_files`
+(a count) (DVT-SRS-180, -181, -182). A step whose own connection verified
+the probed leaf gets the assertion `tls.revocation` (v0.2 steps; expected
+"not revoked"; outcome pass, warn or fail) or a message starting
+"revocation:" or "warning: revocation" (v0.1 steps). A step that saw
+another leaf gets "cannot be determined". `no_source` under `check` adds
+nothing to steps.
+
 `HTTPInfo`: `method`, `url`, `request_headers` (map of lists; the value of
 `Authorization` is `[REDACTED]`), `status`, `response_headers`, `body` =
 {`content_type`, `size`, `sha256`, `excerpt`, `excerpt_truncated`},

@@ -156,7 +156,16 @@ and lists each failed TLS handshake by target and called AE title (or base
 URL), with the error and what LibreDVT offered. These are per-target
 settings (decisions 13–15 in the
 [decision log](../../docs/dhf/libredvt/decision-log.md), entry 32).
-Certificate revocation (CRL/OCSP) is not checked yet (card L4e).
+Certificate revocation (v0.3): with `revocation: check` (the default) a
+target's leaf and intermediate certificates are checked once per run
+against an OCSP response the server staples, the CRL files in
+`crl_files`, and, only if the target sets `revocation_lookups: allowed`,
+the CRL and OCSP URLs in the certificates. A revoked certificate fails
+the steps that used it. A status that cannot be determined warns (fails
+under `require`). With no source at all the reports say "not checked: no
+revocation source" and nothing else changes. `revocation: off` turns the
+check off. Lookups carry no credentials, follow no redirects and are each
+listed in the report (decisions 33–36).
 
 ```yaml
 targets:
@@ -166,7 +175,8 @@ targets:
     port: 11112
     called_aet: OLDGW
     calling_aet: LIBREDVT
-    tls: {ca_file: /pki/lab-ca.pem, legacy_ciphers: allow, old_version_probes: refused}
+    tls: {ca_file: /pki/lab-ca.pem, legacy_ciphers: allow, old_version_probes: refused,
+          revocation: require, crl_files: [/pki/lab-inter.crl]}
 ```
 
 ### DICOMweb tests (v0.2, DRAFT)

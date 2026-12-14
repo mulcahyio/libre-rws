@@ -281,5 +281,8 @@ func v01TLS(s *result.Step, t *store.Target, info *result.TLSInfo, tlsErr string
 		return false
 	}
 	s.Messages = append(s.Messages, tlsText(info))
+	if info.Peer != nil {
+		s.PeerLeaf = info.Peer.SHA256
+	}
 	return v01Cipher(s, t, info)
 }

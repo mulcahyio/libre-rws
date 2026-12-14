@@ -67,6 +67,9 @@ func JUnit(r *result.Run) ([]byte, error) {
 	if r.TLSSettings != nil || len(r.HandshakeFailures) > 0 {
 		s.Properties = append(s.Properties, junitTLS(r)...) // DVT-SRS-175, -176, -177
 	}
+	if r.Revocation != nil {
+		s.Properties = append(s.Properties, junitRevocation(r.Revocation)...) // DVT-SRS-180, -181
+	}
 	for _, k := range sortedKeys(r.Versions) {
 		s.Properties = append(s.Properties, junitProperty{"version." + k, r.Versions[k]})
 	}
@@ -171,6 +174,9 @@ var Funcs = template.FuncMap{
 	"kxline":         KeyExchangeLine,
 	"tlsline":        TLSSettingsLine,
 	"hsline":         HandshakeFailureLine,
+	"revline":        RevocationLine,
+	"revcert":        RevocationCertLine,
+	"revfetch":       RevocationFetchLine,
 	"probeStatement": func() string { return result.ProbeStatement },
 	"probes": func(e *result.Evidence) bool {
 		for _, x := range e.Exchanges {

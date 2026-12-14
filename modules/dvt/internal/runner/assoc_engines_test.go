@@ -53,25 +53,30 @@ func runReal(t *testing.T, src string, tg *store.Target, scp engine.SCP) *result
 
 func msgs(r *result.Run) string { return strings.Join(r.Steps[0].Messages, " | ") }
 
-// stepConns returns the connections the peer saw for the plan's steps: the
-// last connection of a run against a TLS target is the Endpoint identity
-// probe (v0.3, DVT-SRS-170), which is checked here to have sent nothing
-// after the handshake and is then left out, so the v0.2 checks below stay
-// as they were.
+// stepConns returns the connections the peer saw for the plan's steps. The
+// last connections of a run against a TLS target are the revocation probe
+// (v0.3, DVT-SRS-182) and then the Endpoint identity probe (DVT-SRS-170);
+// each is checked here to have sent nothing after the handshake and is
+// then left out, so the v0.2 checks below stay as they were.
 func stepConns(t *testing.T, r *result.Run, p *fakepeer.Peer) []fakepeer.Conn {
 	t.Helper()
 	c := p.Conns()
-	if r.IdentityProbe == nil || strings.HasPrefix(r.IdentityProbe.NotDetermined, "engine:") {
-		return c
+	n := 0
+	if r.Revocation != nil && r.Revocation.Probed {
+		n++
 	}
-	if len(c) == 0 {
-		t.Fatalf("identity probe recorded (%+v) but the peer saw no connection", r.IdentityProbe)
+	if r.IdentityProbe != nil && !strings.HasPrefix(r.IdentityProbe.NotDetermined, "engine:") {
+		n++
 	}
-	last := c[len(c)-1]
-	if last.RQ != nil || len(last.PDUs) > 0 || last.PData != 0 {
-		t.Fatalf("the identity probe sent data after the handshake: %+v", last)
+	if len(c) < n {
+		t.Fatalf("%d run-level probe(s) recorded (revocation %+v, identity %+v) but the peer saw %d connection(s)", n, r.Revocation, r.IdentityProbe, len(c))
 	}
-	return c[:len(c)-1]
+	for _, last := range c[len(c)-n:] {
+		if last.RQ != nil || len(last.PDUs) > 0 || last.PData != 0 {
+			t.Fatalf("a run-level probe sent data after the handshake: %+v", last)
+		}
+	}
+	return c[:len(c)-n]
 }
 
 // goodScript meets every expectation of assocPlan.
