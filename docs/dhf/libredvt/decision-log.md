@@ -190,9 +190,11 @@ conflicted for targets without any revocation source. His answer, verbatim:
 
 Source: decisions 30 and 33–36 above; choices made while building card L4e
 (issue #67) that follow from them or from DVT-SRS-180…-182, recorded so a
-reviewer can check them. Entry 38 is open for Patrick's review.
+reviewer can check them. Entry 38 was confirmed by Patrick on 2026-12-14
+in the Hermes desktop chat, verbatim: "Decision 38, yes make the default =
+yes."
 
 | # | Decision | Status | Where applied |
 |---|---|---|---|
 | 37 | How sources combine: a CRL or OCSP response counts only when signed by the certificate's issuer (OCSP: or by an issuer-signed responder with the OCSP-signing EKU; `x/crypto/ocsp` does not check the EKU, LibreDVT does), for that serial, and current (`thisUpdate` at most 5 minutes ahead, `nextUpdate` present and not passed). A revocation listed in any valid source wins, even in an expired CRL (a revocation is permanent). Otherwise a certificate is good if any source says so validly. Self-signed certificates the server sends along are not checked. The issuer of an intermediate is looked up in the target's CA file or the image trust store. Lookups use the plan's `limits.max_response_bytes` (DVT-SRS-154). A CRL file that cannot be read counts as a source that could not tell, never as absent. When the leaf was checked but an intermediate had no source, reports say "partly checked" | Final | DVT-SRS-180, -181, -182; `engine/revocation.go`, `runner/revocation.go` |
-| 38 | Under `require`, every checked certificate needs a source: an intermediate with no CRL file covering it and no lookups fails the run's steps, even when the leaf was checked. This follows DVT-SRS-180 ("leaf and intermediate certificates") literally | Proposed (Patrick to confirm) | DVT-SRS-180; `TestRealRevocation` case "good, lookups" |
+| 38 | Under `require`, every checked certificate needs a source: an intermediate with no CRL file covering it and no lookups fails the run's steps, even when the leaf was checked. This follows DVT-SRS-180 ("leaf and intermediate certificates") literally. Confirmed by Patrick 2026-12-14 | Final | DVT-SRS-180; `TestRealRevocation` case "good, lookups" |

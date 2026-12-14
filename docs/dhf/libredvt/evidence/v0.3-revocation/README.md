@@ -116,6 +116,8 @@ engines tests.
 
 ## Open
 
-- Decision log entry 38 (Proposed): under `require`, an intermediate with
-  no revocation source fails the steps. Default: keep (strict).
-- Push, PR and merge wait for Patrick's OK.
+- Decision log entry 38: under `require`, an intermediate with no
+  revocation source fails the steps. Confirmed (Final) by Patrick on
+  2026-12-14: "Decision 38, yes make the default = yes."
+- Push and PR approved by Patrick 2026-12-14 ("Yes push and open the
+  PR"); merge waits for his OK.

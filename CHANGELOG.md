@@ -21,7 +21,9 @@ LibreDCM's behaviour unless stated.
   run reads the server's chain and any stapled OCSP response; Go checks
   the leaf and the intermediates against verified, current CRLs and OCSP
   responses. A revoked certificate fails the steps that used it; an
-  undetermined status warns (`check`) or fails (`require`). With no
+  undetermined status warns (`check`) or fails (`require`); under
+  `require` every checked certificate, intermediates included, needs a
+  revocation source (decision 38). With no
   revocation source the reports say so and verdicts are unchanged.
   Lookups carry no credentials, follow no redirects and are each listed.
   The web UI's target form now also sets `legacy_ciphers` and
