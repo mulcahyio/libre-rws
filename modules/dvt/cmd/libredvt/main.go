@@ -306,6 +306,7 @@ func runCmd(args []string) int {
 		fmt.Println("run error:", r.Error)
 	}
 	printIdentity(r)
+	printTLS(r)
 	fmt.Printf("verdict: %s (%s)\n", r.Verdict, p.Name)
 	if err := writeOutputs(r, runner.SecretsFor(tgt, ""), *junit, *htmlOut, *jsonOut); err != nil {
 		fmt.Fprintln(os.Stderr, err)
@@ -315,6 +316,20 @@ func runCmd(args []string) int {
 		return 0
 	}
 	return 1
+}
+
+// printTLS prints the target's TLS settings and every failed handshake,
+// by target and AE title (DVT-SRS-175, -176, -177).
+func printTLS(r *result.Run) {
+	if r.TLSSettings != nil {
+		fmt.Printf("tls settings: %s\n", report.TLSSettingsLine(r.TLSSettings))
+	}
+	if r.TLSSettings != nil || len(r.HandshakeFailures) > 0 {
+		fmt.Printf("failed TLS handshakes: %d\n", len(r.HandshakeFailures))
+	}
+	for _, f := range r.HandshakeFailures {
+		fmt.Printf("failed TLS handshake: %s\n", report.HandshakeFailureLine(f))
+	}
 }
 
 // printIdentity prints what the run learned about the endpoint, as the

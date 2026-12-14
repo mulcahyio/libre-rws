@@ -57,7 +57,7 @@ func (w Web) args(cmd string) []string {
 		if t == nil {
 			t = &TLS{}
 		}
-		a = append(a, t.trustArgs()...)
+		a = append(a, t.offerArgs()...)
 		if t.ClientCert != "" {
 			a = append(a, "--client-cert", t.ClientCert, "--client-key", t.ClientKey)
 		}
@@ -585,7 +585,7 @@ func (c Config) TLSProbeWeb(ctx context.Context, w Web, mode, version string) (P
 	if t == nil {
 		t = &TLS{}
 	}
-	args = append(args, t.trustArgs()...)
+	args = append(args, t.offerArgs()...)
 	args = append(args, "--mode", mode)
 	if mode == "tls_version" {
 		args = append(args, "--tls-version", version)

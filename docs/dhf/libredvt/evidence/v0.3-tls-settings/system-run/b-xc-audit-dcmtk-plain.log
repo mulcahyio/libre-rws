@@ -1,0 +1,12 @@
+target: dcmtk-plain (dcmtk-plain:11112, called AE STORESCP, calling AE LIBREDVT, TLS 1.2+, class lab)
+failed   negotiate-verification   associate connection_closed error: TLS-HANDSHAKE: the connection was reset (ConnectionResetError); TLS: not established
+failed   echo-over-tls            echo      TLS error: [Errno 104] Connection reset by peer
+failed   plaintext-refused        tls_reject fail tls_reject.refused plaintext: expected refused, got accepted dicom_reply: the target answered the A-ASSOCIATE-RQ with A-ASSOCIATE-AC
+passed   tls10-refused            tls_reject 1 assertion(s) checked; verdict pass
+passed   tls11-refused            tls_reject 1 assertion(s) checked; verdict pass
+identity: key exchange not determined (problem: the target closed the connection during the handshake) (information only; Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps.)
+tls settings: TLS 1.2 or later; legacy cipher suites: refuse; old-version probes: allowed; client certificate: no; trust: configured CA file; client certificate on C-MOVE to LibreDVT: required
+failed TLS handshakes: 2
+failed TLS handshake: target dcmtk-plain, called AE STORESCP, dcmtk-plain:11112, step negotiate-verification: connection_closed error: the connection was reset (ConnectionResetError) (offered TLS 1.2 or later, forward-secret suites only)
+failed TLS handshake: target dcmtk-plain, called AE STORESCP, dcmtk-plain:11112, step echo-over-tls: tls error: [Errno 104] Connection reset by peer (offered TLS 1.2 or later, forward-secret suites only)
+verdict: fail (Generic DICOM TLS audit)

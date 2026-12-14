@@ -111,6 +111,16 @@ A run against a TLS target also carries `identity_probe` = {`endpoint`,
 never an input to a verdict (DVT-SRS-170). Both additions are optional
 fields; the schema stays `libredvt.evidence/1`.
 
+Since card L4d a run against a TLS target also carries `tls_settings` =
+{`min_version`, `legacy_ciphers`, `old_version_probes`, `move_client_cert`,
+`client_cert` (configured or not), `trust`} and `handshake_failures` =
+list of {`step`, `target`, `called_aet` or `base_url`, `endpoint`,
+`error_class`, `detail`, `offer`} (DVT-SRS-175, -176, -177). A step
+connection that used a suite without forward secrecy under
+`legacy_ciphers: allow` gets the assertion `tls.forward_secrecy` with
+outcome `warn` (v0.2 steps) or a message starting "warning: legacy cipher
+suite" and the verdict pass with warnings (v0.1 steps).
+
 `HTTPInfo`: `method`, `url`, `request_headers` (map of lists; the value of
 `Authorization` is `[REDACTED]`), `status`, `response_headers`, `body` =
 {`content_type`, `size`, `sha256`, `excerpt`, `excerpt_truncated`},

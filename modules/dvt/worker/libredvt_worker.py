@@ -228,11 +228,23 @@ def _load_trust(ctx, args):
         raise ConfigError(f"CA file not usable: {e.__class__.__name__}") from None
 
 
+# The TLS 1.2 offer of a target with `legacy_ciphers: allow` (DVT-SRS-175):
+# Python's default list (the v0.2 offer: forward-secret ECDHE/DHE suites,
+# SHA-1 MACs excluded), unchanged and first, followed by RSA key-transport
+# suites (no forward secrecy), including AES-SHA, which old devices often
+# have alone. Security level 2 stays. TLS 1.3 suites are not affected.
+LEGACY_CIPHERS = ("@SECLEVEL=2:ECDH+AESGCM:ECDH+CHACHA20:ECDH+AES:DHE+AES:!ECDH+SHA1:!DHE+SHA1:"
+                  "kRSA+AESGCM:kRSA+AES:!aNULL:!eNULL:!aDSS:!AESCCM")
+
+
 def tls_client_context(args, client_cert=True):
     """TLS 1.2+ (or 1.3), CA file or system store, SAN host-name check, optional
-    client certificate (DVT-SRS-100, -101, -102, -104)."""
+    client certificate (DVT-SRS-100, -101, -102, -104); legacy suites only
+    when the target allows them (DVT-SRS-175)."""
     ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)  # CERT_REQUIRED and check_hostname
     ctx.minimum_version = TLS_MIN[args.tls_min]
+    if getattr(args, "legacy_ciphers", False):
+        ctx.set_ciphers(LEGACY_CIPHERS)
     ctx.hostname_checks_common_name = False  # subjectAltName only (DVT-SRS-102)
     _load_trust(ctx, args)
     if client_cert and getattr(args, "client_cert", None):
@@ -2187,6 +2199,7 @@ def main(argv=None):
         sp.add_argument("--tls-min", choices=sorted(TLS_MIN), default="1.2")
         sp.add_argument("--ca-file")
         sp.add_argument("--server-name")
+        sp.add_argument("--legacy-ciphers", action="store_true")  # per target (DVT-SRS-175)
         if client_cert:
             sp.add_argument("--client-cert")
             sp.add_argument("--client-key")
@@ -2241,6 +2254,7 @@ def main(argv=None):
         sp.add_argument("--tls-min", choices=sorted(TLS_MIN), default="1.2")
         sp.add_argument("--ca-file")
         sp.add_argument("--server-name")
+        sp.add_argument("--legacy-ciphers", action="store_true")  # per target (DVT-SRS-175)
         sp.add_argument("--client-cert")
         sp.add_argument("--client-key")
         for name, default in (("max-response-bytes", 512 << 20), ("max-parts", 1000), ("max-part-bytes", 256 << 20),

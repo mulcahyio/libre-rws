@@ -94,6 +94,8 @@ func TestTargetSchemaIsStrict(t *testing.T) {
 		"[" + dimse + `,"tls":{"ca_file":"/s/ca.pem","client_cert_file":"/s/c.pem","client_key_file":"/s/c.key","server_name":"pacs.lab","min_version":"1.3","move_client_cert":"optional"}}]`,
 		"[" + webT + "}]",
 		"[" + webT + `,"auth":{"type":"bearer","token_file":"/s/tok"},"tls":{"ca_file":"/s/ca.pem"}}]`,
+		"[" + dimse + `,"tls":{"legacy_ciphers":"allow","old_version_probes":"refused"}}]`,
+		"[" + webT + `,"tls":{"legacy_ciphers":"refuse","old_version_probes":"allowed"}}]`,
 	}
 	for _, g := range good {
 		if _, err := DecodeTargetsJSON([]byte(g)); err != nil {
@@ -127,6 +129,9 @@ func TestTargetSchemaIsStrict(t *testing.T) {
 		"move_client_cert on web": "[" + webT + `,"tls":{"move_client_cert":"required"}}]`,
 		"bad move_client_cert":    "[" + dimse + `,"tls":{"move_client_cert":"never"}}]`,
 		"bad server name":         "[" + dimse + `,"tls":{"server_name":"a b"}}]`,
+		"bad legacy_ciphers":      "[" + dimse + `,"tls":{"legacy_ciphers":"yes"}}]`,
+		"legacy_ciphers bool":     "[" + dimse + `,"tls":{"legacy_ciphers":true}}]`,
+		"bad old_version_probes":  "[" + dimse + `,"tls":{"old_version_probes":"off"}}]`,
 		"duplicate name":          "[" + dimse + "}," + dimse + "}]",
 		"two documents":           "[" + dimse + "}] []",
 		"bad class":               `[{"name":"d","class":"staging","host":"h","port":1,"called_aet":"A","calling_aet":"B"}]`,
@@ -330,5 +335,18 @@ func TestLoadSecretsChecksCAAndClientKeyPair(t *testing.T) {
 		if err != nil && strings.Contains(err.Error(), "PRIVATE KEY") {
 			t.Errorf("%s: error quotes key material", name)
 		}
+	}
+}
+
+// The per-target TLS settings default to the v0.2 behaviour.
+// Verifies: DVT-SRS-175, DVT-SRS-177
+func TestTLSSettingsDefaults(t *testing.T) {
+	ts, err := DecodeTargetsJSON([]byte(`[{"name":"d","class":"lab","host":"h","port":104,"called_aet":"A","calling_aet":"B","tls":{}}]`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	c := ts[0].TLS
+	if c.LegacyCiphers != LegacyRefuse || c.OldVersionProbes != ProbesAllowed || c.MoveClientCert != "required" || c.MinVersion != "1.2" {
+		t.Fatalf("defaults: %+v", c)
 	}
 }

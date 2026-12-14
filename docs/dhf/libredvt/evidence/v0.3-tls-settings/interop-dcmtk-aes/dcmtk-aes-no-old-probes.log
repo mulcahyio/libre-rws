@@ -1,0 +1,15 @@
+target: dcmtk-aes-no-old-probes (dcmtk-aes:11112, called AE STORESCP, calling AE LIBREDVT, TLS 1.2+, class lab)
+passed   negotiate-verification   associate TLS: TLSv1.2 AES128-SHA, certificate verified; peer subject "O=LibreDVT L4d verification,CN=dcmtk-aes", issuer "O=LibreDVT L4d verification,CN=l4d-test-ca", SAN DNS [dcmtk-aes], SAN IP [], valid 2026-12-14T16:13:27.000Z to 2026-12-16T16:13:27.000Z, SHA-256 8072b75319a0b12f88f866f639fee85de3d603e1ddca390b1488ac3259f93cd3; client certificate offered: false; association accepted; max PDU 16384, Implementation Class UID "1.2.276.0.7230010.3.0.3.6.7", Version Name "OFFIS_DCMTK_367"; warn tls.forward_secrecy dcmtk-aes:11112: expected forward-secret cipher suite, got AES128-SHA legacy cipher suite (no forward secrecy) used; allowed for this target by tls.legacy_ciphers: allow; 4 assertion(s) checked; verdict pass with warnings
+passed   echo-over-tls            echo      TLS: TLSv1.2 AES128-SHA, certificate verified; peer subject "O=LibreDVT L4d verification,CN=dcmtk-aes", issuer "O=LibreDVT L4d verification,CN=l4d-test-ca", SAN DNS [dcmtk-aes], SAN IP [], valid 2026-12-14T16:13:27.000Z to 2026-12-16T16:13:27.000Z, SHA-256 8072b75319a0b12f88f866f639fee85de3d603e1ddca390b1488ac3259f93cd3; client certificate offered: false; warning: legacy cipher suite AES128-SHA (no forward secrecy) used; allowed for this target by tls.legacy_ciphers: allow; C-ECHO status 0x0000 (Success)
+passed   plaintext-refused        tls_reject 1 assertion(s) checked; verdict pass
+failed   tls10-refused            tls_reject config error: old-version probes disabled for this target (tls.old_version_probes: refused); refusal of TLS 1.0/1.1 not tested
+failed   tls11-refused            tls_reject config error: old-version probes disabled for this target (tls.old_version_probes: refused); refusal of TLS 1.0/1.1 not tested
+identity: TLS TLSv1.2, cipher AES128-SHA
+identity: certificate "O=LibreDVT L4d verification,CN=dcmtk-aes" issued by "O=LibreDVT L4d verification,CN=l4d-test-ca", valid until 2026-12-16T16:13:27.000Z (valid at the start of the run, 1 day(s) left), SHA-256 8072b75319a0b12f88f866f639fee85de3d603e1ddca390b1488ac3259f93cd3, verified
+identity: Implementation Class UID 1.2.276.0.7230010.3.0.3.6.7, Version Name OFFIS_DCMTK_367
+identity: key exchange TLSv1.2, group RSA (classical), by a probe with the default offer at 2026-12-14T16:13:34Z (information only; Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps.)
+identity: certificate algorithms CN=dcmtk-aes,O=LibreDVT L4d verification: key RSA 3072, signature SHA256-RSA, ok
+identity: certificate algorithms CN=l4d-test-ca,O=LibreDVT L4d verification: key RSA 3072, signature SHA256-RSA, ok
+tls settings: TLS 1.2 or later; legacy cipher suites: allow; old-version probes: refused; client certificate: no; trust: configured CA file; client certificate on C-MOVE to LibreDVT: required
+failed TLS handshakes: 0
+verdict: fail (Generic DICOM TLS audit)

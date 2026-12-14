@@ -64,6 +64,9 @@ func JUnit(r *result.Run) ([]byte, error) {
 		junitProperty{"run_id", r.ID}, junitProperty{"plan_sha256", r.PlanSHA256},
 		junitProperty{"target", r.TargetDesc}, junitProperty{"verdict", string(r.Verdict)})
 	s.Properties = append(s.Properties, junitIdentity(r)...)
+	if r.TLSSettings != nil || len(r.HandshakeFailures) > 0 {
+		s.Properties = append(s.Properties, junitTLS(r)...) // DVT-SRS-175, -176, -177
+	}
 	for _, k := range sortedKeys(r.Versions) {
 		s.Properties = append(s.Properties, junitProperty{"version." + k, r.Versions[k]})
 	}
@@ -166,6 +169,8 @@ var Funcs = template.FuncMap{
 	// v0.2 evidence (DVT-SRS-145)
 	"identity":       EndpointIdentity,
 	"kxline":         KeyExchangeLine,
+	"tlsline":        TLSSettingsLine,
+	"hsline":         HandshakeFailureLine,
 	"probeStatement": func() string { return result.ProbeStatement },
 	"probes": func(e *result.Evidence) bool {
 		for _, x := range e.Exchanges {

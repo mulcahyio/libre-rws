@@ -80,7 +80,9 @@ DICOMweb target.
 | `server_name` | string | no | target host | name checked against the certificate's subjectAltName (DVT-SRS-102) |
 | `client_cert_file` | absolute path | no | | PEM; both or neither of the pair (DVT-SRS-104) |
 | `client_key_file` | absolute path | no | | PEM private key; secret |
-| `move_client_cert` | `required` or `optional` | no | `required` | DIMSE only: whether the built-in Storage SCP demands the target's client certificate during a TLS move (DVT-SRS-108) |
+| `move_client_cert` | `required` or `optional` | no | `required` | DIMSE only: whether the built-in Storage SCP demands the target's client certificate during a TLS move (DVT-SRS-108, decision 14) |
+| `legacy_ciphers` | `refuse` or `allow` | no | `refuse` | `allow` adds RSA key-transport TLS 1.2 suites (no forward secrecy) to the offer for this target only; every step that used one passes with a warning at best (DVT-SRS-175, decision 13). v0.3 |
+| `old_version_probes` | `allowed` or `refused` | no | `allowed` | `refused`: a `tls_reject` step in mode `tls_version` sends nothing and fails with "old-version probes disabled for this target" (DVT-SRS-177, decision 15). v0.3 |
 
 ### 2.5 Example target file
 

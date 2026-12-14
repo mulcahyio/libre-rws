@@ -1,0 +1,367 @@
+{
+  "id": "20261214-161331-5a008a37",
+  "plan": "Generic DICOM TLS audit",
+  "plan_sha256": "e1b389667114cf6b92f7b479c83abaf4da3e1d05964d058d288100b1887390ac",
+  "target": "dcmtk-aes-legacy-allowed",
+  "target_desc": "dcmtk-aes-legacy-allowed (dcmtk-aes:11112, called AE STORESCP, calling AE LIBREDVT, TLS 1.2+, class lab)",
+  "target_info": {
+    "name": "dcmtk-aes-legacy-allowed",
+    "class": "lab",
+    "protocol": "dimse",
+    "endpoint": "dcmtk-aes:11112"
+  },
+  "started": "2026-12-14T16:13:31.556084289Z",
+  "finished": "2026-12-14T16:13:32.970069926Z",
+  "steps": [
+    {
+      "id": "negotiate-verification",
+      "type": "associate",
+      "status": "passed",
+      "messages": [
+        "TLS: TLSv1.2 AES128-SHA, certificate verified; peer subject \"O=LibreDVT L4d verification,CN=dcmtk-aes\", issuer \"O=LibreDVT L4d verification,CN=l4d-test-ca\", SAN DNS [dcmtk-aes], SAN IP [], valid 2026-12-14T16:13:27.000Z to 2026-12-16T16:13:27.000Z, SHA-256 8072b75319a0b12f88f866f639fee85de3d603e1ddca390b1488ac3259f93cd3; client certificate offered: false",
+        "association accepted; max PDU 16384, Implementation Class UID \"1.2.276.0.7230010.3.0.3.6.7\", Version Name \"OFFIS_DCMTK_367\"",
+        "warn tls.forward_secrecy dcmtk-aes:11112: expected forward-secret cipher suite, got AES128-SHA legacy cipher suite (no forward secrecy) used; allowed for this target by tls.legacy_ciphers: allow",
+        "4 assertion(s) checked; verdict pass with warnings"
+      ],
+      "started": "2026-12-14T16:13:31.996675774Z",
+      "duration": 130858435,
+      "verdict": "pass with warnings",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "dcmtk-aes-legacy-allowed",
+          "class": "lab",
+          "protocol": "dimse",
+          "endpoint": "dcmtk-aes:11112"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "tls",
+            "operation": "TLS-HANDSHAKE",
+            "endpoint": "dcmtk-aes:11112",
+            "started": "2026-12-14T16:13:32.113Z",
+            "duration_ms": 7,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1.2",
+              "cipher": "AES128-SHA",
+              "verified": true,
+              "peer": {
+                "subject": "O=LibreDVT L4d verification,CN=dcmtk-aes",
+                "issuer": "O=LibreDVT L4d verification,CN=l4d-test-ca",
+                "san_dns": [
+                  "dcmtk-aes"
+                ],
+                "not_before": "2026-12-14T16:13:27.000Z",
+                "not_after": "2026-12-16T16:13:27.000Z",
+                "sha256": "8072b75319a0b12f88f866f639fee85de3d603e1ddca390b1488ac3259f93cd3"
+              },
+              "client_cert_sent": false
+            }
+          },
+          {
+            "seq": 2,
+            "protocol": "dimse",
+            "operation": "A-ASSOCIATE",
+            "endpoint": "dcmtk-aes:11112",
+            "started": "2026-12-14T16:13:32.12Z",
+            "duration_ms": 0,
+            "outcome": "completed",
+            "association": {
+              "result": "accepted",
+              "max_pdu": 16384,
+              "impl_class_uid": "1.2.276.0.7230010.3.0.3.6.7",
+              "impl_version": "OFFIS_DCMTK_367",
+              "contexts": [
+                {
+                  "id": 1,
+                  "abstract_syntax": "1.2.840.10008.1.1",
+                  "proposed_transfer_syntaxes": [
+                    "1.2.840.10008.1.2.1",
+                    "1.2.840.10008.1.2"
+                  ],
+                  "result": "accepted",
+                  "accepted_transfer_syntax": "1.2.840.10008.1.2.1"
+                }
+              ],
+              "released": true
+            }
+          },
+          {
+            "seq": 3,
+            "protocol": "dimse",
+            "operation": "A-RELEASE",
+            "endpoint": "dcmtk-aes:11112",
+            "started": "2026-12-14T16:13:32.121Z",
+            "duration_ms": 0,
+            "outcome": "completed"
+          }
+        ],
+        "assertions": [
+          {
+            "id": "assoc.result",
+            "subject": "dcmtk-aes:11112",
+            "expected": "accepted",
+            "actual": "accepted",
+            "outcome": "pass"
+          },
+          {
+            "id": "assoc.context.result",
+            "subject": "context 1 (1.2.840.10008.1.1)",
+            "expected": "accepted",
+            "actual": "accepted",
+            "outcome": "pass"
+          },
+          {
+            "id": "assoc.release",
+            "subject": "dcmtk-aes:11112",
+            "expected": "released",
+            "actual": "released",
+            "outcome": "pass"
+          },
+          {
+            "id": "tls.forward_secrecy",
+            "subject": "dcmtk-aes:11112",
+            "expected": "forward-secret cipher suite",
+            "actual": "AES128-SHA",
+            "outcome": "warn",
+            "message": "legacy cipher suite (no forward secrecy) used; allowed for this target by tls.legacy_ciphers: allow"
+          }
+        ],
+        "redactions": 0
+      }
+    },
+    {
+      "id": "echo-over-tls",
+      "type": "echo",
+      "status": "passed",
+      "messages": [
+        "TLS: TLSv1.2 AES128-SHA, certificate verified; peer subject \"O=LibreDVT L4d verification,CN=dcmtk-aes\", issuer \"O=LibreDVT L4d verification,CN=l4d-test-ca\", SAN DNS [dcmtk-aes], SAN IP [], valid 2026-12-14T16:13:27.000Z to 2026-12-16T16:13:27.000Z, SHA-256 8072b75319a0b12f88f866f639fee85de3d603e1ddca390b1488ac3259f93cd3; client certificate offered: false",
+        "warning: legacy cipher suite AES128-SHA (no forward secrecy) used; allowed for this target by tls.legacy_ciphers: allow",
+        "C-ECHO status 0x0000 (Success)"
+      ],
+      "started": "2026-12-14T16:13:32.127547711Z",
+      "duration": 330658551,
+      "details": "{\"associated\": true, \"status\": 0, \"tls\": {\"cipher\": \"AES128-SHA\", \"client_cert_sent\": false, \"peer\": {\"issuer\": \"O=LibreDVT L4d verification,CN=l4d-test-ca\", \"not_after\": \"2026-12-16T16:13:27.000Z\", \"not_before\": \"2026-12-14T16:13:27.000Z\", \"san_dns\": [\"dcmtk-aes\"], \"san_ip\": [], \"sha256\": \"8072b75319a0b12f88f866f639fee85de3d603e1ddca390b1488ac3259f93cd3\", \"subject\": \"O=LibreDVT L4d verification,CN=dcmtk-aes\"}, \"verified\": true, \"version\": \"TLSv1.2\"}}\n",
+      "verdict": "pass with warnings"
+    },
+    {
+      "id": "plaintext-refused",
+      "type": "tls_reject",
+      "status": "passed",
+      "messages": [
+        "1 assertion(s) checked; verdict pass"
+      ],
+      "started": "2026-12-14T16:13:32.458217297Z",
+      "duration": 120829388,
+      "verdict": "pass",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "dcmtk-aes-legacy-allowed",
+          "class": "lab",
+          "protocol": "dimse",
+          "endpoint": "dcmtk-aes:11112"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "dimse",
+            "operation": "A-ASSOCIATE",
+            "endpoint": "dcmtk-aes:11112",
+            "started": "2026-12-14T16:13:32.572Z",
+            "duration_ms": 0,
+            "outcome": "refused",
+            "association": {
+              "result": "no_response",
+              "released": false
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "id": "tls_reject.refused",
+            "subject": "plaintext",
+            "expected": "refused",
+            "actual": "refused",
+            "outcome": "pass",
+            "message": "connection_reset: the connection was reset (ConnectionResetError)"
+          }
+        ],
+        "redactions": 0
+      }
+    },
+    {
+      "id": "tls10-refused",
+      "type": "tls_reject",
+      "status": "failed",
+      "messages": [
+        "fail tls_reject.refused TLS 1.0 only: expected refused, got accepted handshake_completed: handshake completed with TLSv1"
+      ],
+      "started": "2026-12-14T16:13:32.579057038Z",
+      "duration": 130034462,
+      "verdict": "fail",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "dcmtk-aes-legacy-allowed",
+          "class": "lab",
+          "protocol": "dimse",
+          "endpoint": "dcmtk-aes:11112"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "tls",
+            "operation": "TLS-HANDSHAKE",
+            "endpoint": "dcmtk-aes:11112",
+            "started": "2026-12-14T16:13:32.695Z",
+            "duration_ms": 7,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1",
+              "cipher": "AES128-SHA",
+              "verified": true,
+              "peer": {
+                "subject": "O=LibreDVT L4d verification,CN=dcmtk-aes",
+                "issuer": "O=LibreDVT L4d verification,CN=l4d-test-ca",
+                "san_dns": [
+                  "dcmtk-aes"
+                ],
+                "not_before": "2026-12-14T16:13:27.000Z",
+                "not_after": "2026-12-16T16:13:27.000Z",
+                "sha256": "8072b75319a0b12f88f866f639fee85de3d603e1ddca390b1488ac3259f93cd3"
+              },
+              "client_cert_sent": false
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "id": "tls_reject.refused",
+            "subject": "TLS 1.0 only",
+            "expected": "refused",
+            "actual": "accepted",
+            "outcome": "fail",
+            "message": "handshake_completed: handshake completed with TLSv1"
+          }
+        ],
+        "redactions": 0
+      }
+    },
+    {
+      "id": "tls11-refused",
+      "type": "tls_reject",
+      "status": "failed",
+      "messages": [
+        "fail tls_reject.refused TLS 1.1 only: expected refused, got accepted handshake_completed: handshake completed with TLSv1.1"
+      ],
+      "started": "2026-12-14T16:13:32.709101727Z",
+      "duration": 130789619,
+      "verdict": "fail",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "dcmtk-aes-legacy-allowed",
+          "class": "lab",
+          "protocol": "dimse",
+          "endpoint": "dcmtk-aes:11112"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "tls",
+            "operation": "TLS-HANDSHAKE",
+            "endpoint": "dcmtk-aes:11112",
+            "started": "2026-12-14T16:13:32.825Z",
+            "duration_ms": 7,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1.1",
+              "cipher": "AES128-SHA",
+              "verified": true,
+              "peer": {
+                "subject": "O=LibreDVT L4d verification,CN=dcmtk-aes",
+                "issuer": "O=LibreDVT L4d verification,CN=l4d-test-ca",
+                "san_dns": [
+                  "dcmtk-aes"
+                ],
+                "not_before": "2026-12-14T16:13:27.000Z",
+                "not_after": "2026-12-16T16:13:27.000Z",
+                "sha256": "8072b75319a0b12f88f866f639fee85de3d603e1ddca390b1488ac3259f93cd3"
+              },
+              "client_cert_sent": false
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "id": "tls_reject.refused",
+            "subject": "TLS 1.1 only",
+            "expected": "refused",
+            "actual": "accepted",
+            "outcome": "fail",
+            "message": "handshake_completed: handshake completed with TLSv1.1"
+          }
+        ],
+        "redactions": 0
+      }
+    }
+  ],
+  "versions": {
+    "dicom-validator": "0.9.0",
+    "dicom3tools": "1.00.snapshot.20260927113651",
+    "libredvt": "0.3.0-dev",
+    "openssl-library": "OpenSSL 3.5.10 1 Dec 2026",
+    "openssl-tls-groups": "secp256r1:secp384r1:secp521r1:x25519:x448:brainpoolP256r1tls13:brainpoolP384r1tls13:brainpoolP512r1tls13:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192:MLKEM512:MLKEM768:MLKEM1024:SecP256r1MLKEM768:X25519MLKEM768:SecP384r1MLKEM1024",
+    "openssl-tool": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+    "pydicom": "3.0.2",
+    "pynetdicom": "3.0.4",
+    "python": "3.12.16",
+    "standard-edition": "2026d",
+    "worker": "0.2.0"
+  },
+  "verdict": "fail",
+  "identity_probe": {
+    "endpoint": "dcmtk-aes:11112",
+    "started": "2026-12-14T16:13:32.956Z",
+    "probe": {
+      "offer": "default",
+      "groups": "*X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072",
+      "outcome": "completed",
+      "version": "TLSv1.2",
+      "cipher": "AES128-SHA",
+      "group": "RSA",
+      "group_class": "classical",
+      "group_source": "cipher suite (RSA key transport, no ephemeral key)",
+      "certificates": [
+        {
+          "subject": "CN=dcmtk-aes,O=LibreDVT L4d verification",
+          "key": "RSA 3072",
+          "signature": "SHA256-RSA",
+          "status": "ok",
+          "cnsa": false,
+          "sha256": "8072b75319a0b12f88f866f639fee85de3d603e1ddca390b1488ac3259f93cd3"
+        },
+        {
+          "subject": "CN=l4d-test-ca,O=LibreDVT L4d verification",
+          "key": "RSA 3072",
+          "signature": "SHA256-RSA",
+          "status": "ok",
+          "cnsa": false,
+          "sha256": "335555c5ab5a3d4347afbd4ecc0d9bbca068079573c0903ac3b57132b4814ae0"
+        }
+      ],
+      "client_cert_sent": false
+    }
+  },
+  "tls_settings": {
+    "min_version": "1.2",
+    "legacy_ciphers": "allow",
+    "old_version_probes": "allowed",
+    "move_client_cert": "required",
+    "client_cert": false,
+    "trust": "configured CA file"
+  }
+}

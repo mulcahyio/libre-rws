@@ -342,7 +342,10 @@ SDP §4.2 cryptography rule.
 | Misreported post-quantum status gives a client false assurance (DVT-HAZ-011) | Exact parsing and group table, engine error on anything unknown, refusal credited only after an accepted PQ probe, probe results cross-checked against test peers' logs, report wording rule (DVT-SRS-166, -168, -169) |
 | Revocation responder used to track audits or leak credentials | No credentials, recorded URLs, lookups optional per target (DVT-SRS-181) |
 | Hostile `openssl` output (a target echoing crafted text into the handshake output) confuses the parser | Only fixed-format lines from `s_client`'s own report section are read; contradicting lines are an engine error (DVT-SRS-166) |
-| Legacy cipher suites allowed for one target leak into others | Setting is per target, default `refuse`, recorded and warned on every step that used one (DVT-SRS-175) |
+| Legacy cipher suites allowed for one target leak into others | Setting is per target, default `refuse`, recorded and warned on every step that used one (DVT-SRS-175); implemented in card L4d (issue #65): the worker option is set from that target's record only, and under `refuse` a non-forward-secret suite on a step connection is an engine error, never a pass (`TestLegacyCipherSetting`, `TestRealLegacyCiphers`, mutation evidence `v0.3-tls-settings/`) |
+| `allow` hides a weak connection in a clean-looking report | Step verdict at best pass with warnings, the suite named in the step, the setting in every report's TLS settings line (DVT-SRS-175) |
+| A disabled old-version probe reads as "refusal shown" | `old_version_probes: refused` fails the step with "not tested", sends no ClientHello (DVT-SRS-177, decision 8; `TestRealOldVersionProbesRefused`) |
+| Failed handshakes hard to attribute | Run-level list by target, called AE title or base URL, endpoint, error class and offer in every report format (DVT-SRS-176) |
 
 ### Residual risk and open points
 

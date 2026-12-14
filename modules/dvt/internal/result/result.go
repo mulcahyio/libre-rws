@@ -185,6 +185,34 @@ type Run struct {
 	// IdentityProbe is the one default-offer probe of a run against a TLS
 	// target: information only, never an input to a verdict (DVT-SRS-170).
 	IdentityProbe *IdentityProbe `json:"identity_probe,omitempty"`
+	// TLSSettings are the target's per-target TLS settings the run used
+	// (DVT-SRS-175, -177, decision 14); nil for a target without TLS.
+	TLSSettings *TLSSettings `json:"tls_settings,omitempty"`
+	// HandshakeFailures lists every failed TLS handshake of a connection
+	// that was meant to succeed, by target and AE title (DVT-SRS-176).
+	HandshakeFailures []HandshakeFailure `json:"handshake_failures,omitempty"`
+}
+
+// TLSSettings of the run's target, as reports show them.
+type TLSSettings struct {
+	MinVersion       string `json:"min_version"`
+	LegacyCiphers    string `json:"legacy_ciphers"`     // refuse or allow
+	OldVersionProbes string `json:"old_version_probes"` // allowed or refused
+	MoveClientCert   string `json:"move_client_cert,omitempty"`
+	ClientCert       bool   `json:"client_cert"` // a client certificate is configured
+	Trust            string `json:"trust"`       // "configured CA file" or "image trust store"
+}
+
+// HandshakeFailure is one failed TLS handshake (DVT-SRS-176).
+type HandshakeFailure struct {
+	Step       string `json:"step"`
+	Target     string `json:"target"`
+	CalledAET  string `json:"called_aet,omitempty"` // DIMSE
+	BaseURL    string `json:"base_url,omitempty"`   // DICOMweb
+	Endpoint   string `json:"endpoint"`             // host:port
+	ErrorClass string `json:"error_class"`          // tls, connection_closed, timeout ...
+	Detail     string `json:"detail"`
+	Offer      string `json:"offer"` // what LibreDVT offered
 }
 
 // IdentityProbe records the Endpoint identity probe of a run. Exactly one

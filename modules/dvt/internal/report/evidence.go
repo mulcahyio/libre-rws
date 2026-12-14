@@ -379,3 +379,37 @@ func probeProps(p string, pr *result.ProbeInfo) []junitProperty {
 	}
 	return ps
 }
+
+// TLSSettingsLine is the target's per-target TLS settings on one line
+// (DVT-SRS-175, -177, decision 14).
+func TLSSettingsLine(t *result.TLSSettings) string {
+	s := fmt.Sprintf("TLS %s or later; legacy cipher suites: %s; old-version probes: %s; client certificate: %s; trust: %s",
+		t.MinVersion, t.LegacyCiphers, t.OldVersionProbes, yesno(t.ClientCert), t.Trust)
+	if t.MoveClientCert != "" {
+		s += "; client certificate on C-MOVE to LibreDVT: " + t.MoveClientCert
+	}
+	return s
+}
+
+// HandshakeFailureLine is one failed TLS handshake (DVT-SRS-176): target,
+// AE title or base URL, endpoint, error class and offer.
+func HandshakeFailureLine(f result.HandshakeFailure) string {
+	who := "called AE " + f.CalledAET
+	if f.BaseURL != "" {
+		who = "base URL " + f.BaseURL
+	}
+	return fmt.Sprintf("target %s, %s, %s, step %s: %s error: %s (offered %s)", f.Target, who, f.Endpoint, f.Step, f.ErrorClass, f.Detail, f.Offer)
+}
+
+// junitTLS are the run's TLS settings and failed handshakes as properties.
+func junitTLS(r *result.Run) []junitProperty {
+	var ps []junitProperty
+	if r.TLSSettings != nil {
+		ps = append(ps, junitProperty{"tls_settings", TLSSettingsLine(r.TLSSettings)})
+	}
+	ps = append(ps, junitProperty{"tls.handshake_failures", fmt.Sprint(len(r.HandshakeFailures))})
+	for i, f := range r.HandshakeFailures {
+		ps = append(ps, junitProperty{fmt.Sprintf("tls.handshake_failure.%d", i+1), HandshakeFailureLine(f)})
+	}
+	return ps
+}

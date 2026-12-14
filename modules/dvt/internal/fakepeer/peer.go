@@ -101,6 +101,7 @@ type SubResult struct {
 type Conn struct {
 	Handshake  string // TLS handshake error, "" when it succeeded or no TLS
 	TLSVersion uint16
+	Cipher     uint16 // negotiated cipher suite, the reference for DVT-SRS-175 checks
 	ClientCert bool
 	ReadError  string
 	RQ         *RQ
@@ -197,7 +198,9 @@ func (p *Peer) serve(c net.Conn) {
 			return
 		}
 		st := tc.ConnectionState()
-		p.update(func() { rec.TLSVersion, rec.ClientCert = st.Version, len(st.PeerCertificates) > 0 })
+		p.update(func() {
+			rec.TLSVersion, rec.Cipher, rec.ClientCert = st.Version, st.CipherSuite, len(st.PeerCertificates) > 0
+		})
 		c = tc
 	}
 	_ = c.SetDeadline(time.Now().Add(30 * time.Second))

@@ -143,14 +143,31 @@ There is no setting that turns these checks off, and no fallback to clear
 text. Each TLS step reports the TLS version, cipher suite and the peer
 certificate's subject, issuer, names, validity and SHA-256 fingerprint.
 Servers that offer only legacy cipher suites (no forward secrecy) fail the
-handshake. A `move` to a TLS target needs `LIBRE_DVT_SCP_TLS_CERT` and
-`LIBRE_DVT_SCP_TLS_KEY`; the built-in Storage SCP then requires the
-target's client certificate unless the target sets
-`move_client_cert: optional`. Certificate revocation (CRL/OCSP) is not
-checked (known limitation of v0.2). The legacy-cipher and client-certificate
-defaults are kept while Patrick Mulcahy evaluates per-connection settings
-(decisions 13 and 14 in the
-[decision log](../../docs/dhf/libredvt/decision-log.md)).
+handshake, unless that target sets `legacy_ciphers: allow` (v0.3): LibreDVT
+then also offers RSA key-transport suites to that target only, and every
+step whose connection used one passes with a warning at best, naming the
+suite. A target can set `old_version_probes: refused` (v0.3) when its
+owner forbids TLS 1.0/1.1 offers: `tls_reject` steps for old versions then
+send nothing and fail as "not tested". A `move` to a TLS target needs
+`LIBRE_DVT_SCP_TLS_CERT` and `LIBRE_DVT_SCP_TLS_KEY`; the built-in Storage
+SCP then requires the target's client certificate unless the target sets
+`move_client_cert: optional`. Every report shows the target's TLS settings
+and lists each failed TLS handshake by target and called AE title (or base
+URL), with the error and what LibreDVT offered. These are per-target
+settings (decisions 13–15 in the
+[decision log](../../docs/dhf/libredvt/decision-log.md), entry 32).
+Certificate revocation (CRL/OCSP) is not checked yet (card L4e).
+
+```yaml
+targets:
+  - name: old-modality-gateway
+    class: lab
+    host: gw.lab.example
+    port: 11112
+    called_aet: OLDGW
+    calling_aet: LIBREDVT
+    tls: {ca_file: /pki/lab-ca.pem, legacy_ciphers: allow, old_version_probes: refused}
+```
 
 ### DICOMweb tests (v0.2, DRAFT)
 

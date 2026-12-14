@@ -415,3 +415,40 @@ func (s *Step) ApplyEvidence(e *Evidence) {
 		s.Status = StepFailed
 	}
 }
+
+// AmendEvidence adds an assertion or a problem found after a step's
+// evidence was applied (the per-target cipher-suite check, DVT-SRS-175) and
+// decides the step again with DecideStep, keeping the step's messages in
+// the form ApplyEvidence gives them.
+func (s *Step) AmendEvidence(a *Assertion, p *Problem) {
+	if s.Evidence == nil {
+		return
+	}
+	e := s.Evidence
+	// The summary line ApplyEvidence wrote is re-made below; steps add
+	// notes after it, so it is looked for, not assumed to be last.
+	old := fmt.Sprintf("%d assertion(s) checked; verdict %s", len(e.Assertions), s.Verdict)
+	for i, m := range s.Messages {
+		if m == old {
+			s.Messages = append(s.Messages[:i:i], s.Messages[i+1:]...)
+			break
+		}
+	}
+	if p != nil {
+		e.Errors = append(e.Errors, *p)
+		s.Messages = append(s.Messages, fmt.Sprintf("%s error: %s", p.Kind, p.Message))
+	}
+	if a != nil {
+		e.Assertions = append(e.Assertions, *a)
+		if a.Outcome != AssertPass {
+			s.Messages = append(s.Messages, fmt.Sprintf("%s %s %s: expected %s, got %s %s", a.Outcome, a.ID, a.Subject, a.Expected, a.Actual, a.Message))
+		}
+	}
+	s.Verdict = DecideStep(e)
+	if s.Verdict.Passed() {
+		s.Status = StepPassed
+		s.Messages = append(s.Messages, fmt.Sprintf("%d assertion(s) checked; verdict %s", len(e.Assertions), s.Verdict))
+	} else {
+		s.Status = StepFailed
+	}
+}

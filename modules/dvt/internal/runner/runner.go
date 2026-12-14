@@ -118,6 +118,8 @@ func (rn *Runner) Run(ctx context.Context, id string, p *plan.Plan, t *store.Tar
 			s.Messages = append(s.Messages, "not run: "+r.Error)
 		default:
 			rn.step(ctx, p, ps, t, st, &s, secrets)
+			v02Cipher(&s, t) // DVT-SRS-175
+			finishV01(&s)
 		}
 		s.Duration = time.Since(s.Started)
 		s.Redact(secrets)
@@ -130,6 +132,10 @@ func (rn *Runner) Run(ctx context.Context, id string, p *plan.Plan, t *store.Tar
 	// for a TLS target and the run was not cancelled; information only.
 	if t != nil && !rejected && t.HasTLS() && ctx.Err() == nil {
 		r.IdentityProbe = rn.identityProbe(ctx, p, t, r.Versions)
+	}
+	if t != nil && t.HasTLS() {
+		r.TLSSettings = tlsSettings(t)                // DVT-SRS-175, -177, decision 14
+		r.HandshakeFailures = handshakeFailures(r, t) // DVT-SRS-176
 	}
 	r.Finished = time.Now().UTC()
 	r.Finish()
@@ -417,6 +423,10 @@ func (rn *Runner) step(ctx context.Context, p *plan.Plan, ps plan.Step, t *store
 		rn.associate(ctx, p, ps, t, s)
 
 	case plan.TLSReject:
+		if ps.Mode == "tls_version" && t.TLS != nil && t.TLS.OldVersionProbes == store.ProbesRefused {
+			refuse(s, ps.Type, t, result.ProblemConfig, probesRefusedMsg) // DVT-SRS-177: no TLS 1.0/1.1 offer is sent
+			return
+		}
 		if t.Proto() == store.DICOMweb {
 			rn.tlsRejectWeb(ctx, p, ps, t, s)
 		} else {
