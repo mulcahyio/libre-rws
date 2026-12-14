@@ -125,6 +125,11 @@
   <div><label for="tls_client_cert_file">Client certificate file (PEM)</label><input id="tls_client_cert_file" name="tls_client_cert_file" type="text" placeholder="{{if $sd}}{{$sd}}/{{end}}libredvt-client.pem"></div>
   <div><label for="tls_client_key_file">Client private key file (PEM)</label><input id="tls_client_key_file" name="tls_client_key_file" type="text" placeholder="{{if $sd}}{{$sd}}/{{end}}libredvt-client.key"></div>
   <div><label for="tls_move_client_cert">Target's certificate on C-MOVE</label><select id="tls_move_client_cert" name="tls_move_client_cert"><option value="">required (default)</option><option value="optional">optional</option></select></div>
+  <div><label for="tls_legacy_ciphers">Legacy cipher suites (no forward secrecy)</label><select id="tls_legacy_ciphers" name="tls_legacy_ciphers"><option value="">refuse (default)</option><option value="allow">allow for this target, with a warning</option></select></div>
+  <div><label for="tls_old_version_probes">TLS 1.0/1.1 refusal probes</label><select id="tls_old_version_probes" name="tls_old_version_probes"><option value="">allowed (default)</option><option value="refused">refused: such steps fail as not tested</option></select></div>
+  <div><label for="tls_revocation">Certificate revocation</label><select id="tls_revocation" name="tls_revocation"><option value="">check (default)</option><option value="require">require</option><option value="off">off</option></select></div>
+  <div><label for="tls_revocation_lookups">Revocation lookups (CRL/OCSP URLs in the certificate)</label><select id="tls_revocation_lookups" name="tls_revocation_lookups"><option value="">off (default)</option><option value="allowed">allowed</option></select></div>
+  <div><label for="tls_crl_files">CRL files (absolute paths, comma-separated)</label><input id="tls_crl_files" name="tls_crl_files" type="text"></div>
   </div>
   </fieldset>
   <p><button type="submit">Save DIMSE target</button></p>
@@ -150,6 +155,11 @@
   <div><label for="w_tls_server_name">Server name (if not the host)</label><input id="w_tls_server_name" name="tls_server_name" type="text"></div>
   <div><label for="w_tls_client_cert_file">Client certificate file (PEM)</label><input id="w_tls_client_cert_file" name="tls_client_cert_file" type="text"></div>
   <div><label for="w_tls_client_key_file">Client private key file (PEM)</label><input id="w_tls_client_key_file" name="tls_client_key_file" type="text"></div>
+  <div><label for="w_tls_legacy_ciphers">Legacy cipher suites (no forward secrecy)</label><select id="w_tls_legacy_ciphers" name="tls_legacy_ciphers"><option value="">refuse (default)</option><option value="allow">allow for this target, with a warning</option></select></div>
+  <div><label for="w_tls_old_version_probes">TLS 1.0/1.1 refusal probes</label><select id="w_tls_old_version_probes" name="tls_old_version_probes"><option value="">allowed (default)</option><option value="refused">refused: such steps fail as not tested</option></select></div>
+  <div><label for="w_tls_revocation">Certificate revocation</label><select id="w_tls_revocation" name="tls_revocation"><option value="">check (default)</option><option value="require">require</option><option value="off">off</option></select></div>
+  <div><label for="w_tls_revocation_lookups">Revocation lookups (CRL/OCSP URLs in the certificate)</label><select id="w_tls_revocation_lookups" name="tls_revocation_lookups"><option value="">off (default)</option><option value="allowed">allowed</option></select></div>
+  <div><label for="w_tls_crl_files">CRL files (absolute paths, comma-separated)</label><input id="w_tls_crl_files" name="tls_crl_files" type="text"></div>
   </div>
   </fieldset>
   <p><button type="submit">Save DICOMweb target</button></p>

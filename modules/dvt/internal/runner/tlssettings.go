@@ -104,7 +104,8 @@ func effectiveTLS(t *store.Target) store.TLS {
 	if t.TLS != nil {
 		return *t.TLS
 	}
-	return store.TLS{MinVersion: "1.2", LegacyCiphers: store.LegacyRefuse, OldVersionProbes: store.ProbesAllowed}
+	return store.TLS{MinVersion: "1.2", LegacyCiphers: store.LegacyRefuse, OldVersionProbes: store.ProbesAllowed,
+		Revocation: store.RevCheck, RevocationLookups: store.LookupsOff}
 }
 
 // tlsSettings is the target's TLS block as reports show it.
@@ -118,7 +119,8 @@ func tlsSettings(t *store.Target) *result.TLSSettings {
 		trust = "configured CA file"
 	}
 	return &result.TLSSettings{MinVersion: c.MinVersion, LegacyCiphers: c.LegacyCiphers, OldVersionProbes: c.OldVersionProbes,
-		MoveClientCert: c.MoveClientCert, ClientCert: c.ClientCertFile != "", Trust: trust}
+		MoveClientCert: c.MoveClientCert, ClientCert: c.ClientCertFile != "", Trust: trust,
+		Revocation: c.Revocation, RevocationLookups: c.RevocationLookups, CRLFiles: len(c.CRLFiles)}
 }
 
 // offerText says what LibreDVT offered on the target's own connections.

@@ -108,7 +108,10 @@ func (k *pqPKI) goPeer(t *testing.T, leaf string, groups []tls.CurveID, mutual b
 }
 
 func (k *pqPKI) target(_ int, mutual bool) *store.TLS {
-	tl := &store.TLS{MinVersion: "1.2", CAFile: k.pki.Root.File, MoveClientCert: "required"}
+	// Revocation off: these tests compare every handshake the peer logged
+	// with the probes one to one; the revocation probe is tested in
+	// revocation_engines_test.go.
+	tl := &store.TLS{MinVersion: "1.2", CAFile: k.pki.Root.File, MoveClientCert: "required", Revocation: store.RevOff}
 	if mutual {
 		tl.ClientCertFile, tl.ClientKeyFile = k.leafs["client"].CertFile, k.leafs["client"].KeyFile
 	}
@@ -435,7 +438,7 @@ func TestPQProbeDICOMweb(t *testing.T) {
 	cfg := &tls.Config{Certificates: []tls.Certificate{k.leafs["p384"].TLS}, MinVersion: tls.VersionTLS12,
 		CurvePreferences: []tls.CurveID{tls.X25519MLKEM768}, VerifyConnection: log.add}
 	w := startWeb(t, cfg, fakepeer.WebScript{})
-	tg := webTargetFor(t, w.URL, "secret-token-for-the-pq-probe", &store.TLS{CAFile: k.pki.Root.File})
+	tg := webTargetFor(t, w.URL, "secret-token-for-the-pq-probe", &store.TLS{CAFile: k.pki.Root.File, Revocation: store.RevOff})
 	r := runPQReal(t, "pq-required", "no-flagged", tg)
 	s := r.Steps[0]
 	if !s.Verdict.Passed() {

@@ -72,6 +72,15 @@
   {{else}}<p>No failed TLS handshakes on this run's own connections.</p>{{end}}
 </div>
 {{- end}}
+{{- with $r.Revocation}}
+<div class="card" id="revocation">
+  <h2>Certificate revocation</h2>
+  <p>{{revline .}}</p>
+  <p class="muted">Checked once per run, on the certificates of one extra handshake that sends no data; the result applies to every step whose connection presented the same leaf certificate.</p>
+  {{if .Certificates}}<ul>{{range .Certificates}}<li class="mono wrap">{{revcert .}}</li>{{end}}</ul>{{end}}
+  {{if .Fetches}}<h3>Lookups made</h3><ul>{{range .Fetches}}<li class="mono wrap">{{revfetch .}}</li>{{end}}</ul>{{end}}
+</div>
+{{- end}}
 {{- with identity $r}}{{template "identity" .}}{{end}}
 {{range $r.Steps}}{{if .Validation}}
 <h2>Step {{.ID}}: object validation</h2>

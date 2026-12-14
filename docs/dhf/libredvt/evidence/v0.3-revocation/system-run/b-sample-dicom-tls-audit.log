@@ -1,0 +1,16 @@
+target: example-clinic-lab-pacs (pacs.lab.example:11112, called AE LABPACS, calling AE AUDITOR, TLS 1.2+, class lab)
+passed   negotiate-verification   associate 3 assertion(s) checked; verdict pass; TLS: TLSv1.3 TLS_AES_128_GCM_SHA256, certificate verified; peer subject "O=Example Clinic Lab,CN=pacs.lab.example", issuer "O=Example Clinic Lab,CN=Example Clinic Lab CA", SAN DNS [pacs.lab.example], SAN IP [], valid 2026-12-14T17:52:42.000Z to 2026-12-16T17:52:42.000Z, SHA-256 82d2f91f968eeb2ab45e0d2af1e649e09cefaff327721ae90f4ee297a5805c24; client certificate offered: false; association accepted; max PDU 131072, Implementation Class UID "1.3.6.1.4.1.67686.1.1.1.0.0", Version Name "LIBREDCM_DEV"
+passed   echo-over-tls            echo      TLS: TLSv1.3 TLS_AES_128_GCM_SHA256, certificate verified; peer subject "O=Example Clinic Lab,CN=pacs.lab.example", issuer "O=Example Clinic Lab,CN=Example Clinic Lab CA", SAN DNS [pacs.lab.example], SAN IP [], valid 2026-12-14T17:52:42.000Z to 2026-12-16T17:52:42.000Z, SHA-256 82d2f91f968eeb2ab45e0d2af1e649e09cefaff327721ae90f4ee297a5805c24; client certificate offered: false; C-ECHO status 0x0000 (Success)
+passed   plaintext-refused        tls_reject 1 assertion(s) checked; verdict pass
+passed   tls10-refused            tls_reject 1 assertion(s) checked; verdict pass
+passed   tls11-refused            tls_reject 1 assertion(s) checked; verdict pass
+identity: TLS TLSv1.3, cipher TLS_AES_128_GCM_SHA256
+identity: certificate "O=Example Clinic Lab,CN=pacs.lab.example" issued by "O=Example Clinic Lab,CN=Example Clinic Lab CA", valid until 2026-12-16T17:52:42.000Z (valid at the start of the run, 1 day(s) left), SHA-256 82d2f91f968eeb2ab45e0d2af1e649e09cefaff327721ae90f4ee297a5805c24, verified
+identity: Implementation Class UID 1.3.6.1.4.1.67686.1.1.1.0.0, Version Name LIBREDCM_DEV
+identity: key exchange TLSv1.3, group X25519MLKEM768 (pq-hybrid), by a probe with the default offer at 2026-12-14T17:53:39Z (information only; Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps.)
+identity: certificate algorithms CN=pacs.lab.example,O=Example Clinic Lab: key RSA 2048, signature SHA256-RSA, flagged (RSA-2048 key (below 3072 bits, SDP §4.2 rule 3))
+tls settings: TLS 1.2 or later; legacy cipher suites: refuse; old-version probes: allowed; client certificate: no; trust: configured CA file; revocation: check (lookups off, 0 CRL file(s)); client certificate on C-MOVE to LibreDVT: required
+failed TLS handshakes: 0
+revocation: not checked: no revocation source (no CRL file, no lookups allowed, no OCSP response stapled) (policy check, OCSP response stapled: no)
+revocation: certificate CN=pacs.lab.example,O=Example Clinic Lab: no_source
+verdict: pass (Generic DICOM TLS audit)

@@ -143,6 +143,10 @@ const (
 
 // Step is the result of one plan step.
 type Step struct {
+	// PeerLeaf is the SHA-256 of the leaf certificate a v0.1 step's own TLS
+	// connection verified; runner-internal, never serialised, so v0.1
+	// output is unchanged (revocation, decision 35).
+	PeerLeaf   string        `json:"-"`
 	ID         string        `json:"id"`
 	Type       string        `json:"type"`
 	Verifies   []string      `json:"verifies,omitempty"`
@@ -191,16 +195,69 @@ type Run struct {
 	// HandshakeFailures lists every failed TLS handshake of a connection
 	// that was meant to succeed, by target and AE title (DVT-SRS-176).
 	HandshakeFailures []HandshakeFailure `json:"handshake_failures,omitempty"`
+	// Revocation is the run's certificate revocation check; nil for a
+	// target without TLS.
+	Revocation *Revocation `json:"revocation,omitempty"`
+}
+
+// Revocation is the run's certificate revocation check (DVT-SRS-180, -181,
+// -182; decisions 30, 33–36).
+type Revocation struct {
+	Endpoint string    `json:"endpoint"`
+	Started  time.Time `json:"started"`
+	Policy   string    `json:"policy"`  // off, check or require
+	Lookups  bool      `json:"lookups"` // network lookups allowed for the target
+	CRLFiles []string  `json:"crl_files,omitempty"`
+	// Status: good, revoked, undetermined, no_source (decision 33), off
+	// (not checked by setting) or engine_error.
+	Status       string            `json:"status"`
+	Detail       string            `json:"detail,omitempty"`
+	LeafSHA256   string            `json:"leaf_sha256,omitempty"`
+	Probed       bool              `json:"probed"`  // the revocation probe handshake was attempted
+	Stapled      bool              `json:"stapled"` // the server stapled an OCSP response
+	Certificates []CertRevocation  `json:"certificates,omitempty"`
+	Fetches      []RevocationFetch `json:"fetches,omitempty"` // every URL contacted, in order (DVT-SRS-181)
+}
+
+// CertRevocation is the result for one certificate of the chain.
+type CertRevocation struct {
+	Subject string             `json:"subject"`
+	SHA256  string             `json:"sha256"`
+	Status  string             `json:"status"` // good, revoked, undetermined or no_source
+	Sources []RevocationSource `json:"sources,omitempty"`
+}
+
+// RevocationSource is what one source said about one certificate.
+type RevocationSource struct {
+	Kind       string    `json:"kind"`    // stapled_ocsp, crl_file, crl_lookup or ocsp_lookup
+	Ref        string    `json:"ref"`     // CRL file, URL, or "handshake"
+	Outcome    string    `json:"outcome"` // good, revoked or undetermined
+	Detail     string    `json:"detail,omitempty"`
+	ThisUpdate time.Time `json:"this_update,omitzero"`
+	NextUpdate time.Time `json:"next_update,omitzero"`
+	RevokedAt  time.Time `json:"revoked_at,omitzero"`
+}
+
+// RevocationFetch is one lookup LibreDVT made.
+type RevocationFetch struct {
+	URL    string `json:"url"`
+	Method string `json:"method"`
+	Status int    `json:"status,omitempty"`
+	Size   int64  `json:"size"`
+	Error  string `json:"error,omitempty"`
 }
 
 // TLSSettings of the run's target, as reports show them.
 type TLSSettings struct {
-	MinVersion       string `json:"min_version"`
-	LegacyCiphers    string `json:"legacy_ciphers"`     // refuse or allow
-	OldVersionProbes string `json:"old_version_probes"` // allowed or refused
-	MoveClientCert   string `json:"move_client_cert,omitempty"`
-	ClientCert       bool   `json:"client_cert"` // a client certificate is configured
-	Trust            string `json:"trust"`       // "configured CA file" or "image trust store"
+	MinVersion        string `json:"min_version"`
+	LegacyCiphers     string `json:"legacy_ciphers"`     // refuse or allow
+	OldVersionProbes  string `json:"old_version_probes"` // allowed or refused
+	MoveClientCert    string `json:"move_client_cert,omitempty"`
+	ClientCert        bool   `json:"client_cert"`        // a client certificate is configured
+	Trust             string `json:"trust"`              // "configured CA file" or "image trust store"
+	Revocation        string `json:"revocation"`         // off, check or require
+	RevocationLookups string `json:"revocation_lookups"` // off or allowed
+	CRLFiles          int    `json:"crl_files"`
 }
 
 // HandshakeFailure is one failed TLS handshake (DVT-SRS-176).

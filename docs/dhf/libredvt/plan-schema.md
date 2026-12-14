@@ -83,6 +83,9 @@ DICOMweb target.
 | `move_client_cert` | `required` or `optional` | no | `required` | DIMSE only: whether the built-in Storage SCP demands the target's client certificate during a TLS move (DVT-SRS-108, decision 14) |
 | `legacy_ciphers` | `refuse` or `allow` | no | `refuse` | `allow` adds RSA key-transport TLS 1.2 suites (no forward secrecy) to the offer for this target only; every step that used one passes with a warning at best (DVT-SRS-175, decision 13). v0.3 |
 | `old_version_probes` | `allowed` or `refused` | no | `allowed` | `refused`: a `tls_reject` step in mode `tls_version` sends nothing and fails with "old-version probes disabled for this target" (DVT-SRS-177, decision 15). v0.3 |
+| `revocation` | `off`, `check` or `require` | no | `check` | Certificate revocation of the target's leaf and intermediates (DVT-SRS-180, -182; decisions 30, 33–36). A revoked certificate fails the steps that saw it. `check`: a status that cannot be determined from an existing source warns; no source at all is recorded as information only. `require`: both fail. `off`: not checked. v0.3 |
+| `crl_files` | list of absolute paths | no | | CRL files (PEM or DER), at most 16; checked like `ca_file` before any connection (must exist; under the secrets directory in the web UI). v0.3 |
+| `revocation_lookups` | `off` or `allowed` | no | `off` | `allowed`: fetch the CRL distribution points and ask the OCSP responders named in the certificates, over HTTP(S), one at a time, without credentials, redirects or proxy, each body capped at `limits.max_response_bytes`; every URL is recorded (DVT-SRS-181, decision 34). v0.3 |
 
 ### 2.5 Example target file
 

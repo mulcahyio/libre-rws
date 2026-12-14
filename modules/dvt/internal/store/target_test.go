@@ -350,3 +350,55 @@ func TestTLSSettingsDefaults(t *testing.T) {
 		t.Fatalf("defaults: %+v", c)
 	}
 }
+
+// Verifies: DVT-SRS-180, DVT-SRS-181, DVT-SRS-141
+func TestRevocationSettings(t *testing.T) {
+	dec := func(tlsJSON string) (*TLS, error) {
+		ts, err := DecodeTargetsJSON([]byte(`[{"name":"d","class":"lab","host":"h","port":104,"called_aet":"A","calling_aet":"B","tls":` + tlsJSON + `}]`))
+		if err != nil {
+			return nil, err
+		}
+		return ts[0].TLS, nil
+	}
+	c, err := dec(`{}`)
+	if err != nil || c.Revocation != RevCheck || c.RevocationLookups != LookupsOff || len(c.CRLFiles) != 0 {
+		t.Fatalf("defaults (decisions 30, 34): %+v %v", c, err)
+	}
+	for _, ok := range []string{`{"revocation":"off"}`, `{"revocation":"require","revocation_lookups":"allowed"}`, `{"crl_files":["/pki/a.crl"]}`} {
+		if _, err := dec(ok); err != nil {
+			t.Errorf("%s rejected: %v", ok, err)
+		}
+	}
+	many := `{"crl_files":[` + strings.TrimSuffix(strings.Repeat(`"/a.crl",`, 17), ",") + `]}`
+	for bad, want := range map[string]string{
+		`{"revocation":"soft"}`:          "tls.revocation must be off, check or require",
+		`{"revocation_lookups":"yes"}`:   "tls.revocation_lookups must be off or allowed",
+		`{"crl_files":["relative.crl"]}`: "tls.crl_files must be absolute paths",
+		many:                             "tls.crl_files: at most 16 files",
+	} {
+		if _, err := dec(bad); err == nil || !strings.Contains(err.Error(), want) {
+			t.Errorf("%s: %v, want %q", bad, err, want)
+		}
+	}
+	// CRL files are checked before any connection, like the CA file: they
+	// must exist and lie under the secrets directory in the web UI.
+	dir := t.TempDir()
+	crl := filepath.Join(dir, "a.crl")
+	if err := os.WriteFile(crl, []byte("x"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	tg := Target{Name: "d", Class: Lab, Host: "h", Port: 104, CalledAET: "A", CallingAET: "B", TLS: &TLS{CRLFiles: []string{crl}}}
+	if err := tg.Normalize(); err != nil {
+		t.Fatal(err)
+	}
+	if err := tg.LoadSecrets(dir, &redact.Set{}); err != nil {
+		t.Errorf("CRL file under the secrets directory: %v", err)
+	}
+	if err := tg.CheckRefsUnder(filepath.Join(dir, "sub")); err == nil || !strings.Contains(err.Error(), "tls.crl_files must lie under") {
+		t.Errorf("CRL file outside the secrets directory: %v", err)
+	}
+	tg.TLS.CRLFiles = []string{filepath.Join(dir, "missing.crl")}
+	if err := tg.LoadSecrets("", &redact.Set{}); err == nil || !strings.HasPrefix(err.Error(), "tls.crl_files:") {
+		t.Errorf("missing CRL file: %v", err)
+	}
+}

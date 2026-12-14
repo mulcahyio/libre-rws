@@ -62,6 +62,12 @@ type TLS struct {
 	// OldVersionProbes: "allowed" (default) or "refused" TLS 1.0/1.1
 	// refusal probes against this target (DVT-SRS-177, decision 15).
 	OldVersionProbes string `json:"old_version_probes,omitempty" yaml:"old_version_probes"`
+	// Revocation: "off", "check" (default, decision 30) or "require"
+	// (DVT-SRS-180); CRLFiles are absolute paths of CRL files (PEM or DER);
+	// RevocationLookups: "off" (default, decision 34) or "allowed".
+	Revocation        string   `json:"revocation,omitempty" yaml:"revocation"`
+	CRLFiles          []string `json:"crl_files,omitempty" yaml:"crl_files"`
+	RevocationLookups string   `json:"revocation_lookups,omitempty" yaml:"revocation_lookups"`
 }
 
 // TLS settings values.
@@ -71,6 +77,11 @@ const (
 	ProbesAllowed  = "allowed"
 	ProbesRefused  = "refused"
 	MoveCertNeeded = "required"
+	RevOff         = "off"
+	RevCheck       = "check"
+	RevRequire     = "require"
+	LookupsOff     = "off"
+	LookupsAllowed = "allowed"
 )
 
 // Target is a system under test (DVT-SRS-020, DVT-SRS-110, DVT-SRS-140).
@@ -288,6 +299,29 @@ func (c *TLS) normalize(protocol string, add func(string, ...any)) {
 	default:
 		add("tls.old_version_probes must be allowed or refused")
 	}
+	switch c.Revocation {
+	case "":
+		c.Revocation = RevCheck
+	case RevOff, RevCheck, RevRequire:
+	default:
+		add("tls.revocation must be off, check or require")
+	}
+	switch c.RevocationLookups {
+	case "":
+		c.RevocationLookups = LookupsOff
+	case LookupsOff, LookupsAllowed:
+	default:
+		add("tls.revocation_lookups must be off or allowed")
+	}
+	if len(c.CRLFiles) > 16 {
+		add("tls.crl_files: at most 16 files")
+	}
+	for _, f := range c.CRLFiles {
+		if !filepath.IsAbs(f) {
+			add("tls.crl_files must be absolute paths")
+			break
+		}
+	}
 }
 
 // Proto is the target's protocol; a record without one is dimse
@@ -414,6 +448,9 @@ func (t Target) refs() [][2]string {
 				out = append(out, r)
 			}
 		}
+		for _, f := range t.TLS.CRLFiles {
+			out = append(out, [2]string{"tls.crl_files", f})
+		}
 	}
 	return out
 }
@@ -469,6 +506,9 @@ func (t Target) LoadSecrets(secretsDir string, into *redact.Set) error {
 	}
 	if t.TLS != nil {
 		refs = append(refs, ref{"tls.ca_file", t.TLS.CAFile, 0}, ref{"tls.client_cert_file", t.TLS.ClientCertFile, 0}, ref{"tls.client_key_file", t.TLS.ClientKeyFile, 2})
+		for _, f := range t.TLS.CRLFiles { // public, but must exist and lie under the secrets directory like the CA file (DVT-SRS-141)
+			refs = append(refs, ref{"tls.crl_files", f, 0})
+		}
 	}
 	got := map[string][]byte{}
 	for _, r := range refs {
