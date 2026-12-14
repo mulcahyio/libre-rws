@@ -1,0 +1,345 @@
+{
+  "id": "20261214-035133-ae79c177",
+  "plan": "Generic DICOM TLS audit",
+  "plan_sha256": "e1b389667114cf6b92f7b479c83abaf4da3e1d05964d058d288100b1887390ac",
+  "target": "dcmtk-tls",
+  "target_desc": "dcmtk-tls (dcmtk-tls:11112, called AE STORESCP, calling AE LIBREDVT, TLS 1.2+, class lab)",
+  "target_info": {
+    "name": "dcmtk-tls",
+    "class": "lab",
+    "protocol": "dimse",
+    "endpoint": "dcmtk-tls:11112"
+  },
+  "started": "2026-12-14T03:51:33.407823436Z",
+  "finished": "2026-12-14T03:51:34.912571918Z",
+  "steps": [
+    {
+      "id": "negotiate-verification",
+      "type": "associate",
+      "status": "passed",
+      "messages": [
+        "3 assertion(s) checked; verdict pass",
+        "TLS: TLSv1.3 TLS_AES_256_GCM_SHA384, certificate verified; peer subject \"O=LibreDVT RC verification,CN=dcmtk-peer\", issuer \"O=LibreDVT RC verification,CN=dvt06-test-ca\", SAN DNS [dcmtk-tls dcmtk-aes], SAN IP [], valid 2026-12-14T03:50:46.000Z to 2026-12-16T03:50:46.000Z, SHA-256 04b694fc263ac3d1d0b226eea035ee1a91eea0fd6e3ba2e2677331e2975b902e; client certificate offered: false",
+        "association accepted; max PDU 16384, Implementation Class UID \"1.2.276.0.7230010.3.0.3.6.7\", Version Name \"OFFIS_DCMTK_367\""
+      ],
+      "started": "2026-12-14T03:51:33.853974027Z",
+      "duration": 177976809,
+      "verdict": "pass",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "dcmtk-tls",
+          "class": "lab",
+          "protocol": "dimse",
+          "endpoint": "dcmtk-tls:11112"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "tls",
+            "operation": "TLS-HANDSHAKE",
+            "endpoint": "dcmtk-tls:11112",
+            "started": "2026-12-14T03:51:33.972Z",
+            "duration_ms": 11,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "verified": true,
+              "peer": {
+                "subject": "O=LibreDVT RC verification,CN=dcmtk-peer",
+                "issuer": "O=LibreDVT RC verification,CN=dvt06-test-ca",
+                "san_dns": [
+                  "dcmtk-tls",
+                  "dcmtk-aes"
+                ],
+                "not_before": "2026-12-14T03:50:46.000Z",
+                "not_after": "2026-12-16T03:50:46.000Z",
+                "sha256": "04b694fc263ac3d1d0b226eea035ee1a91eea0fd6e3ba2e2677331e2975b902e"
+              },
+              "client_cert_sent": false
+            }
+          },
+          {
+            "seq": 2,
+            "protocol": "dimse",
+            "operation": "A-ASSOCIATE",
+            "endpoint": "dcmtk-tls:11112",
+            "started": "2026-12-14T03:51:33.983Z",
+            "duration_ms": 40,
+            "outcome": "completed",
+            "association": {
+              "result": "accepted",
+              "max_pdu": 16384,
+              "impl_class_uid": "1.2.276.0.7230010.3.0.3.6.7",
+              "impl_version": "OFFIS_DCMTK_367",
+              "contexts": [
+                {
+                  "id": 1,
+                  "abstract_syntax": "1.2.840.10008.1.1",
+                  "proposed_transfer_syntaxes": [
+                    "1.2.840.10008.1.2.1",
+                    "1.2.840.10008.1.2"
+                  ],
+                  "result": "accepted",
+                  "accepted_transfer_syntax": "1.2.840.10008.1.2.1"
+                }
+              ],
+              "released": true
+            }
+          },
+          {
+            "seq": 3,
+            "protocol": "dimse",
+            "operation": "A-RELEASE",
+            "endpoint": "dcmtk-tls:11112",
+            "started": "2026-12-14T03:51:34.023Z",
+            "duration_ms": 0,
+            "outcome": "completed"
+          }
+        ],
+        "assertions": [
+          {
+            "id": "assoc.result",
+            "subject": "dcmtk-tls:11112",
+            "expected": "accepted",
+            "actual": "accepted",
+            "outcome": "pass"
+          },
+          {
+            "id": "assoc.context.result",
+            "subject": "context 1 (1.2.840.10008.1.1)",
+            "expected": "accepted",
+            "actual": "accepted",
+            "outcome": "pass"
+          },
+          {
+            "id": "assoc.release",
+            "subject": "dcmtk-tls:11112",
+            "expected": "released",
+            "actual": "released",
+            "outcome": "pass"
+          }
+        ],
+        "redactions": 0
+      }
+    },
+    {
+      "id": "echo-over-tls",
+      "type": "echo",
+      "status": "passed",
+      "messages": [
+        "TLS: TLSv1.3 TLS_AES_256_GCM_SHA384, certificate verified; peer subject \"O=LibreDVT RC verification,CN=dcmtk-peer\", issuer \"O=LibreDVT RC verification,CN=dvt06-test-ca\", SAN DNS [dcmtk-tls dcmtk-aes], SAN IP [], valid 2026-12-14T03:50:46.000Z to 2026-12-16T03:50:46.000Z, SHA-256 04b694fc263ac3d1d0b226eea035ee1a91eea0fd6e3ba2e2677331e2975b902e; client certificate offered: false",
+        "C-ECHO status 0x0000 (Success)"
+      ],
+      "started": "2026-12-14T03:51:34.031959279Z",
+      "duration": 383143865,
+      "details": "{\"associated\": true, \"status\": 0, \"tls\": {\"cipher\": \"TLS_AES_256_GCM_SHA384\", \"client_cert_sent\": false, \"peer\": {\"issuer\": \"O=LibreDVT RC verification,CN=dvt06-test-ca\", \"not_after\": \"2026-12-16T03:50:46.000Z\", \"not_before\": \"2026-12-14T03:50:46.000Z\", \"san_dns\": [\"dcmtk-tls\", \"dcmtk-aes\"], \"san_ip\": [], \"sha256\": \"04b694fc263ac3d1d0b226eea035ee1a91eea0fd6e3ba2e2677331e2975b902e\", \"subject\": \"O=LibreDVT RC verification,CN=dcmtk-peer\"}, \"verified\": true, \"version\": \"TLSv1.3\"}}\n"
+    },
+    {
+      "id": "plaintext-refused",
+      "type": "tls_reject",
+      "status": "passed",
+      "messages": [
+        "1 assertion(s) checked; verdict pass"
+      ],
+      "started": "2026-12-14T03:51:34.415116516Z",
+      "duration": 120197849,
+      "verdict": "pass",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "dcmtk-tls",
+          "class": "lab",
+          "protocol": "dimse",
+          "endpoint": "dcmtk-tls:11112"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "dimse",
+            "operation": "A-ASSOCIATE",
+            "endpoint": "dcmtk-tls:11112",
+            "started": "2026-12-14T03:51:34.529Z",
+            "duration_ms": 0,
+            "outcome": "refused",
+            "association": {
+              "result": "no_response",
+              "released": false
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "id": "tls_reject.refused",
+            "subject": "plaintext",
+            "expected": "refused",
+            "actual": "refused",
+            "outcome": "pass",
+            "message": "connection_reset: the connection was reset (ConnectionResetError)"
+          }
+        ],
+        "redactions": 0
+      }
+    },
+    {
+      "id": "tls10-refused",
+      "type": "tls_reject",
+      "status": "passed",
+      "messages": [
+        "1 assertion(s) checked; verdict pass"
+      ],
+      "started": "2026-12-14T03:51:34.535322608Z",
+      "duration": 122124978,
+      "verdict": "pass",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "dcmtk-tls",
+          "class": "lab",
+          "protocol": "dimse",
+          "endpoint": "dcmtk-tls:11112"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "tls",
+            "operation": "TLS-HANDSHAKE",
+            "endpoint": "dcmtk-tls:11112",
+            "started": "2026-12-14T03:51:34.65Z",
+            "duration_ms": 0,
+            "outcome": "refused",
+            "error": {
+              "kind": "tls",
+              "message": "the target sent a TLS alert: TLSV1_ALERT_PROTOCOL_VERSION"
+            },
+            "tls": {
+              "version": "",
+              "cipher": "",
+              "verified": false,
+              "client_cert_sent": false
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "id": "tls_reject.refused",
+            "subject": "TLS 1.0 only",
+            "expected": "refused",
+            "actual": "refused",
+            "outcome": "pass",
+            "message": "handshake_alert: the target sent a TLS alert: TLSV1_ALERT_PROTOCOL_VERSION"
+          }
+        ],
+        "redactions": 0
+      }
+    },
+    {
+      "id": "tls11-refused",
+      "type": "tls_reject",
+      "status": "passed",
+      "messages": [
+        "1 assertion(s) checked; verdict pass"
+      ],
+      "started": "2026-12-14T03:51:34.657457707Z",
+      "duration": 122959008,
+      "verdict": "pass",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "dcmtk-tls",
+          "class": "lab",
+          "protocol": "dimse",
+          "endpoint": "dcmtk-tls:11112"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "tls",
+            "operation": "TLS-HANDSHAKE",
+            "endpoint": "dcmtk-tls:11112",
+            "started": "2026-12-14T03:51:34.773Z",
+            "duration_ms": 0,
+            "outcome": "refused",
+            "error": {
+              "kind": "tls",
+              "message": "the target sent a TLS alert: TLSV1_ALERT_PROTOCOL_VERSION"
+            },
+            "tls": {
+              "version": "",
+              "cipher": "",
+              "verified": false,
+              "client_cert_sent": false
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "id": "tls_reject.refused",
+            "subject": "TLS 1.1 only",
+            "expected": "refused",
+            "actual": "refused",
+            "outcome": "pass",
+            "message": "handshake_alert: the target sent a TLS alert: TLSV1_ALERT_PROTOCOL_VERSION"
+          }
+        ],
+        "redactions": 0
+      }
+    }
+  ],
+  "versions": {
+    "dicom-validator": "0.9.0",
+    "dicom3tools": "1.00.snapshot.20260927113651",
+    "libredvt": "0.3.0-dev",
+    "openssl-library": "OpenSSL 3.5.10 1 Dec 2026",
+    "openssl-tls-groups": "secp256r1:secp384r1:secp521r1:x25519:x448:brainpoolP256r1tls13:brainpoolP384r1tls13:brainpoolP512r1tls13:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192:MLKEM512:MLKEM768:MLKEM1024:SecP256r1MLKEM768:X25519MLKEM768:SecP384r1MLKEM1024",
+    "openssl-tool": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+    "pydicom": "3.0.2",
+    "pynetdicom": "3.0.4",
+    "python": "3.12.16",
+    "standard-edition": "2026d",
+    "worker": "0.2.0"
+  },
+  "verdict": "pass",
+  "identity_probe": {
+    "endpoint": "dcmtk-tls:11112",
+    "started": "2026-12-14T03:51:34.898Z",
+    "probe": {
+      "offer": "default",
+      "groups": "*X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072",
+      "outcome": "completed",
+      "version": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "group": "secp256r1",
+      "group_class": "classical",
+      "group_source": "Peer Temp Key",
+      "signature_type": "rsa_pss_rsae_sha256",
+      "signature_type_status": "ok",
+      "certificates": [
+        {
+          "subject": "CN=dcmtk-peer,O=LibreDVT RC verification",
+          "key": "RSA 2048",
+          "signature": "SHA256-RSA",
+          "status": "flagged",
+          "reasons": [
+            "RSA-2048 key (below 3072 bits, SDP §4.2 rule 3)"
+          ],
+          "cnsa": false,
+          "sha256": "04b694fc263ac3d1d0b226eea035ee1a91eea0fd6e3ba2e2677331e2975b902e"
+        },
+        {
+          "subject": "CN=dvt06-test-ca,O=LibreDVT RC verification",
+          "key": "RSA 2048",
+          "signature": "SHA256-RSA",
+          "status": "flagged",
+          "reasons": [
+            "RSA-2048 key (below 3072 bits, SDP §4.2 rule 3)"
+          ],
+          "cnsa": false,
+          "sha256": "e1c445e534fff34d3ca69da3e4b764ee434b92932bfac04742720d01495a4d3b"
+        }
+      ],
+      "client_cert_sent": false
+    }
+  }
+}

@@ -55,14 +55,25 @@ func (c Config) Echo(ctx context.Context, p Peer) (EchoResult, string, error) {
 	return r, raw, err
 }
 
-// RejectResult from the worker.
+// RejectResult from the worker. Since LibreDVT 0.3 the worker reads the
+// answer PDU itself instead of through pynetdicom (issue #61), and reports
+// the A-ASSOCIATE-RJ's fields.
 type RejectResult struct {
 	Associated bool            `json:"associated"`
 	Rejected   bool            `json:"rejected"`
 	Aborted    bool            `json:"aborted"`
 	Error      string          `json:"error"`
+	Reject     *RejectFields   `json:"reject"`    // the A-ASSOCIATE-RJ's result, source and reason
+	Released   *bool           `json:"released"`  // accepted by mistake: whether the release worked
 	TLS        *result.TLSInfo `json:"tls"`       // TLS facts when the target uses TLS (DVT-SRS-107)
 	TLSError   string          `json:"tls_error"` // why no TLS connection was made
+}
+
+// RejectFields of an A-ASSOCIATE-RJ (PS3.8 9.3.4).
+type RejectFields struct {
+	Result int `json:"result"`
+	Source int `json:"source"`
+	Reason int `json:"reason"`
 }
 
 // Reject tries an association that the target is expected to reject.

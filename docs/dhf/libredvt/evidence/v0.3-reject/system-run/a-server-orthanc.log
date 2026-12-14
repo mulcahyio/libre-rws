@@ -1,0 +1,60 @@
+Generating random hostid in /etc/hostid: 4073729e
+Startup command: exec "Orthanc /tmp/orthanc.json"
+W1214 03:50:49.047767             MAIN main.cpp:2545] Orthanc version: 1.13.1
+W1214 03:50:49.047834             MAIN main.cpp:2550] This binary includes the following patch to a third-party library: civetweb-1.16.patch
+W1214 03:50:49.050195             MAIN OrthancConfiguration.cpp:79] Reading the configuration file: /tmp/orthanc.json
+W1214 03:50:49.050266             MAIN OrthancConfiguration.cpp:791] The paths in the Orthanc configuration will be interpreted relative to folder: /tmp
+W1214 03:50:49.058992             MAIN main.cpp:1037] Loading plugin(s) from: "/run/orthanc/plugins"
+W1214 03:50:49.059004             MAIN PluginsManager.cpp:259] Inexistent path to plugins: /run/orthanc/plugins
+W1214 03:50:49.059011             MAIN main.cpp:1037] Loading plugin(s) from: "/usr/share/orthanc/plugins"
+W1214 03:50:49.066267             MAIN PluginsManager.cpp:287] Registering plugin 'dicom-web' (version 1.24)
+W1214 03:50:49.066299             MAIN dicom-web:/Plugin.cpp:619] Performance warning in DICOMweb: The plugin was compiled against Orthanc SDK <= 1.5.6. STOW and WADO chunked transfers will be entirely stored in RAM.
+W1214 03:50:49.066396             MAIN dicom-web:/Plugin.cpp:641] URI to the DICOMweb REST API: /dicom-web/
+W1214 03:50:49.066528             MAIN dicom-web:/Plugin.cpp:754] DICOMweb public root: /dicom-web/
+W1214 03:50:49.066532             MAIN dicom-web:/Plugin.cpp:756] The DICOMweb plugin will use 1 threads to load DICOM files for WADO-RS queries
+W1214 03:50:49.066535             MAIN dicom-web:/Plugin.cpp:770] URI to the WADO-URI API: /wado
+W1214 03:50:49.076822             MAIN PluginsManager.cpp:287] Registering plugin 'gdcm' (version 1.8)
+W1214 03:50:49.076912             MAIN PluginsManager.cpp:159] Gdcm.RestrictTransferSyntaxes configuration is set and not empty, Orthanc will use GDCM to transcode SOME transfer syntaxes:
+W1214 03:50:49.076915             MAIN PluginsManager.cpp:159] Orthanc will use GDCM to decode transfer syntax: 1.2.840.10008.1.2.4.90
+W1214 03:50:49.076917             MAIN PluginsManager.cpp:159] Orthanc will use GDCM to decode transfer syntax: 1.2.840.10008.1.2.4.91
+W1214 03:50:49.076918             MAIN PluginsManager.cpp:159] Orthanc will use GDCM to decode transfer syntax: 1.2.840.10008.1.2.4.92
+W1214 03:50:49.076920             MAIN PluginsManager.cpp:159] Orthanc will use GDCM to decode transfer syntax: 1.2.840.10008.1.2.4.93
+W1214 03:50:49.076922             MAIN PluginsManager.cpp:159] Throttling GDCM to 4 concurrent thread(s)
+W1214 03:50:49.076926             MAIN PluginsManager.cpp:159] Version of GDCM: 3.0.24
+W1214 03:50:49.110895             MAIN PluginsManager.cpp:287] Registering plugin 'orthanc-explorer-2' (version 1.15.1)
+W1214 03:50:49.111204             MAIN PluginsManager.cpp:159] Root URI to the Orthanc-Explorer 2 application: /ui/
+W1214 03:50:49.111280             MAIN OrthancInitialization.cpp:442] SQLite index directory: /var/lib/orthanc/db
+W1214 03:50:49.111631             MAIN OrthancInitialization.cpp:529] Storage directory: /var/lib/orthanc/db
+W1214 03:50:49.120901             MAIN HttpClient.cpp:1210] HTTPS will use the CA certificates from this file: "/etc/ssl/certs/ca-certificates.crt"
+W1214 03:50:49.121868             MAIN LuaContext.cpp:95] Lua says: Lua toolbox installed
+W1214 03:50:49.121953             MAIN LuaContext.cpp:95] Lua says: Lua toolbox installed
+W1214 03:50:49.123425             MAIN ServerContext.cpp:526] Performance option "MaximumStorageCacheSize" is not defined in your configuration, setting it to 128MB. Depending on the available memory on the system, you may want to adapt this value.
+W1214 03:50:49.123431             MAIN ServerContext.cpp:757] Performance option "StorageLoaderThreadsCount" is not defined in your configuration, setting it to 4, based on the "ConcurrentJobs" option clamped to the range [4,50]
+W1214 03:50:49.123470             MAIN ServerContext.cpp:526] Performance option "StorageMemoryCapacity" is not defined in your configuration, setting it to 512MB. Depending on the available memory on the system, you may want to adapt this value.
+W1214 03:50:49.123473             MAIN ServerContext.cpp:526] Performance option "DicomParserMemoryCapacity" is not defined in your configuration, setting it to 256MB. Depending on the available memory on the system, you may want to adapt this value.
+W1214 03:50:49.123476             MAIN ServerContext.cpp:526] Performance option "DicomParserCacheSize" is not defined in your configuration, setting it to 256MB. Depending on the available memory on the system, you may want to adapt this value.
+W1214 03:50:49.123478             MAIN ServerContext.cpp:526] Performance option "TranscoderMemoryCapacity" is not defined in your configuration, setting it to 256MB. Depending on the available memory on the system, you may want to adapt this value.
+W1214 03:50:49.123480             MAIN ServerContext.cpp:526] Performance option "TranscoderCacheSize" is not defined in your configuration, setting it to 256MB. Depending on the available memory on the system, you may want to adapt this value.
+W1214 03:50:49.123482             MAIN ServerContext.cpp:526] Performance option "SequentialDicomReaderWindowCapacity" is not defined in your configuration, setting it to 128MB. Depending on the available memory on the system, you may want to adapt this value.
+W1214 03:50:49.123484             MAIN ServerContext.cpp:783] Performance option "SequentialDicomReaderThreadsCount" is not defined in your configuration, setting it to the same value as "StorageLoaderThreadsCount": 4
+W1214 03:50:49.123487             MAIN ServerContext.cpp:806] Performance option "SequentialDicomReaderWindowSize" is not defined in your configuration, setting it to 4
+W1214 03:50:49.123747             MAIN ServerContext.cpp:1003] Patient level is enabled
+W1214 03:50:49.123751             MAIN ServerContext.cpp:994] Disk compression is disabled
+W1214 03:50:49.123755             MAIN ServerIndex.cpp:402] No limit on the number of stored patients
+W1214 03:50:49.123757             MAIN ServerIndex.cpp:422] No limit on the size of the storage area
+W1214 03:50:49.123961             MAIN JobsEngine.cpp:280] The jobs engine has started with 2 threads
+W1214 03:50:49.127464             MAIN main.cpp:1531] DICOM server listening with AET ORTHANC on port: 4242
+W1214 03:50:49.127487             MAIN HttpServer.cpp:2283] HTTP compression is disabled
+W1214 03:50:49.127493             MAIN main.cpp:1207] Limiting the maximum body size in HTTP requests to 8192MB
+W1214 03:50:49.127496             MAIN main.cpp:1219] Limiting on the maximum file size uncompressed from ZIP/gzip archives to 4096MB
+W1214 03:50:49.127504             MAIN main.cpp:1239] ====> Remote access is enabled while user authentication is explicitly disabled, your setup is POSSIBLY INSECURE <====
+W1214 03:50:49.127515             MAIN main.cpp:1367] Remote LUA script execution is disabled
+W1214 03:50:49.127518             MAIN main.cpp:1379] REST API cannot write to the file system because the "RestApiWriteToFileSystemEnabled" configuration is set to false.  The URI /instances/../export is disabled.  This is the most secure configuration.
+W1214 03:50:49.130097             MAIN HttpServer.cpp:2028] HTTP server listening on port: 8042s (HTTPS encryption is enabled, remote access is allowed)
+W1214 03:50:49.130109             MAIN main.cpp:1049] Orthanc has started
+W1214 03:51:04.496600          HTTP-16 ResourceFinder.cpp:932] W001: Accessing DICOM tags from storage when accessing instance d862aa03-fa741e42-f9004a12-d0fc83d1-c5cfa584: 0008,1190;0020,1206;0020,1208;0020,1209;0028,0010;0028,0011;0028,0100
+W1214 03:51:04.501366          HTTP-17 ResourceFinder.cpp:932] W001: Accessing DICOM tags from storage when accessing instance d0e1865b-4287cf7d-81d2cb8e-0550cab2-c1f5fbfe: 0008,1190;0020,1206;0020,1208;0020,1209;0028,0010;0028,0011;0028,0100
+W1214 03:51:04.506437          HTTP-18 ResourceFinder.cpp:932] W001: Accessing DICOM tags from storage when accessing instance 48b1410e-1b75309f-c742fb01-e384a456-da49736f: 0008,1190;0020,1206;0020,1208;0020,1209;0028,0010;0028,0011;0028,0100
+W1214 03:51:04.510567          HTTP-19 ResourceFinder.cpp:932] W001: Accessing DICOM tags from storage when accessing instance 4d643d19-44ea2d8b-ff8e220c-fd15b58b-3902075a: 0008,1190;0020,1206;0020,1208;0020,1209;0028,0010;0028,0011;0028,0100
+W1214 03:51:04.514674          HTTP-20 ResourceFinder.cpp:932] W001: Accessing DICOM tags from storage when accessing instance f689ddd2-662f8fe1-8b18180d-ec2a2cee-937917af: 0008,1190;0020,1206;0020,1208;0020,1209;0028,0010;0028,0011;0028,0100
+W1214 03:51:04.519707          HTTP-21 ResourceFinder.cpp:932] W001: Accessing DICOM tags from storage when accessing instance 2f859814-2cf8fe4f-c7963e7d-d32c018d-66fc8cfa: 0008,1190;0020,1206;0020,1208;0020,1209;0028,0010;0028,0011;0028,0100

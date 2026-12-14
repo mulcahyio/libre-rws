@@ -781,6 +781,13 @@ LibreDCM's behaviour unless stated.
   requestor's close under the ARTIM timer. LibreDCM now waits up to 10 s,
   then closes (gonetdicom fork change 3). Rejection reasons are unchanged.
   Found while investigating issue #59, which it does not cause.
+- **LibreDVT: the v0.1 `reject` step no longer reports a rejection as an
+  abort now and then (issues #59, #61).** pynetdicom 3.0.4 sometimes logged
+  the incoming A-ASSOCIATE-RJ and then aborted (10 of 60 tries against
+  LibreDCM, also in LibreDVT 0.2.0), so the step failed although the target
+  had rejected correctly. The worker now reads the answer itself; a pass
+  names the RJ's result, source and reason, and every other answer still
+  fails with the reason (decision 31).
 - **Security updates (issue #51).** Go **1.26.12** (GO-2026-7037, -7039,
   -7049, -7051, -7052 in net/http, net/http/httputil and mime/multipart;
   reachable from LibreDCM, Libre WT and LibreDVT HTTP handling): CI pins

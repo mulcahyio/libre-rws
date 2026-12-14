@@ -10,6 +10,7 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+	"strings"
 	"time"
 
 	"github.com/mulcahyio/libre-rws/modules/dvt/internal/engine"
@@ -320,9 +321,12 @@ func (rn *Runner) step(ctx context.Context, p *plan.Plan, ps plan.Step, t *store
 		case res.Associated:
 			s.Failf(fmt.Sprintf("association with calling AE %q, called AE %q was accepted; expected a rejection", pe.CallingAET, pe.CalledAET))
 		case !res.Rejected:
-			s.Failf("no association rejection received: " + res.Error)
+			s.Failf("no association rejection received: " + strings.TrimPrefix(res.Error, "no association rejection received: "))
+		case res.Reject == nil:
+			s.Failf("engine error: rejection reported without the A-ASSOCIATE-RJ fields")
 		default:
-			s.Messages = append(s.Messages, fmt.Sprintf("association with calling AE %q, called AE %q rejected as expected", pe.CallingAET, pe.CalledAET))
+			s.Messages = append(s.Messages, fmt.Sprintf("association with calling AE %q, called AE %q rejected as expected (A-ASSOCIATE-RJ result %d, source %d, reason %d)",
+				pe.CallingAET, pe.CalledAET, res.Reject.Result, res.Reject.Source, res.Reject.Reason))
 		}
 
 	case plan.Store:

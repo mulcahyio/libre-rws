@@ -1002,19 +1002,80 @@ def cmd_echo(args):
 
 # ---------------------------------------------------------------- reject
 
-def cmd_reject(args):
-    from pynetdicom.sop_class import Verification
+# The contexts pynetdicom proposed for Verification in LibreDVT 0.1/0.2, so
+# the A-ASSOCIATE-RQ stays the same.
+REJECT_CONTEXTS = [(VERIFICATION, [IMPLICIT_LE, "1.2.840.10008.1.2.1", "1.2.840.10008.1.2.1.99",
+                                   "1.2.840.10008.1.2.2"], None)]
 
-    ae = _ae(args)
-    ae.add_requested_context(Verification)
-    assoc = _associate(ae, args)
-    if assoc.is_established:
-        assoc.release()
-        out({"associated": True, "rejected": False})
+
+def cmd_reject(args):
+    """Ask for an association the target is expected to reject, and read the
+    answer PDU directly (issue #61). Until LibreDVT 0.3 this went through
+    pynetdicom, which sometimes reported an A-ASSOCIATE-RJ followed at once
+    by the peer's close as an abort (#59). Output fields are unchanged; the
+    RJ's result, source and reason are added. Go decides."""
+    xs = Exchanges(f"{args.host}:{args.port}")
+    if args.tls:
+        _TLS["used"] = True
+        try:
+            ctx = tls_client_context(args)
+        except ConfigError as e:
+            _TLS["error"] = f"{e}; nothing was sent"
+            out({"associated": False, "rejected": False, "aborted": False, "error": "TLS: " + _TLS["error"]})
+            return
+    sock, fail = _connect(args, xs)
+    if sock is not None and args.tls:
+        sock, fail = _tls_handshake(sock, ctx, args, xs, bool(args.client_cert))
+        if sock is not None:
+            _TLS["facts"] = xs.items[-1]["tls"]
+        else:
+            _TLS["error"] = fail[2]
+    if sock is None:
+        out({"associated": False, "rejected": False, "aborted": False,
+             "error": "no association rejection received: " + (("TLS: " if args.tls and fail[0] != "connect_error" else "") + fail[2])})
         return
-    rej = assoc.is_rejected
-    out({"associated": False, "rejected": bool(rej), "aborted": bool(assoc.is_aborted),
-         "error": "" if rej else "no association rejection received (connection failed or aborted)"})
+    try:
+        x = xs.start("dimse", "A-ASSOCIATE")
+        sock.settimeout(args.timeout)
+        try:
+            sock.sendall(build_rq(args.called_aet, args.calling_aet, REJECT_CONTEXTS,
+                                  args.impl_uid or "", args.impl_version or ""))
+        except Exception as e:
+            out({"associated": False, "rejected": False, "aborted": False,
+                 "error": "no association rejection received: sending the A-ASSOCIATE-RQ failed: " + classify_error(e)[2]})
+            return
+        got = _read_answer(sock, x, xs)
+        if got is None:
+            out({"associated": False, "rejected": False, "aborted": False,
+                 "error": "no association rejection received: " + x.get("error", {}).get("message", "no answer")})
+            return
+        t, body = got
+        if t == 3:
+            if len(body) < 4:
+                out({"associated": False, "rejected": False, "aborted": False,
+                     "error": "no association rejection received: malformed PDU: A-ASSOCIATE-RJ too short"})
+                return
+            out({"associated": False, "rejected": True, "aborted": False, "error": "",
+                 "reject": {"result": body[1], "source": body[2], "reason": body[3]}})
+            return
+        if t == 2:
+            info = {"released": False}
+            _release(sock, info, xs)
+            out({"associated": True, "rejected": False, "released": info["released"]})
+            return
+        if t == 7:
+            src, reason = (body[2], body[3]) if len(body) >= 4 else (-1, -1)
+            out({"associated": False, "rejected": False, "aborted": True,
+                 "error": f"no association rejection received: the target aborted (A-ABORT source {src}, reason {reason})"})
+            return
+        _send_abort(sock)
+        out({"associated": False, "rejected": False, "aborted": False,
+             "error": f"no association rejection received: unexpected {PDU_NAMES[t]} in answer to A-ASSOCIATE-RQ"})
+    finally:
+        try:
+            sock.close()
+        except Exception:
+            pass
 
 
 # ---------------------------------------------------------------- store

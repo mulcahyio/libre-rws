@@ -69,11 +69,12 @@ type MoveScript struct {
 
 // Script chooses how the peer behaves.
 type Script struct {
-	Reject  *[3]byte // answer A-ASSOCIATE-RJ result, source, reason
-	Abort   *[2]byte // answer A-ABORT source, reason
-	Close   bool     // close without answering
-	Garbage bool     // answer bytes that are not a PDU
-	Silent  bool     // never answer
+	Reject   *[3]byte // answer A-ASSOCIATE-RJ result, source, reason
+	Abort    *[2]byte // answer A-ABORT source, reason
+	Close    bool     // close without answering
+	Garbage  bool     // answer bytes that are not a PDU
+	WrongPDU bool     // answer a well-formed A-RELEASE-RP instead of AC/RJ
+	Silent   bool     // never answer
 
 	Contexts      func(RQContext) ContextReply // nil: accept with the first proposed syntax
 	OmitIDs       []byte                       // leave these contexts out of the A-ASSOCIATE-AC
@@ -224,6 +225,9 @@ func (p *Peer) serve(c net.Conn) {
 		return
 	case s.Garbage:
 		_, _ = c.Write([]byte("GARBAGE, NOT A DICOM PDU\r\n"))
+		return
+	case s.WrongPDU:
+		_, _ = c.Write(pdu(0x06, []byte{0, 0, 0, 0}))
 		return
 	case s.Abort != nil:
 		_, _ = c.Write(Abort(s.Abort[0], s.Abort[1]))
