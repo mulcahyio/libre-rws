@@ -1,0 +1,36 @@
+=== RUN   TestSCPWaitsForPeerCloseAfterReject
+=== PAUSE TestSCPWaitsForPeerCloseAfterReject
+=== RUN   TestSCPRejectEndsWhenPeerCloses
+=== PAUSE TestSCPRejectEndsWhenPeerCloses
+=== RUN   TestSCPNegativeARTIMClosesAtOnce
+=== PAUSE TestSCPNegativeARTIMClosesAtOnce
+=== RUN   TestSCPRejectDiscardsLateDataWithinARTIM
+=== PAUSE TestSCPRejectDiscardsLateDataWithinARTIM
+=== RUN   TestSCPOverloadRejectWaitsForPeerClose
+=== PAUSE TestSCPOverloadRejectWaitsForPeerClose
+=== CONT  TestSCPWaitsForPeerCloseAfterReject
+=== CONT  TestSCPRejectDiscardsLateDataWithinARTIM
+=== CONT  TestSCPOverloadRejectWaitsForPeerClose
+=== CONT  TestSCPNegativeARTIMClosesAtOnce
+=== CONT  TestSCPRejectEndsWhenPeerCloses
+=== RUN   TestSCPWaitsForPeerCloseAfterReject/wrong_called_AE_title
+=== PAUSE TestSCPWaitsForPeerCloseAfterReject/wrong_called_AE_title
+=== RUN   TestSCPWaitsForPeerCloseAfterReject/unsupported_protocol_version
+=== PAUSE TestSCPWaitsForPeerCloseAfterReject/unsupported_protocol_version
+=== CONT  TestSCPWaitsForPeerCloseAfterReject/wrong_called_AE_title
+=== CONT  TestSCPWaitsForPeerCloseAfterReject/unsupported_protocol_version
+    artim_test.go:80: SCP closed the connection straight after the RJ; it must wait for the requestor (ARTIM)
+=== NAME  TestSCPWaitsForPeerCloseAfterReject/wrong_called_AE_title
+    artim_test.go:80: SCP closed the connection straight after the RJ; it must wait for the requestor (ARTIM)
+--- PASS: TestSCPRejectDiscardsLateDataWithinARTIM (0.00s)
+--- FAIL: TestSCPWaitsForPeerCloseAfterReject (0.00s)
+    --- FAIL: TestSCPWaitsForPeerCloseAfterReject/unsupported_protocol_version (0.00s)
+    --- FAIL: TestSCPWaitsForPeerCloseAfterReject/wrong_called_AE_title (0.00s)
+=== NAME  TestSCPOverloadRejectWaitsForPeerClose
+    artim_test.go:171: overload RJ: SCP closed straight after the RJ
+--- FAIL: TestSCPOverloadRejectWaitsForPeerClose (0.00s)
+--- PASS: TestSCPNegativeARTIMClosesAtOnce (0.00s)
+--- PASS: TestSCPRejectEndsWhenPeerCloses (0.20s)
+FAIL
+FAIL	github.com/godicom-dev/gonetdicom/ae	0.207s
+FAIL

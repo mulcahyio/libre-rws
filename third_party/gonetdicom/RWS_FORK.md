@@ -16,6 +16,19 @@ Changes carried in this fork (each should be offered upstream as a PR):
    recognized"). `AssociationFromContext` gives handlers the calling AE,
    called AE and peer address. (Was planned item 4.)
 
+3. ARTIM after an A-ASSOCIATE-RJ (`ServerConfig.ARTIMTimeout`, default
+   `DefaultARTIMTimeout` = 10 s; ANOM-015, found investigating issue #59,
+   2026-12-13). Upstream closes the
+   connection straight after sending the RJ. PS3.8 state Sta13 (action
+   AE-8) has the acceptor start the ARTIM timer and wait for the requestor
+   to close the transport connection, closing it itself only when ARTIM
+   expires. (pynetdicom's intermittent "abort" after an RJ, issue #59, turned
+   out to be a race inside pynetdicom and is not fixed by this.) Applies to every
+   rejection path (AE titles, protocol version, user identity,
+   `MaxConcurrentAssociations`); data the peer still sends is discarded
+   (at most 64 KiB); server shutdown does not wait out ARTIM. Negative
+   `ARTIMTimeout` keeps the old behaviour. Tests: `ae/artim_test.go`.
+
 Planned:
 
 2. Streaming C-MOVE/C-GET plans (iterator instead of `[]StoreRequest`) with

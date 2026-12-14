@@ -3,8 +3,10 @@ package ae
 import (
 	"context"
 	"fmt"
+	"io"
 	"net"
 	"strings"
+	"time"
 
 	"github.com/godicom-dev/gonetdicom"
 	"github.com/godicom-dev/gonetdicom/pdu"
@@ -94,10 +96,37 @@ func reject(ctx context.Context, conn net.Conn, cfg ServerConfig, rq *pdu.AAssoc
 		gonetdicom.AttrCallingAE, rq.CallingAETitle,
 		"reason", why,
 	)
-	_ = writePDUConn(ctx, conn, &pdu.AAssociateRJ{
+	if writePDUConn(ctx, conn, &pdu.AAssociateRJ{
 		Result:           pdu.RejectResultPermanent,
 		Source:           source,
 		ReasonDiagnostic: reason,
-	})
+	}) == nil {
+		awaitPeerClose(conn, cfg.ARTIMTimeout)
+	}
 	return fmt.Errorf("%w: %s", ErrRejected, why)
 }
+
+// DefaultARTIMTimeout is how long the SCP waits for the requestor to close
+// the connection after an A-ASSOCIATE-RJ when ServerConfig.ARTIMTimeout is
+// unset. It is shorter than DefaultHandshakeTimeout, so a rejected peer that
+// never closes holds a connection no longer than a silent one already can.
+const DefaultARTIMTimeout = 10 * time.Second
+
+// awaitPeerClose waits, after an A-ASSOCIATE-RJ, until the requestor closes
+// the transport connection or artim expires (PS3.8 Sta13: the acceptor
+// starts the ARTIM timer and waits for the requestor to close; it closes
+// only when the timer expires); upstream closed straight after the RJ
+// (ANOM-015). Anything the peer
+// still sends is discarded, at most maxDiscardAfterReject bytes. The caller
+// closes conn afterwards. A negative artim returns at once.
+func awaitPeerClose(conn net.Conn, artim time.Duration) {
+	if artim < 0 {
+		return
+	}
+	_ = conn.SetReadDeadline(time.Now().Add(artim))
+	_, _ = io.CopyN(io.Discard, conn, maxDiscardAfterReject)
+}
+
+// maxDiscardAfterReject bounds what a rejected peer may still send while
+// the SCP waits for its close.
+const maxDiscardAfterReject = 64 << 10

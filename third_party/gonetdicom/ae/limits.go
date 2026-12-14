@@ -53,10 +53,13 @@ func (l *assocLimiter) release() {
 // The A-ASSOCIATE-RQ is read first so the requestor gets an A-ASSOCIATE-RJ
 // rather than a bare TCP close, which is indistinguishable from a crash. The
 // read is bounded by HandshakeTimeout: this path must stay cheap, since it is
-// what runs when the server is already at its limit.
+// what runs when the server is already at its limit. After the RJ it waits at
+// most ARTIMTimeout (default 10 s, below the 30 s HandshakeTimeout) for the
+// peer to close, so a rejected connection costs no more than a silent one.
 func rejectOverloaded(ctx context.Context, conn net.Conn, cfg ServerConfig) error {
 	defer func() { _ = conn.Close() }()
 	ctx = gonetdicom.LoggerContext(ctx, cfg.Logger, gonetdicom.ComponentSCP)
+	defer closeOnDone(ctx, conn)() // shutdown does not wait out ARTIM
 	if cfg.HandshakeTimeout > 0 {
 		_ = conn.SetDeadline(time.Now().Add(cfg.HandshakeTimeout))
 	}
@@ -74,11 +77,13 @@ func rejectOverloaded(ctx context.Context, conn net.Conn, cfg ServerConfig) erro
 		gonetdicom.AttrCallingAE, rq.CallingAETitle,
 		"limit", cfg.MaxConcurrentAssociations,
 	)
-	_ = writePDUConn(ctx, conn, &pdu.AAssociateRJ{
+	if writePDUConn(ctx, conn, &pdu.AAssociateRJ{
 		Result:           pdu.RejectResultTransient,
 		Source:           pdu.RejectSourceServiceProviderPres,
 		ReasonDiagnostic: pdu.RejectReasonLocalLimitExceeded,
-	})
+	}) == nil {
+		awaitPeerClose(conn, cfg.ARTIMTimeout)
+	}
 	return fmt.Errorf("%w: at MaxConcurrentAssociations (%d)", ErrRejected, cfg.MaxConcurrentAssociations)
 }
 
