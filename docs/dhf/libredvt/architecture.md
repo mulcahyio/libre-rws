@@ -29,6 +29,7 @@ DICOM parsing and networking in LibreDVT is done by other implementations:
 | IOD validation from the standard's DocBook source | pydicom `dicom-validator` | Python | MIT |
 | File reading, pixel comparison | pydicom | Python | MIT |
 | DIMSE (SCU and built-in Storage SCP) | pynetdicom | Python | MIT |
+| DIMSE upper layer for `associate`, `tls-probe` and, since 0.3, `reject` (decision 31) | LibreDVT's own code in the worker | Python | — |
 
 The Go code never decodes DICOM; it orchestrates, stores results and serves
 the UI. An architecture test enforces that no `modules/dvt` package imports
@@ -43,7 +44,7 @@ godicom or gonetdicom.
                             │                  └─ exec ──► libredvt_worker.py (Python, JSON on stdout)
                             ▼                                  ├─ dicom-validator
                      /var/lib/libredvt                         ├─ pydicom (probe, compare)
-                     (targets, uploads, results)               └─ pynetdicom (echo/store/find/move/reject, Storage SCP)
+                     (targets, uploads, results)               └─ pynetdicom (echo/store/find/move, Storage SCP)
                                                                         │ DICOM
                                                                         ▼
                                                                system under test (e.g. LibreDCM)

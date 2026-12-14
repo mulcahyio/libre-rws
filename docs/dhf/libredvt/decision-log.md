@@ -142,3 +142,16 @@ default" recomendations."
 | # | Decision | Status | Where applied |
 |---|---|---|---|
 | 30 | Default of a target's `tls.revocation` is `check`: a revoked leaf or intermediate certificate fails the step; a status that cannot be determined adds a warning finding. `require` (unknown status fails) and `off` are set per target. Decides evaluation card `t_05481380` (item 16); replaces the interim default "no revocation check" of item 16 from LibreDVT 0.3 on. Implementation: card L4e (`t_5818aea1`, board `libre-pqc`) | Final | DVT-SRS-180; architecture §8.4; cybersecurity notes (v0.3) |
+
+## Decision of 2026-12-13 (issue #59: reject step engine)
+
+Source: Patrick Mulcahy in the Hermes desktop chat, 2026-12-13, answering
+the proposal to fix #59 on both sides (LibreDCM closes cleanly after the
+rejection; LibreDVT's reject check moves onto the new engine). His answer,
+verbatim: "Yes, proceed with the L4c push and the proposed fixes for issue
+#59". The investigation then showed the cause is in pynetdicom, not
+LibreDCM (issue #59 comments, `docs/dhf/libredcm/evidence/dcm-reject-artim/`).
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 31 | The v0.1 `reject` step (DVT-SRS-027) reads the target's answer PDU in the worker's own upper-layer code instead of through pynetdicom, which intermittently reported a received A-ASSOCIATE-RJ as an abort (#59). Verdict rule unchanged: pass only on an A-ASSOCIATE-RJ; accepted, abort, close, malformed answer or no answer fail, now with the reason, and a pass names the RJ's result, source and reason. The A-ASSOCIATE-RQ proposes the same Verification contexts as before | Final | issue #61; `libredvt_worker.py` `cmd_reject`; `runner.go`; evidence `v0.3-reject/` |

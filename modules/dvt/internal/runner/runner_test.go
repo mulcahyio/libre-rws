@@ -225,7 +225,7 @@ func stepOf(r *result.Run, id string) result.Step {
 
 // Verifies: DVT-SRS-021, DVT-SRS-022, DVT-SRS-023, DVT-SRS-024, DVT-SRS-025, DVT-SRS-027, DVT-SRS-041
 func TestHappyPathPasses(t *testing.T) {
-	f := &fake{echo: engine.EchoResult{Associated: true, Status: ip(0)}, reject: engine.RejectResult{Rejected: true}}
+	f := &fake{echo: engine.EchoResult{Associated: true, Status: ip(0)}, reject: engine.RejectResult{Rejected: true, Reject: &engine.RejectFields{Result: 1, Source: 1, Reason: 7}}}
 	r := run(t, f, setup(t, fullPlan), lab())
 	if r.Verdict != result.Pass {
 		for _, s := range r.Steps {
@@ -243,7 +243,7 @@ func TestHappyPathPasses(t *testing.T) {
 
 // Verifies: DVT-SRS-028
 func TestProductionGuard(t *testing.T) {
-	f := &fake{echo: engine.EchoResult{Associated: true, Status: ip(0)}, reject: engine.RejectResult{Rejected: true}}
+	f := &fake{echo: engine.EchoResult{Associated: true, Status: ip(0)}, reject: engine.RejectResult{Rejected: true, Reject: &engine.RejectFields{Result: 1, Source: 1, Reason: 7}}}
 	tg := lab()
 	tg.Class = store.Production
 	r := run(t, f, setup(t, fullPlan), tg)
@@ -270,17 +270,29 @@ func TestEchoAndRejectFailures(t *testing.T) {
 	cases := []struct {
 		name string
 		f    *fake
+		want string // a message the failing run must contain ("" = none checked)
 	}{
-		{"echo failure status", &fake{echo: engine.EchoResult{Associated: true, Status: ip(0x0122)}, reject: engine.RejectResult{Rejected: true}}},
-		{"echo no status", &fake{echo: engine.EchoResult{Associated: true}, reject: engine.RejectResult{Rejected: true}}},
-		{"no association (timeout/down)", &fake{echo: engine.EchoResult{Error: "association failed"}, reject: engine.RejectResult{Rejected: true}}},
-		{"reject accepted", &fake{echo: engine.EchoResult{Associated: true, Status: ip(0)}, reject: engine.RejectResult{Associated: true}}},
-		{"reject aborted not rejected", &fake{echo: engine.EchoResult{Associated: true, Status: ip(0)}, reject: engine.RejectResult{Aborted: true}}},
-		{"engine error", &fake{err: errors.New("worker crashed")}},
+		{"echo failure status", &fake{echo: engine.EchoResult{Associated: true, Status: ip(0x0122)}, reject: engine.RejectResult{Rejected: true, Reject: &engine.RejectFields{Result: 1, Source: 1, Reason: 7}}}, ""},
+		{"echo no status", &fake{echo: engine.EchoResult{Associated: true}, reject: engine.RejectResult{Rejected: true, Reject: &engine.RejectFields{Result: 1, Source: 1, Reason: 7}}}, ""},
+		{"no association (timeout/down)", &fake{echo: engine.EchoResult{Error: "association failed"}, reject: engine.RejectResult{Rejected: true, Reject: &engine.RejectFields{Result: 1, Source: 1, Reason: 7}}}, ""},
+		{"reject accepted", &fake{echo: engine.EchoResult{Associated: true, Status: ip(0)}, reject: engine.RejectResult{Associated: true}}, `association with calling AE "EVIL", called AE "A" was accepted; expected a rejection`},
+		{"reject aborted not rejected", &fake{echo: engine.EchoResult{Associated: true, Status: ip(0)}, reject: engine.RejectResult{Aborted: true, Error: "no association rejection received: the target aborted (A-ABORT source 2, reason 0)"}}, "no association rejection received: the target aborted (A-ABORT source 2, reason 0)"},
+		{"rejected without the RJ fields", &fake{echo: engine.EchoResult{Associated: true, Status: ip(0)}, reject: engine.RejectResult{Rejected: true}}, "engine error: rejection reported without the A-ASSOCIATE-RJ fields"},
+		{"engine error", &fake{err: errors.New("worker crashed")}, ""},
 	}
 	for _, c := range cases {
-		if r := run(t, c.f, p, lab()); r.Verdict != result.Fail {
+		r := run(t, c.f, p, lab())
+		if r.Verdict != result.Fail {
 			t.Errorf("%s: passed", c.name)
+		}
+		if c.want != "" {
+			var all []string
+			for _, st := range r.Steps {
+				all = append(all, st.Messages...)
+			}
+			if !strings.Contains(strings.Join(all, " | "), c.want) {
+				t.Errorf("%s: messages %q, want %q", c.name, all, c.want)
+			}
 		}
 	}
 }
@@ -288,7 +300,7 @@ func TestEchoAndRejectFailures(t *testing.T) {
 // Verifies: DVT-SRS-022, DVT-SRS-024, DVT-SRS-025
 func TestStoreMoveCompareFailures(t *testing.T) {
 	base := func() *fake {
-		return &fake{echo: engine.EchoResult{Associated: true, Status: ip(0)}, reject: engine.RejectResult{Rejected: true}}
+		return &fake{echo: engine.EchoResult{Associated: true, Status: ip(0)}, reject: engine.RejectResult{Rejected: true, Reject: &engine.RejectFields{Result: 1, Source: 1, Reason: 7}}}
 	}
 	cases := map[string]func(*fake){
 		"store refused": func(f *fake) {
@@ -374,7 +386,7 @@ func TestUnknownTargetMeansStepsNotRun(t *testing.T) {
 
 // Verifies: DVT-SRS-025
 func TestNativeReencodingIsNotedNotFailed(t *testing.T) {
-	f := &fake{echo: engine.EchoResult{Associated: true, Status: ip(0)}, reject: engine.RejectResult{Rejected: true}}
+	f := &fake{echo: engine.EchoResult{Associated: true, Status: ip(0)}, reject: engine.RejectResult{Rejected: true, Reject: &engine.RejectFields{Result: 1, Source: 1, Reason: 7}}}
 	f.compare = func(sent []string) []engine.CompareFile {
 		return []engine.CompareFile{{File: sent[0], Match: true}, {File: sent[1], Match: true,
 			SentTransferSyntax: "1.2.840.10008.1.2.1", ReceivedTransferSyntax: "1.2.840.10008.1.2"}}

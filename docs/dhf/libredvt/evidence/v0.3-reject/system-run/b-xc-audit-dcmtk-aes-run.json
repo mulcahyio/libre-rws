@@ -1,0 +1,295 @@
+{
+  "id": "20261214-035137-2162345d",
+  "plan": "Generic DICOM TLS audit",
+  "plan_sha256": "e1b389667114cf6b92f7b479c83abaf4da3e1d05964d058d288100b1887390ac",
+  "target": "dcmtk-aes",
+  "target_desc": "dcmtk-aes (dcmtk-aes:11112, called AE STORESCP, calling AE LIBREDVT, TLS 1.2+, class lab)",
+  "target_info": {
+    "name": "dcmtk-aes",
+    "class": "lab",
+    "protocol": "dimse",
+    "endpoint": "dcmtk-aes:11112"
+  },
+  "started": "2026-12-14T03:51:37.116386346Z",
+  "finished": "2026-12-14T03:51:38.596687148Z",
+  "steps": [
+    {
+      "id": "negotiate-verification",
+      "type": "associate",
+      "status": "failed",
+      "messages": [
+        "tls error: TLS-HANDSHAKE: the target sent a TLS alert: SSLV3_ALERT_HANDSHAKE_FAILURE",
+        "TLS: not established"
+      ],
+      "started": "2026-12-14T03:51:37.562546006Z",
+      "duration": 122522118,
+      "verdict": "fail",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "dcmtk-aes",
+          "class": "lab",
+          "protocol": "dimse",
+          "endpoint": "dcmtk-aes:11112"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "tls",
+            "operation": "TLS-HANDSHAKE",
+            "endpoint": "dcmtk-aes:11112",
+            "started": "2026-12-14T03:51:37.678Z",
+            "duration_ms": 1,
+            "outcome": "refused",
+            "error": {
+              "kind": "tls",
+              "message": "the target sent a TLS alert: SSLV3_ALERT_HANDSHAKE_FAILURE"
+            },
+            "tls": {
+              "version": "",
+              "cipher": "",
+              "verified": false,
+              "client_cert_sent": false
+            }
+          }
+        ],
+        "assertions": [],
+        "errors": [
+          {
+            "kind": "tls",
+            "message": "TLS-HANDSHAKE: the target sent a TLS alert: SSLV3_ALERT_HANDSHAKE_FAILURE"
+          }
+        ],
+        "redactions": 0
+      }
+    },
+    {
+      "id": "echo-over-tls",
+      "type": "echo",
+      "status": "failed",
+      "messages": [
+        "TLS error: the target sent a TLS alert: SSLV3_ALERT_HANDSHAKE_FAILURE"
+      ],
+      "started": "2026-12-14T03:51:37.685079025Z",
+      "duration": 381133506,
+      "details": "{\"associated\": false, \"error\": \"TLS: the target sent a TLS alert: SSLV3_ALERT_HANDSHAKE_FAILURE\", \"rejected\": false, \"tls_error\": \"the target sent a TLS alert: SSLV3_ALERT_HANDSHAKE_FAILURE\"}\n"
+    },
+    {
+      "id": "plaintext-refused",
+      "type": "tls_reject",
+      "status": "passed",
+      "messages": [
+        "1 assertion(s) checked; verdict pass"
+      ],
+      "started": "2026-12-14T03:51:38.066224538Z",
+      "duration": 122885910,
+      "verdict": "pass",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "dcmtk-aes",
+          "class": "lab",
+          "protocol": "dimse",
+          "endpoint": "dcmtk-aes:11112"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "dimse",
+            "operation": "A-ASSOCIATE",
+            "endpoint": "dcmtk-aes:11112",
+            "started": "2026-12-14T03:51:38.181Z",
+            "duration_ms": 0,
+            "outcome": "refused",
+            "association": {
+              "result": "no_response",
+              "released": false
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "id": "tls_reject.refused",
+            "subject": "plaintext",
+            "expected": "refused",
+            "actual": "refused",
+            "outcome": "pass",
+            "message": "connection_reset: the connection was reset (ConnectionResetError)"
+          }
+        ],
+        "redactions": 0
+      }
+    },
+    {
+      "id": "tls10-refused",
+      "type": "tls_reject",
+      "status": "failed",
+      "messages": [
+        "fail tls_reject.refused TLS 1.0 only: expected refused, got accepted handshake_completed: handshake completed with TLSv1"
+      ],
+      "started": "2026-12-14T03:51:38.189119248Z",
+      "duration": 135616653,
+      "verdict": "fail",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "dcmtk-aes",
+          "class": "lab",
+          "protocol": "dimse",
+          "endpoint": "dcmtk-aes:11112"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "tls",
+            "operation": "TLS-HANDSHAKE",
+            "endpoint": "dcmtk-aes:11112",
+            "started": "2026-12-14T03:51:38.31Z",
+            "duration_ms": 7,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1",
+              "cipher": "AES128-SHA",
+              "verified": true,
+              "peer": {
+                "subject": "O=LibreDVT RC verification,CN=dcmtk-peer",
+                "issuer": "O=LibreDVT RC verification,CN=dvt06-test-ca",
+                "san_dns": [
+                  "dcmtk-tls",
+                  "dcmtk-aes"
+                ],
+                "not_before": "2026-12-14T03:50:46.000Z",
+                "not_after": "2026-12-16T03:50:46.000Z",
+                "sha256": "04b694fc263ac3d1d0b226eea035ee1a91eea0fd6e3ba2e2677331e2975b902e"
+              },
+              "client_cert_sent": false
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "id": "tls_reject.refused",
+            "subject": "TLS 1.0 only",
+            "expected": "refused",
+            "actual": "accepted",
+            "outcome": "fail",
+            "message": "handshake_completed: handshake completed with TLSv1"
+          }
+        ],
+        "redactions": 0
+      }
+    },
+    {
+      "id": "tls11-refused",
+      "type": "tls_reject",
+      "status": "failed",
+      "messages": [
+        "fail tls_reject.refused TLS 1.1 only: expected refused, got accepted handshake_completed: handshake completed with TLSv1.1"
+      ],
+      "started": "2026-12-14T03:51:38.324745544Z",
+      "duration": 138963512,
+      "verdict": "fail",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "dcmtk-aes",
+          "class": "lab",
+          "protocol": "dimse",
+          "endpoint": "dcmtk-aes:11112"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "tls",
+            "operation": "TLS-HANDSHAKE",
+            "endpoint": "dcmtk-aes:11112",
+            "started": "2026-12-14T03:51:38.449Z",
+            "duration_ms": 6,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1.1",
+              "cipher": "AES128-SHA",
+              "verified": true,
+              "peer": {
+                "subject": "O=LibreDVT RC verification,CN=dcmtk-peer",
+                "issuer": "O=LibreDVT RC verification,CN=dvt06-test-ca",
+                "san_dns": [
+                  "dcmtk-tls",
+                  "dcmtk-aes"
+                ],
+                "not_before": "2026-12-14T03:50:46.000Z",
+                "not_after": "2026-12-16T03:50:46.000Z",
+                "sha256": "04b694fc263ac3d1d0b226eea035ee1a91eea0fd6e3ba2e2677331e2975b902e"
+              },
+              "client_cert_sent": false
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "id": "tls_reject.refused",
+            "subject": "TLS 1.1 only",
+            "expected": "refused",
+            "actual": "accepted",
+            "outcome": "fail",
+            "message": "handshake_completed: handshake completed with TLSv1.1"
+          }
+        ],
+        "redactions": 0
+      }
+    }
+  ],
+  "versions": {
+    "dicom-validator": "0.9.0",
+    "dicom3tools": "1.00.snapshot.20260927113651",
+    "libredvt": "0.3.0-dev",
+    "openssl-library": "OpenSSL 3.5.10 1 Dec 2026",
+    "openssl-tls-groups": "secp256r1:secp384r1:secp521r1:x25519:x448:brainpoolP256r1tls13:brainpoolP384r1tls13:brainpoolP512r1tls13:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192:MLKEM512:MLKEM768:MLKEM1024:SecP256r1MLKEM768:X25519MLKEM768:SecP384r1MLKEM1024",
+    "openssl-tool": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+    "pydicom": "3.0.2",
+    "pynetdicom": "3.0.4",
+    "python": "3.12.16",
+    "standard-edition": "2026d",
+    "worker": "0.2.0"
+  },
+  "verdict": "fail",
+  "identity_probe": {
+    "endpoint": "dcmtk-aes:11112",
+    "started": "2026-12-14T03:51:38.583Z",
+    "probe": {
+      "offer": "default",
+      "groups": "*X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072",
+      "outcome": "completed",
+      "version": "TLSv1.2",
+      "cipher": "AES128-SHA",
+      "group": "RSA",
+      "group_class": "classical",
+      "group_source": "cipher suite (RSA key transport, no ephemeral key)",
+      "certificates": [
+        {
+          "subject": "CN=dcmtk-peer,O=LibreDVT RC verification",
+          "key": "RSA 2048",
+          "signature": "SHA256-RSA",
+          "status": "flagged",
+          "reasons": [
+            "RSA-2048 key (below 3072 bits, SDP §4.2 rule 3)"
+          ],
+          "cnsa": false,
+          "sha256": "04b694fc263ac3d1d0b226eea035ee1a91eea0fd6e3ba2e2677331e2975b902e"
+        },
+        {
+          "subject": "CN=dvt06-test-ca,O=LibreDVT RC verification",
+          "key": "RSA 2048",
+          "signature": "SHA256-RSA",
+          "status": "flagged",
+          "reasons": [
+            "RSA-2048 key (below 3072 bits, SDP §4.2 rule 3)"
+          ],
+          "cnsa": false,
+          "sha256": "e1c445e534fff34d3ca69da3e4b764ee434b92932bfac04742720d01495a4d3b"
+        }
+      ],
+      "client_cert_sent": false
+    }
+  }
+}

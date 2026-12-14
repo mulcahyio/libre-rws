@@ -542,3 +542,42 @@ func TestRealSCPTLSDuringMove(t *testing.T) {
 		t.Fatalf("move without SCP certificate: %v %+v, peer saw %d connection(s)", err, res, len(p.Conns()))
 	}
 }
+
+// The v0.1 reject step reads the answer PDU itself (issue #61): a peer that
+// sends the A-ASSOCIATE-RJ and closes at once is reported as rejected every
+// time (pynetdicom intermittently reported this as an abort, #59), with the
+// RJ's fields; every other answer still fails, with the reason.
+// Verifies: DVT-SRS-027
+func TestRealV01RejectReadsTheRJ(t *testing.T) {
+	const plan01 = `
+name: rj01
+target: t
+steps:
+  - {id: rj, type: reject, called_aet: NOT-THE-PEER}
+`
+	p := startPeer(t, nil, fakepeer.Script{Reject: &[3]byte{1, 1, 7}})
+	for i := 0; i < 50; i++ {
+		r := runReal(t, plan01, peerTarget(p, nil), engine.SCP{})
+		if r.Verdict != result.Pass || !strings.Contains(msgs(r), "A-ASSOCIATE-RJ result 1, source 1, reason 7") {
+			t.Fatalf("run %d: %s %s", i, r.Verdict, msgs(r))
+		}
+	}
+	for name, c := range map[string]struct {
+		s    fakepeer.Script
+		text string
+	}{
+		"accepted":  {fakepeer.Script{}, "was accepted; expected a rejection"},
+		"abort":     {fakepeer.Script{Abort: &[2]byte{2, 0}}, "no association rejection received: the target aborted (A-ABORT source 2, reason 0)"},
+		"close":     {fakepeer.Script{Close: true}, "no association rejection received: the target closed the connection without answering"},
+		"garbage":   {fakepeer.Script{Garbage: true}, "no association rejection received: malformed PDU"},
+		"wrong PDU": {fakepeer.Script{WrongPDU: true}, "no association rejection received: unexpected A-RELEASE-RP in answer to A-ASSOCIATE-RQ"},
+		"silence":   {fakepeer.Script{Silent: true}, "no association rejection received: no answer within the timeout"},
+	} {
+		p := startPeer(t, nil, c.s)
+		src := strings.Replace(plan01, "name: rj01", "name: rj01\ntimeout: 1s", 1)
+		r := runReal(t, src, peerTarget(p, nil), engine.SCP{})
+		if r.Verdict != result.Fail || !strings.Contains(msgs(r), c.text) {
+			t.Errorf("%s: %s %s", name, r.Verdict, msgs(r))
+		}
+	}
+}

@@ -109,7 +109,7 @@ func TestPlanMustFitTargetProtocol(t *testing.T) {
 		t.Fatalf("tls_reject without TLS: %+v", r)
 	}
 	// The v0.1 plan on a v0.1 target still runs every step.
-	f = &fake{echo: engine.EchoResult{Associated: true, Status: ip(0)}, reject: engine.RejectResult{Rejected: true}}
+	f = &fake{echo: engine.EchoResult{Associated: true, Status: ip(0)}, reject: engine.RejectResult{Rejected: true, Reject: &engine.RejectFields{Result: 1, Source: 1, Reason: 7}}}
 	r = run(t, f, setup(t, fullPlan), lab())
 	if r.Verdict != result.Pass || r.Error != "" {
 		t.Fatalf("v0.1 plan: %+v", r)
