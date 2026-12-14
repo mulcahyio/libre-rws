@@ -1,0 +1,16 @@
+target: dcmtk-aes-default (dcmtk-aes:11112, called AE STORESCP, calling AE LIBREDVT, TLS 1.2+, class lab)
+failed   negotiate-verification   associate tls error: TLS-HANDSHAKE: the target sent a TLS alert: SSLV3_ALERT_HANDSHAKE_FAILURE; TLS: not established
+failed   echo-over-tls            echo      TLS error: the target sent a TLS alert: SSLV3_ALERT_HANDSHAKE_FAILURE
+passed   plaintext-refused        tls_reject 1 assertion(s) checked; verdict pass
+failed   tls10-refused            tls_reject fail tls_reject.refused TLS 1.0 only: expected refused, got accepted handshake_completed: handshake completed with TLSv1
+failed   tls11-refused            tls_reject fail tls_reject.refused TLS 1.1 only: expected refused, got accepted handshake_completed: handshake completed with TLSv1.1
+identity: TLS TLSv1, TLSv1.1, cipher AES128-SHA
+identity: certificate "O=LibreDVT L4d verification,CN=dcmtk-aes" issued by "O=LibreDVT L4d verification,CN=l4d-test-ca", valid until 2026-12-16T16:13:27.000Z (valid at the start of the run, 1 day(s) left), SHA-256 8072b75319a0b12f88f866f639fee85de3d603e1ddca390b1488ac3259f93cd3, verified
+identity: key exchange TLSv1.2, group RSA (classical), by a probe with the default offer at 2026-12-14T16:13:31Z (information only; Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps.)
+identity: certificate algorithms CN=dcmtk-aes,O=LibreDVT L4d verification: key RSA 3072, signature SHA256-RSA, ok
+identity: certificate algorithms CN=l4d-test-ca,O=LibreDVT L4d verification: key RSA 3072, signature SHA256-RSA, ok
+tls settings: TLS 1.2 or later; legacy cipher suites: refuse; old-version probes: allowed; client certificate: no; trust: configured CA file; client certificate on C-MOVE to LibreDVT: required
+failed TLS handshakes: 2
+failed TLS handshake: target dcmtk-aes-default, called AE STORESCP, dcmtk-aes:11112, step negotiate-verification: tls error: the target sent a TLS alert: SSLV3_ALERT_HANDSHAKE_FAILURE (offered TLS 1.2 or later, forward-secret suites only)
+failed TLS handshake: target dcmtk-aes-default, called AE STORESCP, dcmtk-aes:11112, step echo-over-tls: tls error: the target sent a TLS alert: SSLV3_ALERT_HANDSHAKE_FAILURE (offered TLS 1.2 or later, forward-secret suites only)
+verdict: fail (Generic DICOM TLS audit)

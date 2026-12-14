@@ -14,6 +14,15 @@ QMS and retrospective design-file work for LibreDCM (Kanban board
 LibreDCM's behaviour unless stated.
 
 ### Added
+- **LibreDVT: per-target TLS settings (issue #65, PQC card L4d,
+  decisions 13–15).** A target's `tls` block can set
+  `legacy_ciphers: allow` (RSA key-transport suites for that target only;
+  each step that used one passes with a warning naming the suite) and
+  `old_version_probes: refused` (TLS 1.0/1.1 refusal probes are not sent
+  and the step fails as not tested). Defaults keep the v0.2 behaviour.
+  Every report shows the target's TLS settings and lists failed TLS
+  handshakes by target and called AE title or base URL, with error class
+  and offer (DVT-SRS-175, -176, -177).
 - **LibreDVT 0.3: post-quantum checks (issue #58, PQC plan card L4c).**
   New `tls_pq` step with levels `compatible`, `pq-preferred`,
   `pq-required` and `cnsa`, and certificate expectations `any`,

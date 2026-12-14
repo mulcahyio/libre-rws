@@ -1,0 +1,33 @@
+commit aeb84a2, 2026-12-14T16:13:26Z
+image libre/dvt:0.3.0-dev-tls sha256:571d504b4165039f5c0247527bf6a5ec3548ba157995dffc2ac16b3c401f2407
+image rws-e2e-dcmtk sha256:a43f0e598a80880690838e1c6537342e7301aca6f181766cfa2d94a76bbe6487
+storescp: $dcmtk: storescp v3.6.7 2022-04-22 $
+== dcmtk-aes-default: exit 1
+failed   negotiate-verification   associate tls error: TLS-HANDSHAKE: the target sent a TLS alert: SSLV3_ALERT_HANDSHAKE_FAILURE; TLS: not established
+failed   echo-over-tls            echo      TLS error: the target sent a TLS alert: SSLV3_ALERT_HANDSHAKE_FAILURE
+passed   plaintext-refused        tls_reject 1 assertion(s) checked; verdict pass
+failed   tls10-refused            tls_reject fail tls_reject.refused TLS 1.0 only: expected refused, got accepted handshake_completed: handshake completed with TLSv1
+failed   tls11-refused            tls_reject fail tls_reject.refused TLS 1.1 only: expected refused, got accepted handshake_completed: handshake completed with TLSv1.1
+tls settings: TLS 1.2 or later; legacy cipher suites: refuse; old-version probes: allowed; client certificate: no; trust: configured CA file; client certificate on C-MOVE to LibreDVT: required
+failed TLS handshakes: 2
+failed TLS handshake: target dcmtk-aes-default, called AE STORESCP, dcmtk-aes:11112, step negotiate-verification: tls error: the target sent a TLS alert: SSLV3_ALERT_HANDSHAKE_FAILURE (offered TLS 1.2 or later, forward-secret suites only)
+failed TLS handshake: target dcmtk-aes-default, called AE STORESCP, dcmtk-aes:11112, step echo-over-tls: tls error: the target sent a TLS alert: SSLV3_ALERT_HANDSHAKE_FAILURE (offered TLS 1.2 or later, forward-secret suites only)
+verdict: fail (Generic DICOM TLS audit)
+== dcmtk-aes-legacy-allowed: exit 1
+passed   negotiate-verification   associate TLS: TLSv1.2 AES128-SHA, certificate verified; peer subject "O=LibreDVT L4d verification,CN=dcmtk-aes", issuer "O=LibreDVT L4d verification,CN=l4d-test-ca", SAN DNS [dcmtk-aes], SAN IP [], valid 2026-12-14T16:13:27.0
+passed   echo-over-tls            echo      TLS: TLSv1.2 AES128-SHA, certificate verified; peer subject "O=LibreDVT L4d verification,CN=dcmtk-aes", issuer "O=LibreDVT L4d verification,CN=l4d-test-ca", SAN DNS [dcmtk-aes], SAN IP [], valid 2026-12-14T16:13:27.0
+passed   plaintext-refused        tls_reject 1 assertion(s) checked; verdict pass
+failed   tls10-refused            tls_reject fail tls_reject.refused TLS 1.0 only: expected refused, got accepted handshake_completed: handshake completed with TLSv1
+failed   tls11-refused            tls_reject fail tls_reject.refused TLS 1.1 only: expected refused, got accepted handshake_completed: handshake completed with TLSv1.1
+tls settings: TLS 1.2 or later; legacy cipher suites: allow; old-version probes: allowed; client certificate: no; trust: configured CA file; client certificate on C-MOVE to LibreDVT: required
+failed TLS handshakes: 0
+verdict: fail (Generic DICOM TLS audit)
+== dcmtk-aes-no-old-probes: exit 1
+passed   negotiate-verification   associate TLS: TLSv1.2 AES128-SHA, certificate verified; peer subject "O=LibreDVT L4d verification,CN=dcmtk-aes", issuer "O=LibreDVT L4d verification,CN=l4d-test-ca", SAN DNS [dcmtk-aes], SAN IP [], valid 2026-12-14T16:13:27.0
+passed   echo-over-tls            echo      TLS: TLSv1.2 AES128-SHA, certificate verified; peer subject "O=LibreDVT L4d verification,CN=dcmtk-aes", issuer "O=LibreDVT L4d verification,CN=l4d-test-ca", SAN DNS [dcmtk-aes], SAN IP [], valid 2026-12-14T16:13:27.0
+passed   plaintext-refused        tls_reject 1 assertion(s) checked; verdict pass
+failed   tls10-refused            tls_reject config error: old-version probes disabled for this target (tls.old_version_probes: refused); refusal of TLS 1.0/1.1 not tested
+failed   tls11-refused            tls_reject config error: old-version probes disabled for this target (tls.old_version_probes: refused); refusal of TLS 1.0/1.1 not tested
+tls settings: TLS 1.2 or later; legacy cipher suites: allow; old-version probes: refused; client certificate: no; trust: configured CA file; client certificate on C-MOVE to LibreDVT: required
+failed TLS handshakes: 0
+verdict: fail (Generic DICOM TLS audit)

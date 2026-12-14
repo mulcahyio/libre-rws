@@ -1,0 +1,25 @@
+baseline runner: pass
+baseline engine: pass
+baseline store: pass
+baseline worker: pass
+M01 no suite counted as legacy: killed :: --- FAIL: TestLegacyCipherSetting (0.00s)
+M02 DHE suites counted as legacy: killed :: --- FAIL: TestLegacyCipherSetting (0.00s)
+M03 TLS 1.3 suites classified as TLS 1.2: killed :: --- FAIL: TestIdentityProbe (0.00s)
+M04 refuse treated as allow (v0.1): killed :: --- FAIL: TestLegacyCipherSetting (0.00s)
+M05 v0.1 warning does not change the verdict: killed :: --- FAIL: TestLegacyCipherSetting (0.00s)
+M06 tls_reject probe connections checked: killed :: --- FAIL: TestLegacyCipherIgnoresProbes (0.00s)
+M07 v0.2 legacy warning recorded as pass: killed :: --- FAIL: TestLegacyCipherSetting (0.00s)
+M08 refuse: legacy suite on a v0.2 step ignored: killed :: --- FAIL: TestLegacyCipherSetting (0.00s)
+M09 old_version_probes ignored: killed :: --- FAIL: TestOldVersionProbesSetting (0.00s)
+M10 old_version_probes stops every tls_reject mode: killed :: --- FAIL: TestOldVersionProbesSetting (0.00s)
+M11 probe refusals listed as failed handshakes: killed :: --- FAIL: TestHandshakeFailuresByTargetAndAE (0.00s)
+M12 v0.1 handshake failures not listed: killed :: --- FAIL: TestHandshakeFailuresByTargetAndAE (0.00s)
+M13 offer always reported as forward-secret only: killed :: --- FAIL: TestHandshakeFailuresByTargetAndAE (0.00s)
+M14 allow setting not passed to the engine: killed :: --- FAIL: TestLegacyCipherArgs (0.00s)
+M15 worker flag not on connection arguments: killed :: --- FAIL: TestTLSLegacyCipherArgs (0.00s)
+M16 worker ignores --legacy-ciphers: killed :: --- FAIL: TestRealLegacyCiphers (3.10s)
+M17 stale verdict line kept after an amendment: killed :: --- FAIL: TestLegacyCipherSetting (0.00s)
+M18 HTML without the failed-handshake table: killed :: --- FAIL: TestHandshakeFailuresByTargetAndAE (0.00s)
+M19 JUnit without the TLS properties: killed :: --- FAIL: TestHandshakeFailuresByTargetAndAE (0.00s)
+M20 legacy suites allowed by default: killed :: --- FAIL: TestTLSSettingsDefaults (0.00s)
+total 20: killed 20, survived 0, invalid 0; files restored byte-identical: yes

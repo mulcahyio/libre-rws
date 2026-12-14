@@ -108,9 +108,9 @@ Requirements: 108 (93 active). Active with verification: 93. Active without veri
 | DVT-SRS-168 | Draft | `modules/dvt/internal/runner/pq_engines_test.go:TestPQProbeGoPeers`<br>`modules/dvt/internal/runner/pq_engines_test.go:TestPQCertificatesGoPeers`<br>`modules/dvt/internal/runner/pq_engines_test.go:TestPQProbeOpenSSLPeers`<br>`modules/dvt/internal/runner/pq_test.go:TestTLSPQLevels`<br>`modules/dvt/internal/runner/pq_test.go:TestTLSPQCertificates` |
 | DVT-SRS-169 | Draft | `modules/dvt/internal/report/pq_test.go:TestReportsShowProbes`<br>`modules/dvt/internal/report/pq_test.go:TestNoQuantumSafeWording`<br>`modules/dvt/internal/runner/pq_test.go:TestTLSPQMessages` |
 | DVT-SRS-170 | Draft | `modules/dvt/internal/report/pq_test.go:TestReportsShowProbes`<br>`modules/dvt/internal/runner/pq_test.go:TestIdentityProbe` |
-| DVT-SRS-175 | Draft | **NOT VERIFIED** |
-| DVT-SRS-176 | Draft | **NOT VERIFIED** |
-| DVT-SRS-177 | Draft | **NOT VERIFIED** |
+| DVT-SRS-175 | Draft | `modules/dvt/internal/engine/tlsargs_test.go:TestTLSLegacyCipherArgs`<br>`modules/dvt/internal/runner/assoc_engines_test.go:TestRealLegacyCiphers`<br>`modules/dvt/internal/runner/tlssettings_test.go:TestLegacyCipherSetting`<br>`modules/dvt/internal/runner/tlssettings_test.go:TestLegacyCipherArgs`<br>`modules/dvt/internal/runner/tlssettings_test.go:TestLegacyCipherIgnoresProbes`<br>`modules/dvt/internal/store/target_test.go:TestTLSSettingsDefaults` |
+| DVT-SRS-176 | Draft | `modules/dvt/internal/runner/assoc_engines_test.go:TestRealLegacyCiphers`<br>`modules/dvt/internal/runner/tlssettings_test.go:TestHandshakeFailuresByTargetAndAE`<br>`modules/dvt/internal/runner/tlssettings_test.go:TestNoHandshakeFailures` |
+| DVT-SRS-177 | Draft | `modules/dvt/internal/runner/assoc_engines_test.go:TestRealOldVersionProbesRefused`<br>`modules/dvt/internal/runner/tlssettings_test.go:TestOldVersionProbesSetting`<br>`modules/dvt/internal/store/target_test.go:TestTLSSettingsDefaults` |
 | DVT-SRS-180 | Draft | **NOT VERIFIED** |
 | DVT-SRS-181 | Draft | **NOT VERIFIED** |
 | DVT-SRS-185 | Draft | **NOT VERIFIED** |

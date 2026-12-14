@@ -435,6 +435,16 @@ behaviour: `legacy_ciphers: refuse`, `old_version_probes: allowed`,
 `revocation: check` (decision log entry 30); existing
 `move_client_cert: required` already applies per target (decision 14).
 `plan-schema.md` is updated with the fields when cards L4d/L4e build them.
+Built in card L4d (issue #65): `legacy_ciphers: allow` adds the worker
+option `--legacy-ciphers` to the target's own connections and to its
+`tls_reject` probes (a probe would otherwise be "refused" for the wrong
+reason), never to the key-exchange probes; Go classifies the negotiated
+suite (TLS 1.2 suites other than ECDHE/DHE have no forward secrecy) and
+adds the warning or, under `refuse`, an engine error. The `refuse` offer
+is Python's default list, the v0.2 offer, unchanged. `old_version_probes`
+is enforced in Go before the worker is called. The run records the
+target's TLS settings and its failed handshakes (`tls_settings`,
+`handshake_failures`, evidence model §3).
 Revocation uses CRL files configured for the target, and, when the target
 allows network lookups, the certificate's CRL distribution points and OCSP
 responder; the method details are settled in card L4e.

@@ -155,3 +155,17 @@ LibreDCM (issue #59 comments, `docs/dhf/libredcm/evidence/dcm-reject-artim/`).
 | # | Decision | Status | Where applied |
 |---|---|---|---|
 | 31 | The v0.1 `reject` step (DVT-SRS-027) reads the target's answer PDU in the worker's own upper-layer code instead of through pynetdicom, which intermittently reported a received A-ASSOCIATE-RJ as an abort (#59). Verdict rule unchanged: pass only on an A-ASSOCIATE-RJ; accepted, abort, close, malformed answer or no answer fail, now with the reason, and a pass names the RJ's result, source and reason. The A-ASSOCIATE-RQ proposes the same Verification contexts as before | Final | issue #61; `libredvt_worker.py` `cmd_reject`; `runner.go`; evidence `v0.3-reject/` |
+
+## Implementation of 2026-12-14 (decisions 13–15 per target)
+
+Source: Patrick Mulcahy's notes on decisions 13–15 (2026-12-01: "Default:
+Not Allow … administratively changed per AE Title" (13), "Default:
+Required … per allowed connection based on AE Title" (14), "Default: Yes
+… per allowed connection based on AE Title" (15)) and the 0.3 scope he
+accepted on 2026-12-11 (`v0.3-plan.md` default 1: in LibreDVT an allowed
+connection is a target). Instruction to start the card, 2026-12-14: "Merge
+#64 and start on next card".
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 32 | Decisions 13–15 become per-target settings with Patrick's stated defaults: `tls.legacy_ciphers: refuse` (13; `allow` per target, warned on every step that used a legacy suite), `tls.move_client_cert: required` (14; already per target since v0.2, now shown in every report), `tls.old_version_probes: allowed` (15; `refused` per target makes old-version `tls_reject` steps fail as not tested). Failed TLS handshakes are listed by target and called AE title (13: "easily and quickly identify the TLS handshake failure by AE title"). Replaces the interim defaults of items 13–15 from LibreDVT 0.3 on; the `refuse` offer is the v0.2 offer, unchanged | Final | DVT-SRS-175, -176, -177; issue #65; `plan-schema.md` §2.4; evidence `v0.3-tls-settings/` |

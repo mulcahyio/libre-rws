@@ -20,7 +20,8 @@ func engineTLS(t *store.Target) *engine.TLS {
 	}
 	c := t.TLS
 	return &engine.TLS{MinVersion: c.MinVersion, CAFile: c.CAFile, ServerName: c.ServerName,
-		ClientCert: c.ClientCertFile, ClientKey: c.ClientKeyFile, MoveClientCert: c.MoveClientCert}
+		ClientCert: c.ClientCertFile, ClientKey: c.ClientKeyFile, MoveClientCert: c.MoveClientCert,
+		LegacyCiphers: c.LegacyCiphers == store.LegacyAllow}
 }
 
 func findExchange(xs []result.Exchange, op string) *result.Exchange {
@@ -280,5 +281,5 @@ func v01TLS(s *result.Step, t *store.Target, info *result.TLSInfo, tlsErr string
 		return false
 	}
 	s.Messages = append(s.Messages, tlsText(info))
-	return true
+	return v01Cipher(s, t, info)
 }

@@ -60,6 +60,18 @@
     <td>{{range .Messages}}<div>{{.}}</div>{{end}}</td><td>{{dur .Duration}}</td></tr>
   {{end}}
 </table>
+{{- if or $r.TLSSettings $r.HandshakeFailures}}
+<div class="card" id="tls-settings">
+  <h2>TLS settings and failed handshakes</h2>
+  {{with $r.TLSSettings}}<p>Per-target settings: {{tlsline .}}</p>{{end}}
+  {{if $r.HandshakeFailures}}
+  <table id="handshake-failures">
+    <tr><th>Target</th><th>Called AE title / base URL</th><th>Endpoint</th><th>Step</th><th>Error class</th><th>Detail</th><th>Offer</th></tr>
+    {{range $r.HandshakeFailures}}<tr><td>{{.Target}}</td><td class="mono">{{if .BaseURL}}{{.BaseURL}}{{else}}{{.CalledAET}}{{end}}</td><td class="mono">{{.Endpoint}}</td><td class="mono">{{.Step}}</td><td>{{.ErrorClass}}</td><td>{{.Detail}}</td><td>{{.Offer}}</td></tr>{{end}}
+  </table>
+  {{else}}<p>No failed TLS handshakes on this run's own connections.</p>{{end}}
+</div>
+{{- end}}
 {{- with identity $r}}{{template "identity" .}}{{end}}
 {{range $r.Steps}}{{if .Validation}}
 <h2>Step {{.ID}}: object validation</h2>

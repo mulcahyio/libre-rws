@@ -56,7 +56,22 @@ type TLS struct {
 	ClientCertFile string `json:"client_cert_file,omitempty" yaml:"client_cert_file"`
 	ClientKeyFile  string `json:"client_key_file,omitempty" yaml:"client_key_file"`
 	MoveClientCert string `json:"move_client_cert,omitempty" yaml:"move_client_cert"`
+	// LegacyCiphers: "refuse" (default) or "allow" non-forward-secret TLS 1.2
+	// cipher suites for this target only (DVT-SRS-175, decision 13).
+	LegacyCiphers string `json:"legacy_ciphers,omitempty" yaml:"legacy_ciphers"`
+	// OldVersionProbes: "allowed" (default) or "refused" TLS 1.0/1.1
+	// refusal probes against this target (DVT-SRS-177, decision 15).
+	OldVersionProbes string `json:"old_version_probes,omitempty" yaml:"old_version_probes"`
 }
+
+// TLS settings values.
+const (
+	LegacyRefuse   = "refuse"
+	LegacyAllow    = "allow"
+	ProbesAllowed  = "allowed"
+	ProbesRefused  = "refused"
+	MoveCertNeeded = "required"
+)
 
 // Target is a system under test (DVT-SRS-020, DVT-SRS-110, DVT-SRS-140).
 type Target struct {
@@ -258,6 +273,20 @@ func (c *TLS) normalize(protocol string, add func(string, ...any)) {
 		c.MoveClientCert = "required"
 	case protocol == DIMSE && c.MoveClientCert != "required" && c.MoveClientCert != "optional":
 		add("tls.move_client_cert must be required or optional")
+	}
+	switch c.LegacyCiphers {
+	case "":
+		c.LegacyCiphers = LegacyRefuse
+	case LegacyRefuse, LegacyAllow:
+	default:
+		add("tls.legacy_ciphers must be refuse or allow")
+	}
+	switch c.OldVersionProbes {
+	case "":
+		c.OldVersionProbes = ProbesAllowed
+	case ProbesAllowed, ProbesRefused:
+	default:
+		add("tls.old_version_probes must be allowed or refused")
 	}
 }
 

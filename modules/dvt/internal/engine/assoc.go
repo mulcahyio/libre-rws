@@ -21,6 +21,10 @@ type TLS struct {
 	ClientCert     string // PEM client certificate (mutual TLS)
 	ClientKey      string // PEM private key of ClientCert (secret: path only)
 	MoveClientCert string // "required" (default) or "optional": Storage SCP during a TLS move
+	// LegacyCiphers adds non-forward-secret TLS 1.2 suites (RSA key
+	// transport) to the offer, for this target only (DVT-SRS-175). False
+	// is the v0.2 offer, unchanged.
+	LegacyCiphers bool
 }
 
 func (t *TLS) minVersion() string {
@@ -43,12 +47,25 @@ func (t *TLS) trustArgs() []string {
 	return a
 }
 
+// offerArgs are trustArgs plus the target's cipher-suite setting, for every
+// connection that uses LibreDVT's own TLS offer (all but the key-exchange
+// probes, whose offers are fixed, DVT-SRS-165). A tls_reject probe gets it
+// too: otherwise a legacy-only target that is allowed to use legacy suites
+// would "refuse" a no-client-certificate probe for the wrong reason.
+func (t *TLS) offerArgs() []string {
+	a := t.trustArgs()
+	if t.LegacyCiphers {
+		a = append(a, "--legacy-ciphers")
+	}
+	return a
+}
+
 // args turns TLS on for a worker network command.
 func (t *TLS) args() []string {
 	if t == nil {
 		return nil
 	}
-	a := append([]string{"--tls"}, t.trustArgs()...)
+	a := append([]string{"--tls"}, t.offerArgs()...)
 	if t.ClientCert != "" {
 		a = append(a, "--client-cert", t.ClientCert, "--client-key", t.ClientKey)
 	}
@@ -296,7 +313,7 @@ func (c Config) TLSProbe(ctx context.Context, p Peer, mode, version string) (Pro
 	uid, name := Implementation(c.Version)
 	args := append(p.args("tls-probe"), "--impl-uid", uid, "--impl-version", name)
 	if p.TLS != nil {
-		args = append(args, p.TLS.trustArgs()...)
+		args = append(args, p.TLS.offerArgs()...)
 	}
 	args = append(args, "--mode", mode)
 	if mode == "tls_version" {

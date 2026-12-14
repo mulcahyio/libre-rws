@@ -1,0 +1,4 @@
+targets:
+  - {name: dcmtk-aes-default, class: lab, protocol: dimse, host: dcmtk-aes, port: 11112, called_aet: STORESCP, calling_aet: LIBREDVT, tls: {ca_file: /pki/ca.crt}}
+  - {name: dcmtk-aes-legacy-allowed, class: lab, protocol: dimse, host: dcmtk-aes, port: 11112, called_aet: STORESCP, calling_aet: LIBREDVT, tls: {ca_file: /pki/ca.crt, legacy_ciphers: allow}}
+  - {name: dcmtk-aes-no-old-probes, class: lab, protocol: dimse, host: dcmtk-aes, port: 11112, called_aet: STORESCP, calling_aet: LIBREDVT, tls: {ca_file: /pki/ca.crt, legacy_ciphers: allow, old_version_probes: refused}}

@@ -581,3 +581,104 @@ steps:
 		}
 	}
 }
+
+// acceptPlan asks for one Verification context and expects it accepted.
+const acceptPlan = `
+name: acc
+target: t
+steps:
+  - id: a
+    type: associate
+    contexts:
+      - {abstract_syntax: "1.2.840.10008.1.1", transfer_syntaxes: ["1.2.840.10008.1.2"], expect: accepted}
+`
+
+// A peer that offers only RSA key-transport suites (no forward secrecy):
+// with the default legacy_ciphers: refuse the handshake fails and is listed
+// by target and AE title; with allow the step passes with a warning naming
+// the suite the peer itself recorded. A modern peer gives no warning.
+// Verifies: DVT-SRS-175, DVT-SRS-176
+func TestRealLegacyCiphers(t *testing.T) {
+	k := newTestPKI(t)
+	rsaLeaf, err := k.Issue("rsa-leaf", fakepeer.LeafOpts{Issuer: k.Root, CN: "peer", IPs: []net.IP{net.ParseIP("127.0.0.1")}, KeyAlg: fakepeer.KeyRSA3072})
+	if err != nil {
+		t.Fatal(err)
+	}
+	legacyOnly := srv(rsaLeaf, tls.VersionTLS12, tls.VersionTLS12)
+	legacyOnly.CipherSuites = []uint16{tls.TLS_RSA_WITH_AES_128_GCM_SHA256} // #nosec G402 -- test peer: the legacy positive control
+	modern := srv(rsaLeaf, tls.VersionTLS12, tls.VersionTLS12)
+
+	for _, c := range []struct {
+		name   string
+		cfg    *tls.Config
+		legacy string
+		want   result.Verdict
+	}{
+		{"legacy-only peer, refuse (default)", legacyOnly, "", result.Fail},
+		{"legacy-only peer, allow", legacyOnly, store.LegacyAllow, result.PassWithWarnings},
+		{"modern peer, allow", modern, store.LegacyAllow, result.Pass},
+		{"modern peer, refuse", modern, store.LegacyRefuse, result.Pass},
+	} {
+		p := startPeer(t, c.cfg, goodScript())
+		tg := peerTarget(p, &store.TLS{CAFile: k.Root.File, LegacyCiphers: c.legacy})
+		r := runReal(t, acceptPlan, tg, engine.SCP{})
+		s := r.Steps[0]
+		if r.Verdict != c.want {
+			t.Errorf("%s: %s %s", c.name, r.Verdict, msgs(r))
+			continue
+		}
+		conns := stepConns(t, r, p)
+		switch c.want {
+		case result.Fail:
+			if len(r.HandshakeFailures) != 1 || r.HandshakeFailures[0].CalledAET != "FAKEPEER" || r.HandshakeFailures[0].ErrorClass != result.ProblemTLS {
+				t.Errorf("%s: handshake failures %+v", c.name, r.HandshakeFailures)
+			}
+			if len(conns) != 1 || conns[0].Handshake == "" || conns[0].RQ != nil {
+				t.Errorf("%s: peer saw %+v; want one failed handshake and no A-ASSOCIATE-RQ", c.name, conns)
+			}
+		case result.PassWithWarnings:
+			var warn *result.Assertion
+			for i, a := range s.Evidence.Assertions {
+				if a.ID == "tls.forward_secrecy" {
+					warn = &s.Evidence.Assertions[i]
+				}
+			}
+			if warn == nil || warn.Outcome != result.AssertWarn || warn.Actual != "AES128-GCM-SHA256" {
+				t.Errorf("%s: warning %+v", c.name, warn)
+			}
+			if len(conns) != 1 || conns[0].Cipher != tls.TLS_RSA_WITH_AES_128_GCM_SHA256 {
+				t.Errorf("%s: peer's own record %+v", c.name, conns)
+			}
+			t.Logf("%s: worker reported %s, peer recorded %s", c.name, warn.Actual, tls.CipherSuiteName(conns[0].Cipher))
+		default:
+			if len(r.HandshakeFailures) != 0 || strings.Contains(msgs(r), "legacy") {
+				t.Errorf("%s: %+v %s", c.name, r.HandshakeFailures, msgs(r))
+			}
+		}
+		if r.TLSSettings == nil {
+			t.Errorf("%s: no TLS settings in the run", c.name)
+		}
+	}
+}
+
+// With old_version_probes: refused no TLS 1.0/1.1 ClientHello is sent: the
+// peer (which would accept TLS 1.0) sees no connection for the step, and the
+// step fails with the reason instead of passing.
+// Verifies: DVT-SRS-177
+func TestRealOldVersionProbesRefused(t *testing.T) {
+	k := newTestPKI(t)
+	p := startPeer(t, srv(k.good, tls.VersionTLS10, 0), fakepeer.Script{})
+	r := runReal(t, probePlan("tls_version", "1.0"), peerTarget(p, &store.TLS{CAFile: k.Root.File, OldVersionProbes: store.ProbesRefused}), engine.SCP{})
+	if r.Verdict != result.Fail || !strings.Contains(msgs(r), "old-version probes disabled for this target") {
+		t.Fatalf("refused: %s %s", r.Verdict, msgs(r))
+	}
+	if c := stepConns(t, r, p); len(c) != 0 {
+		t.Fatalf("the peer saw %d connection(s) for the step: %+v", len(c), c)
+	}
+	// Default: the probe runs and shows that TLS 1.0 is accepted.
+	p = startPeer(t, srv(k.good, tls.VersionTLS10, 0), fakepeer.Script{})
+	r = runReal(t, probePlan("tls_version", "1.0"), peerTarget(p, &store.TLS{CAFile: k.Root.File}), engine.SCP{})
+	if c := stepConns(t, r, p); r.Verdict != result.Fail || len(c) != 1 || c[0].TLSVersion != tls.VersionTLS10 {
+		t.Fatalf("allowed: %s %+v %s", r.Verdict, c, msgs(r))
+	}
+}
