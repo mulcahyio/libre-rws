@@ -402,7 +402,7 @@ New engine and step, against the v0.3 threats above (DVT-HAZ-011):
 
 | Threat / cause | Control in the code | Verified by |
 |---|---|---|
-| `openssl` output in a new format misread | Go reads only exact line formats; anything else, a missing line or two contradicting lines is an engine error (`internal/engine/pq.go`) | `TestParseSClientRecordedOutput` on 14 recorded real outputs, `TestParseSClientEngineErrors` (20 malformed variants); mutants M04, M05, M09 |
+| `openssl` output in a new format misread | Go reads only exact line formats; anything else, a missing line or two contradicting lines is an engine error (`internal/engine/pq.go`) | `TestParseSClientRecordedOutput` on 16 recorded real outputs, `TestParseSClientEngineErrors` (26 malformed variants); mutants M04, M05, M09 |
 | Substring matching of group names | Exact group table; `x25519` is never `X25519MLKEM768` | `TestGroupClassTable`; mutants M01, M02 |
 | `Peer Temp Key` (classical) read as post-quantum | Only `Negotiated TLS1.3 group:` names reach the table as PQ; temp keys map to classical names only | mutant M03 |
 | Wrong protocol version from the `New,` line (it names the cipher's version: `SSLv3`, `TLSv1.0`), found when the identity probe met DCMTK's AES-profile peer | Version read from the `Protocol:` line only; static-RSA TLS 1.2 recorded as `RSA` (classical, no ephemeral key) | fixtures `classical-x25519-tls12-cbc`, `classical-rsa-key-transport-tls12`; engine-error variants for a missing or contradicting `Protocol:` line |
