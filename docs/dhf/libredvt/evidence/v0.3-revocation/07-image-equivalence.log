@@ -1,0 +1,18 @@
+# Image equivalence, 2026-12-14 13:35 EST
+# Engine tests (01), comparison (04) and Trivy (05) used libre/dvt:0.3.0-dev-rev, built from a snapshot whose non-test sources equal commit 7cd8211 (cmp before committing; later commits changed docs only).
+# libre/dvt:0.3.0-dev-rev-verify rebuilt from git archive of 7cd8211. Content compared:
+== libre/dvt:0.3.0-dev-rev sha256:c9d9dbe58115332c4fe249c4ec5f1b513e031ab07713c52d7aed8f55749aeb92
+441c77bc69f8e6834acfcc8fd350cfd1384ff8aab5abb6e6d9ef1200310fb0a5  /usr/local/bin/libredvt
+a2681b6565e83632c389d10b4da3b37558adaa00e239f36eabd8edf37ac486e0  /opt/libredvt/worker/libredvt_worker.py
+2c069f5407b3b6dbfaa7dcef6c86715d879f672c3e510b48ecf483902957a13f  plans
+e4165f80ffb929cdb314271c43a4daa1f9183c694b1e8a752987a065624f3084  pip-freeze
+1370a11a210217634b52297652c0ad87d1aed3fbb7538949ba12542f937fc38a  dpkg-package-set
+080c83671ce35b469451f035d8fc62f0206ad33ebc26d4ae93b93cedc69f7c3c  standard-json
+== libre/dvt:0.3.0-dev-rev-verify sha256:8861230ff0bab175d6ac8da8f0e921c785848192b78310de97a48fd720816cc1
+441c77bc69f8e6834acfcc8fd350cfd1384ff8aab5abb6e6d9ef1200310fb0a5  /usr/local/bin/libredvt
+a2681b6565e83632c389d10b4da3b37558adaa00e239f36eabd8edf37ac486e0  /opt/libredvt/worker/libredvt_worker.py
+2c069f5407b3b6dbfaa7dcef6c86715d879f672c3e510b48ecf483902957a13f  plans
+e4165f80ffb929cdb314271c43a4daa1f9183c694b1e8a752987a065624f3084  pip-freeze
+1370a11a210217634b52297652c0ad87d1aed3fbb7538949ba12542f937fc38a  dpkg-package-set
+080c83671ce35b469451f035d8fc62f0206ad33ebc26d4ae93b93cedc69f7c3c  standard-json
+Result: all six content hashes identical.

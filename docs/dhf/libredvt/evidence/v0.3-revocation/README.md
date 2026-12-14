@@ -43,7 +43,8 @@ Written by Hermes (Claude). Patrick Mulcahy approves.
 | `03-mutation.log` | `scripts/mutation-revocation.py`, 43 mutants (decoder, decision, lookups, runner, worker) | 43 killed, 0 survived, 0 invalid; files restored byte-identical |
 | `04-system-compare.log` | `libre/dvt:0.2.0` vs `libre/dvt:0.3.0-dev-rev`, same peers and PKI | 9 runs, 0 differences; secret check 101 artefacts, 0 leaks |
 | `05-trivy.log` | pinned Trivy 0.76.2 on `libre/dvt:0.3.0-dev-rev` | OS HIGH/CRITICAL fixable: 0 (gate exit 0) |
-| `06-gate.log` | vet, race, official, gosec, govulncheck, QMS checks | see the log |
+| `06-gate.log` | vet (plain, official, engines), race tests of the whole repository, official tests, gosec, govulncheck, trace/needs/mdlinks/dcs, QMS tool tests | all clean; gosec 0 findings; govulncheck none |
+| `07-image-equivalence.log` | tested image vs a rebuild from `git archive` of the commit | six content hashes identical |
 
 Image `libre/dvt:0.3.0-dev-rev` =
 `sha256:c9d9dbe58115332c4fe249c4ec5f1b513e031ab07713c52d7aed8f55749aeb92`,
