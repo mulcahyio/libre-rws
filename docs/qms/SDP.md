@@ -133,9 +133,12 @@ Applies to every Libre Systems product and to the release process.
    standard library does not have yet) is SOUP (§5) and is used only
    inside a hybrid.
 7. The list of flagged algorithms in rule 1 is the list the cryptographic
-   bill of materials (CBOM) check in CI fails on, once it exists. An
-   exception needs a written risk assessment in the PR and an entry in the
-   module's `cybersecurity.md`.
+   bill of materials (CBOM) check fails on: `scripts/qms/cbom.py --check`
+   in CI `verify` compares the code with
+   [`docs/qms/cryptography-inventory.md`](cryptography-inventory.md) (issue
+   #79). An exception needs a written risk assessment in the PR, an entry
+   in the module's `cybersecurity.md` and a Flagged-uses row in the
+   inventory.
 
 ## 5. SOUP / off-the-shelf software
 

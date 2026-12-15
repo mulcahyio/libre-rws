@@ -1,0 +1,22 @@
+# independent schema check: cyclonedx-cli 0.33.1+b3cfa4b0edc356dad07e0b6e7ab6da0a94af0246 (image cyclonedx/cyclonedx-cli@sha256:252c2e26f468c25fea1e63ecde1bc3198ad6e9dbb57f5ed3236bddcb2281b3a7), CycloneDX 1.6 schema
+== cbom-libredcm.cdx.json
+Validating JSON BOM...
+BOM validated successfully.
+exit 0
+== cbom-libredvt.cdx.json
+Validating JSON BOM...
+BOM validated successfully.
+exit 0
+== cbom-librekey.cdx.json
+Validating JSON BOM...
+BOM validated successfully.
+exit 0
+== cbom-librewt.cdx.json
+Validating JSON BOM...
+BOM validated successfully.
+exit 0
+== negative control: a component with assetType "quantum-safe" (not in the schema enum)
+On instance: /components/0/cryptoProperties/assetType:
+quantum-safe
+BOM is not valid.
+exit 1

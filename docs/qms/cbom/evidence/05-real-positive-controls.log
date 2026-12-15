@@ -1,0 +1,23 @@
+# Positive controls on a snapshot of the real tree (/home/odin1971/.hermes/cache/scratch/snap-cbom), one change at a time, each reverted (2026-12-15 13:59 EST)
+== baseline
+cbom: 20 assets, 23 packages with crypto imports, 11 accepted flagged uses; 0 problems
+exit 0
+== gen-cert RSA-3072 changed to RSA-2048 (modules/dicom/cmd/libredcm/gencert.go)
+ERROR modules/dicom/cmd/libredcm/gencert.go:50: flagged use RSA<3072 not in the inventory (SDP §4.2: remove it, or add a Flagged-uses row with a written reason and a risk assessment in the PR)
+exit 1
+== gen-cert P-384 changed to P-256 (modules/dicom/cmd/libredcm/gencert.go)
+ERROR modules/dicom/cmd/libredcm/gencert.go:47: flagged use P-256 not in the inventory (SDP §4.2: remove it, or add a Flagged-uses row with a written reason and a risk assessment in the PR)
+exit 1
+== gateway pins X25519 only (modules/dicom/internal/gateway/gateway.go)
+ERROR modules/dicom/internal/gateway/gateway.go:201: flagged use X25519 not in the inventory (SDP §4.2: remove it, or add a Flagged-uses row with a written reason and a risk assessment in the PR)
+exit 1
+== Libre WT allows TLS 1.1 (modules/wt/cmd/librewt/main.go)
+ERROR modules/wt/cmd/librewt/main.go:156: flagged use TLS<1.2 not in the inventory (SDP §4.2: remove it, or add a Flagged-uses row with a written reason and a risk assessment in the PR)
+exit 1
+== LibreDVT worker hashes with SHA-1 (modules/dvt/worker/libredvt_worker.py)
+ERROR modules/dvt/worker/libredvt_worker.py:302: flagged use SHA-1 not in the inventory (SDP §4.2: remove it, or add a Flagged-uses row with a written reason and a risk assessment in the PR)
+exit 1
+== new crypto/md5 import in Libre WT web (modules/wt/internal/web/session.go)
+ERROR modules/wt/internal/web: crypto imports differ from the inventory; new: crypto/md5
+exit 1
+snapshot restored: every snapshot file equals the work tree except this log itself (written during the run)

@@ -1,0 +1,20 @@
+# python3 docs/qms/cbom/evidence/mutation-cbom.py (2026-12-15 13:59 EST)
+baseline: pass
+M01 test files scanned as product code: killed :: FAIL: test_test_files_are_not_scanned (scripts.qms.test_qms_tools.CbomTests.test_test_files_are_not_scanned)
+M02 comments not skipped: killed :: FAIL: test_allowed_forms_pass (scripts.qms.test_qms_tools.CbomTests.test_allowed_forms_pass)
+M03 P-256 call not flagged: killed :: FAIL: test_allowed_forms_pass (scripts.qms.test_qms_tools.CbomTests.test_allowed_forms_pass)
+M04 hybrid X25519MLKEM768 flagged as X25519: killed :: FAIL: test_allowed_forms_pass (scripts.qms.test_qms_tools.CbomTests.test_allowed_forms_pass)
+M05 RSA-2048 allowed: killed :: FAIL: test_new_flagged_use_fails_with_file_and_line (scripts.qms.test_qms_tools.CbomTests.test_new_flagged_use_fails_with_file_and_line) (code='rsa.GenerateKey(rand.Reader, 2048)')
+M06 stale flagged row not reported: killed :: FAIL: test_stale_rows_fail (scripts.qms.test_qms_tools.CbomTests.test_stale_rows_fail)
+M07 stale import row not reported: killed :: FAIL: test_stale_rows_fail (scripts.qms.test_qms_tools.CbomTests.test_stale_rows_fail)
+M08 flagged use accepted on an approved asset: killed :: FAIL: test_flagged_use_needs_a_flagged_accepted_asset (scripts.qms.test_qms_tools.CbomTests.test_flagged_use_needs_a_flagged_accepted_asset)
+M09 asset products not checked: killed :: FAIL: test_asset_products_must_match_where_it_is_used (scripts.qms.test_qms_tools.CbomTests.test_asset_products_must_match_where_it_is_used)
+M10 changed imports of a listed package not reported: killed :: FAIL: test_python_worker_flagged_use_and_imports (scripts.qms.test_qms_tools.CbomTests.test_python_worker_flagged_use_and_imports)
+M11 --check never fails: killed :: FAIL: test_asset_products_must_match_where_it_is_used (scripts.qms.test_qms_tools.CbomTests.test_asset_products_must_match_where_it_is_used)
+M12 CBOM written despite problems: killed :: FAIL: test_write_refused_when_check_fails (scripts.qms.test_qms_tools.CbomTests.test_write_refused_when_check_fails)
+M13 Python worker not scanned for flagged uses: killed :: FAIL: test_python_worker_flagged_use_and_imports (scripts.qms.test_qms_tools.CbomTests.test_python_worker_flagged_use_and_imports)
+M14 Go string literals not scanned: killed :: FAIL: test_new_flagged_use_fails_with_file_and_line (scripts.qms.test_qms_tools.CbomTests.test_new_flagged_use_fails_with_file_and_line) (code='"secp256r1"')
+M15 openssl command line not inventoried: killed :: FAIL: test_allowed_forms_pass (scripts.qms.test_qms_tools.CbomTests.test_allowed_forms_pass)
+M16 undeclared package import not reported: killed :: FAIL: test_undeclared_crypto_import_fails (scripts.qms.test_qms_tools.CbomTests.test_undeclared_crypto_import_fails)
+total 16: killed 16, survived 0, invalid 0; cbom.py restored byte-identical: yes
+exit 0

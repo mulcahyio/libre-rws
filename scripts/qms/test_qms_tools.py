@@ -25,7 +25,7 @@ class Repo:
     def __init__(self):
         self.dir = pathlib.Path(tempfile.mkdtemp(prefix="qms-tools-"))
         (self.dir / "scripts" / "qms").mkdir(parents=True)
-        for s in ("trace.py", "needs.py", "mdlinks.py", "soup.py"):
+        for s in ("trace.py", "needs.py", "mdlinks.py", "soup.py", "cbom.py"):
             shutil.copy(HERE / s, self.dir / "scripts" / "qms" / s)
 
     def write(self, rel: str, text: str) -> None:
@@ -304,6 +304,159 @@ class DcsTests(unittest.TestCase):
         (self.r.dir / self.DOC).unlink()
         rc, out = self.r.run("dcs.py", str(self.r.dir))
         self.assertEqual(rc, 1, out)
+
+
+CBOM_INVENTORY = """
+## Assets
+
+| Asset | Products | Name | Type | Primitive | Functions | NIST QL | Status | Purpose |
+|---|---|---|---|---|---|---|---|---|
+| A01 | libredcm | TLS 1.3 | protocol | other | other | 0 | approved | DICOM TLS |
+| A02 | libredcm | ECDSA P-384 with SHA-384 | algorithm | signature | keygen, sign | 0 | approved | certificates |
+| A03 | libredvt | ECDSA P-256 (test peer) | algorithm | signature | keygen | 0 | flagged-accepted | positive control |
+| A04 | libredvt | SHA-256 | algorithm | hash | digest | 2 | approved | integrity |
+
+## Imports
+
+| Package | Crypto imports | Assets |
+|---|---|---|
+| `modules/dicom/gw` | crypto/ecdsa, crypto/elliptic, crypto/tls | A01, A02 |
+| `modules/dvt/peer` | crypto/ecdsa, crypto/elliptic | A03 |
+| `modules/dvt/worker` | hashlib, openssl-cli | A04 |
+
+## Flagged uses
+
+| File | Use | Asset | Reason |
+|---|---|---|---|
+| `modules/dvt/peer/peer.go` | P-256 | A03 | positive control |
+"""
+
+CBOM_GW = """
+package gw
+
+import (
+	"crypto/ecdsa"
+	"crypto/elliptic"
+	"crypto/rand"  // replaced below
+	"crypto/tls"
+)
+
+// elliptic.P256() in a comment is not a use.
+var _ = tls.Config{CurvePreferences: []tls.CurveID{tls.X25519MLKEM768, tls.CurveP384}}
+
+func key() (*ecdsa.PrivateKey, error) { return ecdsa.GenerateKey(elliptic.P384(), nil) }
+"""
+
+CBOM_PEER = """
+package peer
+
+import (
+	"crypto/ecdsa"
+	"crypto/elliptic"
+)
+
+func key() (*ecdsa.PrivateKey, error) { return ecdsa.GenerateKey(elliptic.P256(), nil) }
+"""
+
+CBOM_WORKER = """
+import hashlib
+OPENSSL_BIN = "/usr/bin/openssl"
+# hashlib.sha1 in a comment is not a use
+digest = hashlib.sha256(b"x").hexdigest()
+"""
+
+
+class CbomTests(unittest.TestCase):
+    """scripts/qms/cbom.py (card L1, issue #79): positive controls."""
+
+    def setUp(self):
+        self.r = Repo()
+        self.r.write("docs/qms/cryptography-inventory.md", CBOM_INVENTORY)
+        self.r.write("modules/dicom/gw/gw.go", CBOM_GW.replace('\t"crypto/rand"  // replaced below\n', ""))
+        self.r.write("modules/dvt/peer/peer.go", CBOM_PEER)
+        self.r.write("modules/dvt/worker/w.py", CBOM_WORKER)
+
+    def tearDown(self):
+        self.r.close()
+
+    def check(self, want_rc, *want):
+        rc, out = self.r.run("cbom.py", "--check")
+        self.assertEqual(rc, want_rc, out)
+        for w in want:
+            self.assertIn(w, out)
+        return out
+
+    def test_clean_inventory_passes_and_writes_identical_cyclonedx_16(self):
+        self.check(0, "4 assets, 3 packages with crypto imports, 1 accepted flagged uses; 0 problems")
+        outs = []
+        for d in ("o1", "o2"):
+            rc, out = self.r.run("cbom.py", "--check", "--write", d)
+            self.assertEqual(rc, 0, out)
+            outs.append({p: (self.r.dir / d / f"cbom-{p}.cdx.json").read_text()
+                         for p in ("libredcm", "librewt", "libredvt", "librekey")})
+        self.assertEqual(outs[0], outs[1])
+        import json
+        dcm = json.loads(outs[0]["libredcm"])
+        self.assertEqual((dcm["bomFormat"], dcm["specVersion"]), ("CycloneDX", "1.6"))
+        self.assertEqual([c["name"] for c in dcm["components"]], ["TLS 1.3", "ECDSA P-384 with SHA-384"])
+        self.assertEqual(dcm["components"][0]["cryptoProperties"],
+                         {"assetType": "protocol", "protocolProperties": {"type": "tls", "version": "1.3"}})
+        self.assertEqual(dcm["components"][1]["type"], "cryptographic-asset")
+        self.assertEqual(json.loads(outs[0]["libredvt"])["components"][1]["cryptoProperties"]["algorithmProperties"],
+                         {"primitive": "hash", "cryptoFunctions": ["digest"], "nistQuantumSecurityLevel": 2})
+
+    def test_new_flagged_use_fails_with_file_and_line(self):
+        for code, use in (("elliptic.P256()", "P-256"), ("tls.X25519", "X25519"), ("ed25519.Sign(k, m)", "Ed25519"),
+                          ("rsa.GenerateKey(rand.Reader, 2048)", "RSA<3072"), ("sha1.Sum(b)", "SHA-1"),
+                          ("md5.Sum(b)", "MD5"), ("tls.VersionTLS11", "TLS<1.2"), ('"secp256r1"', "P-256"),
+                          ('"x25519:secp384r1"', "X25519")):
+            with self.subTest(code=code):
+                self.r.write("modules/dicom/gw/gw.go", CBOM_GW.replace('\t"crypto/rand"  // replaced below\n', "")
+                             + f"\nvar _ = {code}\n")
+                self.check(1, f"modules/dicom/gw/gw.go:14: flagged use {use} not in the inventory")
+
+    def test_allowed_forms_pass(self):
+        self.r.write("modules/dicom/gw/gw.go", CBOM_GW.replace('\t"crypto/rand"  // replaced below\n', "")
+                     + '\nvar _ = rsa.GenerateKey(rand.Reader, 3072)\nvar _ = "X25519MLKEM768:SecP384r1MLKEM1024"\n')
+        self.check(0)
+
+    def test_test_files_are_not_scanned(self):
+        self.r.write("modules/dicom/gw/gw_test.go", 'package gw\nimport "crypto/md5"\nvar _ = md5.Sum(nil)\n')
+        self.check(0)
+
+    def test_undeclared_crypto_import_fails(self):
+        self.r.write("modules/dicom/gw/gw.go", CBOM_GW.replace("  // replaced below", ""))
+        self.check(1, "modules/dicom/gw: crypto imports differ from the inventory; new: crypto/rand")
+        self.r.write("modules/wt/x/x.go", 'package x\nimport "golang.org/x/crypto/argon2"\nvar _ = argon2.IDKey\n')
+        self.check(1, "modules/wt/x: crypto imports golang.org/x/crypto/argon2 not in the inventory")
+
+    def test_stale_rows_fail(self):
+        self.r.write("modules/dvt/peer/peer.go", CBOM_PEER.replace("P256", "P384"))
+        self.check(1, "Flagged-uses row modules/dvt/peer/peer.go P-256: stale")
+        (self.r.dir / "modules/dvt/peer/peer.go").unlink()
+        self.check(1, "Imports row for modules/dvt/peer: stale")
+
+    def test_flagged_use_needs_a_flagged_accepted_asset(self):
+        inv = CBOM_INVENTORY.replace("| P-256 | A03 |", "| P-256 | A02 |")
+        self.r.write("docs/qms/cryptography-inventory.md", inv)
+        self.check(1, "asset A02 has status approved, want flagged-accepted")
+
+    def test_asset_products_must_match_where_it_is_used(self):
+        inv = CBOM_INVENTORY.replace("| A03 | libredvt |", "| A03 | libredcm |")
+        self.r.write("docs/qms/cryptography-inventory.md", inv)
+        self.check(1, "asset A03: Products libredcm, but its rows are in libredvt")
+
+    def test_python_worker_flagged_use_and_imports(self):
+        self.r.write("modules/dvt/worker/w.py", CBOM_WORKER + 'old = hashlib.sha1(b"x")\n')
+        self.check(1, "modules/dvt/worker/w.py:5: flagged use SHA-1 not in the inventory")
+        self.r.write("modules/dvt/worker/w.py", CBOM_WORKER.replace('OPENSSL_BIN = "/usr/bin/openssl"\n', ""))
+        self.check(1, "modules/dvt/worker: crypto imports differ from the inventory; no longer imported: openssl-cli")
+
+    def test_write_refused_when_check_fails(self):
+        self.r.write("modules/dvt/peer/peer.go", CBOM_PEER + "\nvar _ = md5.Sum(nil)\n")
+        rc, out = self.r.run("cbom.py", "--write", "o")
+        self.assertEqual(rc, 1, out)
+        self.assertFalse((self.r.dir / "o").exists())
 
 
 if __name__ == "__main__":

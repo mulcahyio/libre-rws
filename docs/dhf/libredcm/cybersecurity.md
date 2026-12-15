@@ -236,6 +236,23 @@ and `TestGenCertRefusesOtherKeyTypes`; mutation check 6 of 6 killed
 both key types in `evidence/pqc-l3/`. The negotiated key-exchange group is
 unchanged by this card (TLS policy levels come with item L2).
 
+## 5c. Cryptographic bill of materials (issue #79, 2026-12-15, PQC plan item L1, DRAFT for approval)
+
+LibreDCM's cryptographic assets, and where the code uses them, are listed
+in [`docs/qms/cryptography-inventory.md`](../../qms/cryptography-inventory.md).
+CI checks that list against the code (`scripts/qms/cbom.py --check`) and
+publishes `cbom-libredcm.cdx.json` (CycloneDX 1.6) with the SBOM. LibreDCM's
+flagged uses are:
+
+- the classical TLS groups X25519 and P-256 that Go's default list keeps
+  as a fallback for peers without post-quantum support (assets A06/A07;
+  hybrid groups are offered first, and TLS policy levels come with L2);
+- the LibreKey licence client's Ed25519 verification (A11; LibreKey v2
+  hybrid in L6a/L6b). Licensing never affects DICOM services (HAZ-010).
+
+No new flagged use can be merged without a Flagged-uses row and a risk
+assessment in the PR (SDP §4.2 rule 7).
+
 ## 6. Static analysis (SAST), gosec v2.30.0 (added 2026-11-10)
 
 CI runs gosec on every pull request. Libre RWS code (`modules/`, `platform/`)

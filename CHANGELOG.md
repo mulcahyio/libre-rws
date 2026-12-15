@@ -14,6 +14,15 @@ QMS and retrospective design-file work for LibreDCM (Kanban board
 LibreDCM's behaviour unless stated.
 
 ### Added
+- **Cryptographic bill of materials (CBOM) and flagged-algorithm check
+  (issue #79, PQC card L1).** `docs/qms/cryptography-inventory.md` lists
+  every cryptographic asset of LibreDCM, Libre WT, LibreDVT and the LibreKey
+  client copy, where the code uses it, and each flagged-algorithm use with
+  its reason. `scripts/qms/cbom.py --check` runs in CI and fails on a new
+  crypto import, a new P-256, X25519, Ed25519, secp256k1, RSA below 3072,
+  SHA-1, MD5, DES, RC4, TLS below 1.2 or `SECLEVEL=0` use, or a stale row;
+  `--write` produces one CycloneDX 1.6 CBOM per product, kept with the SBOM
+  in the CI records and attached to releases. No product behaviour change.
 - **Release signing (issue #71, PQC card L7b, LS-Q-06).** Release tags are
   signed with a hybrid ML-DSA-44+Ed25519 key and `SHA256SUMS` with that key
   and an RSA-3072 key, by the key holder only (`scripts/qms/release-sign.sh`).

@@ -1,0 +1,647 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:74ff91d4-01b4-5478-8393-48ddbdb51a4a",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "bom-ref": "libredvt",
+      "name": "libredvt"
+    },
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "scripts/qms/cbom.py"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "libre:inventory",
+        "value": "docs/qms/cryptography-inventory.md"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "libredvt:A01",
+      "name": "TLS 1.3",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.3"
+        }
+      },
+      "properties": [
+        {
+          "name": "libre:status",
+          "value": "approved"
+        },
+        {
+          "name": "libre:purpose",
+          "value": "DICOM TLS (PS3.15 B.13), HTTPS control API and web UIs, LibreDVT checks and probes"
+        },
+        {
+          "name": "libre:location",
+          "value": "modules/dvt/internal/fakepeer"
+        },
+        {
+          "name": "libre:location",
+          "value": "modules/dvt/worker"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "libredvt:A02",
+      "name": "TLS 1.2",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.2"
+        }
+      },
+      "properties": [
+        {
+          "name": "libre:status",
+          "value": "approved"
+        },
+        {
+          "name": "libre:purpose",
+          "value": "Minimum version everywhere (DICOM PS3.15 B.12/B.13 require it); LibreDVT `tls12` probe"
+        },
+        {
+          "name": "libre:location",
+          "value": "modules/dvt/worker"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "libredvt:A03",
+      "name": "X25519MLKEM768",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "cryptoFunctions": [
+            "decapsulate",
+            "encapsulate",
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 3
+        }
+      },
+      "properties": [
+        {
+          "name": "libre:status",
+          "value": "approved"
+        },
+        {
+          "name": "libre:purpose",
+          "value": "Preferred TLS 1.3 key exchange (hybrid; Go and OpenSSL 3.5 default)"
+        },
+        {
+          "name": "libre:location",
+          "value": "modules/dvt/worker"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "libredvt:A04",
+      "name": "SecP384r1MLKEM1024",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "cryptoFunctions": [
+            "decapsulate",
+            "encapsulate",
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 5
+        }
+      },
+      "properties": [
+        {
+          "name": "libre:status",
+          "value": "approved"
+        },
+        {
+          "name": "libre:purpose",
+          "value": "CNSA-strength hybrid TLS 1.3 key exchange (Go default list); LibreDVT `pq`/`cnsa` probes"
+        },
+        {
+          "name": "libre:location",
+          "value": "modules/dvt/worker"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "libredvt:A05",
+      "name": "ECDH P-384",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "cryptoFunctions": [
+            "keyderive",
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "libre:status",
+          "value": "approved"
+        },
+        {
+          "name": "libre:purpose",
+          "value": "Interim classical TLS key exchange (SDP \u00a74.2 rule 3)"
+        },
+        {
+          "name": "libre:location",
+          "value": "modules/dvt/internal/fakepeer"
+        },
+        {
+          "name": "libre:location",
+          "value": "modules/dvt/worker"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "libredvt:A06",
+      "name": "ECDH X25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "cryptoFunctions": [
+            "keyderive",
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "libre:status",
+          "value": "flagged-accepted"
+        },
+        {
+          "name": "libre:purpose",
+          "value": "Fallback for peers without post-quantum support (Go TLS default list, SDP \u00a74.2 rule 1 \"logged fallback\"); LibreDVT `classical`/`tls12` probe offers and group tables"
+        },
+        {
+          "name": "libre:location",
+          "value": "modules/dvt/internal/engine/pq.go"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "libredvt:A07",
+      "name": "ECDH P-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "cryptoFunctions": [
+            "keyderive",
+            "keygen"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "libre:status",
+          "value": "flagged-accepted"
+        },
+        {
+          "name": "libre:purpose",
+          "value": "Same fallback as A06; LibreDVT probe offers, and the tables that recognise P-256 groups and signature schemes in order to flag them"
+        },
+        {
+          "name": "libre:location",
+          "value": "modules/dvt/internal/engine/pq.go"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "libredvt:A10",
+      "name": "X.509 certificate and OCSP signature verification",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "libre:status",
+          "value": "approved"
+        },
+        {
+          "name": "libre:purpose",
+          "value": "Verifying peer certificate chains and OCSP responses; the algorithms are the peer's (LibreDVT reports and flags them)"
+        },
+        {
+          "name": "libre:location",
+          "value": "modules/dvt/internal/engine"
+        },
+        {
+          "name": "libre:location",
+          "value": "modules/dvt/internal/runner"
+        },
+        {
+          "name": "libre:location",
+          "value": "modules/dvt/internal/store"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "libredvt:A11",
+      "name": "Ed25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "libre:status",
+          "value": "flagged-accepted"
+        },
+        {
+          "name": "libre:purpose",
+          "value": "LibreKey licence v1 signatures, verified by LibreDCM's licence client (replaced by the v2 hybrid, cards L6a/L6b); LibreDVT recognises Ed25519 certificates to flag them and uses one as a test-peer positive control"
+        },
+        {
+          "name": "libre:location",
+          "value": "modules/dvt/internal/engine/pq.go"
+        },
+        {
+          "name": "libre:location",
+          "value": "modules/dvt/internal/fakepeer/certs.go"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "libredvt:A12",
+      "name": "ECDSA P-256 (test peer)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "keygen",
+            "sign"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "libre:status",
+          "value": "flagged-accepted"
+        },
+        {
+          "name": "libre:purpose",
+          "value": "LibreDVT test peers (`fakepeer`): a P-256 certificate that the `no-flagged` check must fail (positive control)"
+        },
+        {
+          "name": "libre:location",
+          "value": "modules/dvt/internal/fakepeer"
+        },
+        {
+          "name": "libre:location",
+          "value": "modules/dvt/internal/fakepeer/certs.go"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "libredvt:A13",
+      "name": "RSA-2048 (test peer)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "keygen",
+            "sign"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "libre:status",
+          "value": "flagged-accepted"
+        },
+        {
+          "name": "libre:purpose",
+          "value": "LibreDVT test peers: an RSA-2048 certificate that the `no-flagged` check must fail (positive control)"
+        },
+        {
+          "name": "libre:location",
+          "value": "modules/dvt/internal/fakepeer"
+        },
+        {
+          "name": "libre:location",
+          "value": "modules/dvt/internal/fakepeer/certs.go"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "libredvt:A14",
+      "name": "SHA-1 (recognition)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "other"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "libre:status",
+          "value": "flagged-accepted"
+        },
+        {
+          "name": "libre:purpose",
+          "value": "LibreDVT recognises SHA-1 certificate signatures in order to flag them; it never computes SHA-1"
+        },
+        {
+          "name": "libre:location",
+          "value": "modules/dvt/internal/engine/pq.go"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "libredvt:A15",
+      "name": "MD5 (recognition)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "other"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "libre:status",
+          "value": "flagged-accepted"
+        },
+        {
+          "name": "libre:purpose",
+          "value": "LibreDVT recognises MD5/MD2 certificate signatures in order to flag them; it never computes MD5"
+        },
+        {
+          "name": "libre:location",
+          "value": "modules/dvt/internal/engine/pq.go"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "libredvt:A16",
+      "name": "TLS 1.0/1.1",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "1.0/1.1"
+        }
+      },
+      "properties": [
+        {
+          "name": "libre:status",
+          "value": "flagged-accepted"
+        },
+        {
+          "name": "libre:purpose",
+          "value": "LibreDVT `tls_reject` probes that the target must refuse (the worker allows these versions, at `SECLEVEL=0`, only for that probe)"
+        },
+        {
+          "name": "libre:location",
+          "value": "modules/dvt/worker/libredvt_worker.py"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "libredvt:A17",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 2
+        }
+      },
+      "properties": [
+        {
+          "name": "libre:status",
+          "value": "approved"
+        },
+        {
+          "name": "libre:purpose",
+          "value": "Integrity hashes and fingerprints (files, plans, certificates, configuration, licence key IDs)"
+        },
+        {
+          "name": "libre:location",
+          "value": "modules/dvt/internal/engine"
+        },
+        {
+          "name": "libre:location",
+          "value": "modules/dvt/internal/plan"
+        },
+        {
+          "name": "libre:location",
+          "value": "modules/dvt/internal/runner"
+        },
+        {
+          "name": "libre:location",
+          "value": "modules/dvt/worker"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "libredvt:A19",
+      "name": "Operating-system CSPRNG",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "drbg",
+          "cryptoFunctions": [
+            "generate"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "libre:status",
+          "value": "approved"
+        },
+        {
+          "name": "libre:purpose",
+          "value": "Keys, salts, tokens, session IDs, UIDs (`crypto/rand`)"
+        },
+        {
+          "name": "libre:location",
+          "value": "modules/dvt/internal/fakepeer"
+        },
+        {
+          "name": "libre:location",
+          "value": "modules/dvt/internal/store"
+        },
+        {
+          "name": "libre:location",
+          "value": "modules/dvt/internal/web"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "libredvt:A20",
+      "name": "Constant-time comparison",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "other",
+          "cryptoFunctions": [
+            "other"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "libre:status",
+          "value": "approved"
+        },
+        {
+          "name": "libre:purpose",
+          "value": "Token, password-hash and CSRF comparisons (`crypto/subtle`)"
+        },
+        {
+          "name": "libre:location",
+          "value": "modules/dvt/internal/web"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "libredvt",
+      "dependsOn": [
+        "libredvt:A01",
+        "libredvt:A02",
+        "libredvt:A03",
+        "libredvt:A04",
+        "libredvt:A05",
+        "libredvt:A06",
+        "libredvt:A07",
+        "libredvt:A10",
+        "libredvt:A11",
+        "libredvt:A12",
+        "libredvt:A13",
+        "libredvt:A14",
+        "libredvt:A15",
+        "libredvt:A16",
+        "libredvt:A17",
+        "libredvt:A19",
+        "libredvt:A20"
+      ]
+    },
+    {
+      "ref": "libredvt:A01"
+    },
+    {
+      "ref": "libredvt:A02"
+    },
+    {
+      "ref": "libredvt:A03"
+    },
+    {
+      "ref": "libredvt:A04"
+    },
+    {
+      "ref": "libredvt:A05"
+    },
+    {
+      "ref": "libredvt:A06"
+    },
+    {
+      "ref": "libredvt:A07"
+    },
+    {
+      "ref": "libredvt:A10"
+    },
+    {
+      "ref": "libredvt:A11"
+    },
+    {
+      "ref": "libredvt:A12"
+    },
+    {
+      "ref": "libredvt:A13"
+    },
+    {
+      "ref": "libredvt:A14"
+    },
+    {
+      "ref": "libredvt:A15"
+    },
+    {
+      "ref": "libredvt:A16"
+    },
+    {
+      "ref": "libredvt:A17"
+    },
+    {
+      "ref": "libredvt:A19"
+    },
+    {
+      "ref": "libredvt:A20"
+    }
+  ]
+}

@@ -434,6 +434,21 @@ list with the library). Its text output can change in a later OpenSSL;
 the pinned version and the recorded-output tests make such a change an
 engine error, not a wrong result.
 
+### Cryptographic bill of materials (issue #79, 2026-12-15, PQC plan item L1, DRAFT for approval)
+
+LibreDVT's assets are in [`docs/qms/cryptography-inventory.md`](../../qms/cryptography-inventory.md),
+checked against the code in CI (`scripts/qms/cbom.py --check`) and published
+as `cbom-libredvt.cdx.json`. LibreDVT's flagged uses are all deliberate in a
+tester, and the inventory gives the reason for each:
+
+- probe offers with classical groups (a tester must offer what peers accept
+  in order to see it);
+- tables that recognise P-256, Ed25519, SHA-1 and MD5 so that they can be
+  flagged; nothing is signed or hashed with them;
+- test-peer certificates used as positive controls;
+- the `tls_reject` TLS 1.0/1.1 probe at OpenSSL `SECLEVEL=0`, which the
+  target must refuse.
+
 ## Static analysis (2026-11-10)
 
 gosec v2.30.0 on `modules/dvt`: 26 findings, triaged to 0 open. Fixed: file
