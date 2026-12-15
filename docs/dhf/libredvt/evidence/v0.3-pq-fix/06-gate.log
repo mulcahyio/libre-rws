@@ -1,0 +1,110 @@
+== rws-go fmt ./...
+exit 0
+== rws-go vet ./...
+exit 0
+== rws-go vet -tags official ./modules/...
+exit 0
+== rws-go vet -tags engines ./modules/dvt/...
+exit 0
+== rws-go test -race -count=1 ./...
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/cmd/libredcm	2.243s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/blob	1.071s
+?   	github.com/mulcahyio/libre-rws/modules/dicom/internal/buildinfo	[no test files]
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/control	5.497s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/dcm	1.233s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/events	1.380s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/gateway	4.259s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/index	2.644s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/licensing	1.025s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/cmd/libredvt	1.267s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/engine	53.089s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/fakepeer	1.942s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/plan	1.063s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/redact	1.015s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/report	1.311s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/result	1.023s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	4.419s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/store	1.107s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/web	1.143s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/cmd/librewt	3.372s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/accounts	1.596s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/dcmclient	1.291s
+?   	github.com/mulcahyio/libre-rws/modules/wt/internal/fakedcm	[no test files]
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/fleet	1.570s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/web	15.665s
+ok  	github.com/mulcahyio/libre-rws/platform/config	1.018s
+ok  	github.com/mulcahyio/libre-rws/platform/dicomuid	2.242s
+ok  	github.com/mulcahyio/libre-rws/platform/runtime	1.081s
+exit 0
+== rws-go test -count=1 -tags official ./modules/...
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/cmd/libredcm	0.910s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/blob	0.013s
+?   	github.com/mulcahyio/libre-rws/modules/dicom/internal/buildinfo	[no test files]
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/control	1.838s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/dcm	0.038s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/events	0.274s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/gateway	1.437s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/index	0.527s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/licensing	0.007s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/cmd/libredvt	0.093s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/engine	51.297s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/fakepeer	0.845s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/plan	0.009s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/redact	0.005s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/report	0.037s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/result	0.004s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	0.528s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/store	0.018s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/web	0.045s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/cmd/librewt	1.348s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/accounts	0.430s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/dcmclient	0.270s
+?   	github.com/mulcahyio/libre-rws/modules/wt/internal/fakedcm	[no test files]
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/fleet	0.414s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/web	10.217s
+exit 0
+== rws-go run github.com/securego/gosec/v2/cmd/gosec@v2.30.0 -quiet ./modules/dvt/...
+exit 0
+== rws-go run golang.org/x/vuln/cmd/govulncheck@v1.9.0 ./...
+No vulnerabilities found.
+exit 0
+== python3 scripts/qms/trace.py --write --check
+wrote docs/dhf/libredcm/generated/trace-matrix.md
+Requirements: 77 (72 active). Active with verification: 72. Active without verification: 0. Tags pointing at unknown IDs: 0. Tags pointing at retired IDs: 0.
+exit 0
+== python3 scripts/qms/trace.py --module libredvt --prefix DVT --write --check
+wrote docs/dhf/libredvt/generated/trace-matrix.md
+Requirements: 112 (93 active). Active with verification: 93. Active without verification: 0. Tags pointing at unknown IDs: 0. Tags pointing at retired IDs: 0.
+exit 0
+== python3 scripts/qms/trace.py --module librewt --prefix WT --write --check
+wrote docs/dhf/librewt/generated/trace-matrix.md
+Requirements: 37 (37 active). Active with verification: 37. Active without verification: 0. Tags pointing at unknown IDs: 0. Tags pointing at retired IDs: 0.
+exit 0
+== python3 scripts/qms/needs.py
+User needs: 19. Requirements: 77 (75 not retired). Not traced to a need: 0. Unknown or retired citations: 0.
+exit 0
+== python3 scripts/qms/needs.py --module libredvt --prefix DVT
+User needs: 12. Requirements: 112 (111 not retired). Not traced to a need: 3. Unknown or retired citations: 0.
+  not traced to a user need: DVT-SRS-186
+  not traced to a user need: DVT-SRS-187
+  not traced to a user need: DVT-SRS-188
+exit 1
+== python3 scripts/qms/needs.py --module librewt --prefix WT
+User needs: 14. Requirements: 37 (37 not retired). Not traced to a need: 0. Unknown or retired citations: 0.
+exit 0
+== python3 scripts/qms/mdlinks.py
+checked 105 files, 0 broken links
+exit 0
+== python3 scripts/qms/dcs.py
+dcs: dimse 7, storage 170, transfer syntaxes 14, settings 21, patient keys 5, study keys 14, series keys 16, image keys 18; 0 problems
+exit 0
+== python3 -m unittest scripts/qms/test_qms_tools.py
+..........................
+----------------------------------------------------------------------
+Ran 26 tests in 0.701s
+
+OK
+exit 0
+== python3 scripts/qms/needs.py --module libredvt --prefix DVT (re-run after adding DVT-SRS-186…188 to UN-12)
+User needs: 12. Requirements: 112 (111 not retired). Not traced to a need: 0. Unknown or retired citations: 0.
+exit 0

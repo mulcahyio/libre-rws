@@ -71,7 +71,7 @@ func (sv server) fake(t *testing.T, der []byte) *fake {
 		if der != nil {
 			r = withCert(r, der)
 		}
-		r.Offer, r.Groups, r.Endpoint = offer, engine.OfferGroups[offer], pt.Host+":"+strconv.Itoa(pt.Port)
+		r.Offer, r.Groups, r.Ciphersuites, r.Endpoint = offer, engine.OfferGroups[offer], engine.OfferCiphersuites[offer], pt.Host+":"+strconv.Itoa(pt.Port)
 		return r, nil
 	}}
 }
@@ -155,6 +155,54 @@ func TestTLSPQLevels(t *testing.T) {
 		}
 		if err := s.Evidence.Check(); err != nil {
 			t.Errorf("%s: evidence: %v", tc.name, err)
+		}
+	}
+}
+
+// The `cnsa` level needs a CNSA 2.0 group (SecP384r1MLKEM1024 or ML-KEM-1024
+// alone) and AES-256: a session on AES-128 or on ML-KEM-768 fails, whatever
+// the offer was (LS-DVT-PQC-GAP-001 G1, G7).
+//
+// Verifies: DVT-SRS-168, DVT-SRS-186
+func TestTLSPQCNSACipherAndGroup(t *testing.T) {
+	for _, tc := range []struct {
+		name, from, to string
+		pass           bool
+		why            string
+	}{
+		{"recorded cnsa peer", "", "", true, ""},
+		{"AES-128 session", "TLS_AES_256_GCM_SHA384", "TLS_AES_128_GCM_SHA256", false, "tls_pq.cnsa_cipher: TLS_AES_128_GCM_SHA256"},
+		{"ML-KEM-1024 alone", "group: SecP384r1MLKEM1024", "group: MLKEM1024", true, ""},
+		{"ML-KEM-768 alone", "group: SecP384r1MLKEM1024", "group: MLKEM768", false, "tls_pq.cnsa_group: MLKEM768 (pq)"},
+	} {
+		f := cnsaOnly.fake(t, nil)
+		inner := f.pqFn
+		f.pqFn = func(pt engine.PQTarget, offer string) (engine.PQProbeResult, error) {
+			r, err := inner(pt, offer)
+			if offer == engine.OfferCNSA && tc.from != "" {
+				if !strings.Contains(r.Stdout, tc.from) {
+					t.Fatalf("%s: fixture lacks %q", tc.name, tc.from)
+				}
+				r.Stdout = strings.ReplaceAll(r.Stdout, tc.from, tc.to)
+			}
+			return r, err
+		}
+		s := runPQ(t, f, "cnsa", "").Steps[0]
+		if got := s.Verdict.Passed(); got != tc.pass {
+			t.Errorf("%s: verdict %s %v", tc.name, s.Verdict, failedAssertions(s))
+			continue
+		}
+		if tc.why != "" && !strings.Contains(strings.Join(failedAssertions(s), "\n"), tc.why) {
+			t.Errorf("%s: want %q in %v", tc.name, tc.why, failedAssertions(s))
+		}
+		n := 0
+		for _, a := range s.Evidence.Assertions {
+			if a.ID == "tls_pq.cnsa_cipher" {
+				n++
+			}
+		}
+		if n != 1 {
+			t.Errorf("%s: %d cnsa_cipher assertions, want 1", tc.name, n)
 		}
 	}
 }
@@ -243,7 +291,7 @@ func TestTLSPQMessages(t *testing.T) {
 	s := runPQ(t, default35.fake(t, nil), "pq-preferred", "").Steps[0]
 	all := strings.Join(s.Messages, "\n")
 	for _, want := range []string{ProbeStatement, "probe default (offered *X25519MLKEM768/", "group X25519MLKEM768 (pq-hybrid)",
-		"probe classical (offered x25519:secp256r1:secp384r1:secp521r1)", "probe cnsa (offered SecP384r1MLKEM1024)", "refused by the target (TLS alert 40)"} {
+		"probe classical (offered x25519:secp256r1:secp384r1:secp521r1)", "probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384)", "refused by the target (TLS alert 40)"} {
 		if !strings.Contains(all, want) {
 			t.Errorf("messages lack %q:\n%s", want, all)
 		}

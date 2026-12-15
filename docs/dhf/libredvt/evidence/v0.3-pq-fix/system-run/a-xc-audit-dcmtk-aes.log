@@ -1,0 +1,9 @@
+target: dcmtk-aes (dcmtk-aes:11112, called AE STORESCP, calling AE LIBREDVT, TLS 1.2+, class lab)
+failed   negotiate-verification   associate tls error: TLS-HANDSHAKE: the target sent a TLS alert: SSLV3_ALERT_HANDSHAKE_FAILURE; TLS: not established
+failed   echo-over-tls            echo      TLS error: the target sent a TLS alert: SSLV3_ALERT_HANDSHAKE_FAILURE
+passed   plaintext-refused        tls_reject 1 assertion(s) checked; verdict pass
+failed   tls10-refused            tls_reject fail tls_reject.refused TLS 1.0 only: expected refused, got accepted handshake_completed: handshake completed with TLSv1
+failed   tls11-refused            tls_reject fail tls_reject.refused TLS 1.1 only: expected refused, got accepted handshake_completed: handshake completed with TLSv1.1
+identity: TLS TLSv1, TLSv1.1, cipher AES128-SHA
+identity: certificate "O=LibreDVT RC verification,CN=dcmtk-peer" issued by "O=LibreDVT RC verification,CN=dvt06-test-ca", valid until 2026-12-17T02:27:06.000Z (valid at the start of the run, 1 day(s) left), SHA-256 c90988ea97dc172662886904c1039e702b30b894814cf206a9f331324e6b9298, verified
+verdict: fail (Generic DICOM TLS audit)

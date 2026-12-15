@@ -18,6 +18,7 @@
 | 1.3 | 2026-12-11 | Dates corrected: versions 1.1–1.2 and entries 28–30 had been written as 2026-12-07; the decisions were made and recorded on 2026-12-11 (commit and issue timestamps). No decision changed | Hermes (Claude) |
 | 1.4 | 2026-12-14 | Catch-up row: entries 31 (issue #59 reject engine, PR #64), 32 (L4d per-target TLS settings, PR #66) and 33–38 (L4e revocation, PR #68) were added in those PRs without a version row | Hermes (Claude) |
 | 1.5 | 2026-12-14 | Entries 39–41 added: release-signing keys stay outside LibreDVT; certificate management and a lab-only test-PKI generator in 0.4 (issue #69) | Hermes (Claude), on Patrick Mulcahy's decision of 2026-12-14 |
+| 1.6 | 2026-12-14 | Entries 42–44 added: post-quantum gap analysis LS-DVT-PQC-GAP-001 decisions LS-DVT-Q-01…03 (issue #73) | Hermes (Claude), on Patrick Mulcahy's wet-signed approval of 2026-12-14 |
 
 ## Rules
 
@@ -214,3 +215,22 @@ to the 0.4 plan 3. Lab-only test-PKI generator to be included in 0.4".
 | 39 | Release-signing keys (hybrid `ssh-mldsa44-ed25519` and RSA-3072, PQC plan LS-Q-06) stay outside LibreDVT: made and held by Patrick (card L7a), never generated, stored or used by LibreDVT, so the tool never vouches for its own releases | Final | PQC cards L7a/L7b; issue #69 (out of scope) |
 | 40 | LibreDVT 0.4 adds certificate management for its own TLS identities and trust material: key pair + CSR generation (key never leaves LibreDVT; P-384 default, RSA-3072 for older devices), import of CA certificates, CRLs and signed certificates, and guarded private-key import (HTTPS or loopback only, stored owner-only, never shown again, logged; file references stay). Private-key import changes DVT-SRS-141 and needs a written risk assessment | Final (scope); design in 0.4 | issue #69; future `v0.4-plan.md` |
 | 41 | LibreDVT 0.4 includes a lab-only test-PKI generator (test CA and leaf certificates), clearly marked TEST, low priority | Final (scope) | issue #69 |
+
+## Decisions of 2026-12-14 (post-quantum gap analysis)
+
+Source: *Libre DVT: post-quantum DICOM gap analysis and plan of action*,
+LS-DVT-PQC-GAP-001 v1.0 (Libre Systems), §8, wet-signed by Patrick Mulcahy
+on 2026-12-14 (each decision ticked "Approve", none changed). Controlling
+copy: vault `Projects/Libre RWS/LS-DVT-PQC-GAP-001-v1.0-WetSigned.pdf`,
+SHA-256 `0ba3073ea0aa60c8150c06c6c625330fed47d9d7e670294ec10a1765d5540ce8`.
+His handwritten comment, verbatim: "Will monitor publications for new
+developments". The analysis compares NIST IR 8547 (final), the NSA CNSA 2.0
+FAQ v2.2, DICOM PS3.15 B.12/B.13, Supplement 254 (draft), RFC 10024,
+RFC 9881 and 2026 healthcare PQC publications with LibreDVT on `master`
+5545383.
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 42 | LS-DVT-Q-01: fixes A1–A3 are one card ("L4c-fix", Kanban `libre-pqc` `t_ecaeac23`) before L4f: the `cnsa` offer and level require AES-256 and accept ML-KEM-1024 alone (gaps G1, G7); ML-DSA certificates are recognised by OID (G3); RSA and elliptic-curve algorithms carry an information-only "quantum-vulnerable" note and every probe an authentication class (G4) | Final | DVT-SRS-168, -186, -187, -188; issue #73 |
+| 43 | LS-DVT-Q-02: the PQC readiness audit plan's pass/fail core is `tls_pq` at `pq-preferred` with `certificates: no-flagged`. Acceptance of a classical handshake is a named finding that says whether it came through TLS 1.2 (which DICOM PS3.15 B.12/B.13 servers must support) or a classical TLS 1.3 group; `pq-required` stays available for links where both ends are controlled. The report adds TLS 1.3 support, groups per offer, authentication class and a gateway two-target example | Final | DVT-SRS-185 (re-worded in card L4f, `t_14251275`) |
+| 44 | LS-DVT-Q-03: DICOM Supplement 254, the pure ML-KEM TLS RFC (draft-ietf-tls-mlkem) and CISA's CBOM minimum elements are watch items, reviewed at each LibreDVT release; no cards now | Final | release checklist review |

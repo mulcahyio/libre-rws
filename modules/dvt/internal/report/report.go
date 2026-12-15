@@ -187,6 +187,8 @@ var Funcs = template.FuncMap{
 		return false
 	},
 	"certalg":     CertAlgLine,
+	"offered":     OfferedText,
+	"authtext":    AuthText,
 	"xresult":     ExchangeResult,
 	"acounts":     AssertionCounts,
 	"headers":     headerLines,

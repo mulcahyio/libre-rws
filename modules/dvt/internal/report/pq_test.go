@@ -18,14 +18,15 @@ import (
 func pqRun() *result.Run {
 	at := time.Date(2026, 12, 12, 23, 0, 0, 0, time.UTC)
 	cert := result.CertAlgInfo{Subject: "CN=pacs.test", Key: "EC P-256", Signature: "ECDSA-SHA384", Status: "flagged",
-		Reasons: []string{"P-256 key (SDP §4.2 rule 1: only P-384 and P-521 curves)"}, SHA256: "ab12"}
+		Reasons: []string{"P-256 key (SDP §4.2 rule 1: only P-384 and P-521 curves)"}, AuthClass: "classical", SHA256: "ab12"}
 	probe := func(seq int, offer, groups, outcome, group, class string, alert int) result.Exchange {
 		p := &result.ProbeInfo{Offer: offer, Groups: groups, Outcome: outcome, Group: group, GroupClass: class, Alert: alert}
 		x := result.Exchange{Seq: seq, Protocol: "tls", Operation: "TLS-PROBE", Endpoint: "pacs.test:2762",
 			Started: at.Add(time.Duration(seq) * time.Second), Outcome: outcome, Probe: p}
 		if outcome == "completed" {
 			p.Version, p.Cipher, p.GroupSource = "TLSv1.3", "TLS_AES_256_GCM_SHA384", "Negotiated TLS1.3 group"
-			p.SignatureType, p.SignatureTypeStatus = "ecdsa_secp256r1_sha256", "flagged"
+			p.SignatureType, p.SignatureTypeStatus, p.SignatureTypeClass = "ecdsa_secp256r1_sha256", "flagged", "classical"
+			p.Authentication = "classical"
 			p.Certificates = []result.CertAlgInfo{cert}
 		}
 		return x
@@ -35,8 +36,9 @@ func pqRun() *result.Run {
 		probe(1, "default", "*X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072", "completed", "X25519MLKEM768", "pq-hybrid", 0),
 		probe(2, "classical", "x25519:secp256r1:secp384r1:secp521r1", "completed", "x25519", "classical", 0),
 		probe(3, "pq", "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024", "completed", "X25519MLKEM768", "pq-hybrid", 0),
-		probe(4, "cnsa", "SecP384r1MLKEM1024", "refused", "", "", 40),
+		probe(4, "cnsa", "SecP384r1MLKEM1024:MLKEM1024", "refused", "", "", 40),
 	}
+	ev.Exchanges[3].Probe.Ciphersuites = "TLS_AES_256_GCM_SHA384"
 	ev.AssertIf("tls_pq.default_pq", "default offer", "a pq-hybrid or pq group", "X25519MLKEM768 (pq-hybrid)", true, "")
 	ev.AssertIf("tls_pq.classical_refused", "classical offer", "refused, after a completed pq or cnsa probe", "x25519 (classical)", false, "")
 	s := result.Step{ID: "pq", Type: "tls_pq", Started: at, Messages: []string{result.ProbeStatement}}
@@ -170,4 +172,41 @@ func card(t *testing.T, h, id string) string {
 		rest = rest[:j+1]
 	}
 	return rest
+}
+
+// Every report format shows the authentication class with the NIST IR 8547
+// note on classical algorithms, and the cipher suites a `cnsa` probe offered
+// (LS-DVT-PQC-GAP-001 G1, G4).
+//
+// Verifies: DVT-SRS-186, DVT-SRS-188
+func TestReportsShowAuthentication(t *testing.T) {
+	a, _, err := Render(pqRun(), &redact.Set{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	note := "classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"
+	for name, doc := range map[string]string{"HTML": string(a.HTML), "JUnit": string(a.JUnit)} {
+		for _, want := range []string{
+			"P-256 key (SDP §4.2 rule 1: only P-384 and P-521 curves)); " + note,
+			"authentication: " + note,
+			"SecP384r1MLKEM1024:MLKEM1024",
+			"TLS_AES_256_GCM_SHA384",
+		} {
+			if !strings.Contains(doc, want) && !strings.Contains(doc, esc(want)) {
+				t.Errorf("%s lacks %q", name, want)
+			}
+		}
+	}
+	if !strings.Contains(string(a.HTML), esc("SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384")) {
+		t.Error("HTML probe table lacks the cnsa cipher-suite offer")
+	}
+	if !strings.Contains(string(a.JUnit), "offered_ciphersuites") {
+		t.Error("JUnit lacks offered_ciphersuites")
+	}
+	if got := AuthText(""); got != "not determined" {
+		t.Errorf("empty class: %q", got)
+	}
+	if got := AuthText(result.AuthPQ); got != "post-quantum (ML-DSA)" {
+		t.Errorf("post-quantum class: %q", got)
+	}
 }

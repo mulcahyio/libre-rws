@@ -1,0 +1,394 @@
+=== RUN   TestNoLibreDCMDICOMLibraries
+--- PASS: TestNoLibreDCMDICOMLibraries (0.00s)
+=== RUN   TestNoTLSVerificationBypass
+--- PASS: TestNoTLSVerificationBypass (0.01s)
+=== RUN   TestFakePeerOnlyImportedByTests
+--- PASS: TestFakePeerOnlyImportedByTests (0.00s)
+=== RUN   TestComposePublishesOnLocalhostByDefault
+--- PASS: TestComposePublishesOnLocalhostByDefault (0.00s)
+=== RUN   TestImageIsPinnedNonRootAndOffline
+--- PASS: TestImageIsPinnedNonRootAndOffline (0.00s)
+=== RUN   TestRunCommandExitStatusAndOutputs
+passed   v                        validate  1 files: 0 errors, 0 warnings, 0 engine errors; verdict pass
+verdict: pass (good)
+failed   v                        validate  2 files: 1 errors, 0 warnings, 0 engine errors; verdict fail
+verdict: fail (bad)
+plan rejected: plan: yaml: unmarshal errors:
+  line 3: field filez not found in type plan.Step
+not run  e                        echo      not run: target "nowhere" is not registered
+run error: target "nowhere" is not registered
+verdict: fail (n)
+--- PASS: TestRunCommandExitStatusAndOutputs (0.02s)
+=== RUN   TestValidateCommandDirectories
+pass               /tmp/TestValidateCommandDirectories2285794566/001/fx/good.dcm
+verdict: pass (1 files, 0 errors, 0 warnings, 0 engine errors)
+fail               /tmp/TestValidateCommandDirectories2285794566/001/fx/bad.dcm
+    error   dciodvfy        Modality(0008,0060) Missing attribute for Type 1
+pass               /tmp/TestValidateCommandDirectories2285794566/001/fx/good.dcm
+verdict: fail (2 files, 1 errors, 0 warnings, 0 engine errors)
+--- PASS: TestValidateCommandDirectories (0.01s)
+=== RUN   TestRunWithTargetFileKeepsSecretsOutOfArtefacts
+target: web (dicomweb https://pacs.lab.example/dicom-web, auth bearer, class lab)
+failed   v                        validate  1 files: 1 errors, 0 warnings, 0 engine errors; verdict fail; engine error: 2 secret value(s) found in the output and replaced by [REDACTED]; the run fails (DVT-SRS-152)
+failed   q                        qido      engine error: engine error: worker qido: unparseable output: EOF
+identity: key exchange not determined (engine: openssl tool version not recognised: "") (information only; Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps.)
+tls settings: TLS 1.2 or later; legacy cipher suites: refuse; old-version probes: allowed; client certificate: no; trust: image trust store; revocation: check (lookups off, 0 CRL file(s))
+failed TLS handshakes: 0
+revocation: engine error (policy check, OCSP response stapled: no): engine error: worker revocation-probe: unparseable output: EOF
+verdict: fail (web)
+target: web (h:104, called AE A, calling AE LIBREDVT, class lab)
+not run  v                        validate  not run: plan rejected for this target: step 2 (q): a qido step needs a dicomweb target; web is dimse
+not run  q                        qido      not run: plan rejected for this target: step 2 (q): a qido step needs a dicomweb target; web is dimse
+run error: plan rejected for this target: step 2 (q): a qido step needs a dicomweb target; web is dimse
+verdict: fail (web)
+targets rejected: target file: yaml: unmarshal errors:
+  line 2: field token not found in type store.Auth
+--- PASS: TestRunWithTargetFileKeepsSecretsOutOfArtefacts (0.01s)
+=== RUN   TestCLIAndWebGiveTheSameResult
+target: web (dicomweb https://pacs.lab.example/dicom-web, auth bearer, class lab)
+passed   good                     validate  1 files: 0 errors, 0 warnings, 0 engine errors; verdict pass
+failed   bad                      validate  1 files: 1 errors, 0 warnings, 0 engine errors; verdict fail
+failed   q                        qido      engine error: engine error: worker qido: unparseable output: EOF
+identity: key exchange not determined (engine: openssl tool version not recognised: "") (information only; Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps.)
+tls settings: TLS 1.2 or later; legacy cipher suites: refuse; old-version probes: allowed; client certificate: no; trust: image trust store; revocation: check (lookups off, 0 CRL file(s))
+failed TLS handshakes: 0
+revocation: engine error (policy check, OCSP response stapled: no): engine error: worker revocation-probe: unparseable output: EOF
+verdict: fail (parity)
+2026/12/15 02:33:23 INFO login ip=127.0.0.1
+2026/12/15 02:33:23 INFO target saved name=web protocol=dicomweb class=lab tls=true
+2026/12/15 02:33:23 INFO run finished id=20261215-023323-cb95cca1 plan=parity verdict=fail
+    parity_test.go:199: parity: 3 steps, 0 assertions, verdict fail, identical from CLI and web UI
+target: web (dicomweb https://pacs.lab.example/dicom-web, auth bearer, class lab)
+passed   good                     validate  1 files: 0 errors, 0 warnings, 0 engine errors; verdict pass
+failed   bad                      validate  1 files: 1 errors, 0 warnings, 0 engine errors; verdict fail
+failed   q                        qido      engine error: engine error: worker qido: unparseable output: EOF
+identity: key exchange not determined (engine: openssl tool version not recognised: "") (information only; Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps.)
+tls settings: TLS 1.2 or later; legacy cipher suites: refuse; old-version probes: allowed; client certificate: no; trust: image trust store; revocation: check (lookups off, 0 CRL file(s))
+failed TLS handshakes: 0
+revocation: engine error (policy check, OCSP response stapled: no): engine error: worker revocation-probe: unparseable output: EOF
+verdict: fail (parity)
+2026/12/15 02:33:23 INFO login ip=127.0.0.1
+2026/12/15 02:33:23 INFO target saved name=web protocol=dicomweb class=production tls=true
+2026/12/15 02:33:23 INFO run finished id=20261215-023323-6c8109f5 plan=parity verdict=fail
+--- PASS: TestCLIAndWebGiveTheSameResult (0.03s)
+PASS
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/cmd/libredvt	0.079s
+=== RUN   TestAssociateOutputSchemaFailsClosed
+--- PASS: TestAssociateOutputSchemaFailsClosed (4.04s)
+=== RUN   TestAssociateTLSArgumentsArePathsOnly
+--- PASS: TestAssociateTLSArgumentsArePathsOnly (0.00s)
+=== RUN   TestTLSProbeOutputSchemaAndNoCredentials
+--- PASS: TestTLSProbeOutputSchemaAndNoCredentials (4.02s)
+=== RUN   TestQidoOutputSchemaFailsClosed
+--- PASS: TestQidoOutputSchemaFailsClosed (0.04s)
+=== RUN   TestWadoOutputSchemaFailsClosed
+--- PASS: TestWadoOutputSchemaFailsClosed (0.02s)
+=== RUN   TestStowOutputSchemaFailsClosed
+--- PASS: TestStowOutputSchemaFailsClosed (0.02s)
+=== RUN   TestDICOMwebWorkerFailuresAreEngineErrors
+--- PASS: TestDICOMwebWorkerFailuresAreEngineErrors (4.01s)
+=== RUN   TestTLSProbeWebSchema
+--- PASS: TestTLSProbeWebSchema (0.01s)
+=== RUN   TestParseDciodvfyRealOutput
+--- PASS: TestParseDciodvfyRealOutput (0.00s)
+=== RUN   TestParseDcentvfyRealOutput
+--- PASS: TestParseDcentvfyRealOutput (0.00s)
+=== RUN   TestDicom3toolsUntrustworthyOutputIsEngineError
+--- PASS: TestDicom3toolsUntrustworthyOutputIsEngineError (0.00s)
+=== RUN   TestValidateNonDICOMNotPassedToIODValidators
+--- PASS: TestValidateNonDICOMNotPassedToIODValidators (0.00s)
+=== RUN   TestValidateEngineFailuresNeverPass
+=== RUN   TestValidateEngineFailuresNeverPass/dciodvfy_missing
+=== RUN   TestValidateEngineFailuresNeverPass/dciodvfy_crashes
+=== RUN   TestValidateEngineFailuresNeverPass/dciodvfy_hangs
+=== RUN   TestValidateEngineFailuresNeverPass/dciodvfy_garbage
+=== RUN   TestValidateEngineFailuresNeverPass/worker_crashes
+=== RUN   TestValidateEngineFailuresNeverPass/worker_garbage
+=== RUN   TestValidateEngineFailuresNeverPass/worker_hangs
+=== RUN   TestValidateEngineFailuresNeverPass/worker_drops_results
+--- PASS: TestValidateEngineFailuresNeverPass (20.15s)
+    --- PASS: TestValidateEngineFailuresNeverPass/dciodvfy_missing (0.00s)
+    --- PASS: TestValidateEngineFailuresNeverPass/dciodvfy_crashes (0.13s)
+    --- PASS: TestValidateEngineFailuresNeverPass/dciodvfy_hangs (10.01s)
+    --- PASS: TestValidateEngineFailuresNeverPass/dciodvfy_garbage (0.00s)
+    --- PASS: TestValidateEngineFailuresNeverPass/worker_crashes (0.00s)
+    --- PASS: TestValidateEngineFailuresNeverPass/worker_garbage (0.00s)
+    --- PASS: TestValidateEngineFailuresNeverPass/worker_hangs (10.01s)
+    --- PASS: TestValidateEngineFailuresNeverPass/worker_drops_results (0.01s)
+=== RUN   TestVersionsReported
+--- PASS: TestVersionsReported (0.00s)
+=== RUN   TestPeerTimeoutPassedAndBounded
+--- PASS: TestPeerTimeoutPassedAndBounded (18.51s)
+=== RUN   TestImplementationIdentification
+--- PASS: TestImplementationIdentification (0.00s)
+=== RUN   TestParseSClientRecordedOutput
+--- PASS: TestParseSClientRecordedOutput (0.00s)
+=== RUN   TestParseSClientEngineErrors
+--- PASS: TestParseSClientEngineErrors (0.00s)
+=== RUN   TestGroupClassTable
+--- PASS: TestGroupClassTable (0.00s)
+=== RUN   TestCheckOpenSSL
+--- PASS: TestCheckOpenSSL (0.00s)
+=== RUN   TestCertAlgorithms
+--- PASS: TestCertAlgorithms (0.23s)
+=== RUN   TestCertAlgorithmsMLDSA
+--- PASS: TestCertAlgorithmsMLDSA (0.00s)
+=== RUN   TestAuthSummary
+--- PASS: TestAuthSummary (0.00s)
+=== RUN   TestSigTypeStatus
+--- PASS: TestSigTypeStatus (0.00s)
+=== RUN   TestPQProbeWorkerContract
+--- PASS: TestPQProbeWorkerContract (0.02s)
+=== RUN   TestDecodeProbeRecorded
+--- PASS: TestDecodeProbeRecorded (0.00s)
+=== RUN   TestDecodeProbeErrors
+--- PASS: TestDecodeProbeErrors (0.00s)
+=== RUN   TestCheckRevocationRecorded
+--- PASS: TestCheckRevocationRecorded (0.02s)
+=== RUN   TestCheckRevocationCases
+--- PASS: TestCheckRevocationCases (0.05s)
+=== RUN   TestRevocationLookups
+--- PASS: TestRevocationLookups (0.01s)
+=== RUN   TestWorkerNeverGetsSecretsOnArgvOrEnv
+=== RUN   TestWorkerNeverGetsSecretsOnArgvOrEnv/raw_argument
+=== RUN   TestWorkerNeverGetsSecretsOnArgvOrEnv/base64_argument
+=== RUN   TestWorkerNeverGetsSecretsOnArgvOrEnv/environment
+--- PASS: TestWorkerNeverGetsSecretsOnArgvOrEnv (0.00s)
+    --- PASS: TestWorkerNeverGetsSecretsOnArgvOrEnv/raw_argument (0.00s)
+    --- PASS: TestWorkerNeverGetsSecretsOnArgvOrEnv/base64_argument (0.00s)
+    --- PASS: TestWorkerNeverGetsSecretsOnArgvOrEnv/environment (0.00s)
+=== RUN   TestTLSLegacyCipherArgs
+--- PASS: TestTLSLegacyCipherArgs (0.00s)
+PASS
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/engine	51.195s
+=== RUN   TestPKIDefaultsToP384AndOffersKeyAlgorithms
+--- PASS: TestPKIDefaultsToP384AndOffersKeyAlgorithms (0.09s)
+=== RUN   TestWebConcurrencyMeasurement
+--- PASS: TestWebConcurrencyMeasurement (0.54s)
+PASS
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/fakepeer	0.629s
+=== RUN   TestBundledExamplePlans
+--- PASS: TestBundledExamplePlans (0.00s)
+=== RUN   TestParseGoodPlan
+--- PASS: TestParseGoodPlan (0.00s)
+=== RUN   TestParseRejectsMistakesBeforeRunning
+--- PASS: TestParseRejectsMistakesBeforeRunning (0.00s)
+=== RUN   TestResolveFilesEveryPatternMustMatch
+--- PASS: TestResolveFilesEveryPatternMustMatch (0.00s)
+=== RUN   TestValidAET
+--- PASS: TestValidAET (0.00s)
+=== RUN   TestParseV02StepTypes
+--- PASS: TestParseV02StepTypes (0.00s)
+=== RUN   TestV02PlanRulesRejectBeforeRunning
+--- PASS: TestV02PlanRulesRejectBeforeRunning (0.00s)
+=== RUN   TestCheckTargetMatchesStepTypeToProtocol
+--- PASS: TestCheckTargetMatchesStepTypeToProtocol (0.00s)
+=== RUN   TestBundledV01PlanParsesUnchanged
+--- PASS: TestBundledV01PlanParsesUnchanged (0.00s)
+PASS
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/plan	0.009s
+=== RUN   TestTokenAndEncodingsAreRedacted
+--- PASS: TestTokenAndEncodingsAreRedacted (0.00s)
+=== RUN   TestPEMKeyIsRedacted
+--- PASS: TestPEMKeyIsRedacted (0.00s)
+=== RUN   TestShortFormsAndNilSet
+--- PASS: TestShortFormsAndNilSet (0.00s)
+PASS
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/redact	0.004s
+=== RUN   TestReportsShowProbes
+--- PASS: TestReportsShowProbes (0.00s)
+=== RUN   TestNoQuantumSafeWording
+--- PASS: TestNoQuantumSafeWording (0.01s)
+=== RUN   TestReportsShowAuthentication
+--- PASS: TestReportsShowAuthentication (0.00s)
+=== RUN   TestReportPrintsAllEvidence
+--- PASS: TestReportPrintsAllEvidence (0.01s)
+=== RUN   TestRenderScansEveryArtefactBeforeWriting
+--- PASS: TestRenderScansEveryArtefactBeforeWriting (0.00s)
+=== RUN   TestJUnit
+--- PASS: TestJUnit (0.00s)
+=== RUN   TestHTMLReportSelfContained
+--- PASS: TestHTMLReportSelfContained (0.00s)
+=== RUN   TestStoredV01RunLoadsAndRendersUnchanged
+--- PASS: TestStoredV01RunLoadsAndRendersUnchanged (0.00s)
+=== RUN   TestReportsShowRealDIMSEAndTLSEvidence
+    report_v02_test.go:283: HTML fields checked: 80, JUnit fields checked: 38
+--- PASS: TestReportsShowRealDIMSEAndTLSEvidence (0.00s)
+=== RUN   TestReportsShowRealDICOMwebEvidence
+    report_v02_test.go:313: HTML fields checked: 1124, JUnit fields checked: 437
+--- PASS: TestReportsShowRealDICOMwebEvidence (0.01s)
+=== RUN   TestReportsShowFailuresTargetAndIdentity
+--- PASS: TestReportsShowFailuresTargetAndIdentity (0.00s)
+=== RUN   TestEndpointIdentity
+--- PASS: TestEndpointIdentity (0.00s)
+PASS
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/report	0.041s
+=== RUN   TestDecideStepVerdictRule
+--- PASS: TestDecideStepVerdictRule (0.00s)
+=== RUN   TestApplyEvidenceSetsStatusFromVerdictOnly
+--- PASS: TestApplyEvidenceSetsStatusFromVerdictOnly (0.00s)
+=== RUN   TestEvidenceCheckClosedValueSets
+--- PASS: TestEvidenceCheckClosedValueSets (0.00s)
+=== RUN   TestEvidenceFieldNamesMatchTheModel
+--- PASS: TestEvidenceFieldNamesMatchTheModel (0.00s)
+=== RUN   TestV01StepsKeepTheirJSON
+--- PASS: TestV01StepsKeepTheirJSON (0.00s)
+=== RUN   TestDecideVerdictRules
+--- PASS: TestDecideVerdictRules (0.00s)
+=== RUN   TestValidationFinish
+--- PASS: TestValidationFinish (0.00s)
+=== RUN   TestRunFinish
+--- PASS: TestRunFinish (0.00s)
+PASS
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/result	0.003s
+=== RUN   TestTLSPQLevels
+--- PASS: TestTLSPQLevels (0.05s)
+=== RUN   TestTLSPQCNSACipherAndGroup
+--- PASS: TestTLSPQCNSACipherAndGroup (0.01s)
+=== RUN   TestTLSPQOpenSSLEngineError
+--- PASS: TestTLSPQOpenSSLEngineError (0.01s)
+=== RUN   TestTLSPQCertificates
+--- PASS: TestTLSPQCertificates (0.08s)
+=== RUN   TestTLSPQMessages
+--- PASS: TestTLSPQMessages (0.00s)
+=== RUN   TestIdentityProbe
+--- PASS: TestIdentityProbe (0.00s)
+=== RUN   TestTLSPQUnrecognisedNeverPasses
+--- PASS: TestTLSPQUnrecognisedNeverPasses (0.00s)
+=== RUN   TestRevocationInRun
+--- PASS: TestRevocationInRun (0.02s)
+=== RUN   TestRevocationOnV02Steps
+--- PASS: TestRevocationOnV02Steps (0.00s)
+=== RUN   TestRevocationReported
+--- PASS: TestRevocationReported (0.00s)
+=== RUN   TestRevocationLinePartly
+--- PASS: TestRevocationLinePartly (0.00s)
+=== RUN   TestAssociatePositiveControls
+--- PASS: TestAssociatePositiveControls (0.00s)
+=== RUN   TestAssociateExpectedRejection
+--- PASS: TestAssociateExpectedRejection (0.00s)
+=== RUN   TestAssociateAbortCloseGarbageTimeoutAndRelease
+--- PASS: TestAssociateAbortCloseGarbageTimeoutAndRelease (0.00s)
+=== RUN   TestProbeVerdictTable
+--- PASS: TestProbeVerdictTable (0.00s)
+=== RUN   TestTLSRejectStep
+--- PASS: TestTLSRejectStep (0.04s)
+=== RUN   TestTLSMoveNeedsSCPCertificate
+--- PASS: TestTLSMoveNeedsSCPCertificate (0.01s)
+=== RUN   TestHappyPathPasses
+--- PASS: TestHappyPathPasses (0.00s)
+=== RUN   TestProductionGuard
+--- PASS: TestProductionGuard (0.00s)
+=== RUN   TestEchoAndRejectFailures
+--- PASS: TestEchoAndRejectFailures (0.00s)
+=== RUN   TestStoreMoveCompareFailures
+--- PASS: TestStoreMoveCompareFailures (0.00s)
+=== RUN   TestUnknownTargetMeansStepsNotRun
+--- PASS: TestUnknownTargetMeansStepsNotRun (0.00s)
+=== RUN   TestNativeReencodingIsNotedNotFailed
+--- PASS: TestNativeReencodingIsNotedNotFailed (0.00s)
+=== RUN   TestDICOMwebDataStepsLabOnly
+--- PASS: TestDICOMwebDataStepsLabOnly (0.01s)
+=== RUN   TestPlanMustFitTargetProtocol
+--- PASS: TestPlanMustFitTargetProtocol (0.00s)
+=== RUN   TestSecretFileProblemsFailBeforeConnecting
+--- PASS: TestSecretFileProblemsFailBeforeConnecting (0.01s)
+=== RUN   TestSecretInjectedIntoOutputIsRedactedAndFailsTheRun
+--- PASS: TestSecretInjectedIntoOutputIsRedactedAndFailsTheRun (0.01s)
+=== RUN   TestStepProtocolTableMatchesRunner
+--- PASS: TestStepProtocolTableMatchesRunner (0.00s)
+=== RUN   TestQidoPositiveControls
+--- PASS: TestQidoPositiveControls (0.03s)
+=== RUN   TestQidoNoMatchAndPaging
+--- PASS: TestQidoNoMatchAndPaging (0.02s)
+=== RUN   TestStowPositiveControls
+--- PASS: TestStowPositiveControls (0.04s)
+=== RUN   TestStowRefusesNonDICOMWithoutSending
+--- PASS: TestStowRefusesNonDICOMWithoutSending (0.00s)
+=== RUN   TestStowThenQidoWadoFromStore
+--- PASS: TestStowThenQidoWadoFromStore (0.03s)
+=== RUN   TestWadoMetadata
+--- PASS: TestWadoMetadata (0.01s)
+=== RUN   TestStowVerifyRetrieve
+--- PASS: TestStowVerifyRetrieve (0.01s)
+=== RUN   TestBearerOverClearTextRefusedBeforeEngine
+--- PASS: TestBearerOverClearTextRefusedBeforeEngine (0.00s)
+=== RUN   TestLegacyCipherSetting
+--- PASS: TestLegacyCipherSetting (0.02s)
+=== RUN   TestLegacyCipherArgs
+--- PASS: TestLegacyCipherArgs (0.00s)
+=== RUN   TestLegacyCipherIgnoresProbes
+--- PASS: TestLegacyCipherIgnoresProbes (0.00s)
+=== RUN   TestOldVersionProbesSetting
+--- PASS: TestOldVersionProbesSetting (0.00s)
+=== RUN   TestHandshakeFailuresByTargetAndAE
+--- PASS: TestHandshakeFailuresByTargetAndAE (0.00s)
+=== RUN   TestNoHandshakeFailures
+--- PASS: TestNoHandshakeFailures (0.00s)
+PASS
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	0.445s
+=== RUN   TestTargetsDefaultToProduction
+--- PASS: TestTargetsDefaultToProduction (0.00s)
+=== RUN   TestTargetValidation
+--- PASS: TestTargetValidation (0.00s)
+=== RUN   TestResultsNewestFirstAndDelete
+--- PASS: TestResultsNewestFirstAndDelete (0.00s)
+=== RUN   TestSafeName
+--- PASS: TestSafeName (0.00s)
+=== RUN   TestSaveUploadZip
+--- PASS: TestSaveUploadZip (0.00s)
+=== RUN   TestV01TargetRecordLoadsAsDIMSE
+--- PASS: TestV01TargetRecordLoadsAsDIMSE (0.00s)
+=== RUN   TestDICOMwebBaseURLRules
+--- PASS: TestDICOMwebBaseURLRules (0.00s)
+=== RUN   TestBearerOverHTTPOnlyToLoopback
+--- PASS: TestBearerOverHTTPOnlyToLoopback (0.00s)
+=== RUN   TestTargetSchemaIsStrict
+--- PASS: TestTargetSchemaIsStrict (0.00s)
+=== RUN   TestTargetFileYAMLSameSchema
+--- PASS: TestTargetFileYAMLSameSchema (0.00s)
+=== RUN   TestLoadSecretsChecksEveryReferencedFile
+--- PASS: TestLoadSecretsChecksEveryReferencedFile (0.00s)
+=== RUN   TestLoadSecretsChecksCAAndClientKeyPair
+--- PASS: TestLoadSecretsChecksCAAndClientKeyPair (0.01s)
+=== RUN   TestTLSSettingsDefaults
+--- PASS: TestTLSSettingsDefaults (0.00s)
+=== RUN   TestRevocationSettings
+--- PASS: TestRevocationSettings (0.00s)
+PASS
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/store	0.017s
+=== RUN   TestRefusesToStartWithoutPassword
+--- PASS: TestRefusesToStartWithoutPassword (0.00s)
+=== RUN   TestEverythingButLoginAndHealthNeedsSession
+--- PASS: TestEverythingButLoginAndHealthNeedsSession (0.00s)
+=== RUN   TestSessionExpiresAfterIdle
+2026/12/15 02:33:23 INFO login ip=127.0.0.1
+--- PASS: TestSessionExpiresAfterIdle (0.00s)
+=== RUN   TestCSRFAndLoginRateLimit
+2026/12/15 02:33:23 INFO login ip=127.0.0.1
+2026/12/15 02:33:23 INFO target saved name=lab protocol=dimse class=lab tls=false
+2026/12/15 02:33:23 WARN login failed ip=127.0.0.1
+2026/12/15 02:33:23 WARN login failed ip=127.0.0.1
+2026/12/15 02:33:23 WARN login failed ip=127.0.0.1
+2026/12/15 02:33:23 WARN login failed ip=127.0.0.1
+2026/12/15 02:33:23 WARN login failed ip=127.0.0.1
+2026/12/15 02:33:23 WARN login rate limited ip=127.0.0.1
+--- PASS: TestCSRFAndLoginRateLimit (0.00s)
+=== RUN   TestUploadValidateAndDelete
+2026/12/15 02:33:23 INFO login ip=127.0.0.1
+2026/12/15 02:33:23 INFO validation finished id=20261215-023323-f2967fd4 files=1 verdict=pass
+2026/12/15 02:33:23 INFO deleted id=20261215-023323-f2967fd4
+--- PASS: TestUploadValidateAndDelete (0.00s)
+=== RUN   TestTargetFormsUseTheTargetFileSchema
+--- PASS: TestTargetFormsUseTheTargetFileSchema (0.00s)
+=== RUN   TestTargetsPageKeepsSecretsByReference
+2026/12/15 02:33:23 INFO login ip=127.0.0.1
+2026/12/15 02:33:23 INFO target saved name=vendor-web-lab protocol=dicomweb class=lab tls=true
+2026/12/15 02:33:23 INFO target saved name=pacs-tls protocol=dimse class=production tls=true
+2026/12/15 02:33:23 INFO target saved name=missing protocol=dicomweb class=lab tls=true
+--- PASS: TestTargetsPageKeepsSecretsByReference (0.01s)
+=== RUN   TestPlansPageListsBundledExamplePlans
+2026/12/15 02:33:23 INFO login ip=127.0.0.1
+--- PASS: TestPlansPageListsBundledExamplePlans (0.00s)
+PASS
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/web	0.031s

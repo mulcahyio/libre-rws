@@ -7,6 +7,8 @@ import (
 	"crypto/elliptic"
 	"crypto/rsa"
 	"crypto/x509"
+	"crypto/x509/pkix"
+	"encoding/asn1"
 	"encoding/pem"
 	"errors"
 	"fmt"
@@ -49,8 +51,25 @@ var OfferGroups = map[string]string{
 	OfferDefault:   "*X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072",
 	OfferClassical: "x25519:secp256r1:secp384r1:secp521r1",
 	OfferPQ:        "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024",
-	OfferCNSA:      "SecP384r1MLKEM1024",
+	OfferCNSA:      "SecP384r1MLKEM1024:MLKEM1024",
 }
+
+// OfferCiphersuites is the -ciphersuites argument of an offer that limits
+// the TLS 1.3 cipher suites; offers not listed use OpenSSL's default. The
+// `cnsa` offer allows only AES-256 (CNSA 2.0), so a server that prefers
+// AES-128 cannot complete a `cnsa` probe on it (DVT-SRS-186).
+var OfferCiphersuites = map[string]string{
+	OfferCNSA: CNSACipher,
+}
+
+// CNSA 2.0 parameters a `cnsa` probe must negotiate (DVT-SRS-186): the
+// hybrid SecP384r1MLKEM1024 or ML-KEM-1024 alone, with AES-256.
+const CNSACipher = "TLS_AES_256_GCM_SHA384"
+
+var cnsaGroups = map[string]bool{"SecP384r1MLKEM1024": true, "MLKEM1024": true}
+
+// CNSAGroup reports whether a negotiated group meets CNSA 2.0.
+func CNSAGroup(name string) bool { return cnsaGroups[name] }
 
 // Group classes (SRS §12).
 const (
@@ -92,6 +111,7 @@ func GroupClass(name string) (string, bool) {
 type PQProbeResult struct {
 	Offer          string    `json:"offer"`
 	Groups         string    `json:"groups"`
+	Ciphersuites   string    `json:"ciphersuites"`
 	Endpoint       string    `json:"endpoint"`
 	Started        time.Time `json:"started"`
 	DurationMS     int64     `json:"duration_ms"`
@@ -131,6 +151,10 @@ func (c Config) PQProbe(ctx context.Context, t PQTarget, offer string) (PQProbeR
 	args := []string{"pq-probe", "--host", t.Host, "--port", strconv.Itoa(t.Port),
 		"--timeout", strconv.FormatFloat(t.timeout().Seconds(), 'f', -1, 64),
 		"--offer", offer, "--groups", groups}
+	ciphers := OfferCiphersuites[offer]
+	if ciphers != "" {
+		args = append(args, "--ciphersuites", ciphers)
+	}
 	tl := t.TLS
 	if tl == nil {
 		tl = &TLS{}
@@ -145,8 +169,8 @@ func (c Config) PQProbe(ctx context.Context, t PQTarget, offer string) (PQProbeR
 	}
 	endpoint := t.Host + ":" + strconv.Itoa(t.Port)
 	switch {
-	case r.Offer != offer || r.Groups != groups:
-		return r, raw, fmt.Errorf("worker pq-probe: result for offer %q/%q, expected %q/%q", r.Offer, r.Groups, offer, groups)
+	case r.Offer != offer || r.Groups != groups || r.Ciphersuites != ciphers:
+		return r, raw, fmt.Errorf("worker pq-probe: result for offer %q/%q/%q, expected %q/%q/%q", r.Offer, r.Groups, r.Ciphersuites, offer, groups, ciphers)
 	case r.Endpoint != endpoint:
 		return r, raw, fmt.Errorf("worker pq-probe: result for %q, expected %q", r.Endpoint, endpoint)
 	case r.ClientCertSent != (tl.ClientCert != ""):
@@ -466,7 +490,19 @@ type CertAlgorithm struct {
 	Status    string
 	Reasons   []string
 	CNSA      bool // P-384 or RSA-3072+ key and SHA-384+ signature
+	// AuthClass is AuthPQ when key and signature are both ML-DSA,
+	// AuthClassical when either is RSA, ECDSA or EdDSA, and empty when
+	// unrecognised (DVT-SRS-188). Information only.
+	AuthClass string
 }
+
+// Authentication classes (DVT-SRS-188). Every RSA and elliptic-curve
+// algorithm is quantum-vulnerable at any size: NIST IR 8547 (final, 2026)
+// deprecates them after 2030 and disallows them after 2035.
+const (
+	AuthPQ        = result.AuthPQ
+	AuthClassical = result.AuthClassical
+)
 
 // CertAlgorithms evaluates every certificate the target presented.
 func CertAlgorithms(chain []*x509.Certificate) []CertAlgorithm {
@@ -497,6 +533,11 @@ func CertAlgorithms(chain []*x509.Certificate) []CertAlgorithm {
 			a.Key = "Ed25519"
 			a.flag("Ed25519 key (EdDSA, SDP §4.2 rule 1)")
 		default:
+			if name, ok := mldsaKey(c); ok {
+				a.Key = name
+				keyCNSA = name == "ML-DSA-87"
+				break
+			}
 			a.Key = c.PublicKeyAlgorithm.String()
 			a.unrecognised("key algorithm " + a.Key + " not recognised by LibreDVT")
 		}
@@ -511,9 +552,20 @@ func CertAlgorithms(chain []*x509.Certificate) []CertAlgorithm {
 		case x509.SHA1WithRSA, x509.ECDSAWithSHA1, x509.DSAWithSHA1, x509.MD5WithRSA, x509.MD2WithRSA:
 			a.flag(a.Signature + " signature (SHA-1/MD5)")
 		default:
+			if name, ok := mldsaSignature(c); ok {
+				a.Signature = name
+				sigCNSA = name == "ML-DSA-87"
+				break
+			}
 			a.unrecognised("signature algorithm " + a.Signature + " not recognised by LibreDVT")
 		}
 		a.CNSA = keyCNSA && sigCNSA && a.Status == AlgOK
+		if a.Status != AlgUnrecognised {
+			a.AuthClass = AuthClassical
+			if strings.HasPrefix(a.Key, "ML-DSA-") && strings.HasPrefix(a.Signature, "ML-DSA-") {
+				a.AuthClass = AuthPQ
+			}
+		}
 		out = append(out, a)
 	}
 	return out
@@ -559,6 +611,90 @@ var sigTypes = map[string]struct {
 	"ed448":                  {AlgFlagged, false},
 	"rsa_pkcs1_sha1":         {AlgFlagged, false},
 	"ecdsa_sha1":             {AlgFlagged, false},
+}
+
+// ML-DSA certificates (FIPS 204, RFC 9881). Go's crypto/x509 does not know
+// them and reports an unknown key and signature algorithm, so LibreDVT
+// reads the algorithm identifier itself, by exact OID with absent
+// parameters as RFC 9881 requires; anything else stays unrecognised
+// (DVT-SRS-187).
+var mldsaOIDs = map[string]string{
+	"2.16.840.1.101.3.4.3.17": "ML-DSA-44",
+	"2.16.840.1.101.3.4.3.18": "ML-DSA-65",
+	"2.16.840.1.101.3.4.3.19": "ML-DSA-87",
+}
+
+func mldsaName(alg pkix.AlgorithmIdentifier) (string, bool) {
+	if p := alg.Parameters; len(p.FullBytes) != 0 || len(p.Bytes) != 0 || p.Tag != 0 || p.Class != 0 {
+		return "", false // RFC 9881 §2: parameters absent
+	}
+	n, ok := mldsaOIDs[alg.Algorithm.String()]
+	return n, ok
+}
+
+// mldsaKey names the certificate's key when it is ML-DSA.
+func mldsaKey(c *x509.Certificate) (string, bool) {
+	if c.PublicKeyAlgorithm != x509.UnknownPublicKeyAlgorithm {
+		return "", false
+	}
+	var spki struct {
+		Algorithm pkix.AlgorithmIdentifier
+		PublicKey asn1.BitString
+	}
+	if rest, err := asn1.Unmarshal(c.RawSubjectPublicKeyInfo, &spki); err != nil || len(rest) != 0 {
+		return "", false
+	}
+	return mldsaName(spki.Algorithm)
+}
+
+// mldsaSignature names the certificate's signature algorithm when it is
+// ML-DSA (the outer signatureAlgorithm of the certificate).
+func mldsaSignature(c *x509.Certificate) (string, bool) {
+	if c.SignatureAlgorithm != x509.UnknownSignatureAlgorithm {
+		return "", false
+	}
+	var cert struct {
+		TBS       asn1.RawValue
+		Algorithm pkix.AlgorithmIdentifier
+		Signature asn1.BitString
+	}
+	if rest, err := asn1.Unmarshal(c.Raw, &cert); err != nil || len(rest) != 0 {
+		return "", false
+	}
+	return mldsaName(cert.Algorithm)
+}
+
+// SigTypeClass is the authentication class of a known handshake signature
+// type (DVT-SRS-188); empty for an unknown name.
+func SigTypeClass(name string) string {
+	if _, ok := sigTypes[name]; !ok {
+		return ""
+	}
+	if strings.HasPrefix(name, "mldsa") {
+		return AuthPQ
+	}
+	return AuthClassical
+}
+
+// AuthSummary is the authentication class of one probe: post-quantum only
+// when the handshake signature and every certificate are; classical when
+// any of them is; otherwise not determined (DVT-SRS-188).
+func AuthSummary(sigClass string, certClasses []string) string {
+	all := append([]string{sigClass}, certClasses...)
+	for _, c := range all {
+		if c == AuthClassical {
+			return AuthClassical
+		}
+	}
+	if len(certClasses) == 0 {
+		return ""
+	}
+	for _, c := range all {
+		if c != AuthPQ {
+			return ""
+		}
+	}
+	return AuthPQ
 }
 
 // SigTypeStatus returns the status of a handshake signature type and

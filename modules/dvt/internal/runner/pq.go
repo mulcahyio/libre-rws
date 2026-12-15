@@ -85,7 +85,7 @@ func (rn *Runner) runProbe(ctx context.Context, pt engine.PQTarget, offer string
 
 // probeInfo is the evidence record of a probe.
 func probeInfo(r engine.PQProbeResult, o engine.PQObservation) *result.ProbeInfo {
-	i := &result.ProbeInfo{Offer: r.Offer, Groups: r.Groups, Outcome: o.Outcome, Detail: o.Detail, Alert: o.Alert,
+	i := &result.ProbeInfo{Offer: r.Offer, Groups: r.Groups, Ciphersuites: r.Ciphersuites, Outcome: o.Outcome, Detail: o.Detail, Alert: o.Alert,
 		ClientCertSent: r.ClientCertSent}
 	if o.Outcome != engine.ProbeCompleted {
 		return i
@@ -94,12 +94,16 @@ func probeInfo(r engine.PQProbeResult, o engine.PQObservation) *result.ProbeInfo
 	if o.PeerSigType != "" {
 		i.SignatureType = o.PeerSigType
 		i.SignatureTypeStatus, _ = engine.SigTypeStatus(o.PeerSigType, o.Version)
+		i.SignatureTypeClass = engine.SigTypeClass(o.PeerSigType)
 	}
+	var classes []string
 	for k, a := range engine.CertAlgorithms(o.Chain) {
 		sum := sha256.Sum256(o.Chain[k].Raw)
 		i.Certificates = append(i.Certificates, result.CertAlgInfo{Subject: a.Subject, Key: a.Key, Signature: a.Signature,
-			Status: a.Status, Reasons: a.Reasons, CNSA: a.CNSA, SHA256: hex.EncodeToString(sum[:])})
+			Status: a.Status, Reasons: a.Reasons, CNSA: a.CNSA, AuthClass: a.AuthClass, SHA256: hex.EncodeToString(sum[:])})
+		classes = append(classes, a.AuthClass)
 	}
+	i.Authentication = engine.AuthSummary(i.SignatureTypeClass, classes)
 	return i
 }
 
@@ -109,11 +113,19 @@ func probeText(p *result.ProbeInfo, started time.Time) string {
 	at := started.UTC().Format(time.RFC3339)
 	switch p.Outcome {
 	case engine.ProbeCompleted:
-		return fmt.Sprintf("probe %s (offered %s) at %s: %s, group %s (%s)", p.Offer, p.Groups, at, p.Version, p.Group, p.GroupClass)
+		return fmt.Sprintf("probe %s (offered %s) at %s: %s, group %s (%s), cipher %s", p.Offer, offered(p), at, p.Version, p.Group, p.GroupClass, p.Cipher)
 	case engine.ProbeRefused:
-		return fmt.Sprintf("probe %s (offered %s) at %s: refused by the target (TLS alert %d)", p.Offer, p.Groups, at, p.Alert)
+		return fmt.Sprintf("probe %s (offered %s) at %s: refused by the target (TLS alert %d)", p.Offer, offered(p), at, p.Alert)
 	}
-	return fmt.Sprintf("probe %s (offered %s) at %s: no result: %s", p.Offer, p.Groups, at, p.Detail)
+	return fmt.Sprintf("probe %s (offered %s) at %s: no result: %s", p.Offer, offered(p), at, p.Detail)
+}
+
+// offered is a probe's offer: groups, and TLS 1.3 suites when limited.
+func offered(p *result.ProbeInfo) string {
+	if p.Ciphersuites == "" {
+		return p.Groups
+	}
+	return p.Groups + " with " + p.Ciphersuites
 }
 
 // tlsPQ runs a tls_pq step (DVT-SRS-168): one probe per offer, then the
@@ -187,8 +199,15 @@ func assertLevel(ev *result.Evidence, level string, probes map[string]*probe) {
 		}
 	case plan.LevelCNSA:
 		c := probes[engine.OfferCNSA]
-		ok := completed(c) && c.obs.Group == "SecP384r1MLKEM1024"
-		ev.AssertIf("tls_pq.cnsa_group", "cnsa offer", "SecP384r1MLKEM1024", groupText(c), ok, "")
+		ok := completed(c) && engine.CNSAGroup(c.obs.Group)
+		ev.AssertIf("tls_pq.cnsa_group", "cnsa offer", "SecP384r1MLKEM1024 or MLKEM1024", groupText(c), ok, "")
+		// The offer allows only AES-256, but the cipher is checked as well:
+		// a CNSA claim must never rest on the offer alone (DVT-SRS-186).
+		cipher := "no probe"
+		if completed(c) {
+			cipher = c.obs.Cipher
+		}
+		ev.AssertIf("tls_pq.cnsa_cipher", "cnsa offer", engine.CNSACipher, cipher, completed(c) && c.obs.Cipher == engine.CNSACipher, "")
 	default: // unreachable: plan.Parse checks the level; fail safe anyway
 		ev.Problemf(result.ProblemEngine, "engine error: unknown tls_pq level %q", level)
 		return

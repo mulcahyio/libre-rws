@@ -417,6 +417,18 @@ ephemeral key) is recorded as key exchange `RSA`, class `classical`.
 - "Classical refused" is credited only when a `pq` or `cnsa` probe to the
   same target completed in the same step (DVT-SRS-168), so a target that
   refuses every handshake cannot pass `pq-required`.
+- *Added in issue #73:* the `cnsa` probe limits the TLS 1.3 suites to
+  TLS_AES_256_GCM_SHA384 (`s_client -ciphersuites`; the worker echoes the
+  suites and Go checks the echo), and the `cnsa` level asserts group and
+  cipher separately: a Go server picks AES-128 when it is offered, so the
+  group alone proved nothing about AES-256 (DVT-SRS-186).
+- *Added in issue #73:* Go's `crypto/x509` (Go 1.26) parses ML-DSA
+  certificates with an unknown key and signature algorithm. LibreDVT reads
+  the two algorithm identifiers itself with `encoding/asn1` (standard
+  library, no new dependency) and names ML-DSA-44/65/87 only by exact OID
+  with absent parameters (RFC 9881); everything else stays unrecognised
+  (DVT-SRS-187). Each certificate, signature type and probe also gets an
+  information-only authentication class (DVT-SRS-188).
 - Certificate algorithms come from the chain the target presents
   (`openssl s_client -showcerts`), so they are the same certificates the
   data connections verify (DVT-SRS-167). *Changed in card L4c:* the PEM

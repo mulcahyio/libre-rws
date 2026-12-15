@@ -37,3 +37,9 @@ protocol version; the negotiated version is on the `Protocol:` line):
 | `classical-x25519-tls12-cbc` | RSA-2048 certificate, `-tls1_2 -cipher ECDHE-RSA-AES128-SHA` | default: `New, TLSv1.0` although the protocol is TLS 1.2 |
 
 Recorded with `docs/dhf/libredvt/evidence/v0.3-pq/scripts/record-sclient-rsa.sh`.
+
+The `cnsa` cases were recorded with the 0.3-design `cnsa` offer
+(SecP384r1MLKEM1024 only, default TLS 1.3 suites). Issue #73 changed the
+offer to `SecP384r1MLKEM1024:MLKEM1024` with TLS_AES_256_GCM_SHA384 only;
+the server's answer in these fixtures (SecP384r1MLKEM1024, AES-256) is the
+same under the new offer, and unit tests set the offer fields themselves.

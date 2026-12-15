@@ -153,14 +153,40 @@ func KeyExchangeLine(ip *result.IdentityProbe) string {
 		return "not determined (" + ip.NotDetermined + ")"
 	}
 	p := ip.Probe
-	return fmt.Sprintf("%s, group %s (%s), by a probe with the default offer at %s", p.Version, p.Group, p.GroupClass, ip.Started.UTC().Format(time.RFC3339))
+	return fmt.Sprintf("%s, group %s (%s), by a probe with the default offer at %s; authentication: %s", p.Version, p.Group, p.GroupClass,
+		ip.Started.UTC().Format(time.RFC3339), AuthText(p.Authentication))
 }
 
-// CertAlgLine is one presented certificate's algorithms (DVT-SRS-167).
+// AuthText is an authentication class for a report (DVT-SRS-188):
+// classical algorithms always carry the NIST IR 8547 note.
+func AuthText(class string) string {
+	switch class {
+	case result.AuthClassical:
+		return "classical (" + result.AuthNote + ")"
+	case result.AuthPQ:
+		return "post-quantum (ML-DSA)"
+	}
+	return "not determined"
+}
+
+// OfferedText is what a probe offered: groups, and TLS 1.3 suites when
+// the offer limits them (DVT-SRS-186).
+func OfferedText(p *result.ProbeInfo) string {
+	if p.Ciphersuites == "" {
+		return p.Groups
+	}
+	return p.Groups + " with " + p.Ciphersuites
+}
+
+// CertAlgLine is one presented certificate's algorithms (DVT-SRS-167,
+// -188).
 func CertAlgLine(c result.CertAlgInfo) string {
 	s := fmt.Sprintf("%s: key %s, signature %s, %s", c.Subject, c.Key, c.Signature, c.Status)
 	if len(c.Reasons) > 0 {
 		s += " (" + strings.Join(c.Reasons, "; ") + ")"
+	}
+	if c.AuthClass != "" {
+		s += "; " + AuthText(c.AuthClass)
 	}
 	return s
 }
@@ -364,15 +390,19 @@ func junitEvidence(s result.Step) []junitProperty {
 // -169).
 func probeProps(p string, pr *result.ProbeInfo) []junitProperty {
 	ps := []junitProperty{{p + ".offer", pr.Offer}, {p + ".offered_groups", pr.Groups}, {p + ".outcome", pr.Outcome}}
+	if pr.Ciphersuites != "" {
+		ps = append(ps, junitProperty{p + ".offered_ciphersuites", pr.Ciphersuites})
+	}
 	if pr.Group != "" {
 		ps = append(ps, junitProperty{p + ".version", pr.Version}, junitProperty{p + ".group", pr.Group},
-			junitProperty{p + ".group_class", pr.GroupClass}, junitProperty{p + ".group_source", pr.GroupSource})
+			junitProperty{p + ".group_class", pr.GroupClass}, junitProperty{p + ".group_source", pr.GroupSource},
+			junitProperty{p + ".cipher", pr.Cipher}, junitProperty{p + ".authentication", AuthText(pr.Authentication)})
 	}
 	if pr.Alert != 0 {
 		ps = append(ps, junitProperty{p + ".alert", fmt.Sprint(pr.Alert)})
 	}
 	if pr.SignatureType != "" {
-		ps = append(ps, junitProperty{p + ".signature_type", pr.SignatureType + " (" + pr.SignatureTypeStatus + ")"})
+		ps = append(ps, junitProperty{p + ".signature_type", pr.SignatureType + " (" + pr.SignatureTypeStatus + ")" + classSuffix(pr.SignatureTypeClass)})
 	}
 	for i, c := range pr.Certificates {
 		ps = append(ps, junitProperty{fmt.Sprintf("%s.certificate.%d", p, i), CertAlgLine(c)})
@@ -489,4 +519,12 @@ func junitRevocation(rv *result.Revocation) []junitProperty {
 		ps = append(ps, junitProperty{fmt.Sprintf("revocation.lookup.%d", i+1), RevocationFetchLine(f)})
 	}
 	return ps
+}
+
+// classSuffix is "; <authentication class>" for a known class.
+func classSuffix(class string) string {
+	if class == "" {
+		return ""
+	}
+	return "; " + AuthText(class)
 }
