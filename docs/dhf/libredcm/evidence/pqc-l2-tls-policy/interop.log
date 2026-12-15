@@ -1,0 +1,87 @@
+# 2026-12-15 17:42 EST
+# libredcm libre/dcm:l2 sha256:09616187e5a195e1bd228aabd73de5e8bd2aa5001ee9ca5aa18ab8a2a39f5eae
+# dcmtk    rws-e2e-dcmtk sha256:a43f0e598a80880690838e1c6537342e7301aca6f181766cfa2d94a76bbe6487 (openssl-cli-absent $dcmtk: echoscu v3.6.7 2022-04-22 $)
+# openssl  libre/dvt:0.3.0-dev-pqaudit sha256:86780a3db7f649c756b39768c287b818c6fe01ea522e22e3fc86456f647b1de5 (OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026))
+
+== LibreDCM tls_policy=compatible: health healthy; tls_policy=compatible tls_policy_by_ae=[]
+  echoscu default offer (aet ECHOSCU): exit 0 :: Received Echo Response (Success)
+      libredcm: msg="DICOM TLS connection" tls_group=secp256r1 tls_version=TLSv1.3 tls_cipher=TLS_AES_128_GCM_SHA256
+  s_client X25519MLKEM768: Negotiated TLS1.3 group: X25519MLKEM768|New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256|Protocol: TLSv1.3|Verify return code: 0 (ok)
+      libredcm: msg="DICOM TLS connection" tls_group=X25519MLKEM768 tls_version=TLSv1.3 tls_cipher=TLS_AES_128_GCM_SHA256
+  s_client SecP384r1MLKEM1024 + AES-256 only: Negotiated TLS1.3 group: SecP384r1MLKEM1024|New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384|Protocol: TLSv1.3|Verify return code: 0 (ok)
+      libredcm: msg="DICOM TLS connection" tls_group=SecP384r1MLKEM1024 tls_version=TLSv1.3 tls_cipher=TLS_AES_256_GCM_SHA384
+  s_client SecP384r1MLKEM1024 + default ciphers: Negotiated TLS1.3 group: SecP384r1MLKEM1024|New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256|Protocol: TLSv1.3|Verify return code: 0 (ok)
+      libredcm: msg="DICOM TLS connection" tls_group=SecP384r1MLKEM1024 tls_version=TLSv1.3 tls_cipher=TLS_AES_128_GCM_SHA256
+  s_client secp384r1 TLS1.3: New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256|Peer Temp Key: ECDH, secp384r1, 384 bits|Protocol: TLSv1.3|Verify return code: 0 (ok)
+      libredcm: msg="DICOM TLS connection" tls_group=secp384r1 tls_version=TLSv1.3 tls_cipher=TLS_AES_128_GCM_SHA256
+  s_client secp384r1 TLS1.2: New, TLSv1.2, Cipher is ECDHE-ECDSA-AES128-GCM-SHA256|Peer Temp Key: ECDH, secp384r1, 384 bits|Protocol: TLSv1.2|Verify return code: 0 (ok)
+      libredcm: msg="DICOM TLS connection" tls_group=secp384r1 tls_version=TLSv1.2 tls_cipher=TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+  s_client x25519: New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256|Peer Temp Key: X25519, 253 bits|Protocol: TLSv1.3|Verify return code: 0 (ok)
+      libredcm: msg="DICOM TLS connection" tls_group=x25519 tls_version=TLSv1.3 tls_cipher=TLS_AES_128_GCM_SHA256
+  s_client secp256r1: New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256|Peer Temp Key: ECDH, prime256v1, 256 bits|Protocol: TLSv1.3|Verify return code: 0 (ok)
+      libredcm: msg="DICOM TLS connection" tls_group=secp256r1 tls_version=TLSv1.3 tls_cipher=TLS_AES_128_GCM_SHA256
+
+== LibreDCM tls_policy=<unset>: health healthy; tls_policy=pq-preferred tls_policy_by_ae=[]
+  echoscu default offer (aet ECHOSCU): exit 0 :: Received Echo Response (Success)
+      libredcm: msg="DICOM TLS connection" tls_group=secp384r1 tls_version=TLSv1.3 tls_cipher=TLS_AES_128_GCM_SHA256
+  s_client X25519MLKEM768: Negotiated TLS1.3 group: X25519MLKEM768|New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256|Protocol: TLSv1.3|Verify return code: 0 (ok)
+      libredcm: msg="DICOM TLS connection" tls_group=X25519MLKEM768 tls_version=TLSv1.3 tls_cipher=TLS_AES_128_GCM_SHA256
+  s_client SecP384r1MLKEM1024 + AES-256 only: Negotiated TLS1.3 group: SecP384r1MLKEM1024|New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384|Protocol: TLSv1.3|Verify return code: 0 (ok)
+      libredcm: msg="DICOM TLS connection" tls_group=SecP384r1MLKEM1024 tls_version=TLSv1.3 tls_cipher=TLS_AES_256_GCM_SHA384
+  s_client SecP384r1MLKEM1024 + default ciphers: Negotiated TLS1.3 group: SecP384r1MLKEM1024|New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256|Protocol: TLSv1.3|Verify return code: 0 (ok)
+      libredcm: msg="DICOM TLS connection" tls_group=SecP384r1MLKEM1024 tls_version=TLSv1.3 tls_cipher=TLS_AES_128_GCM_SHA256
+  s_client secp384r1 TLS1.3: New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256|Peer Temp Key: ECDH, secp384r1, 384 bits|Protocol: TLSv1.3|Verify return code: 0 (ok)
+      libredcm: msg="DICOM TLS connection" tls_group=secp384r1 tls_version=TLSv1.3 tls_cipher=TLS_AES_128_GCM_SHA256
+  s_client secp384r1 TLS1.2: New, TLSv1.2, Cipher is ECDHE-ECDSA-AES128-GCM-SHA256|Peer Temp Key: ECDH, secp384r1, 384 bits|Protocol: TLSv1.2|Verify return code: 0 (ok)
+      libredcm: msg="DICOM TLS connection" tls_group=secp384r1 tls_version=TLSv1.2 tls_cipher=TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+  s_client x25519: 8097FB0F3A7F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40|Negotiated TLS1.3 group: <NULL>|New, (NONE), Cipher is (NONE)|Protocol: TLSv1.3|Verify return code: 0 (ok)
+      libredcm: msg="DICOM TLS handshake refused or failed" err="tls: no key exchanges supported by both client and server"
+  s_client secp256r1: 802748E69C7F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40|Negotiated TLS1.3 group: <NULL>|New, (NONE), Cipher is (NONE)|Protocol: TLSv1.3|Verify return code: 0 (ok)
+      libredcm: msg="DICOM TLS handshake refused or failed" err="tls: no key exchanges supported by both client and server"
+
+== LibreDCM tls_policy=pq-required: health healthy; tls_policy=pq-required tls_policy_by_ae=[]
+  echoscu default offer (aet ECHOSCU): exit 1 :: F: Association Request Failed: 000b:0c10 TLS error: sslv3 alert handshake failure
+      libredcm: msg="DICOM TLS handshake refused or failed" err="tls: no key exchanges supported by both client and server"
+  s_client X25519MLKEM768: Negotiated TLS1.3 group: X25519MLKEM768|New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256|Protocol: TLSv1.3|Verify return code: 0 (ok)
+      libredcm: msg="DICOM TLS connection" tls_group=X25519MLKEM768 tls_version=TLSv1.3 tls_cipher=TLS_AES_128_GCM_SHA256
+  s_client SecP384r1MLKEM1024 + AES-256 only: Negotiated TLS1.3 group: SecP384r1MLKEM1024|New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384|Protocol: TLSv1.3|Verify return code: 0 (ok)
+      libredcm: msg="DICOM TLS connection" tls_group=SecP384r1MLKEM1024 tls_version=TLSv1.3 tls_cipher=TLS_AES_256_GCM_SHA384
+  s_client SecP384r1MLKEM1024 + default ciphers: Negotiated TLS1.3 group: SecP384r1MLKEM1024|New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256|Protocol: TLSv1.3|Verify return code: 0 (ok)
+      libredcm: msg="DICOM TLS connection" tls_group=SecP384r1MLKEM1024 tls_version=TLSv1.3 tls_cipher=TLS_AES_128_GCM_SHA256
+  s_client secp384r1 TLS1.3: 80070760527F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40|Negotiated TLS1.3 group: <NULL>|New, (NONE), Cipher is (NONE)|Protocol: TLSv1.3|Verify return code: 0 (ok)
+      libredcm: msg="DICOM TLS handshake refused or failed" err="tls: no key exchanges supported by both client and server"
+  s_client secp384r1 TLS1.2: 8047B7E8AF7F0000:error:0A00042E:SSL routines:ssl3_read_bytes:tlsv1 alert protocol version:../ssl/record/rec_layer_s3.c:918:SSL alert number 70|New, (NONE), Cipher is (NONE)|Protocol: TLSv1.2|Verify return code: 0 (ok)
+      libredcm: msg="DICOM TLS handshake refused or failed" err="tls: client offered only unsupported versions: [303 302 301]"
+  s_client x25519: 8007CBE11A7F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40|Negotiated TLS1.3 group: <NULL>|New, (NONE), Cipher is (NONE)|Protocol: TLSv1.3|Verify return code: 0 (ok)
+      libredcm: msg="DICOM TLS handshake refused or failed" err="tls: no key exchanges supported by both client and server"
+  s_client secp256r1: 80A79120C97F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40|Negotiated TLS1.3 group: <NULL>|New, (NONE), Cipher is (NONE)|Protocol: TLSv1.3|Verify return code: 0 (ok)
+      libredcm: msg="DICOM TLS handshake refused or failed" err="tls: no key exchanges supported by both client and server"
+
+== LibreDCM tls_policy=cnsa: health healthy; tls_policy=cnsa tls_policy_by_ae=[]
+  echoscu default offer (aet ECHOSCU): exit 1 :: F: Association Request Failed: 000b:0c10 TLS error: sslv3 alert handshake failure
+      libredcm: msg="DICOM TLS handshake refused or failed" err="tls: no key exchanges supported by both client and server"
+  s_client X25519MLKEM768: 80473831027F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40|Negotiated TLS1.3 group: <NULL>|New, (NONE), Cipher is (NONE)|Protocol: TLSv1.3|Verify return code: 0 (ok)
+      libredcm: msg="DICOM TLS handshake refused or failed" err="tls: no key exchanges supported by both client and server"
+  s_client SecP384r1MLKEM1024 + AES-256 only: Negotiated TLS1.3 group: SecP384r1MLKEM1024|New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384|Protocol: TLSv1.3|Verify return code: 0 (ok)
+      libredcm: msg="DICOM TLS connection" tls_group=SecP384r1MLKEM1024 tls_version=TLSv1.3 tls_cipher=TLS_AES_256_GCM_SHA384
+  s_client SecP384r1MLKEM1024 + default ciphers: 8007622AF27F0000:error:0A000412:SSL routines:ssl3_read_bytes:ssl/tls alert bad certificate:../ssl/record/rec_layer_s3.c:918:SSL alert number 42|Negotiated TLS1.3 group: SecP384r1MLKEM1024|New, TLSv1.3, Cipher is TLS_AES_128_GCM_SHA256|Protocol: TLSv1.3|Verify 
+      libredcm: msg="DICOM TLS handshake refused or failed" err="TLS policy cnsa needs TLS_AES_256_GCM_SHA384, negotiated TLS_AES_128_GCM_SHA256"
+  s_client secp384r1 TLS1.3: 80C7390C287F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40|Negotiated TLS1.3 group: <NULL>|New, (NONE), Cipher is (NONE)|Protocol: TLSv1.3|Verify return code: 0 (ok)
+      libredcm: msg="DICOM TLS handshake refused or failed" err="tls: no key exchanges supported by both client and server"
+  s_client secp384r1 TLS1.2: 8087D065887F0000:error:0A00042E:SSL routines:ssl3_read_bytes:tlsv1 alert protocol version:../ssl/record/rec_layer_s3.c:918:SSL alert number 70|New, (NONE), Cipher is (NONE)|Protocol: TLSv1.2|Verify return code: 0 (ok)
+      libredcm: msg="DICOM TLS handshake refused or failed" err="tls: client offered only unsupported versions: [303 302 301]"
+  s_client x25519: 8057E5AAF07F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40|Negotiated TLS1.3 group: <NULL>|New, (NONE), Cipher is (NONE)|Protocol: TLSv1.3|Verify return code: 0 (ok)
+      libredcm: msg="DICOM TLS handshake refused or failed" err="tls: no key exchanges supported by both client and server"
+  s_client secp256r1: 80C71D6A747F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40|Negotiated TLS1.3 group: <NULL>|New, (NONE), Cipher is (NONE)|Protocol: TLSv1.3|Verify return code: 0 (ok)
+      libredcm: msg="DICOM TLS handshake refused or failed" err="tls: no key exchanges supported by both client and server"
+
+== LibreDCM tls_policy=compatible: health healthy; tls_policy=compatible
+  (tls_policy_by_ae: PQONLY=pq-required via YAML)
+  echoscu classical, aet with a stricter level (aet PQONLY): exit 1 :: F: Association Rejected:|F: Reason: Calling AE Title Not Recognized
+      libredcm: detail="TLS policy pq-required does not accept key-exchange group secp256r1" tls_group=secp256r1 tls_version=TLSv1.3 tls_cipher=TLS_AES_128_GCM_SHA256
+  echoscu classical, other aet (aet ECHOSCU): exit 0 :: Received Echo Response (Success)
+      libredcm: msg="DICOM TLS connection" tls_group=secp256r1 tls_version=TLSv1.3 tls_cipher=TLS_AES_128_GCM_SHA256
+
+== fail closed (DCM-SRS-107)
+  LIBRE_DCM_TLS_POLICY=quantum-safe: running=false exit=1 :: tls_policy: TLS policy "quantum-safe"
+  LIBRE_DCM_ADMIN_TLS_POLICY=pq-prefered: running=false exit=1 :: tls_policy: TLS policy "pq-prefered"

@@ -37,6 +37,7 @@ import (
 	"github.com/mulcahyio/libre-rws/modules/dicom/internal/dcm"
 	"github.com/mulcahyio/libre-rws/modules/dicom/internal/events"
 	"github.com/mulcahyio/libre-rws/modules/dicom/internal/index"
+	"github.com/mulcahyio/libre-rws/platform/tlspolicy"
 )
 
 // testNode is a gateway with direct access to its stores and registry.
@@ -73,6 +74,7 @@ func startNode(t *testing.T, ctx context.Context, pub events.Publisher, mod func
 	}
 	reg := prometheus.NewRegistry()
 	gw := New(cfg, "test-node", slog.New(slog.NewTextHandler(testWriter(), nil)), reg, blobs, idx, pub)
+	gw.UseTLSRecorder(tlspolicy.NewRecorder(reg))
 	ln, err := net.Listen("tcp", "127.0.0.1:0")
 	if err != nil {
 		t.Fatal(err)

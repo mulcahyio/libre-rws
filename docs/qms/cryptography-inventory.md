@@ -23,17 +23,23 @@ entry in the module's `cybersecurity.md` (SDP §4.2 rule 7), and then a row
 below. Test files (`*_test.go`, `testdata/`) are not product code and are
 not scanned.
 
-**Classical fallback groups.** Every Libre TLS endpoint leaves Go's
-`CurvePreferences` unset, so Go 1.26 `crypto/tls` offers its default
-groups:
+**Classical fallback groups.** LibreDCM's DICOM listener and control API
+set their groups from the TLS policy level (`platform/tlspolicy`, issue
+#81). X25519 and P-256 are accepted only at the `compatible` level; the
+default `pq-preferred` accepts hybrids and P-384.
+
+The other TLS endpoints leave Go's `CurvePreferences` unset, so Go 1.26
+`crypto/tls` offers its default groups:
 
 - first X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024;
 - then X25519, P-256, P-384 and P-521, for peers without post-quantum
   support (SDP §4.2 rule 4).
 
-Those classical groups are assets A06 and A07 below. They come from the
-TLS default, not from our code, so the scanner cannot point at a line for
-them.
+Those endpoints are the Libre WT web UI and client, the LibreDCM clients
+(NATS, PostgreSQL, S3, the C-ECHO test) and gonetdicom. Their classical
+groups are assets A06 and A07 below. They come from the TLS default, not
+from our code, so the scanner cannot point at a line for them (cards L2b
+and L5).
 
 ## Assets
 
@@ -91,6 +97,7 @@ them.
 | `modules/wt/internal/web` | crypto/rand, crypto/sha256, crypto/subtle | A17, A19, A20 |
 | `platform/dicomuid` | crypto/rand | A19 |
 | `platform/runtime` | crypto/subtle, crypto/tls | A01, A02, A03, A20 |
+| `platform/tlspolicy` | crypto/tls | A01, A02, A03, A04, A05, A06, A07 |
 | `third_party/gonetdicom/ae` | crypto/tls | A01, A02, A03 |
 | `third_party/gonetdicom/dicomweb` | crypto/tls | A01, A02, A03 |
 | `third_party/librekey/fingerprint` | crypto/rand, crypto/sha256 | A17, A19 |
@@ -109,6 +116,8 @@ them.
 | `modules/dvt/internal/fakepeer/certs.go` | Ed25519 | A11 | Test-peer certificate that the `no-flagged` check must fail (positive control); compiled only into tests |
 | `modules/dvt/internal/fakepeer/certs.go` | P-256 | A12 | Test-peer certificate, positive control as above |
 | `modules/dvt/internal/fakepeer/certs.go` | RSA<3072 | A13 | Test-peer RSA-2048 certificate, positive control as above |
+| `platform/tlspolicy/tlspolicy.go` | P-256 | A07 | LibreDCM TLS policy level `compatible` only: a logged fallback for requestors that offer nothing better (SDP §4.2 rule 1). The default `pq-preferred` does not accept it (DCM-SRS-104). Also the name `secp256r1` for logs and metrics |
+| `platform/tlspolicy/tlspolicy.go` | X25519 | A06 | As for P-256: the `compatible` level only, and the name `x25519` for logs |
 | `modules/dvt/worker/libredvt_worker.py` | SECLEVEL=0 | A16 | Only for the `tls_reject` TLS 1.0/1.1 probe, which needs SHA-1 signatures to reach the server's version check; the target must refuse the probe (DVT-SRS-105) |
 | `modules/dvt/worker/libredvt_worker.py` | TLS<1.2 | A16 | The same `tls_reject` probe: TLS 1.0 and 1.1 are offered so that the target's refusal can be checked (DVT-SRS-105) |
 | `third_party/librekey/license/license.go` | Ed25519 | A11 | LibreKey licence v1 format. LS-PQC-PLAN-001 decision LS-Q-05 replaces it with a v2 hybrid, Ed25519 + ML-DSA-65 (cards L6a/L6b). Licensing never affects DICOM services (HAZ-010) |

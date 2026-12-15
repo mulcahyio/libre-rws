@@ -1,0 +1,64 @@
+# 2026-12-15 17:42 EST snapshot of feat/pqc-l2-tls-policy work tree (base d1063d7); go version go1.26.12 linux/amd64
+== rws-go vet ./...
+exit 0
+== rws-go vet -tags official ./modules/...
+exit 0
+== rws-go test -race -count=1 ./...
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/cmd/libredcm	2.438s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/blob	1.037s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/control	6.658s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/dcm	1.264s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/events	1.385s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/gateway	6.038s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/index	3.089s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/licensing	1.051s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/cmd/libredvt	1.386s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/engine	52.937s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/fakepeer	1.951s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/plan	1.087s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/redact	1.034s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/report	1.510s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/result	1.035s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	4.943s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/store	1.136s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/web	1.172s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/cmd/librewt	3.944s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/accounts	1.770s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/dcmclient	1.315s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/fleet	1.764s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/web	18.838s
+ok  	github.com/mulcahyio/libre-rws/platform/config	1.051s
+ok  	github.com/mulcahyio/libre-rws/platform/dicomuid	2.261s
+ok  	github.com/mulcahyio/libre-rws/platform/runtime	1.236s
+ok  	github.com/mulcahyio/libre-rws/platform/tlspolicy	1.023s
+exit 0
+== rws-go test -count=1 -tags official ./modules/...
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/cmd/libredcm	0.903s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/blob	0.015s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/control	1.975s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/dcm	0.040s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/events	0.276s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/gateway	1.859s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/index	0.605s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/licensing	0.006s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/cmd/libredvt	0.097s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/engine	51.267s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/fakepeer	0.885s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/plan	0.010s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/redact	0.010s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/report	0.058s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/result	0.012s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	0.536s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/store	0.029s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/web	0.043s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/cmd/librewt	1.402s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/accounts	0.542s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/dcmclient	0.272s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/fleet	0.513s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/web	10.866s
+exit 0
+== rws-go run golang.org/x/vuln/cmd/govulncheck@v1.9.0 ./...
+No vulnerabilities found.
+exit 0
+== rws-go run github.com/securego/gosec/v2/cmd/gosec@v2.30.0 -quiet ./platform/... ./modules/dicom/...
+exit 0

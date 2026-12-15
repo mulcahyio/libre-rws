@@ -6,6 +6,8 @@ import (
 	"net"
 	"net/netip"
 	"strings"
+
+	"github.com/mulcahyio/libre-rws/platform/tlspolicy"
 )
 
 // allowRule is one allowed_aes entry: an AE title, optionally limited to an
@@ -90,12 +92,21 @@ func (g *Gateway) callingAEAllowed(callingAE string, remote net.Addr) bool {
 	g.mu.RLock()
 	rules := g.allowed
 	g.mu.RUnlock()
-	if permits(rules, callingAE, remote.String()) {
-		return true
+	if !permits(rules, callingAE, remote.String()) {
+		g.m.rejected.Inc()
+		g.audit(context.Background(), auditAssocRejected, "minor-failure", "calling_ae", callingAE, "remote", remote.String())
+		return false
 	}
-	g.m.rejected.Inc()
-	g.audit(context.Background(), auditAssocRejected, "minor-failure", "calling_ae", callingAE, "remote", remote.String())
-	return false
+	if err := g.tlsAllowed(callingAE, remote.String()); err != nil {
+		g.m.tlsRejected.Inc()
+		attrs := []any{"calling_ae", callingAE, "remote", remote.String(), "reason", "tls-policy", "detail", err.Error()}
+		if cs := g.tlsState(remote.String()); cs != nil {
+			attrs = append(attrs, tlspolicy.Attrs(*cs)...)
+		}
+		g.audit(context.Background(), auditAssocRejected, "minor-failure", attrs...)
+		return false
+	}
+	return true
 }
 
 // permits is the allow-list decision: an empty list lets every calling AE
