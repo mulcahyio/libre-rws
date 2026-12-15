@@ -3,6 +3,9 @@ package engine
 import (
 	"context"
 	"crypto/x509"
+	"crypto/x509/pkix"
+	"encoding/asn1"
+	"encoding/pem"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -153,7 +156,7 @@ func TestParseSClientEngineErrors(t *testing.T) {
 // The class table is exact (DVT-SRS-166): classical names are never
 // post-quantum and unknown names have no class.
 //
-// Verifies: DVT-SRS-166
+// Verifies: DVT-SRS-166, DVT-SRS-186
 func TestGroupClassTable(t *testing.T) {
 	for g, want := range map[string]string{
 		"X25519MLKEM768": ClassPQHybrid, "SecP256r1MLKEM768": ClassPQHybrid, "SecP384r1MLKEM1024": ClassPQHybrid,
@@ -171,7 +174,7 @@ func TestGroupClassTable(t *testing.T) {
 	}
 	// Every group an offer sends is in the table, and the offers hold only
 	// the groups their definition names (SRS §12).
-	want := map[string]string{OfferClassical: ClassClassical, OfferPQ: ClassPQHybrid, OfferCNSA: ClassPQHybrid}
+	want := map[string]string{OfferClassical: ClassClassical, OfferPQ: ClassPQHybrid}
 	for off, spec := range OfferGroups {
 		for _, g := range strings.FieldsFunc(spec, func(r rune) bool { return r == ':' || r == '/' }) {
 			c, ok := GroupClass(strings.TrimPrefix(g, "*"))
@@ -182,6 +185,14 @@ func TestGroupClassTable(t *testing.T) {
 				t.Errorf("offer %s: group %s is %s", off, g, c)
 			}
 		}
+	}
+	// `cnsa` holds exactly the CNSA 2.0 groups, hybrid first (DVT-SRS-186).
+	if OfferGroups[OfferCNSA] != "SecP384r1MLKEM1024:MLKEM1024" || !CNSAGroup("SecP384r1MLKEM1024") || !CNSAGroup("MLKEM1024") ||
+		CNSAGroup("X25519MLKEM768") || CNSAGroup("MLKEM768") || CNSAGroup("secp384r1") {
+		t.Errorf("cnsa offer %q or CNSA group table wrong", OfferGroups[OfferCNSA])
+	}
+	if OfferCiphersuites[OfferCNSA] != "TLS_AES_256_GCM_SHA384" || len(OfferCiphersuites) != 1 {
+		t.Errorf("offer cipher suites %v", OfferCiphersuites)
 	}
 	if !strings.HasPrefix(OfferGroups[OfferDefault], "*X25519MLKEM768/") {
 		t.Error("default offer does not start with the hybrid group")
@@ -260,6 +271,9 @@ func TestCertAlgorithms(t *testing.T) {
 		if a.CNSA != tc.cnsa {
 			t.Errorf("%s: CNSA %v", tc.alg, a.CNSA)
 		}
+		if a.AuthClass != AuthClassical {
+			t.Errorf("%s: authentication class %q, want classical (DVT-SRS-188)", tc.alg, a.AuthClass)
+		}
 	}
 	// A P-384 leaf under a P-256 intermediate: the leaf is fine, the
 	// intermediate is flagged, and so is any chain that contains it.
@@ -284,6 +298,89 @@ func TestCertAlgorithms(t *testing.T) {
 	rc, _ := x509.ParseCertificate(r.DER)
 	if a := CertAlgorithms([]*x509.Certificate{rc})[0]; a.Status != AlgOK || a.CNSA || a.Signature != "SHA256-RSA" {
 		t.Errorf("RSA-3072 leaf signed SHA256-RSA: %+v", a)
+	}
+}
+
+// ML-DSA certificates made by the image's OpenSSL 3.5 (testdata/mldsa,
+// evidence/v0.3-pq-fix/scripts/make-mldsa-fixtures.sh): Go's crypto/x509
+// reports their algorithms as unknown, LibreDVT names them by OID; SLH-DSA
+// stays unrecognised (LS-DVT-PQC-GAP-001 G3, G4).
+//
+// Verifies: DVT-SRS-167, DVT-SRS-187, DVT-SRS-188
+func TestCertAlgorithmsMLDSA(t *testing.T) {
+	for _, tc := range []struct {
+		file, key, sig, status, auth string
+		cnsa                         bool
+	}{
+		{"ca-mldsa65", "ML-DSA-65", "ML-DSA-65", AlgOK, AuthPQ, false},
+		{"ca-mldsa87", "ML-DSA-87", "ML-DSA-87", AlgOK, AuthPQ, true},
+		{"leaf-mldsa87-by-mldsa87", "ML-DSA-87", "ML-DSA-87", AlgOK, AuthPQ, true},
+		{"leaf-mldsa87-by-mldsa65", "ML-DSA-87", "ML-DSA-65", AlgOK, AuthPQ, false},
+		{"leaf-mldsa44-by-mldsa87", "ML-DSA-44", "ML-DSA-87", AlgOK, AuthPQ, false},
+		{"leaf-p384-by-mldsa87", "EC P-384", "ML-DSA-87", AlgOK, AuthClassical, true},
+		{"ca-slhdsa", "", "", AlgUnrecognised, "", false},
+	} {
+		b, err := os.ReadFile(filepath.Join("testdata", "mldsa", tc.file+".pem"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		blk, _ := pem.Decode(b)
+		c, err := x509.ParseCertificate(blk.Bytes)
+		if err != nil {
+			t.Fatalf("%s: %v", tc.file, err)
+		}
+		if tc.file != "leaf-p384-by-mldsa87" && c.PublicKeyAlgorithm != x509.UnknownPublicKeyAlgorithm {
+			t.Fatalf("%s: Go now knows the key algorithm (%v): revisit DVT-SRS-187", tc.file, c.PublicKeyAlgorithm)
+		}
+		a := CertAlgorithms([]*x509.Certificate{c})[0]
+		if a.Status != tc.status || a.AuthClass != tc.auth || a.CNSA != tc.cnsa {
+			t.Errorf("%s: %+v; want status %s, auth %q, CNSA %v", tc.file, a, tc.status, tc.auth, tc.cnsa)
+		}
+		if tc.key != "" && (a.Key != tc.key || a.Signature != tc.sig) {
+			t.Errorf("%s: key %q signature %q, want %q %q", tc.file, a.Key, a.Signature, tc.key, tc.sig)
+		}
+		if tc.status == AlgUnrecognised && len(a.Reasons) == 0 {
+			t.Errorf("%s: unrecognised without a reason", tc.file)
+		}
+	}
+	// RFC 9881: the parameters must be absent; with any parameters, or
+	// another OID, the algorithm is not ML-DSA.
+	oid87 := asn1.ObjectIdentifier{2, 16, 840, 1, 101, 3, 4, 3, 19}
+	if n, ok := mldsaName(pkix.AlgorithmIdentifier{Algorithm: oid87}); !ok || n != "ML-DSA-87" {
+		t.Errorf("ML-DSA-87 OID: %q %v", n, ok)
+	}
+	if _, ok := mldsaName(pkix.AlgorithmIdentifier{Algorithm: oid87, Parameters: asn1.NullRawValue}); ok {
+		t.Error("ML-DSA-87 OID with NULL parameters accepted")
+	}
+	if _, ok := mldsaName(pkix.AlgorithmIdentifier{Algorithm: asn1.ObjectIdentifier{2, 16, 840, 1, 101, 3, 4, 3, 20}}); ok {
+		t.Error("unknown OID accepted as ML-DSA")
+	}
+}
+
+// Verifies: DVT-SRS-188
+func TestAuthSummary(t *testing.T) {
+	for _, tc := range []struct {
+		sig   string
+		certs []string
+		want  string
+	}{
+		{AuthPQ, []string{AuthPQ, AuthPQ}, AuthPQ},
+		{AuthPQ, []string{AuthPQ, AuthClassical}, AuthClassical},
+		{AuthClassical, []string{AuthPQ}, AuthClassical},
+		{"", []string{AuthPQ}, ""},         // TLS 1.2: no handshake signature type
+		{AuthPQ, []string{AuthPQ, ""}, ""}, // an unrecognised certificate
+		{AuthPQ, nil, ""},                  // no certificate seen
+		{"", []string{"", AuthClassical}, AuthClassical},
+	} {
+		if got := AuthSummary(tc.sig, tc.certs); got != tc.want {
+			t.Errorf("AuthSummary(%q, %v) = %q, want %q", tc.sig, tc.certs, got, tc.want)
+		}
+	}
+	for name, want := range map[string]string{"mldsa44": AuthPQ, "mldsa87": AuthPQ, "ecdsa_secp384r1_sha384": AuthClassical,
+		"rsa_pss_rsae_sha256": AuthClassical, "ed25519": AuthClassical, "mldsa87x": "", "": ""} {
+		if got := SigTypeClass(name); got != want {
+			t.Errorf("SigTypeClass(%q) = %q, want %q", name, got, want)
+		}
 	}
 }
 
@@ -313,7 +410,7 @@ func TestSigTypeStatus(t *testing.T) {
 // paths, and refuses worker output that does not belong to the request or
 // still holds session state (DVT-SRS-152, -153, -165).
 //
-// Verifies: DVT-SRS-165
+// Verifies: DVT-SRS-165, DVT-SRS-186
 func TestPQProbeWorkerContract(t *testing.T) {
 	good := `{"offer":"pq","groups":"X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024","endpoint":"h:2762","started":"2026-12-12T23:00:00.000Z",
 "duration_ms":5,"exit":0,"timed_out":false,"stdout":"x","stderr":"","truncated":false,"client_cert_sent":true,"argv":["s_client"]}`
@@ -346,5 +443,31 @@ func TestPQProbeWorkerContract(t *testing.T) {
 	}
 	if _, _, err := c.PQProbe(context.Background(), target, "everything"); err == nil {
 		t.Error("unknown offer accepted")
+	}
+	// The cnsa offer limits the TLS 1.3 suites, and the worker must echo
+	// exactly those suites (DVT-SRS-186).
+	cnsa := strings.NewReplacer(`"offer":"pq"`, `"offer":"cnsa"`,
+		`"groups":"X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024"`,
+		`"groups":"SecP384r1MLKEM1024:MLKEM1024","ciphersuites":"TLS_AES_256_GCM_SHA384"`).Replace(good)
+	c, dir = jsonWorker(t, cnsa)
+	if _, _, err := c.PQProbe(context.Background(), target, OfferCNSA); err != nil {
+		t.Fatalf("good cnsa output refused: %v", err)
+	}
+	argv, _ = os.ReadFile(filepath.Join(dir, "argv"))
+	if !strings.Contains(string(argv), "--groups\nSecP384r1MLKEM1024:MLKEM1024\n--ciphersuites\nTLS_AES_256_GCM_SHA384\n") {
+		t.Errorf("cnsa argv lacks the cipher suites:\n%s", argv)
+	}
+	for name, out := range map[string]string{
+		"cnsa suites not echoed": strings.Replace(cnsa, `"ciphersuites":"TLS_AES_256_GCM_SHA384"`, `"ciphersuites":""`, 1),
+		"cnsa other suites":      strings.Replace(cnsa, `TLS_AES_256_GCM_SHA384`, `TLS_AES_128_GCM_SHA256`, 1),
+	} {
+		c, _ := jsonWorker(t, out)
+		if _, _, err := c.PQProbe(context.Background(), target, OfferCNSA); err == nil {
+			t.Errorf("%s: accepted", name)
+		}
+	}
+	c, _ = jsonWorker(t, strings.Replace(good, `"argv"`, `"ciphersuites":"TLS_AES_256_GCM_SHA384","argv"`, 1))
+	if _, _, err := c.PQProbe(context.Background(), target, OfferPQ); err == nil {
+		t.Error("pq offer with echoed suites it did not ask for: accepted")
 	}
 }

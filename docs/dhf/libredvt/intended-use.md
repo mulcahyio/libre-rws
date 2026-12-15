@@ -51,4 +51,4 @@ is not used on patient data, for diagnosis, or to operate a clinical system.
 | UN-09 | Tell me whether a DICOMweb server finds, returns and stores images correctly | T3, T4 | DVT-SRS-111, -113, -114, -115, -116, -117, -118, -119, -120, -121, -122, -123, -124, -125, -126, -127, -128, -129, -130, -131, -132, -133, -135, -136 |
 | UN-10 | Never put a client's credentials or keys into my reports or logs | T4 | DVT-SRS-111, -112, -141, -152, -153 |
 | UN-11 | Do not overload or change a client's system while I audit it | T4 | DVT-SRS-134, -151, -154, -155 |
-| UN-12 | Tell me which key-exchange and certificate algorithms a system really uses, whether it negotiates post-quantum key exchange and refuses classical-only connections, without claiming more than was observed | T1, T4 | DVT-SRS-160, -161, -165, -166, -167, -168, -169, -170, -185 |
+| UN-12 | Tell me which key-exchange and certificate algorithms a system really uses, whether it negotiates post-quantum key exchange and refuses classical-only connections, without claiming more than was observed | T1, T4 | DVT-SRS-160, -161, -165, -166, -167, -168, -169, -170, -185, -186, -187, -188 |

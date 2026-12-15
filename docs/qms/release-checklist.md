@@ -11,6 +11,7 @@ and tick each item. A release without a complete record is not a release.
 - [ ] SBOM generated for the release build (`sbom.cdx.json`)
 - [ ] Unresolved anomaly list reviewed; each open anomaly has a safety impact assessment and none is unacceptable
 - [ ] Base image pinned by digest; Go toolchain version recorded
+- [ ] LibreDVT releases: post-quantum watch items re-checked and the result written in the record (LibreDVT decision log entry 44): DICOM Supplement 254 status, draft-ietf-tls-mlkem status, CISA CBOM minimum elements
 
 ## Verification of the exact build
 - [ ] Container image built from the tag; image digest recorded

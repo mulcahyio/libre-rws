@@ -15,6 +15,7 @@ import (
 	"fmt"
 	"io"
 	"net"
+	"os"
 	"os/exec"
 	"regexp"
 	"strconv"
@@ -346,7 +347,7 @@ func startSServer(t *testing.T, leaf *fakepeer.Leaf, extra ...string) *sServer {
 var reServerHelloGroup = regexp.MustCompile(`(?m)^\s+NamedGroup: .*\((\d+)\)$`)
 
 // codePoints are the TLS group code points (IANA) s_server -trace prints.
-var codePoints = map[string]string{"4588": "X25519MLKEM768", "4587": "SecP256r1MLKEM768", "4589": "SecP384r1MLKEM1024",
+var codePoints = map[string]string{"514": "MLKEM1024", "4588": "X25519MLKEM768", "4587": "SecP256r1MLKEM768", "4589": "SecP384r1MLKEM1024",
 	"29": "x25519", "23": "secp256r1", "24": "secp384r1", "25": "secp521r1", "30": "x448", "256": "ffdhe2048", "257": "ffdhe3072"}
 
 // groups returns the group of the last ServerHello of every connection
@@ -454,5 +455,144 @@ func TestPQProbeDICOMweb(t *testing.T) {
 	}
 	if strings.Contains(fmt.Sprint(s.Details), "secret-token-for-the-pq-probe") {
 		t.Fatal("the token reached the probe's worker output")
+	}
+}
+
+// probeByOffer returns the probe of one offer in a tls_pq step.
+func probeByOffer(s result.Step, offer string) *result.ProbeInfo {
+	for _, x := range s.Evidence.Exchanges {
+		if x.Probe != nil && x.Probe.Offer == offer {
+			return x.Probe
+		}
+	}
+	return nil
+}
+
+// The `cnsa` level against real peers (LS-DVT-PQC-GAP-001 G1, G7): a Go
+// peer, which picks AES-128 when the client offers it, is held to AES-256
+// by the offer; a peer that allows only AES-128 fails; a peer that allows
+// only ML-KEM-1024 passes. Groups equal the peers' own logs.
+//
+// Verifies: DVT-SRS-168, DVT-SRS-186
+func TestPQCNSAPeers(t *testing.T) {
+	k := newPQPKI(t)
+	t.Run("Go SecP384r1MLKEM1024 peer", func(t *testing.T) {
+		p, log := k.goPeer(t, "p384", []tls.CurveID{tls.SecP384r1MLKEM1024}, false)
+		r := runPQReal(t, "cnsa", "cnsa", peerTarget(p, k.target(p.Port, false)))
+		s := r.Steps[0]
+		c := probeByOffer(s, engine.OfferCNSA)
+		if !s.Verdict.Passed() || c == nil || c.Cipher != engine.CNSACipher || c.Ciphersuites != engine.CNSACipher {
+			t.Fatalf("verdict %s %v; cnsa probe %+v", s.Verdict, failedAssertions(s), c)
+		}
+		if g := strings.Join(probedGroups(s), ","); !strings.Contains(strings.Join(log.list(), ","), g) {
+			t.Fatalf("probe groups %s not in the Go peer log %v", g, log.list())
+		}
+		t.Logf("cnsa probe: %s, %s (Go peer log %v)", c.Group, c.Cipher, log.list())
+	})
+	for _, tc := range []struct {
+		name  string
+		args  []string
+		pass  bool
+		group string // of the cnsa probe
+		why   string
+	}{
+		{"AES-128 only", []string{"-groups", "SecP384r1MLKEM1024", "-ciphersuites", "TLS_AES_128_GCM_SHA256"}, false, "", "tls_pq.cnsa_group: refused"},
+		{"ML-KEM-1024 only", []string{"-groups", "MLKEM1024"}, true, "MLKEM1024", ""},
+		{"ML-KEM-768 only", []string{"-groups", "MLKEM768"}, false, "", "tls_pq.cnsa_group: refused"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			srv := startSServer(t, k.leafs["p384"], tc.args...)
+			tg := &store.Target{Name: "t", Class: store.Lab, Host: "127.0.0.1", Port: srv.port, CalledAET: "SSERVER", CallingAET: "LIBREDVT",
+				TLS: k.target(srv.port, false)}
+			if err := tg.Normalize(); err != nil {
+				t.Fatal(err)
+			}
+			r := runPQReal(t, "cnsa", "", tg)
+			s := r.Steps[0]
+			if s.Verdict.Passed() != tc.pass {
+				t.Fatalf("verdict %s: %v (%s)", s.Verdict, failedAssertions(s), probeOutcomes(s))
+			}
+			if tc.why != "" && !strings.Contains(strings.Join(failedAssertions(s), "\n"), tc.why) {
+				t.Fatalf("want %q in %v", tc.why, failedAssertions(s))
+			}
+			if c := probeByOffer(s, engine.OfferCNSA); tc.group != "" && (c == nil || c.Group != tc.group || c.Cipher != engine.CNSACipher) {
+				t.Fatalf("cnsa probe %+v, want %s with %s", c, tc.group, engine.CNSACipher)
+			}
+			got := probedGroups(s)
+			if r.IdentityProbe != nil && r.IdentityProbe.Probe != nil {
+				got = append(got, r.IdentityProbe.Probe.Group)
+			}
+			if logged := srv.groups(); strings.Join(got, ",") != strings.Join(logged, ",") {
+				t.Fatalf("probe groups %v, s_server logged %v", got, logged)
+			}
+			t.Logf("probes %s", probeOutcomes(s))
+		})
+	}
+}
+
+// mldsaChain makes an ML-DSA CA and leaf (for 127.0.0.1) with the image's
+// OpenSSL; Go cannot make ML-DSA keys.
+func mldsaChain(t *testing.T, caAlg, leafAlg string) (caFile string, leaf *fakepeer.Leaf) {
+	t.Helper()
+	d := t.TempDir()
+	run := func(args ...string) {
+		if out, err := exec.Command("/usr/bin/openssl", args...).CombinedOutput(); err != nil { // #nosec G204 -- test fixture, fixed arguments
+			t.Fatalf("openssl %v: %v\n%s", args, err, out)
+		}
+	}
+	p := func(n string) string { return d + "/" + n }
+	run("req", "-x509", "-newkey", caAlg, "-keyout", p("ca.key"), "-out", p("ca.pem"), "-nodes", "-days", "2",
+		"-subj", "/O=TEST LibreDVT/CN=TEST "+caAlg+" CA", "-addext", "basicConstraints=critical,CA:true", "-addext", "keyUsage=critical,keyCertSign,cRLSign")
+	run("req", "-newkey", leafAlg, "-keyout", p("leaf.key"), "-out", p("leaf.csr"), "-nodes", "-subj", "/O=TEST LibreDVT/CN=peer")
+	if err := os.WriteFile(p("ext"), []byte("subjectAltName=IP:127.0.0.1\nbasicConstraints=critical,CA:false\n"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	run("x509", "-req", "-in", p("leaf.csr"), "-CA", p("ca.pem"), "-CAkey", p("ca.key"), "-set_serial", "7", "-days", "2", "-extfile", p("ext"), "-out", p("leaf.pem"))
+	return p("ca.pem"), &fakepeer.Leaf{CertFile: p("leaf.pem"), KeyFile: p("leaf.key")}
+}
+
+// ML-DSA certificates from a real OpenSSL 3.5 peer are recognised (not
+// "unrecognised"), ML-DSA-87 throughout meets `certificates: cnsa`, an
+// ML-DSA-65 signature does not, and authentication is post-quantum
+// (LS-DVT-PQC-GAP-001 G3, G4).
+//
+// Verifies: DVT-SRS-167, DVT-SRS-187, DVT-SRS-188
+func TestPQMLDSAPeers(t *testing.T) {
+	for _, tc := range []struct {
+		caAlg, certs string
+		pass         bool
+		why          string
+	}{
+		{"mldsa87", "cnsa", true, ""},
+		{"mldsa65", "no-flagged", true, ""},
+		{"mldsa65", "cnsa", false, "tls_pq.certificate_cnsa"},
+	} {
+		t.Run(tc.caAlg+"/"+tc.certs, func(t *testing.T) {
+			ca, leaf := mldsaChain(t, tc.caAlg, "mldsa87")
+			srv := startSServer(t, leaf, "-groups", "SecP384r1MLKEM1024")
+			tg := &store.Target{Name: "t", Class: store.Lab, Host: "127.0.0.1", Port: srv.port, CalledAET: "SSERVER", CallingAET: "LIBREDVT",
+				TLS: &store.TLS{MinVersion: "1.2", CAFile: ca, MoveClientCert: "required", Revocation: store.RevOff}}
+			if err := tg.Normalize(); err != nil {
+				t.Fatal(err)
+			}
+			r := runPQReal(t, "cnsa", tc.certs, tg)
+			s := r.Steps[0]
+			if s.Verdict.Passed() != tc.pass {
+				t.Fatalf("verdict %s: %v (%s)", s.Verdict, failedAssertions(s), probeOutcomes(s))
+			}
+			if tc.why != "" && !strings.Contains(strings.Join(failedAssertions(s), "\n"), tc.why) {
+				t.Fatalf("want %q in %v", tc.why, failedAssertions(s))
+			}
+			c := probeByOffer(s, engine.OfferCNSA)
+			if c == nil || len(c.Certificates) == 0 || c.SignatureType != "mldsa87" || c.Authentication != engine.AuthPQ {
+				t.Fatalf("cnsa probe %+v", c)
+			}
+			l := c.Certificates[0]
+			if l.Key != "ML-DSA-87" || l.Signature != map[string]string{"mldsa87": "ML-DSA-87", "mldsa65": "ML-DSA-65"}[tc.caAlg] ||
+				l.Status != engine.AlgOK || l.AuthClass != engine.AuthPQ {
+				t.Fatalf("leaf %+v", l)
+			}
+			t.Logf("cnsa probe: %s %s, signature type %s, leaf %s/%s, authentication %s", c.Group, c.Cipher, c.SignatureType, l.Key, l.Signature, c.Authentication)
+		})
 	}
 }

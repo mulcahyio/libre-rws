@@ -180,7 +180,10 @@ certificate is presented when the target has one configured. The target
 must have TLS (a `tls` block or an `https` base URL). The step fails with
 an engine error when the OpenSSL check of DVT-SRS-160 fails. What each
 level requires is in DVT-SRS-168; a refused `classical` probe counts only
-after a completed `pq` or `cnsa` probe in the same step.
+after a completed `pq` or `cnsa` probe in the same step. The `cnsa` probe
+offers SecP384r1MLKEM1024 and MLKEM1024 with the TLS 1.3 suite
+TLS_AES_256_GCM_SHA384 only, and the `cnsa` level checks the negotiated
+group and cipher separately (DVT-SRS-186).
 
 ```yaml
   - id: pq-audit

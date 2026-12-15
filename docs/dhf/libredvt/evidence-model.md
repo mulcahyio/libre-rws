@@ -94,13 +94,16 @@ material, ever (DVT-SRS-107).
 {`scu`, `scp`}}, `released` (bool) (DVT-SRS-090…-096).
 
 `ProbeInfo` (v0.3, DVT-SRS-165, -167): `offer` (`default`, `classical`,
-`pq`, `cnsa`), `groups` (exactly what was offered), `outcome`
+`pq`, `cnsa`), `groups` (exactly what was offered), `ciphersuites` (the
+TLS 1.3 suites offered when the offer limits them: `cnsa`, DVT-SRS-186), `outcome`
 (`completed`, `refused` = TLS alert 40, `problem`), `detail`, `version`,
 `cipher`, `group` (exact OpenSSL name), `group_class` (`pq-hybrid`, `pq`,
 `classical`), `group_source` (the `s_client` line it was read from),
-`alert`, `signature_type` and `signature_type_status`, `certificates` =
+`alert`, `signature_type`, `signature_type_status` and
+`signature_type_class`, `authentication` (`post-quantum`, `classical` or
+empty = not determined, DVT-SRS-188), `certificates` =
 list of {`subject`, `key`, `signature`, `status` (`ok`, `flagged`,
-`unrecognised`), `reasons`, `cnsa`, `sha256`}, `client_cert_sent`. A probe
+`unrecognised`), `reasons`, `cnsa`, `auth_class`, `sha256`}, `client_cert_sent`. A probe
 that did not complete has no group. The raw `s_client` output of each
 probe is kept in the step's `details` (session secrets removed by the
 worker; Go discards any output that still holds one).

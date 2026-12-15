@@ -84,13 +84,25 @@ type Exchange struct {
 // they state the algorithms that were negotiated and presented.
 const ProbeStatement = "Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps."
 
+// Authentication classes of certificates and handshake signatures
+// (DVT-SRS-188). Every RSA and elliptic-curve algorithm is
+// quantum-vulnerable at any size: NIST IR 8547 (final, 2026) deprecates
+// them after 2030 and disallows them after 2035.
+const (
+	AuthPQ        = "post-quantum"
+	AuthClassical = "classical"
+	// AuthNote is shown next to every classical algorithm.
+	AuthNote = "quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035"
+)
+
 // ProbeInfo is what one post-quantum probe handshake showed (DVT-SRS-165,
 // -167). It is about the probe only, never about the connections of other
 // steps (DVT-SRS-169).
 type ProbeInfo struct {
-	Offer               string        `json:"offer"`   // default, classical, pq or cnsa
-	Groups              string        `json:"groups"`  // exactly what was offered
-	Outcome             string        `json:"outcome"` // completed, refused or problem
+	Offer               string        `json:"offer"`                  // default, classical, pq or cnsa
+	Groups              string        `json:"groups"`                 // exactly what was offered
+	Ciphersuites        string        `json:"ciphersuites,omitempty"` // TLS 1.3 suites offered, when limited (DVT-SRS-186)
+	Outcome             string        `json:"outcome"`                // completed, refused or problem
 	Detail              string        `json:"detail,omitempty"`
 	Version             string        `json:"version,omitempty"`
 	Cipher              string        `json:"cipher,omitempty"`
@@ -100,6 +112,8 @@ type ProbeInfo struct {
 	Alert               int           `json:"alert,omitempty"`
 	SignatureType       string        `json:"signature_type,omitempty"`
 	SignatureTypeStatus string        `json:"signature_type_status,omitempty"` // ok, flagged or unrecognised
+	SignatureTypeClass  string        `json:"signature_type_class,omitempty"`  // post-quantum or classical (DVT-SRS-188)
+	Authentication      string        `json:"authentication,omitempty"`        // post-quantum, classical or empty = not determined (DVT-SRS-188)
 	Certificates        []CertAlgInfo `json:"certificates,omitempty"`
 	ClientCertSent      bool          `json:"client_cert_sent"`
 }
@@ -113,7 +127,8 @@ type CertAlgInfo struct {
 	Status    string   `json:"status"` // ok, flagged or unrecognised
 	Reasons   []string `json:"reasons,omitempty"`
 	CNSA      bool     `json:"cnsa"`
-	SHA256    string   `json:"sha256"` // of the certificate, to tell certificates apart
+	AuthClass string   `json:"auth_class,omitempty"` // post-quantum or classical (DVT-SRS-188)
+	SHA256    string   `json:"sha256"`               // of the certificate, to tell certificates apart
 }
 
 // TLSInfo describes a TLS handshake. It never holds key material

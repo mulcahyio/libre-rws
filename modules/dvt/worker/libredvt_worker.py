@@ -2046,6 +2046,7 @@ def cmd_stow(args):
 # (architecture §8.2, §8.3).
 
 PQ_GROUPS_RE = re.compile(r"^[A-Za-z0-9*:/-]{1,256}$")
+PQ_CIPHERS_RE = re.compile(r"^TLS_[A-Z0-9_]{1,60}(?::TLS_[A-Z0-9_]{1,60}){0,7}$")
 PQ_MAX_STDOUT = 256 << 10
 PQ_MAX_STDERR = 16 << 10
 # s_client prints session state in an "SSL-Session:" block (TLS 1.2: in
@@ -2087,12 +2088,16 @@ def cmd_pq_probe(args):
     DICOM PDU, no HTTP request, no token (DVT-SRS-165)."""
     import subprocess
 
-    doc = {"offer": args.offer, "groups": args.groups, "endpoint": f"{args.host}:{args.port}",
+    doc = {"offer": args.offer, "groups": args.groups, "ciphersuites": args.ciphersuites or "", "endpoint": f"{args.host}:{args.port}",
            "started": _rfc3339(_now()), "duration_ms": 0, "exit": None, "timed_out": False,
            "stdout": "", "stderr": "", "truncated": False, "client_cert_sent": bool(args.client_cert),
            "argv": []}
     if not PQ_GROUPS_RE.match(args.groups):
         doc["stderr"] = "refused before running: groups argument has characters outside [A-Za-z0-9*:/-]"
+        out(doc)
+        return
+    if args.ciphersuites and not PQ_CIPHERS_RE.match(args.ciphersuites):
+        doc["stderr"] = "refused before running: ciphersuites argument is not a list of TLS 1.3 suite names"
         out(doc)
         return
     name = args.server_name or args.host
@@ -2104,6 +2109,9 @@ def cmd_pq_probe(args):
             "-no-interactive", "-no_ticket", "-showcerts", "-verify_return_error",
             "-min_protocol", "TLSv1.3" if args.tls_min == "1.3" else "TLSv1.2",
             "-groups", args.groups]
+    if args.ciphersuites:
+        # TLS 1.3 suites only; the TLS 1.2 offer is unchanged (DVT-SRS-186)
+        argv += ["-ciphersuites", args.ciphersuites]
     if is_ip:
         argv += ["-verify_ip", name, "-noservername"]
     else:
@@ -2381,6 +2389,7 @@ def main(argv=None):
     pq.add_argument("--timeout", type=float, default=30)
     pq.add_argument("--offer", choices=["default", "classical", "pq", "cnsa"], required=True)
     pq.add_argument("--groups", required=True)
+    pq.add_argument("--ciphersuites")
     pq.add_argument("--tls-min", choices=sorted(TLS_MIN), default="1.2")
     pq.add_argument("--ca-file")
     pq.add_argument("--server-name")

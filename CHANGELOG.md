@@ -38,6 +38,18 @@ LibreDCM's behaviour unless stated.
   Lookups carry no credentials, follow no redirects and are each listed.
   The web UI's target form now also sets `legacy_ciphers` and
   `old_version_probes`.
+- **LibreDVT: post-quantum gap-analysis fixes (issue #73, card L4c-fix,
+  LS-DVT-PQC-GAP-001 A1–A3, decision log entries 42–44).** The `cnsa`
+  level now requires AES-256: the `cnsa` probe offers only
+  TLS_AES_256_GCM_SHA384 and a separate assertion checks the cipher (a
+  SecP384r1MLKEM1024 session on AES-128 passed before). The `cnsa` offer
+  also accepts ML-KEM-1024 alone (`MLKEM1024`). ML-DSA-44/65/87
+  certificates are recognised (they were "unrecognised" and failed
+  `no-flagged`); ML-DSA-87 counts as CNSA. Reports give every certificate,
+  signature type and probe an authentication class, with the note
+  "quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed
+  after 2035" on RSA and elliptic-curve algorithms; information only
+  (DVT-SRS-186, -187, -188). Release checklist: post-quantum watch items.
 - **LibreDVT: per-target TLS settings (issue #65, PQC card L4d,
   decisions 13–15).** A target's `tls` block can set
   `legacy_ciphers: allow` (RSA key-transport suites for that target only;

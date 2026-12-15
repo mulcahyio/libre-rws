@@ -105,8 +105,9 @@
   <p class="muted">{{$.Statement}} Information only: this probe never changes a verdict.</p>
   <dl class="meta">
     <dt>Key exchange</dt><dd>{{kxline .}}</dd>
-    {{with .Probe}}<dt>Offered groups</dt><dd class="mono wrap">{{.Groups}}</dd>
-    {{if .SignatureType}}<dt>Handshake signature type</dt><dd class="mono">{{.SignatureType}} ({{.SignatureTypeStatus}})</dd>{{end}}
+    {{with .Probe}}<dt>Offered groups</dt><dd class="mono wrap">{{offered .}}</dd>
+    <dt>Authentication</dt><dd>{{authtext .Authentication}}</dd>
+    {{if .SignatureType}}<dt>Handshake signature type</dt><dd class="mono">{{.SignatureType}} ({{.SignatureTypeStatus}}){{if .SignatureTypeClass}}; {{authtext .SignatureTypeClass}}{{end}}</dd>{{end}}
     {{range .Certificates}}<dt>Certificate algorithms</dt><dd class="mono wrap">{{certalg .}}</dd>{{end}}{{end}}
   </dl>
   {{end}}
@@ -154,9 +155,9 @@
   <p class="muted">{{probeStatement}}</p>
   <div class="scroll"><table>
     <tr><th>Offer</th><th>Offered groups</th><th>Started</th><th>Outcome</th><th>Version</th><th>Group</th><th>Class</th><th>Signature type</th><th>Certificates</th></tr>
-    {{range $e.Exchanges}}{{$x := .}}{{with .Probe}}<tr><td class="mono">{{.Offer}}</td><td class="mono wrap">{{.Groups}}</td><td class="nowrap">{{ts $x.Started}}</td>
+    {{range $e.Exchanges}}{{$x := .}}{{with .Probe}}<tr><td class="mono">{{.Offer}}</td><td class="mono wrap">{{offered .}}</td><td class="nowrap">{{ts $x.Started}}</td>
     <td>{{.Outcome}}{{if .Alert}} (alert {{.Alert}}){{end}}{{if .Detail}}: {{.Detail}}{{end}}</td><td>{{.Version}}</td><td class="mono">{{.Group}}</td><td>{{.GroupClass}}</td>
-    <td class="mono">{{.SignatureType}}{{if .SignatureTypeStatus}} ({{.SignatureTypeStatus}}){{end}}</td>
+    <td class="mono">{{.SignatureType}}{{if .SignatureTypeStatus}} ({{.SignatureTypeStatus}}){{end}}{{if .SignatureTypeClass}}; {{authtext .SignatureTypeClass}}{{end}}</td>
     <td class="mono wrap">{{range .Certificates}}<div>{{certalg .}}</div>{{end}}</td></tr>{{end}}{{end}}
   </table></div>
   {{end}}
