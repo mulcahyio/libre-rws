@@ -108,3 +108,10 @@ exit 0
 == python3 scripts/qms/needs.py --module libredvt --prefix DVT (re-run after adding DVT-SRS-186…188 to UN-12)
 User needs: 12. Requirements: 112 (111 not retired). Not traced to a need: 0. Unknown or retired citations: 0.
 exit 0
+== mdlinks negative control (ran 2026-12-14): link in docs/dhf/libredvt/evidence/v0.3-pq-fix/README.md broken on purpose
+checked 106 files, 1 broken links (docs/dhf/libredvt/evidence/v0.3-pq-fix/README.md: missing ../../SRSX.md)
+== restored
+checked 106 files, 0 broken links
+== gitleaks v8.30.1, 2026-12-15 08:03 EST, approved by Patrick Mulcahy
+-- detect --no-git on the 147 files changed in master..HEAD (copied to a scratch directory): no leaks found
+-- git --log-opts=master..HEAD (the branch commits): no leaks found

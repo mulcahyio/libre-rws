@@ -63,7 +63,7 @@ Live probes on 2026-12-14 (vault `Attachments/LibreDVT PQC Gap Analysis
 | `03a-mutation-first-run.log` | first run of the same script | 21 killed, 1 **invalid**: mutant A03 (`if false {` left the loop variable unused, so it did not compile). The mutant was rewritten to `if c == "x" {` and the whole run repeated (`03-mutation.log`). Kept as a deviation. |
 | `04-system-compare.log` | `libre/dvt:0.2.0` vs `libre/dvt:0.3.0-dev-pqfix`, same peers and PKI (LibreDCM TLS and plain, Orthanc + DICOMweb, DCMTK 3.6.7 in four set-ups, sample PACS) | 9 runs, 156 assertions, **0 differences**; secret check 101 artefacts, 0 leaks |
 | `05-trivy.log` | pinned Trivy 0.76.2 (CI digest) on `libre/dvt:0.3.0-dev-pqfix` | OS HIGH/CRITICAL fixable: 0 (gate exit 0) |
-| `06-gate.log` | fmt, vet (plain, official, engines), race tests of the whole repository, official tests, gosec v2.30.0 on `modules/dvt`, govulncheck v1.9.0, trace (3 modules), needs (3 modules), mdlinks, dcs, 26 QMS tool tests | all exit 0 after one fix: `needs.py --module libredvt` first reported the 3 new requirements without a user need; they were added to UN-12 and the re-run is in the log |
+| `06-gate.log` | gitleaks v8.30.1 (changed files and branch commits: no leaks), fmt, vet (plain, official, engines), race tests of the whole repository, official tests, gosec v2.30.0 on `modules/dvt`, govulncheck v1.9.0, trace (3 modules), needs (3 modules), mdlinks, dcs, 26 QMS tool tests | all exit 0 after one fix: `needs.py --module libredvt` first reported the 3 new requirements without a user need; they were added to UN-12 and the re-run is in the log |
 | `07-image-equivalence.log` | `git archive` of commit `9c84587`, every file outside `docs/` compared with the snapshot the image and the engines run were built from | 532 files, 0 differences, 0 extra files |
 
 Image `libre/dvt:0.3.0-dev-pqfix` =
@@ -110,16 +110,14 @@ ML-DSA-87 is classical), `TestAuthSummary`, `TestPQProbeWorkerContract`
    AES-256) is unchanged under the new offer (note added to
    `testdata/sclient/README.md`).
 
-## Open before push
+## Secret scan before push
 
-- **gitleaks scan of the changed and new files** and the append of the
-  link-check negative control to `06-gate.log`: the command that did both
-  waited for an approval prompt that timed out (2026-12-14), so it did not
-  run and was not retried. The negative control itself ran in an earlier
-  command (`README.md` link broken on purpose: 1 broken; restored: 0). An
-  earlier gitleaks run on the same set of files, before the comparison
-  run and the README were finished, found no leaks. Both are to be re-run
-  with Patrick present before the push.
+The first attempt (2026-12-14) waited for an approval prompt that timed
+out, so it did not run. Patrick Mulcahy approved it on 2026-12-15 and it
+ran before the push (`06-gate.log`): gitleaks v8.30.1 on the 147 files
+changed in `master..HEAD` and on the branch commits found no leaks. The
+link-check negative control (one link broken on purpose: 1 broken;
+restored: 0) is in the same log.
 
 ## Not covered
 
