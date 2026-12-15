@@ -64,6 +64,7 @@ Live probes on 2026-12-14 (vault `Attachments/LibreDVT PQC Gap Analysis
 | `04-system-compare.log` | `libre/dvt:0.2.0` vs `libre/dvt:0.3.0-dev-pqfix`, same peers and PKI (LibreDCM TLS and plain, Orthanc + DICOMweb, DCMTK 3.6.7 in four set-ups, sample PACS) | 9 runs, 156 assertions, **0 differences**; secret check 101 artefacts, 0 leaks |
 | `05-trivy.log` | pinned Trivy 0.76.2 (CI digest) on `libre/dvt:0.3.0-dev-pqfix` | OS HIGH/CRITICAL fixable: 0 (gate exit 0) |
 | `06-gate.log` | fmt, vet (plain, official, engines), race tests of the whole repository, official tests, gosec v2.30.0 on `modules/dvt`, govulncheck v1.9.0, trace (3 modules), needs (3 modules), mdlinks, dcs, 26 QMS tool tests | all exit 0 after one fix: `needs.py --module libredvt` first reported the 3 new requirements without a user need; they were added to UN-12 and the re-run is in the log |
+| `07-image-equivalence.log` | `git archive` of commit `9c84587`, every file outside `docs/` compared with the snapshot the image and the engines run were built from | 532 files, 0 differences, 0 extra files |
 
 Image `libre/dvt:0.3.0-dev-pqfix` =
 `sha256:5454ddf9cae44b1f4ee2a6a7afce1680ba113c40029c588f467eebdfa2c80cf8`,
