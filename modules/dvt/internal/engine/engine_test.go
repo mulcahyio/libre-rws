@@ -184,7 +184,9 @@ func TestValidateEngineFailuresNeverPass(t *testing.T) {
 		missingBinary        bool
 	}{
 		{"dciodvfy missing", ok, "", true},
-		{"dciodvfy crashes", `kill -SEGV $$`, "", false},
+		// SIGKILL, not SIGSEGV: any death by signal exercises the same path,
+		// and SIGKILL leaves no core dump for systemd-coredump to report.
+		{"dciodvfy crashes", `kill -KILL $$`, "", false},
 		{"dciodvfy hangs", `sleep 30`, "", false},
 		{"dciodvfy garbage", `echo "%%% corrupt"; exit 0`, "", false},
 		{"worker crashes", ok, "crash", false},
