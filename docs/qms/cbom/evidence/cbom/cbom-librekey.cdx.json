@@ -1,0 +1,153 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:b8fe74b0-adc9-555b-9b9e-5c6658f3d0f6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "type": "application",
+      "bom-ref": "librekey",
+      "name": "librekey"
+    },
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "scripts/qms/cbom.py"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "libre:inventory",
+        "value": "docs/qms/cryptography-inventory.md"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "librekey:A11",
+      "name": "Ed25519",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "cryptoFunctions": [
+            "keygen",
+            "sign",
+            "verify"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "libre:status",
+          "value": "flagged-accepted"
+        },
+        {
+          "name": "libre:purpose",
+          "value": "LibreKey licence v1 signatures, verified by LibreDCM's licence client (replaced by the v2 hybrid, cards L6a/L6b); LibreDVT recognises Ed25519 certificates to flag them and uses one as a test-peer positive control"
+        },
+        {
+          "name": "libre:location",
+          "value": "third_party/librekey/license"
+        },
+        {
+          "name": "libre:location",
+          "value": "third_party/librekey/license/license.go"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "librekey:A17",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "cryptoFunctions": [
+            "digest"
+          ],
+          "nistQuantumSecurityLevel": 2
+        }
+      },
+      "properties": [
+        {
+          "name": "libre:status",
+          "value": "approved"
+        },
+        {
+          "name": "libre:purpose",
+          "value": "Integrity hashes and fingerprints (files, plans, certificates, configuration, licence key IDs)"
+        },
+        {
+          "name": "libre:location",
+          "value": "third_party/librekey/fingerprint"
+        },
+        {
+          "name": "libre:location",
+          "value": "third_party/librekey/license"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "librekey:A19",
+      "name": "Operating-system CSPRNG",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "drbg",
+          "cryptoFunctions": [
+            "generate"
+          ],
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "libre:status",
+          "value": "approved"
+        },
+        {
+          "name": "libre:purpose",
+          "value": "Keys, salts, tokens, session IDs, UIDs (`crypto/rand`)"
+        },
+        {
+          "name": "libre:location",
+          "value": "third_party/librekey/fingerprint"
+        },
+        {
+          "name": "libre:location",
+          "value": "third_party/librekey/license"
+        },
+        {
+          "name": "libre:location",
+          "value": "third_party/librekey/request"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "librekey",
+      "dependsOn": [
+        "librekey:A11",
+        "librekey:A17",
+        "librekey:A19"
+      ]
+    },
+    {
+      "ref": "librekey:A11"
+    },
+    {
+      "ref": "librekey:A17"
+    },
+    {
+      "ref": "librekey:A19"
+    }
+  ]
+}

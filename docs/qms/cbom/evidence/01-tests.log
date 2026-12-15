@@ -1,0 +1,43 @@
+# python3 -m unittest -v scripts/qms/test_qms_tools.py (2026-12-15 13:59 EST, Python 3.14.9)
+test_allowed_forms_pass (scripts.qms.test_qms_tools.CbomTests.test_allowed_forms_pass) ... ok
+test_asset_products_must_match_where_it_is_used (scripts.qms.test_qms_tools.CbomTests.test_asset_products_must_match_where_it_is_used) ... ok
+test_clean_inventory_passes_and_writes_identical_cyclonedx_16 (scripts.qms.test_qms_tools.CbomTests.test_clean_inventory_passes_and_writes_identical_cyclonedx_16) ... ok
+test_flagged_use_needs_a_flagged_accepted_asset (scripts.qms.test_qms_tools.CbomTests.test_flagged_use_needs_a_flagged_accepted_asset) ... ok
+test_new_flagged_use_fails_with_file_and_line (scripts.qms.test_qms_tools.CbomTests.test_new_flagged_use_fails_with_file_and_line) ... ok
+test_python_worker_flagged_use_and_imports (scripts.qms.test_qms_tools.CbomTests.test_python_worker_flagged_use_and_imports) ... ok
+test_stale_rows_fail (scripts.qms.test_qms_tools.CbomTests.test_stale_rows_fail) ... ok
+test_test_files_are_not_scanned (scripts.qms.test_qms_tools.CbomTests.test_test_files_are_not_scanned) ... ok
+test_undeclared_crypto_import_fails (scripts.qms.test_qms_tools.CbomTests.test_undeclared_crypto_import_fails) ... ok
+test_write_refused_when_check_fails (scripts.qms.test_qms_tools.CbomTests.test_write_refused_when_check_fails) ... ok
+test_garbage_document_fails (scripts.qms.test_qms_tools.DcsTests.test_garbage_document_fails) ... ok
+test_generated_block_missing (scripts.qms.test_qms_tools.DcsTests.test_generated_block_missing) ... ok
+test_missing_document_fails (scripts.qms.test_qms_tools.DcsTests.test_missing_document_fails) ... ok
+test_missing_source_fails (scripts.qms.test_qms_tools.DcsTests.test_missing_source_fails) ... ok
+test_qr_class_removed_from_server_config (scripts.qms.test_qms_tools.DcsTests.test_qr_class_removed_from_server_config) ... ok
+test_query_key_matching_type_changed (scripts.qms.test_qms_tools.DcsTests.test_query_key_matching_type_changed) ... ok
+test_query_level_column_dropped (scripts.qms.test_qms_tools.DcsTests.test_query_level_column_dropped) ... ok
+test_real_statement_passes (scripts.qms.test_qms_tools.DcsTests.test_real_statement_passes) ... ok
+test_required_section_and_draft_mark (scripts.qms.test_qms_tools.DcsTests.test_required_section_and_draft_mark) ... ok
+test_setting_added_to_code (scripts.qms.test_qms_tools.DcsTests.test_setting_added_to_code) ... ok
+test_storage_class_added_to_code (scripts.qms.test_qms_tools.DcsTests.test_storage_class_added_to_code) ... ok
+test_storage_class_removed_from_document (scripts.qms.test_qms_tools.DcsTests.test_storage_class_removed_from_document) ... ok
+test_transfer_syntax_removed_from_code (scripts.qms.test_qms_tools.DcsTests.test_transfer_syntax_removed_from_code) ... ok
+test_good_links_pass (scripts.qms.test_qms_tools.MdLinksTests.test_good_links_pass) ... ok
+test_links_in_code_blocks_ignored (scripts.qms.test_qms_tools.MdLinksTests.test_links_in_code_blocks_ignored) ... ok
+test_missing_file_and_anchor_fail (scripts.qms.test_qms_tools.MdLinksTests.test_missing_file_and_anchor_fail) ... ok
+test_all_traced_with_shorthand (scripts.qms.test_qms_tools.NeedsTests.test_all_traced_with_shorthand) ... ok
+test_retired_or_unknown_citation_fails (scripts.qms.test_qms_tools.NeedsTests.test_retired_or_unknown_citation_fails) ... ok
+test_unserved_requirement_fails (scripts.qms.test_qms_tools.NeedsTests.test_unserved_requirement_fails) ... ok
+test_new_dependency_is_flagged (scripts.qms.test_qms_tools.SoupTests.test_new_dependency_is_flagged) ... ok
+test_regeneration_is_identical (scripts.qms.test_qms_tools.SoupTests.test_regeneration_is_identical) ... ok
+test_all_active_verified_passes (scripts.qms.test_qms_tools.TraceTests.test_all_active_verified_passes) ... ok
+test_fuzz_targets_and_manual_evidence_count (scripts.qms.test_qms_tools.TraceTests.test_fuzz_targets_and_manual_evidence_count) ... ok
+test_tag_must_be_directly_above_test (scripts.qms.test_qms_tools.TraceTests.test_tag_must_be_directly_above_test) ... ok
+test_unknown_and_retired_ids_fail (scripts.qms.test_qms_tools.TraceTests.test_unknown_and_retired_ids_fail) ... ok
+test_untested_active_fails (scripts.qms.test_qms_tools.TraceTests.test_untested_active_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 1.476s
+
+OK
+exit 0

@@ -24,6 +24,7 @@ command output from 2026-11-10 unless stated.
 | `scripts/qms/needs.py` | repo version | High | Scripted tests | Fit |
 | `scripts/qms/mdlinks.py` | repo version | Medium | Scripted tests | Fit |
 | `scripts/qms/soup.py` | repo version | Medium | Scripted tests (regeneration identical; new dependency flagged); one defect fixed | Fit |
+| `scripts/qms/cbom.py` | repo version (issue #79) | High | Scripted tests (10 in `test_qms_tools.py`), mutation check (16/16), six positive controls on the real tree, CycloneDX 1.6 schema check of the output with `cyclonedx-cli` (independent) | Fit, pending review |
 | `scripts/qms/part11_check.py` | repo version | Medium | Live run (10/10) and negative test | Fit |
 | `scripts/qms/release-verify.sh` | repo version | High | Used for 0.2.0-beta.1; review of the script | Fit with findings |
 | `scripts/qms/release-sign.sh`, `release-verify-signatures.sh` | repo version (issue #71) | High | Scripted positive and negative controls with throwaway keys (`test_release_signing.py`, 14 tests), mutation check (11/11), run in CI in a pinned OpenSSH 10.6 container; RSA-3072 fallback checked on Ubuntu 24.04 (OpenSSH 9.6) | Fit, pending review |
@@ -141,6 +142,28 @@ command output from 2026-11-10 unless stated.
   risk text in `soup.md` still said "C-STORE refused" (behaviour changed by
   issue #5); corrected.
 - **Re-validate:** automatically on every change (tests in CI).
+
+## `scripts/qms/cbom.py` (CBOM and flagged-algorithm check)
+
+- **Intended use:** compare the code with
+  [`docs/qms/cryptography-inventory.md`](../cryptography-inventory.md) and
+  fail CI on a new crypto import, a new flagged-algorithm use (SDP §4.2
+  rule 7) or a stale row; write one CycloneDX 1.6 CBOM per product (issue
+  #79, PQC card L1).
+- **Risk: high.** A silent pass would let a flagged algorithm into a
+  product unnoticed.
+- **Activities:** scripted tests in `scripts/qms/test_qms_tools.py`
+  (`CbomTests`, 10 tests, run in CI); mutation check with 16 mutants; six
+  realistic regressions on a snapshot of the real tree; independent schema
+  check of all four CBOMs with the OWASP CycloneDX CLI, plus an invalid
+  negative control.
+- **Results:** [`cbom/evidence/`](../cbom/evidence/README.md). All tests
+  pass, 16/16 mutants are killed, 6/6 regressions fail at the right file
+  and line, 4/4 CBOMs are valid and the negative control is rejected.
+  What the check cannot see (defaults chosen by libraries, names built at
+  run time) is listed there as residual.
+- **Re-validate:** automatically on every change (tests in CI); re-run the
+  mutation check when `cbom.py` changes.
 
 ## `scripts/qms/part11_check.py`
 

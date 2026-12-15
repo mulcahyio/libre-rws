@@ -45,6 +45,8 @@ jobs:
         run: go run golang.org/x/vuln/cmd/govulncheck@v1.9.0 ./...
       - name: SBOM (CycloneDX)
         run: go run github.com/CycloneDX/cyclonedx-gomod/cmd/cyclonedx-gomod@v1.12.0 mod -licenses -json -output sbom.cdx.json .
+      - name: CBOM and flagged-algorithm check (SDP §4.2 rule 7, issue #79)
+        run: python3 scripts/qms/cbom.py --check --write cbom
       - name: Trace check (requirements to tests)
         # Blocking since 2026-11-10: every active requirement has verification.
         run: python3 scripts/qms/trace.py --check
@@ -79,6 +81,7 @@ jobs:
           name: qms-records
           path: |
             sbom.cdx.json
+            cbom/
             gosec-*.txt
             release-signing-tests.txt
 

@@ -9,6 +9,7 @@ and tick each item. A release without a complete record is not a release.
 - [ ] `python3 scripts/qms/trace.py --check`: every non-retired requirement verified by at least one test (or a documented manual test)
 - [ ] `govulncheck ./...`: no unassessed findings; each finding documented with exploitability and patient-safety impact
 - [ ] SBOM generated for the release build (`sbom.cdx.json`)
+- [ ] CBOM: `python3 scripts/qms/cbom.py --check --write cbom` passes on the release commit; the product's `cbom-<product>.cdx.json` is attached next to the SBOM; any new Flagged-uses row since the last release has its risk assessment (SDP §4.2 rule 7)
 - [ ] Unresolved anomaly list reviewed; each open anomaly has a safety impact assessment and none is unacceptable
 - [ ] Base image pinned by digest; Go toolchain version recorded
 - [ ] LibreDVT releases: post-quantum watch items re-checked and the result written in the record (LibreDVT decision log entry 44): DICOM Supplement 254 status, draft-ietf-tls-mlkem status, CISA CBOM minimum elements
