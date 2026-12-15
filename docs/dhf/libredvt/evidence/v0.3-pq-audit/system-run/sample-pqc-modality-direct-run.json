@@ -1,0 +1,593 @@
+{
+  "id": "20261215-171652-00c4994b",
+  "plan": "PQC readiness audit (DIMSE)",
+  "plan_sha256": "81c5af1edd6a6a2bc7b1ba48ae0c96b6d4452273803987ac47bd5f75609578fc",
+  "target": "example-clinic-modality-direct",
+  "target_desc": "example-clinic-modality-direct (modality.lab.example:11112, called AE LEGACYMOD, calling AE AUDITOR, TLS 1.2+, class production)",
+  "target_info": {
+    "name": "example-clinic-modality-direct",
+    "class": "production",
+    "protocol": "dimse",
+    "endpoint": "modality.lab.example:11112"
+  },
+  "started": "2026-12-15T17:16:52.116850591Z",
+  "finished": "2026-12-15T17:16:54.909226847Z",
+  "steps": [
+    {
+      "id": "negotiate-verification",
+      "type": "associate",
+      "status": "passed",
+      "messages": [
+        "3 assertion(s) checked; verdict pass",
+        "TLS: TLSv1.3 TLS_AES_256_GCM_SHA384, certificate verified; peer subject \"O=Example Clinic Lab,CN=modality.lab.example\", issuer \"O=Example Clinic Lab,CN=Example Clinic Lab CA\", SAN DNS [modality.lab.example], SAN IP [], valid 2026-12-15T17:16:48.000Z to 2026-12-17T17:16:48.000Z, SHA-256 3b7a0e78385e287452291ddd4d656fe8764734655ae453003c2a2a45e1f2d4f2; client certificate offered: false",
+        "association accepted; max PDU 16384, Implementation Class UID \"1.2.276.0.7230010.3.0.3.6.7\", Version Name \"OFFIS_DCMTK_367\""
+      ],
+      "started": "2026-12-15T17:16:52.579922423Z",
+      "duration": 218218157,
+      "verdict": "pass",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "example-clinic-modality-direct",
+          "class": "production",
+          "protocol": "dimse",
+          "endpoint": "modality.lab.example:11112"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "tls",
+            "operation": "TLS-HANDSHAKE",
+            "endpoint": "modality.lab.example:11112",
+            "started": "2026-12-15T17:16:52.742Z",
+            "duration_ms": 5,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "verified": true,
+              "peer": {
+                "subject": "O=Example Clinic Lab,CN=modality.lab.example",
+                "issuer": "O=Example Clinic Lab,CN=Example Clinic Lab CA",
+                "san_dns": [
+                  "modality.lab.example"
+                ],
+                "not_before": "2026-12-15T17:16:48.000Z",
+                "not_after": "2026-12-17T17:16:48.000Z",
+                "sha256": "3b7a0e78385e287452291ddd4d656fe8764734655ae453003c2a2a45e1f2d4f2"
+              },
+              "client_cert_sent": false
+            }
+          },
+          {
+            "seq": 2,
+            "protocol": "dimse",
+            "operation": "A-ASSOCIATE",
+            "endpoint": "modality.lab.example:11112",
+            "started": "2026-12-15T17:16:52.748Z",
+            "duration_ms": 40,
+            "outcome": "completed",
+            "association": {
+              "result": "accepted",
+              "max_pdu": 16384,
+              "impl_class_uid": "1.2.276.0.7230010.3.0.3.6.7",
+              "impl_version": "OFFIS_DCMTK_367",
+              "contexts": [
+                {
+                  "id": 1,
+                  "abstract_syntax": "1.2.840.10008.1.1",
+                  "proposed_transfer_syntaxes": [
+                    "1.2.840.10008.1.2.1",
+                    "1.2.840.10008.1.2"
+                  ],
+                  "result": "accepted",
+                  "accepted_transfer_syntax": "1.2.840.10008.1.2.1"
+                }
+              ],
+              "released": true
+            }
+          },
+          {
+            "seq": 3,
+            "protocol": "dimse",
+            "operation": "A-RELEASE",
+            "endpoint": "modality.lab.example:11112",
+            "started": "2026-12-15T17:16:52.788Z",
+            "duration_ms": 0,
+            "outcome": "completed"
+          }
+        ],
+        "assertions": [
+          {
+            "id": "assoc.result",
+            "subject": "modality.lab.example:11112",
+            "expected": "accepted",
+            "actual": "accepted",
+            "outcome": "pass"
+          },
+          {
+            "id": "assoc.context.result",
+            "subject": "context 1 (1.2.840.10008.1.1)",
+            "expected": "accepted",
+            "actual": "accepted",
+            "outcome": "pass"
+          },
+          {
+            "id": "assoc.release",
+            "subject": "modality.lab.example:11112",
+            "expected": "released",
+            "actual": "released",
+            "outcome": "pass"
+          }
+        ],
+        "redactions": 0
+      }
+    },
+    {
+      "id": "echo-over-tls",
+      "type": "echo",
+      "status": "passed",
+      "messages": [
+        "TLS: TLSv1.3 TLS_AES_256_GCM_SHA384, certificate verified; peer subject \"O=Example Clinic Lab,CN=modality.lab.example\", issuer \"O=Example Clinic Lab,CN=Example Clinic Lab CA\", SAN DNS [modality.lab.example], SAN IP [], valid 2026-12-15T17:16:48.000Z to 2026-12-17T17:16:48.000Z, SHA-256 3b7a0e78385e287452291ddd4d656fe8764734655ae453003c2a2a45e1f2d4f2; client certificate offered: false",
+        "C-ECHO status 0x0000 (Success)"
+      ],
+      "started": "2026-12-15T17:16:52.798152533Z",
+      "duration": 382583058,
+      "details": "{\"associated\": true, \"status\": 0, \"tls\": {\"cipher\": \"TLS_AES_256_GCM_SHA384\", \"client_cert_sent\": false, \"peer\": {\"issuer\": \"O=Example Clinic Lab,CN=Example Clinic Lab CA\", \"not_after\": \"2026-12-17T17:16:48.000Z\", \"not_before\": \"2026-12-15T17:16:48.000Z\", \"san_dns\": [\"modality.lab.example\"], \"san_ip\": [], \"sha256\": \"3b7a0e78385e287452291ddd4d656fe8764734655ae453003c2a2a45e1f2d4f2\", \"subject\": \"O=Example Clinic Lab,CN=modality.lab.example\"}, \"verified\": true, \"version\": \"TLSv1.3\"}}\n"
+    },
+    {
+      "id": "plaintext-refused",
+      "type": "tls_reject",
+      "status": "passed",
+      "messages": [
+        "1 assertion(s) checked; verdict pass"
+      ],
+      "started": "2026-12-15T17:16:53.180751199Z",
+      "duration": 162820513,
+      "verdict": "pass",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "example-clinic-modality-direct",
+          "class": "production",
+          "protocol": "dimse",
+          "endpoint": "modality.lab.example:11112"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "dimse",
+            "operation": "A-ASSOCIATE",
+            "endpoint": "modality.lab.example:11112",
+            "started": "2026-12-15T17:16:53.335Z",
+            "duration_ms": 0,
+            "outcome": "refused",
+            "association": {
+              "result": "no_response",
+              "released": false
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "id": "tls_reject.refused",
+            "subject": "plaintext",
+            "expected": "refused",
+            "actual": "refused",
+            "outcome": "pass",
+            "message": "connection_reset: the connection was reset (ConnectionResetError)"
+          }
+        ],
+        "redactions": 0
+      }
+    },
+    {
+      "id": "tls10-refused",
+      "type": "tls_reject",
+      "status": "passed",
+      "messages": [
+        "1 assertion(s) checked; verdict pass"
+      ],
+      "started": "2026-12-15T17:16:53.343587387Z",
+      "duration": 165358301,
+      "verdict": "pass",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "example-clinic-modality-direct",
+          "class": "production",
+          "protocol": "dimse",
+          "endpoint": "modality.lab.example:11112"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "tls",
+            "operation": "TLS-HANDSHAKE",
+            "endpoint": "modality.lab.example:11112",
+            "started": "2026-12-15T17:16:53.499Z",
+            "duration_ms": 0,
+            "outcome": "refused",
+            "error": {
+              "kind": "tls",
+              "message": "the target sent a TLS alert: TLSV1_ALERT_PROTOCOL_VERSION"
+            },
+            "tls": {
+              "version": "",
+              "cipher": "",
+              "verified": false,
+              "client_cert_sent": false
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "id": "tls_reject.refused",
+            "subject": "TLS 1.0 only",
+            "expected": "refused",
+            "actual": "refused",
+            "outcome": "pass",
+            "message": "handshake_alert: the target sent a TLS alert: TLSV1_ALERT_PROTOCOL_VERSION"
+          }
+        ],
+        "redactions": 0
+      }
+    },
+    {
+      "id": "tls11-refused",
+      "type": "tls_reject",
+      "status": "passed",
+      "messages": [
+        "1 assertion(s) checked; verdict pass"
+      ],
+      "started": "2026-12-15T17:16:53.508957457Z",
+      "duration": 165820485,
+      "verdict": "pass",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "example-clinic-modality-direct",
+          "class": "production",
+          "protocol": "dimse",
+          "endpoint": "modality.lab.example:11112"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "tls",
+            "operation": "TLS-HANDSHAKE",
+            "endpoint": "modality.lab.example:11112",
+            "started": "2026-12-15T17:16:53.666Z",
+            "duration_ms": 0,
+            "outcome": "refused",
+            "error": {
+              "kind": "tls",
+              "message": "the target sent a TLS alert: TLSV1_ALERT_PROTOCOL_VERSION"
+            },
+            "tls": {
+              "version": "",
+              "cipher": "",
+              "verified": false,
+              "client_cert_sent": false
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "id": "tls_reject.refused",
+            "subject": "TLS 1.1 only",
+            "expected": "refused",
+            "actual": "refused",
+            "outcome": "pass",
+            "message": "handshake_alert: the target sent a TLS alert: TLSV1_ALERT_PROTOCOL_VERSION"
+          }
+        ],
+        "redactions": 0
+      }
+    },
+    {
+      "id": "pqc-readiness",
+      "type": "tls_pq",
+      "status": "failed",
+      "messages": [
+        "Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps.",
+        "probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-15T17:16:53Z: TLSv1.3, group secp256r1 (classical), cipher TLS_AES_256_GCM_SHA384",
+        "probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-15T17:16:54Z: TLSv1.3, group secp256r1 (classical), cipher TLS_AES_256_GCM_SHA384",
+        "probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-15T17:16:54Z: refused by the target (TLS alert 40)",
+        "probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-15T17:16:54Z: refused by the target (TLS alert 40)",
+        "probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-15T17:16:54Z: TLSv1.2, group DH-2048 (classical), cipher DHE-RSA-AES256-GCM-SHA384",
+        "fail tls_pq.default_pq default offer: expected a pq-hybrid or pq group, got secp256r1 (classical) ",
+        "warn tls_pq.classical_tls13_accepted classical offer: expected refused, got TLSv1.3, group secp256r1 (classical) classical key exchange accepted on TLS 1.3: the target could refuse classical groups on TLS 1.3 and still meet DICOM PS3.15 B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035)",
+        "warn tls_pq.classical_tls12_accepted tls12 offer: expected refused, got TLSv1.2, group DH-2048 (classical) classical key exchange accepted on TLS 1.2, which cannot carry ML-KEM; DICOM PS3.15 B.12/B.13 servers must support TLS 1.2, so removing it (TLS 1.3 only, or a gateway for TLS 1.2 clients) takes the link outside B.12/B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035)",
+        "fail tls_pq.certificate_not_flagged certificate 0 of the chain (CN=modality.lab.example,O=Example Clinic Lab): RSA 2048, ECDSA-SHA384: expected no flagged algorithm, got flagged RSA-2048 key (below 3072 bits, SDP §4.2 rule 3)"
+      ],
+      "started": "2026-12-15T17:16:53.674792414Z",
+      "duration": 879588430,
+      "details": {
+        "classical": "{\"argv\": [\"s_client\", \"-connect\", \"modality.lab.example:11112\", \"-no-interactive\", \"-no_ticket\", \"-showcerts\", \"-verify_return_error\", \"-min_protocol\", \"TLSv1.2\", \"-groups\", \"x25519:secp256r1:secp384r1:secp521r1\", \"-servername\", \"modality.lab.example\", \"-verify_hostname\", \"modality.lab.example\", \"-CAfile\", \"/pki/ca.crt\"], \"ciphersuites\": \"\", \"client_cert_sent\": false, \"duration_ms\": 8, \"endpoint\": \"modality.lab.example:11112\", \"exit\": 0, \"groups\": \"x25519:secp256r1:secp384r1:secp521r1\", \"offer\": \"classical\", \"started\": \"2026-12-15T17:16:54.012Z\", \"stderr\": \"Connecting to 172.26.0.2\\ndepth=1 O=Example Clinic Lab, CN=Example Clinic Lab CA\\nverify return:1\\ndepth=0 O=Example Clinic Lab, CN=modality.lab.example\\nverify return:1\\n\", \"stdout\": \"CONNECTED(00000003)\\n---\\nCertificate chain\\n 0 s:O=Example Clinic Lab, CN=modality.lab.example\\n   i:O=Example Clinic Lab, CN=Example Clinic Lab CA\\n   a:PKEY: RSA, 2048 (bit); sigalg: ecdsa-with-SHA384\\n   v:NotBefore: Dec 15 17:16:48 2026 GMT; NotAfter: Dec 17 17:16:48 2026 GMT\\n-----BEGIN CERTIFICATE-----\\nMIICqTCCAi+gAwIBAgIUazxD4ONF3+svzkLpC2cNIeDypvAwCgYIKoZIzj0EAwMw\\nPTEbMBkGA1UECgwSRXhhbXBsZSBDbGluaWMgTGFiMR4wHAYDVQQDDBVFeGFtcGxl\\nIENsaW5pYyBMYWIgQ0EwHhcNMjYxMjE1MTcxNjQ4WhcNMjYxMjE3MTcxNjQ4WjA8\\nMRswGQYDVQQKDBJFeGFtcGxlIENsaW5pYyBMYWIxHTAbBgNVBAMMFG1vZGFsaXR5\\nLmxhYi5leGFtcGxlMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAv8M9\\nc8ZrVtFCqHulkVRMKrqwmNaUFy9up4jzjCdVD5U6n4h3aMnyhMcj7AvAwzBMc2Fw\\nWY7PqclxHe9bKqjgbSAF4KFA/PPj+m00fmgY6FV2F735FWgucaQzL2pQgSLCFaXc\\nZqRsQafNeO6yTSIL1x5Hx+obmvSos3tf4B24OPXuCnx8x065j/Z9cmzt87aTX2Gp\\nMGOMb+WkHr96nKOKT2ctQqyYm8DeHC1DkMXmcEJRTiCbPyYtbXoZQIIYcOE2IaQh\\nJ5+Sn13H39BrDPPeFwAks1x+ApwTj/bGK940TwVy3JYtfWutfjdMKv5U0O/FS3fD\\n8xwq9vAmUDRZonaIlQIDAQABo0MwQTAfBgNVHREEGDAWghRtb2RhbGl0eS5sYWIu\\nZXhhbXBsZTATBgNVHSUEDDAKBggrBgEFBQcDATAJBgNVHRMEAjAAMAoGCCqGSM49\\nBAMDA2gAMGUCMCwc/bK0cELzJX3Y7luy8FUeyuKDPTz8ovU4SrFd4krqDXt4hCQ6\\nbM40mS7fRzWQ0wIxANGXK3CbMdaNjYDcI29IZ1cBVFsBYevOCG9yYbYLyitjARUd\\nKUMN7QRFeKTkwvjRew==\\n-----END CERTIFICATE-----\\n---\\nServer certificate\\nsubject=O=Example Clinic Lab, CN=modality.lab.example\\nissuer=O=Example Clinic Lab, CN=Example Clinic Lab CA\\n---\\nNo client certificate CA names sent\\nPeer signing digest: SHA256\\nPeer signature type: rsa_pss_rsae_sha256\\nPeer Temp Key: ECDH, prime256v1, 256 bits\\n---\\nSSL handshake has read 1367 bytes and written 773 bytes\\nVerification: OK\\nVerified peername: modality.lab.example\\n---\\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\\nProtocol: TLSv1.3\\nServer public key is 2048 bit\\nThis TLS version forbids renegotiation.\\nCompression: NONE\\nExpansion: NONE\\nNo ALPN negotiated\\nEarly data was not sent\\nVerify return code: 0 (ok)\\n---\\n\", \"timed_out\": false, \"tls_max\": \"\", \"truncated\": false}\n",
+        "cnsa": "{\"argv\": [\"s_client\", \"-connect\", \"modality.lab.example:11112\", \"-no-interactive\", \"-no_ticket\", \"-showcerts\", \"-verify_return_error\", \"-min_protocol\", \"TLSv1.2\", \"-groups\", \"SecP384r1MLKEM1024:MLKEM1024\", \"-ciphersuites\", \"TLS_AES_256_GCM_SHA384\", \"-servername\", \"modality.lab.example\", \"-verify_hostname\", \"modality.lab.example\", \"-CAfile\", \"/pki/ca.crt\"], \"ciphersuites\": \"TLS_AES_256_GCM_SHA384\", \"client_cert_sent\": false, \"duration_ms\": 5, \"endpoint\": \"modality.lab.example:11112\", \"exit\": 1, \"groups\": \"SecP384r1MLKEM1024:MLKEM1024\", \"offer\": \"cnsa\", \"started\": \"2026-12-15T17:16:54.359Z\", \"stderr\": \"Connecting to 172.26.0.2\\n8017DB85417F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40\\n\", \"stdout\": \"CONNECTED(00000003)\\n---\\nno peer certificate available\\n---\\nNo client certificate CA names sent\\nNegotiated TLS1.3 group: \u003cNULL\u003e\\n---\\nSSL handshake has read 7 bytes and written 1947 bytes\\nVerification: OK\\n---\\nNew, (NONE), Cipher is (NONE)\\nProtocol: TLSv1.3\\nThis TLS version forbids renegotiation.\\nCompression: NONE\\nExpansion: NONE\\nNo ALPN negotiated\\nEarly data was not sent\\nVerify return code: 0 (ok)\\n---\\n\", \"timed_out\": false, \"tls_max\": \"\", \"truncated\": false}\n",
+        "default": "{\"argv\": [\"s_client\", \"-connect\", \"modality.lab.example:11112\", \"-no-interactive\", \"-no_ticket\", \"-showcerts\", \"-verify_return_error\", \"-min_protocol\", \"TLSv1.2\", \"-groups\", \"*X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072\", \"-servername\", \"modality.lab.example\", \"-verify_hostname\", \"modality.lab.example\", \"-CAfile\", \"/pki/ca.crt\"], \"ciphersuites\": \"\", \"client_cert_sent\": false, \"duration_ms\": 9, \"endpoint\": \"modality.lab.example:11112\", \"exit\": 0, \"groups\": \"*X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072\", \"offer\": \"default\", \"started\": \"2026-12-15T17:16:53.834Z\", \"stderr\": \"Connecting to 172.26.0.2\\ndepth=1 O=Example Clinic Lab, CN=Example Clinic Lab CA\\nverify return:1\\ndepth=0 O=Example Clinic Lab, CN=modality.lab.example\\nverify return:1\\n\", \"stdout\": \"CONNECTED(00000003)\\n---\\nCertificate chain\\n 0 s:O=Example Clinic Lab, CN=modality.lab.example\\n   i:O=Example Clinic Lab, CN=Example Clinic Lab CA\\n   a:PKEY: RSA, 2048 (bit); sigalg: ecdsa-with-SHA384\\n   v:NotBefore: Dec 15 17:16:48 2026 GMT; NotAfter: Dec 17 17:16:48 2026 GMT\\n-----BEGIN CERTIFICATE-----\\nMIICqTCCAi+gAwIBAgIUazxD4ONF3+svzkLpC2cNIeDypvAwCgYIKoZIzj0EAwMw\\nPTEbMBkGA1UECgwSRXhhbXBsZSBDbGluaWMgTGFiMR4wHAYDVQQDDBVFeGFtcGxl\\nIENsaW5pYyBMYWIgQ0EwHhcNMjYxMjE1MTcxNjQ4WhcNMjYxMjE3MTcxNjQ4WjA8\\nMRswGQYDVQQKDBJFeGFtcGxlIENsaW5pYyBMYWIxHTAbBgNVBAMMFG1vZGFsaXR5\\nLmxhYi5leGFtcGxlMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAv8M9\\nc8ZrVtFCqHulkVRMKrqwmNaUFy9up4jzjCdVD5U6n4h3aMnyhMcj7AvAwzBMc2Fw\\nWY7PqclxHe9bKqjgbSAF4KFA/PPj+m00fmgY6FV2F735FWgucaQzL2pQgSLCFaXc\\nZqRsQafNeO6yTSIL1x5Hx+obmvSos3tf4B24OPXuCnx8x065j/Z9cmzt87aTX2Gp\\nMGOMb+WkHr96nKOKT2ctQqyYm8DeHC1DkMXmcEJRTiCbPyYtbXoZQIIYcOE2IaQh\\nJ5+Sn13H39BrDPPeFwAks1x+ApwTj/bGK940TwVy3JYtfWutfjdMKv5U0O/FS3fD\\n8xwq9vAmUDRZonaIlQIDAQABo0MwQTAfBgNVHREEGDAWghRtb2RhbGl0eS5sYWIu\\nZXhhbXBsZTATBgNVHSUEDDAKBggrBgEFBQcDATAJBgNVHRMEAjAAMAoGCCqGSM49\\nBAMDA2gAMGUCMCwc/bK0cELzJX3Y7luy8FUeyuKDPTz8ovU4SrFd4krqDXt4hCQ6\\nbM40mS7fRzWQ0wIxANGXK3CbMdaNjYDcI29IZ1cBVFsBYevOCG9yYbYLyitjARUd\\nKUMN7QRFeKTkwvjRew==\\n-----END CERTIFICATE-----\\n---\\nServer certificate\\nsubject=O=Example Clinic Lab, CN=modality.lab.example\\nissuer=O=Example Clinic Lab, CN=Example Clinic Lab CA\\n---\\nNo client certificate CA names sent\\nPeer signing digest: SHA256\\nPeer signature type: rsa_pss_rsae_sha256\\nPeer Temp Key: ECDH, prime256v1, 256 bits\\n---\\nSSL handshake has read 1367 bytes and written 2009 bytes\\nVerification: OK\\nVerified peername: modality.lab.example\\n---\\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\\nProtocol: TLSv1.3\\nServer public key is 2048 bit\\nThis TLS version forbids renegotiation.\\nCompression: NONE\\nExpansion: NONE\\nNo ALPN negotiated\\nEarly data was not sent\\nVerify return code: 0 (ok)\\n---\\n\", \"timed_out\": false, \"tls_max\": \"\", \"truncated\": false}\n",
+        "pq": "{\"argv\": [\"s_client\", \"-connect\", \"modality.lab.example:11112\", \"-no-interactive\", \"-no_ticket\", \"-showcerts\", \"-verify_return_error\", \"-min_protocol\", \"TLSv1.2\", \"-groups\", \"X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024\", \"-servername\", \"modality.lab.example\", \"-verify_hostname\", \"modality.lab.example\", \"-CAfile\", \"/pki/ca.crt\"], \"ciphersuites\": \"\", \"client_cert_sent\": false, \"duration_ms\": 5, \"endpoint\": \"modality.lab.example:11112\", \"exit\": 1, \"groups\": \"X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024\", \"offer\": \"pq\", \"started\": \"2026-12-15T17:16:54.187Z\", \"stderr\": \"Connecting to 172.26.0.2\\n80C700D0C47F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40\\n\", \"stdout\": \"CONNECTED(00000003)\\n---\\nno peer certificate available\\n---\\nNo client certificate CA names sent\\nNegotiated TLS1.3 group: \u003cNULL\u003e\\n---\\nSSL handshake has read 7 bytes and written 1504 bytes\\nVerification: OK\\n---\\nNew, (NONE), Cipher is (NONE)\\nProtocol: TLSv1.3\\nThis TLS version forbids renegotiation.\\nCompression: NONE\\nExpansion: NONE\\nNo ALPN negotiated\\nEarly data was not sent\\nVerify return code: 0 (ok)\\n---\\n\", \"timed_out\": false, \"tls_max\": \"\", \"truncated\": false}\n",
+        "tls12": "{\"argv\": [\"s_client\", \"-connect\", \"modality.lab.example:11112\", \"-no-interactive\", \"-no_ticket\", \"-showcerts\", \"-verify_return_error\", \"-min_protocol\", \"TLSv1.2\", \"-groups\", \"x25519:secp256r1:secp384r1:secp521r1\", \"-max_protocol\", \"TLSv1.2\", \"-servername\", \"modality.lab.example\", \"-verify_hostname\", \"modality.lab.example\", \"-CAfile\", \"/pki/ca.crt\"], \"ciphersuites\": \"\", \"client_cert_sent\": false, \"duration_ms\": 14, \"endpoint\": \"modality.lab.example:11112\", \"exit\": 0, \"groups\": \"x25519:secp256r1:secp384r1:secp521r1\", \"offer\": \"tls12\", \"started\": \"2026-12-15T17:16:54.530Z\", \"stderr\": \"Connecting to 172.26.0.2\\ndepth=1 O=Example Clinic Lab, CN=Example Clinic Lab CA\\nverify return:1\\ndepth=0 O=Example Clinic Lab, CN=modality.lab.example\\nverify return:1\\n\", \"stdout\": \"CONNECTED(00000003)\\n---\\nCertificate chain\\n 0 s:O=Example Clinic Lab, CN=modality.lab.example\\n   i:O=Example Clinic Lab, CN=Example Clinic Lab CA\\n   a:PKEY: RSA, 2048 (bit); sigalg: ecdsa-with-SHA384\\n   v:NotBefore: Dec 15 17:16:48 2026 GMT; NotAfter: Dec 17 17:16:48 2026 GMT\\n-----BEGIN CERTIFICATE-----\\nMIICqTCCAi+gAwIBAgIUazxD4ONF3+svzkLpC2cNIeDypvAwCgYIKoZIzj0EAwMw\\nPTEbMBkGA1UECgwSRXhhbXBsZSBDbGluaWMgTGFiMR4wHAYDVQQDDBVFeGFtcGxl\\nIENsaW5pYyBMYWIgQ0EwHhcNMjYxMjE1MTcxNjQ4WhcNMjYxMjE3MTcxNjQ4WjA8\\nMRswGQYDVQQKDBJFeGFtcGxlIENsaW5pYyBMYWIxHTAbBgNVBAMMFG1vZGFsaXR5\\nLmxhYi5leGFtcGxlMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAv8M9\\nc8ZrVtFCqHulkVRMKrqwmNaUFy9up4jzjCdVD5U6n4h3aMnyhMcj7AvAwzBMc2Fw\\nWY7PqclxHe9bKqjgbSAF4KFA/PPj+m00fmgY6FV2F735FWgucaQzL2pQgSLCFaXc\\nZqRsQafNeO6yTSIL1x5Hx+obmvSos3tf4B24OPXuCnx8x065j/Z9cmzt87aTX2Gp\\nMGOMb+WkHr96nKOKT2ctQqyYm8DeHC1DkMXmcEJRTiCbPyYtbXoZQIIYcOE2IaQh\\nJ5+Sn13H39BrDPPeFwAks1x+ApwTj/bGK940TwVy3JYtfWutfjdMKv5U0O/FS3fD\\n8xwq9vAmUDRZonaIlQIDAQABo0MwQTAfBgNVHREEGDAWghRtb2RhbGl0eS5sYWIu\\nZXhhbXBsZTATBgNVHSUEDDAKBggrBgEFBQcDATAJBgNVHRMEAjAAMAoGCCqGSM49\\nBAMDA2gAMGUCMCwc/bK0cELzJX3Y7luy8FUeyuKDPTz8ovU4SrFd4krqDXt4hCQ6\\nbM40mS7fRzWQ0wIxANGXK3CbMdaNjYDcI29IZ1cBVFsBYevOCG9yYbYLyitjARUd\\nKUMN7QRFeKTkwvjRew==\\n-----END CERTIFICATE-----\\n---\\nServer certificate\\nsubject=O=Example Clinic Lab, CN=modality.lab.example\\nissuer=O=Example Clinic Lab, CN=Example Clinic Lab CA\\n---\\nNo client certificate CA names sent\\nPeer signing digest: SHA256\\nPeer signature type: rsa_pss_rsae_sha256\\nPeer Temp Key: DH, 2048 bits\\n---\\nSSL handshake has read 1606 bytes and written 532 bytes\\nVerification: OK\\nVerified peername: modality.lab.example\\n---\\nNew, TLSv1.2, Cipher is DHE-RSA-AES256-GCM-SHA384\\nProtocol: TLSv1.2\\nServer public key is 2048 bit\\nSecure Renegotiation IS supported\\nCompression: NONE\\nExpansion: NONE\\nNo ALPN negotiated\\nVerify return code: 0 (ok)\\n---\\n\", \"timed_out\": false, \"tls_max\": \"1.2\", \"truncated\": false}\n"
+      },
+      "verdict": "fail",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "example-clinic-modality-direct",
+          "class": "production",
+          "protocol": "dimse",
+          "endpoint": "modality.lab.example:11112"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "tls",
+            "operation": "TLS-PROBE",
+            "endpoint": "modality.lab.example:11112",
+            "started": "2026-12-15T17:16:53.834Z",
+            "duration_ms": 9,
+            "outcome": "completed",
+            "probe": {
+              "offer": "default",
+              "groups": "*X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072",
+              "outcome": "completed",
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "group": "secp256r1",
+              "group_class": "classical",
+              "group_source": "Peer Temp Key",
+              "signature_type": "rsa_pss_rsae_sha256",
+              "signature_type_status": "ok",
+              "signature_type_class": "classical",
+              "authentication": "classical",
+              "certificates": [
+                {
+                  "subject": "CN=modality.lab.example,O=Example Clinic Lab",
+                  "key": "RSA 2048",
+                  "signature": "ECDSA-SHA384",
+                  "status": "flagged",
+                  "reasons": [
+                    "RSA-2048 key (below 3072 bits, SDP §4.2 rule 3)"
+                  ],
+                  "cnsa": false,
+                  "auth_class": "classical",
+                  "sha256": "3b7a0e78385e287452291ddd4d656fe8764734655ae453003c2a2a45e1f2d4f2"
+                }
+              ],
+              "client_cert_sent": false
+            }
+          },
+          {
+            "seq": 2,
+            "protocol": "tls",
+            "operation": "TLS-PROBE",
+            "endpoint": "modality.lab.example:11112",
+            "started": "2026-12-15T17:16:54.012Z",
+            "duration_ms": 8,
+            "outcome": "completed",
+            "probe": {
+              "offer": "classical",
+              "groups": "x25519:secp256r1:secp384r1:secp521r1",
+              "outcome": "completed",
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "group": "secp256r1",
+              "group_class": "classical",
+              "group_source": "Peer Temp Key",
+              "signature_type": "rsa_pss_rsae_sha256",
+              "signature_type_status": "ok",
+              "signature_type_class": "classical",
+              "authentication": "classical",
+              "certificates": [
+                {
+                  "subject": "CN=modality.lab.example,O=Example Clinic Lab",
+                  "key": "RSA 2048",
+                  "signature": "ECDSA-SHA384",
+                  "status": "flagged",
+                  "reasons": [
+                    "RSA-2048 key (below 3072 bits, SDP §4.2 rule 3)"
+                  ],
+                  "cnsa": false,
+                  "auth_class": "classical",
+                  "sha256": "3b7a0e78385e287452291ddd4d656fe8764734655ae453003c2a2a45e1f2d4f2"
+                }
+              ],
+              "client_cert_sent": false
+            }
+          },
+          {
+            "seq": 3,
+            "protocol": "tls",
+            "operation": "TLS-PROBE",
+            "endpoint": "modality.lab.example:11112",
+            "started": "2026-12-15T17:16:54.187Z",
+            "duration_ms": 5,
+            "outcome": "refused",
+            "probe": {
+              "offer": "pq",
+              "groups": "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024",
+              "outcome": "refused",
+              "detail": "the target refused the offer (TLS alert 40, handshake_failure)",
+              "alert": 40,
+              "client_cert_sent": false
+            }
+          },
+          {
+            "seq": 4,
+            "protocol": "tls",
+            "operation": "TLS-PROBE",
+            "endpoint": "modality.lab.example:11112",
+            "started": "2026-12-15T17:16:54.359Z",
+            "duration_ms": 5,
+            "outcome": "refused",
+            "probe": {
+              "offer": "cnsa",
+              "groups": "SecP384r1MLKEM1024:MLKEM1024",
+              "ciphersuites": "TLS_AES_256_GCM_SHA384",
+              "outcome": "refused",
+              "detail": "the target refused the offer (TLS alert 40, handshake_failure)",
+              "alert": 40,
+              "client_cert_sent": false
+            }
+          },
+          {
+            "seq": 5,
+            "protocol": "tls",
+            "operation": "TLS-PROBE",
+            "endpoint": "modality.lab.example:11112",
+            "started": "2026-12-15T17:16:54.53Z",
+            "duration_ms": 14,
+            "outcome": "completed",
+            "probe": {
+              "offer": "tls12",
+              "groups": "x25519:secp256r1:secp384r1:secp521r1",
+              "tls_max": "1.2",
+              "outcome": "completed",
+              "version": "TLSv1.2",
+              "cipher": "DHE-RSA-AES256-GCM-SHA384",
+              "group": "DH-2048",
+              "group_class": "classical",
+              "group_source": "Peer Temp Key",
+              "signature_type": "rsa_pss_rsae_sha256",
+              "signature_type_status": "ok",
+              "signature_type_class": "classical",
+              "authentication": "classical",
+              "certificates": [
+                {
+                  "subject": "CN=modality.lab.example,O=Example Clinic Lab",
+                  "key": "RSA 2048",
+                  "signature": "ECDSA-SHA384",
+                  "status": "flagged",
+                  "reasons": [
+                    "RSA-2048 key (below 3072 bits, SDP §4.2 rule 3)"
+                  ],
+                  "cnsa": false,
+                  "auth_class": "classical",
+                  "sha256": "3b7a0e78385e287452291ddd4d656fe8764734655ae453003c2a2a45e1f2d4f2"
+                }
+              ],
+              "client_cert_sent": false
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "id": "tls_pq.default_pq",
+            "subject": "default offer",
+            "expected": "a pq-hybrid or pq group",
+            "actual": "secp256r1 (classical)",
+            "outcome": "fail"
+          },
+          {
+            "id": "tls_pq.classical_tls13_accepted",
+            "subject": "classical offer",
+            "expected": "refused",
+            "actual": "TLSv1.3, group secp256r1 (classical)",
+            "outcome": "warn",
+            "message": "classical key exchange accepted on TLS 1.3: the target could refuse classical groups on TLS 1.3 and still meet DICOM PS3.15 B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035)"
+          },
+          {
+            "id": "tls_pq.classical_tls12_accepted",
+            "subject": "tls12 offer",
+            "expected": "refused",
+            "actual": "TLSv1.2, group DH-2048 (classical)",
+            "outcome": "warn",
+            "message": "classical key exchange accepted on TLS 1.2, which cannot carry ML-KEM; DICOM PS3.15 B.12/B.13 servers must support TLS 1.2, so removing it (TLS 1.3 only, or a gateway for TLS 1.2 clients) takes the link outside B.12/B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035)"
+          },
+          {
+            "id": "tls_pq.certificate_not_flagged",
+            "subject": "certificate 0 of the chain (CN=modality.lab.example,O=Example Clinic Lab): RSA 2048, ECDSA-SHA384",
+            "expected": "no flagged algorithm",
+            "actual": "flagged",
+            "outcome": "fail",
+            "message": "RSA-2048 key (below 3072 bits, SDP §4.2 rule 3)"
+          },
+          {
+            "id": "tls_pq.signature_not_flagged",
+            "subject": "handshake signature type rsa_pss_rsae_sha256 (TLSv1.3)",
+            "expected": "no flagged algorithm",
+            "actual": "ok",
+            "outcome": "pass"
+          }
+        ],
+        "redactions": 0
+      }
+    }
+  ],
+  "versions": {
+    "dicom-validator": "0.9.0",
+    "dicom3tools": "1.00.snapshot.20260927113651",
+    "libredvt": "0.3.0-dev",
+    "openssl-library": "OpenSSL 3.5.10 1 Dec 2026",
+    "openssl-tls-groups": "secp256r1:secp384r1:secp521r1:x25519:x448:brainpoolP256r1tls13:brainpoolP384r1tls13:brainpoolP512r1tls13:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192:MLKEM512:MLKEM768:MLKEM1024:SecP256r1MLKEM768:X25519MLKEM768:SecP384r1MLKEM1024",
+    "openssl-tool": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+    "pydicom": "3.0.2",
+    "pynetdicom": "3.0.4",
+    "python": "3.12.16",
+    "standard-edition": "2026d",
+    "worker": "0.2.0"
+  },
+  "verdict": "fail",
+  "identity_probe": {
+    "endpoint": "modality.lab.example:11112",
+    "started": "2026-12-15T17:16:54.892Z",
+    "probe": {
+      "offer": "default",
+      "groups": "*X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072",
+      "outcome": "completed",
+      "version": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "group": "secp256r1",
+      "group_class": "classical",
+      "group_source": "Peer Temp Key",
+      "signature_type": "rsa_pss_rsae_sha256",
+      "signature_type_status": "ok",
+      "signature_type_class": "classical",
+      "authentication": "classical",
+      "certificates": [
+        {
+          "subject": "CN=modality.lab.example,O=Example Clinic Lab",
+          "key": "RSA 2048",
+          "signature": "ECDSA-SHA384",
+          "status": "flagged",
+          "reasons": [
+            "RSA-2048 key (below 3072 bits, SDP §4.2 rule 3)"
+          ],
+          "cnsa": false,
+          "auth_class": "classical",
+          "sha256": "3b7a0e78385e287452291ddd4d656fe8764734655ae453003c2a2a45e1f2d4f2"
+        }
+      ],
+      "client_cert_sent": false
+    }
+  },
+  "tls_settings": {
+    "min_version": "1.2",
+    "legacy_ciphers": "refuse",
+    "old_version_probes": "allowed",
+    "move_client_cert": "required",
+    "client_cert": false,
+    "trust": "configured CA file",
+    "revocation": "check",
+    "revocation_lookups": "off",
+    "crl_files": 0
+  },
+  "revocation": {
+    "endpoint": "modality.lab.example:11112",
+    "started": "2026-12-15T17:16:54.554400801Z",
+    "policy": "check",
+    "lookups": false,
+    "status": "no_source",
+    "leaf_sha256": "3b7a0e78385e287452291ddd4d656fe8764734655ae453003c2a2a45e1f2d4f2",
+    "probed": true,
+    "stapled": false,
+    "certificates": [
+      {
+        "subject": "CN=modality.lab.example,O=Example Clinic Lab",
+        "sha256": "3b7a0e78385e287452291ddd4d656fe8764734655ae453003c2a2a45e1f2d4f2",
+        "status": "no_source"
+      }
+    ]
+  }
+}

@@ -270,6 +270,16 @@ that holds real data, set `limits: {max_body_excerpt_bytes: 0}` in the plan
 | *Generic DICOM TLS audit* (`generic-dicom-tls-audit.yaml`) | `dicom-tls-lab`: dimse with `tls` | verified TLS 1.2+ association, C-ECHO, plaintext, TLS 1.0 and TLS 1.1 refused. Sends no images, so it also runs against a production-class target |
 | *Generic DICOMweb audit* (`generic-dicomweb-audit.yaml`) | `dicomweb-lab`: dicomweb, class lab, `https` base URL | plaintext and TLS 1.1 refused; STOW-RS of the six sample images with read-back; QIDO-RS at study, series and instance level and a no-match search; WADO-RS with byte-for-byte pixel comparison |
 
+| *PQC readiness audit (DIMSE)* (`pqc-readiness-audit-dimse.yaml`) | `dicom-tls-lab`: dimse with `tls` | the Generic DICOM TLS audit checks plus five probe handshakes (`tls_pq` at `pq-preferred`, `certificates: no-flagged`): fails unless the default offer negotiates a post-quantum hybrid group and no certificate or signature type uses a flagged algorithm; a classical handshake the target still accepts is a warning that says whether it came through TLS 1.2 or TLS 1.3. Read-only |
+| *PQC readiness audit (DICOMweb)* (`pqc-readiness-audit-dicomweb.yaml`) | `dicomweb-lab`: dicomweb with an `https` base URL | plaintext, TLS 1.0 and TLS 1.1 refused, plus the same probes (TLS handshakes only: no HTTP request, no token). Read-only |
+
+The PQC readiness reports state which algorithms were negotiated and
+presented; they never call a system "quantum-safe". DICOM PS3.15 B.12/B.13
+require a DICOM TLS server to support TLS 1.2, which cannot carry ML-KEM, so
+a conformant server shows the TLS 1.2 finding. To see what a TLS gateway in
+front of a legacy device changes, register both as targets and run the plan
+against each (example: [`docs/releases/libredvt-v0.3-pqc-sample-audit/`](../../docs/releases/libredvt-v0.3-pqc-sample-audit/README.md)).
+
 Choose another target when you run a plan if yours has another name. Run
 audits only against systems you have written permission to test; plans that
 store images need a `lab` target.

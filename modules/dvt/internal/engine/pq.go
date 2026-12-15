@@ -36,10 +36,12 @@ const (
 	OfferClassical = "classical"
 	OfferPQ        = "pq"
 	OfferCNSA      = "cnsa"
+	OfferTLS12     = "tls12"
 )
 
-// Offers lists the offers in the order a tls_pq step probes them.
-var Offers = []string{OfferDefault, OfferClassical, OfferPQ, OfferCNSA}
+// Offers lists the offers in the order a tls_pq step probes them. `tls12`
+// is last so the first four probes keep their 0.3-design order.
+var Offers = []string{OfferDefault, OfferClassical, OfferPQ, OfferCNSA, OfferTLS12}
 
 // OfferGroups is the -groups argument of each offer. `default` is OpenSSL
 // 3.5's built-in default list written out (hybrid first, key shares for
@@ -52,6 +54,17 @@ var OfferGroups = map[string]string{
 	OfferClassical: "x25519:secp256r1:secp384r1:secp521r1",
 	OfferPQ:        "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024",
 	OfferCNSA:      "SecP384r1MLKEM1024:MLKEM1024",
+	OfferTLS12:     "x25519:secp256r1:secp384r1:secp521r1",
+}
+
+// OfferMaxVersion is the highest TLS version an offer allows; offers not
+// listed allow TLS 1.3. The `tls12` offer is the classical groups on
+// TLS 1.2 only: a server that supports TLS 1.3 answers the `classical`
+// probe on TLS 1.3, so only this probe shows whether it still accepts
+// TLS 1.2, which cannot carry ML-KEM and which DICOM PS3.15 B.12/B.13
+// servers must support (DVT-SRS-189).
+var OfferMaxVersion = map[string]string{
+	OfferTLS12: "1.2",
 }
 
 // OfferCiphersuites is the -ciphersuites argument of an offer that limits
@@ -112,6 +125,7 @@ type PQProbeResult struct {
 	Offer          string    `json:"offer"`
 	Groups         string    `json:"groups"`
 	Ciphersuites   string    `json:"ciphersuites"`
+	TLSMax         string    `json:"tls_max"`
 	Endpoint       string    `json:"endpoint"`
 	Started        time.Time `json:"started"`
 	DurationMS     int64     `json:"duration_ms"`
@@ -155,6 +169,10 @@ func (c Config) PQProbe(ctx context.Context, t PQTarget, offer string) (PQProbeR
 	if ciphers != "" {
 		args = append(args, "--ciphersuites", ciphers)
 	}
+	maxV := OfferMaxVersion[offer]
+	if maxV != "" {
+		args = append(args, "--tls-max", maxV)
+	}
 	tl := t.TLS
 	if tl == nil {
 		tl = &TLS{}
@@ -169,8 +187,8 @@ func (c Config) PQProbe(ctx context.Context, t PQTarget, offer string) (PQProbeR
 	}
 	endpoint := t.Host + ":" + strconv.Itoa(t.Port)
 	switch {
-	case r.Offer != offer || r.Groups != groups || r.Ciphersuites != ciphers:
-		return r, raw, fmt.Errorf("worker pq-probe: result for offer %q/%q/%q, expected %q/%q/%q", r.Offer, r.Groups, r.Ciphersuites, offer, groups, ciphers)
+	case r.Offer != offer || r.Groups != groups || r.Ciphersuites != ciphers || r.TLSMax != maxV:
+		return r, raw, fmt.Errorf("worker pq-probe: result for offer %q/%q/%q/%q, expected %q/%q/%q/%q", r.Offer, r.Groups, r.Ciphersuites, r.TLSMax, offer, groups, ciphers, maxV)
 	case r.Endpoint != endpoint:
 		return r, raw, fmt.Errorf("worker pq-probe: result for %q, expected %q", r.Endpoint, endpoint)
 	case r.ClientCertSent != (tl.ClientCert != ""):
@@ -222,7 +240,7 @@ var tempKeys = map[string]struct {
 // Probe outcomes.
 const (
 	ProbeCompleted = "completed"
-	ProbeRefused   = "refused" // the target answered the offer with handshake_failure (alert 40)
+	ProbeRefused   = "refused" // the target answered the offer with handshake_failure (alert 40), or the tls12 offer with protocol_version (alert 70)
 	ProbeProblem   = "problem" // anything else: no key-exchange fact can be taken from it
 )
 
@@ -415,6 +433,11 @@ func ParseSClient(r PQProbeResult) (PQObservation, error) {
 		o.Outcome, o.ProblemKind, o.Detail = ProbeProblem, result.ProblemTLS, "certificate verification failed: "+verify
 	case o.Alert == 40 && connected && noPeerCert && noSession && (!hasNeg || neg == "<NULL>") && tempGroup == "":
 		o.Outcome, o.Detail = ProbeRefused, "the target refused the offer (TLS alert 40, handshake_failure)"
+	case o.Alert == 70 && r.TLSMax == "1.2" && connected && noPeerCert && noSession && !hasNeg && tempGroup == "":
+		// A TLS 1.3-only server refuses the TLS 1.2-only offer with
+		// protocol_version; for any other offer alert 70 stays a problem
+		// (DVT-SRS-189; testdata/sclient/tls12-refused-tls13-only).
+		o.Outcome, o.Detail = ProbeRefused, "the target refused TLS 1.2 (TLS alert 70, protocol_version)"
 	case o.Alert != 0:
 		o.Outcome, o.ProblemKind, o.Detail = ProbeProblem, result.ProblemTLS, fmt.Sprintf("the target sent TLS alert %d", o.Alert)
 	case connected && noSession:

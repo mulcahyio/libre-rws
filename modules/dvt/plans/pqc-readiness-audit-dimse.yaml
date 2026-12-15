@@ -1,0 +1,64 @@
+# PQC readiness audit, DIMSE (DVT-SRS-185, decision log entry 43).
+#
+# Which key exchange and which certificate algorithms a DICOM TLS endpoint
+# really uses, measured by probe handshakes (DVT-SRS-165), plus the v0.2
+# TLS checks: a verified TLS connection (certificate chain and host name)
+# that answers C-ECHO, and plaintext, TLS 1.0 and TLS 1.1 refused.
+#
+# Pass/fail core (decision 43): `tls_pq` at `pq-preferred` (the default
+# offer negotiates a post-quantum hybrid or ML-KEM group) with
+# `certificates: no-flagged`. A classical handshake the target accepts is a
+# named finding (a warning, DVT-SRS-189) that says whether it came through
+# TLS 1.2 or a classical TLS 1.3 group. DICOM PS3.15 B.12/B.13 require a
+# server to support TLS 1.2, which cannot carry ML-KEM, so a conformant
+# server shows the TLS 1.2 finding; the report says so. For a link where
+# both ends are controlled, change the level to `pq-required` (classical
+# TLS 1.3 and TLS 1.2 must be refused); that link is then outside B.12/B.13.
+#
+# The report states which algorithms were negotiated and presented. It does
+# not call a target "quantum-safe" (DVT-SRS-169).
+#
+# It sends no images and changes nothing on the target, so it also runs
+# against a target of class production. Run it only against systems you
+# have written permission to test.
+#
+# Target: register the system as "dicom-tls-lab" (or choose another target
+# when you run the plan), protocol dimse, with a tls block (ca_file = the
+# CA that issued the system's certificate; client_cert_file and
+# client_key_file when it requires mutual TLS).
+#
+# Gateway example: register the legacy device and the TLS gateway in front
+# of it as two targets and run the plan against each; the two reports show
+# what the gateway changes.
+name: PQC readiness audit (DIMSE)
+target: dicom-tls-lab
+timeout: 30s
+steps:
+  - id: negotiate-verification
+    type: associate
+    contexts:
+      - abstract_syntax: "1.2.840.10008.1.1"                          # Verification
+        transfer_syntaxes: ["1.2.840.10008.1.2.1", "1.2.840.10008.1.2"] # Explicit, Implicit VR Little Endian
+        expect: accepted
+
+  - id: echo-over-tls
+    type: echo
+
+  - id: plaintext-refused
+    type: tls_reject
+    mode: plaintext
+
+  - id: tls10-refused
+    type: tls_reject
+    mode: tls_version
+    tls_version: "1.0"
+
+  - id: tls11-refused
+    type: tls_reject
+    mode: tls_version
+    tls_version: "1.1"
+
+  - id: pqc-readiness
+    type: tls_pq
+    level: pq-preferred
+    certificates: no-flagged

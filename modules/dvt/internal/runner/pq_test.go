@@ -57,12 +57,16 @@ func withCert(r engine.PQProbeResult, der []byte) engine.PQProbeResult {
 type server map[string]string
 
 var (
-	hybridOnly    = server{"default": "hybrid-default", "classical": "refused-alert40", "pq": "hybrid-pq-offer", "cnsa": "cnsa-with-tickets"}
-	default35     = server{"default": "hybrid-default", "classical": "classical-x25519-tls13", "pq": "hybrid-pq-offer", "cnsa": "cnsa-refused-by-default-server"}
-	classicalOnly = server{"default": "classical-x25519-tls13", "classical": "classical-x25519-tls13", "pq": "refused-alert40", "cnsa": "refused-alert40"}
-	refusesAll    = server{"default": "refused-alert40", "classical": "refused-alert40", "pq": "refused-alert40", "cnsa": "refused-alert40"}
-	cnsaOnly      = server{"default": "refused-alert40", "classical": "refused-alert40", "pq": "cnsa-with-tickets", "cnsa": "cnsa-with-tickets"}
-	untrusted     = server{"default": "verify-failed-group-shown", "classical": "verify-failed-group-shown", "pq": "verify-failed-group-shown", "cnsa": "verify-failed-group-shown"}
+	hybridOnly    = server{"default": "hybrid-default", "classical": "refused-alert40", "pq": "hybrid-pq-offer", "cnsa": "cnsa-with-tickets", "tls12": "tls12-refused-hybrid-only"}
+	default35     = server{"default": "hybrid-default", "classical": "classical-x25519-tls13", "pq": "hybrid-pq-offer", "cnsa": "cnsa-refused-by-default-server", "tls12": "tls12-x25519-default35"}
+	classicalOnly = server{"default": "classical-x25519-tls13", "classical": "classical-x25519-tls13", "pq": "refused-alert40", "cnsa": "refused-alert40", "tls12": "classical-x25519-tls12"}
+	refusesAll    = server{"default": "refused-alert40", "classical": "refused-alert40", "pq": "refused-alert40", "cnsa": "refused-alert40", "tls12": "refused-alert40"}
+	cnsaOnly      = server{"default": "refused-alert40", "classical": "refused-alert40", "pq": "cnsa-with-tickets", "cnsa": "cnsa-with-tickets", "tls12": "tls12-refused-tls13-only"}
+	untrusted     = server{"default": "verify-failed-group-shown", "classical": "verify-failed-group-shown", "pq": "verify-failed-group-shown", "cnsa": "verify-failed-group-shown", "tls12": "verify-failed-group-shown"}
+	// hybrid on TLS 1.3, but still RSA key transport on TLS 1.2
+	hybridRSA12 = server{"default": "hybrid-default", "classical": "refused-alert40", "pq": "hybrid-pq-offer", "cnsa": "cnsa-with-tickets", "tls12": "classical-rsa-key-transport-tls12"}
+	// TLS 1.2 only, classical (an OpenSSL 3.0 / legacy device)
+	legacy12 = server{"default": "classical-x25519-tls12", "classical": "classical-x25519-tls12", "pq": "refused-alert40", "cnsa": "refused-alert40", "tls12": "classical-x25519-tls12"}
 )
 
 func (sv server) fake(t *testing.T, der []byte) *fake {
@@ -71,7 +75,7 @@ func (sv server) fake(t *testing.T, der []byte) *fake {
 		if der != nil {
 			r = withCert(r, der)
 		}
-		r.Offer, r.Groups, r.Ciphersuites, r.Endpoint = offer, engine.OfferGroups[offer], engine.OfferCiphersuites[offer], pt.Host+":"+strconv.Itoa(pt.Port)
+		r.Offer, r.Groups, r.Ciphersuites, r.TLSMax, r.Endpoint = offer, engine.OfferGroups[offer], engine.OfferCiphersuites[offer], engine.OfferMaxVersion[offer], pt.Host+":"+strconv.Itoa(pt.Port)
 		return r, nil
 	}}
 }
@@ -119,7 +123,7 @@ func failedAssertions(s result.Step) []string {
 // The level rule of DVT-SRS-168 against the positive and negative controls
 // its acceptance criteria name.
 //
-// Verifies: DVT-SRS-168
+// Verifies: DVT-SRS-168, DVT-SRS-189
 func TestTLSPQLevels(t *testing.T) {
 	for _, tc := range []struct {
 		name  string
@@ -139,6 +143,11 @@ func TestTLSPQLevels(t *testing.T) {
 		{"refuses everything: refusal not credited", refusesAll, "pq-required", false, "tls_pq.classical_refused: refused, not credited"},
 		{"refuses everything at compatible fails", refusesAll, "compatible", false, "tls_pq.default_completed: refused"},
 		{"cnsa peer at cnsa", cnsaOnly, "cnsa", true, ""},
+		{"hybrid TLS 1.3 but RSA key transport on TLS 1.2: pq-required fails", hybridRSA12, "pq-required", false, "tls_pq.tls12_refused: TLSv1.2, group RSA (classical)"},
+		{"hybrid TLS 1.3 but RSA key transport on TLS 1.2: cnsa fails", hybridRSA12, "cnsa", false, "tls_pq.tls12_refused: TLSv1.2"},
+		{"default 3.5 accepts TLS 1.2: pq-required names it", default35, "pq-required", false, "tls_pq.tls12_refused: TLSv1.2, group x25519 (classical)"},
+		{"TLS 1.2 refused by everything: not credited", refusesAll, "pq-required", false, "tls_pq.tls12_refused: refused, not credited"},
+		{"legacy TLS 1.2 device at pq-preferred fails", legacy12, "pq-preferred", false, "tls_pq.default_pq: x25519 (classical)"},
 		{"untrusted certificate: TLS problem, group never used", untrusted, "compatible", false, "problem tls: probe default: certificate verification failed"},
 	} {
 		r := runPQ(t, tc.sv.fake(t, nil), tc.level, "")
@@ -150,11 +159,63 @@ func TestTLSPQLevels(t *testing.T) {
 		if tc.why != "" && !strings.Contains(strings.Join(failedAssertions(s), "\n"), tc.why) {
 			t.Errorf("%s: want %q in %v", tc.name, tc.why, failedAssertions(s))
 		}
-		if len(s.Evidence.Exchanges) != 4 {
-			t.Errorf("%s: %d probe exchanges, want 4", tc.name, len(s.Evidence.Exchanges))
+		if len(s.Evidence.Exchanges) != 5 {
+			t.Errorf("%s: %d probe exchanges, want 5", tc.name, len(s.Evidence.Exchanges))
 		}
 		if err := s.Evidence.Check(); err != nil {
 			t.Errorf("%s: evidence: %v", tc.name, err)
+		}
+	}
+}
+
+// Classical acceptance is a named finding (decision 43): a warning that says
+// whether it came through TLS 1.2 or a classical TLS 1.3 group, at
+// `compatible` and `pq-preferred` only; it never fails a step by itself.
+//
+// Verifies: DVT-SRS-189
+func TestTLSPQClassicalFindings(t *testing.T) {
+	for _, tc := range []struct {
+		name    string
+		sv      server
+		level   string
+		verdict result.Verdict
+		want    []string // warning ID: actual
+	}{
+		{"default 3.5 at pq-preferred", default35, "pq-preferred", result.PassWithWarnings,
+			[]string{"tls_pq.classical_tls13_accepted: TLSv1.3, group x25519 (classical)", "tls_pq.classical_tls12_accepted: TLSv1.2, group x25519 (classical)"}},
+		{"default 3.5 at compatible", default35, "compatible", result.PassWithWarnings,
+			[]string{"tls_pq.classical_tls13_accepted: TLSv1.3, group x25519 (classical)", "tls_pq.classical_tls12_accepted: TLSv1.2, group x25519 (classical)"}},
+		{"hybrid-only, TLS 1.2 refused", hybridOnly, "pq-preferred", result.Pass, nil},
+		{"hybrid on TLS 1.3, RSA key transport on TLS 1.2", hybridRSA12, "pq-preferred", result.PassWithWarnings,
+			[]string{"tls_pq.classical_tls12_accepted: TLSv1.2, group RSA (classical)"}},
+		{"TLS 1.3 only (cnsa peer)", cnsaOnly, "compatible", result.Fail, nil},
+		{"legacy TLS 1.2 device: one TLS 1.2 finding for two probes", legacy12, "pq-preferred", result.Fail,
+			[]string{"tls_pq.classical_tls12_accepted: TLSv1.2, group x25519 (classical)"}},
+		{"pq-required: failures, no findings", default35, "pq-required", result.Fail, nil},
+	} {
+		s := runPQ(t, tc.sv.fake(t, nil), tc.level, "").Steps[0]
+		if s.Verdict != tc.verdict {
+			t.Errorf("%s: verdict %s, want %s %v", tc.name, s.Verdict, tc.verdict, failedAssertions(s))
+		}
+		var got []string
+		for _, a := range s.Evidence.Assertions {
+			if a.Outcome != result.AssertWarn {
+				continue
+			}
+			got = append(got, a.ID+": "+a.Actual)
+			want := "TLS 1.2, which cannot carry ML-KEM; DICOM PS3.15 B.12/B.13 servers must support TLS 1.2"
+			if a.ID == "tls_pq.classical_tls13_accepted" {
+				want = "classical key exchange accepted on TLS 1.3: the target could refuse classical groups on TLS 1.3 and still meet DICOM PS3.15 B.13"
+			}
+			if !strings.Contains(a.Message, want) || !strings.Contains(a.Message, "NIST IR 8547") || a.Expected != "refused" {
+				t.Errorf("%s: finding %s: %+v", tc.name, a.ID, a)
+			}
+		}
+		if strings.Join(got, "\n") != strings.Join(tc.want, "\n") {
+			t.Errorf("%s: findings\n%v\nwant\n%v", tc.name, got, tc.want)
+		}
+		if m := strings.Join(s.Messages, "\n"); !strings.Contains(m, "probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only)") {
+			t.Errorf("%s: messages lack the tls12 offer:\n%s", tc.name, m)
 		}
 	}
 }

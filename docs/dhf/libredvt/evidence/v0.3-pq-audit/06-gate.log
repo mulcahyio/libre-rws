@@ -1,0 +1,111 @@
+== rws-go run github.com/securego/gosec/v2/cmd/gosec@v2.30.0 -quiet ./modules/dvt/...
+exit 0
+== rws-go run golang.org/x/vuln/cmd/govulncheck@v1.9.0 ./...
+No vulnerabilities found.
+exit 0
+== rws-go fmt ./...
+exit 0
+== rws-go vet ./...
+exit 0
+== rws-go vet -tags official ./modules/...
+exit 0
+== rws-go vet -tags engines ./modules/dvt/...
+exit 0
+== rws-go test -race -count=1 ./...
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/cmd/libredcm	2.267s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/blob	1.082s
+?   	github.com/mulcahyio/libre-rws/modules/dicom/internal/buildinfo	[no test files]
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/control	5.513s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/dcm	1.218s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/events	1.407s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/gateway	4.274s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/index	2.645s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/licensing	1.027s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/cmd/libredvt	1.257s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/engine	52.980s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/fakepeer	1.890s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/plan	1.061s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/redact	1.013s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/report	1.318s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/result	1.023s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	4.609s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/store	1.108s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/web	1.143s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/cmd/librewt	3.467s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/accounts	1.655s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/dcmclient	1.290s
+?   	github.com/mulcahyio/libre-rws/modules/wt/internal/fakedcm	[no test files]
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/fleet	1.628s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/web	15.793s
+ok  	github.com/mulcahyio/libre-rws/platform/config	1.018s
+ok  	github.com/mulcahyio/libre-rws/platform/dicomuid	2.199s
+ok  	github.com/mulcahyio/libre-rws/platform/runtime	1.088s
+exit 0
+== rws-go test -count=1 -tags official ./modules/...
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/cmd/libredcm	0.956s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/blob	0.014s
+?   	github.com/mulcahyio/libre-rws/modules/dicom/internal/buildinfo	[no test files]
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/control	2.043s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/dcm	0.043s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/events	0.296s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/gateway	1.635s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/index	0.613s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/licensing	0.008s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/cmd/libredvt	0.101s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/engine	51.239s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/fakepeer	0.602s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/plan	0.013s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/redact	0.005s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/report	0.047s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/result	0.004s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	0.515s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/store	0.022s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/web	0.037s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/cmd/librewt	1.500s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/accounts	0.509s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/dcmclient	0.268s
+?   	github.com/mulcahyio/libre-rws/modules/wt/internal/fakedcm	[no test files]
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/fleet	0.482s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/web	10.748s
+exit 0
+== python3 scripts/qms/trace.py --write --check
+wrote docs/dhf/libredcm/generated/trace-matrix.md
+Requirements: 77 (72 active). Active with verification: 72. Active without verification: 0. Tags pointing at unknown IDs: 0. Tags pointing at retired IDs: 0.
+exit 0
+== python3 scripts/qms/trace.py --module libredvt --prefix DVT --write --check
+wrote docs/dhf/libredvt/generated/trace-matrix.md
+Requirements: 113 (93 active). Active with verification: 93. Active without verification: 0. Tags pointing at unknown IDs: 0. Tags pointing at retired IDs: 0.
+exit 0
+== python3 scripts/qms/trace.py --module librewt --prefix WT --write --check
+wrote docs/dhf/librewt/generated/trace-matrix.md
+Requirements: 37 (37 active). Active with verification: 37. Active without verification: 0. Tags pointing at unknown IDs: 0. Tags pointing at retired IDs: 0.
+exit 0
+== python3 scripts/qms/needs.py
+User needs: 19. Requirements: 77 (75 not retired). Not traced to a need: 0. Unknown or retired citations: 0.
+exit 0
+== python3 scripts/qms/needs.py --module libredvt --prefix DVT
+User needs: 12. Requirements: 113 (112 not retired). Not traced to a need: 0. Unknown or retired citations: 0.
+exit 0
+== python3 scripts/qms/needs.py --module librewt --prefix WT
+User needs: 14. Requirements: 37 (37 not retired). Not traced to a need: 0. Unknown or retired citations: 0.
+exit 0
+== python3 scripts/qms/mdlinks.py
+checked 109 files, 0 broken links
+exit 0
+== python3 scripts/qms/dcs.py
+dcs: dimse 7, storage 170, transfer syntaxes 14, settings 21, patient keys 5, study keys 14, series keys 16, image keys 18; 0 problems
+exit 0
+== python3 -m unittest scripts/qms/test_qms_tools.py
+..........................
+----------------------------------------------------------------------
+Ran 26 tests in 0.707s
+
+OK
+exit 0
+== mdlinks negative control: link in docs/releases/libredvt-v0.3-pqc-sample-audit/README.md broken on purpose
+docs/releases/libredvt-v0.3-pqc-sample-audit/README.md: missing ../../../modules/dvt/READMEX.md
+checked 109 files, 1 broken links
+exit 1
+== restored
+checked 109 files, 0 broken links
+exit 0

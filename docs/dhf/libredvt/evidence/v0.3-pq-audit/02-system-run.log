@@ -1,0 +1,33 @@
+commit 16671ba, 2026-12-15T17:16:45Z
+== gateway image (stunnel on Debian trixie, the LibreDVT base image)
+sha256:e27d1741b9eeac44d76da429a3668fedef8a95a2bd4010fb5fd8b6c8071a95e1
+image libre/dvt:0.3.0-dev-pqaudit sha256:86780a3db7f649c756b39768c287b818c6fe01ea522e22e3fc86456f647b1de5
+image rws-e2e-dcmtk sha256:a43f0e598a80880690838e1c6537342e7301aca6f181766cfa2d94a76bbe6487
+image dvt-l4f-gateway sha256:e27d1741b9eeac44d76da429a3668fedef8a95a2bd4010fb5fd8b6c8071a95e1
+libredvt version: LibreDVT 0.3.0-dev
+gateway: stunnel 5.74 on x86_64-pc-linux-gnu platform Compiled with OpenSSL 3.4.0 22 Oct 2024 Running  with OpenSSL 3.5.9 29 Sep 2026 Update OpenSSL shared libraries or rebuild stunnel
+legacy modality: $dcmtk: storescp v3.6.7 2022-04-22 $, /usr/lib/x86_64-linux-gnu/libssl.so.3
+== synthetic PKI (openssl 4.1.1)
+legacy: subject=O=Example Clinic Lab, CN=modality.lab.example X509v3 Subject Alternative Name:      DNS:modality.lab.example  key Public-Key: (2048 bit)
+gateway: subject=O=Example Clinic Lab, CN=gateway.lab.example X509v3 Subject Alternative Name:      DNS:gateway.lab.example  key Public-Key: (384 bit field, 192 bit security level)
+pq-required copy differs from the bundled plan only in: <     level: pq-preferred >     level: pq-required
+== 1-2. PQC readiness audit (bundled plan, pq-preferred)
+sample-pqc-modality-direct (target example-clinic-modality-direct, plan pqc-readiness-audit-dimse.yaml): exit 0 :: verdict: fail (PQC readiness audit (DIMSE))
+sample-pqc-modality-via-gateway (target example-clinic-modality-via-gateway, plan pqc-readiness-audit-dimse.yaml): exit 0 :: verdict: pass with warnings (PQC readiness audit (DIMSE))
+== 3. the same at pq-required
+pq-required-modality-direct (target example-clinic-modality-direct, plan pqc-readiness-audit-dimse-pq-required.yaml): exit 0 :: verdict: fail (PQC readiness audit (DIMSE))
+pq-required-modality-via-gateway (target example-clinic-modality-via-gateway, plan pqc-readiness-audit-dimse-pq-required.yaml): exit 0 :: verdict: fail (PQC readiness audit (DIMSE))
+== independent check: plain openssl s_client in a throw-away LibreDVT-image container on the same network (not through the worker)
+modality.lab.example -groups X25519MLKEM768 :: 80F7AFE1487F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40;Negotiated TLS1.3 group: <NULL>;New, (NONE), Cipher is (NONE);Protocol: TLSv1.3
+modality.lab.example -groups secp384r1 -tls1_3 :: Peer Temp Key: ECDH, secp384r1, 384 bits;New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384;Protocol: TLSv1.3
+modality.lab.example -groups secp384r1 -tls1_2 :: Peer Temp Key: DH, 2048 bits;New, TLSv1.2, Cipher is DHE-RSA-AES256-GCM-SHA384;Protocol: TLSv1.2
+gateway.lab.example -groups X25519MLKEM768 :: Negotiated TLS1.3 group: X25519MLKEM768;New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384;Protocol: TLSv1.3
+gateway.lab.example -groups secp384r1 -tls1_3 :: Peer Temp Key: ECDH, secp384r1, 384 bits;New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384;Protocol: TLSv1.3
+gateway.lab.example -groups secp384r1 -tls1_2 :: Peer Temp Key: ECDH, secp384r1, 384 bits;New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384;Protocol: TLSv1.2
+== server logs
+docs/dhf/libredvt/evidence/v0.3-pq-audit/system-run/server-gateway.log:0
+docs/dhf/libredvt/evidence/v0.3-pq-audit/system-run/server-internal.log:42
+docs/dhf/libredvt/evidence/v0.3-pq-audit/system-run/server-legacy.log:43
+secret check: 21 artefacts, 30 needles (token in 3 forms when present, key lines), 0 leaks
+secret check exit 0
+exit=0

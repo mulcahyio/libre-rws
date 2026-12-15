@@ -2088,7 +2088,8 @@ def cmd_pq_probe(args):
     DICOM PDU, no HTTP request, no token (DVT-SRS-165)."""
     import subprocess
 
-    doc = {"offer": args.offer, "groups": args.groups, "ciphersuites": args.ciphersuites or "", "endpoint": f"{args.host}:{args.port}",
+    doc = {"offer": args.offer, "groups": args.groups, "ciphersuites": args.ciphersuites or "",
+           "tls_max": args.tls_max or "", "endpoint": f"{args.host}:{args.port}",
            "started": _rfc3339(_now()), "duration_ms": 0, "exit": None, "timed_out": False,
            "stdout": "", "stderr": "", "truncated": False, "client_cert_sent": bool(args.client_cert),
            "argv": []}
@@ -2107,11 +2108,16 @@ def cmd_pq_probe(args):
         is_ip = False
     argv = [OPENSSL_BIN, "s_client", "-connect", f"{args.host}:{args.port}",
             "-no-interactive", "-no_ticket", "-showcerts", "-verify_return_error",
-            "-min_protocol", "TLSv1.3" if args.tls_min == "1.3" else "TLSv1.2",
+            # the tls12 offer is fixed (TLS 1.2 only) whatever the target's
+            # minimum, like every probe offer (DVT-SRS-165, -189)
+            "-min_protocol", "TLSv1.3" if args.tls_min == "1.3" and not args.tls_max else "TLSv1.2",
             "-groups", args.groups]
     if args.ciphersuites:
         # TLS 1.3 suites only; the TLS 1.2 offer is unchanged (DVT-SRS-186)
         argv += ["-ciphersuites", args.ciphersuites]
+    if args.tls_max:
+        # the tls12 offer: TLS 1.2 only (DVT-SRS-189)
+        argv += ["-max_protocol", "TLSv1.2"]
     if is_ip:
         argv += ["-verify_ip", name, "-noservername"]
     else:
@@ -2387,9 +2393,10 @@ def main(argv=None):
     pq.add_argument("--host", required=True)
     pq.add_argument("--port", type=int, required=True)
     pq.add_argument("--timeout", type=float, default=30)
-    pq.add_argument("--offer", choices=["default", "classical", "pq", "cnsa"], required=True)
+    pq.add_argument("--offer", choices=["default", "classical", "pq", "cnsa", "tls12"], required=True)
     pq.add_argument("--groups", required=True)
     pq.add_argument("--ciphersuites")
+    pq.add_argument("--tls-max", choices=["1.2"])
     pq.add_argument("--tls-min", choices=sorted(TLS_MIN), default="1.2")
     pq.add_argument("--ca-file")
     pq.add_argument("--server-name")

@@ -410,7 +410,7 @@ func TestSigTypeStatus(t *testing.T) {
 // paths, and refuses worker output that does not belong to the request or
 // still holds session state (DVT-SRS-152, -153, -165).
 //
-// Verifies: DVT-SRS-165, DVT-SRS-186
+// Verifies: DVT-SRS-165, DVT-SRS-186, DVT-SRS-189
 func TestPQProbeWorkerContract(t *testing.T) {
 	good := `{"offer":"pq","groups":"X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024","endpoint":"h:2762","started":"2026-12-12T23:00:00.000Z",
 "duration_ms":5,"exit":0,"timed_out":false,"stdout":"x","stderr":"","truncated":false,"client_cert_sent":true,"argv":["s_client"]}`
@@ -469,5 +469,65 @@ func TestPQProbeWorkerContract(t *testing.T) {
 	c, _ = jsonWorker(t, strings.Replace(good, `"argv"`, `"ciphersuites":"TLS_AES_256_GCM_SHA384","argv"`, 1))
 	if _, _, err := c.PQProbe(context.Background(), target, OfferPQ); err == nil {
 		t.Error("pq offer with echoed suites it did not ask for: accepted")
+	}
+	// The tls12 offer passes --tls-max 1.2 and the worker must echo it
+	// (DVT-SRS-189); no other offer may come back limited.
+	t12 := strings.NewReplacer(`"offer":"pq"`, `"offer":"tls12"`,
+		`"groups":"X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024"`,
+		`"groups":"x25519:secp256r1:secp384r1:secp521r1","tls_max":"1.2"`).Replace(good)
+	c, dir = jsonWorker(t, t12)
+	if _, _, err := c.PQProbe(context.Background(), target, OfferTLS12); err != nil {
+		t.Fatalf("good tls12 output refused: %v", err)
+	}
+	argv, _ = os.ReadFile(filepath.Join(dir, "argv"))
+	if !strings.Contains(string(argv), "--groups\nx25519:secp256r1:secp384r1:secp521r1\n--tls-max\n1.2\n") {
+		t.Errorf("tls12 argv lacks --tls-max 1.2:\n%s", argv)
+	}
+	c, _ = jsonWorker(t, strings.Replace(t12, `"tls_max":"1.2"`, `"tls_max":""`, 1))
+	if _, _, err := c.PQProbe(context.Background(), target, OfferTLS12); err == nil {
+		t.Error("tls12 limit not echoed: accepted")
+	}
+	c, _ = jsonWorker(t, strings.Replace(good, `"argv"`, `"tls_max":"1.2","argv"`, 1))
+	if _, _, err := c.PQProbe(context.Background(), target, OfferPQ); err == nil {
+		t.Error("pq offer echoed as TLS 1.2 only: accepted")
+	}
+}
+
+// The tls12 offer (TLS 1.2 only): recorded real outputs of OpenSSL 3.5
+// servers. A TLS 1.3-only server's protocol_version alert (70) is a
+// refusal of that offer only; for any other offer it stays a problem.
+//
+// Verifies: DVT-SRS-189
+func TestParseSClientTLS12Offer(t *testing.T) {
+	for _, tc := range []struct {
+		name, tlsMax, outcome, group, version, kind string
+		alert                                       int
+	}{
+		{"tls12-x25519-default35", "1.2", ProbeCompleted, "x25519", "TLSv1.2", "", 0},
+		{"tls12-p384", "1.2", ProbeCompleted, "secp384r1", "TLSv1.2", "", 0},
+		{"tls12-refused-hybrid-only", "1.2", ProbeRefused, "", "TLSv1.2", "", 40},
+		{"tls12-refused-tls13-only", "1.2", ProbeRefused, "", "TLSv1.2", "", 70},
+		{"tls12-refused-tls13-only", "", ProbeProblem, "", "TLSv1.2", result.ProblemTLS, 70},
+	} {
+		r := fixture(t, tc.name)
+		r.TLSMax = tc.tlsMax
+		o, err := ParseSClient(r)
+		if err != nil {
+			t.Errorf("%s (max %q): %v", tc.name, tc.tlsMax, err)
+			continue
+		}
+		if o.Outcome != tc.outcome || o.Group != tc.group || o.Version != tc.version || o.ProblemKind != tc.kind || o.Alert != tc.alert {
+			t.Errorf("%s (max %q): got outcome %q group %q version %q kind %q alert %d", tc.name, tc.tlsMax, o.Outcome, o.Group, o.Version, o.ProblemKind, o.Alert)
+		}
+		if tc.outcome == ProbeCompleted && (o.GroupClass != ClassClassical || len(o.Chain) != 1) {
+			t.Errorf("%s: class %q chain %d", tc.name, o.GroupClass, len(o.Chain))
+		}
+	}
+	// alert 70 after a peer certificate or a group line is not a refusal
+	r := fixture(t, "tls12-refused-tls13-only")
+	r.TLSMax = "1.2"
+	r.Stdout = strings.Replace(r.Stdout, "Protocol: TLSv1.2", "Peer Temp Key: X25519, 253 bits\nProtocol: TLSv1.2", 1)
+	if o, err := ParseSClient(r); err == nil && o.Outcome == ProbeRefused {
+		t.Error("alert 70 with a temporary key counted as a refusal")
 	}
 }

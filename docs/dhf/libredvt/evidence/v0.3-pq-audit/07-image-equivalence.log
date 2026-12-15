@@ -1,0 +1,9 @@
+# Tested sources = commit cdbe1ca (2026-12-15 12:28 EST)
+# git archive of the commit, every file outside docs/ compared with cmp against snapshot snap-l4f-final,
+# from which libre/dvt:0.3.0-dev-pqaudit (sha256:86780a3db7f649c756b39768c287b818c6fe01ea522e22e3fc86456f647b1de5)
+# and the engines test run (01-engine-tests.log) were built.
+commit files outside docs/: 547, differing from the tested snapshot: 1 (CHANGELOG.md: two words of one bullet changed afterwards, "passed before" -> "would have passed"; not copied into the image by Dockerfile.dvt, not read by any test), snapshot files not in the commit: 0
+
+== gitleaks v8.30.1
+-- detect --no-git on the 189 files changed in master..HEAD: [90m5:28PM[0m [32mINF[0m [1mno leaks found[0m
+-- git --log-opts=master..HEAD: [90m5:28PM[0m [32mINF[0m [1mno leaks found[0m

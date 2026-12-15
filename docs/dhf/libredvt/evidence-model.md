@@ -94,9 +94,10 @@ material, ever (DVT-SRS-107).
 {`scu`, `scp`}}, `released` (bool) (DVT-SRS-090…-096).
 
 `ProbeInfo` (v0.3, DVT-SRS-165, -167): `offer` (`default`, `classical`,
-`pq`, `cnsa`), `groups` (exactly what was offered), `ciphersuites` (the
-TLS 1.3 suites offered when the offer limits them: `cnsa`, DVT-SRS-186), `outcome`
-(`completed`, `refused` = TLS alert 40, `problem`), `detail`, `version`,
+`pq`, `cnsa`, `tls12`), `groups` (exactly what was offered), `ciphersuites` (the
+TLS 1.3 suites offered when the offer limits them: `cnsa`, DVT-SRS-186), `tls_max`
+(the highest TLS version offered when the offer limits it: `tls12`, DVT-SRS-189), `outcome`
+(`completed`, `refused` = TLS alert 40, or alert 70 to the `tls12` offer, `problem`), `detail`, `version`,
 `cipher`, `group` (exact OpenSSL name), `group_class` (`pq-hybrid`, `pq`,
 `classical`), `group_source` (the `s_client` line it was read from),
 `alert`, `signature_type`, `signature_type_status` and

@@ -85,7 +85,7 @@ func (rn *Runner) runProbe(ctx context.Context, pt engine.PQTarget, offer string
 
 // probeInfo is the evidence record of a probe.
 func probeInfo(r engine.PQProbeResult, o engine.PQObservation) *result.ProbeInfo {
-	i := &result.ProbeInfo{Offer: r.Offer, Groups: r.Groups, Ciphersuites: r.Ciphersuites, Outcome: o.Outcome, Detail: o.Detail, Alert: o.Alert,
+	i := &result.ProbeInfo{Offer: r.Offer, Groups: r.Groups, Ciphersuites: r.Ciphersuites, TLSMax: r.TLSMax, Outcome: o.Outcome, Detail: o.Detail, Alert: o.Alert,
 		ClientCertSent: r.ClientCertSent}
 	if o.Outcome != engine.ProbeCompleted {
 		return i
@@ -120,12 +120,17 @@ func probeText(p *result.ProbeInfo, started time.Time) string {
 	return fmt.Sprintf("probe %s (offered %s) at %s: no result: %s", p.Offer, offered(p), at, p.Detail)
 }
 
-// offered is a probe's offer: groups, and TLS 1.3 suites when limited.
+// offered is a probe's offer: groups, TLS 1.3 suites when limited, and
+// the highest TLS version when limited.
 func offered(p *result.ProbeInfo) string {
-	if p.Ciphersuites == "" {
-		return p.Groups
+	s := p.Groups
+	if p.Ciphersuites != "" {
+		s += " with " + p.Ciphersuites
 	}
-	return p.Groups + " with " + p.Ciphersuites
+	if p.TLSMax != "" {
+		s += " on TLS " + p.TLSMax + " only"
+	}
+	return s
 }
 
 // tlsPQ runs a tls_pq step (DVT-SRS-168): one probe per offer, then the
@@ -190,11 +195,13 @@ func assertLevel(ev *result.Evidence, level string, probes map[string]*probe) {
 	switch level {
 	case plan.LevelCompatible:
 		ev.AssertIf("tls_pq.default_completed", "default offer", "completed", groupText(def), completed(def), "")
+		classicalFindings(ev, probes)
 		return
 	case plan.LevelPQPreferred, plan.LevelPQRequired:
 		pq := completed(def) && (def.obs.GroupClass == engine.ClassPQHybrid || def.obs.GroupClass == engine.ClassPQ)
 		ev.AssertIf("tls_pq.default_pq", "default offer", "a pq-hybrid or pq group", groupText(def), pq, "")
 		if level == plan.LevelPQPreferred {
+			classicalFindings(ev, probes)
 			return
 		}
 	case plan.LevelCNSA:
@@ -219,6 +226,51 @@ func assertLevel(ev *result.Evidence, level string, probes map[string]*probe) {
 		actual = "refused, not credited: no pq or cnsa probe to this target completed"
 	}
 	ev.AssertIf("tls_pq.classical_refused", "classical offer", "refused, after a completed pq or cnsa probe", actual, refused && credit, "")
+	// TLS 1.2 cannot carry ML-KEM: a level that requires post-quantum key
+	// exchange must see TLS 1.2 refused too (DVT-SRS-189).
+	t12 := probes[engine.OfferTLS12]
+	refused = t12 != nil && t12.obs.Outcome == engine.ProbeRefused
+	actual = versionGroupText(t12)
+	if refused && !credit {
+		actual = "refused, not credited: no pq or cnsa probe to this target completed"
+	}
+	ev.AssertIf("tls_pq.tls12_refused", "tls12 offer", "refused, after a completed pq or cnsa probe", actual, refused && credit, "")
+}
+
+// versionGroupText is a probe's protocol version and group.
+func versionGroupText(p *probe) string {
+	if completed(p) {
+		return p.obs.Version + ", group " + groupText(p)
+	}
+	return groupText(p)
+}
+
+// Named findings of DVT-SRS-189 / decision 43: a classical handshake the
+// target accepted, said separately for TLS 1.2 and for TLS 1.3. Warnings,
+// not failures: at `compatible` and `pq-preferred` classical acceptance is
+// allowed, and DICOM PS3.15 B.12/B.13 servers must accept TLS 1.2.
+const (
+	findingTLS13 = "classical key exchange accepted on TLS 1.3: the target could refuse classical groups on TLS 1.3 and still meet DICOM PS3.15 B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035)"
+	findingTLS12 = "classical key exchange accepted on TLS 1.2, which cannot carry ML-KEM; DICOM PS3.15 B.12/B.13 servers must support TLS 1.2, so removing it (TLS 1.3 only, or a gateway for TLS 1.2 clients) takes the link outside B.12/B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035)"
+)
+
+func classicalFindings(ev *result.Evidence, probes map[string]*probe) {
+	seen := map[string]bool{}
+	for _, off := range []string{engine.OfferClassical, engine.OfferTLS12} {
+		p := probes[off]
+		if !completed(p) {
+			continue
+		}
+		id, msg := "tls_pq.classical_tls12_accepted", findingTLS12
+		if p.obs.Version == "TLSv1.3" {
+			id, msg = "tls_pq.classical_tls13_accepted", findingTLS13
+		}
+		if seen[id] {
+			continue
+		}
+		seen[id] = true
+		ev.Warn(id, off+" offer", "refused", versionGroupText(p), msg)
+	}
 }
 
 // assertCertificates applies the certificate expectation of DVT-SRS-168

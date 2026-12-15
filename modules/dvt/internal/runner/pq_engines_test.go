@@ -160,7 +160,7 @@ func probeOutcomes(s result.Step) string {
 // Every probe's recorded group equals the group the Go peer logged for that
 // connection, and the peer received nothing after the handshake.
 //
-// Verifies: DVT-SRS-165, DVT-SRS-168
+// Verifies: DVT-SRS-165, DVT-SRS-168, DVT-SRS-189
 func TestPQProbeGoPeers(t *testing.T) {
 	k := newPQPKI(t)
 	hybrid := []tls.CurveID{tls.X25519MLKEM768, tls.SecP384r1MLKEM1024}
@@ -369,15 +369,23 @@ func (s *sServer) groups() []string {
 		}
 		if m := reServerHelloGroup.FindStringSubmatch(rest); m != nil {
 			out = append(out, codePoints[m[1]])
+		} else if m := reServerKeyExchangeCurve.FindStringSubmatch(conn[strings.Index(conn, "ServerHello,"):]); m != nil {
+			// TLS 1.2: the group is in the ServerKeyExchange, after the
+			// ServerHello and before the ServerHelloDone that LastIndex found
+			out = append(out, codePoints[m[1]])
 		}
 	}
 	return out
 }
 
+// reServerKeyExchangeCurve is the TLS 1.2 ECDHE group s_server -trace
+// prints in its ServerKeyExchange ("named_curve: ecdh_x25519 (29)").
+var reServerKeyExchangeCurve = regexp.MustCompile(`(?m)^\s+named_curve: .*\((\d+)\)$`)
+
 // OpenSSL 3.5 s_server peers: default, hybrid-only, SecP384r1MLKEM1024
 // only, and one that refuses every offer.
 //
-// Verifies: DVT-SRS-165, DVT-SRS-168
+// Verifies: DVT-SRS-165, DVT-SRS-168, DVT-SRS-189
 func TestPQProbeOpenSSLPeers(t *testing.T) {
 	k := newPQPKI(t)
 	for _, tc := range []struct {
@@ -387,14 +395,14 @@ func TestPQProbeOpenSSLPeers(t *testing.T) {
 		pass  bool
 		want  string // probe outcomes
 	}{
-		{"default 3.5", nil, "pq-required", false, "default=completed:X25519MLKEM768 classical=completed:x25519 pq=completed:X25519MLKEM768 cnsa=refused:"},
+		{"default 3.5", nil, "pq-required", false, "default=completed:X25519MLKEM768 classical=completed:x25519 pq=completed:X25519MLKEM768 cnsa=refused: tls12=completed:x25519"},
 		{"default 3.5", nil, "pq-preferred", true, ""},
 		{"hybrid-only", []string{"-groups", "X25519MLKEM768:SecP384r1MLKEM1024"}, "pq-required", true,
-			"default=completed:X25519MLKEM768 classical=refused: pq=completed:X25519MLKEM768 cnsa=completed:SecP384r1MLKEM1024"},
+			"default=completed:X25519MLKEM768 classical=refused: pq=completed:X25519MLKEM768 cnsa=completed:SecP384r1MLKEM1024 tls12=refused:"},
 		{"cnsa", []string{"-groups", "SecP384r1MLKEM1024"}, "cnsa", true,
-			"default=refused: classical=refused: pq=completed:SecP384r1MLKEM1024 cnsa=completed:SecP384r1MLKEM1024"},
+			"default=refused: classical=refused: pq=completed:SecP384r1MLKEM1024 cnsa=completed:SecP384r1MLKEM1024 tls12=refused:"},
 		{"refuses everything", []string{"-groups", "ffdhe8192"}, "pq-required", false,
-			"default=refused: classical=refused: pq=refused: cnsa=refused:"},
+			"default=refused: classical=refused: pq=refused: cnsa=refused: tls12=refused:"},
 	} {
 		t.Run(tc.name+"/"+tc.level, func(t *testing.T) {
 			s := startSServer(t, k.leafs["p384"], tc.args...)

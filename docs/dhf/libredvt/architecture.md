@@ -417,6 +417,15 @@ ephemeral key) is recorded as key exchange `RSA`, class `classical`.
 - "Classical refused" is credited only when a `pq` or `cnsa` probe to the
   same target completed in the same step (DVT-SRS-168), so a target that
   refuses every handshake cannot pass `pq-required`.
+- *Added in issue #75:* a fifth probe, `tls12` (classical groups, TLS 1.2
+  only, `s_client -max_protocol TLSv1.2`; the worker echoes the limit and
+  Go checks it). A server that supports TLS 1.3 answers the `classical`
+  probe on TLS 1.3, so without it the TLS 1.2 path, which DICOM PS3.15
+  B.12/B.13 servers must keep and which cannot carry ML-KEM, was never
+  seen; a hybrid-only TLS 1.3 server that still allowed RSA key transport
+  on TLS 1.2 would have passed `pq-required`. Classical acceptance is reported as a
+  warning naming the TLS version (decision 43, DVT-SRS-189). The PQC
+  readiness audit plans are plan files only: no new step type.
 - *Added in issue #73:* the `cnsa` probe limits the TLS 1.3 suites to
   TLS_AES_256_GCM_SHA384 (`s_client -ciphersuites`; the worker echoes the
   suites and Go checks the echo), and the `cnsa` level asserts group and

@@ -1,0 +1,112 @@
+2026.12.15 17:16:48 LOG5[ui]: stunnel 5.74 on x86_64-pc-linux-gnu platform
+2026.12.15 17:16:48 LOG5[ui]: Compiled with OpenSSL 3.4.0 22 Oct 2024
+2026.12.15 17:16:48 LOG5[ui]: Running  with OpenSSL 3.5.9 29 Sep 2026
+2026.12.15 17:16:48 LOG5[ui]: Update OpenSSL shared libraries or rebuild stunnel
+2026.12.15 17:16:48 LOG5[ui]: Threading:PTHREAD Sockets:POLL,IPv6,SYSTEMD TLS:ENGINE,OCSP,PSK,SNI Auth:LIBWRAP
+2026.12.15 17:16:48 LOG5[ui]: Reading configuration from file /pki/stunnel.conf
+2026.12.15 17:16:48 LOG5[ui]: UTF-8 byte order mark not detected
+2026.12.15 17:16:48 LOG5[ui]: FIPS mode disabled
+2026.12.15 17:16:48 LOG4[ui]: Insecure file permissions on /pki/gateway.key
+2026.12.15 17:16:48 LOG5[ui]: Configuration successful
+2026.12.15 17:16:55 LOG5[0]: Service [dicom] accepted connection from 172.26.0.4:49354
+2026.12.15 17:16:55 LOG5[0]: s_connect: connected 172.27.0.2:11112
+2026.12.15 17:16:55 LOG5[0]: Service [dicom] connected remote server from 172.27.0.3:43160
+2026.12.15 17:16:55 LOG5[0]: Connection closed: 202 byte(s) sent to TLS, 241 byte(s) sent to socket
+2026.12.15 17:16:56 LOG5[1]: Service [dicom] accepted connection from 172.26.0.4:39921
+2026.12.15 17:16:56 LOG5[1]: s_connect: connected 172.27.0.2:11112
+2026.12.15 17:16:56 LOG5[1]: Service [dicom] connected remote server from 172.27.0.3:43166
+2026.12.15 17:16:56 LOG5[1]: Connection closed: 292 byte(s) sent to TLS, 370 byte(s) sent to socket
+2026.12.15 17:16:56 LOG5[2]: Service [dicom] accepted connection from 172.26.0.4:49356
+2026.12.15 17:16:56 LOG3[2]: SSL_accept: tls_validate_record_header@../ssl/record/methods/tlsany_meth.c:77: error:0A00010B:SSL routines::wrong version number
+2026.12.15 17:16:56 LOG5[2]: Connection reset: 0 byte(s) sent to TLS, 0 byte(s) sent to socket
+2026.12.15 17:16:56 LOG5[3]: Service [dicom] accepted connection from 172.26.0.4:49360
+2026.12.15 17:16:56 LOG3[3]: SSL_accept: tls_early_post_process_client_hello@../ssl/statem/statem_srvr.c:1780: error:0A000102:SSL routines::unsupported protocol
+2026.12.15 17:16:56 LOG5[3]: Connection reset/closed: 0 byte(s) sent to TLS, 0 byte(s) sent to socket
+2026.12.15 17:16:56 LOG5[4]: Service [dicom] accepted connection from 172.26.0.4:49362
+2026.12.15 17:16:56 LOG3[4]: SSL_accept: tls_early_post_process_client_hello@../ssl/statem/statem_srvr.c:1780: error:0A000102:SSL routines::unsupported protocol
+2026.12.15 17:16:56 LOG5[4]: Connection reset/closed: 0 byte(s) sent to TLS, 0 byte(s) sent to socket
+2026.12.15 17:16:56 LOG5[5]: Service [dicom] accepted connection from 172.26.0.4:49370
+2026.12.15 17:16:56 LOG5[5]: s_connect: connected 172.27.0.2:11112
+2026.12.15 17:16:56 LOG5[5]: Service [dicom] connected remote server from 172.27.0.3:43182
+2026.12.15 17:16:56 LOG5[5]: Connection closed: 0 byte(s) sent to TLS, 0 byte(s) sent to socket
+2026.12.15 17:16:57 LOG5[6]: Service [dicom] accepted connection from 172.26.0.4:49382
+2026.12.15 17:16:57 LOG5[6]: s_connect: connected 172.27.0.2:11112
+2026.12.15 17:16:57 LOG5[6]: Service [dicom] connected remote server from 172.27.0.3:43188
+2026.12.15 17:16:57 LOG5[6]: Connection closed: 0 byte(s) sent to TLS, 0 byte(s) sent to socket
+2026.12.15 17:16:57 LOG5[7]: Service [dicom] accepted connection from 172.26.0.4:49390
+2026.12.15 17:16:57 LOG5[7]: s_connect: connected 172.27.0.2:11112
+2026.12.15 17:16:57 LOG5[7]: Service [dicom] connected remote server from 172.27.0.3:43190
+2026.12.15 17:16:57 LOG5[7]: Connection closed: 0 byte(s) sent to TLS, 0 byte(s) sent to socket
+2026.12.15 17:16:57 LOG5[8]: Service [dicom] accepted connection from 172.26.0.4:49394
+2026.12.15 17:16:57 LOG5[8]: s_connect: connected 172.27.0.2:11112
+2026.12.15 17:16:57 LOG5[8]: Service [dicom] connected remote server from 172.27.0.3:43192
+2026.12.15 17:16:57 LOG5[8]: Connection closed: 0 byte(s) sent to TLS, 0 byte(s) sent to socket
+2026.12.15 17:16:57 LOG5[9]: Service [dicom] accepted connection from 172.26.0.4:49396
+2026.12.15 17:16:57 LOG5[9]: s_connect: connected 172.27.0.2:11112
+2026.12.15 17:16:57 LOG5[9]: Service [dicom] connected remote server from 172.27.0.3:43194
+2026.12.15 17:16:57 LOG5[9]: Connection closed: 0 byte(s) sent to TLS, 0 byte(s) sent to socket
+2026.12.15 17:16:57 LOG5[10]: Service [dicom] accepted connection from 172.26.0.4:49406
+2026.12.15 17:16:57 LOG5[10]: s_connect: connected 172.27.0.2:11112
+2026.12.15 17:16:57 LOG5[10]: Service [dicom] connected remote server from 172.27.0.3:43200
+2026.12.15 17:16:57 LOG5[10]: Connection closed: 0 byte(s) sent to TLS, 0 byte(s) sent to socket
+2026.12.15 17:16:57 LOG5[11]: Service [dicom] accepted connection from 172.26.0.4:57406
+2026.12.15 17:16:57 LOG5[11]: s_connect: connected 172.27.0.2:11112
+2026.12.15 17:16:57 LOG5[11]: Service [dicom] connected remote server from 172.27.0.3:39038
+2026.12.15 17:16:57 LOG5[11]: Connection closed: 0 byte(s) sent to TLS, 0 byte(s) sent to socket
+2026.12.15 17:17:02 LOG5[12]: Service [dicom] accepted connection from 172.26.0.4:57418
+2026.12.15 17:17:02 LOG5[12]: s_connect: connected 172.27.0.2:11112
+2026.12.15 17:17:02 LOG5[12]: Service [dicom] connected remote server from 172.27.0.3:39046
+2026.12.15 17:17:02 LOG5[12]: Connection closed: 202 byte(s) sent to TLS, 241 byte(s) sent to socket
+2026.12.15 17:17:02 LOG5[13]: Service [dicom] accepted connection from 172.26.0.4:38181
+2026.12.15 17:17:02 LOG5[13]: s_connect: connected 172.27.0.2:11112
+2026.12.15 17:17:02 LOG5[13]: Service [dicom] connected remote server from 172.27.0.3:39052
+2026.12.15 17:17:02 LOG5[13]: Connection closed: 292 byte(s) sent to TLS, 370 byte(s) sent to socket
+2026.12.15 17:17:02 LOG5[14]: Service [dicom] accepted connection from 172.26.0.4:57432
+2026.12.15 17:17:02 LOG3[14]: SSL_accept: tls_validate_record_header@../ssl/record/methods/tlsany_meth.c:77: error:0A00010B:SSL routines::wrong version number
+2026.12.15 17:17:02 LOG5[14]: Connection reset: 0 byte(s) sent to TLS, 0 byte(s) sent to socket
+2026.12.15 17:17:02 LOG5[15]: Service [dicom] accepted connection from 172.26.0.4:57442
+2026.12.15 17:17:02 LOG3[15]: SSL_accept: tls_early_post_process_client_hello@../ssl/statem/statem_srvr.c:1780: error:0A000102:SSL routines::unsupported protocol
+2026.12.15 17:17:02 LOG5[15]: Connection reset/closed: 0 byte(s) sent to TLS, 0 byte(s) sent to socket
+2026.12.15 17:17:03 LOG5[16]: Service [dicom] accepted connection from 172.26.0.4:57446
+2026.12.15 17:17:03 LOG3[16]: SSL_accept: tls_early_post_process_client_hello@../ssl/statem/statem_srvr.c:1780: error:0A000102:SSL routines::unsupported protocol
+2026.12.15 17:17:03 LOG5[16]: Connection reset/closed: 0 byte(s) sent to TLS, 0 byte(s) sent to socket
+2026.12.15 17:17:03 LOG5[17]: Service [dicom] accepted connection from 172.26.0.4:57454
+2026.12.15 17:17:03 LOG5[17]: s_connect: connected 172.27.0.2:11112
+2026.12.15 17:17:03 LOG5[17]: Service [dicom] connected remote server from 172.27.0.3:39056
+2026.12.15 17:17:03 LOG5[17]: Connection closed: 0 byte(s) sent to TLS, 0 byte(s) sent to socket
+2026.12.15 17:17:03 LOG5[18]: Service [dicom] accepted connection from 172.26.0.4:57462
+2026.12.15 17:17:03 LOG5[18]: s_connect: connected 172.27.0.2:11112
+2026.12.15 17:17:03 LOG5[18]: Service [dicom] connected remote server from 172.27.0.3:39062
+2026.12.15 17:17:03 LOG5[18]: Connection closed: 0 byte(s) sent to TLS, 0 byte(s) sent to socket
+2026.12.15 17:17:03 LOG5[19]: Service [dicom] accepted connection from 172.26.0.4:57476
+2026.12.15 17:17:03 LOG5[19]: s_connect: connected 172.27.0.2:11112
+2026.12.15 17:17:03 LOG5[19]: Service [dicom] connected remote server from 172.27.0.3:39078
+2026.12.15 17:17:03 LOG5[19]: Connection closed: 0 byte(s) sent to TLS, 0 byte(s) sent to socket
+2026.12.15 17:17:03 LOG5[20]: Service [dicom] accepted connection from 172.26.0.4:57488
+2026.12.15 17:17:03 LOG5[20]: s_connect: connected 172.27.0.2:11112
+2026.12.15 17:17:03 LOG5[20]: Service [dicom] connected remote server from 172.27.0.3:39090
+2026.12.15 17:17:03 LOG5[20]: Connection closed: 0 byte(s) sent to TLS, 0 byte(s) sent to socket
+2026.12.15 17:17:04 LOG5[21]: Service [dicom] accepted connection from 172.26.0.4:57498
+2026.12.15 17:17:04 LOG5[21]: s_connect: connected 172.27.0.2:11112
+2026.12.15 17:17:04 LOG5[21]: Service [dicom] connected remote server from 172.27.0.3:39096
+2026.12.15 17:17:04 LOG5[21]: Connection closed: 0 byte(s) sent to TLS, 0 byte(s) sent to socket
+2026.12.15 17:17:04 LOG5[22]: Service [dicom] accepted connection from 172.26.0.4:57512
+2026.12.15 17:17:04 LOG5[22]: s_connect: connected 172.27.0.2:11112
+2026.12.15 17:17:04 LOG5[22]: Service [dicom] connected remote server from 172.27.0.3:39098
+2026.12.15 17:17:04 LOG5[22]: Connection closed: 0 byte(s) sent to TLS, 0 byte(s) sent to socket
+2026.12.15 17:17:04 LOG5[23]: Service [dicom] accepted connection from 172.26.0.4:57522
+2026.12.15 17:17:04 LOG5[23]: s_connect: connected 172.27.0.2:11112
+2026.12.15 17:17:04 LOG5[23]: Service [dicom] connected remote server from 172.27.0.3:39106
+2026.12.15 17:17:04 LOG5[23]: Connection closed: 0 byte(s) sent to TLS, 0 byte(s) sent to socket
+2026.12.15 17:17:06 LOG5[24]: Service [dicom] accepted connection from 172.26.0.4:57524
+2026.12.15 17:17:06 LOG5[24]: s_connect: connected 172.27.0.2:11112
+2026.12.15 17:17:06 LOG5[24]: Service [dicom] connected remote server from 172.27.0.3:39110
+2026.12.15 17:17:06 LOG5[24]: Connection closed: 0 byte(s) sent to TLS, 0 byte(s) sent to socket
+2026.12.15 17:17:06 LOG5[25]: Service [dicom] accepted connection from 172.26.0.4:57538
+2026.12.15 17:17:06 LOG5[25]: s_connect: connected 172.27.0.2:11112
+2026.12.15 17:17:06 LOG5[25]: Service [dicom] connected remote server from 172.27.0.3:39118
+2026.12.15 17:17:06 LOG5[25]: Connection closed: 0 byte(s) sent to TLS, 0 byte(s) sent to socket
+2026.12.15 17:17:06 LOG5[26]: Service [dicom] accepted connection from 172.26.0.4:57552
+2026.12.15 17:17:06 LOG5[26]: s_connect: connected 172.27.0.2:11112
+2026.12.15 17:17:06 LOG5[26]: Service [dicom] connected remote server from 172.27.0.3:39134
+2026.12.15 17:17:06 LOG5[26]: Connection closed: 0 byte(s) sent to TLS, 0 byte(s) sent to socket

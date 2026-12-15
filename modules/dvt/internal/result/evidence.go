@@ -99,9 +99,10 @@ const (
 // -167). It is about the probe only, never about the connections of other
 // steps (DVT-SRS-169).
 type ProbeInfo struct {
-	Offer               string        `json:"offer"`                  // default, classical, pq or cnsa
+	Offer               string        `json:"offer"`                  // default, classical, pq, cnsa or tls12
 	Groups              string        `json:"groups"`                 // exactly what was offered
 	Ciphersuites        string        `json:"ciphersuites,omitempty"` // TLS 1.3 suites offered, when limited (DVT-SRS-186)
+	TLSMax              string        `json:"tls_max,omitempty"`      // highest TLS version offered, when limited (DVT-SRS-189)
 	Outcome             string        `json:"outcome"`                // completed, refused or problem
 	Detail              string        `json:"detail,omitempty"`
 	Version             string        `json:"version,omitempty"`
@@ -358,7 +359,7 @@ func (e *Evidence) Check() error {
 			add("exchange %d: operation and endpoint are required", i+1)
 		}
 		if pr := x.Probe; pr != nil {
-			if !oneOf(pr.Offer, "default", "classical", "pq", "cnsa") || !oneOf(pr.Outcome, "completed", "refused", "problem") {
+			if !oneOf(pr.Offer, "default", "classical", "pq", "cnsa", "tls12") || !oneOf(pr.Outcome, "completed", "refused", "problem") {
 				add("exchange %d: probe offer %q, outcome %q", i+1, pr.Offer, pr.Outcome)
 			}
 			if pr.Outcome == "completed" && (pr.Group == "" || !oneOf(pr.GroupClass, "pq-hybrid", "pq", "classical")) {
