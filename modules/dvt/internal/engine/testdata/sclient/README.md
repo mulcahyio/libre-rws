@@ -43,3 +43,13 @@ The `cnsa` cases were recorded with the 0.3-design `cnsa` offer
 offer to `SecP384r1MLKEM1024:MLKEM1024` with TLS_AES_256_GCM_SHA384 only;
 the server's answer in these fixtures (SecP384r1MLKEM1024, AES-256) is the
 same under the new offer, and unit tests set the offer fields themselves.
+
+The `tls12-*` cases (issue #75, DVT-SRS-189) were recorded on 2026-12-15
+in `libre/dvt:0.3.0-dev-pqfix` (OpenSSL 3.5.10) with the worker's exact
+arguments for the `tls12` offer, by
+`docs/dhf/libredvt/evidence/v0.3-pq-audit/scripts/record-sclient-tls12.sh`,
+against s_server peers: default (`tls12-x25519-default35`), hybrid groups
+only (`tls12-refused-hybrid-only`, alert 40), TLS 1.3 only
+(`tls12-refused-tls13-only`, alert 70) and SecP384r1MLKEM1024 + P-384
+(`tls12-p384`). The `SSL-Session:` block was then removed with the
+worker's own `_pq_clean` (as the worker does), so no session key is kept.

@@ -1,0 +1,3 @@
+targets:
+  - {name: example-clinic-modality-direct, class: production, protocol: dimse, host: modality.lab.example, port: 11112, called_aet: LEGACYMOD, calling_aet: AUDITOR, tls: {ca_file: /pki/ca.crt}}
+  - {name: example-clinic-modality-via-gateway, class: production, protocol: dimse, host: gateway.lab.example, port: 11112, called_aet: GATEWAY, calling_aet: AUDITOR, tls: {ca_file: /pki/ca.crt}}

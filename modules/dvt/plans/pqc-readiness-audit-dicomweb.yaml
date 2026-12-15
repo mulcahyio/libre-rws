@@ -1,0 +1,46 @@
+# PQC readiness audit, DICOMweb (DVT-SRS-185, decision log entry 43).
+#
+# Which key exchange and which certificate algorithms a DICOMweb (HTTPS)
+# endpoint really uses, measured by probe handshakes (DVT-SRS-165): TLS
+# handshakes only, with no HTTP request and no token. Every probe verifies
+# the certificate chain and the host name. Plaintext HTTP, TLS 1.0 and
+# TLS 1.1 must be refused.
+#
+# Pass/fail core (decision 43): `tls_pq` at `pq-preferred` with
+# `certificates: no-flagged`. A classical handshake the target accepts is a
+# named finding (a warning, DVT-SRS-189) that says whether it came through
+# TLS 1.2 or a classical TLS 1.3 group. For a link where both ends are
+# controlled, change the level to `pq-required`.
+#
+# The report states which algorithms were negotiated and presented. It does
+# not call a target "quantum-safe" (DVT-SRS-169).
+#
+# It stores, searches and retrieves nothing, so it also runs against a
+# target of class production. Run it only against systems you have written
+# permission to test.
+#
+# Target: register the system as "dicomweb-lab" (or choose another target
+# when you run the plan), protocol dicomweb, with an https base URL and a
+# tls block whose ca_file holds the CA that issued its certificate.
+name: PQC readiness audit (DICOMweb)
+target: dicomweb-lab
+timeout: 30s
+steps:
+  - id: plaintext-refused
+    type: tls_reject
+    mode: plaintext
+
+  - id: tls10-refused
+    type: tls_reject
+    mode: tls_version
+    tls_version: "1.0"
+
+  - id: tls11-refused
+    type: tls_reject
+    mode: tls_version
+    tls_version: "1.1"
+
+  - id: pqc-readiness
+    type: tls_pq
+    level: pq-preferred
+    certificates: no-flagged

@@ -1,0 +1,619 @@
+{
+  "id": "20261215-171701-321bb92a",
+  "plan": "PQC readiness audit (DIMSE)",
+  "plan_sha256": "fba492c4e1d7b2435847f1a78775b80a0631cbd81eaa3ce4f82414e8d2f008b6",
+  "target": "example-clinic-modality-via-gateway",
+  "target_desc": "example-clinic-modality-via-gateway (gateway.lab.example:11112, called AE GATEWAY, calling AE AUDITOR, TLS 1.2+, class production)",
+  "target_info": {
+    "name": "example-clinic-modality-via-gateway",
+    "class": "production",
+    "protocol": "dimse",
+    "endpoint": "gateway.lab.example:11112"
+  },
+  "started": "2026-12-15T17:17:01.555592092Z",
+  "finished": "2026-12-15T17:17:04.455933383Z",
+  "steps": [
+    {
+      "id": "negotiate-verification",
+      "type": "associate",
+      "status": "passed",
+      "messages": [
+        "3 assertion(s) checked; verdict pass",
+        "TLS: TLSv1.3 TLS_AES_256_GCM_SHA384, certificate verified; peer subject \"O=Example Clinic Lab,CN=gateway.lab.example\", issuer \"O=Example Clinic Lab,CN=Example Clinic Lab CA\", SAN DNS [gateway.lab.example], SAN IP [], valid 2026-12-15T17:16:48.000Z to 2026-12-17T17:16:48.000Z, SHA-256 c56d5d28e5cbd3fbb13b16d8863d4734a8a04f81201936fe3ed1285bbb0ef871; client certificate offered: false",
+        "association accepted; max PDU 16384, Implementation Class UID \"1.2.276.0.7230010.3.0.3.6.7\", Version Name \"OFFIS_DCMTK_367\""
+      ],
+      "started": "2026-12-15T17:17:02.051804891Z",
+      "duration": 182583423,
+      "verdict": "pass",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "example-clinic-modality-via-gateway",
+          "class": "production",
+          "protocol": "dimse",
+          "endpoint": "gateway.lab.example:11112"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "tls",
+            "operation": "TLS-HANDSHAKE",
+            "endpoint": "gateway.lab.example:11112",
+            "started": "2026-12-15T17:17:02.22Z",
+            "duration_ms": 5,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "verified": true,
+              "peer": {
+                "subject": "O=Example Clinic Lab,CN=gateway.lab.example",
+                "issuer": "O=Example Clinic Lab,CN=Example Clinic Lab CA",
+                "san_dns": [
+                  "gateway.lab.example"
+                ],
+                "not_before": "2026-12-15T17:16:48.000Z",
+                "not_after": "2026-12-17T17:16:48.000Z",
+                "sha256": "c56d5d28e5cbd3fbb13b16d8863d4734a8a04f81201936fe3ed1285bbb0ef871"
+              },
+              "client_cert_sent": false
+            }
+          },
+          {
+            "seq": 2,
+            "protocol": "dimse",
+            "operation": "A-ASSOCIATE",
+            "endpoint": "gateway.lab.example:11112",
+            "started": "2026-12-15T17:17:02.225Z",
+            "duration_ms": 0,
+            "outcome": "completed",
+            "association": {
+              "result": "accepted",
+              "max_pdu": 16384,
+              "impl_class_uid": "1.2.276.0.7230010.3.0.3.6.7",
+              "impl_version": "OFFIS_DCMTK_367",
+              "contexts": [
+                {
+                  "id": 1,
+                  "abstract_syntax": "1.2.840.10008.1.1",
+                  "proposed_transfer_syntaxes": [
+                    "1.2.840.10008.1.2.1",
+                    "1.2.840.10008.1.2"
+                  ],
+                  "result": "accepted",
+                  "accepted_transfer_syntax": "1.2.840.10008.1.2.1"
+                }
+              ],
+              "released": true
+            }
+          },
+          {
+            "seq": 3,
+            "protocol": "dimse",
+            "operation": "A-RELEASE",
+            "endpoint": "gateway.lab.example:11112",
+            "started": "2026-12-15T17:17:02.226Z",
+            "duration_ms": 0,
+            "outcome": "completed"
+          }
+        ],
+        "assertions": [
+          {
+            "id": "assoc.result",
+            "subject": "gateway.lab.example:11112",
+            "expected": "accepted",
+            "actual": "accepted",
+            "outcome": "pass"
+          },
+          {
+            "id": "assoc.context.result",
+            "subject": "context 1 (1.2.840.10008.1.1)",
+            "expected": "accepted",
+            "actual": "accepted",
+            "outcome": "pass"
+          },
+          {
+            "id": "assoc.release",
+            "subject": "gateway.lab.example:11112",
+            "expected": "released",
+            "actual": "released",
+            "outcome": "pass"
+          }
+        ],
+        "redactions": 0
+      }
+    },
+    {
+      "id": "echo-over-tls",
+      "type": "echo",
+      "status": "passed",
+      "messages": [
+        "TLS: TLSv1.3 TLS_AES_256_GCM_SHA384, certificate verified; peer subject \"O=Example Clinic Lab,CN=gateway.lab.example\", issuer \"O=Example Clinic Lab,CN=Example Clinic Lab CA\", SAN DNS [gateway.lab.example], SAN IP [], valid 2026-12-15T17:16:48.000Z to 2026-12-17T17:16:48.000Z, SHA-256 c56d5d28e5cbd3fbb13b16d8863d4734a8a04f81201936fe3ed1285bbb0ef871; client certificate offered: false",
+        "C-ECHO status 0x0000 (Success)"
+      ],
+      "started": "2026-12-15T17:17:02.234399444Z",
+      "duration": 364548655,
+      "details": "{\"associated\": true, \"status\": 0, \"tls\": {\"cipher\": \"TLS_AES_256_GCM_SHA384\", \"client_cert_sent\": false, \"peer\": {\"issuer\": \"O=Example Clinic Lab,CN=Example Clinic Lab CA\", \"not_after\": \"2026-12-17T17:16:48.000Z\", \"not_before\": \"2026-12-15T17:16:48.000Z\", \"san_dns\": [\"gateway.lab.example\"], \"san_ip\": [], \"sha256\": \"c56d5d28e5cbd3fbb13b16d8863d4734a8a04f81201936fe3ed1285bbb0ef871\", \"subject\": \"O=Example Clinic Lab,CN=gateway.lab.example\"}, \"verified\": true, \"version\": \"TLSv1.3\"}}\n"
+    },
+    {
+      "id": "plaintext-refused",
+      "type": "tls_reject",
+      "status": "passed",
+      "messages": [
+        "1 assertion(s) checked; verdict pass"
+      ],
+      "started": "2026-12-15T17:17:02.598970692Z",
+      "duration": 186863475,
+      "verdict": "pass",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "example-clinic-modality-via-gateway",
+          "class": "production",
+          "protocol": "dimse",
+          "endpoint": "gateway.lab.example:11112"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "dimse",
+            "operation": "A-ASSOCIATE",
+            "endpoint": "gateway.lab.example:11112",
+            "started": "2026-12-15T17:17:02.775Z",
+            "duration_ms": 0,
+            "outcome": "refused",
+            "association": {
+              "result": "no_response",
+              "released": false
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "id": "tls_reject.refused",
+            "subject": "plaintext",
+            "expected": "refused",
+            "actual": "refused",
+            "outcome": "pass",
+            "message": "connection_reset: the connection was reset (ConnectionResetError)"
+          }
+        ],
+        "redactions": 0
+      }
+    },
+    {
+      "id": "tls10-refused",
+      "type": "tls_reject",
+      "status": "passed",
+      "messages": [
+        "1 assertion(s) checked; verdict pass"
+      ],
+      "started": "2026-12-15T17:17:02.785847034Z",
+      "duration": 198947593,
+      "verdict": "pass",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "example-clinic-modality-via-gateway",
+          "class": "production",
+          "protocol": "dimse",
+          "endpoint": "gateway.lab.example:11112"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "tls",
+            "operation": "TLS-HANDSHAKE",
+            "endpoint": "gateway.lab.example:11112",
+            "started": "2026-12-15T17:17:02.969Z",
+            "duration_ms": 0,
+            "outcome": "refused",
+            "error": {
+              "kind": "tls",
+              "message": "the target sent a TLS alert: TLSV1_ALERT_PROTOCOL_VERSION"
+            },
+            "tls": {
+              "version": "",
+              "cipher": "",
+              "verified": false,
+              "client_cert_sent": false
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "id": "tls_reject.refused",
+            "subject": "TLS 1.0 only",
+            "expected": "refused",
+            "actual": "refused",
+            "outcome": "pass",
+            "message": "handshake_alert: the target sent a TLS alert: TLSV1_ALERT_PROTOCOL_VERSION"
+          }
+        ],
+        "redactions": 0
+      }
+    },
+    {
+      "id": "tls11-refused",
+      "type": "tls_reject",
+      "status": "passed",
+      "messages": [
+        "1 assertion(s) checked; verdict pass"
+      ],
+      "started": "2026-12-15T17:17:02.984806004Z",
+      "duration": 196167800,
+      "verdict": "pass",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "example-clinic-modality-via-gateway",
+          "class": "production",
+          "protocol": "dimse",
+          "endpoint": "gateway.lab.example:11112"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "tls",
+            "operation": "TLS-HANDSHAKE",
+            "endpoint": "gateway.lab.example:11112",
+            "started": "2026-12-15T17:17:03.168Z",
+            "duration_ms": 0,
+            "outcome": "refused",
+            "error": {
+              "kind": "tls",
+              "message": "the target sent a TLS alert: TLSV1_ALERT_PROTOCOL_VERSION"
+            },
+            "tls": {
+              "version": "",
+              "cipher": "",
+              "verified": false,
+              "client_cert_sent": false
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "id": "tls_reject.refused",
+            "subject": "TLS 1.1 only",
+            "expected": "refused",
+            "actual": "refused",
+            "outcome": "pass",
+            "message": "handshake_alert: the target sent a TLS alert: TLSV1_ALERT_PROTOCOL_VERSION"
+          }
+        ],
+        "redactions": 0
+      }
+    },
+    {
+      "id": "pqc-readiness",
+      "type": "tls_pq",
+      "status": "failed",
+      "messages": [
+        "Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps.",
+        "probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-15T17:17:03Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384",
+        "probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-15T17:17:03Z: TLSv1.3, group secp384r1 (classical), cipher TLS_AES_256_GCM_SHA384",
+        "probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-15T17:17:03Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384",
+        "probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-15T17:17:03Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384",
+        "probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-15T17:17:04Z: TLSv1.2, group secp384r1 (classical), cipher ECDHE-ECDSA-AES256-GCM-SHA384",
+        "fail tls_pq.classical_refused classical offer: expected refused, after a completed pq or cnsa probe, got secp384r1 (classical) ",
+        "fail tls_pq.tls12_refused tls12 offer: expected refused, after a completed pq or cnsa probe, got TLSv1.2, group secp384r1 (classical) "
+      ],
+      "started": "2026-12-15T17:17:03.180990251Z",
+      "duration": 918231592,
+      "details": {
+        "classical": "{\"argv\": [\"s_client\", \"-connect\", \"gateway.lab.example:11112\", \"-no-interactive\", \"-no_ticket\", \"-showcerts\", \"-verify_return_error\", \"-min_protocol\", \"TLSv1.2\", \"-groups\", \"x25519:secp256r1:secp384r1:secp521r1\", \"-servername\", \"gateway.lab.example\", \"-verify_hostname\", \"gateway.lab.example\", \"-CAfile\", \"/pki/ca.crt\"], \"ciphersuites\": \"\", \"client_cert_sent\": false, \"duration_ms\": 12, \"endpoint\": \"gateway.lab.example:11112\", \"exit\": 0, \"groups\": \"x25519:secp256r1:secp384r1:secp521r1\", \"offer\": \"classical\", \"started\": \"2026-12-15T17:17:03.532Z\", \"stderr\": \"Connecting to 172.26.0.3\\ndepth=1 O=Example Clinic Lab, CN=Example Clinic Lab CA\\nverify return:1\\ndepth=0 O=Example Clinic Lab, CN=gateway.lab.example\\nverify return:1\\n\", \"stdout\": \"CONNECTED(00000003)\\n---\\nCertificate chain\\n 0 s:O=Example Clinic Lab, CN=gateway.lab.example\\n   i:O=Example Clinic Lab, CN=Example Clinic Lab CA\\n   a:PKEY: EC, (secp384r1); sigalg: ecdsa-with-SHA384\\n   v:NotBefore: Dec 15 17:16:48 2026 GMT; NotAfter: Dec 17 17:16:48 2026 GMT\\n-----BEGIN CERTIFICATE-----\\nMIIB+jCCAX+gAwIBAgIUazxD4ONF3+svzkLpC2cNIeDypvEwCgYIKoZIzj0EAwMw\\nPTEbMBkGA1UECgwSRXhhbXBsZSBDbGluaWMgTGFiMR4wHAYDVQQDDBVFeGFtcGxl\\nIENsaW5pYyBMYWIgQ0EwHhcNMjYxMjE1MTcxNjQ4WhcNMjYxMjE3MTcxNjQ4WjA7\\nMRswGQYDVQQKDBJFeGFtcGxlIENsaW5pYyBMYWIxHDAaBgNVBAMME2dhdGV3YXku\\nbGFiLmV4YW1wbGUwdjAQBgcqhkjOPQIBBgUrgQQAIgNiAATNBXOmG9OVngauKrfT\\nk9VwbNca3Q6ufTD79WiUNfhTGGgJZWfRE77ktyJB5Kmt2TvMwn4HHH6HTMG8MjHo\\nMe7W0dWJwObXXBQPA1fsuzUDrbRteHp1bEcPrqJ8w30FlxmjQjBAMB4GA1UdEQQX\\nMBWCE2dhdGV3YXkubGFiLmV4YW1wbGUwEwYDVR0lBAwwCgYIKwYBBQUHAwEwCQYD\\nVR0TBAIwADAKBggqhkjOPQQDAwNpADBmAjEA5yKQ29xIyf1sUri3NqCNj809mHw2\\nvcWrEfk4dGLdkZ1krFHcqUDFblY1ZwybqhSUAjEAksiE0p8fIBIVUnkSPaN7cTYn\\n6Zw2CCcMRiH/aUY1lcQh4vomO/6BOCAeqgipeT3s\\n-----END CERTIFICATE-----\\n---\\nServer certificate\\nsubject=O=Example Clinic Lab, CN=gateway.lab.example\\nissuer=O=Example Clinic Lab, CN=Example Clinic Lab CA\\n---\\nNo client certificate CA names sent\\nPeer signing digest: SHA384\\nPeer signature type: ecdsa_secp384r1_sha384\\nPeer Temp Key: ECDH, secp384r1, 384 bits\\n---\\nSSL handshake has read 1087 bytes and written 803 bytes\\nVerification: OK\\nVerified peername: gateway.lab.example\\n---\\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\\nProtocol: TLSv1.3\\nServer public key is 384 bit\\nThis TLS version forbids renegotiation.\\nCompression: NONE\\nExpansion: NONE\\nNo ALPN negotiated\\nEarly data was not sent\\nVerify return code: 0 (ok)\\n---\\n\", \"timed_out\": false, \"tls_max\": \"\", \"truncated\": false}\n",
+        "cnsa": "{\"argv\": [\"s_client\", \"-connect\", \"gateway.lab.example:11112\", \"-no-interactive\", \"-no_ticket\", \"-showcerts\", \"-verify_return_error\", \"-min_protocol\", \"TLSv1.2\", \"-groups\", \"SecP384r1MLKEM1024:MLKEM1024\", \"-ciphersuites\", \"TLS_AES_256_GCM_SHA384\", \"-servername\", \"gateway.lab.example\", \"-verify_hostname\", \"gateway.lab.example\", \"-CAfile\", \"/pki/ca.crt\"], \"ciphersuites\": \"TLS_AES_256_GCM_SHA384\", \"client_cert_sent\": false, \"duration_ms\": 12, \"endpoint\": \"gateway.lab.example:11112\", \"exit\": 0, \"groups\": \"SecP384r1MLKEM1024:MLKEM1024\", \"offer\": \"cnsa\", \"started\": \"2026-12-15T17:17:03.890Z\", \"stderr\": \"Connecting to 172.26.0.3\\ndepth=1 O=Example Clinic Lab, CN=Example Clinic Lab CA\\nverify return:1\\ndepth=0 O=Example Clinic Lab, CN=gateway.lab.example\\nverify return:1\\n\", \"stdout\": \"CONNECTED(00000003)\\n---\\nCertificate chain\\n 0 s:O=Example Clinic Lab, CN=gateway.lab.example\\n   i:O=Example Clinic Lab, CN=Example Clinic Lab CA\\n   a:PKEY: EC, (secp384r1); sigalg: ecdsa-with-SHA384\\n   v:NotBefore: Dec 15 17:16:48 2026 GMT; NotAfter: Dec 17 17:16:48 2026 GMT\\n-----BEGIN CERTIFICATE-----\\nMIIB+jCCAX+gAwIBAgIUazxD4ONF3+svzkLpC2cNIeDypvEwCgYIKoZIzj0EAwMw\\nPTEbMBkGA1UECgwSRXhhbXBsZSBDbGluaWMgTGFiMR4wHAYDVQQDDBVFeGFtcGxl\\nIENsaW5pYyBMYWIgQ0EwHhcNMjYxMjE1MTcxNjQ4WhcNMjYxMjE3MTcxNjQ4WjA7\\nMRswGQYDVQQKDBJFeGFtcGxlIENsaW5pYyBMYWIxHDAaBgNVBAMME2dhdGV3YXku\\nbGFiLmV4YW1wbGUwdjAQBgcqhkjOPQIBBgUrgQQAIgNiAATNBXOmG9OVngauKrfT\\nk9VwbNca3Q6ufTD79WiUNfhTGGgJZWfRE77ktyJB5Kmt2TvMwn4HHH6HTMG8MjHo\\nMe7W0dWJwObXXBQPA1fsuzUDrbRteHp1bEcPrqJ8w30FlxmjQjBAMB4GA1UdEQQX\\nMBWCE2dhdGV3YXkubGFiLmV4YW1wbGUwEwYDVR0lBAwwCgYIKwYBBQUHAwEwCQYD\\nVR0TBAIwADAKBggqhkjOPQQDAwNpADBmAjEA5yKQ29xIyf1sUri3NqCNj809mHw2\\nvcWrEfk4dGLdkZ1krFHcqUDFblY1ZwybqhSUAjEAksiE0p8fIBIVUnkSPaN7cTYn\\n6Zw2CCcMRiH/aUY1lcQh4vomO/6BOCAeqgipeT3s\\n-----END CERTIFICATE-----\\n---\\nServer certificate\\nsubject=O=Example Clinic Lab, CN=gateway.lab.example\\nissuer=O=Example Clinic Lab, CN=Example Clinic Lab CA\\n---\\nNo client certificate CA names sent\\nPeer signing digest: SHA384\\nPeer signature type: ecdsa_secp384r1_sha384\\nNegotiated TLS1.3 group: SecP384r1MLKEM1024\\n---\\nSSL handshake has read 2562 bytes and written 2026 bytes\\nVerification: OK\\nVerified peername: gateway.lab.example\\n---\\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\\nProtocol: TLSv1.3\\nServer public key is 384 bit\\nThis TLS version forbids renegotiation.\\nCompression: NONE\\nExpansion: NONE\\nNo ALPN negotiated\\nEarly data was not sent\\nVerify return code: 0 (ok)\\n---\\n\", \"timed_out\": false, \"tls_max\": \"\", \"truncated\": false}\n",
+        "default": "{\"argv\": [\"s_client\", \"-connect\", \"gateway.lab.example:11112\", \"-no-interactive\", \"-no_ticket\", \"-showcerts\", \"-verify_return_error\", \"-min_protocol\", \"TLSv1.2\", \"-groups\", \"*X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072\", \"-servername\", \"gateway.lab.example\", \"-verify_hostname\", \"gateway.lab.example\", \"-CAfile\", \"/pki/ca.crt\"], \"ciphersuites\": \"\", \"client_cert_sent\": false, \"duration_ms\": 10, \"endpoint\": \"gateway.lab.example:11112\", \"exit\": 0, \"groups\": \"*X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072\", \"offer\": \"default\", \"started\": \"2026-12-15T17:17:03.357Z\", \"stderr\": \"Connecting to 172.26.0.3\\ndepth=1 O=Example Clinic Lab, CN=Example Clinic Lab CA\\nverify return:1\\ndepth=0 O=Example Clinic Lab, CN=gateway.lab.example\\nverify return:1\\n\", \"stdout\": \"CONNECTED(00000003)\\n---\\nCertificate chain\\n 0 s:O=Example Clinic Lab, CN=gateway.lab.example\\n   i:O=Example Clinic Lab, CN=Example Clinic Lab CA\\n   a:PKEY: EC, (secp384r1); sigalg: ecdsa-with-SHA384\\n   v:NotBefore: Dec 15 17:16:48 2026 GMT; NotAfter: Dec 17 17:16:48 2026 GMT\\n-----BEGIN CERTIFICATE-----\\nMIIB+jCCAX+gAwIBAgIUazxD4ONF3+svzkLpC2cNIeDypvEwCgYIKoZIzj0EAwMw\\nPTEbMBkGA1UECgwSRXhhbXBsZSBDbGluaWMgTGFiMR4wHAYDVQQDDBVFeGFtcGxl\\nIENsaW5pYyBMYWIgQ0EwHhcNMjYxMjE1MTcxNjQ4WhcNMjYxMjE3MTcxNjQ4WjA7\\nMRswGQYDVQQKDBJFeGFtcGxlIENsaW5pYyBMYWIxHDAaBgNVBAMME2dhdGV3YXku\\nbGFiLmV4YW1wbGUwdjAQBgcqhkjOPQIBBgUrgQQAIgNiAATNBXOmG9OVngauKrfT\\nk9VwbNca3Q6ufTD79WiUNfhTGGgJZWfRE77ktyJB5Kmt2TvMwn4HHH6HTMG8MjHo\\nMe7W0dWJwObXXBQPA1fsuzUDrbRteHp1bEcPrqJ8w30FlxmjQjBAMB4GA1UdEQQX\\nMBWCE2dhdGV3YXkubGFiLmV4YW1wbGUwEwYDVR0lBAwwCgYIKwYBBQUHAwEwCQYD\\nVR0TBAIwADAKBggqhkjOPQQDAwNpADBmAjEA5yKQ29xIyf1sUri3NqCNj809mHw2\\nvcWrEfk4dGLdkZ1krFHcqUDFblY1ZwybqhSUAjEAksiE0p8fIBIVUnkSPaN7cTYn\\n6Zw2CCcMRiH/aUY1lcQh4vomO/6BOCAeqgipeT3s\\n-----END CERTIFICATE-----\\n---\\nServer certificate\\nsubject=O=Example Clinic Lab, CN=gateway.lab.example\\nissuer=O=Example Clinic Lab, CN=Example Clinic Lab CA\\n---\\nNo client certificate CA names sent\\nPeer signing digest: SHA384\\nPeer signature type: ecdsa_secp384r1_sha384\\nNegotiated TLS1.3 group: X25519MLKEM768\\n---\\nSSL handshake has read 2005 bytes and written 1637 bytes\\nVerification: OK\\nVerified peername: gateway.lab.example\\n---\\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\\nProtocol: TLSv1.3\\nServer public key is 384 bit\\nThis TLS version forbids renegotiation.\\nCompression: NONE\\nExpansion: NONE\\nNo ALPN negotiated\\nEarly data was not sent\\nVerify return code: 0 (ok)\\n---\\n\", \"timed_out\": false, \"tls_max\": \"\", \"truncated\": false}\n",
+        "pq": "{\"argv\": [\"s_client\", \"-connect\", \"gateway.lab.example:11112\", \"-no-interactive\", \"-no_ticket\", \"-showcerts\", \"-verify_return_error\", \"-min_protocol\", \"TLSv1.2\", \"-groups\", \"X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024\", \"-servername\", \"gateway.lab.example\", \"-verify_hostname\", \"gateway.lab.example\", \"-CAfile\", \"/pki/ca.crt\"], \"ciphersuites\": \"\", \"client_cert_sent\": false, \"duration_ms\": 9, \"endpoint\": \"gateway.lab.example:11112\", \"exit\": 0, \"groups\": \"X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024\", \"offer\": \"pq\", \"started\": \"2026-12-15T17:17:03.711Z\", \"stderr\": \"Connecting to 172.26.0.3\\ndepth=1 O=Example Clinic Lab, CN=Example Clinic Lab CA\\nverify return:1\\ndepth=0 O=Example Clinic Lab, CN=gateway.lab.example\\nverify return:1\\n\", \"stdout\": \"CONNECTED(00000003)\\n---\\nCertificate chain\\n 0 s:O=Example Clinic Lab, CN=gateway.lab.example\\n   i:O=Example Clinic Lab, CN=Example Clinic Lab CA\\n   a:PKEY: EC, (secp384r1); sigalg: ecdsa-with-SHA384\\n   v:NotBefore: Dec 15 17:16:48 2026 GMT; NotAfter: Dec 17 17:16:48 2026 GMT\\n-----BEGIN CERTIFICATE-----\\nMIIB+jCCAX+gAwIBAgIUazxD4ONF3+svzkLpC2cNIeDypvEwCgYIKoZIzj0EAwMw\\nPTEbMBkGA1UECgwSRXhhbXBsZSBDbGluaWMgTGFiMR4wHAYDVQQDDBVFeGFtcGxl\\nIENsaW5pYyBMYWIgQ0EwHhcNMjYxMjE1MTcxNjQ4WhcNMjYxMjE3MTcxNjQ4WjA7\\nMRswGQYDVQQKDBJFeGFtcGxlIENsaW5pYyBMYWIxHDAaBgNVBAMME2dhdGV3YXku\\nbGFiLmV4YW1wbGUwdjAQBgcqhkjOPQIBBgUrgQQAIgNiAATNBXOmG9OVngauKrfT\\nk9VwbNca3Q6ufTD79WiUNfhTGGgJZWfRE77ktyJB5Kmt2TvMwn4HHH6HTMG8MjHo\\nMe7W0dWJwObXXBQPA1fsuzUDrbRteHp1bEcPrqJ8w30FlxmjQjBAMB4GA1UdEQQX\\nMBWCE2dhdGV3YXkubGFiLmV4YW1wbGUwEwYDVR0lBAwwCgYIKwYBBQUHAwEwCQYD\\nVR0TBAIwADAKBggqhkjOPQQDAwNpADBmAjEA5yKQ29xIyf1sUri3NqCNj809mHw2\\nvcWrEfk4dGLdkZ1krFHcqUDFblY1ZwybqhSUAjEAksiE0p8fIBIVUnkSPaN7cTYn\\n6Zw2CCcMRiH/aUY1lcQh4vomO/6BOCAeqgipeT3s\\n-----END CERTIFICATE-----\\n---\\nServer certificate\\nsubject=O=Example Clinic Lab, CN=gateway.lab.example\\nissuer=O=Example Clinic Lab, CN=Example Clinic Lab CA\\n---\\nNo client certificate CA names sent\\nPeer signing digest: SHA384\\nPeer signature type: ecdsa_secp384r1_sha384\\nNegotiated TLS1.3 group: X25519MLKEM768\\n---\\nSSL handshake has read 2005 bytes and written 1583 bytes\\nVerification: OK\\nVerified peername: gateway.lab.example\\n---\\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\\nProtocol: TLSv1.3\\nServer public key is 384 bit\\nThis TLS version forbids renegotiation.\\nCompression: NONE\\nExpansion: NONE\\nNo ALPN negotiated\\nEarly data was not sent\\nVerify return code: 0 (ok)\\n---\\n\", \"timed_out\": false, \"tls_max\": \"\", \"truncated\": false}\n",
+        "tls12": "{\"argv\": [\"s_client\", \"-connect\", \"gateway.lab.example:11112\", \"-no-interactive\", \"-no_ticket\", \"-showcerts\", \"-verify_return_error\", \"-min_protocol\", \"TLSv1.2\", \"-groups\", \"x25519:secp256r1:secp384r1:secp521r1\", \"-max_protocol\", \"TLSv1.2\", \"-servername\", \"gateway.lab.example\", \"-verify_hostname\", \"gateway.lab.example\", \"-CAfile\", \"/pki/ca.crt\"], \"ciphersuites\": \"\", \"client_cert_sent\": false, \"duration_ms\": 12, \"endpoint\": \"gateway.lab.example:11112\", \"exit\": 0, \"groups\": \"x25519:secp256r1:secp384r1:secp521r1\", \"offer\": \"tls12\", \"started\": \"2026-12-15T17:17:04.077Z\", \"stderr\": \"Connecting to 172.26.0.3\\ndepth=1 O=Example Clinic Lab, CN=Example Clinic Lab CA\\nverify return:1\\ndepth=0 O=Example Clinic Lab, CN=gateway.lab.example\\nverify return:1\\n\", \"stdout\": \"CONNECTED(00000003)\\n---\\nCertificate chain\\n 0 s:O=Example Clinic Lab, CN=gateway.lab.example\\n   i:O=Example Clinic Lab, CN=Example Clinic Lab CA\\n   a:PKEY: EC, (secp384r1); sigalg: ecdsa-with-SHA384\\n   v:NotBefore: Dec 15 17:16:48 2026 GMT; NotAfter: Dec 17 17:16:48 2026 GMT\\n-----BEGIN CERTIFICATE-----\\nMIIB+jCCAX+gAwIBAgIUazxD4ONF3+svzkLpC2cNIeDypvEwCgYIKoZIzj0EAwMw\\nPTEbMBkGA1UECgwSRXhhbXBsZSBDbGluaWMgTGFiMR4wHAYDVQQDDBVFeGFtcGxl\\nIENsaW5pYyBMYWIgQ0EwHhcNMjYxMjE1MTcxNjQ4WhcNMjYxMjE3MTcxNjQ4WjA7\\nMRswGQYDVQQKDBJFeGFtcGxlIENsaW5pYyBMYWIxHDAaBgNVBAMME2dhdGV3YXku\\nbGFiLmV4YW1wbGUwdjAQBgcqhkjOPQIBBgUrgQQAIgNiAATNBXOmG9OVngauKrfT\\nk9VwbNca3Q6ufTD79WiUNfhTGGgJZWfRE77ktyJB5Kmt2TvMwn4HHH6HTMG8MjHo\\nMe7W0dWJwObXXBQPA1fsuzUDrbRteHp1bEcPrqJ8w30FlxmjQjBAMB4GA1UdEQQX\\nMBWCE2dhdGV3YXkubGFiLmV4YW1wbGUwEwYDVR0lBAwwCgYIKwYBBQUHAwEwCQYD\\nVR0TBAIwADAKBggqhkjOPQQDAwNpADBmAjEA5yKQ29xIyf1sUri3NqCNj809mHw2\\nvcWrEfk4dGLdkZ1krFHcqUDFblY1ZwybqhSUAjEAksiE0p8fIBIVUnkSPaN7cTYn\\n6Zw2CCcMRiH/aUY1lcQh4vomO/6BOCAeqgipeT3s\\n-----END CERTIFICATE-----\\n---\\nServer certificate\\nsubject=O=Example Clinic Lab, CN=gateway.lab.example\\nissuer=O=Example Clinic Lab, CN=Example Clinic Lab CA\\n---\\nNo client certificate CA names sent\\nPeer signing digest: SHA256\\nPeer signature type: ecdsa_secp256r1_sha256\\nPeer Temp Key: ECDH, secp384r1, 384 bits\\n---\\nSSL handshake has read 904 bytes and written 371 bytes\\nVerification: OK\\nVerified peername: gateway.lab.example\\n---\\nNew, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384\\nProtocol: TLSv1.2\\nServer public key is 384 bit\\nSecure Renegotiation IS supported\\nCompression: NONE\\nExpansion: NONE\\nNo ALPN negotiated\\nVerify return code: 0 (ok)\\n---\\n\", \"timed_out\": false, \"tls_max\": \"1.2\", \"truncated\": false}\n"
+      },
+      "verdict": "fail",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "example-clinic-modality-via-gateway",
+          "class": "production",
+          "protocol": "dimse",
+          "endpoint": "gateway.lab.example:11112"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "tls",
+            "operation": "TLS-PROBE",
+            "endpoint": "gateway.lab.example:11112",
+            "started": "2026-12-15T17:17:03.357Z",
+            "duration_ms": 10,
+            "outcome": "completed",
+            "probe": {
+              "offer": "default",
+              "groups": "*X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072",
+              "outcome": "completed",
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "group": "X25519MLKEM768",
+              "group_class": "pq-hybrid",
+              "group_source": "Negotiated TLS1.3 group",
+              "signature_type": "ecdsa_secp384r1_sha384",
+              "signature_type_status": "ok",
+              "signature_type_class": "classical",
+              "authentication": "classical",
+              "certificates": [
+                {
+                  "subject": "CN=gateway.lab.example,O=Example Clinic Lab",
+                  "key": "EC P-384",
+                  "signature": "ECDSA-SHA384",
+                  "status": "ok",
+                  "cnsa": true,
+                  "auth_class": "classical",
+                  "sha256": "c56d5d28e5cbd3fbb13b16d8863d4734a8a04f81201936fe3ed1285bbb0ef871"
+                }
+              ],
+              "client_cert_sent": false
+            }
+          },
+          {
+            "seq": 2,
+            "protocol": "tls",
+            "operation": "TLS-PROBE",
+            "endpoint": "gateway.lab.example:11112",
+            "started": "2026-12-15T17:17:03.532Z",
+            "duration_ms": 12,
+            "outcome": "completed",
+            "probe": {
+              "offer": "classical",
+              "groups": "x25519:secp256r1:secp384r1:secp521r1",
+              "outcome": "completed",
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "group": "secp384r1",
+              "group_class": "classical",
+              "group_source": "Peer Temp Key",
+              "signature_type": "ecdsa_secp384r1_sha384",
+              "signature_type_status": "ok",
+              "signature_type_class": "classical",
+              "authentication": "classical",
+              "certificates": [
+                {
+                  "subject": "CN=gateway.lab.example,O=Example Clinic Lab",
+                  "key": "EC P-384",
+                  "signature": "ECDSA-SHA384",
+                  "status": "ok",
+                  "cnsa": true,
+                  "auth_class": "classical",
+                  "sha256": "c56d5d28e5cbd3fbb13b16d8863d4734a8a04f81201936fe3ed1285bbb0ef871"
+                }
+              ],
+              "client_cert_sent": false
+            }
+          },
+          {
+            "seq": 3,
+            "protocol": "tls",
+            "operation": "TLS-PROBE",
+            "endpoint": "gateway.lab.example:11112",
+            "started": "2026-12-15T17:17:03.711Z",
+            "duration_ms": 9,
+            "outcome": "completed",
+            "probe": {
+              "offer": "pq",
+              "groups": "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024",
+              "outcome": "completed",
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "group": "X25519MLKEM768",
+              "group_class": "pq-hybrid",
+              "group_source": "Negotiated TLS1.3 group",
+              "signature_type": "ecdsa_secp384r1_sha384",
+              "signature_type_status": "ok",
+              "signature_type_class": "classical",
+              "authentication": "classical",
+              "certificates": [
+                {
+                  "subject": "CN=gateway.lab.example,O=Example Clinic Lab",
+                  "key": "EC P-384",
+                  "signature": "ECDSA-SHA384",
+                  "status": "ok",
+                  "cnsa": true,
+                  "auth_class": "classical",
+                  "sha256": "c56d5d28e5cbd3fbb13b16d8863d4734a8a04f81201936fe3ed1285bbb0ef871"
+                }
+              ],
+              "client_cert_sent": false
+            }
+          },
+          {
+            "seq": 4,
+            "protocol": "tls",
+            "operation": "TLS-PROBE",
+            "endpoint": "gateway.lab.example:11112",
+            "started": "2026-12-15T17:17:03.89Z",
+            "duration_ms": 12,
+            "outcome": "completed",
+            "probe": {
+              "offer": "cnsa",
+              "groups": "SecP384r1MLKEM1024:MLKEM1024",
+              "ciphersuites": "TLS_AES_256_GCM_SHA384",
+              "outcome": "completed",
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "group": "SecP384r1MLKEM1024",
+              "group_class": "pq-hybrid",
+              "group_source": "Negotiated TLS1.3 group",
+              "signature_type": "ecdsa_secp384r1_sha384",
+              "signature_type_status": "ok",
+              "signature_type_class": "classical",
+              "authentication": "classical",
+              "certificates": [
+                {
+                  "subject": "CN=gateway.lab.example,O=Example Clinic Lab",
+                  "key": "EC P-384",
+                  "signature": "ECDSA-SHA384",
+                  "status": "ok",
+                  "cnsa": true,
+                  "auth_class": "classical",
+                  "sha256": "c56d5d28e5cbd3fbb13b16d8863d4734a8a04f81201936fe3ed1285bbb0ef871"
+                }
+              ],
+              "client_cert_sent": false
+            }
+          },
+          {
+            "seq": 5,
+            "protocol": "tls",
+            "operation": "TLS-PROBE",
+            "endpoint": "gateway.lab.example:11112",
+            "started": "2026-12-15T17:17:04.077Z",
+            "duration_ms": 12,
+            "outcome": "completed",
+            "probe": {
+              "offer": "tls12",
+              "groups": "x25519:secp256r1:secp384r1:secp521r1",
+              "tls_max": "1.2",
+              "outcome": "completed",
+              "version": "TLSv1.2",
+              "cipher": "ECDHE-ECDSA-AES256-GCM-SHA384",
+              "group": "secp384r1",
+              "group_class": "classical",
+              "group_source": "Peer Temp Key",
+              "signature_type": "ecdsa_secp256r1_sha256",
+              "signature_type_status": "ok",
+              "signature_type_class": "classical",
+              "authentication": "classical",
+              "certificates": [
+                {
+                  "subject": "CN=gateway.lab.example,O=Example Clinic Lab",
+                  "key": "EC P-384",
+                  "signature": "ECDSA-SHA384",
+                  "status": "ok",
+                  "cnsa": true,
+                  "auth_class": "classical",
+                  "sha256": "c56d5d28e5cbd3fbb13b16d8863d4734a8a04f81201936fe3ed1285bbb0ef871"
+                }
+              ],
+              "client_cert_sent": false
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "id": "tls_pq.default_pq",
+            "subject": "default offer",
+            "expected": "a pq-hybrid or pq group",
+            "actual": "X25519MLKEM768 (pq-hybrid)",
+            "outcome": "pass"
+          },
+          {
+            "id": "tls_pq.classical_refused",
+            "subject": "classical offer",
+            "expected": "refused, after a completed pq or cnsa probe",
+            "actual": "secp384r1 (classical)",
+            "outcome": "fail"
+          },
+          {
+            "id": "tls_pq.tls12_refused",
+            "subject": "tls12 offer",
+            "expected": "refused, after a completed pq or cnsa probe",
+            "actual": "TLSv1.2, group secp384r1 (classical)",
+            "outcome": "fail"
+          },
+          {
+            "id": "tls_pq.certificate_not_flagged",
+            "subject": "certificate 0 of the chain (CN=gateway.lab.example,O=Example Clinic Lab): EC P-384, ECDSA-SHA384",
+            "expected": "no flagged algorithm",
+            "actual": "ok",
+            "outcome": "pass"
+          },
+          {
+            "id": "tls_pq.signature_not_flagged",
+            "subject": "handshake signature type ecdsa_secp384r1_sha384 (TLSv1.3)",
+            "expected": "no flagged algorithm",
+            "actual": "ok",
+            "outcome": "pass"
+          },
+          {
+            "id": "tls_pq.signature_not_flagged",
+            "subject": "handshake signature type ecdsa_secp256r1_sha256 (TLSv1.2)",
+            "expected": "no flagged algorithm",
+            "actual": "ok",
+            "outcome": "pass"
+          }
+        ],
+        "redactions": 0
+      }
+    }
+  ],
+  "versions": {
+    "dicom-validator": "0.9.0",
+    "dicom3tools": "1.00.snapshot.20260927113651",
+    "libredvt": "0.3.0-dev",
+    "openssl-library": "OpenSSL 3.5.10 1 Dec 2026",
+    "openssl-tls-groups": "secp256r1:secp384r1:secp521r1:x25519:x448:brainpoolP256r1tls13:brainpoolP384r1tls13:brainpoolP512r1tls13:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192:MLKEM512:MLKEM768:MLKEM1024:SecP256r1MLKEM768:X25519MLKEM768:SecP384r1MLKEM1024",
+    "openssl-tool": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+    "pydicom": "3.0.2",
+    "pynetdicom": "3.0.4",
+    "python": "3.12.16",
+    "standard-edition": "2026d",
+    "worker": "0.2.0"
+  },
+  "verdict": "fail",
+  "identity_probe": {
+    "endpoint": "gateway.lab.example:11112",
+    "started": "2026-12-15T17:17:04.438Z",
+    "probe": {
+      "offer": "default",
+      "groups": "*X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072",
+      "outcome": "completed",
+      "version": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "group": "X25519MLKEM768",
+      "group_class": "pq-hybrid",
+      "group_source": "Negotiated TLS1.3 group",
+      "signature_type": "ecdsa_secp384r1_sha384",
+      "signature_type_status": "ok",
+      "signature_type_class": "classical",
+      "authentication": "classical",
+      "certificates": [
+        {
+          "subject": "CN=gateway.lab.example,O=Example Clinic Lab",
+          "key": "EC P-384",
+          "signature": "ECDSA-SHA384",
+          "status": "ok",
+          "cnsa": true,
+          "auth_class": "classical",
+          "sha256": "c56d5d28e5cbd3fbb13b16d8863d4734a8a04f81201936fe3ed1285bbb0ef871"
+        }
+      ],
+      "client_cert_sent": false
+    }
+  },
+  "tls_settings": {
+    "min_version": "1.2",
+    "legacy_ciphers": "refuse",
+    "old_version_probes": "allowed",
+    "move_client_cert": "required",
+    "client_cert": false,
+    "trust": "configured CA file",
+    "revocation": "check",
+    "revocation_lookups": "off",
+    "crl_files": 0
+  },
+  "revocation": {
+    "endpoint": "gateway.lab.example:11112",
+    "started": "2026-12-15T17:17:04.099238208Z",
+    "policy": "check",
+    "lookups": false,
+    "status": "no_source",
+    "leaf_sha256": "c56d5d28e5cbd3fbb13b16d8863d4734a8a04f81201936fe3ed1285bbb0ef871",
+    "probed": true,
+    "stapled": false,
+    "certificates": [
+      {
+        "subject": "CN=gateway.lab.example,O=Example Clinic Lab",
+        "sha256": "c56d5d28e5cbd3fbb13b16d8863d4734a8a04f81201936fe3ed1285bbb0ef871",
+        "status": "no_source"
+      }
+    ]
+  }
+}

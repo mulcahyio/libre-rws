@@ -173,8 +173,8 @@ the plan is rejected.
 | `level` | `compatible`, `pq-preferred`, `pq-required` or `cnsa` | required |
 | `certificates` | `any`, `no-flagged` or `cnsa` | optional, default `any` |
 
-The step makes four probe handshakes, one per offer (`default`,
-`classical`, `pq`, `cnsa`, SRS §12), in that order, each a TLS handshake
+The step makes five probe handshakes, one per offer (`default`,
+`classical`, `pq`, `cnsa`, `tls12`, SRS §12), in that order, each a TLS handshake
 only: no DICOM PDU, no HTTP request, no token. The target's client
 certificate is presented when the target has one configured. The target
 must have TLS (a `tls` block or an `https` base URL). The step fails with
@@ -183,7 +183,14 @@ level requires is in DVT-SRS-168; a refused `classical` probe counts only
 after a completed `pq` or `cnsa` probe in the same step. The `cnsa` probe
 offers SecP384r1MLKEM1024 and MLKEM1024 with the TLS 1.3 suite
 TLS_AES_256_GCM_SHA384 only, and the `cnsa` level checks the negotiated
-group and cipher separately (DVT-SRS-186).
+group and cipher separately (DVT-SRS-186). The `tls12` probe offers the
+classical groups on TLS 1.2 only. At `compatible` and `pq-preferred` a
+classical handshake the target accepted is a warning that names the TLS
+version (`tls_pq.classical_tls13_accepted`,
+`tls_pq.classical_tls12_accepted`); at `pq-required` and `cnsa` the
+`tls12` probe must be refused as well (DVT-SRS-189). The bundled plans
+`pqc-readiness-audit-dimse.yaml` and `pqc-readiness-audit-dicomweb.yaml`
+use `pq-preferred` with `no-flagged` (DVT-SRS-185).
 
 ```yaml
   - id: pq-audit

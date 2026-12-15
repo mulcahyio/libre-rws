@@ -301,7 +301,7 @@ func TestTargetsPageKeepsSecretsByReference(t *testing.T) {
 	})
 }
 
-// Verifies: DVT-SRS-156, DVT-SRS-146
+// Verifies: DVT-SRS-156, DVT-SRS-146, DVT-SRS-185
 func TestPlansPageListsBundledExamplePlans(t *testing.T) {
 	_, here, _, _ := runtime.Caller(0)
 	plans := filepath.Join(filepath.Dir(here), "..", "..", "plans")
@@ -313,6 +313,7 @@ func TestPlansPageListsBundledExamplePlans(t *testing.T) {
 		t.Fatalf("plans page: %d", code)
 	}
 	for _, want := range []string{"LibreDCM smoke (DIMSE + TLS)", "Generic DICOM TLS audit", "Generic DICOMweb audit", "LibreDCM conformance",
+		"PQC readiness audit (DIMSE)", "PQC readiness audit (DICOMweb)", "associate, echo, tls_reject, tls_pq", "tls_reject, tls_pq",
 		"associate, echo, store, tls_reject", "tls_reject, stow, qido, wado", "web (dicomweb, TLS, lab)"} {
 		if !strings.Contains(page, esc(want)) {
 			t.Errorf("plans page lacks %q", want)

@@ -38,6 +38,18 @@ LibreDCM's behaviour unless stated.
   Lookups carry no credentials, follow no redirects and are each listed.
   The web UI's target form now also sets `legacy_ciphers` and
   `old_version_probes`.
+- **LibreDVT: PQC readiness audit plans (issue #75, card L4f, decision
+  log entry 43).** New bundled plans *PQC readiness audit (DIMSE)* and
+  *(DICOMweb)*: the v0.2 TLS checks plus `tls_pq` at `pq-preferred` with
+  `certificates: no-flagged`; read-only, so they run against production
+  targets. Every `tls_pq` step now also probes TLS 1.2 alone (`tls12`
+  offer): a classical handshake the target accepts is a named warning
+  saying whether it came through TLS 1.2 (which DICOM PS3.15 B.12/B.13
+  servers must support) or a classical TLS 1.3 group, and `pq-required`
+  and `cnsa` now also require TLS 1.2 to be refused (a hybrid TLS 1.3
+  server still allowing RSA key transport on TLS 1.2 would have passed).
+  Anonymised sample reports with a gateway two-target example
+  (DVT-SRS-185, -189).
 - **LibreDVT: post-quantum gap-analysis fixes (issue #73, card L4c-fix,
   LS-DVT-PQC-GAP-001 A1–A3, decision log entries 42–44).** The `cnsa`
   level now requires AES-256: the `cnsa` probe offers only

@@ -124,3 +124,46 @@ func TestBundledExamplePlans(t *testing.T) {
 		t.Errorf("DICOMweb audit keeps %d bytes of body excerpts, want 0", dw.Limits.MaxBodyExcerptBytes)
 	}
 }
+
+// The PQC readiness audit plans (decision log entry 43): the v0.2 TLS
+// checks plus tls_pq at pq-preferred with certificates no-flagged, and no
+// step that needs a lab target.
+//
+// Verifies: DVT-SRS-185
+func TestBundledPQCReadinessPlans(t *testing.T) {
+	for _, tc := range []struct {
+		file, name, proto string
+		types             string
+	}{
+		{"pqc-readiness-audit-dimse.yaml", "PQC readiness audit (DIMSE)", ProtocolDIMSE, "associate echo tls_reject:plaintext tls_reject:tls_version1.0 tls_reject:tls_version1.1 tls_pq"},
+		{"pqc-readiness-audit-dicomweb.yaml", "PQC readiness audit (DICOMweb)", ProtocolDICOMweb, "tls_reject:plaintext tls_reject:tls_version1.0 tls_reject:tls_version1.1 tls_pq"},
+	} {
+		p := bundledPlan(t, tc.file)
+		if p.Name != tc.name {
+			t.Errorf("%s: name %q", tc.file, p.Name)
+		}
+		var types []string
+		for _, s := range p.Steps {
+			if LabOnly(s.Type) {
+				t.Errorf("%s: step %s (%s) needs a lab target", tc.file, s.ID, s.Type)
+			}
+			typ := s.Type
+			if s.Type == TLSReject {
+				typ += ":" + s.Mode + s.TLSVersion
+			}
+			if s.Type == TLSPQ && (s.Level != LevelPQPreferred || s.Certificates != CertsNoFlagged) {
+				t.Errorf("%s: tls_pq level %q certificates %q, want pq-preferred / no-flagged (decision 43)", tc.file, s.Level, s.Certificates)
+			}
+			types = append(types, typ)
+		}
+		if strings.Join(types, " ") != tc.types {
+			t.Errorf("%s: steps %s, want %s", tc.file, strings.Join(types, " "), tc.types)
+		}
+		if err := p.CheckTarget("x", tc.proto, true); err != nil {
+			t.Errorf("%s: does not fit a %s TLS target: %v", tc.file, tc.proto, err)
+		}
+		if p.CheckTarget("x", tc.proto, false) == nil {
+			t.Errorf("%s: accepted a target without TLS", tc.file)
+		}
+	}
+}
