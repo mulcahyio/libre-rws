@@ -14,9 +14,19 @@ QMS and retrospective design-file work for LibreDCM (Kanban board
 LibreDCM's behaviour unless stated.
 
 ### Added
-- **LibreKey licence format v2 (issue #84, PQC card L6a, LS-Q-05).** Design
-  and ML-DSA library evaluation drafted in the private LibreKey repository;
-  the code is card L6b.
+- **LibreKey licence format v2 (issue #84, PQC cards L6a/L6b, LS-Q-05 as
+  amended by AMD-01).** Official builds verify v2 licence files signed with
+  a hybrid ML-DSA-65 + ECDSA P-384 composite signature (ML-DSA-87 + P-384
+  for a CNSA build); both halves must verify (DCM-SRS-109). ML-DSA comes
+  from the Go 1.27 standard library, so the LibreKey client stays
+  standard-library only. v1 (Ed25519) files keep working while a build
+  embeds a v1 key, with an admin-only notice to replace them (DCM-SRS-110).
+  Libre Systems now signs licence files offline: online activation and
+  renewal report "waiting for signature" (usually within 2 business days)
+  and keep the installed licence (DCM-SRS-111). The official build still
+  embeds only the v1 public key until the v2 key ceremony; the v2 public
+  keys are added in a follow-up change. Design records stay in the private
+  LibreKey repository.
 - **LibreDCM TLS policy levels (issue #81, PQC card L2, LS-Q-04).** The DICOM
   listener and the control API apply a TLS policy level: `compatible`,
   `pq-preferred` (default), `pq-required` or `cnsa`. Post-quantum hybrid

@@ -86,9 +86,15 @@ Source builds (compiled yourself from the open-source code) need none.
 
 - **Online:** `install` asks for your license key (from the LibreKey portal)
   and activates this PC. Unattended: put it in `LIBRE_DCM_LICENSE_KEY`.
+  Libre Systems signs license files offline, usually within 2 business
+  days. Until then the installer reports "activation requested: licence is
+  waiting for signature" and carries on; DICOM services run normally. After
+  the email that the file is ready, download it from your license page in
+  the portal and run `license-install <file>`.
 - **No internet on this PC:** answer `offline`. The installer writes
   `license-request.txt`. Upload it on your license page in the portal,
-  download the license file, then run `license-install <file>` and `install`.
+  download the license file (when it is signed, as above), then run
+  `license-install <file>` and `install`.
 - **Renewal:** annual licenses renew automatically when the PC can reach the
   LibreKey server in the last 30 days; offline PCs need a new license file.
 - **Expiry:** licensing **never stops DICOM services**. Receiving, searching

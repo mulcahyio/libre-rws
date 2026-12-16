@@ -2,7 +2,9 @@
 // Copyright 2026 Patrick Mulcahy, Mulcahy.io (LibreKey client)
 
 // Package license defines the LibreKey license file: a JSON document signed
-// with Ed25519, wrapped in a text armor so it can be emailed, pasted or saved.
+// with a composite ML-DSA + ECDSA P-384 signature (format v2), wrapped in a
+// text armor so it can be emailed, pasted or saved. Format v1 files (Ed25519)
+// still verify while a build embeds a v1 key; no new v1 files are issued.
 //
 // LibreKey - licensing for Libre Systems modules
 // Developed by Patrick Mulcahy, Mulcahy.io - dev@mulcahy.io
@@ -11,21 +13,17 @@ package license
 import (
 	"bytes"
 	"crypto/ed25519"
-	"crypto/rand"
-	"crypto/sha256"
-	"crypto/x509"
 	"encoding/base64"
-	"encoding/hex"
 	"encoding/json"
-	"encoding/pem"
 	"errors"
 	"fmt"
+	"sort"
 	"strings"
 	"time"
 )
 
-// Version of the license document format.
-const Version = 1
+// Version of the license document format written by Signer.
+const Version = 2
 
 // Terms.
 const (
@@ -59,19 +57,26 @@ type License struct {
 	Server       string     `json:"server,omitempty"`     // LibreKey server URL for renewals
 }
 
-// envelope is the outer, armored structure.
+// envelope is the outer, armored structure. v1: Ed25519 over the payload
+// bytes, no alg. v2: composite signature, alg names the algorithm.
 type envelope struct {
 	Version int    `json:"v"`
+	Alg     string `json:"alg,omitempty"`
 	KeyID   string `json:"kid"`
 	Payload string `json:"payload"` // base64url(JSON(License))
-	Sig     string `json:"sig"`     // base64url(Ed25519(payload bytes))
+	Sig     string `json:"sig"`     // base64url(signature)
 }
 
 // Errors returned by Verify.
 var (
-	ErrFormat       = errors.New("license: not a LibreKey license file")
-	ErrUnknownKey   = errors.New("license: signed with an unknown key")
-	ErrBadSignature = errors.New("license: signature is not valid")
+	ErrFormat              = errors.New("license: not a LibreKey license file")
+	ErrUnknownKey          = errors.New("license: signed with an unknown key")
+	ErrBadSignature        = errors.New("license: signature is not valid")
+	ErrUnsupportedVersion  = errors.New("license: file format version is not supported by this program")
+	ErrUnsupportedAlg      = errors.New("license: signature algorithm is not supported")
+	ErrAlgorithmNotAllowed = errors.New("license: signature algorithm is not accepted by this build")
+	ErrWrongKeyAlgorithm   = errors.New("license: key id names a key of another algorithm")
+	ErrVersionMismatch     = errors.New("license: payload version does not match the file format")
 )
 
 // Validate checks the fields a signer must fill in.
@@ -93,153 +98,189 @@ func (l *License) Validate() error {
 	return nil
 }
 
-// Signer holds a private signing key and its id.
-type Signer struct {
-	KeyID string
-	key   ed25519.PrivateKey
+// Payload returns the exact bytes a v2 signature covers: l with Version set
+// to 2, validated and JSON-encoded. The offline signer signs these bytes.
+func Payload(l License) ([]byte, error) {
+	l.Version = Version
+	if err := l.Validate(); err != nil {
+		return nil, err
+	}
+	return json.Marshal(l)
 }
 
-// NewSigner wraps an Ed25519 private key.
-func NewSigner(priv ed25519.PrivateKey) *Signer {
-	return &Signer{KeyID: KeyID(priv.Public().(ed25519.PublicKey)), key: priv}
+// Signer holds a composite private key and its id. It runs only on the
+// offline signing machine.
+type Signer struct {
+	KeyID string
+	key   *PrivateKey
+}
+
+// NewSigner wraps a composite private key.
+func NewSigner(priv *PrivateKey) *Signer {
+	return &Signer{KeyID: priv.Public().ID(), key: priv}
 }
 
 // Public returns the signer's public key.
-func (s *Signer) Public() ed25519.PublicKey { return s.key.Public().(ed25519.PublicKey) }
+func (s *Signer) Public() *PublicKey { return s.key.Public() }
 
-// Sign validates and signs l, returning the armored license file.
+// Sign validates and signs l, returning the armored v2 license file.
 func (s *Signer) Sign(l License) (string, error) {
-	l.Version = Version
-	if err := l.Validate(); err != nil {
-		return "", err
-	}
-	payload, err := json.Marshal(l)
+	payload, err := Payload(l)
 	if err != nil {
 		return "", err
 	}
-	env := envelope{Version: Version, KeyID: s.KeyID,
+	return s.SignPayload(payload)
+}
+
+// SignPayload signs payload bytes made by Payload (used for exported batches,
+// so the signed bytes are exactly the bytes the server queued).
+func (s *Signer) SignPayload(payload []byte) (string, error) {
+	sig, err := s.key.sign(payload, []byte(signContext))
+	if err != nil {
+		return "", err
+	}
+	env := envelope{Version: Version, Alg: s.key.Alg, KeyID: s.KeyID,
 		Payload: base64.RawURLEncoding.EncodeToString(payload),
-		Sig:     base64.RawURLEncoding.EncodeToString(ed25519.Sign(s.key, payload))}
-	raw, _ := json.Marshal(env)
+		Sig:     base64.RawURLEncoding.EncodeToString(sig)}
+	raw, err := json.Marshal(env)
+	if err != nil {
+		return "", err
+	}
 	return armor(raw), nil
 }
 
-// Keyring maps key ids to public keys. Builds embed the current and next keys
-// so the signing key can be rotated without breaking installed licenses.
-type Keyring map[string]ed25519.PublicKey
+// Keyring holds the public keys a build trusts and the algorithms it
+// accepts. Builds embed the current and next keys so the signing key can be
+// rotated without breaking installed licenses.
+type Keyring struct {
+	keys map[string]*PublicKey
+	algs map[string]bool
+}
 
-// NewKeyring builds a keyring from public keys.
-func NewKeyring(keys ...ed25519.PublicKey) Keyring {
-	k := Keyring{}
+// NewKeyring builds a keyring that accepts every supported algorithm of the
+// keys it holds. Use WithAlgorithms to narrow it (CNSA build).
+func NewKeyring(keys ...*PublicKey) Keyring {
+	k := Keyring{keys: map[string]*PublicKey{}, algs: map[string]bool{
+		AlgEd25519: true, AlgMLDSA65P384: true, AlgMLDSA87P384: true}}
 	for _, p := range keys {
-		k[KeyID(p)] = p
+		k.keys[p.ID()] = p
 	}
 	return k
 }
 
-// Verify checks the signature of an armored license file and returns its content.
-// It does not check dates or the machine; see client.Evaluate.
+// WithAlgorithms returns a copy that accepts only the given algorithms.
+func (k Keyring) WithAlgorithms(algs ...string) Keyring {
+	out := Keyring{keys: k.keys, algs: map[string]bool{}}
+	for _, a := range algs {
+		out.algs[a] = true
+	}
+	return out
+}
+
+// Len is the number of keys.
+func (k Keyring) Len() int { return len(k.keys) }
+
+// Keys returns the keyring's public keys, sorted by key id.
+func (k Keyring) Keys() []*PublicKey {
+	out := make([]*PublicKey, 0, len(k.keys))
+	for _, p := range k.keys {
+		out = append(out, p)
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i].ID() < out[j].ID() })
+	return out
+}
+
+// Envelope is what a licence file says about itself, before any check.
+type Envelope struct {
+	Version int
+	Alg     string
+	KeyID   string
+	Payload []byte // the exact signed bytes
+}
+
+// Inspect decodes a licence file without checking its signature. Use it to
+// display a file or to compare its signed bytes; trust only Verify.
+func Inspect(text string) (*Envelope, *License, error) {
+	raw, err := dearmor(text)
+	if err != nil {
+		return nil, nil, err
+	}
+	var env envelope
+	if err := json.Unmarshal(raw, &env); err != nil {
+		return nil, nil, ErrFormat
+	}
+	p, err := base64.RawURLEncoding.Strict().DecodeString(env.Payload)
+	if err != nil {
+		return nil, nil, ErrFormat
+	}
+	var l License
+	if err := json.Unmarshal(p, &l); err != nil {
+		return nil, nil, ErrFormat
+	}
+	return &Envelope{Version: env.Version, Alg: env.Alg, KeyID: env.KeyID, Payload: p}, &l, nil
+}
+
+// Verify checks the signature of an armored license file and returns its
+// content. It does not check dates or the machine; see client.Evaluate.
 func (k Keyring) Verify(text string) (*License, error) {
 	raw, err := dearmor(text)
 	if err != nil {
 		return nil, err
 	}
 	var env envelope
-	if err := json.Unmarshal(raw, &env); err != nil || env.Payload == "" || env.Sig == "" {
+	dec := json.NewDecoder(bytes.NewReader(raw))
+	dec.DisallowUnknownFields()
+	if err := dec.Decode(&env); err != nil || env.Payload == "" || env.Sig == "" {
 		return nil, ErrFormat
 	}
-	pub, ok := k[env.KeyID]
+	var alg string
+	switch env.Version {
+	case 1:
+		if env.Alg != "" {
+			return nil, ErrFormat
+		}
+		alg = AlgEd25519
+	case 2:
+		if _, ok := compositeAlgs[env.Alg]; !ok {
+			return nil, ErrUnsupportedAlg
+		}
+		alg = env.Alg
+	default:
+		return nil, ErrUnsupportedVersion
+	}
+	if !k.algs[alg] {
+		return nil, ErrAlgorithmNotAllowed
+	}
+	pub, ok := k.keys[env.KeyID]
 	if !ok {
 		return nil, ErrUnknownKey
 	}
-	payload, err1 := base64.RawURLEncoding.DecodeString(env.Payload)
-	sig, err2 := base64.RawURLEncoding.DecodeString(env.Sig)
+	if pub.Alg != alg {
+		return nil, ErrWrongKeyAlgorithm
+	}
+	payload, err1 := base64.RawURLEncoding.Strict().DecodeString(env.Payload)
+	sig, err2 := base64.RawURLEncoding.Strict().DecodeString(env.Sig)
 	if err1 != nil || err2 != nil {
 		return nil, ErrFormat
 	}
-	if !ed25519.Verify(pub, payload, sig) {
-		return nil, ErrBadSignature
+	if alg == AlgEd25519 {
+		if !ed25519.Verify(pub.ed, payload, sig) {
+			return nil, ErrBadSignature
+		}
+	} else if err := pub.verify(payload, []byte(signContext), sig); err != nil {
+		return nil, err
 	}
 	var l License
-	dec := json.NewDecoder(bytes.NewReader(payload))
-	if err := dec.Decode(&l); err != nil {
+	if err := json.NewDecoder(bytes.NewReader(payload)).Decode(&l); err != nil {
 		return nil, ErrFormat
 	}
-	if l.Version > Version {
-		return nil, fmt.Errorf("license: format version %d is newer than this program supports (%d)", l.Version, Version)
+	if l.Version != env.Version {
+		return nil, ErrVersionMismatch
 	}
 	if err := l.Validate(); err != nil {
 		return nil, err
 	}
 	return &l, nil
-}
-
-// KeyID is a short, stable id for a public key (first 8 bytes of SHA-256, hex).
-func KeyID(pub ed25519.PublicKey) string {
-	h := sha256.Sum256(pub)
-	return hex.EncodeToString(h[:8])
-}
-
-// GenerateKey creates a new Ed25519 signing key pair.
-func GenerateKey() (ed25519.PublicKey, ed25519.PrivateKey, error) {
-	return ed25519.GenerateKey(rand.Reader)
-}
-
-// MarshalPrivateKey encodes a private key as PKCS#8 PEM.
-func MarshalPrivateKey(priv ed25519.PrivateKey) ([]byte, error) {
-	der, err := x509.MarshalPKCS8PrivateKey(priv)
-	if err != nil {
-		return nil, err
-	}
-	return pem.EncodeToMemory(&pem.Block{Type: "PRIVATE KEY", Bytes: der}), nil
-}
-
-// MarshalPublicKey encodes a public key as PKIX PEM.
-func MarshalPublicKey(pub ed25519.PublicKey) []byte {
-	der, _ := x509.MarshalPKIXPublicKey(pub)
-	return pem.EncodeToMemory(&pem.Block{Type: "PUBLIC KEY", Bytes: der})
-}
-
-// ParsePrivateKey decodes a PKCS#8 PEM Ed25519 private key.
-func ParsePrivateKey(data []byte) (ed25519.PrivateKey, error) {
-	b, _ := pem.Decode(data)
-	if b == nil {
-		return nil, errors.New("license: no PEM block in private key")
-	}
-	k, err := x509.ParsePKCS8PrivateKey(b.Bytes)
-	if err != nil {
-		return nil, err
-	}
-	priv, ok := k.(ed25519.PrivateKey)
-	if !ok {
-		return nil, errors.New("license: private key is not Ed25519")
-	}
-	return priv, nil
-}
-
-// ParsePublicKeys decodes one or more PKIX PEM Ed25519 public keys.
-func ParsePublicKeys(data []byte) ([]ed25519.PublicKey, error) {
-	var out []ed25519.PublicKey
-	for {
-		var b *pem.Block
-		b, data = pem.Decode(data)
-		if b == nil {
-			break
-		}
-		k, err := x509.ParsePKIXPublicKey(b.Bytes)
-		if err != nil {
-			return nil, err
-		}
-		pub, ok := k.(ed25519.PublicKey)
-		if !ok {
-			return nil, errors.New("license: public key is not Ed25519")
-		}
-		out = append(out, pub)
-	}
-	if len(out) == 0 {
-		return nil, errors.New("license: no public keys found")
-	}
-	return out, nil
 }
 
 func armor(raw []byte) string {

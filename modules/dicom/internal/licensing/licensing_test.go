@@ -196,6 +196,29 @@ func TestLicenseStateMetrics(t *testing.T) {
 // characters only, carries the acknowledgement on file, and repeats that
 // DICOM services never stop. A source build (nil) needs no licence. Without
 // a licence manager the install, request and activation functions refuse.
+// A licence notice (a v1 file to replace) reaches admins only: a log
+// warning when the state is first seen, and the admin and control API
+// status. The state itself is unchanged.
+//
+// Verifies: DCM-SRS-110
+func TestLicenseNoticeForAdmins(t *testing.T) {
+	l, _, logs, _ := setup(t, client.StateMissing) // then a v1 file is installed
+	const notice = "this licence file uses format v1, which is being retired"
+	l.status = func() client.Status { return client.Status{State: client.StateValid, Notice: notice} }
+	l.tick()
+	l.tick()
+	if n := logs.count(`msg="license notice"`); n != 1 {
+		t.Fatalf("notice logged %d times, want once per state change:\n%s", n, logs.b.String())
+	}
+	if l.Info()["license_notice"] != notice || l.Summary()["notice"] != notice || l.Info()["licensed"] != true {
+		t.Fatalf("info %v, summary %v", l.Info(), l.Summary())
+	}
+	l.status = func() client.Status { return client.Status{State: client.StateValid} }
+	if l.Info()["license_notice"] != "" {
+		t.Fatal("notice without a v1 file")
+	}
+}
+
 // Verifies: DCM-SRS-089
 func TestDetailForControlAPI(t *testing.T) {
 	const key = "LK-SYNTH-ABCD-EFGH-7788" // gitleaks:allow (synthetic test value)

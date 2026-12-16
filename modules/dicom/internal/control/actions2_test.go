@@ -573,10 +573,11 @@ func (s *syncBuf) String() string              { s.mu.Lock(); defer s.mu.Unlock(
 func newRealLic(t *testing.T) *realLic {
 	t.Helper()
 	t.Setenv("LIBREKEY_HOST_ID", "control-test-host")
-	pub, priv, err := license.GenerateKey()
+	priv, err := license.GenerateKey(license.AlgMLDSA65P384)
 	if err != nil {
 		t.Fatal(err)
 	}
+	pub := priv.Public()
 	r := &realLic{signer: license.NewSigner(priv), logs: &syncBuf{}}
 	r.server = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		if r.answer != nil {
@@ -672,8 +673,7 @@ func TestLicenceEndpointsWithRealLicensing(t *testing.T) {
 	}
 
 	// Invalid licences: each refused, the installed one stays.
-	other, otherPriv, _ := license.GenerateKey()
-	_ = other
+	otherPriv, _ := license.GenerateKey(license.AlgMLDSA65P384)
 	otherSigned, err := license.NewSigner(otherPriv).Sign(license.License{ID: "x", Key: "LK-OTHER", Product: licensing.Product, // gitleaks:allow (synthetic test value)
 		Customer: "Forger", Term: license.TermPerpetual, Fingerprint: r.fp})
 	if err != nil {

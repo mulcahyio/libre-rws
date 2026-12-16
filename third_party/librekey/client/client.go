@@ -41,6 +41,25 @@ const (
 	StateExpired      State = "expired" // expired and grace period over
 )
 
+// ErrPending is matched (errors.Is) by the error Activate and Renew return
+// when the server has queued the licence for signature: Libre Systems signs
+// licences offline, usually within 2 business days. The current licence, if
+// any, keeps working meanwhile; try again later.
+var ErrPending = errors.New("librekey: licence is waiting for signature")
+
+// PendingError carries the server's message for a queued licence.
+type PendingError struct{ Message string }
+
+func (e *PendingError) Error() string {
+	if e.Message != "" {
+		return "licence is waiting for signature by Libre Systems: " + e.Message
+	}
+	return "licence is waiting for signature by Libre Systems (usually within 2 business days); try again later"
+}
+
+// Is makes errors.Is(err, ErrPending) true.
+func (e *PendingError) Is(target error) bool { return target == ErrPending }
+
 // Status is the result of evaluating a license.
 type Status struct {
 	State     State
@@ -49,6 +68,7 @@ type Status struct {
 	GraceEnds *time.Time // when receiving stops (nil = never)
 	DaysLeft  int        // days until expiry (valid) or until grace ends (grace); -1 = perpetual
 	Message   string
+	Notice    string // admin notice that does not change the state (e.g. a v1 file to replace)
 }
 
 // CanReceive reports whether the product may accept new work (for LibreDCM:
@@ -60,6 +80,9 @@ func (s Status) CanReceive() bool { return s.State == StateValid || s.State == S
 // updates_until check).
 func Evaluate(l *license.License, product, fp string, now, buildDate time.Time) Status {
 	st := Status{License: l, Expires: l.Expires, DaysLeft: -1}
+	if l.Version < license.Version {
+		st.Notice = "this licence file uses format v1, which is being retired: renew online or ask Libre Systems for a v2 licence file before the v1 cut-off"
+	}
 	switch {
 	case l.Product != product:
 		st.State, st.Message = StateWrongProduct, fmt.Sprintf("license is for %q, not %q", l.Product, product)
@@ -126,7 +149,7 @@ type Manager struct {
 
 // New creates a manager and computes this machine's fingerprint.
 func New(cfg Config) (*Manager, error) {
-	if cfg.Product == "" || len(cfg.Keyring) == 0 || cfg.LicenseFile == "" {
+	if cfg.Product == "" || cfg.Keyring.Len() == 0 || cfg.LicenseFile == "" {
 		return nil, errors.New("librekey: product, keyring and license file are required")
 	}
 	if cfg.Now == nil {
@@ -288,6 +311,13 @@ func (m *Manager) post(ctx context.Context, path string, body, out any) error {
 	}
 	defer resp.Body.Close()
 	data, _ := io.ReadAll(io.LimitReader(resp.Body, 1<<20))
+	if resp.StatusCode == http.StatusAccepted {
+		var p struct {
+			Message string `json:"message"`
+		}
+		_ = json.Unmarshal(data, &p)
+		return &PendingError{Message: p.Message}
+	}
 	if resp.StatusCode != http.StatusOK {
 		var e struct {
 			Error string `json:"error"`

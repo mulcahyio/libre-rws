@@ -164,7 +164,7 @@ func (l *Licensing) Info() map[string]any {
 	}
 	st := l.status()
 	return map[string]any{"license_state": string(st.State), "licensed": Licensed(st),
-		"license_ack_required": l.AckRequired(), "license_message": st.Message}
+		"license_ack_required": l.AckRequired(), "license_message": st.Message, "license_notice": st.Notice}
 }
 
 // Summary is the licence part of the control API status (DCM-SRS-081). It
@@ -176,7 +176,7 @@ func (l *Licensing) Summary() map[string]any {
 	}
 	st := l.status()
 	return map[string]any{"enforced": true, "state": string(st.State), "licensed": Licensed(st),
-		"ack_required": l.AckRequired(), "message": st.Message, "days_left": st.DaysLeft}
+		"ack_required": l.AckRequired(), "message": st.Message, "notice": st.Notice, "days_left": st.DaysLeft}
 }
 
 // Check is a readiness check that never fails: licensing never takes a node
@@ -192,6 +192,10 @@ func (l *Licensing) tick() {
 	changed := !l.started || st.State != l.lastState
 	l.started, l.lastState = true, st.State
 	l.daysLeft.Set(float64(st.DaysLeft))
+	if changed && st.Notice != "" {
+		// e.g. a v1 licence file to replace before the v1 cut-off (admins only).
+		l.log.Warn("license notice", "notice", st.Notice)
+	}
 
 	if a, err := readAck(l.ackFile); err == nil && a.At.After(l.lastAckAt) {
 		l.lastAckAt = a.At
