@@ -1,6 +1,6 @@
 module github.com/mulcahyio/libre-rws
 
-go 1.26.0
+go 1.27.0
 
 require (
 	github.com/godicom-dev/godicom v0.30.0

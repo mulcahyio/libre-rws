@@ -806,6 +806,14 @@ LibreDCM's behaviour unless stated.
   OS-package vulnerabilities; justified exceptions expire (`.trivyignore.yaml`).
 
 ### Changed
+- **Go 1.27 (issue #86).** All modules build with Go 1.27.5 (was 1.26.12):
+  `go.mod`, CI and the three Dockerfiles (new pinned `golang` digest).
+  Needed for the standard-library `crypto/mldsa` that LibreKey licence v2
+  will use (PQC card L6b). Go 1.27 parses ML-DSA certificates itself, so
+  LibreDVT now names ML-DSA keys and signatures from their algorithm
+  identifier whatever the Go version (DVT-SRS-187); without this, Go 1.27
+  made it report them as "unrecognised". TLS group selection is unchanged
+  from Go 1.26.12.
 - **Self-signed certificates on P-384 (issue #56, PQC plan item L3).**
   `libredcm -gen-cert` now creates an ECDSA **P-384** key with an
   ECDSA-SHA384 signature (was P-256); `-gen-cert-key rsa3072` creates

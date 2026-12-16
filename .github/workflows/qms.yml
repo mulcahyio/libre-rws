@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version: "1.26.12"   # >= 1.26.12 required (GO-2026-7037, -7039, -7049, -7051, -7052)
+          go-version: "1.27.5"   # Go 1.27 needed for crypto/mldsa (#86); exact pin so govulncheck sees a fixed release
       - name: Toolchain version (record)
         run: go version
       - name: Vet
