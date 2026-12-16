@@ -1,0 +1,41 @@
+== python3 scripts/qms/cbom.py --check
+cbom: 20 assets, 24 packages with crypto imports, 13 accepted flagged uses; 0 problems
+exit 0
+== python3 scripts/qms/trace.py --check
+Requirements: 82 (77 active). Active with verification: 77. Active without verification: 0. Tags pointing at unknown IDs: 0. Tags pointing at retired IDs: 0.
+exit 0
+== python3 scripts/qms/trace.py --module libredvt --prefix DVT --check
+Requirements: 113 (93 active). Active with verification: 93. Active without verification: 0. Tags pointing at unknown IDs: 0. Tags pointing at retired IDs: 0.
+exit 0
+== python3 scripts/qms/trace.py --module librewt --prefix WT --check
+Requirements: 37 (37 active). Active with verification: 37. Active without verification: 0. Tags pointing at unknown IDs: 0. Tags pointing at retired IDs: 0.
+exit 0
+== python3 scripts/qms/needs.py
+User needs: 19. Requirements: 82 (80 not retired). Not traced to a need: 0. Unknown or retired citations: 0.
+exit 0
+== python3 scripts/qms/needs.py --module libredvt --prefix DVT
+User needs: 12. Requirements: 113 (112 not retired). Not traced to a need: 0. Unknown or retired citations: 0.
+exit 0
+== python3 scripts/qms/needs.py --module librewt --prefix WT
+User needs: 14. Requirements: 37 (37 not retired). Not traced to a need: 0. Unknown or retired citations: 0.
+exit 0
+== python3 scripts/qms/dcs.py
+dcs: dimse 7, storage 170, transfer syntaxes 14, settings 23, patient keys 5, study keys 14, series keys 16, image keys 18; 0 problems
+exit 0
+== python3 scripts/qms/mdlinks.py
+checked 112 files, 0 broken links
+exit 0
+== python3 -m unittest scripts/qms/test_qms_tools.py
+....................................
+----------------------------------------------------------------------
+Ran 36 tests in 1.551s
+
+OK
+exit 0
+== mdlinks negative control: link on line 242 of libredcm/cybersecurity.md broken on purpose
+docs/dhf/libredcm/cybersecurity.md: missing ../../qms/cryptography-inventoryX.md
+checked 112 files, 1 broken links
+exit 1
+== restored
+checked 112 files, 0 broken links
+exit 0

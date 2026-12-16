@@ -8,6 +8,7 @@ import (
 	"github.com/godicom-dev/gonetdicom/ae"
 
 	"github.com/mulcahyio/libre-rws/modules/dicom/internal/index"
+	"github.com/mulcahyio/libre-rws/platform/tlspolicy"
 )
 
 // Audit events follow the DICOM audit message vocabulary (PS3.15 A.5) so they
@@ -33,6 +34,9 @@ func (g *Gateway) audit(ctx context.Context, event, outcome string, attrs ...any
 			remote = a.Remote.String()
 		}
 		base = append(base, "calling_ae", a.CallingAE, "called_ae", a.CalledAE, "remote", remote)
+		if cs := g.tlsState(remote); cs != nil {
+			base = append(base, tlspolicy.Attrs(*cs)...)
+		}
 	}
 	g.log.LogAttrs(ctx, slog.LevelInfo, "audit", argsToAttrs(append(base, attrs...))...)
 }

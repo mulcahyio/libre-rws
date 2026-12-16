@@ -13,6 +13,7 @@ type metrics struct {
 	retrieveSubOps *prometheus.CounterVec // by op (move|get), result
 	eventFailures  prometheus.Counter
 	rejected       prometheus.Counter
+	tlsRejected    prometheus.Counter
 }
 
 func newMetrics(reg prometheus.Registerer) *metrics {
@@ -49,7 +50,12 @@ func newMetrics(reg prometheus.Registerer) *metrics {
 		rejected: prometheus.NewCounter(prometheus.CounterOpts{
 			Name: "libre_dcm_associations_rejected_total", Help: "Associations refused because the calling AE is not in allowed_aes.",
 		}),
+		tlsRejected: prometheus.NewCounter(prometheus.CounterOpts{
+			Name: "libre_dcm_associations_tls_policy_rejected_total",
+			Help: "Associations refused because the connection is below the calling AE's tls_policy_by_ae level.",
+		}),
 	}
+	reg.MustRegister(m.tlsRejected)
 	reg.MustRegister(m.connsTotal, m.connsActive, m.stores, m.storeBytes, m.storeSeconds,
 		m.finds, m.findSeconds, m.retrieveSubOps, m.eventFailures, m.rejected)
 	return m

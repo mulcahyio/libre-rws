@@ -1,0 +1,64 @@
+# 2026-12-15 23:32 EST snapshot of feat/pqc-l2-tls-policy work tree (base 82f2da3 + uncommitted per-AE change); go version go1.26.12 linux/amd64
+== rws-go vet ./...
+exit 0
+== rws-go vet -tags official ./modules/...
+exit 0
+== rws-go test -race -count=1 ./...
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/cmd/libredcm	2.441s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/blob	1.017s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/control	5.584s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/dcm	1.247s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/events	1.378s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/gateway	5.358s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/index	2.592s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/licensing	1.046s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/cmd/libredvt	1.331s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/engine	52.731s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/fakepeer	1.925s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/plan	1.081s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/redact	1.031s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/report	1.392s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/result	1.026s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	4.671s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/store	1.129s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/web	1.157s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/cmd/librewt	3.452s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/accounts	1.651s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/dcmclient	1.307s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/fleet	1.595s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/web	16.368s
+ok  	github.com/mulcahyio/libre-rws/platform/config	1.039s
+ok  	github.com/mulcahyio/libre-rws/platform/dicomuid	2.186s
+ok  	github.com/mulcahyio/libre-rws/platform/runtime	1.204s
+ok  	github.com/mulcahyio/libre-rws/platform/tlspolicy	1.016s
+exit 0
+== rws-go test -count=1 -tags official ./modules/...
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/cmd/libredcm	0.759s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/blob	0.009s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/control	1.836s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/dcm	0.040s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/events	0.277s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/gateway	1.780s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/index	0.540s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/licensing	0.008s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/cmd/libredvt	0.082s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/engine	51.341s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/fakepeer	0.885s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/plan	0.012s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/redact	0.006s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/report	0.046s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/result	0.004s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	0.542s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/store	0.018s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/web	0.036s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/cmd/librewt	1.369s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/accounts	0.450s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/dcmclient	0.270s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/fleet	0.423s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/web	10.045s
+exit 0
+== rws-go run golang.org/x/vuln/cmd/govulncheck@v1.9.0 ./...
+No vulnerabilities found.
+exit 0
+== rws-go run github.com/securego/gosec/v2/cmd/gosec@v2.30.0 -quiet ./platform/... ./modules/dicom/...
+exit 0

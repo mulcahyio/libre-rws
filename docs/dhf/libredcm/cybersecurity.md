@@ -244,14 +244,63 @@ CI checks that list against the code (`scripts/qms/cbom.py --check`) and
 publishes `cbom-libredcm.cdx.json` (CycloneDX 1.6) with the SBOM. LibreDCM's
 flagged uses are:
 
-- the classical TLS groups X25519 and P-256 that Go's default list keeps
-  as a fallback for peers without post-quantum support (assets A06/A07;
-  hybrid groups are offered first, and TLS policy levels come with L2);
+- the classical TLS groups X25519 and P-256. The DICOM listener and the
+  control API accept them only at the TLS policy level `compatible` (section
+  5d). LibreDCM's clients (NATS, PostgreSQL, S3, the C-ECHO test) keep Go's
+  default list until card L2b (assets A06/A07);
 - the LibreKey licence client's Ed25519 verification (A11; LibreKey v2
   hybrid in L6a/L6b). Licensing never affects DICOM services (HAZ-010).
 
 No new flagged use can be merged without a Flagged-uses row and a risk
 assessment in the PR (SDP §4.2 rule 7).
+
+## 5d. TLS policy levels (issue #81, 2026-12-15, PQC plan item L2, DRAFT for approval)
+
+**Threat.** Two threats drive the levels:
+
+- *Harvest now, decrypt later:* an attacker records DICOM traffic today
+  and decrypts it once a quantum computer can break the classical key
+  exchange.
+- A classical weakness in 256-bit elliptic curves (NSA advisory, intake
+  VULN-2026-001).
+
+**Control.** The DICOM listener and the control API apply a TLS policy
+level (DCM-SRS-104, -105):
+
+- Hybrid ML-KEM groups are offered first at every level.
+- The default `pq-preferred` accepts classical P-384 only, as a logged
+  fallback. That keeps TLS 1.2 for DICOM PS3.15 B.12/B.13 requestors.
+- `compatible` also accepts x25519 and P-256 for old modalities (SDP §4.2
+  rule 1).
+- `pq-required` and `cnsa` refuse every classical group and TLS 1.2.
+- A calling AE can get its own level at association time, stricter or
+  looser (DCM-SRS-106). A looser level lets one old modality use x25519 or
+  P-256 without lowering the whole node.
+- A bad setting stops LibreDCM from starting (DCM-SRS-107).
+- Every connection's group is logged, audited and counted, so a classical
+  fallback is visible (DCM-SRS-108).
+
+**Residual risk.**
+
+- With a looser per-AE level, a requestor that can meet only that level
+  completes the handshake (requestors that can meet `tls_policy` still get
+  it). Without the exception it is rejected at association time, after sending only its A-ASSOCIATE-RQ (AE titles, no patient data)
+  over the weaker connection. Calling AE titles are not authenticated
+  (client certificates, DCM-SRS-044, are Draft), so a device that claims an
+  excepted AE title gets that AE's level; the allow-list by address
+  (`allowed_aes` with an address part) narrows this.
+- Classical connections (P-384, and x25519/P-256 at `compatible`) can still
+  be recorded today and decrypted later. They are visible in the logs and
+  in `libre_tls_connections_total{class="classical"}`, so a site can find
+  which modalities need upgrading.
+- Not covered yet:
+  - outgoing C-MOVE associations (no TLS);
+  - LibreDCM's clients (card L2b);
+  - Libre WT (card L5);
+  - client certificates (DCM-SRS-044).
+- Go's TLS 1.3 client cannot restrict its cipher suites, so a Go client
+  (Libre WT) cannot meet `cnsa`. Keep `admin.tls_policy` at `pq-required`
+  on a `cnsa` site.
 
 ## 6. Static analysis (SAST), gosec v2.30.0 (added 2026-11-10)
 

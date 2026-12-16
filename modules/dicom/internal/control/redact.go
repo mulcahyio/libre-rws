@@ -41,6 +41,7 @@ var settingClass = map[string]string{
 	"admin.token_file":       classPlain,
 	"admin.tls_cert_file":    classPlain,
 	"admin.tls_key_file":     classPlain,
+	"admin.tls_policy":       classPlain,
 
 	"dicom.ae_title":                           classPlain,
 	"dicom.listen":                             classPlain,
@@ -54,6 +55,8 @@ var settingClass = map[string]string{
 	"dicom.get_max_bytes":                      classPlain,
 	"dicom.tls_cert_file":                      classPlain,
 	"dicom.tls_key_file":                       classPlain,
+	"dicom.tls_policy":                         classPlain,
+	"dicom.tls_policy_by_ae":                   classPlain,
 	"dicom.remote_aes":                         classPlain,
 	"dicom.allowed_aes":                        classPlain,
 	"dicom.find_case_sensitive_names":          classPlain,

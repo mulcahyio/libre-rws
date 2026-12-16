@@ -865,6 +865,8 @@ Every other setting needs a restart.
 | `get_max_bytes` | `LIBRE_DCM_GET_MAX_BYTES` | `1073741824` |
 | `tls_cert_file` | `LIBRE_DCM_TLS_CERT` | (empty) |
 | `tls_key_file` | `LIBRE_DCM_TLS_KEY` | (empty) |
+| `tls_policy` | `LIBRE_DCM_TLS_POLICY` | `pq-preferred` |
+| `tls_policy_by_ae` | (YAML only) | (none) |
 | `remote_aes` | `LIBRE_DCM_REMOTE_AES` (`NAME=HOST:PORT[:AE]`, comma-separated) | (none) |
 | `allowed_aes` | `LIBRE_DCM_ALLOWED_AES` | (empty) |
 | `find_case_sensitive_names` | `LIBRE_DCM_FIND_CASE_SENSITIVE_NAMES` | `false` |
@@ -891,6 +893,8 @@ Meaning of the settings:
 - `get_max_bytes`: most bytes one C-GET may send.
 - `tls_cert_file`, `tls_key_file`: PEM certificate and key; when set, the
   listener accepts only TLS (section 8.4.2).
+- `tls_policy`, `tls_policy_by_ae`: TLS policy level of the listener and
+  levels for single calling AE titles, stricter or looser (section 11.2.5).
 - `remote_aes`: C-MOVE destinations (section 6.2.7).
 - `allowed_aes`: calling-AE allow-list (section 8.7.2).
 - `find_case_sensitive_names`: turn off case-insensitive Patient's Name
@@ -1247,7 +1251,9 @@ N/A.
 
 When `tls_cert_file` and `tls_key_file` are set the DICOM listener accepts
 only TLS, version 1.2 or later (DCM-SRS-043). TLS 1.1 is refused; TLS 1.2 and
-1.3 are accepted (evidence 60). LibreDCM authenticates itself with its
+1.3 are accepted (evidence 60). Which key-exchange groups, versions and
+ciphers are accepted depends on the TLS policy level (`tls_policy`, section
+11.2.5, DCM-SRS-104). LibreDCM authenticates itself with its
 certificate; it does **not** request or check client certificates (mutual
 TLS, DCM-SRS-044, is Draft). Cipher suites are the Go standard library
 defaults. DCMTK `echoscu` with certificate verification against LibreDCM's
@@ -1423,11 +1429,58 @@ N/A.
 
 | Item | Value |
 |---|---|
-| TLS versions | 1.2 and 1.3 (1.1 and older refused; evidence 60) |
-| Cipher suites | Go `crypto/tls` defaults. Negotiated in the test: `ECDHE-ECDSA-AES128-GCM-SHA256` (TLS 1.2), `TLS_AES_128_GCM_SHA256` (TLS 1.3; evidence 40, 60) |
+| TLS versions | 1.2 and 1.3 (1.1 and older refused; evidence 60); TLS 1.3 only at `pq-required` and `cnsa` |
+| Key-exchange groups | Set by the TLS policy level, below (DCM-SRS-104). Post-quantum hybrid groups are offered first at every level |
+| Cipher suites | Go `crypto/tls` defaults; at `cnsa` only `TLS_AES_256_GCM_SHA384` is accepted. Negotiated in the test: `ECDHE-ECDSA-AES128-GCM-SHA256` (TLS 1.2), `TLS_AES_128_GCM_SHA256` (TLS 1.3; evidence 40, 60) |
 | Server certificate | PEM files (`tls_cert_file`, `tls_key_file`). `libredcm -gen-cert DIR` writes a self-signed certificate valid 825 days with an ECDSA P-384 key and an ECDSA-SHA384 signature, or with `-gen-cert-key rsa3072` an RSA-3072 key and a SHA384-RSA signature, and keeps existing files unless forced (DCM-SRS-042, DCM-SRS-103). Certificates created by LibreDCM before issue #56 are ECDSA P-256 and stay in place until replaced with `-gen-cert-force` |
 | Client certificate | Not requested |
 | TLS for outgoing associations | Not supported (C-MOVE sub-operations are plain); the C-ECHO test can use TLS without verifying the peer |
+
+TLS policy levels (`tls_policy`, default `pq-preferred`; issue #81):
+
+| Level | Key-exchange groups accepted, in LibreDCM's order | TLS | Use |
+|---|---|---|---|
+| `compatible` | X25519MLKEM768, SecP384r1MLKEM1024, secp384r1, x25519, secp256r1, secp521r1 | 1.2, 1.3 | Sites with requestors that offer only x25519 or secp256r1 |
+| `pq-preferred` | X25519MLKEM768, SecP384r1MLKEM1024, secp384r1 | 1.2, 1.3 | Default. Classical secp384r1 is accepted and logged as a fallback |
+| `pq-required` | X25519MLKEM768, SecP384r1MLKEM1024 | 1.3 | Requestors with post-quantum TLS. Not PS3.15 B.12/B.13 conformant, because those profiles require TLS 1.2 support |
+| `cnsa` | SecP384r1MLKEM1024, with the cipher `TLS_AES_256_GCM_SHA384` | 1.3 | CNSA 2.0 sites; the requestor must offer that cipher |
+
+- **Which group is chosen.** Among the groups a level accepts and the
+  requestor offers, Go 1.26 picks (1) a post-quantum hybrid, even if that
+  costs a round trip, else (2) a group the requestor already sent a key
+  share for, else (3) Go's fixed order P-384, P-521, x25519, P-256. A level
+  limits the groups; it does not reorder them. At `compatible`, DCMTK
+  3.6.7 on OpenSSL 3.0 therefore gets secp256r1, and at `pq-preferred`
+  secp384r1 (evidence `pqc-l2-tls-policy/interop.log`).
+- **Per-AE levels.** `tls_policy_by_ae` gives single calling AE titles a
+  level of their own, stricter or looser than `tls_policy` (for example
+  `compatible` for one old modality that offers only x25519). The handshake
+  comes before the A-ASSOCIATE-RQ, so the handshake uses the strictest
+  level, from `tls_policy` down, that the requestor's offer can meet: a
+  requestor that offers a group of `tls_policy` still gets it. Each
+  association is then checked against its calling AE's level (or
+  `tls_policy`). A connection below that level gets A-ASSOCIATE-RJ
+  (permanent, service-user, calling AE title not recognised) and an audit
+  record (DCM-SRS-106). A requestor that can meet only the looser level
+  completes the handshake before it is rejected; only its A-ASSOCIATE-RQ
+  (AE titles, no patient data) travels over that connection.
+- **PS3.15 profiles.** LibreDCM claims no Secure Transport Connection
+  Profile in this version (section 8.4.2). Measured against them:
+  - B.12 follows BCP 195, whose RFC 9325 recommends (SHOULD) supporting
+    secp256r1 and x25519. `pq-preferred` and stricter levels do not accept
+    them; `compatible` (node-wide or per calling AE) does.
+  - B.13 (the Japanese "high-security" profile) requires a server to
+    support all five TLS 1.3 cipher suites, including TLS_AES_128_CCM_SHA256
+    and TLS_AES_128_CCM_8_SHA256, and TLS 1.2 AES-CCM suites. Go's TLS
+    library supports none of the CCM suites, so LibreDCM cannot claim B.13
+    at any level. B.13 also lists only ECDHE and DHE as permitted key
+    exchanges; whether the hybrid groups (ECDHE combined with ML-KEM) fall
+    within it has not been settled by DICOM WG-14.
+  - `pq-required` and `cnsa` refuse TLS 1.2, which both profiles require a
+    server to support.
+- **Logging.** Each TLS connection is logged with its negotiated group,
+  class, version and cipher, and audit records of the association carry the
+  group (DCM-SRS-108).
 
 #### 11.2.6 Attribute Confidentiality Details - N/A
 

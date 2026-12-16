@@ -8,6 +8,7 @@ admin:
   # token: change-me         # LIBRE_DCM_ADMIN_TOKEN  bearer token for /metrics, /version; required for the control API (Libre WT)
   # tls_cert_file: /etc/libredcm/tls/tls.crt  # LIBRE_DCM_ADMIN_TLS_CERT  serve admin over HTTPS
   # tls_key_file:  /etc/libredcm/tls/tls.key  # LIBRE_DCM_ADMIN_TLS_KEY
+  # tls_policy: pq-preferred # LIBRE_DCM_ADMIN_TLS_POLICY  empty = same as dicom.tls_policy
   shutdown_timeout: 30s      # LIBRE_DCM_SHUTDOWN_TIMEOUT
   # node_id: dicom-1         # LIBRE_DCM_NODE_ID      defaults to hostname
 
@@ -24,6 +25,14 @@ dicom:
   get_max_bytes: 1073741824  # C-GET buffers in memory (library limit) - cap it
   # tls_cert_file: /etc/libredcm/tls/dicom.crt   # DICOM TLS (port 2762 by convention)
   # tls_key_file:  /etc/libredcm/tls/dicom.key
+  # TLS policy (post-quantum): compatible | pq-preferred (default) | pq-required | cnsa.
+  # pq-preferred accepts hybrid groups and classical P-384; a modality that offers
+  # only x25519 or P-256 needs compatible (best for its AE title only, below).
+  # Each TLS connection is logged with its group.
+  # tls_policy: pq-preferred # LIBRE_DCM_TLS_POLICY
+  # tls_policy_by_ae:        # levels for single calling AEs, stricter or looser (checked at association time)
+  #   OLD_CT: compatible
+  #   CT_PQ: pq-required
   # Study already stored under another Patient ID, or series under another
   # study (DCM-SRS-070…079). Existing associations never change.
   patient_conflict_policy: quarantine      # LIBRE_DCM_PATIENT_CONFLICT_POLICY  quarantine | reject | accept_separate

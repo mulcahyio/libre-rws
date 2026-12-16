@@ -24,6 +24,7 @@ import (
 	"github.com/mulcahyio/libre-rws/modules/dicom/internal/dcm"
 	"github.com/mulcahyio/libre-rws/modules/dicom/internal/events"
 	"github.com/mulcahyio/libre-rws/modules/dicom/internal/index"
+	"github.com/mulcahyio/libre-rws/platform/tlspolicy"
 )
 
 // RemoteAE is a peer this node may send to (C-MOVE destinations).
@@ -35,19 +36,26 @@ type RemoteAE struct {
 
 // Config is the DIMSE listener configuration.
 type Config struct {
-	AETitle               string              `yaml:"ae_title" env:"LIBRE_DCM_AE_TITLE,RWS_DICOM_AE_TITLE"`
-	Listen                string              `yaml:"listen" env:"LIBRE_DCM_LISTEN,RWS_DICOM_LISTEN"`
-	AllowAnyCalledAETitle bool                `yaml:"allow_any_called_ae_title" env:"LIBRE_DCM_ALLOW_ANY_CALLED_AE,RWS_DICOM_ALLOW_ANY_CALLED_AE"`
-	AcceptAnySOPClass     bool                `yaml:"accept_any_sop_class" env:"LIBRE_DCM_ACCEPT_ANY_SOP_CLASS,RWS_DICOM_ACCEPT_ANY_SOP_CLASS"`
-	MaxAssociations       int                 `yaml:"max_associations" env:"LIBRE_DCM_MAX_ASSOCIATIONS,RWS_DICOM_MAX_ASSOCIATIONS"`
-	MaxPDULength          uint32              `yaml:"max_pdu_length" env:"LIBRE_DCM_MAX_PDU,RWS_DICOM_MAX_PDU"`
-	HandshakeTimeout      time.Duration       `yaml:"handshake_timeout" env:"LIBRE_DCM_HANDSHAKE_TIMEOUT,RWS_DICOM_HANDSHAKE_TIMEOUT"`
-	IdleTimeout           time.Duration       `yaml:"idle_timeout" env:"LIBRE_DCM_IDLE_TIMEOUT,RWS_DICOM_IDLE_TIMEOUT"`
-	FindLimit             int                 `yaml:"find_limit" env:"LIBRE_DCM_FIND_LIMIT,RWS_DICOM_FIND_LIMIT"`
-	GetMaxBytes           int64               `yaml:"get_max_bytes" env:"LIBRE_DCM_GET_MAX_BYTES,RWS_DICOM_GET_MAX_BYTES"`
-	TLSCertFile           string              `yaml:"tls_cert_file" env:"LIBRE_DCM_TLS_CERT,RWS_DICOM_TLS_CERT"`
-	TLSKeyFile            string              `yaml:"tls_key_file" env:"LIBRE_DCM_TLS_KEY,RWS_DICOM_TLS_KEY"`
-	RemoteAEs             map[string]RemoteAE `yaml:"remote_aes"`
+	AETitle               string        `yaml:"ae_title" env:"LIBRE_DCM_AE_TITLE,RWS_DICOM_AE_TITLE"`
+	Listen                string        `yaml:"listen" env:"LIBRE_DCM_LISTEN,RWS_DICOM_LISTEN"`
+	AllowAnyCalledAETitle bool          `yaml:"allow_any_called_ae_title" env:"LIBRE_DCM_ALLOW_ANY_CALLED_AE,RWS_DICOM_ALLOW_ANY_CALLED_AE"`
+	AcceptAnySOPClass     bool          `yaml:"accept_any_sop_class" env:"LIBRE_DCM_ACCEPT_ANY_SOP_CLASS,RWS_DICOM_ACCEPT_ANY_SOP_CLASS"`
+	MaxAssociations       int           `yaml:"max_associations" env:"LIBRE_DCM_MAX_ASSOCIATIONS,RWS_DICOM_MAX_ASSOCIATIONS"`
+	MaxPDULength          uint32        `yaml:"max_pdu_length" env:"LIBRE_DCM_MAX_PDU,RWS_DICOM_MAX_PDU"`
+	HandshakeTimeout      time.Duration `yaml:"handshake_timeout" env:"LIBRE_DCM_HANDSHAKE_TIMEOUT,RWS_DICOM_HANDSHAKE_TIMEOUT"`
+	IdleTimeout           time.Duration `yaml:"idle_timeout" env:"LIBRE_DCM_IDLE_TIMEOUT,RWS_DICOM_IDLE_TIMEOUT"`
+	FindLimit             int           `yaml:"find_limit" env:"LIBRE_DCM_FIND_LIMIT,RWS_DICOM_FIND_LIMIT"`
+	GetMaxBytes           int64         `yaml:"get_max_bytes" env:"LIBRE_DCM_GET_MAX_BYTES,RWS_DICOM_GET_MAX_BYTES"`
+	TLSCertFile           string        `yaml:"tls_cert_file" env:"LIBRE_DCM_TLS_CERT,RWS_DICOM_TLS_CERT"`
+	TLSKeyFile            string        `yaml:"tls_key_file" env:"LIBRE_DCM_TLS_KEY,RWS_DICOM_TLS_KEY"`
+	// TLSPolicy is the node-wide TLS policy level of the DICOM listener:
+	// compatible, pq-preferred (default), pq-required or cnsa (DCM-SRS-104).
+	TLSPolicy string `yaml:"tls_policy" env:"LIBRE_DCM_TLS_POLICY"`
+	// TLSPolicyByAE gives single calling AE titles a level of their own,
+	// stricter or looser than TLSPolicy, checked when the association
+	// request arrives (DCM-SRS-106).
+	TLSPolicyByAE map[string]string   `yaml:"tls_policy_by_ae"`
+	RemoteAEs     map[string]RemoteAE `yaml:"remote_aes"`
 	// AllowedAEs restricts which peers may associate: entries are "AE" (any
 	// address) or "AE@IP" / "AE@CIDR". Empty allows any calling AE.
 	AllowedAEs []string `yaml:"allowed_aes" env:"LIBRE_DCM_ALLOWED_AES"`
@@ -95,6 +103,7 @@ func DefaultConfig() Config {
 		FindLimit:        1000,
 		GetMaxBytes:      1 << 30, // C-GET buffers the response set in memory; see retrieve.go
 		RemoteAEs:        map[string]RemoteAE{},
+		TLSPolicy:        string(tlspolicy.Default),
 
 		PatientConflictPolicy:     PolicyQuarantine,
 		PatientConflictVisibility: VisibilityHidden,
@@ -116,6 +125,13 @@ type Gateway struct {
 	remoteAEs map[string]RemoteAE
 
 	allowed []allowRule // empty: any calling AE may associate (guarded by mu)
+
+	// DICOM TLS policy (tlspolicy.go); set by Serve before it accepts.
+	tlsLevel tlspolicy.Level // node level
+	hsLevel  tlspolicy.Level // handshake level: least strict of node and per-AE levels
+	aeLevels map[string]tlspolicy.Level
+	tlsRec   *tlspolicy.Recorder
+	tlsConns sync.Map // remote "IP:port" -> tls.ConnectionState
 
 	outbox interface{ Nudge() } // nil: events are published directly (no outbox)
 }
@@ -198,11 +214,23 @@ func (g *Gateway) Serve(ctx context.Context, ln net.Listener) error {
 		if err != nil {
 			return fmt.Errorf("load TLS keypair: %w", err)
 		}
-		sc.TLS = &tls.Config{Certificates: []tls.Certificate{cert}, MinVersion: tls.VersionTLS12}
+		level, handshake, byAE, err := parseTLSPolicy(g.cfg.TLSPolicy, g.cfg.TLSPolicyByAE)
+		if err != nil {
+			return err // fail closed: a typo must not weaken the listener
+		}
+		g.tlsLevel, g.hsLevel, g.aeLevels = level, handshake, byAE
+		sc.TLS = g.handshakeConfig(&tls.Config{Certificates: []tls.Certificate{cert}})
 		ln = tls.NewListener(ln, sc.TLS)
+	} else if len(g.cfg.TLSPolicyByAE) > 0 {
+		// Fail closed: without TLS the per-AE levels could not be enforced.
+		return fmt.Errorf("dicom.tls_policy_by_ae needs DICOM TLS (tls_cert_file, tls_key_file)")
 	}
-	g.log.Info("DICOM listener started", "addr", ln.Addr().String(), "ae_title", g.cfg.AETitle, "tls", sc.TLS != nil)
-	return ae.Serve(ctx, &countingListener{Listener: ln, m: g.m}, sc)
+	attrs := []any{"addr", ln.Addr().String(), "ae_title", g.cfg.AETitle, "tls", sc.TLS != nil}
+	if pol, byAE := g.TLSPolicy(); pol != "" {
+		attrs = append(attrs, "tls_policy", pol, "tls_policy_by_ae", byAE, "tls_handshake_policy", string(g.hsLevel))
+	}
+	g.log.Info("DICOM listener started", attrs...)
+	return ae.Serve(ctx, &countingListener{Listener: ln, m: g.m, g: g}, sc)
 }
 
 func (g *Gateway) serverConfig() ae.ServerConfig {
@@ -255,6 +283,7 @@ func (g *Gateway) serverConfig() ae.ServerConfig {
 type countingListener struct {
 	net.Listener
 	m *metrics
+	g *Gateway
 }
 
 func (l *countingListener) Accept() (net.Conn, error) {
@@ -264,6 +293,9 @@ func (l *countingListener) Accept() (net.Conn, error) {
 	}
 	l.m.connsTotal.Inc()
 	l.m.connsActive.Inc()
+	if tc, ok := c.(*tls.Conn); ok && l.g != nil {
+		c = &tlsConn{Conn: tc, tc: tc, g: l.g}
+	}
 	return &countingConn{Conn: c, m: l.m}, nil
 }
 

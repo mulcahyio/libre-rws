@@ -20,6 +20,7 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"net"
 	"net/http"
 	"os"
 	"os/signal"
@@ -33,6 +34,8 @@ import (
 	"github.com/prometheus/client_golang/prometheus/collectors"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 	"golang.org/x/sync/errgroup"
+
+	"github.com/mulcahyio/libre-rws/platform/tlspolicy"
 )
 
 // AdminConfig controls the shared operational endpoints and logging.
@@ -51,6 +54,9 @@ type AdminConfig struct {
 	// TLSCertFile/TLSKeyFile serve the admin endpoint over HTTPS.
 	TLSCertFile string `yaml:"tls_cert_file" env:"{P}ADMIN_TLS_CERT"`
 	TLSKeyFile  string `yaml:"tls_key_file" env:"{P}ADMIN_TLS_KEY"`
+	// TLSPolicy is the admin endpoint's TLS policy level (tlspolicy.Parse;
+	// empty = the module's default, which the module may set before New).
+	TLSPolicy string `yaml:"tls_policy" env:"{P}ADMIN_TLS_POLICY"`
 }
 
 // DefaultAdmin returns sensible defaults for AdminConfig.
@@ -79,6 +85,9 @@ type Runtime struct {
 	// memory, for the control API (fixed size; see logring.go).
 	Logs  *LogBuffer
 	Audit *LogBuffer
+	// TLS counts TLS connections of every endpoint of the module by group
+	// and class (libre_tls_connections_total).
+	TLS *tlspolicy.Recorder
 
 	cfg     AdminConfig
 	mu      sync.RWMutex
@@ -133,6 +142,7 @@ func New(module, version string, cfg AdminConfig) *Runtime {
 		Registry: reg,
 		Logs:     logs,
 		Audit:    audits,
+		TLS:      tlspolicy.NewRecorder(reg),
 		cfg:      cfg,
 		checks:   map[string]CheckFunc{},
 		started:  time.Now(),
@@ -166,13 +176,21 @@ func (r *Runtime) Run(parent context.Context, components ...Component) error {
 	defer stop()
 
 	srv := &http.Server{Addr: r.cfg.Addr, Handler: r.adminMux(), ReadHeaderTimeout: 5 * time.Second}
+	var level tlspolicy.Level
+	if r.cfg.TLSCertFile != "" {
+		var err error
+		if level, err = tlspolicy.Parse(r.cfg.TLSPolicy); err != nil {
+			return fmt.Errorf("admin.tls_policy: %w", err) // fail closed
+		}
+		srv.TLSConfig = level.ServerConfig(&tls.Config{})
+		srv.ConnState = r.recordAdminTLS(level)
+	}
 	g, gctx := errgroup.WithContext(ctx)
 
 	g.Go(func() error {
 		var err error
 		if r.cfg.TLSCertFile != "" {
-			r.Logger.Info("admin endpoint listening (https)", "addr", r.cfg.Addr)
-			srv.TLSConfig = &tls.Config{MinVersion: tls.VersionTLS12}
+			r.Logger.Info("admin endpoint listening (https)", "addr", r.cfg.Addr, "tls_policy", string(level))
 			err = srv.ListenAndServeTLS(r.cfg.TLSCertFile, r.cfg.TLSKeyFile)
 		} else {
 			r.Logger.Info("admin endpoint listening", "addr", r.cfg.Addr)
@@ -209,6 +227,35 @@ func (r *Runtime) Run(parent context.Context, components ...Component) error {
 		r.Logger.Info("module stopped cleanly")
 	}
 	return err
+}
+
+// recordAdminTLS logs and counts each admin TLS connection once, with its
+// negotiated group (SDP §4.2 rule 4): on its first request, or when it
+// closes without a completed handshake (refused or failed).
+func (r *Runtime) recordAdminTLS(level tlspolicy.Level) func(net.Conn, http.ConnState) {
+	var seen sync.Map
+	return func(c net.Conn, st http.ConnState) {
+		tc, ok := c.(*tls.Conn)
+		if !ok {
+			return
+		}
+		switch st {
+		case http.StateActive:
+			if _, dup := seen.LoadOrStore(c, true); dup {
+				return
+			}
+			cs := tc.ConnectionState()
+			r.TLS.Observe("control", &cs)
+			r.Logger.Info("admin TLS connection", append([]any{"remote", c.RemoteAddr().String(),
+				"tls_policy", string(level)}, tlspolicy.Attrs(cs)...)...)
+		case http.StateClosed, http.StateHijacked:
+			if _, was := seen.LoadAndDelete(c); !was && !tc.ConnectionState().HandshakeComplete {
+				r.TLS.Observe("control", nil)
+				r.Logger.Warn("admin TLS handshake refused or failed", "remote", c.RemoteAddr().String(),
+					"tls_policy", string(level))
+			}
+		}
+	}
 }
 
 // adminToken resolves the configured token. ok is false when a token file is

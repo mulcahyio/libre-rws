@@ -189,6 +189,7 @@ func build(cfgPath string) (*app, error) {
 		return nil, err
 	}
 	a := &app{}
+	adminTLSPolicyDefault(&cfg)
 	rt := runtime.New("LibreDCM", buildinfo.Version, cfg.Admin)
 	a.rt = rt
 	log := rt.Logger
@@ -229,6 +230,7 @@ func build(cfgPath string) (*app, error) {
 	rt.AddReadinessCheck("events", pub.Check)
 
 	gw := gateway.New(cfg.DICOM, rt.NodeID, log, rt.Registry, blobs, idx, pub)
+	gw.UseTLSRecorder(rt.TLS)
 	a.gw = gw
 	lic, err := licensing.New(cfg.License, buildinfo.Version, parseBuildDate(), log, rt.Registry)
 	if err != nil {
@@ -352,4 +354,12 @@ func envOr(def string, names ...string) string {
 		return v
 	}
 	return def
+}
+
+// adminTLSPolicyDefault gives the admin endpoint the DICOM listener's TLS
+// policy level when admin.tls_policy is not set (DCM-SRS-105, issue #81).
+func adminTLSPolicyDefault(cfg *Config) {
+	if cfg.Admin.TLSPolicy == "" {
+		cfg.Admin.TLSPolicy = cfg.DICOM.TLSPolicy
+	}
 }

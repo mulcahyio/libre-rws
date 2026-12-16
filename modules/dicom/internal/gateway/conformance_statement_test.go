@@ -331,7 +331,7 @@ func dcsConfigTable(t *testing.T) string {
 			def = "`" + v.String() + "`"
 		case []string:
 			def = "(empty)"
-		case map[string]RemoteAE:
+		case map[string]RemoteAE, map[string]string:
 			def = "(none)"
 		default:
 			t.Fatalf("Config.%s: type %T not handled", f.Name, v)
