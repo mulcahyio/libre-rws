@@ -13,7 +13,7 @@ VER=${1:?usage: release-verify.sh VERSION [OUTDIR]}
 DATE=$(date +%F)
 mkdir -p "$OUT"; cd "$REPO"
 GO="docker run --rm -u $(id -u):$(id -g) -e HOME=/tmp -e GOCACHE=/cache/build -e GOMODCACHE=/cache/mod -e GOFLAGS=-mod=mod -v rws-gocache:/cache -v $REPO:/src -w /src --network host"
-IMG=golang:1.26.10-bookworm
+IMG=golang:1.27.5-bookworm
 step() { echo "== $1" | tee -a "$OUT/summary.txt"; }
 res()  { echo "   -> $1" | tee -a "$OUT/summary.txt"; }
 : > "$OUT/summary.txt"

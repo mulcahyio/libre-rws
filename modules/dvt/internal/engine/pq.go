@@ -636,11 +636,12 @@ var sigTypes = map[string]struct {
 	"ecdsa_sha1":             {AlgFlagged, false},
 }
 
-// ML-DSA certificates (FIPS 204, RFC 9881). Go's crypto/x509 does not know
-// them and reports an unknown key and signature algorithm, so LibreDVT
+// ML-DSA certificates (FIPS 204, RFC 9881). Go 1.26 reports them as an
+// unknown key and signature algorithm; Go 1.27 parses them (x509.MLDSA,
+// x509.MLDSA44/65/87) but names the key only "ML-DSA". Either way LibreDVT
 // reads the algorithm identifier itself, by exact OID with absent
-// parameters as RFC 9881 requires; anything else stays unrecognised
-// (DVT-SRS-187).
+// parameters as RFC 9881 requires, so the result does not depend on the Go
+// version; anything else stays unrecognised (DVT-SRS-187).
 var mldsaOIDs = map[string]string{
 	"2.16.840.1.101.3.4.3.17": "ML-DSA-44",
 	"2.16.840.1.101.3.4.3.18": "ML-DSA-65",
@@ -657,9 +658,6 @@ func mldsaName(alg pkix.AlgorithmIdentifier) (string, bool) {
 
 // mldsaKey names the certificate's key when it is ML-DSA.
 func mldsaKey(c *x509.Certificate) (string, bool) {
-	if c.PublicKeyAlgorithm != x509.UnknownPublicKeyAlgorithm {
-		return "", false
-	}
 	var spki struct {
 		Algorithm pkix.AlgorithmIdentifier
 		PublicKey asn1.BitString
@@ -673,9 +671,6 @@ func mldsaKey(c *x509.Certificate) (string, bool) {
 // mldsaSignature names the certificate's signature algorithm when it is
 // ML-DSA (the outer signatureAlgorithm of the certificate).
 func mldsaSignature(c *x509.Certificate) (string, bool) {
-	if c.SignatureAlgorithm != x509.UnknownSignatureAlgorithm {
-		return "", false
-	}
 	var cert struct {
 		TBS       asn1.RawValue
 		Algorithm pkix.AlgorithmIdentifier

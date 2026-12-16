@@ -302,9 +302,9 @@ func TestCertAlgorithms(t *testing.T) {
 }
 
 // ML-DSA certificates made by the image's OpenSSL 3.5 (testdata/mldsa,
-// evidence/v0.3-pq-fix/scripts/make-mldsa-fixtures.sh): Go's crypto/x509
-// reports their algorithms as unknown, LibreDVT names them by OID; SLH-DSA
-// stays unrecognised (LS-DVT-PQC-GAP-001 G3, G4).
+// evidence/v0.3-pq-fix/scripts/make-mldsa-fixtures.sh): LibreDVT names them
+// by OID whether or not Go's crypto/x509 knows them (Go 1.27 does, Go 1.26
+// did not); SLH-DSA stays unrecognised (LS-DVT-PQC-GAP-001 G3, G4).
 //
 // Verifies: DVT-SRS-167, DVT-SRS-187, DVT-SRS-188
 func TestCertAlgorithmsMLDSA(t *testing.T) {
@@ -329,8 +329,8 @@ func TestCertAlgorithmsMLDSA(t *testing.T) {
 		if err != nil {
 			t.Fatalf("%s: %v", tc.file, err)
 		}
-		if tc.file != "leaf-p384-by-mldsa87" && c.PublicKeyAlgorithm != x509.UnknownPublicKeyAlgorithm {
-			t.Fatalf("%s: Go now knows the key algorithm (%v): revisit DVT-SRS-187", tc.file, c.PublicKeyAlgorithm)
+		if tc.file == "ca-slhdsa" && c.PublicKeyAlgorithm != x509.UnknownPublicKeyAlgorithm {
+			t.Fatalf("%s: Go now knows the SLH-DSA key algorithm (%v): revisit DVT-SRS-187", tc.file, c.PublicKeyAlgorithm)
 		}
 		a := CertAlgorithms([]*x509.Certificate{c})[0]
 		if a.Status != tc.status || a.AuthClass != tc.auth || a.CNSA != tc.cnsa {
