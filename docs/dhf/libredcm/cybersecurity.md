@@ -249,7 +249,8 @@ flagged uses are:
   5d). LibreDCM's clients (NATS, PostgreSQL, S3, the C-ECHO test) keep Go's
   default list until card L2b (assets A06/A07);
 - the LibreKey licence client's Ed25519 verification (A11; LibreKey v2
-  hybrid in L6a/L6b). Licensing never affects DICOM services (HAZ-010).
+  hybrid designed in the private LibreKey repository,
+  issue #84, built in L6b). Licensing never affects DICOM services (HAZ-010).
 
 No new flagged use can be merged without a Flagged-uses row and a risk
 assessment in the PR (SDP §4.2 rule 7).
