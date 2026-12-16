@@ -4,6 +4,7 @@ import (
 	"crypto/tls"
 	"fmt"
 	"net"
+	"slices"
 	"sort"
 	"strings"
 	"sync"
@@ -12,41 +13,103 @@ import (
 )
 
 // TLS policy of the DICOM listener (issue #81, PQC plan L2, DCM-SRS-104…108).
-// The node-wide level (tls_policy) shapes the handshake. A level for one
-// calling AE (tls_policy_by_ae) can only be stricter: the TLS handshake
-// happens before the A-ASSOCIATE-RQ names the calling AE, so it is checked
-// when the request arrives, against the connection's negotiated state.
+// The node-wide level (tls_policy) applies to every calling AE without a
+// level of its own (tls_policy_by_ae), which may be stricter or looser. The
+// TLS handshake happens before the A-ASSOCIATE-RQ names the calling AE, so
+// the handshake accepts the least strict level in force, and each
+// association is checked against its calling AE's level when the request
+// arrives. A requestor that offers a group the node level accepts always
+// gets the node level's handshake (handshakeConfig), so a looser exception
+// for one AE does not lower what other requestors negotiate. With only
+// stricter per-AE levels nothing below the node level completes a handshake.
 
 // UseTLSRecorder makes the gateway count TLS connections by group and class
 // in rec (shared with the control API). Call before Run.
 func (g *Gateway) UseTLSRecorder(rec *tlspolicy.Recorder) { g.tlsRec = rec }
 
-// parseTLSPolicy validates tls_policy and tls_policy_by_ae.
-func parseTLSPolicy(node string, byAE map[string]string) (tlspolicy.Level, map[string]tlspolicy.Level, error) {
-	level, err := tlspolicy.Parse(node)
+// parseTLSPolicy validates tls_policy and tls_policy_by_ae and returns the
+// node level, the per-AE levels and the handshake level (the least strict
+// of them all).
+func parseTLSPolicy(node string, byAE map[string]string) (level, handshake tlspolicy.Level, out map[string]tlspolicy.Level, err error) {
+	level, err = tlspolicy.Parse(node)
 	if err != nil {
-		return "", nil, fmt.Errorf("dicom.tls_policy: %w", err)
+		return "", "", nil, fmt.Errorf("dicom.tls_policy: %w", err)
 	}
-	out := make(map[string]tlspolicy.Level, len(byAE))
+	handshake = level
+	out = make(map[string]tlspolicy.Level, len(byAE))
 	for ae, s := range byAE {
 		ae = strings.TrimSpace(ae)
 		if ae == "" || len(ae) > 16 {
-			return "", nil, fmt.Errorf("dicom.tls_policy_by_ae: AE title %q must be 1-16 characters", ae)
+			return "", "", nil, fmt.Errorf("dicom.tls_policy_by_ae: AE title %q must be 1-16 characters", ae)
 		}
 		if strings.TrimSpace(s) == "" {
-			return "", nil, fmt.Errorf("dicom.tls_policy_by_ae[%s]: empty level", ae)
+			return "", "", nil, fmt.Errorf("dicom.tls_policy_by_ae[%s]: empty level", ae)
 		}
 		l, err := tlspolicy.Parse(s)
 		if err != nil {
-			return "", nil, fmt.Errorf("dicom.tls_policy_by_ae[%s]: %w", ae, err)
+			return "", "", nil, fmt.Errorf("dicom.tls_policy_by_ae[%s]: %w", ae, err)
 		}
-		if !l.StricterOrEqual(level) {
-			return "", nil, fmt.Errorf("dicom.tls_policy_by_ae[%s]: %s is less strict than tls_policy %s; "+
-				"the handshake already refused what it would allow, so a per-AE level can only be stricter", ae, l, level)
+		if !l.StricterOrEqual(handshake) {
+			handshake = l
 		}
 		out[ae] = l
 	}
-	return level, out, nil
+	return level, handshake, out, nil
+}
+
+// handshakeConfig returns the listener's TLS configuration. A ClientHello
+// gets the strictest level, from the node level down to the least strict
+// per-AE level, that it can meet (a group of that level offered, and
+// TLS 1.3 offered where the level needs it). Every candidate verifies the
+// handshake against the least strict level only: the cnsa cipher rule, for
+// example, must not refuse an excepted AE whose offer merely contains a
+// cnsa group. The association-time check (tlsAllowed) then holds every
+// calling AE to its own level.
+func (g *Gateway) handshakeConfig(base *tls.Config) *tls.Config {
+	node := g.tlsLevel.ServerConfig(base)
+	if g.hsLevel == g.tlsLevel {
+		return node
+	}
+	var looser []tlspolicy.Level
+	for _, l := range g.aeLevels {
+		if !l.StricterOrEqual(g.tlsLevel) && !slices.Contains(looser, l) {
+			looser = append(looser, l)
+		}
+	}
+	sort.Slice(looser, func(i, j int) bool { return looser[i].StricterOrEqual(looser[j]) })
+	cands := []*tls.Config{node}
+	levels := []tlspolicy.Level{g.tlsLevel}
+	for _, l := range looser {
+		cands, levels = append(cands, l.ServerConfig(base)), append(levels, l)
+	}
+	loosest := g.hsLevel.ServerConfig(base).VerifyConnection
+	for _, c := range cands {
+		c.VerifyConnection = loosest
+	}
+	out := node.Clone()
+	out.GetConfigForClient = func(hi *tls.ClientHelloInfo) (*tls.Config, error) {
+		for i, l := range levels {
+			if canMeet(hi, l) {
+				return cands[i], nil
+			}
+		}
+		return nil, nil // nothing fits: the node level refuses the handshake
+	}
+	return out
+}
+
+// canMeet reports whether a ClientHello offers a group of l and, when l
+// needs TLS 1.3, offers TLS 1.3.
+func canMeet(hi *tls.ClientHelloInfo, l tlspolicy.Level) bool {
+	if l.MinVersion() == tls.VersionTLS13 && !slices.Contains(hi.SupportedVersions, tls.VersionTLS13) {
+		return false
+	}
+	for _, c := range hi.SupportedCurves {
+		if slices.Contains(l.Groups(), c) {
+			return true
+		}
+	}
+	return false
 }
 
 // TLSPolicy returns the node-wide level and the per-calling-AE levels in
@@ -73,12 +136,16 @@ func (g *Gateway) tlsState(remote string) *tls.ConnectionState {
 	return &cs
 }
 
-// tlsAllowed is the association-time per-AE check: nil when callingAE has
-// no level of its own or the connection meets it.
+// tlsAllowed is the association-time check: nil for a plain listener, or
+// when the connection meets the calling AE's level (its own, else the node
+// level).
 func (g *Gateway) tlsAllowed(callingAE string, remote string) error {
+	if g.tlsLevel == "" {
+		return nil
+	}
 	l, ok := g.aeLevels[callingAE]
 	if !ok {
-		return nil
+		l = g.tlsLevel
 	}
 	cs := g.tlsState(remote)
 	if cs == nil {

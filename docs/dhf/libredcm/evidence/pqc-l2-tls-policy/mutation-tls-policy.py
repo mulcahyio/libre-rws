@@ -27,7 +27,7 @@ RT = "platform/runtime/runtime.go"
 MAIN = "modules/dicom/cmd/libredcm/main.go"
 # The TLS policy tests, the existing DICOM TLS and audit tests, and the
 # unit tests of platform/tlspolicy.
-RUN = "TLS|Audit|^TestParse$|^TestGroupsAndVersions$|^TestCheck$|^TestServerConfig$|^TestNamesAndRecorder$"
+RUN = "TLS|Audit|^TestCanMeet$|^TestParse$|^TestGroupsAndVersions$|^TestCheck$|^TestServerConfig$|^TestNamesAndRecorder$"
 PKGS = ["./platform/tlspolicy/", "./platform/runtime/", "./modules/dicom/internal/gateway/", "./modules/dicom/cmd/libredcm/"]
 
 MUTANTS = [
@@ -53,17 +53,25 @@ MUTANTS = [
      "return \"\", fmt.Errorf(\"TLS policy %q: want", "return Default, nil\n\t\treturn \"\", fmt.Errorf(\"TLS policy %q: want"),
     ("T13 default level is compatible", P, "const Default = PQPreferred", "const Default = Compatible"),
     ("T14 refused handshakes not counted", REC, "r.conns.WithLabelValues(endpoint, \"none\", \"refused\").Inc()", "_ = endpoint"),
-    ("G01 looser per-AE level accepted", G, "if !l.StricterOrEqual(level) {", "if false {"),
+    ("G01 handshake not lowered for a looser per-AE level", G, "if !l.StricterOrEqual(handshake) {", "if false {"),
     ("G02 per-AE level never looked up", G, "l, ok := g.aeLevels[callingAE]", "l, ok := g.aeLevels[\"\"]"),
     ("G03 refused DICOM handshake not counted", G, "\t\tg.tlsRec.Observe(\"dicom\", nil)\n", "\n"),
     ("G04 negotiated state not kept", G, "\tg.tlsConns.Store(remote, cs)\n", "\n"),
     ("G05 empty per-AE level accepted", G, "if strings.TrimSpace(s) == \"\" {", "if false {"),
     ("G06 per-AE levels without TLS accepted", GW, "} else if len(g.cfg.TLSPolicyByAE) > 0 {", "} else if false {"),
-    ("G07 node level ignored (compatible)", GW, "sc.TLS = level.ServerConfig(", "sc.TLS = tlspolicy.Compatible.ServerConfig("),
+    ("G07 node level ignored (compatible)", G, "node := g.tlsLevel.ServerConfig(base)", "node := tlspolicy.Compatible.ServerConfig(base)"),
     ("G08 per-AE refusal not enforced", AL, "if err := g.tlsAllowed(callingAE, remote.String()); err != nil {",
      "if err := g.tlsAllowed(callingAE, remote.String()); false && err != nil {"),
     ("G09 audit records lack the group", AU, "\t\t\tbase = append(base, tlspolicy.Attrs(*cs)...)\n", "\t\t\t_, _ = cs, tlspolicy.Attrs\n"),
-    ("G10 invalid node level accepted", GW, "\t\t\treturn err // fail closed: a typo must not weaken the listener\n", "\t\t\tlevel, byAE = tlspolicy.Default, nil\n"),
+    ("G10 invalid node level accepted", GW, "\t\t\treturn err // fail closed: a typo must not weaken the listener\n", "\t\t\tlevel, handshake, byAE = tlspolicy.Default, tlspolicy.Default, nil\n"),
+    ("G11 AE without its own level not held to the node level", G, "\t\tl = g.tlsLevel\n", "\t\treturn nil\n"),
+    ("G12 handshake always at the least strict level", G, "if canMeet(hi, l) {", "if l == levels[len(levels)-1] {"),
+    ("G13 TLS 1.3 offer not checked", G,
+     "if l.MinVersion() == tls.VersionTLS13 && !slices.Contains(hi.SupportedVersions, tls.VersionTLS13) {", "if false {"),
+    ("G14 per-AE exceptions ignored at the handshake", G, "if g.hsLevel == g.tlsLevel {", "if true {"),
+    ("G16 candidates verify their own level (cnsa cipher refuses an excepted AE)", G,
+     "\t\tc.VerifyConnection = loosest\n", "\t\t_, _ = c, loosest\n"),
+    ("G15 plain listener held to a TLS level", G, "\tif g.tlsLevel == \"\" {\n\t\treturn nil\n\t}\n\tl, ok", "\tl, ok"),
     ("R01 admin endpoint ignores its level", RT, "srv.TLSConfig = level.ServerConfig(&tls.Config{})",
      "srv.TLSConfig = tlspolicy.Compatible.ServerConfig(&tls.Config{})"),
     ("R02 invalid admin level accepted", RT, "if level, err = tlspolicy.Parse(r.cfg.TLSPolicy); err != nil {",

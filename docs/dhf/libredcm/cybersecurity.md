@@ -273,14 +273,22 @@ level (DCM-SRS-104, -105):
 - `compatible` also accepts x25519 and P-256 for old modalities (SDP §4.2
   rule 1).
 - `pq-required` and `cnsa` refuse every classical group and TLS 1.2.
-- A calling AE can be held to a stricter level at association time
-  (DCM-SRS-106).
+- A calling AE can get its own level at association time, stricter or
+  looser (DCM-SRS-106). A looser level lets one old modality use x25519 or
+  P-256 without lowering the whole node.
 - A bad setting stops LibreDCM from starting (DCM-SRS-107).
 - Every connection's group is logged, audited and counted, so a classical
   fallback is visible (DCM-SRS-108).
 
 **Residual risk.**
 
+- With a looser per-AE level, a requestor that can meet only that level
+  completes the handshake (requestors that can meet `tls_policy` still get
+  it). Without the exception it is rejected at association time, after sending only its A-ASSOCIATE-RQ (AE titles, no patient data)
+  over the weaker connection. Calling AE titles are not authenticated
+  (client certificates, DCM-SRS-044, are Draft), so a device that claims an
+  excepted AE title gets that AE's level; the allow-list by address
+  (`allowed_aes` with an address part) narrows this.
 - Classical connections (P-384, and x25519/P-256 at `compatible`) can still
   be recorded today and decrypted later. They are visible in the logs and
   in `libre_tls_connections_total{class="classical"}`, so a site can find

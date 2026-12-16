@@ -16,6 +16,8 @@ import (
 	"github.com/godicom-dev/godicom/uid"
 	"github.com/godicom-dev/gonetdicom/ae"
 	"github.com/godicom-dev/gonetdicom/status"
+
+	"github.com/mulcahyio/libre-rws/platform/tlspolicy"
 )
 
 // tlsOffer is what a test client offers.
@@ -32,6 +34,10 @@ var (
 	offerP384v12   = tlsOffer{"secp384r1 TLS1.2", []tls.CurveID{tls.CurveP384}, tls.VersionTLS12}
 	offerX25519    = tlsOffer{"x25519", []tls.CurveID{tls.X25519}, 0}
 	offerP256      = tlsOffer{"secp256r1", []tls.CurveID{tls.CurveP256}, 0}
+	// offerMixed offers x25519 and P-384. Under GODEBUG=tlsdemote256ecc=0
+	// the Go client sends its key share for x25519, as DCMTK on OpenSSL 3.0
+	// sends one for a group the node level refuses while also offering P-384.
+	offerMixed = tlsOffer{"x25519+secp384r1", []tls.CurveID{tls.X25519, tls.CurveP384}, 0}
 )
 
 func dialTLS(ctx context.Context, addr, callingAE string, pool *x509.CertPool, o tlsOffer) (*ae.Association, error) {
@@ -236,6 +242,80 @@ func TestDICOMTLSPolicyPerAE(t *testing.T) {
 	}
 }
 
+// TestDICOMTLSPolicyLooserAE: a calling AE may have a looser level than the
+// node (an old modality offering only x25519). The handshake then accepts
+// that level, and every other calling AE is held to the node level when its
+// association request arrives: refused, audited and counted.
+// Verifies: DCM-SRS-106, DCM-SRS-108
+func TestDICOMTLSPolicyLooserAE(t *testing.T) {
+	// Go's server takes a group the client sent a key share for before its
+	// fixed order; this makes the test client send x25519's share first.
+	t.Setenv("GODEBUG", "tlsdemote256ecc=0")
+	buf := &syncBuf{}
+	logSink = buf
+	t.Cleanup(func() { logSink = nil })
+	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
+	defer cancel()
+	certFile, keyFile, pool := writeTestCert(t)
+	n := startNode(t, ctx, nil, func(cfg *Config) {
+		cfg.TLSCertFile, cfg.TLSKeyFile = certFile, keyFile
+		cfg.TLSPolicyByAE = map[string]string{"OLDMOD": "compatible", "STRICT": "pq-required"}
+	})
+	for _, c := range []struct {
+		ae     string
+		o      tlsOffer
+		accept bool
+	}{
+		{"OLDMOD", offerX25519, true},
+		{"OLDMOD", offerP256, true},
+		{"MODALITY", offerX25519, false},
+		{"MODALITY", offerP256, false},
+		{"MODALITY", offerP384, true},
+		{"MODALITY", offerMixed, true}, // not lowered to x25519 by OLDMOD's exception
+		{"STRICT", offerP384, false},
+		{"STRICT", offerHybrid, true},
+	} {
+		a, err := dialTLS(ctx, n.addr, c.ae, pool, c.o)
+		if (err == nil) != c.accept {
+			t.Errorf("%s over %s: accepted=%v (err %v), want %v", c.ae, c.o.name, err == nil, err, c.accept)
+		}
+		if err == nil {
+			_ = a.Release(ctx)
+		}
+	}
+	log := waitLog(t, buf, "calling_ae=STRICT")
+	for _, want := range []string{
+		"tls_policy=pq-preferred tls_policy_by_ae=\"[OLDMOD=compatible STRICT=pq-required]\" tls_handshake_policy=compatible",
+		"calling_ae=MODALITY remote=",
+		"reason=tls-policy detail=\"TLS policy pq-preferred does not accept key-exchange group x25519\" tls_group=x25519 tls_class=classical",
+		"reason=tls-policy detail=\"TLS policy pq-preferred does not accept key-exchange group secp256r1\" tls_group=secp256r1 tls_class=classical",
+		"reason=tls-policy detail=\"TLS policy pq-required does not accept key-exchange group secp384r1\"",
+	} {
+		if !strings.Contains(log, want) {
+			t.Errorf("log missing %q", want)
+		}
+	}
+	// Handshakes by group: OLDMOD and the refused MODALITY on x25519; the
+	// mixed offer on secp384r1, like the P-384 offers.
+	x, p := 0, 0
+	for _, l := range strings.Split(log, "\n") {
+		if strings.Contains(l, `msg="DICOM TLS connection"`) {
+			if strings.Contains(l, "tls_group=x25519 ") {
+				x++
+			}
+			if strings.Contains(l, "tls_group=secp384r1 ") {
+				p++
+			}
+		}
+	}
+	if x != 2 || p != 3 {
+		t.Errorf("TLS connections on x25519 %d, on secp384r1 %d; want 2 and 3", x, p)
+	}
+	if v := metricValue(t, gatherMetrics(t, n.reg), "libre_dcm_associations_tls_policy_rejected_total", nil); v != 3 {
+		t.Errorf("tls-policy rejections counted %v, want 3", v)
+	}
+}
+
 // TestDICOMTLSPolicyConfigErrors: a configuration the policy cannot honour
 // stops the listener instead of weakening it.
 // Verifies: DCM-SRS-107
@@ -249,10 +329,10 @@ func TestDICOMTLSPolicyConfigErrors(t *testing.T) {
 		{"unknown level", func(cfg *Config) { cfg.TLSPolicy = "pq-prefered" }, `dicom.tls_policy: TLS policy "pq-prefered"`},
 		{"unknown per-AE level", func(cfg *Config) { cfg.TLSPolicyByAE = map[string]string{"CT1": "strict"} }, `dicom.tls_policy_by_ae[CT1]: TLS policy "strict"`},
 		{"empty per-AE level", func(cfg *Config) { cfg.TLSPolicyByAE = map[string]string{"CT1": " "} }, "dicom.tls_policy_by_ae[CT1]: empty level"},
-		{"looser per-AE level", func(cfg *Config) {
-			cfg.TLSPolicy = "pq-required"
+		{"looser per-AE level with a bad node level", func(cfg *Config) {
+			cfg.TLSPolicy = "pq-requred"
 			cfg.TLSPolicyByAE = map[string]string{"OLDMOD": "compatible"}
-		}, "dicom.tls_policy_by_ae[OLDMOD]: compatible is less strict than tls_policy pq-required"},
+		}, `dicom.tls_policy: TLS policy "pq-requred"`},
 		{"bad AE title", func(cfg *Config) { cfg.TLSPolicyByAE = map[string]string{"AE_TITLE_LONGER_THAN_16": "cnsa"} }, "must be 1-16 characters"},
 	} {
 		t.Run(c.name, func(t *testing.T) {
@@ -282,4 +362,61 @@ func TestDICOMTLSPolicyConfigErrors(t *testing.T) {
 			t.Fatal("plain listener started with per-AE TLS levels it cannot enforce")
 		}
 	})
+}
+
+// TestDICOMTLSPolicyLooserAECNSA: a cnsa node with one compatible
+// exception. The excepted AE connects with a Go client (which cannot limit
+// TLS 1.3 to AES-256) even though its offer contains the cnsa group; any
+// other AE with the same offer is refused at association time, audited.
+// Verifies: DCM-SRS-106
+func TestDICOMTLSPolicyLooserAECNSA(t *testing.T) {
+	buf := &syncBuf{}
+	logSink = buf
+	t.Cleanup(func() { logSink = nil })
+	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
+	defer cancel()
+	certFile, keyFile, pool := writeTestCert(t)
+	n := startNode(t, ctx, nil, func(cfg *Config) {
+		cfg.TLSCertFile, cfg.TLSKeyFile = certFile, keyFile
+		cfg.TLSPolicy = "cnsa"
+		cfg.TLSPolicyByAE = map[string]string{"OLDMOD": "compatible"}
+	})
+	if a, err := dialTLS(ctx, n.addr, "OLDMOD", pool, offerCNSAGroup); err != nil {
+		t.Errorf("OLDMOD over SecP384r1MLKEM1024: %v, want accepted", err)
+	} else {
+		_ = a.Release(ctx)
+	}
+	if a, err := dialTLS(ctx, n.addr, "MODALITY", pool, offerCNSAGroup); err == nil {
+		_ = a.Release(ctx)
+		t.Errorf("MODALITY over SecP384r1MLKEM1024 with AES-128: accepted, want refused")
+	}
+	if log := waitLog(t, buf, "calling_ae=MODALITY"); !strings.Contains(log, `detail="TLS policy cnsa needs TLS_AES_256_GCM_SHA384`) {
+		t.Errorf("audit record lacks the cnsa cipher refusal:\n%s", log)
+	}
+}
+
+// TestCanMeet: a ClientHello meets a level only with one of its groups and,
+// for pq-required and cnsa, TLS 1.3 (a TLS 1.2-only requestor listing a
+// hybrid group must fall through to a looser level, not be refused).
+// Verifies: DCM-SRS-106
+func TestCanMeet(t *testing.T) {
+	v13 := []uint16{tls.VersionTLS13, tls.VersionTLS12}
+	v12 := []uint16{tls.VersionTLS12}
+	for _, c := range []struct {
+		groups   []tls.CurveID
+		versions []uint16
+		level    string
+		want     bool
+	}{
+		{[]tls.CurveID{tls.X25519MLKEM768}, v13, "pq-required", true},
+		{[]tls.CurveID{tls.X25519MLKEM768}, v12, "pq-required", false},
+		{[]tls.CurveID{tls.X25519, tls.CurveP384}, v12, "pq-preferred", true},
+		{[]tls.CurveID{tls.X25519, tls.CurveP256}, v13, "pq-preferred", false},
+		{[]tls.CurveID{tls.X25519}, v12, "compatible", true},
+	} {
+		l, _ := tlspolicy.Parse(c.level)
+		if got := canMeet(&tls.ClientHelloInfo{SupportedCurves: c.groups, SupportedVersions: c.versions}, l); got != c.want {
+			t.Errorf("canMeet(%v, %x, %s) = %v, want %v", c.groups, c.versions, c.level, got, c.want)
+		}
+	}
 }

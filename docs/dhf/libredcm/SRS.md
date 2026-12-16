@@ -182,17 +182,22 @@ Added 2026-11-18 (issue #32, Kanban card t_c3527a34). The statement is
 Added 2026-12-15 (issue #81, Kanban card L2 on board `libre-pqc`). Source:
 LS-PQC-PLAN-001 L2 and decision LS-Q-04 (approved and wet-signed
 2026-12-05), and SDP §4.2 rules 1 and 4. Three design points were proposed
-to Patrick Mulcahy on 2026-12-15 but not answered, so the defaults below
-were taken and are open for his confirmation in the PR:
+to Patrick Mulcahy on 2026-12-15 but not answered at the time, so defaults
+were taken:
 
-- `pq-preferred` accepts classical P-384 only;
-- per-AE levels are stricter-only and need a restart to change;
-- the control API has its own level, which defaults to the DICOM level.
+- `pq-preferred` accepts classical P-384 only. **Decided** by Patrick
+  Mulcahy on 2026-12-15 ("Proceed on 1. default level on pq-preffered as
+  recommended"): fixed levels, not a free-form group list; a calling AE may
+  get a looser level as well as a stricter one (DCM-SRS-106); SecP256r1MLKEM768
+  and P-521 stay out of `pq-preferred`.
+- per-AE levels need a restart to change (open for confirmation in the PR);
+- the control API has its own level, which defaults to the DICOM level
+  (open for confirmation in the PR).
 
 | ID | Requirement | Status | Risk control for |
 |---|---|---|---|
 | DCM-SRS-104 | When DICOM TLS is on, the listener shall apply the TLS policy level set by `dicom.tls_policy` (default `pq-preferred`). Hybrid groups are offered first at every level. The levels accept these key-exchange groups and versions: `compatible`: X25519MLKEM768, SecP384r1MLKEM1024, P-384, X25519, P-256, P-521, TLS 1.2+. `pq-preferred`: X25519MLKEM768, SecP384r1MLKEM1024, P-384, TLS 1.2+. `pq-required`: X25519MLKEM768, SecP384r1MLKEM1024, TLS 1.3. `cnsa`: SecP384r1MLKEM1024, TLS 1.3, and the cipher TLS_AES_256_GCM_SHA384 only. A handshake outside the level shall be refused. | Active | HAZ-009 |
 | DCM-SRS-105 | When the admin endpoint uses HTTPS, it shall apply the TLS policy level set by `admin.tls_policy`, with the same rules as DCM-SRS-104. When that setting is empty, it shall use the level of `dicom.tls_policy`. | Active | HAZ-009 |
-| DCM-SRS-106 | A calling AE title listed in `dicom.tls_policy_by_ae` shall be refused an association (A-ASSOCIATE-RJ) when its connection's negotiated group, version or cipher is below that AE's level. The refusal shall be written as a `SecurityAlert.association-rejected` audit record naming the reason, the group, the version and the cipher, and counted in `libre_dcm_associations_tls_policy_rejected_total`. | Active | HAZ-007, HAZ-009 |
-| DCM-SRS-107 | LibreDCM shall refuse to start in any of these cases: an unknown level in `dicom.tls_policy`, `admin.tls_policy` or `dicom.tls_policy_by_ae`; an empty per-AE level; a per-AE level less strict than `dicom.tls_policy`; an invalid AE title; per-AE levels without DICOM TLS. | Active | HAZ-009 |
+| DCM-SRS-106 | `dicom.tls_policy_by_ae` may give a calling AE title a level stricter or looser than `dicom.tls_policy`. The TLS handshake shall use the strictest level, from `dicom.tls_policy` down to the least strict per-AE level, that the requestor's ClientHello can meet. A calling AE shall be refused an association (A-ASSOCIATE-RJ) when its connection's negotiated group, version or cipher is below its own level, or below `dicom.tls_policy` when it has none. The refusal shall be written as a `SecurityAlert.association-rejected` audit record naming the reason, the group, the version and the cipher, and counted in `libre_dcm_associations_tls_policy_rejected_total`. | Active | HAZ-007, HAZ-009 |
+| DCM-SRS-107 | LibreDCM shall refuse to start in any of these cases: an unknown level in `dicom.tls_policy`, `admin.tls_policy` or `dicom.tls_policy_by_ae`; an empty per-AE level; an invalid AE title; per-AE levels without DICOM TLS. | Active | HAZ-009 |
 | DCM-SRS-108 | Every DICOM and admin TLS connection shall be logged with its negotiated group, class (hybrid or classical), TLS version and cipher, and counted in `libre_tls_connections_total{endpoint,group,class}`. A refused or failed handshake shall be logged and counted as `group="none", class="refused"`. Audit records of a TLS association shall carry `tls_group`, `tls_class`, `tls_version` and `tls_cipher`. | Active | HAZ-008, HAZ-009 |

@@ -42,10 +42,11 @@ func Parse(s string) (Level, error) {
 // StricterOrEqual reports whether l is at least as strict as other.
 func (l Level) StricterOrEqual(other Level) bool { return rank[l] >= rank[other] }
 
-// Groups returns the key-exchange groups the level accepts, in the
-// server's preference order: post-quantum hybrids first (SDP §4.2 rule 4).
-// Setting CurvePreferences replaces Go's default list, so every level
-// lists its hybrids explicitly.
+// Groups returns the key-exchange groups the level accepts, hybrids listed
+// first (SDP §4.2 rule 4). Go 1.26 uses CurvePreferences as a filter only:
+// its server picks a hybrid first, then a group the client sent a key share
+// for, then its fixed order (P-384, P-521, X25519, P-256). Every level
+// lists its hybrids explicitly so the filter keeps them.
 func (l Level) Groups() []tls.CurveID {
 	switch l {
 	case Compatible:

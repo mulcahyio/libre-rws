@@ -51,8 +51,9 @@ type Config struct {
 	// TLSPolicy is the node-wide TLS policy level of the DICOM listener:
 	// compatible, pq-preferred (default), pq-required or cnsa (DCM-SRS-104).
 	TLSPolicy string `yaml:"tls_policy" env:"LIBRE_DCM_TLS_POLICY"`
-	// TLSPolicyByAE gives single calling AE titles a stricter level, checked
-	// when the association request arrives (DCM-SRS-106).
+	// TLSPolicyByAE gives single calling AE titles a level of their own,
+	// stricter or looser than TLSPolicy, checked when the association
+	// request arrives (DCM-SRS-106).
 	TLSPolicyByAE map[string]string   `yaml:"tls_policy_by_ae"`
 	RemoteAEs     map[string]RemoteAE `yaml:"remote_aes"`
 	// AllowedAEs restricts which peers may associate: entries are "AE" (any
@@ -126,7 +127,8 @@ type Gateway struct {
 	allowed []allowRule // empty: any calling AE may associate (guarded by mu)
 
 	// DICOM TLS policy (tlspolicy.go); set by Serve before it accepts.
-	tlsLevel tlspolicy.Level
+	tlsLevel tlspolicy.Level // node level
+	hsLevel  tlspolicy.Level // handshake level: least strict of node and per-AE levels
 	aeLevels map[string]tlspolicy.Level
 	tlsRec   *tlspolicy.Recorder
 	tlsConns sync.Map // remote "IP:port" -> tls.ConnectionState
@@ -212,12 +214,12 @@ func (g *Gateway) Serve(ctx context.Context, ln net.Listener) error {
 		if err != nil {
 			return fmt.Errorf("load TLS keypair: %w", err)
 		}
-		level, byAE, err := parseTLSPolicy(g.cfg.TLSPolicy, g.cfg.TLSPolicyByAE)
+		level, handshake, byAE, err := parseTLSPolicy(g.cfg.TLSPolicy, g.cfg.TLSPolicyByAE)
 		if err != nil {
 			return err // fail closed: a typo must not weaken the listener
 		}
-		g.tlsLevel, g.aeLevels = level, byAE
-		sc.TLS = level.ServerConfig(&tls.Config{Certificates: []tls.Certificate{cert}})
+		g.tlsLevel, g.hsLevel, g.aeLevels = level, handshake, byAE
+		sc.TLS = g.handshakeConfig(&tls.Config{Certificates: []tls.Certificate{cert}})
 		ln = tls.NewListener(ln, sc.TLS)
 	} else if len(g.cfg.TLSPolicyByAE) > 0 {
 		// Fail closed: without TLS the per-AE levels could not be enforced.
@@ -225,7 +227,7 @@ func (g *Gateway) Serve(ctx context.Context, ln net.Listener) error {
 	}
 	attrs := []any{"addr", ln.Addr().String(), "ae_title", g.cfg.AETitle, "tls", sc.TLS != nil}
 	if pol, byAE := g.TLSPolicy(); pol != "" {
-		attrs = append(attrs, "tls_policy", pol, "tls_policy_by_ae", byAE)
+		attrs = append(attrs, "tls_policy", pol, "tls_policy_by_ae", byAE, "tls_handshake_policy", string(g.hsLevel))
 	}
 	g.log.Info("DICOM listener started", attrs...)
 	return ae.Serve(ctx, &countingListener{Listener: ln, m: g.m, g: g}, sc)

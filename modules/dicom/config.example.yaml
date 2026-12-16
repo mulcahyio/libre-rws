@@ -27,9 +27,11 @@ dicom:
   # tls_key_file:  /etc/libredcm/tls/dicom.key
   # TLS policy (post-quantum): compatible | pq-preferred (default) | pq-required | cnsa.
   # pq-preferred accepts hybrid groups and classical P-384; a modality that offers
-  # only x25519 or P-256 needs compatible. Each TLS connection is logged with its group.
+  # only x25519 or P-256 needs compatible (best for its AE title only, below).
+  # Each TLS connection is logged with its group.
   # tls_policy: pq-preferred # LIBRE_DCM_TLS_POLICY
-  # tls_policy_by_ae:        # stricter levels for single calling AEs (checked at association time)
+  # tls_policy_by_ae:        # levels for single calling AEs, stricter or looser (checked at association time)
+  #   OLD_CT: compatible
   #   CT_PQ: pq-required
   # Study already stored under another Patient ID, or series under another
   # study (DCM-SRS-070…079). Existing associations never change.

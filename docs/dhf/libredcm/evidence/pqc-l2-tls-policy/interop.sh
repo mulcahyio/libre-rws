@@ -20,7 +20,8 @@ docker network create $NET >/dev/null
 docker run --rm -v "$D":/out "$IMG" -gen-cert /out/pki -gen-cert-hosts libredcm >/dev/null 2>&1
 docker run --rm --user 0 -v "$D":/x --entrypoint chmod "$DCMTK" -R a+rX /x
 openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-384 -nodes -keyout $D/client.key -out $D/client.crt -days 1 -subj /CN=l2-client 2>/dev/null; chmod 644 $D/client.*
-printf 'dicom:\n  tls_policy_by_ae:\n    PQONLY: pq-required\n' > $D/byae.yaml; chmod 644 $D/byae.yaml
+printf 'dicom:\n  tls_policy_by_ae:\n    PQONLY: pq-required\n' > $D/byae.yaml
+printf 'dicom:\n  tls_policy_by_ae:\n    OLDCT: compatible\n' > $D/byae2.yaml; chmod 644 $D/byae*.yaml
 
 start() { # level [extra docker args...]
   docker rm -f l2-dcm >/dev/null 2>&1
@@ -28,7 +29,7 @@ start() { # level [extra docker args...]
   docker run -d --name l2-dcm --network $NET --network-alias libredcm -v "$D":/pki:ro \
     -e LIBRE_DCM_TLS_CERT=/pki/pki/tls.crt -e LIBRE_DCM_TLS_KEY=/pki/pki/tls.key -e LIBRE_DCM_TLS_POLICY="$lvl" -e LIBRE_DCM_LOG_FORMAT=text "$@" "$IMG" >/dev/null
   for _ in $(seq 1 40); do [ "$(docker inspect -f '{{.State.Health.Status}}' l2-dcm 2>/dev/null)" = healthy ] && break; sleep 1; done
-  echo; echo "== LibreDCM tls_policy=${lvl:-<unset>}: health $(docker inspect -f '{{.State.Health.Status}}' l2-dcm); $(docker logs l2-dcm 2>&1 | grep -o 'msg="DICOM listener started".*' | grep -oE 'tls_policy=[^ ]+|tls_policy_by_ae=\[[^]]*\]' | paste -sd' ' -)"
+  echo; echo "== LibreDCM tls_policy=${lvl:-<unset>}: health $(docker inspect -f '{{.State.Health.Status}}' l2-dcm); $(docker logs l2-dcm 2>&1 | grep -o 'msg="DICOM listener started".*' | grep -oE 'tls_policy=[^ ]+|tls_policy_by_ae="?\[[^]]*\]"?|tls_handshake_policy=[^ ]+' | paste -sd' ' -)"
 }
 mark() { MARK=$(docker logs l2-dcm 2>&1 | grep -cE 'DICOM TLS|association-rejected'); }
 lastlog() { sleep 0.5; local new; new=$(docker logs l2-dcm 2>&1 | grep -E 'DICOM TLS|association-rejected' | tail -n +$((MARK+1)))
@@ -63,6 +64,12 @@ start compatible -e LIBRE_DCM_CONFIG=/pki/byae.yaml
 echo "  (tls_policy_by_ae: PQONLY=pq-required via YAML)"
 echoscu_ "classical, aet with a stricter level" PQONLY
 echoscu_ "classical, other aet" ECHOSCU
+
+start "" -e LIBRE_DCM_CONFIG=/pki/byae2.yaml
+echo "  (tls_policy_by_ae: OLDCT=compatible via YAML; node pq-preferred)"
+echoscu_ "aet with a looser level" OLDCT
+echoscu_ "other aet: must still get secp384r1, not DCMTK's secp256r1 key share" ECHOSCU
+sclient "x25519 (handshake for OLDCT's level; no AE yet)" x25519
 
 echo; echo "== fail closed (DCM-SRS-107)"
 for bad in "LIBRE_DCM_TLS_POLICY=quantum-safe" "LIBRE_DCM_ADMIN_TLS_POLICY=pq-prefered"; do

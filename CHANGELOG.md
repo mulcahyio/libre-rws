@@ -18,13 +18,14 @@ LibreDCM's behaviour unless stated.
   listener and the control API apply a TLS policy level: `compatible`,
   `pq-preferred` (default), `pq-required` or `cnsa`. Post-quantum hybrid
   groups (X25519MLKEM768, SecP384r1MLKEM1024) are offered first at every
-  level. `dicom.tls_policy_by_ae` gives single calling AE titles a stricter
-  level, which is checked at association time. Every TLS connection is
+  level. `dicom.tls_policy_by_ae` gives single calling AE titles a level of
+  their own, stricter or looser (for one old modality), checked at
+  association time. Every TLS connection is
   logged with its negotiated group, and audit records carry it.
   `libre_tls_connections_total` counts connections by group and class.
   **Behaviour change:** the default `pq-preferred` no longer accepts
   x25519 or secp256r1 alone. A requestor that offers nothing else needs
-  `tls_policy: compatible`; DCMTK on OpenSSL 3.0 also offers secp384r1, so
+  `compatible` for its AE title in `tls_policy_by_ae` (or node-wide); DCMTK on OpenSSL 3.0 also offers secp384r1, so
   it still connects. A bad TLS policy setting stops LibreDCM from starting.
 - **Cryptographic bill of materials (CBOM) and flagged-algorithm check
   (issue #79, PQC card L1).** `docs/qms/cryptography-inventory.md` lists
