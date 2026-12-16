@@ -120,4 +120,4 @@ and L5).
 | `platform/tlspolicy/tlspolicy.go` | X25519 | A06 | As for P-256: the `compatible` level only, and the name `x25519` for logs |
 | `modules/dvt/worker/libredvt_worker.py` | SECLEVEL=0 | A16 | Only for the `tls_reject` TLS 1.0/1.1 probe, which needs SHA-1 signatures to reach the server's version check; the target must refuse the probe (DVT-SRS-105) |
 | `modules/dvt/worker/libredvt_worker.py` | TLS<1.2 | A16 | The same `tls_reject` probe: TLS 1.0 and 1.1 are offered so that the target's refusal can be checked (DVT-SRS-105) |
-| `third_party/librekey/license/license.go` | Ed25519 | A11 | LibreKey licence v1 format. LS-PQC-PLAN-001 decision LS-Q-05 replaces it with a v2 hybrid, Ed25519 + ML-DSA-65 (cards L6a/L6b). Licensing never affects DICOM services (HAZ-010) |
+| `third_party/librekey/license/license.go` | Ed25519 | A11 | LibreKey licence v1 format. LS-PQC-PLAN-001 decision LS-Q-05 replaces it with a v2 hybrid signature with ML-DSA (as amended 2026-12-16 by LS-PQC-PLAN-001-AMD-01; cards L6a/L6b, issue #84). Licensing never affects DICOM services (HAZ-010) |

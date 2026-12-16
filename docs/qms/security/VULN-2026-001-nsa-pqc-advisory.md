@@ -96,7 +96,7 @@ Work is tracked on Kanban board `libre-pqc`:
 | L3 | P-384 by default for `-gen-cert` and the LibreDVT test PKI | LibreDCM, LibreDVT |
 | L4 | LibreDVT worker on OpenSSL 3.5, negotiated-group and certificate-algorithm checks, classical-fallback finding, PQC readiness audit plan (LibreDVT 0.3) | LibreDVT |
 | L5 | Libre WT ↔ LibreDCM HTTPS by default | Libre WT |
-| L6 | LibreKey licence v2, hybrid Ed25519 + ML-DSA-65 (LS-Q-05) | LibreKey |
+| L6 | LibreKey licence v2, hybrid Ed25519 + ML-DSA-65 (LS-Q-05; classical half amended to ECDSA P-384 on 2026-12-16, LS-PQC-PLAN-001-AMD-01) | LibreKey |
 | L7 | Release signing with a hybrid `ssh-mldsa44-ed25519` key and RSA-3072 in parallel (LS-Q-06) | Release process |
 | L8 | Cybersecurity and risk files, SOUP, DICOM Conformance Statement, FDA cybersecurity narrative | All |
 | L9–L11 | Private PQ CA, customer PQC posture note, server-side dependencies on OpenSSL 3.5+ | All |
