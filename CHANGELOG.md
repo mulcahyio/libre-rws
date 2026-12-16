@@ -14,6 +14,9 @@ QMS and retrospective design-file work for LibreDCM (Kanban board
 LibreDCM's behaviour unless stated.
 
 ### Added
+- **LibreKey licence format v2 (issue #84, PQC card L6a, LS-Q-05).** Design
+  and ML-DSA library evaluation drafted in the private LibreKey repository;
+  the code is card L6b.
 - **LibreDCM TLS policy levels (issue #81, PQC card L2, LS-Q-04).** The DICOM
   listener and the control API apply a TLS policy level: `compatible`,
   `pq-preferred` (default), `pq-required` or `cnsa`. Post-quantum hybrid

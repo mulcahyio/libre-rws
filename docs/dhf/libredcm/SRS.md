@@ -190,9 +190,10 @@ were taken:
   recommended"): fixed levels, not a free-form group list; a calling AE may
   get a looser level as well as a stricter one (DCM-SRS-106); SecP256r1MLKEM768
   and P-521 stay out of `pq-preferred`.
-- per-AE levels need a restart to change (open for confirmation in the PR);
-- the control API has its own level, which defaults to the DICOM level
-  (open for confirmation in the PR).
+- per-AE levels need a restart to change. **Confirmed** by Patrick Mulcahy
+  on 2026-12-16 ("Merge #82. I confirm the 2 settings as presented").
+- the control API has its own level, which defaults to the DICOM level.
+  **Confirmed** the same day, same message.
 
 | ID | Requirement | Status | Risk control for |
 |---|---|---|---|
