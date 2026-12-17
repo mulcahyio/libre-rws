@@ -34,7 +34,8 @@ ARG DICOM_EDITION
 # probe engine of DVT-SRS-165) and the legacy provider are pinned to one exact
 # Debian version, so the tool and the library cannot differ; the build fails
 # if that version is not available. libzstd1 is pinned to its Debian
-# security fix (CVE-2026-124851, not yet in the base digest on 2026-12-12).
+# security fix (CVE-2026-124851, not yet in the base digest on 2026-12-12);
+# login.defs and passwd to the shadow fix (CVE-2026-150246, 2026-12-17).
 # The bookworm package pins of issues #42
 # and #51 are gone with the bookworm base.
 RUN apt-get update \
@@ -42,6 +43,7 @@ RUN apt-get update \
       openssl=3.5.10-1~deb13u1 libssl3t64=3.5.10-1~deb13u1 \
       openssl-provider-legacy=3.5.10-1~deb13u1 \
       libzstd1=1.5.7+dfsg-1+deb13u1 \
+      login.defs=1:4.17.5-0+deb13u1 passwd=1:4.17.5-0+deb13u1 \
  && rm -rf /var/lib/apt/lists/*
 ENV PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 COPY modules/dvt/worker/requirements.txt /opt/libredvt/worker/requirements.txt
