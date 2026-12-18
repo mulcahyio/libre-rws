@@ -18,6 +18,7 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 EVAL_COLS = ["Purpose", "Risk (SOUP failure → hazard)", "Known anomalies reviewed", "Support / EOL"]
 TODO = "TODO"
+DOCKERFILE = {"libredcm": "Dockerfile.dicom", "librewt": "Dockerfile.wt"}
 
 
 def parse_gomod():
@@ -83,7 +84,10 @@ def main():
         "columns are maintained by hand and preserved on regeneration. IEC 62304 §5.3.3, §5.3.4, §7.1.3;",
         "FDA *Off-The-Shelf Software Use in Medical Devices* (2023).",
         "",
-        f"Go language version: `{go_ver}`" + (f", toolchain `{toolchain}`" if toolchain else "") + ". Runtime image: see `deploy/docker/Dockerfile.dicom` (base images pinned by digest).",
+        f"Go language version: `{go_ver}`" + (f", toolchain `{toolchain}`" if toolchain else "") + f". Runtime image: see `deploy/docker/{DOCKERFILE.get(a.module, 'Dockerfile.dicom')}`.",
+        "",
+        "Cryptographic libraries (TLS, OpenSSL) in each runtime image, measured from the images:",
+        "`docs/qms/cryptography-inventory.md`, section \"Cryptographic libraries in the images\".",
         "",
         "## Direct dependencies",
         "",

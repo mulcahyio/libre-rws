@@ -113,3 +113,4 @@ note (L10) explains what LibreDCM negotiates.
 | Date | Entry | By |
 |---|---|---|
 | 2026-12-11 | Intake opened, scoped from the code inventory, assessed as controlled; response = Phase 1 of LS-PQC-PLAN-001 | Hermes (Claude) |
+| 2026-12-18 | Threat model and risk files updated (assessment item 5, card L8, issue #89): LibreDCM TM-36, TM-37 and risk file §2b; Libre WT WT-TM-20, WT-TM-21; LibreDVT v0.3 threat table; OpenSSL per image in the cryptography inventory; cryptographic-agility narrative in LibreDCM `cybersecurity.md` §5e. Done so far: L1, L2, L3, L4a–f, L6 (code), L7. Open: L2b, L4g, L5, L6 key ceremony, L9–L11 | Hermes (Claude) |

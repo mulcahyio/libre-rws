@@ -315,3 +315,20 @@ inside the existing `rws-e2e-dcmtk` image, and Node 26 with no packages.
 gosec v2.30.0: 0 issues. govulncheck v1.9.0: no vulnerability called by the
 code (4 in required modules, not reachable). Logs in the verification
 record.
+
+## Post-quantum threats (issue #89, PQC plan item L8, 2026-12-18, DRAFT for approval)
+
+Intake VULN-2026-001 adds two threats for both of Libre WT's TLS links
+(browser ↔ Libre WT, Libre WT ↔ LibreDCM). Same scales as above; LibreDCM's
+side of the same threats is TM-36 and TM-37 in
+`../libredcm/cybersecurity.md`.
+
+| ID | STRIDE | Threat | Controls today | Verification | Status | Gap that stays |
+|---|---|---|---|---|---|---|
+| WT-TM-20 | I | *Harvest now, decrypt later:* console pages (patient data) or the LibreDCM admin token recorded today and decrypted once a quantum computer can break the classical key exchange | HTTPS on both links with TLS ≥ 1.2 (WT-SRS-001, -006); Go 1.27 `crypto/tls` offers hybrid ML-KEM groups first by default (cryptography inventory A03, A04); LibreDCM's control API applies its TLS policy level to Libre WT's connections (DCM-SRS-105) | LibreDCM `TestAdminTLSPolicyDefault`; inventory checked in CI (`cbom.py --check`) | P | Plain HTTP is still possible (WT-TM-08; warning WT-SRS-036); Libre WT itself uses Go's default list, which keeps x25519 and P-256 for browsers without post-quantum support, and does not log the negotiated group: card L5 |
+| WT-TM-21 | S/I | A classical weakness in 256-bit elliptic curves breaks an x25519 or P-256 key exchange, or a P-256 server certificate is forged | No new P-256 or X25519-only design (SDP §4.2 rule 1); LibreDCM certificates made by `-gen-cert` are P-384 or RSA-3072 (DCM-SRS-103); LibreDCM refuses x25519/P-256 below `compatible`, so Libre WT ↔ LibreDCM uses a hybrid group or P-384 | LibreDCM `TestGenCertKeyTypes`, `TestAdminTLSPolicyDefault` | P | The console's own certificate is the site's choice; Libre WT's listener accepts Go's default groups until card L5. A Go client (Libre WT) cannot meet LibreDCM's `cnsa` level (`../libredcm/cybersecurity.md` §5d) |
+
+Cryptographic libraries in the Libre WT image: none besides Go's
+`crypto/tls`; the distroless `static` base has no OpenSSL
+(`docs/qms/cryptography-inventory.md`, "Cryptographic libraries in the
+images").

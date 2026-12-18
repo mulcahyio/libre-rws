@@ -363,6 +363,7 @@ Details: section 5.7.
 | Version | Date | Product version | Change |
 |---|---|---|---|
 | 0.1 (DRAFT) | 2026-11-18 | LibreDCM 0.2 (development) | First version (issue #32), written after the Libre Systems UID root (issue #30) gave LibreDCM its own Implementation Class UID |
+| 0.2 (DRAFT) | 2026-12-18 | LibreDCM 0.2 (development) | Section 11.2.5: certificate key types of `-gen-cert` (issue #56) and the TLS policy levels with the key-exchange groups offered per level (issue #81), added with those changes; group choice checked against Go 1.27 (issue #89) |
 
 ### 3.2 Audience
 
@@ -1446,7 +1447,8 @@ TLS policy levels (`tls_policy`, default `pq-preferred`; issue #81):
 | `cnsa` | SecP384r1MLKEM1024, with the cipher `TLS_AES_256_GCM_SHA384` | 1.3 | CNSA 2.0 sites; the requestor must offer that cipher |
 
 - **Which group is chosen.** Among the groups a level accepts and the
-  requestor offers, Go 1.26 picks (1) a post-quantum hybrid, even if that
+  requestor offers, Go's TLS library (Go 1.27, unchanged from 1.26) picks
+  (1) a post-quantum hybrid, even if that
   costs a round trip, else (2) a group the requestor already sent a key
   share for, else (3) Go's fixed order P-384, P-521, x25519, P-256. A level
   limits the groups; it does not reorder them. At `compatible`, DCMTK

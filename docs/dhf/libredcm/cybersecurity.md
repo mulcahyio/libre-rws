@@ -70,8 +70,11 @@ compromise can affect many patients at once:
 | Configuration | YAML/env + SIGHUP or restart | Customer admin | — |
 
 Releases are announced in GitHub releases with security notes; there is no
-automatic update channel (by design: hospitals control change). Gap:
-releases and images are not yet signed (TM-10).
+automatic update channel (by design: hospitals control change). Release
+tags and `SHA256SUMS` are signed with two keys, a hybrid ML-DSA-44 +
+Ed25519 key and an RSA-3072 key (issue #71, PQC card L7b,
+`docs/qms/release-signing/README.md`); container images are not signed
+yet (TM-10).
 
 ### 2.4 Security use-case views
 
@@ -81,7 +84,7 @@ releases and images are not yet signed (TM-10).
 | SUC-2 Viewer queries and retrieves | Viewer, LibreDCM, destination | Allow-list → C-FIND (bound SQL parameters) → audit `Query` → C-MOVE only to a configured destination → audit `DICOMInstancesTransferred.exported` with destination and patient IDs |
 | SUC-3 Administrator monitors and reloads | Admin | HTTPS + bearer token for `/metrics`, `/version`; SIGHUP reload with validation; licence acknowledgement audited |
 | SUC-4 Install / upgrade | Admin, registry | Installer asks TLS and patient-ID options, generates the admin token, verifies health, admin port bound to 127.0.0.1; upgrade backs up the index |
-| SUC-5 Licence activation (official builds) | Admin, LibreKey | Ed25519-signed licence verified offline; online activation over HTTPS; licence state never affects DICOM |
+| SUC-5 Licence activation (official builds) | Admin, LibreKey | Licence verified offline: v2 hybrid ML-DSA + ECDSA P-384 signature, both halves checked (DCM-SRS-109); v1 Ed25519 only while a build embeds a v1 key (DCM-SRS-110); Libre Systems signs licence files offline, so online activation may answer "waiting for signature" (DCM-SRS-111); online activation over HTTPS; licence state never affects DICOM |
 
 ## 3. Threat model (STRIDE) with risk and traceability
 
@@ -100,7 +103,7 @@ controlled, **P** partly controlled, **O** open.
 | TM-07 | D | Association floods, slow peers, huge objects | Availability | H | S3 | `max_associations`, handshake and idle timeouts, PDU limit, streaming C-MOVE, `get_max_bytes`; after a rejection LibreDCM waits for the peer's close at most 10 s (ARTIM, issue #62), below the 30 s handshake timeout, so a rejected peer holds a connection no longer than a silent one can; late data capped at 64 KiB; shutdown does not wait | gonetdicom limit tests; `ae/artim_test.go`; `TestGracefulShutdown` | P | Per-peer rate limits; object size limit; free-disk alerting | HAZ-004 |
 | TM-08 | D/T | Malformed DICOM or identifiers crash the parser, exhaust memory or corrupt output | Availability, integrity | H | S3 | Bounds-checked decoders (uint64 length checks); Part 10 guard (-018); fuzzing in CI (seed corpora) and before release | Fuzz targets (§7), `TestPart10RefusesUnencodableMeta` | C | Keep fuzzing; add more targets as code grows | HAZ-004, HAZ-003 |
 | TM-09 | E/T | Known vulnerability in a dependency or the Go runtime exploited | All | M | S4 | govulncheck in CI; Trivy image scan of OS packages (blocking, justified exceptions expire); SBOM; pinned versions; gosec (blocking); quarterly review | CI `verify` and `image-scan` jobs; tool validation (positive controls) | C | Weekly scheduled scans | HAZ-012 |
-| TM-10 | T | Tampered image, installer or release (supply chain) | All | L | S4 | Base images pinned by digest; release checksums (SHA256SUMS) on GitHub releases; protected tags | Release record | P | Signed tags and images (cosign/SSH), provenance (card) | HAZ-012 |
+| TM-10 | T | Tampered image, installer or release (supply chain) | All | L | S4 | Base images pinned by digest; release checksums (SHA256SUMS) on GitHub releases; protected tags; signed tags and SHA256SUMS (hybrid ML-DSA-44 + Ed25519 and RSA-3072, issue #71) | Release record; `scripts/qms/release-verify-signatures.sh` | P | Signed container images, provenance | HAZ-012 |
 | TM-11 | D | Ransomware encrypts the host and archive | Availability | M | S3 | `-backup` (index snapshot while running); S3 option with versioning | `TestBackupWhileWriting` | P | Documented, tested restore; immutable/offline backup guidance | HAZ-001, HAZ-004 |
 | TM-12 | E | Injection through query keys (SQL) | Index integrity, PHI | L | S4 | Column names from a fixed table; values always bound parameters | `TestConformance`, C-FIND fuzzers (no query error for any parsed identifier) | C | — | HAZ-002 |
 | TM-13 | T | Path traversal through storage keys | Host files | L | S3 | Keys built from UIDs; `FS.path` rejects `..` and anchors under the root; S3 key check | `TestStoreContract` | C | — | HAZ-003 |
@@ -109,6 +112,8 @@ controlled, **P** partly controlled, **O** open.
 | TM-16 | I/T | Credentials for S3, PostgreSQL or NATS exposed in config or environment | Data at rest/in transit | M | S4 | Env/file configuration; admin token file option | — | O | Secrets-file support for all credentials; TLS guidance for PostgreSQL/NATS | HAZ-009 |
 | TM-17 | T | Peer sends instances whose Patient ID conflicts with an existing study (deliberate or accidental) | Patient association | M | S4 | Conflict detection in the index transaction; existing associations never change; held under own key, hidden by default; audit + metrics (DCM-SRS-070–076) | `TestUpsertNeverReassignsStudy`, `TestConcurrentFirstRegistration`, `TestConflict*` | C | IHE PIR to reconcile from ADT | HAZ-013 |
 | TM-18 | T/E | Misuse of the control API to rewrite patient identity on stored images (stolen admin token, CSRF through Libre WT, compromised Libre WT) | Patient association, image integrity | M | S4 | Control endpoints refused unless an admin token is configured and presented (stricter than `/metrics`); JSON bodies only, unknown fields refused, 64 KiB limit; resolve needs action + operator + reason + `confirm`; audit with operator; previous values kept in each object (DCM-SRS-077–079); Libre WT: per-user accounts, roles, CSRF tokens (WT-SRS) | `TestControlRequiresToken`, `TestControlAPI`, `TestResolveValidation` | P | Operator identity is asserted by Libre WT (shared token, no per-user auth on LibreDCM); mutual TLS between Libre WT and LibreDCM; token rotation | HAZ-014, HAZ-009 |
+| TM-36 | I | *Harvest now, decrypt later:* TLS traffic carrying patient data is recorded today and decrypted once a quantum computer can break its classical key exchange (intake VULN-2026-001; added 2026-12-18, issue #89) | PHI, which an archive keeps for years | L | S4 | DICOM listener and control API: TLS policy levels offer hybrid ML-KEM groups first; the default `pq-preferred` accepts P-384 as its only classical group; per-calling-AE levels; a bad setting stops start-up; every connection's group logged, audited and counted (DCM-SRS-104–108; §5d) | `TestDICOMTLSPolicyLevels`, `TestDICOMTLSPolicyPerAE`, `TestDICOMTLSPolicyLooserAE`, `TestAdminTLSPolicyDefault`; mutation check and DCMTK/OpenSSL interop (`evidence/pqc-l2-tls-policy/`) | P | Classical connections (P-384, and x25519/P-256 at `compatible`) stay recordable; TLS itself is optional (TM-03); outgoing C-MOVE has no TLS; LibreDCM's own clients use Go's default list (card L2b); Libre WT ↔ LibreDCM (card L5, TM-30); encryption at rest is left to the platform | HAZ-009 |
+| TM-37 | S/T/I | A classical weakness in 256-bit elliptic curves (NSA advisory, intake VULN-2026-001): key exchange on x25519 or P-256 broken, or P-256/Ed25519 signatures forged (certificates, licence files, releases) (added 2026-12-18, issue #89) | PHI; licence enforcement; release integrity | L | S4 | No new P-256, X25519-only or Ed25519 design (SDP §4.2 rule 1), checked in CI by `cbom.py --check` against the cryptography inventory; x25519/P-256 groups accepted only at `compatible` (DCM-SRS-104, -105); `-gen-cert` makes P-384 or RSA-3072 keys only (DCM-SRS-103); licence v2 composite ML-DSA + ECDSA P-384, both halves must verify (DCM-SRS-109); releases signed with a hybrid ML-DSA-44 + Ed25519 key and RSA-3072 (TM-10) | CI `cbom.py --check`; `TestDICOMTLSPolicyLevels`; `TestGenCertKeyTypes`, `TestGenCertRefusesOtherKeyTypes`; LibreKey `TestVerifyRejectsV2`, `TestCompositeKAT` (mutation check 31/31, private LibreKey repository); `release-verify-signatures.sh` | P | Go's default groups in LibreDCM's clients and Libre WT (flagged-accepted assets A06/A07; cards L2b, L5); certificates made before issue #56 stay P-256 until replaced; v1 Ed25519 licence files verify until the v1 cut-off (DCM-SRS-110); official builds embed the v2 licence keys only after the key ceremony | HAZ-009, HAZ-012, HAZ-010 |
 
 All threats with possible patient harm are carried into `risk-management.md`
 (HAZ-003, -004, -007, -008, -009, -012, -013, -014); the security risk is evaluated
@@ -163,12 +168,12 @@ card WT-0.2/4. Same scales as §3.
 |---|---|---|
 | Authentication | Peer: called/calling AE titles and IP/CIDR; admin: bearer token | No cryptographic peer authentication (mTLS); no individual admin accounts |
 | Authorization | Destination table for C-MOVE; allow-list | No per-peer permissions (store vs. query vs. retrieve) |
-| Cryptography | TLS ≥ 1.2 for DICOM and admin (Go crypto/tls); Ed25519 licences; S3 over HTTPS | TLS optional; outbound C-MOVE without TLS; no encryption at rest in LibreDCM |
-| Code, data and execution integrity | Memory-safe language; pinned digests; protected tags; byte-identical storage; Part 10 guard | Unsigned images/tags; no per-object checksum on retrieve |
+| Cryptography | TLS ≥ 1.2 for DICOM and admin (Go crypto/tls) with policy levels, hybrid ML-KEM groups first (§5d); licences signed with composite ML-DSA + ECDSA P-384 (v1 Ed25519 until the cut-off); S3 over HTTPS; cryptography inventory and CBOM checked in CI (§5c); how algorithms are changed: §5e | TLS optional; outbound C-MOVE without TLS; LibreDCM's clients on Go's default groups (card L2b); no encryption at rest in LibreDCM |
+| Code, data and execution integrity | Memory-safe language; pinned digests; protected and signed tags; byte-identical storage; Part 10 guard | Unsigned container images; no per-object checksum on retrieve |
 | Confidentiality | TLS; patient-ID omission in events/audit; admin token; no PHI in the repository | Encryption at rest is delegated to the platform (must be documented for customers) |
 | Event detection and logging | Structured audit records (PS3.15 A.5 names); metrics; rejected associations counted | No ATNA syslog/TLS; no alert rules shipped |
 | Resiliency and recovery | Cluster topology; outbox; graceful shutdown never acknowledges unstored data; backup command | No tested restore procedure; durability gaps ANOM-003/004 |
-| Firmware/software updates | Versioned releases with SBOM and checksums; upgrade command with index backup | No signed releases; no update notification channel beyond GitHub releases |
+| Firmware/software updates | Versioned releases with SBOM, CBOM and checksums; signed tags and `SHA256SUMS` (hybrid ML-DSA-44 + Ed25519 and RSA-3072); upgrade command with index backup | Container images not signed; no update notification channel beyond GitHub releases |
 
 ## 5. Baseline scan results (2026-11-09, branch `qms/foundation`)
 
@@ -248,9 +253,11 @@ flagged uses are:
   control API accept them only at the TLS policy level `compatible` (section
   5d). LibreDCM's clients (NATS, PostgreSQL, S3, the C-ECHO test) keep Go's
   default list until card L2b (assets A06/A07);
-- the LibreKey licence client's Ed25519 verification (A11; LibreKey v2
-  hybrid designed in the private LibreKey repository,
-  issue #84, built in L6b). Licensing never affects DICOM services (HAZ-010).
+- the LibreKey licence client's Ed25519 verification of v1 licence files
+  (A11), kept only while a build embeds a v1 key. New licence files are v2,
+  signed with composite ML-DSA + ECDSA P-384 (A21, A22; issue #84, cards
+  L6a/L6b, DCM-SRS-109, -110). Licensing never affects DICOM services
+  (HAZ-010).
 
 No new flagged use can be merged without a Flagged-uses row and a risk
 assessment in the PR (SDP §4.2 rule 7).
@@ -302,6 +309,42 @@ level (DCM-SRS-104, -105):
 - Go's TLS 1.3 client cannot restrict its cipher suites, so a Go client
   (Libre WT) cannot meet `cnsa`. Keep `admin.tls_policy` at `pq-required`
   on a `cnsa` site.
+
+## 5e. Cryptographic agility (premarket narrative; issue #89, PQC plan item L8, DRAFT for approval)
+
+**Why.** The quantum threat (TM-36) and the advisory on 256-bit curves
+(TM-37) mean LibreDCM must be able to change its algorithms during its
+life without a redesign. The FDA's 2026 premarket cybersecurity guidance
+asks for cryptography controls, updateability, third-party component
+management and an SBOM; it sets no post-quantum deadline and does not
+require a cryptographic bill of materials (research note of 2026-12-03,
+LS-PQC-PLAN-001). This section describes how LibreDCM changes its
+cryptography and what limits that has.
+
+| Step | How LibreDCM does it | Where |
+|---|---|---|
+| Know what is used | Every cryptographic asset and every use of a flagged algorithm is listed; CI fails when the code and the list disagree; one CycloneDX 1.6 CBOM per product is published with the SBOM; the OpenSSL in each image is recorded | `docs/qms/cryptography-inventory.md`, `scripts/qms/cbom.py` (§5c) |
+| Decide in one place | Rules for new designs: hybrid post-quantum first, then P-384 or RSA-3072; no new P-256, X25519-only or Ed25519 | SDP §4.2 |
+| Change TLS without a rebuild | Key-exchange groups and TLS versions come from named policy levels in one package; a site moves a node, or a single calling AE, to another level in its configuration; a bad setting stops start-up | `platform/tlspolicy`, DCM-SRS-104–107 (§5d) |
+| See what is negotiated | The group, version and cipher of every TLS connection are logged, audited and counted, so a site can tell when it is safe to move to a stricter level | DCM-SRS-108; `libre_tls_connections_total` |
+| Add or remove an algorithm | A code change in the policy package or licence verifier, with SRS rows, tests, a mutation check, interoperability evidence and an update of the Conformance Statement (§11.2.5) and the inventory | SDP §4.1–4.2 |
+| Get new algorithms | All of LibreDCM's cryptography comes from the Go standard library (no third-party crypto library is called); a Go upgrade is its own change with re-verification (for example Go 1.27 for ML-DSA, issue #86) | `soup.md`; inventory "Cryptographic libraries in the images" |
+| Licence keys and formats | The licence file names its algorithm; each build accepts a fixed list of algorithms and can embed several public keys (a current and a next one); an old format is retired by builds that stop embedding its key, never by a date in the file | DCM-SRS-109, -110; LibreKey design (private repository) |
+| Release signatures | Two signatures per release (hybrid ML-DSA-44 + Ed25519, and RSA-3072); each key has validity dates in `allowed_signers` (two years), and a lost or retired key is ended by its `valid-before` date | `docs/qms/release-signing/README.md` |
+| Check from outside | LibreDVT (a validated QMS tool, separate code) audits what a node offers and negotiates | LibreDVT plans `pqc-readiness-audit-dimse`, `pqc-readiness-audit-dicomweb` |
+
+**Limits.**
+
+- Algorithms are not plug-ins chosen at run time. A new algorithm needs a
+  new release; this is deliberate, so every algorithm a site can select
+  has been tested.
+- A Go release can change TLS behaviour. Each Go upgrade is checked against
+  the TLS evidence (Go 1.27 kept 1.26's group choice and default order).
+- Post-quantum TLS certificates (ML-DSA) are not used yet: certificates are
+  P-384 or RSA-3072 (DCM-SRS-103); a private post-quantum CA is Phase 2
+  (card L9).
+- The links listed under TM-36 and TM-37 still use Go's default groups
+  until cards L2b and L5.
 
 ## 6. Static analysis (SAST), gosec v2.30.0 (added 2026-11-10)
 
@@ -387,7 +430,7 @@ DCM-SRS-004, -006, -018` in the trace matrix. They support the risk controls for
 ## 8. Still required before a 510(k)
 
 Independent penetration test; mutual TLS and per-peer permissions; ATNA
-audit transport; signed releases and images; customer security documentation and MDS2 form; documented restore
+audit transport; signed container images; customer security documentation and MDS2 form; documented restore
 and immutable-backup guidance; secrets handling for S3/PostgreSQL/NATS
 credentials; patch and end-of-support policy; postmarket metrics (time to
 patch).
