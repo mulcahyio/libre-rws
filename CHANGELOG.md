@@ -14,6 +14,13 @@ QMS and retrospective design-file work for LibreDCM (Kanban board
 LibreDCM's behaviour unless stated.
 
 ### Added
+- **Work instruction QMS-WI-001, how Libre RWS software is developed
+  (issue #92).** `docs/qms/wi-001-development-process.md` explains the whole
+  process for training and replication: the change loop and release flow as
+  charts, which records are produced, which get a wet signature, where each
+  is stored, and how each standard is followed. Listed in the quality manual
+  §7.1; SOP-001 §5.1 gains the `QMS-WI-###` identifier. The quality manual's
+  file name for QMS-SOP-010 is corrected (`sop-010-vulnerability-management.md`).
 - **Post-quantum documentation (issue #89, PQC card L8).** Threat models of
   LibreDCM (TM-36 harvest-now-decrypt-later, TM-37 classical weakness in
   256-bit elliptic curves), Libre WT (WT-TM-20, -21) and LibreDVT; LibreDCM
