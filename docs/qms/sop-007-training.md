@@ -28,9 +28,9 @@ consultants.
 
 | Role | Required competence | Required QMS training (read and understood, with quiz or discussion) |
 |---|---|---|
-| Developer | Go, DICOM networking basics, secure coding (CWE Top 25), Git/GitHub workflow | SDP (incl. §4.1 AI rules), SOP-001, SOP-002, SOP-003 (overview), SOP-010 |
-| QA approver | Design control, ISO 13485, IEC 62304, ISO 14971 at working level | Quality manual, all SOPs |
-| Management representative | QMS management, regulatory requirements (QMSR, 803, 806, 807) | Quality manual, all SOPs |
+| Developer | Go, DICOM networking basics, secure coding (CWE Top 25), Git/GitHub workflow | SDP (incl. §4.1 AI rules), QMS-WI-001 (development process), SOP-001, SOP-002, SOP-003 (overview), SOP-010 |
+| QA approver | Design control, ISO 13485, IEC 62304, ISO 14971 at working level | Quality manual, all SOPs, QMS-WI-001 |
+| Management representative | QMS management, regulatory requirements (QMSR, 803, 806, 807) | Quality manual, all SOPs, QMS-WI-001 |
 | Complaint handler | Complaint handling, MDR criteria | SOP-005, SOP-004, SOP-003 (overview) |
 | Security officer | Vulnerability management, CVD, SBOM | SOP-010, SOP-005 §7 |
 | Internal auditor | Audit techniques (ISO 19011), ISO 13485 | SOP-008, quality manual |

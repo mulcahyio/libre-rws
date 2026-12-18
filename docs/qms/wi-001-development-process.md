@@ -7,7 +7,7 @@
 | Level | 3 (work instruction, quality manual §7). It explains how the level-2 documents are carried out; it adds no new requirements |
 | Implements | [QMS-SDP-001](SDP.md), [QMS-SOP-001](sop-001-document-record-control.md), [QMS-SOP-002](sop-002-design-control.md), [QMS-SOP-003](sop-003-risk-management.md), [QMS-SOP-010](sop-010-vulnerability-management.md), [QMS-SOP-011](sop-011-tool-validation.md), [release checklist](release-checklist.md) |
 | Precedence | Where this instruction and the SDP or an SOP disagree, the SDP or SOP wins; the disagreement is a defect in this instruction (open an issue) |
-| Used for | Training (QMS-SOP-007) of anyone, person or AI tool, who develops, reviews, releases or signs Libre RWS records |
+| Used for | Training (QMS-SOP-007 §3: required for developers, the QA approver and the management representative) of anyone who develops, reviews, releases or signs Libre RWS records; AI tools get its rules through SDP §4.1 |
 
 ## 1. What this work instruction is for
 
@@ -408,7 +408,6 @@ The process is running, but the quality system is not yet formally in force. A r
 - Usability engineering (IEC 62366-1) and clinical validation are planned for the system level, when the viewer exists.
 - Some signed records are still in the vault or another Drive account and need copying into `LibreRWS/QMS` (for example REC-0002).
 - The scripts that render records for wet signature and build the monthly status reports run on the developer workstation, outside this repository, and have no validation note under QMS-SOP-011 yet. Their output is checked by eye before signing (page count, "Page X of Y", sign-off rows), which is the interim control.
-- This instruction is not yet in the training matrix of QMS-SOP-007.
 
 ## 16. References
 
