@@ -20,6 +20,7 @@
 | 1.5 | 2026-12-14 | Entries 39–41 added: release-signing keys stay outside LibreDVT; certificate management and a lab-only test-PKI generator in 0.4 (issue #69) | Hermes (Claude), on Patrick Mulcahy's decision of 2026-12-14 |
 | 1.6 | 2026-12-14 | Entries 42–44 added: post-quantum gap analysis LS-DVT-PQC-GAP-001 decisions LS-DVT-Q-01…03 (issue #73) | Hermes (Claude), on Patrick Mulcahy's wet-signed approval of 2026-12-14 |
 | 1.7 | 2026-12-18 | Entry 45 added: the four proposed defaults of the v0.3 plan, confirmed on 2026-12-11 and to be recorded "when the 0.3 release is prepared" (`v0.3-plan.md`); recorded with the 0.3.0-rc.1 tool validation (issue #91) | Hermes (Claude) |
+| 1.8 | 2026-12-18 | Entries 46–48 added: Patrick Mulcahy's approval in chat of the 0.3.0-rc.1 push and pull request, the v0.3 tool validation and residual-risk statement, and the tag `libredvt-v0.3.0` (issue #91); wet-signed record `DVT-REC-0.3.0-rc.1` pending | Hermes (Claude) |
 
 ## Rules
 
@@ -249,4 +250,23 @@ applied is in the last column.
 | # | Decision | Status | Where applied |
 |---|---|---|---|
 | 45 | The v0.3 plan's proposed defaults 1–4: (1) "per allowed connection" in LibreDVT means per target; (2) the 0.2 plans keep their verdicts, and only the PQC readiness audit plans (and user plans that ask for it) turn a classical fallback into a failure; (3) if OpenSSL 3.5 could not offer TLS 1.0/1.1 even at security level 0, the probe would be an engine error (decision 8 stays); (4) LibreDVT 0.3.0 is the first signed release (hybrid `ssh-mldsa44-ed25519` key plus RSA-3072, LS-Q-06), and the tag waits for the keys | Final | (1) entry 32, SRS §15; (2) DVT-SRS-161, -170, comparison runs of every v0.3 card and of 0.3.0-rc.1 (0 differences); (3) not triggered: TLS 1.0/1.1 probes still work on OpenSSL 3.5 (design spike, `evidence/v0.3-design/`); (4) release-signing keys made 2026-12-14 (entry 39, `docs/qms/release-signing/`); tag `libredvt-v0.3.0` not made yet |
+
+## LibreDVT 0.3.0-rc.1 approvals (2026-12-18, issue #91)
+
+Source: Patrick Mulcahy in the Hermes desktop chat, 2026-12-18 about 18:10
+EST, verbatim: "Approve 1,2,and 3." It answered three items Hermes listed
+after committing the release-candidate documents (`e595bdf`): (1) push
+`feat/libredvt-0.3-rc` and open the pull request, (2) approval of the tool
+validation and the residual-risk statement, (3) the tag `libredvt-v0.3.0`
+after the merge. As for 0.2 (entry 24), the controlling record is his wet
+signature on the approval record `DVT-REC-0.3.0-rc.1` (vault
+`Projects/Libre RWS/Release Records/`), which he asked to receive for
+signature; until the scan is recorded these entries rest on the chat
+approval.
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 46 | Push `feat/libredvt-0.3-rc` and open the pull request for issue #91 | Final | pull request for #91 |
+| 47 | Approve the tool-validation record *LibreDVT 0.3 release candidate* and the v0.3 residual-risk statement (risk analysis §6) | Final (chat); wet signature pending | `docs/qms/tool-validation/README.md`, `risk-management.md` §6, release notes |
+| 48 | Tag name `libredvt-v0.3.0`, made after the merge from the merge commit on `master`, signed by Patrick Mulcahy with the release-signing keys (proposed default 4, entry 45); image built from the tag with `VERSION=0.3.0` | Final (chat) | release notes; tag not made yet |
 

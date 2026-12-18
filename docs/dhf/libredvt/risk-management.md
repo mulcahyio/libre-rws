@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | DHF-DVT-RISK |
-| Status | **DRAFT for approval** (written 2026-11-10 by Hermes/Claude). The v0.2 residual-risk statement (§5) was **approved by Patrick Mulcahy on 2026-12-01** (decision 24, [decision log](decision-log.md)). The v0.3 residual-risk statement (§6, 2026-12-18) is a DRAFT awaiting his approval |
+| Status | **DRAFT for approval** (written 2026-11-10 by Hermes/Claude). The v0.2 residual-risk statement (§5) was **approved by Patrick Mulcahy on 2026-12-01** (decision 24, [decision log](decision-log.md)). The v0.3 residual-risk statement (§6) was **approved by him in chat on 2026-12-18** (decision 47; wet-signed record pending) |
 | Procedure | QMS-SOP-011 (risk-based tool validation); QMS-SOP-003 used for the structure only |
 | Related | `SRS.md`, `architecture.md`, `docs/qms/tool-validation/README.md` (LibreDVT section), [`decision-log.md`](decision-log.md) (DHF-DVT-DECLOG, Patrick Mulcahy's decisions of 2026-12-01; source Google Doc `105SeQ3hOAHBQeHPIZ_1NC2hrXDQPKRECYsxDBy0_gpo`, last edited 2026-12-01 09:55 EST) |
 
@@ -223,13 +223,14 @@ save (22) and the TLS form behaviour (23), as well as the TLS items 13–15
 and 17, stay on their current, safer defaults until each evaluation card is
 decided. None of them changes this conclusion.
 
-## 6. v0.3 residual risk (DRAFT for approval)
+## 6. v0.3 residual risk (approved 2026-12-18, wet signature pending)
 
 Statement for LibreDVT 0.3.0-rc.1, written 2026-12-18 by Hermes/Claude
 after card L4g (issue #91). Evidence: `evidence/v0.3-rc/README.md`; tool
 validation: `docs/qms/tool-validation/README.md` (section *LibreDVT 0.3
-release candidate*). **Not yet approved**; needs Patrick Mulcahy's
-approval, as §5 did.
+release candidate*). **Approved by Patrick Mulcahy in chat on 2026-12-18**
+(decision 47, [`decision-log.md`](decision-log.md)); the controlling record
+is his wet signature on `DVT-REC-0.3.0-rc.1`, pending.
 
 | Hazard | Controls verified | What remains | Residual risk |
 |---|---|---|---|
@@ -240,7 +241,7 @@ approval, as §5 did.
 | DVT-HAZ-007 secret leakage | As in §5; probe output with session secrets refused (`TestPQProbeWorkerContract`); secret check of the release-candidate artefacts with token forms, private-bearing key lines and EC scalars: 0 hits, planted private material caught | As in §5. The secret check inherited from card L4f gave false positives on public-key-only lines; corrected in the RC copy | Acceptable |
 | DVT-HAZ-001…005, -008…-010 | Unchanged controls; their tests and mutants pass on the release candidate | As in §3 and §5 | Acceptable |
 
-**Overall (proposed):** with the controls verified as recorded, the residual
+**Overall:** with the controls verified as recorded, the residual
 risk of using LibreDVT 0.3 for its intended use (verification records for
 LibreDCM, including its TLS policy levels, and client interoperability, TLS
 and post-quantum readiness audits of lab systems) is acceptable. The

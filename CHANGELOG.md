@@ -27,7 +27,9 @@ LibreDCM's behaviour unless stated.
   validation *LibreDVT 0.3 release candidate*, v0.3 residual-risk statement
   (risk analysis §6), release notes `docs/releases/libredvt-v0.3.0-rc.1.md`,
   decision-log entry 45 (the v0.3 plan's proposed defaults) and the
-  decision-44 watch-item review. DRAFT for Patrick Mulcahy's approval; no
+  decision-44 watch-item review. Approved by Patrick Mulcahy in chat on
+  2026-12-18 (decision-log entries 46–48: pull request, tool validation and
+  residual risk, tag `libredvt-v0.3.0`; wet-signed record pending); no
   tag yet. The secret check copied from card L4f now ignores key lines that
   hold only public-key bytes and checks EC private scalars instead (it gave
   false positives on reports that print certificates). Documents, evidence

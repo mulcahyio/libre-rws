@@ -36,7 +36,7 @@ DRAFT for approval.
 Runs below were done on 2026-12-18 by Hermes/Claude for issue #91 (card
 L4g; image `libre/dvt:0.3.0-rc.1` `sha256:42900ff9…`, built from a snapshot
 of `09dd808`; LibreDCM `libre/dcm:dvt-0.3-rc` from the same snapshot). Logs
-and reports: `docs/dhf/libredvt/evidence/v0.3-rc/`. DRAFT for approval.
+and reports: `docs/dhf/libredvt/evidence/v0.3-rc/`. Approved by Patrick Mulcahy in chat on 2026-12-18 (decision 47; wet signature pending).
 
 - DVT-SRS-161: comparison run (`04-system-compare.log`): the released `libre/dvt:0.2.0` and the release candidate ran the same 9 plan runs in one invocation against the same peers and the same synthetic PKI (LibreDCM TLS and plain, Orthanc + DICOMweb over HTTPS with a bearer token, DCMTK 3.6.7 `storescp` with TLS, without TLS, with the retired AES profile and with a wrong-host certificate, the sample audit target): 9 of 9 runs with the same verdict, step status and assertion outcomes (156 assertions), 0 differences and no changed evidence flagged for review; 0 secret leaks in 101 artefacts (2026-12-18)
 - DVT-SRS-185: the bundled PQC readiness audit plans, unchanged, against third-party TLS stacks (`03-crosscheck.log`): DCMTK 3.6.9 on Debian trixie / OpenSSL 3.5.9 with a P-384 certificate: fail (the server picks secp256r1 even from the default offer); DCMTK 3.6.7 on OpenSSL 3.0.22 with RSA-2048: fail; Orthanc 26.11.1 (OpenSSL 3.5.9) over HTTPS: pass with warnings (X25519MLKEM768 by default; classical accepted on TLS 1.3 and TLS 1.2). Each verdict agrees with the wire facts below under DVT-SRS-168 (2026-12-18)
