@@ -174,7 +174,7 @@ requirements on to tests.
 | UN-11 | I can install, upgrade, back up and check the system (including a DICOM connectivity check) without specialist tools | U1, U2 | DCM-SRS-001, -022, -056, -057 |
 | UN-12 | The service keeps running through node failures, maintenance and restarts | U1 | DCM-SRS-053, -055 |
 | UN-13 | I can monitor the health and load of the service | U1 | DCM-SRS-041, -054 |
-| UN-14 | A licence problem never stops patient care; it is my problem as administrator, not the technologist's | U1, U3 | DCM-SRS-058, -059, -060, -061 |
+| UN-14 | A licence problem never stops patient care; it is my problem as administrator, not the technologist's | U1, U3 | DCM-SRS-058, -059, -060, -061, -109, -110, -111 |
 | UN-15 | I know exactly which version (and later, which UDI) is running | U1, U5 | DCM-SRS-057, -102 |
 | UN-16 | Modality and viewer engineers can tell what LibreDCM supports before connecting, and which implementation they are talking to | U2 | DCM-SRS-102, -101 (DICOM Conformance Statement, `dicom-conformance-statement.md`, draft) |
 | UN-17 | A study never silently changes patient; images that contradict the stored patient are held for me to review and correct deliberately, with a record of what was changed (added 2026-11-10, issue #14) | U1, U4, U5 | DCM-SRS-070, -071, -072, -073, -074, -075, -076, -077, -078, -079 |

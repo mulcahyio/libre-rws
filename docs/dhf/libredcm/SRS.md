@@ -202,3 +202,21 @@ were taken:
 | DCM-SRS-106 | `dicom.tls_policy_by_ae` may give a calling AE title a level stricter or looser than `dicom.tls_policy`. The TLS handshake shall use the strictest level, from `dicom.tls_policy` down to the least strict per-AE level, that the requestor's ClientHello can meet. A calling AE shall be refused an association (A-ASSOCIATE-RJ) when its connection's negotiated group, version or cipher is below its own level, or below `dicom.tls_policy` when it has none. The refusal shall be written as a `SecurityAlert.association-rejected` audit record naming the reason, the group, the version and the cipher, and counted in `libre_dcm_associations_tls_policy_rejected_total`. | Active | HAZ-007, HAZ-009 |
 | DCM-SRS-107 | LibreDCM shall refuse to start in any of these cases: an unknown level in `dicom.tls_policy`, `admin.tls_policy` or `dicom.tls_policy_by_ae`; an empty per-AE level; an invalid AE title; per-AE levels without DICOM TLS. | Active | HAZ-009 |
 | DCM-SRS-108 | Every DICOM and admin TLS connection shall be logged with its negotiated group, class (hybrid or classical), TLS version and cipher, and counted in `libre_tls_connections_total{endpoint,group,class}`. A refused or failed handshake shall be logged and counted as `group="none", class="refused"`. Audit records of a TLS association shall carry `tls_group`, `tls_class`, `tls_version` and `tls_cipher`. | Active | HAZ-008, HAZ-009 |
+
+## 11. Licence file format v2 (post-quantum)
+
+Added 2026-12-16 (issue #84, Kanban card L6b on board `libre-pqc`). Source:
+LS-PQC-PLAN-001 L6 and decision LS-Q-05 as amended by
+LS-PQC-PLAN-001-AMD-01 (approved and wet-signed 2026-12-16). Decisions by
+Patrick Mulcahy on 2026-12-16: classical half ECDSA P-384, ML-DSA from the
+Go 1.27 standard library, signing keys kept offline by Libre Systems, a
+signing turnaround of 2 business days, and new licence files in v2 only.
+The format design is a LibreKey record; this section states only what
+LibreDCM must do. Licensing never affects DICOM services (DCM-SRS-058,
+HAZ-010).
+
+| ID | Requirement | Status | Risk control for |
+|---|---|---|---|
+| DCM-SRS-109 | An official build shall accept a v2 licence file only when its algorithm is one the build accepts, its key ID names an embedded public key of that same algorithm, both the ML-DSA and the ECDSA P-384 signature verify (composite ML-DSA, `id-MLDSA65-ECDSA-P384-SHA512` or `id-MLDSA87-ECDSA-P384-SHA512`, draft-ietf-lamps-pq-composite-sigs-19), and the payload's format version equals the file's. Any other file shall be refused with a defined error and the installed licence kept. | Draft | HAZ-010 |
+| DCM-SRS-110 | A v1 (Ed25519) licence file shall keep working only while the build embeds a v1 public key; while it does, LibreDCM shall show administrators a notice that the file must be replaced (a log warning when the state is first seen, `license_notice` in the admin `/version` response and `notice` in the control API licence status). The notice shall not change the licence state or reach DICOM services. | Draft | HAZ-010 |
+| DCM-SRS-111 | When the LibreKey server answers that a licence file is waiting for signature, online activation and renewal shall report "waiting for signature", and keep the installed licence (if any) unchanged. | Draft | |

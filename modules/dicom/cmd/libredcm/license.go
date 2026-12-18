@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"io"
 	"log/slog"
@@ -10,6 +11,7 @@ import (
 
 	"github.com/mulcahyio/libre-rws/modules/dicom/internal/buildinfo"
 	"github.com/mulcahyio/libre-rws/modules/dicom/internal/licensing"
+	"github.com/mulcahyio/librekey/client"
 )
 
 func parseBuildDate() time.Time {
@@ -52,6 +54,12 @@ func licenseCommand(cfgPath string, status, request bool, activateKey, installFi
 		ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
 		defer cancel()
 		st, err := m.Activate(ctx, activateKey, site)
+		if errors.Is(err, client.ErrPending) {
+			// Libre Systems signs licence files offline; not a failure.
+			fmt.Println("activation requested:", err)
+			fmt.Println("run the same command again after the email that the licence file is ready")
+			return 0
+		}
 		if err != nil {
 			fmt.Fprintln(os.Stderr, "activation failed:", err)
 			return 1
@@ -74,6 +82,9 @@ func licenseCommand(cfgPath string, status, request bool, activateKey, installFi
 	}
 	st := m.Status()
 	fmt.Printf("state: %s\n%s\nmachine: %s\n", st.State, st.Message, m.Fingerprint())
+	if st.Notice != "" {
+		fmt.Println("notice:", st.Notice)
+	}
 	if st.License != nil {
 		fmt.Printf("customer: %s\nlicense key: %s\nterm: %s\n", st.License.Customer, st.License.Key, st.License.Term)
 	}

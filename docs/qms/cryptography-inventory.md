@@ -28,8 +28,8 @@ set their groups from the TLS policy level (`platform/tlspolicy`, issue
 #81). X25519 and P-256 are accepted only at the `compatible` level; the
 default `pq-preferred` accepts hybrids and P-384.
 
-The other TLS endpoints leave Go's `CurvePreferences` unset, so Go 1.26
-`crypto/tls` offers its default groups:
+The other TLS endpoints leave Go's `CurvePreferences` unset, so Go 1.27
+`crypto/tls` (same as 1.26) offers its default groups:
 
 - first X25519MLKEM768, SecP256r1MLKEM768 and SecP384r1MLKEM1024;
 - then X25519, P-256, P-384 and P-521, for peers without post-quantum
@@ -52,7 +52,7 @@ and L5).
 | A05 | libredcm, librewt, libredvt | ECDH P-384 | algorithm | key-agree | keygen, keyderive | 0 | approved | Interim classical TLS key exchange (SDP §4.2 rule 3) |
 | A06 | libredcm, librewt, libredvt | ECDH X25519 | algorithm | key-agree | keygen, keyderive | 0 | flagged-accepted | Fallback for peers without post-quantum support (Go TLS default list, SDP §4.2 rule 1 "logged fallback"); LibreDVT `classical`/`tls12` probe offers and group tables |
 | A07 | libredcm, librewt, libredvt | ECDH P-256 | algorithm | key-agree | keygen, keyderive | 0 | flagged-accepted | Same fallback as A06; LibreDVT probe offers, and the tables that recognise P-256 groups and signature schemes in order to flag them |
-| A08 | libredcm | ECDSA P-384 with SHA-384 | algorithm | signature | keygen, sign, verify | 0 | approved | `libredcm -gen-cert` default key and self-signature (SDP §4.2 rule 3) |
+| A08 | libredcm, librekey | ECDSA P-384 with SHA-384 | algorithm | signature | keygen, sign, verify | 0 | approved | `libredcm -gen-cert` default key and self-signature (SDP §4.2 rule 3); the classical half of LibreKey licence v2 signatures (A21, A22) |
 | A09 | libredcm | RSA-3072 with SHA-384 | algorithm | signature | keygen, sign, verify | 0 | approved | `libredcm -gen-cert -gen-cert-key rsa3072` |
 | A10 | libredcm, librewt, libredvt | X.509 certificate and OCSP signature verification | algorithm | signature | verify | 0 | approved | Verifying peer certificate chains and OCSP responses; the algorithms are the peer's (LibreDVT reports and flags them) |
 | A11 | libredcm, librekey, libredvt | Ed25519 | algorithm | signature | keygen, sign, verify | 0 | flagged-accepted | LibreKey licence v1 signatures, verified by LibreDCM's licence client (replaced by the v2 hybrid, cards L6a/L6b); LibreDVT recognises Ed25519 certificates to flag them and uses one as a test-peer positive control |
@@ -65,6 +65,9 @@ and L5).
 | A18 | librewt | Argon2id | algorithm | kdf | keyderive | 0 | approved | Libre WT password hashing |
 | A19 | libredcm, librewt, libredvt, librekey | Operating-system CSPRNG | algorithm | drbg | generate | 0 | approved | Keys, salts, tokens, session IDs, UIDs (`crypto/rand`) |
 | A20 | libredcm, librewt, libredvt | Constant-time comparison | algorithm | other | other | 0 | approved | Token, password-hash and CSRF comparisons (`crypto/subtle`) |
+| A21 | libredcm, librekey | Composite ML-DSA-65 + ECDSA P-384 (SHA-512) | algorithm | signature | keygen, sign, verify | 3 | approved | LibreKey licence v2 signatures, standard build: both halves must verify (`id-MLDSA65-ECDSA-P384-SHA512`, draft-ietf-lamps-pq-composite-sigs-19; Go 1.27 `crypto/mldsa`; issue #84, DCM-SRS-109) |
+| A22 | libredcm, librekey | Composite ML-DSA-87 + ECDSA P-384 (SHA-512) | algorithm | signature | keygen, sign, verify | 5 | approved | LibreKey licence v2 signatures, CNSA build (`id-MLDSA87-ECDSA-P384-SHA512`) |
+| A23 | libredcm, librekey | SHA-512 | algorithm | hash | digest | 0 | approved | Pre-hash of LibreKey licence v2 composite signatures (A21, A22) |
 
 **NIST QL** is the NIST post-quantum security category (FIPS 203/204/205):
 
@@ -101,7 +104,7 @@ and L5).
 | `third_party/gonetdicom/ae` | crypto/tls | A01, A02, A03 |
 | `third_party/gonetdicom/dicomweb` | crypto/tls | A01, A02, A03 |
 | `third_party/librekey/fingerprint` | crypto/rand, crypto/sha256 | A17, A19 |
-| `third_party/librekey/license` | crypto/ed25519, crypto/rand, crypto/sha256, crypto/x509 | A11, A17, A19 |
+| `third_party/librekey/license` | crypto/ecdsa, crypto/ed25519, crypto/elliptic, crypto/mldsa, crypto/rand, crypto/sha256, crypto/sha512, crypto/x509 | A08, A11, A17, A19, A21, A22, A23 |
 | `third_party/librekey/request` | crypto/rand | A19 |
 
 ## Flagged uses
@@ -120,4 +123,5 @@ and L5).
 | `platform/tlspolicy/tlspolicy.go` | X25519 | A06 | As for P-256: the `compatible` level only, and the name `x25519` for logs |
 | `modules/dvt/worker/libredvt_worker.py` | SECLEVEL=0 | A16 | Only for the `tls_reject` TLS 1.0/1.1 probe, which needs SHA-1 signatures to reach the server's version check; the target must refuse the probe (DVT-SRS-105) |
 | `modules/dvt/worker/libredvt_worker.py` | TLS<1.2 | A16 | The same `tls_reject` probe: TLS 1.0 and 1.1 are offered so that the target's refusal can be checked (DVT-SRS-105) |
-| `third_party/librekey/license/license.go` | Ed25519 | A11 | LibreKey licence v1 format. LS-PQC-PLAN-001 decision LS-Q-05 replaces it with a v2 hybrid signature with ML-DSA (as amended 2026-12-16 by LS-PQC-PLAN-001-AMD-01; cards L6a/L6b, issue #84). Licensing never affects DICOM services (HAZ-010) |
+| `third_party/librekey/license/composite.go` | Ed25519 | A11 | Names and parses v1 (Ed25519) public keys so that v1 licence files still verify until the v1 cut-off (licence design D6); never signs. New licence files are v2 only (A21/A22, decision of 2026-12-16) |
+| `third_party/librekey/license/license.go` | Ed25519 | A11 | LibreKey licence v1 format: verification only, while a build embeds a v1 key; v1 files show admins a notice to replace them (DCM-SRS-110). Signing v1 was removed in L6b (issue #84); new files are v2 hybrid (A21, A22). Removed at the v1 cut-off. Licensing never affects DICOM services (HAZ-010) |

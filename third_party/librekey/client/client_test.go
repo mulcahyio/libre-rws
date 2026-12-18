@@ -6,10 +6,12 @@ package client
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"strings"
 	"testing"
 	"time"
 
@@ -88,6 +90,11 @@ func fakeServer(t *testing.T, s *license.Signer, expiry *time.Time) *httptest.Se
 			fp, key = body.Fingerprint, body.Key
 			issued = issued.Add(time.Second)
 		}
+		if key == "LK-WAVE" {
+			w.WriteHeader(http.StatusAccepted)
+			_ = json.NewEncoder(w).Encode(map[string]any{"pending": true, "message": "queued 2026-12-16"})
+			return
+		}
 		if key == "LK-BAD" {
 			w.WriteHeader(http.StatusForbidden)
 			_ = json.NewEncoder(w).Encode(map[string]string{"error": "license key not found"})
@@ -103,8 +110,10 @@ func fakeServer(t *testing.T, s *license.Signer, expiry *time.Time) *httptest.Se
 	}))
 }
 
+// Verifies: DCM-SRS-111
 func TestManagerActivateRenew(t *testing.T) {
-	pub, priv, _ := license.GenerateKey()
+	priv, _ := license.GenerateKey(license.AlgMLDSA65P384)
+	pub := priv.Public()
 	signer := license.NewSigner(priv)
 	exp := time.Now().Add(365 * day)
 	srv := fakeServer(t, signer, &exp)
@@ -120,6 +129,13 @@ func TestManagerActivateRenew(t *testing.T) {
 	}
 	if _, err := m.Activate(context.Background(), "LK-BAD", ""); err == nil || err.Error() != "license key not found" {
 		t.Fatalf("bad key: %v", err)
+	}
+	// Queued for offline signature: a distinct, recognisable error; nothing installed.
+	if _, err := m.Activate(context.Background(), "LK-WAVE", ""); !errors.Is(err, ErrPending) || !strings.Contains(err.Error(), "queued 2026-12-16") {
+		t.Fatalf("pending: want ErrPending with the server message, got %v", err)
+	}
+	if st := m.Status(); st.State != StateMissing {
+		t.Fatalf("after pending: %s", st.State)
 	}
 	st, err := m.Activate(context.Background(), "lk-abcde-fghjk-mnpqr-stvwx", "Room 1")
 	if err != nil || st.State != StateValid {
@@ -155,8 +171,25 @@ func TestManagerActivateRenew(t *testing.T) {
 	}
 }
 
+// A v1 licence keeps its state but carries an admin notice; v2 has none.
+//
+// Verifies: DCM-SRS-110
+func TestEvaluateV1Notice(t *testing.T) {
+	fp := "fp1-aaaaaaaaaaaa-bbbbbbbbbbbb-cccccccccccc"
+	l := lic(fp, nil)
+	l.Version = 1
+	if st := Evaluate(l, "libredcm", fp, time.Now(), time.Time{}); st.State != StateValid || !strings.Contains(st.Notice, "v1") {
+		t.Fatalf("v1: %s %q", st.State, st.Notice)
+	}
+	l.Version = license.Version
+	if st := Evaluate(l, "libredcm", fp, time.Now(), time.Time{}); st.Notice != "" {
+		t.Fatalf("v2 notice: %q", st.Notice)
+	}
+}
+
 func TestManagerClockExpiry(t *testing.T) {
-	pub, priv, _ := license.GenerateKey()
+	priv, _ := license.GenerateKey(license.AlgMLDSA65P384)
+	pub := priv.Public()
 	dir := t.TempDir()
 	now := time.Date(2027, 1, 1, 0, 0, 0, 0, time.UTC)
 	clock := now
