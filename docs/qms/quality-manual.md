@@ -134,7 +134,7 @@ flowchart LR
 |---|---|---|
 | 1 | Quality manual (this document) | `docs/qms/quality-manual.md` |
 | 2 | Procedures (SOPs) and the Software Development Plan | `docs/qms/` |
-| 3 | Work instructions, templates, checklists (PR and issue templates, release checklist, record templates) | `.github/`, `docs/qms/templates/`, `docs/qms/release-checklist.md` |
+| 3 | Work instructions (`wi-###`), templates, checklists (PR and issue templates, release checklist, record templates) | `docs/qms/wi-*.md`, `.github/`, `docs/qms/templates/`, `docs/qms/release-checklist.md` |
 | 4 | Records: design history file per module (`docs/dhf/<module>/`), release records (`docs/releases/`), CI logs, GitHub issues and PRs; non-code and signed records in Drive `LibreRWS/QMS`, indexed in `docs/qms/records-index.md` | GitHub, Drive |
 
 ### 7.1 Procedures
@@ -151,8 +151,9 @@ flowchart LR
 | QMS-SOP-007 | Training | `sop-007-training.md` |
 | QMS-SOP-008 | Internal audit and management review | `sop-008-audit-management-review.md` |
 | QMS-SOP-009 | Labeling and UDI | `sop-009-labeling-udi.md` |
-| QMS-SOP-010 | Cybersecurity, vulnerability management and coordinated disclosure | `sop-010-cybersecurity.md` |
+| QMS-SOP-010 | Cybersecurity, vulnerability management and coordinated disclosure | `sop-010-vulnerability-management.md` |
 | QMS-SOP-011 | Validation of software tools used in the QMS | `sop-011-tool-validation.md` |
+| QMS-WI-001 | Work instruction: how Libre RWS software is developed (end-to-end process, records, signatures, standards; training material) | `wi-001-development-process.md` |
 | QMS-REG-001 | DICOM UID registry: Libre Systems UID root, layout and allocation log (controlled register, owner Patrick Mulcahy) | `uid-registry.md` |
 
 Procedures not yet written are listed in `README.md` with their status.

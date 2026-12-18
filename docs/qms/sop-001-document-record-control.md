@@ -58,7 +58,8 @@ when it is written into the repository or Drive (SDP §4, compliance plan §3.6)
 
 - Each controlled document carries a header table with **Document ID**,
   **Status** and the standards it implements. IDs: `QMS-QM-###` (manual),
-  `QMS-SOP-###` (procedures), `QMS-SDP-###` (development plan),
+  `QMS-SOP-###` (procedures), `QMS-WI-###` (work instructions),
+  `QMS-SDP-###` (development plan),
   `DHF-<MOD>-<TYPE>` (design file, e.g. `DHF-DCM-SRS`), `REC-####` (Drive
   records).
 - **Version** = the Git commit of `master` that contains the document. A
