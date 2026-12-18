@@ -1,0 +1,8 @@
+# re-aimed mutants, snapshot of 09dd808 + work tree, 2026-12-18T21:16:45Z
+U9 v0.1 runs get an (empty) identity card: v0.1 report changes: killed :: --- FAIL: TestStoredV01RunLoadsAndRendersUnchanged (0.00s), --- FAIL: TestEndpointIdentity (0.00s)
+W2 TLS fields without the check box silently mean clear text: INVALID (does not compile) :: modules/dvt/internal/web/server.go:15:2: "reflect" imported and not used
+C06 worker echo not checked (suites): killed :: --- FAIL: TestPQProbeWorkerContract (0.02s)
+M20 cnsa level accepts any group: killed :: --- FAIL: TestTLSPQLevels (0.05s), --- FAIL: TestTLSPQCNSACipherAndGroup (0.01s)
+M25 identity probe on a target without TLS: killed :: --- FAIL: TestIdentityProbe (0.00s)
+total 5: killed 4, survived 0, invalid 1; files restored byte-identical: yes
+exit 1

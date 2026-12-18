@@ -19,6 +19,7 @@
 | 1.4 | 2026-12-14 | Catch-up row: entries 31 (issue #59 reject engine, PR #64), 32 (L4d per-target TLS settings, PR #66) and 33–38 (L4e revocation, PR #68) were added in those PRs without a version row | Hermes (Claude) |
 | 1.5 | 2026-12-14 | Entries 39–41 added: release-signing keys stay outside LibreDVT; certificate management and a lab-only test-PKI generator in 0.4 (issue #69) | Hermes (Claude), on Patrick Mulcahy's decision of 2026-12-14 |
 | 1.6 | 2026-12-14 | Entries 42–44 added: post-quantum gap analysis LS-DVT-PQC-GAP-001 decisions LS-DVT-Q-01…03 (issue #73) | Hermes (Claude), on Patrick Mulcahy's wet-signed approval of 2026-12-14 |
+| 1.7 | 2026-12-18 | Entry 45 added: the four proposed defaults of the v0.3 plan, confirmed on 2026-12-11 and to be recorded "when the 0.3 release is prepared" (`v0.3-plan.md`); recorded with the 0.3.0-rc.1 tool validation (issue #91) | Hermes (Claude) |
 
 ## Rules
 
@@ -234,3 +235,18 @@ RFC 9881 and 2026 healthcare PQC publications with LibreDVT on `master`
 | 42 | LS-DVT-Q-01: fixes A1–A3 are one card ("L4c-fix", Kanban `libre-pqc` `t_ecaeac23`) before L4f: the `cnsa` offer and level require AES-256 and accept ML-KEM-1024 alone (gaps G1, G7); ML-DSA certificates are recognised by OID (G3); RSA and elliptic-curve algorithms carry an information-only "quantum-vulnerable" note and every probe an authentication class (G4) | Final | DVT-SRS-168, -186, -187, -188; issue #73 |
 | 43 | LS-DVT-Q-02: the PQC readiness audit plan's pass/fail core is `tls_pq` at `pq-preferred` with `certificates: no-flagged`. Acceptance of a classical handshake is a named finding that says whether it came through TLS 1.2 (which DICOM PS3.15 B.12/B.13 servers must support) or a classical TLS 1.3 group; `pq-required` stays available for links where both ends are controlled. The report adds TLS 1.3 support, groups per offer, authentication class and a gateway two-target example | Final | DVT-SRS-185 (re-worded in card L4f, `t_14251275`) |
 | 44 | LS-DVT-Q-03: DICOM Supplement 254, the pure ML-KEM TLS RFC (draft-ietf-tls-mlkem) and CISA's CBOM minimum elements are watch items, reviewed at each LibreDVT release; no cards now | Final | release checklist review |
+
+## LibreDVT 0.3 proposed defaults (recorded 2026-12-18, issue #91)
+
+Source: Patrick Mulcahy in the Hermes desktop chat, 2026-12-11. After the
+four "proposed defaults for Patrick to confirm" of
+[`v0.3-plan.md`](v0.3-plan.md) were put to him, he answered, verbatim:
+"yes start those next". The plan records that answer as acceptance and says
+the defaults are entered here when the 0.3 release is prepared; they are
+entered now, with the release-candidate validation (card L4g). How each was
+applied is in the last column.
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 45 | The v0.3 plan's proposed defaults 1–4: (1) "per allowed connection" in LibreDVT means per target; (2) the 0.2 plans keep their verdicts, and only the PQC readiness audit plans (and user plans that ask for it) turn a classical fallback into a failure; (3) if OpenSSL 3.5 could not offer TLS 1.0/1.1 even at security level 0, the probe would be an engine error (decision 8 stays); (4) LibreDVT 0.3.0 is the first signed release (hybrid `ssh-mldsa44-ed25519` key plus RSA-3072, LS-Q-06), and the tag waits for the keys | Final | (1) entry 32, SRS §15; (2) DVT-SRS-161, -170, comparison runs of every v0.3 card and of 0.3.0-rc.1 (0 differences); (3) not triggered: TLS 1.0/1.1 probes still work on OpenSSL 3.5 (design spike, `evidence/v0.3-design/`); (4) release-signing keys made 2026-12-14 (entry 39, `docs/qms/release-signing/`); tag `libredvt-v0.3.0` not made yet |
+

@@ -1,0 +1,17 @@
+# trace-evidence negative controls, 2026-12-18T20:40:48Z. DVT-SRS-161 shows CHECK in both because its manual record was not yet written when these ran; it is not part of the control.
+== 1. every PASS line of TestPQCReadinessAuditDIMSE removed
+| DVT-SRS-161 | Active | none | 0 of 0 **CHECK** |  |
+| DVT-SRS-185 | Active | TestBundledPQCReadinessPlans, TestPQCReadinessAuditDICOMweb, TestPQCReadinessAuditDIMSE, TestPlansPageListsBundledExamplePlans | 3 of 4 **CHECK** |  |
+| DVT-SRS-189 | Active | TestPQProbeWorkerContract, TestParseSClientTLS12Offer, TestPQProbeGoPeers, TestPQProbeOpenSSLPeers, TestTLSPQClassicalFindings, TestTLSPQLevels, TestPQCReadinessAuditDICOMweb, TestPQCReadinessAuditDIMSE | 7 of 8 **CHECK** |  |
+v0.3 rows: 19; fully verified by passing tests: 16; problems: 3
+exit 1
+== 2. TestRealRevocation, TestTLSPQLevels, TestPQProbeOpenSSLPeers marked FAIL
+| DVT-SRS-161 | Active | none | 0 of 0 **CHECK** |  |
+| DVT-SRS-165 | Active | TestPQProbeWorkerContract, TestPQProbeDICOMweb, TestPQProbeGoPeers, TestPQProbeMutualTLS, TestPQProbeOpenSSLPeers | 4 of 5 **CHECK** |  |
+| DVT-SRS-168 | Active | TestPQCNSAPeers, TestPQCertificatesGoPeers, TestPQProbeGoPeers, TestPQProbeOpenSSLPeers, TestTLSPQCNSACipherAndGroup, TestTLSPQCertificates, TestTLSPQLevels | 5 of 7 **CHECK** |  |
+| DVT-SRS-180 | Active | TestCheckRevocationCases, TestCheckRevocationRecorded, TestRevocationLookups, TestRealRevocation, TestRealRevocationLookupFailures, TestRevocationInRun, TestRevocationLinePartly, TestRevocationOnV02Steps, TestRevocationReported, TestRevocationSettings | 9 of 10 **CHECK** |  |
+| DVT-SRS-181 | Active | TestRevocationLookups, TestRealRevocation, TestRealRevocationLookupFailures, TestRevocationSettings | 3 of 4 **CHECK** |  |
+| DVT-SRS-182 | Active | TestDecodeProbeErrors, TestDecodeProbeRecorded, TestRealRevocation, TestRevocationInRun, TestRevocationOnV02Steps | 4 of 5 **CHECK** |  |
+| DVT-SRS-189 | Active | TestPQProbeWorkerContract, TestParseSClientTLS12Offer, TestPQProbeGoPeers, TestPQProbeOpenSSLPeers, TestTLSPQClassicalFindings, TestTLSPQLevels, TestPQCReadinessAuditDICOMweb, TestPQCReadinessAuditDIMSE | 6 of 8 **CHECK** |  |
+v0.3 rows: 19; fully verified by passing tests: 12; problems: 7
+exit 1

@@ -25,18 +25,22 @@ as verification records, so it is validated as a high-risk tool
 > [decision log](../../docs/dhf/libredvt/decision-log.md); several TLS and
 > report defaults are kept as they are while he evaluates them further.
 >
-> **Next: v0.3 = post-quantum readiness** (decided 2026-12-11): worker on
-> OpenSSL 3.5, negotiated key-exchange group and certificate algorithms in
-> every TLS report, a classical-fallback finding and a *PQC readiness audit*
-> plan; Storage Commitment, MPPS, MWL and emulators move to v0.4. See the
-> [v0.3 plan](../../docs/dhf/libredvt/v0.3-plan.md). Until then, LibreDVT
-> 0.2 cannot show whether a target negotiates post-quantum key exchange.
-> The sections below describe v0.1 unless they say v0.2.
+> **v0.3 release candidate (0.3.0-rc.1) = post-quantum readiness**
+> (decided 2026-12-11): worker on OpenSSL 3.5, negotiated key-exchange group
+> and certificate algorithms in every TLS report, the `tls_pq` step, the
+> *PQC readiness audit* plans, per-target TLS settings and certificate
+> revocation checking (CRL/OCSP) are built and verified (issue #91); see the
+> [release notes](../../docs/releases/libredvt-v0.3.0-rc.1.md) and the
+> [v0.3 plan](../../docs/dhf/libredvt/v0.3-plan.md). The v0.3 tool
+> validation awaits Patrick Mulcahy's approval; use the v0.3 functions for
+> records or client work once `libredvt-v0.3.0` is tagged and signed.
+> Storage Commitment, MPPS, MWL and emulators move to v0.4.
+> The sections below describe v0.1 unless they say v0.2 or v0.3.
 >
-> **Known limitation (v0.2):** LibreDVT does **not** check certificate
+> **Known limitation (v0.2):** LibreDVT 0.2 does **not** check certificate
 > revocation (CRL/OCSP). A revoked certificate that is otherwise valid
-> passes. State this in every audit's scope. Revocation checking is planned
-> for the next version.
+> passes. State this in the scope of every audit made with 0.2. LibreDVT
+> 0.3 checks revocation (see *Association and TLS tests*).
 >
 > Development builds (version `dev`, `ci`, a local build) identify on the
 > DICOM network as `1.3.6.1.4.1.67686.1.3.1.0.0` / `LIBREDVT_DEV`; released
@@ -269,7 +273,6 @@ that holds real data, set `limits: {max_body_excerpt_bytes: 0}` in the plan
 | *LibreDCM smoke (DIMSE + TLS)* (`libredcm-smoke-tls.yaml`) | `libredcm-tls-lab`: dimse, class lab, `tls` with LibreDCM's CA | Verification and CT Image Storage accepted with Explicit VR Little Endian, Modality Worklist rejected; C-ECHO and C-STORE over TLS; plaintext and TLS 1.1 refused |
 | *Generic DICOM TLS audit* (`generic-dicom-tls-audit.yaml`) | `dicom-tls-lab`: dimse with `tls` | verified TLS 1.2+ association, C-ECHO, plaintext, TLS 1.0 and TLS 1.1 refused. Sends no images, so it also runs against a production-class target |
 | *Generic DICOMweb audit* (`generic-dicomweb-audit.yaml`) | `dicomweb-lab`: dicomweb, class lab, `https` base URL | plaintext and TLS 1.1 refused; STOW-RS of the six sample images with read-back; QIDO-RS at study, series and instance level and a no-match search; WADO-RS with byte-for-byte pixel comparison |
-
 | *PQC readiness audit (DIMSE)* (`pqc-readiness-audit-dimse.yaml`) | `dicom-tls-lab`: dimse with `tls` | the Generic DICOM TLS audit checks plus five probe handshakes (`tls_pq` at `pq-preferred`, `certificates: no-flagged`): fails unless the default offer negotiates a post-quantum hybrid group and no certificate or signature type uses a flagged algorithm; a classical handshake the target still accepts is a warning that says whether it came through TLS 1.2 or TLS 1.3. Read-only |
 | *PQC readiness audit (DICOMweb)* (`pqc-readiness-audit-dicomweb.yaml`) | `dicomweb-lab`: dicomweb with an `https` base URL | plaintext, TLS 1.0 and TLS 1.1 refused, plus the same probes (TLS handshakes only: no HTTP request, no token). Read-only |
 
@@ -337,7 +340,8 @@ check is a failure, never a pass.
 test or a vulnerability scan. It does not show that the system is secure
 or DICOM-conformant in general, that other ports, AE titles, clients or
 configurations behave the same, or that the system will behave the same
-tomorrow. LibreDVT does not check certificate revocation (CRL/OCSP), cipher
+tomorrow. LibreDVT 0.2 does not check certificate revocation (CRL/OCSP);
+0.3 checks it only from the sources described above. LibreDVT does not test cipher
 lists beyond what its own client and probes offer, or any DICOM service
 outside the plan. Say so in the audit's scope.
 

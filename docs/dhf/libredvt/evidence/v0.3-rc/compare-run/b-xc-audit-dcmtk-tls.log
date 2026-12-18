@@ -1,0 +1,17 @@
+target: dcmtk-tls (dcmtk-tls:11112, called AE STORESCP, calling AE LIBREDVT, TLS 1.2+, class lab)
+passed   negotiate-verification   associate 3 assertion(s) checked; verdict pass; TLS: TLSv1.3 TLS_AES_256_GCM_SHA384, certificate verified; peer subject "O=LibreDVT RC verification,CN=dcmtk-peer", issuer "O=LibreDVT RC verification,CN=dvt06-test-ca", SAN DNS [dcmtk-tls dcmtk-aes], SAN IP [], valid 2026-12-18T20:40:21.000Z to 2026-12-20T20:40:21.000Z, SHA-256 3a10b143f84216982207ffb1fe5634ceefba3a5f853da55deea9a0b9d618fa83; client certificate offered: false; association accepted; max PDU 16384, Implementation Class UID "1.2.276.0.7230010.3.0.3.6.7", Version Name "OFFIS_DCMTK_367"
+passed   echo-over-tls            echo      TLS: TLSv1.3 TLS_AES_256_GCM_SHA384, certificate verified; peer subject "O=LibreDVT RC verification,CN=dcmtk-peer", issuer "O=LibreDVT RC verification,CN=dvt06-test-ca", SAN DNS [dcmtk-tls dcmtk-aes], SAN IP [], valid 2026-12-18T20:40:21.000Z to 2026-12-20T20:40:21.000Z, SHA-256 3a10b143f84216982207ffb1fe5634ceefba3a5f853da55deea9a0b9d618fa83; client certificate offered: false; C-ECHO status 0x0000 (Success)
+passed   plaintext-refused        tls_reject 1 assertion(s) checked; verdict pass
+passed   tls10-refused            tls_reject 1 assertion(s) checked; verdict pass
+passed   tls11-refused            tls_reject 1 assertion(s) checked; verdict pass
+identity: TLS TLSv1.3, cipher TLS_AES_256_GCM_SHA384
+identity: certificate "O=LibreDVT RC verification,CN=dcmtk-peer" issued by "O=LibreDVT RC verification,CN=dvt06-test-ca", valid until 2026-12-20T20:40:21.000Z (valid at the start of the run, 1 day(s) left), SHA-256 3a10b143f84216982207ffb1fe5634ceefba3a5f853da55deea9a0b9d618fa83, verified
+identity: Implementation Class UID 1.2.276.0.7230010.3.0.3.6.7, Version Name OFFIS_DCMTK_367
+identity: key exchange TLSv1.3, group secp256r1 (classical), by a probe with the default offer at 2026-12-18T20:41:10Z; authentication: classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035) (information only; Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps.)
+identity: certificate algorithms CN=dcmtk-peer,O=LibreDVT RC verification: key RSA 2048, signature SHA256-RSA, flagged (RSA-2048 key (below 3072 bits, SDP §4.2 rule 3)); classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)
+identity: certificate algorithms CN=dvt06-test-ca,O=LibreDVT RC verification: key RSA 2048, signature SHA256-RSA, flagged (RSA-2048 key (below 3072 bits, SDP §4.2 rule 3)); classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)
+tls settings: TLS 1.2 or later; legacy cipher suites: refuse; old-version probes: allowed; client certificate: no; trust: configured CA file; revocation: check (lookups off, 0 CRL file(s)); client certificate on C-MOVE to LibreDVT: required
+failed TLS handshakes: 0
+revocation: not checked: no revocation source (no CRL file, no lookups allowed, no OCSP response stapled) (policy check, OCSP response stapled: no)
+revocation: certificate CN=dcmtk-peer,O=LibreDVT RC verification: no_source
+verdict: pass (Generic DICOM TLS audit)

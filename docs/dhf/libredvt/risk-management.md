@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | DHF-DVT-RISK |
-| Status | **DRAFT for approval** (written 2026-11-10 by Hermes/Claude). The v0.2 residual-risk statement (§5) was **approved by Patrick Mulcahy on 2026-12-01** (decision 24, [decision log](decision-log.md)) |
+| Status | **DRAFT for approval** (written 2026-11-10 by Hermes/Claude). The v0.2 residual-risk statement (§5) was **approved by Patrick Mulcahy on 2026-12-01** (decision 24, [decision log](decision-log.md)). The v0.3 residual-risk statement (§6, 2026-12-18) is a DRAFT awaiting his approval |
 | Procedure | QMS-SOP-011 (risk-based tool validation); QMS-SOP-003 used for the structure only |
 | Related | `SRS.md`, `architecture.md`, `docs/qms/tool-validation/README.md` (LibreDVT section), [`decision-log.md`](decision-log.md) (DHF-DVT-DECLOG, Patrick Mulcahy's decisions of 2026-12-01; source Google Doc `105SeQ3hOAHBQeHPIZ_1NC2hrXDQPKRECYsxDBy0_gpo`, last edited 2026-12-01 09:55 EST) |
 
@@ -50,7 +50,9 @@ validation was recorded; the controls below count from then on.
 
 Added 2026-12-11 by Hermes/Claude for LibreDVT 0.3 (post-quantum readiness,
 `v0.3-plan.md`, issue #48, card L4a). The v0.3 requirements are `Draft`;
-these controls count once they are `Active` (card L4g).
+these controls count once they are `Active` (card L4g). **They became
+`Active` on 2026-12-18** (card L4g, issue #91), after the release-candidate
+verification (`evidence/v0.3-rc/`); residual risk in §6.
 
 | ID | Hazard | Cause | Consequence | Controls (requirements) |
 |---|---|---|---|---|
@@ -220,3 +222,31 @@ item by item (27): body excerpts (21), files outside `secrets_dir` refused on
 save (22) and the TLS form behaviour (23), as well as the TLS items 13–15
 and 17, stay on their current, safer defaults until each evaluation card is
 decided. None of them changes this conclusion.
+
+## 6. v0.3 residual risk (DRAFT for approval)
+
+Statement for LibreDVT 0.3.0-rc.1, written 2026-12-18 by Hermes/Claude
+after card L4g (issue #91). Evidence: `evidence/v0.3-rc/README.md`; tool
+validation: `docs/qms/tool-validation/README.md` (section *LibreDVT 0.3
+release candidate*). **Not yet approved**; needs Patrick Mulcahy's
+approval, as §5 did.
+
+| Hazard | Controls verified | What remains | Residual risk |
+|---|---|---|---|
+| DVT-HAZ-011 false post-quantum claim | Exact-format probe parser on recorded real `openssl` output, exact group table (substring names, contradicting or unknown lines are engine errors); OpenSSL ≥ 3.5 checked at start; refusals credited only after an accepted PQ probe to the same target; `cnsa` needs a CNSA 2.0 group and AES-256, each asserted; ML-DSA by exact OID; reports say results come from probe handshakes and never use "quantum-safe" wording; mutants of the parser, refusal rule, `cnsa` rule and wording caught; every probe reported against DCMTK 3.6.9 / OpenSSL 3.5, DCMTK 3.6.7 and Orthanc agrees with a packet capture decoded by tshark (18 of 18), a tampered report is caught | A probe shows what the target negotiates with LibreDVT's fixed offers in that run, not what it does with other clients or its own data connections (stated in every report, DVT-SRS-169/170). A new OpenSSL may print new formats: LibreDVT fails closed (engine error), and an OpenSSL change is a re-validation trigger. No third-party product used in the cross-check negotiates SecP384r1MLKEM1024 or presents an ML-DSA certificate; those paths are verified against Go and OpenSSL test peers only. Authentication class is information only (DVT-SRS-188) | Acceptable |
+| DVT-HAZ-012 wrong revocation result | Verified sources only; revoked leaf or intermediate fails the step; expired CRL or OCSP response, a response for another certificate and a responder without the OCSP-signing EKU are never "good"; unreachable source is "undetermined" (warning under `check`, failure under `require`); lookups one at a time, only to named URLs, no credentials, no redirects, listed in the report; result applied only to steps that saw the same leaf; 43 of 43 revocation mutants caught | Default `check` turns an undetermined status into a warning, not a failure (decision 30). Network lookups happen only when a target allows them, so without a stapled response or CRL file the report says "not checked: no revocation source". Verified against synthetic CAs, CRLs and OCSP responders only, not a public CA's live responder | Acceptable; the operator chooses `require` where a client's policy demands it, as the README says |
+| DVT-HAZ-013 verdict drift from OpenSSL 3.5 / trixie | Released 0.2.0 and 0.3.0-rc.1 ran the same 9 plan runs against the same peers: 0 differences (156 assertions); every v0.1/v0.2 test and positive control passes in the release candidate's real-engine run; all 121 applicable v0.2 mutants still caught; TLS 1.0/1.1 refusal probes still make real handshakes on OpenSSL 3.5 | The comparison covers the bundled plans and the cross-check set-ups, not every user plan; a user plan that relied on a TLS behaviour OpenSSL 3.5 changed could still differ | Acceptable; the release notes tell users to re-run a saved plan before relying on an old result |
+| DVT-HAZ-006 false pass on TLS or host name | As in §5, plus revocation checking (DVT-HAZ-012) and per-target TLS settings (`legacy_ciphers`, `old_version_probes`, `move_client_cert`) with safe defaults, each step that used a legacy suite at best a warning | The §5 limit "no CRL or OCSP check" no longer applies, subject to the sources limit above. LibreDVT tests what the target offers to LibreDVT's client and probes, not every client | Acceptable |
+| DVT-HAZ-007 secret leakage | As in §5; probe output with session secrets refused (`TestPQProbeWorkerContract`); secret check of the release-candidate artefacts with token forms, private-bearing key lines and EC scalars: 0 hits, planted private material caught | As in §5. The secret check inherited from card L4f gave false positives on public-key-only lines; corrected in the RC copy | Acceptable |
+| DVT-HAZ-001…005, -008…-010 | Unchanged controls; their tests and mutants pass on the release candidate | As in §3 and §5 | Acceptable |
+
+**Overall (proposed):** with the controls verified as recorded, the residual
+risk of using LibreDVT 0.3 for its intended use (verification records for
+LibreDCM, including its TLS policy levels, and client interoperability, TLS
+and post-quantum readiness audits of lab systems) is acceptable. The
+benefit is reproducible evidence of which key exchange and certificate
+algorithms a system actually uses, cross-checked against an independent TLS
+decoder. The remaining risks depend on the documented scope of every report
+(what the target did with LibreDVT's offers in that run, nothing more; no
+"quantum-safe" claim), on the operator's revocation setting and sources,
+and on the operator rules of §5.

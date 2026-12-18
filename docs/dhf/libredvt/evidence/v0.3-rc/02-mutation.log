@@ -1,0 +1,26 @@
+mutation re-run, head 09dd808, image libre/dvt-test:0.3-rc sha256:3dd352591bf472f63fbabe4ff3a96bccdcb5578571beee19a2df1be1989bc5fe, 2026-12-18T20:35:32Z
+== part 1: v0.2 cards 2-6 (worktree)
+part 1 script differs from v0.3-trixie only in: > # touched. Logs go to docs/dhf/libredvt/evidence/v0.3-rc/mutation/v02/. > OUT=$REPO/docs/dhf/libredvt/evidence/v0.3-rc/mutation/v02
+mutation re-run, head 09dd808f7776325a95df826dd7d52704e3087590, image libre/dvt-test:0.3-rc sha256:3dd352591bf472f63fbabe4ff3a96bccdcb5578571beee19a2df1be1989bc5fe, 2026-12-18T20:35:33Z
+== card 2 (foundation)
+card 2 exit 0 :: modules restored: clean
+== card 3 (association, TLS)
+card 3 exit 0 ::    KILLED       P9 expired certificate accepted (verification off in the worker's trust load)
+== card 4 (DICOMweb)
+card 4 exit 0 ::    KILLED       P10 refusal probe sends an Authorization header
+== card 5 (UI, CLI, reports, bundled plans)
+card 5 exit 1 :: 19 of 21 mutants killed, 0 survived, 2 invalid; module tree clean
+== card 6 (printable report)
+card 6 :: card 6: 4 of 4 killed
+worktree clean after all mutants
+done 2026-12-18T20:48:48Z
+== part 2: v0.3 cards (snapshot)
+image-name edits in the snapshot: mutation-pq-audit.py=1 mutation-pq-fix.py=1 mutation-pq.py=0 mutation-reject.py=1 mutation-revocation.py=1 mutation-tls.py=1
+L4b-reject exit 0 :: total 9: killed 9, survived 0, invalid 0; files restored byte-identical: yes
+L4c-pq exit 1 :: total 28: killed 26, survived 0, invalid 2; files restored byte-identical: yes
+L4c-fix exit 1 :: total 22: killed 21, survived 0, invalid 1; files restored byte-identical: yes
+L4d-tls exit 0 :: total 20: killed 20, survived 0, invalid 0; files restored byte-identical: yes
+L4e-revoc exit 0 :: total 43: killed 43, survived 0, invalid 0; files restored byte-identical: yes
+L4f-pqaudit exit 0 :: total 22: killed 22, survived 0, invalid 0; files restored byte-identical: yes
+snapshot module tree restored byte-identical
+done 2026-12-18T21:15:50Z
