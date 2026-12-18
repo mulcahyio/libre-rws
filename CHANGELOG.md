@@ -14,6 +14,15 @@ QMS and retrospective design-file work for LibreDCM (Kanban board
 LibreDCM's behaviour unless stated.
 
 ### Added
+- **Post-quantum documentation (issue #89, PQC card L8).** Threat models of
+  LibreDCM (TM-36 harvest-now-decrypt-later, TM-37 classical weakness in
+  256-bit elliptic curves), Libre WT (WT-TM-20, -21) and LibreDVT; LibreDCM
+  risk file §2b (new causes of HAZ-009, -010, -012, no new hazard); the
+  OpenSSL in each image, measured, in the cryptography inventory (SOUP
+  lists point to it); a cryptographic-agility narrative for the premarket
+  cybersecurity file (LibreDCM `cybersecurity.md` §5e); DICOM Conformance
+  Statement 0.2 (TLS groups per policy level, checked against Go 1.27).
+  `soup.py` now names each module's own Dockerfile.
 - **LibreKey licence format v2 (issue #84, PQC cards L6a/L6b, LS-Q-05 as
   amended by AMD-01).** Official builds verify v2 licence files signed with
   a hybrid ML-DSA-65 + ECDSA P-384 composite signature (ML-DSA-87 + P-384

@@ -125,3 +125,23 @@ and L5).
 | `modules/dvt/worker/libredvt_worker.py` | TLS<1.2 | A16 | The same `tls_reject` probe: TLS 1.0 and 1.1 are offered so that the target's refusal can be checked (DVT-SRS-105) |
 | `third_party/librekey/license/composite.go` | Ed25519 | A11 | Names and parses v1 (Ed25519) public keys so that v1 licence files still verify until the v1 cut-off (licence design D6); never signs. New licence files are v2 only (A21/A22, decision of 2026-12-16) |
 | `third_party/librekey/license/license.go` | Ed25519 | A11 | LibreKey licence v1 format: verification only, while a build embeds a v1 key; v1 files show admins a notice to replace them (DCM-SRS-110). Signing v1 was removed in L6b (issue #84); new files are v2 hybrid (A21, A22). Removed at the v1 cut-off. Licensing never affects DICOM services (HAZ-010) |
+
+## Cryptographic libraries in the images (OpenSSL per image)
+
+Measured on 2026-12-18 from the images (issue #89, card L8): `dpkg` status
+files of the distroless images, `dpkg-query`/`openssl version` in the
+LibreDVT image, `apk info` in the Alpine images. This section is not read
+by `cbom.py`; re-measure it when a base image, Go or OpenSSL changes.
+
+| Image | Base (as in the Dockerfile or compose file) | OpenSSL in the image | Used for TLS? | TLS library in use |
+|---|---|---|---|---|
+| `libre/dcm` (LibreDCM) | `gcr.io/distroless/base-debian12:nonroot`, digest `7f0c72cd…` | `libssl3` 3.0.20-1~deb12u2 (no ML-KEM) | No: the binary loads only libc, libdl and libpthread (`readelf -d`, `cybersecurity.md` §5a) | Go 1.27.5 `crypto/tls` (assets A01–A07, policy levels of `platform/tlspolicy`) |
+| `libre/wt` (Libre WT) | `gcr.io/distroless/static-debian12:nonroot` (tag, not yet a digest: issue #47) | none | n/a | Go 1.27.5 `crypto/tls`, default groups (card L5) |
+| `libre/dvt` (LibreDVT, QMS tool) | `python:3.12-slim-trixie`, digest `5b5fe805…` | `openssl`, `libssl3t64`, `openssl-provider-legacy` 3.5.10-1~deb13u1, pinned together (DVT-SRS-160) | Yes: Python `ssl` and the `openssl s_client` probe engine | OpenSSL 3.5.10: ML-KEM hybrid groups, ML-DSA certificates |
+| `nats:2.11-alpine` (reference deployment, customer-run) | tag | `libssl3` 3.5.6-r0 | No: `nats-server` v2.11.17 is a Go program | Go `crypto/tls` of the NATS build (card L11) |
+| `postgres:16-alpine` (reference deployment, customer-run) | tag | `libssl3` 3.5.10-r0 | Yes, server TLS when enabled | OpenSSL 3.5.10; groups as the site configures them (card L11) |
+| `haproxy:3.0-alpine` (cluster example, customer-run) | tag | `libssl3` 3.5.10-r0 | Yes, when TLS is terminated there | OpenSSL 3.5.10 (card L11) |
+
+The reference deployment images are third-party products the customer runs
+and patches (`cybersecurity.md` §2.3). Which group each of their links
+negotiates with LibreDCM is card L11.

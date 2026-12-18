@@ -220,6 +220,18 @@ purpose (148 mutants in all); every mutant made a named test fail.
   fail. It never left the development branch. The check is back in front
   and a mutant that removes it is caught (`FuzzCFindIdentifierBytes`).
 
+## 2b. Post-quantum threats (issue #89, PQC plan item L8, 2026-12-18, Draft)
+
+Intake VULN-2026-001 (NSA advisory, 2026-12-02) adds two threats, analysed
+in `cybersecurity.md` as TM-36 and TM-37. They add no new hazard; they are
+new causes of existing ones:
+
+| Hazard | New cause | Controls (verified in the PQC cards) | Effect on the evaluation |
+|---|---|---|---|
+| HAZ-009 (patient data disclosed) | TLS traffic recorded now and decrypted later by a quantum computer (TM-36); x25519/P-256 key exchange broken through a classical weakness (TM-37) | TLS policy levels, hybrid ML-KEM groups first, default `pq-preferred` with P-384 as its only classical group, per-calling-AE levels, negotiated group logged and counted (DCM-SRS-104–108; table in section 3) | Severity and residual probability unchanged (S4, P2): the attack needs a capability that is not public today, and the default level removes the 256-bit curves. Residual: classical connections that a site allows, and the links of cards L2b and L5 |
+| HAZ-012 (vulnerable component exploited) | Forged P-256 or Ed25519 signatures on releases or certificates (TM-37) | Signed tags and `SHA256SUMS` with a hybrid ML-DSA-44 + Ed25519 key and RSA-3072 (issue #71); `-gen-cert` P-384 or RSA-3072 only (DCM-SRS-103); CBOM gate in CI (SDP §4.2 rule 7) | Unchanged (S4, P2). Residual: container images are not signed |
+| HAZ-010 (licence problem stops image flow) | Forged licence files (TM-37) | Licence v2 composite ML-DSA + ECDSA P-384 (DCM-SRS-109); licensing never affects DICOM services (DCM-SRS-058) | No effect on patient risk: a forged licence affects only Libre Systems' revenue, and licensing cannot stop DICOM services |
+
 ## 3. Risk controls and verification of their effectiveness
 
 | Hazard | Control (requirement) | Type | Verification evidence (automated unless stated) |
