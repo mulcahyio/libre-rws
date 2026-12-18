@@ -14,6 +14,26 @@ QMS and retrospective design-file work for LibreDCM (Kanban board
 LibreDCM's behaviour unless stated.
 
 ### Added
+- **LibreDVT 0.3.0 release candidate 1 (issue #91, PQC card L4g).** All 19
+  v0.3 requirements set `Active` after verification of image
+  `libre/dvt:0.3.0-rc.1` (code of `master` `09dd808`): real-engine tests
+  (178 passed, 0 failed), mutation re-run of every v0.2 and v0.3 card (265
+  of 265 applicable mutants killed, 6 re-aimed at lines later cards had
+  reworded), no change against the released 0.2.0 (9 plan runs, 0
+  differences), and a wire cross-check on OpenSSL 3.5: the PQC readiness
+  audit plans against DCMTK 3.6.9 (trixie), DCMTK 3.6.7 and Orthanc, every
+  reported probe compared with packet captures decoded by Wireshark (18 of
+  18 agree). New: evidence `docs/dhf/libredvt/evidence/v0.3-rc/`, tool
+  validation *LibreDVT 0.3 release candidate*, v0.3 residual-risk statement
+  (risk analysis §6), release notes `docs/releases/libredvt-v0.3.0-rc.1.md`,
+  decision-log entry 45 (the v0.3 plan's proposed defaults) and the
+  decision-44 watch-item review. Approved by Patrick Mulcahy in chat on
+  2026-12-18 (decision-log entries 46–48: pull request, tool validation and
+  residual risk, tag `libredvt-v0.3.0`; wet-signed record pending); no
+  tag yet. The secret check copied from card L4f now ignores key lines that
+  hold only public-key bytes and checks EC private scalars instead (it gave
+  false positives on reports that print certificates). Documents, evidence
+  and the LibreDVT user guide only; no code change.
 - **Work instruction QMS-WI-001, how Libre RWS software is developed
   (issue #92).** `docs/qms/wi-001-development-process.md` explains the whole
   process for training and replication: the change loop and release flow as
@@ -157,7 +177,7 @@ LibreDCM's behaviour unless stated.
     `docs/dhf/libredvt/v0.3-plan.md` and decision-log entries 28–29. 0.3 is
     post-quantum readiness; Storage Commitment, MPPS, MWL and emulators
     move to 0.4.
-- **LibreDVT 0.3 design inputs (Draft; issue #48, card L4a).** SRS §13–§17
+- **LibreDVT 0.3 design inputs (issue #48, card L4a; Draft until set `Active` in card L4g, #91).** SRS §13–§17
   (DVT-SRS-160…185: OpenSSL 3.5 platform with no verdict drift, probe
   handshakes with exact-format group parsing, certificate-algorithm
   evidence, `tls_pq` step with levels `compatible` / `pq-preferred` /

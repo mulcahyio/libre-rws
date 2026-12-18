@@ -1,0 +1,21 @@
+capture: 12 TLS handshakes to port 11112
+  stream 0: offer X25519MLKEM768:x25519:secp256r1:x448:secp384r1:secp521r1:ffdhe2048:ffdhe3072 (max TLSv1.3) -> TLSv1.3, group secp256r1 [HelloRetryRequest]
+  stream 1: offer X25519MLKEM768:x25519:secp256r1:x448:secp384r1:secp521r1:ffdhe2048:ffdhe3072 (max TLSv1.3) -> TLSv1.3, group secp256r1 [HelloRetryRequest]
+  stream 3: offer x25519:secp256r1:x448:secp384r1:secp521r1 (max TLSv1) -> refused (alert 40)
+  stream 4: offer x25519:secp256r1:x448:secp384r1:secp521r1 (max TLSv1.1) -> refused (alert 40)
+  stream 5: offer X25519MLKEM768:x25519:secp256r1:x448:secp384r1:secp521r1:ffdhe2048:ffdhe3072 (max TLSv1.3) -> TLSv1.3, group secp256r1 [HelloRetryRequest]
+  stream 6: offer x25519:secp256r1:secp384r1:secp521r1 (max TLSv1.3) -> TLSv1.3, group secp256r1 [HelloRetryRequest]
+  stream 7: offer X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024 (max TLSv1.3) -> refused (alert 40)
+  stream 8: offer SecP384r1MLKEM1024:MLKEM1024 (max TLSv1.3) -> refused (alert 40)
+  stream 9: offer x25519:secp256r1:secp384r1:secp521r1 (max TLSv1.2) -> TLSv1.2, group secp256r1
+  stream 10: offer X25519MLKEM768:x25519:secp256r1:x448:secp384r1:secp521r1:ffdhe2048:ffdhe3072 (max TLSv1.3) -> TLSv1.3, group secp256r1 [HelloRetryRequest]
+  stream 11: offer X25519MLKEM768:x25519:secp256r1:x448:secp384r1:secp521r1:ffdhe2048:ffdhe3072 (max TLSv1.3) -> TLSv1.3, group secp256r1 [HelloRetryRequest]
+  stream 12: offer secp256r1:22:secp384r1:secp521r1:9:10:11:12:13:14:26:27:28 (max TLSv1.3) -> TLSv1.3, group secp256r1
+docs/dhf/libredvt/evidence/v0.3-rc/crosscheck/xc-dcmtk35-run.json: verdict fail; 6 probes reported
+  OK  pqc-readiness/default: report 'TLSv1.3, group secp256r1 (classical), cipher TLS_AES_256_GCM_SHA384' | wire (5 handshake(s)): TLSv1.3 secp256r1
+  OK  pqc-readiness/classical: report 'TLSv1.3, group secp256r1 (classical), cipher TLS_AES_256_GCM_SHA384' | wire (1 handshake(s)): TLSv1.3 secp256r1
+  OK  pqc-readiness/pq: report 'refused by the target (TLS alert 40)' | wire (1 handshake(s)): refused alert 40
+  OK  pqc-readiness/cnsa: report 'refused by the target (TLS alert 40)' | wire (1 handshake(s)): refused alert 40
+  OK  pqc-readiness/tls12: report 'TLSv1.2, group secp256r1 (classical), cipher ECDHE-ECDSA-AES256-GCM-SHA384' | wire (1 handshake(s)): TLSv1.2 secp256r1
+  OK  identity/default: report 'TLSv1.3, group secp256r1 (classical), cipher TLS_AES_256_GCM_SHA384' | wire (5 handshake(s)): TLSv1.3 secp256r1
+probes checked: 6; mismatches: 0

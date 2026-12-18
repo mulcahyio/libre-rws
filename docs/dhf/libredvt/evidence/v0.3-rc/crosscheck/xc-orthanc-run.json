@@ -1,0 +1,482 @@
+{
+  "id": "20261218-203452-0874e7b5",
+  "plan": "PQC readiness audit (DICOMweb)",
+  "plan_sha256": "e8634ef388090fab0d14dc218ec547de98521291a29db993cda1902a946c4561",
+  "target": "orthanc",
+  "target_desc": "orthanc (dicomweb https://orthanc.lab.example:8042/dicom-web, auth none, class lab)",
+  "target_info": {
+    "name": "orthanc",
+    "class": "lab",
+    "protocol": "dicomweb",
+    "endpoint": "https://orthanc.lab.example:8042/dicom-web"
+  },
+  "started": "2026-12-18T20:34:52.159510449Z",
+  "finished": "2026-12-18T20:34:54.315127155Z",
+  "steps": [
+    {
+      "id": "plaintext-refused",
+      "type": "tls_reject",
+      "status": "passed",
+      "messages": [
+        "1 assertion(s) checked; verdict pass"
+      ],
+      "started": "2026-12-18T20:34:52.603466729Z",
+      "duration": 161343680,
+      "verdict": "pass",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "orthanc",
+          "class": "lab",
+          "protocol": "dicomweb",
+          "endpoint": "https://orthanc.lab.example:8042/dicom-web"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "http",
+            "operation": "GET",
+            "endpoint": "https://orthanc.lab.example:8042/dicom-web/studies?limit=1",
+            "started": "2026-12-18T20:34:52.756Z",
+            "duration_ms": 0,
+            "outcome": "refused",
+            "http": {
+              "method": "GET",
+              "url": "https://orthanc.lab.example:8042/dicom-web/studies?limit=1",
+              "status": 0
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "id": "tls_reject.refused",
+            "subject": "plaintext",
+            "expected": "refused",
+            "actual": "refused",
+            "outcome": "pass",
+            "message": "connection_closed: the target closed the connection without answering"
+          }
+        ],
+        "redactions": 0
+      }
+    },
+    {
+      "id": "tls10-refused",
+      "type": "tls_reject",
+      "status": "passed",
+      "messages": [
+        "1 assertion(s) checked; verdict pass"
+      ],
+      "started": "2026-12-18T20:34:52.764822716Z",
+      "duration": 162992490,
+      "verdict": "pass",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "orthanc",
+          "class": "lab",
+          "protocol": "dicomweb",
+          "endpoint": "https://orthanc.lab.example:8042/dicom-web"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "tls",
+            "operation": "TLS-HANDSHAKE",
+            "endpoint": "https://orthanc.lab.example:8042/dicom-web",
+            "started": "2026-12-18T20:34:52.919Z",
+            "duration_ms": 0,
+            "outcome": "refused",
+            "error": {
+              "kind": "tls",
+              "message": "the target sent a TLS alert: TLSV1_ALERT_PROTOCOL_VERSION"
+            },
+            "tls": {
+              "version": "",
+              "cipher": "",
+              "verified": false,
+              "client_cert_sent": false
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "id": "tls_reject.refused",
+            "subject": "TLS 1.0 only",
+            "expected": "refused",
+            "actual": "refused",
+            "outcome": "pass",
+            "message": "handshake_alert: the target sent a TLS alert: TLSV1_ALERT_PROTOCOL_VERSION"
+          }
+        ],
+        "redactions": 0
+      }
+    },
+    {
+      "id": "tls11-refused",
+      "type": "tls_reject",
+      "status": "passed",
+      "messages": [
+        "1 assertion(s) checked; verdict pass"
+      ],
+      "started": "2026-12-18T20:34:52.927827907Z",
+      "duration": 163978142,
+      "verdict": "pass",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "orthanc",
+          "class": "lab",
+          "protocol": "dicomweb",
+          "endpoint": "https://orthanc.lab.example:8042/dicom-web"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "tls",
+            "operation": "TLS-HANDSHAKE",
+            "endpoint": "https://orthanc.lab.example:8042/dicom-web",
+            "started": "2026-12-18T20:34:53.084Z",
+            "duration_ms": 0,
+            "outcome": "refused",
+            "error": {
+              "kind": "tls",
+              "message": "the target sent a TLS alert: TLSV1_ALERT_PROTOCOL_VERSION"
+            },
+            "tls": {
+              "version": "",
+              "cipher": "",
+              "verified": false,
+              "client_cert_sent": false
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "id": "tls_reject.refused",
+            "subject": "TLS 1.1 only",
+            "expected": "refused",
+            "actual": "refused",
+            "outcome": "pass",
+            "message": "handshake_alert: the target sent a TLS alert: TLSV1_ALERT_PROTOCOL_VERSION"
+          }
+        ],
+        "redactions": 0
+      }
+    },
+    {
+      "id": "pqc-readiness",
+      "type": "tls_pq",
+      "status": "passed",
+      "messages": [
+        "Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps.",
+        "probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-18T20:34:53Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384",
+        "probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-18T20:34:53Z: TLSv1.3, group x25519 (classical), cipher TLS_AES_256_GCM_SHA384",
+        "probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-18T20:34:53Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384",
+        "probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-18T20:34:53Z: refused by the target (TLS alert 40)",
+        "probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-18T20:34:53Z: TLSv1.2, group x25519 (classical), cipher ECDHE-ECDSA-AES256-GCM-SHA384",
+        "warn tls_pq.classical_tls13_accepted classical offer: expected refused, got TLSv1.3, group x25519 (classical) classical key exchange accepted on TLS 1.3: the target could refuse classical groups on TLS 1.3 and still meet DICOM PS3.15 B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035)",
+        "warn tls_pq.classical_tls12_accepted tls12 offer: expected refused, got TLSv1.2, group x25519 (classical) classical key exchange accepted on TLS 1.2, which cannot carry ML-KEM; DICOM PS3.15 B.12/B.13 servers must support TLS 1.2, so removing it (TLS 1.3 only, or a gateway for TLS 1.2 clients) takes the link outside B.12/B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035)",
+        "6 assertion(s) checked; verdict pass with warnings"
+      ],
+      "started": "2026-12-18T20:34:53.091817901Z",
+      "duration": 868201254,
+      "details": {
+        "classical": "{\"argv\": [\"s_client\", \"-connect\", \"orthanc.lab.example:8042\", \"-no-interactive\", \"-no_ticket\", \"-showcerts\", \"-verify_return_error\", \"-min_protocol\", \"TLSv1.2\", \"-groups\", \"x25519:secp256r1:secp384r1:secp521r1\", \"-servername\", \"orthanc.lab.example\", \"-verify_hostname\", \"orthanc.lab.example\", \"-CAfile\", \"/pki/ca.crt\"], \"ciphersuites\": \"\", \"client_cert_sent\": false, \"duration_ms\": 7, \"endpoint\": \"orthanc.lab.example:8042\", \"exit\": 0, \"groups\": \"x25519:secp256r1:secp384r1:secp521r1\", \"offer\": \"classical\", \"started\": \"2026-12-18T20:34:53.421Z\", \"stderr\": \"Connecting to 172.26.0.4\\ndepth=1 O=LibreDVT RC cross-check, CN=RC cross-check CA\\nverify return:1\\ndepth=0 O=LibreDVT RC cross-check, CN=orthanc.lab.example\\nverify return:1\\n\", \"stdout\": \"CONNECTED(00000003)\\n---\\nCertificate chain\\n 0 s:O=LibreDVT RC cross-check, CN=orthanc.lab.example\\n   i:O=LibreDVT RC cross-check, CN=RC cross-check CA\\n   a:PKEY: EC, (secp384r1); sigalg: ecdsa-with-SHA384\\n   v:NotBefore: Dec 18 20:34:40 2026 GMT; NotAfter: Dec 20 20:34:40 2026 GMT\\n-----BEGIN CERTIFICATE-----\\nMIICCDCCAY+gAwIBAgIUTyGVcSm9v+iIpNOTomJrn3x7nn0wCgYIKoZIzj0EAwMw\\nPjEgMB4GA1UECgwXTGlicmVEVlQgUkMgY3Jvc3MtY2hlY2sxGjAYBgNVBAMMEVJD\\nIGNyb3NzLWNoZWNrIENBMB4XDTI2MTIxODIwMzQ0MFoXDTI2MTIyMDIwMzQ0MFow\\nQDEgMB4GA1UECgwXTGlicmVEVlQgUkMgY3Jvc3MtY2hlY2sxHDAaBgNVBAMME29y\\ndGhhbmMubGFiLmV4YW1wbGUwdjAQBgcqhkjOPQIBBgUrgQQAIgNiAAQiktTjcSaQ\\nyozBR70UAy0rZjwatgnxii8KX1SK4mAzFUMhMnOmB2LSrGoN80cUxVp7UCth5zxM\\nmftVYAp5zrL44bsCLfWI0yHc1UO4jijAMktLjr7k9udd/lh7nX5WfrGjTDBKMB4G\\nA1UdEQQXMBWCE29ydGhhbmMubGFiLmV4YW1wbGUwHQYDVR0lBBYwFAYIKwYBBQUH\\nAwEGCCsGAQUFBwMCMAkGA1UdEwQCMAAwCgYIKoZIzj0EAwMDZwAwZAIwc4XwkF6G\\nq60biVuffQV+90bjTDU+GpRNqTbfTkM/gr4wSeCdy3D25BLyv71lViSDAjBPxb5x\\n7QUq43HfTSjP9PHFyCo/Ul9C9lODgK7g6yRocLWdE2aVBh2mmD9BjFztHP0=\\n-----END CERTIFICATE-----\\n---\\nServer certificate\\nsubject=O=LibreDVT RC cross-check, CN=orthanc.lab.example\\nissuer=O=LibreDVT RC cross-check, CN=RC cross-check CA\\n---\\nNo client certificate CA names sent\\nPeer signing digest: SHA384\\nPeer signature type: ecdsa_secp384r1_sha384\\nPeer Temp Key: X25519, 253 bits\\n---\\nSSL handshake has read 952 bytes and written 409 bytes\\nVerification: OK\\nVerified peername: orthanc.lab.example\\n---\\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\\nProtocol: TLSv1.3\\nServer public key is 384 bit\\nThis TLS version forbids renegotiation.\\nCompression: NONE\\nExpansion: NONE\\nNo ALPN negotiated\\nEarly data was not sent\\nVerify return code: 0 (ok)\\n---\\n\", \"timed_out\": false, \"tls_max\": \"\", \"truncated\": false}\n",
+        "cnsa": "{\"argv\": [\"s_client\", \"-connect\", \"orthanc.lab.example:8042\", \"-no-interactive\", \"-no_ticket\", \"-showcerts\", \"-verify_return_error\", \"-min_protocol\", \"TLSv1.2\", \"-groups\", \"SecP384r1MLKEM1024:MLKEM1024\", \"-ciphersuites\", \"TLS_AES_256_GCM_SHA384\", \"-servername\", \"orthanc.lab.example\", \"-verify_hostname\", \"orthanc.lab.example\", \"-CAfile\", \"/pki/ca.crt\"], \"ciphersuites\": \"TLS_AES_256_GCM_SHA384\", \"client_cert_sent\": false, \"duration_ms\": 5, \"endpoint\": \"orthanc.lab.example:8042\", \"exit\": 1, \"groups\": \"SecP384r1MLKEM1024:MLKEM1024\", \"offer\": \"cnsa\", \"started\": \"2026-12-18T20:34:53.770Z\", \"stderr\": \"Connecting to 172.26.0.4\\n80477E99E67F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40\\n\", \"stdout\": \"CONNECTED(00000003)\\n---\\nno peer certificate available\\n---\\nNo client certificate CA names sent\\nNegotiated TLS1.3 group: \u003cNULL\u003e\\n---\\nSSL handshake has read 7 bytes and written 1946 bytes\\nVerification: OK\\n---\\nNew, (NONE), Cipher is (NONE)\\nProtocol: TLSv1.3\\nThis TLS version forbids renegotiation.\\nCompression: NONE\\nExpansion: NONE\\nNo ALPN negotiated\\nEarly data was not sent\\nVerify return code: 0 (ok)\\n---\\n\", \"timed_out\": false, \"tls_max\": \"\", \"truncated\": false}\n",
+        "default": "{\"argv\": [\"s_client\", \"-connect\", \"orthanc.lab.example:8042\", \"-no-interactive\", \"-no_ticket\", \"-showcerts\", \"-verify_return_error\", \"-min_protocol\", \"TLSv1.2\", \"-groups\", \"*X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072\", \"-servername\", \"orthanc.lab.example\", \"-verify_hostname\", \"orthanc.lab.example\", \"-CAfile\", \"/pki/ca.crt\"], \"ciphersuites\": \"\", \"client_cert_sent\": false, \"duration_ms\": 9, \"endpoint\": \"orthanc.lab.example:8042\", \"exit\": 0, \"groups\": \"*X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072\", \"offer\": \"default\", \"started\": \"2026-12-18T20:34:53.248Z\", \"stderr\": \"Connecting to 172.26.0.4\\ndepth=1 O=LibreDVT RC cross-check, CN=RC cross-check CA\\nverify return:1\\ndepth=0 O=LibreDVT RC cross-check, CN=orthanc.lab.example\\nverify return:1\\n\", \"stdout\": \"CONNECTED(00000003)\\n---\\nCertificate chain\\n 0 s:O=LibreDVT RC cross-check, CN=orthanc.lab.example\\n   i:O=LibreDVT RC cross-check, CN=RC cross-check CA\\n   a:PKEY: EC, (secp384r1); sigalg: ecdsa-with-SHA384\\n   v:NotBefore: Dec 18 20:34:40 2026 GMT; NotAfter: Dec 20 20:34:40 2026 GMT\\n-----BEGIN CERTIFICATE-----\\nMIICCDCCAY+gAwIBAgIUTyGVcSm9v+iIpNOTomJrn3x7nn0wCgYIKoZIzj0EAwMw\\nPjEgMB4GA1UECgwXTGlicmVEVlQgUkMgY3Jvc3MtY2hlY2sxGjAYBgNVBAMMEVJD\\nIGNyb3NzLWNoZWNrIENBMB4XDTI2MTIxODIwMzQ0MFoXDTI2MTIyMDIwMzQ0MFow\\nQDEgMB4GA1UECgwXTGlicmVEVlQgUkMgY3Jvc3MtY2hlY2sxHDAaBgNVBAMME29y\\ndGhhbmMubGFiLmV4YW1wbGUwdjAQBgcqhkjOPQIBBgUrgQQAIgNiAAQiktTjcSaQ\\nyozBR70UAy0rZjwatgnxii8KX1SK4mAzFUMhMnOmB2LSrGoN80cUxVp7UCth5zxM\\nmftVYAp5zrL44bsCLfWI0yHc1UO4jijAMktLjr7k9udd/lh7nX5WfrGjTDBKMB4G\\nA1UdEQQXMBWCE29ydGhhbmMubGFiLmV4YW1wbGUwHQYDVR0lBBYwFAYIKwYBBQUH\\nAwEGCCsGAQUFBwMCMAkGA1UdEwQCMAAwCgYIKoZIzj0EAwMDZwAwZAIwc4XwkF6G\\nq60biVuffQV+90bjTDU+GpRNqTbfTkM/gr4wSeCdy3D25BLyv71lViSDAjBPxb5x\\n7QUq43HfTSjP9PHFyCo/Ul9C9lODgK7g6yRocLWdE2aVBh2mmD9BjFztHP0=\\n-----END CERTIFICATE-----\\n---\\nServer certificate\\nsubject=O=LibreDVT RC cross-check, CN=orthanc.lab.example\\nissuer=O=LibreDVT RC cross-check, CN=RC cross-check CA\\n---\\nNo client certificate CA names sent\\nPeer signing digest: SHA384\\nPeer signature type: ecdsa_secp384r1_sha384\\nNegotiated TLS1.3 group: X25519MLKEM768\\n---\\nSSL handshake has read 2020 bytes and written 1637 bytes\\nVerification: OK\\nVerified peername: orthanc.lab.example\\n---\\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\\nProtocol: TLSv1.3\\nServer public key is 384 bit\\nThis TLS version forbids renegotiation.\\nCompression: NONE\\nExpansion: NONE\\nNo ALPN negotiated\\nEarly data was not sent\\nVerify return code: 0 (ok)\\n---\\n\", \"timed_out\": false, \"tls_max\": \"\", \"truncated\": false}\n",
+        "pq": "{\"argv\": [\"s_client\", \"-connect\", \"orthanc.lab.example:8042\", \"-no-interactive\", \"-no_ticket\", \"-showcerts\", \"-verify_return_error\", \"-min_protocol\", \"TLSv1.2\", \"-groups\", \"X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024\", \"-servername\", \"orthanc.lab.example\", \"-verify_hostname\", \"orthanc.lab.example\", \"-CAfile\", \"/pki/ca.crt\"], \"ciphersuites\": \"\", \"client_cert_sent\": false, \"duration_ms\": 9, \"endpoint\": \"orthanc.lab.example:8042\", \"exit\": 0, \"groups\": \"X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024\", \"offer\": \"pq\", \"started\": \"2026-12-18T20:34:53.595Z\", \"stderr\": \"Connecting to 172.26.0.4\\ndepth=1 O=LibreDVT RC cross-check, CN=RC cross-check CA\\nverify return:1\\ndepth=0 O=LibreDVT RC cross-check, CN=orthanc.lab.example\\nverify return:1\\n\", \"stdout\": \"CONNECTED(00000003)\\n---\\nCertificate chain\\n 0 s:O=LibreDVT RC cross-check, CN=orthanc.lab.example\\n   i:O=LibreDVT RC cross-check, CN=RC cross-check CA\\n   a:PKEY: EC, (secp384r1); sigalg: ecdsa-with-SHA384\\n   v:NotBefore: Dec 18 20:34:40 2026 GMT; NotAfter: Dec 20 20:34:40 2026 GMT\\n-----BEGIN CERTIFICATE-----\\nMIICCDCCAY+gAwIBAgIUTyGVcSm9v+iIpNOTomJrn3x7nn0wCgYIKoZIzj0EAwMw\\nPjEgMB4GA1UECgwXTGlicmVEVlQgUkMgY3Jvc3MtY2hlY2sxGjAYBgNVBAMMEVJD\\nIGNyb3NzLWNoZWNrIENBMB4XDTI2MTIxODIwMzQ0MFoXDTI2MTIyMDIwMzQ0MFow\\nQDEgMB4GA1UECgwXTGlicmVEVlQgUkMgY3Jvc3MtY2hlY2sxHDAaBgNVBAMME29y\\ndGhhbmMubGFiLmV4YW1wbGUwdjAQBgcqhkjOPQIBBgUrgQQAIgNiAAQiktTjcSaQ\\nyozBR70UAy0rZjwatgnxii8KX1SK4mAzFUMhMnOmB2LSrGoN80cUxVp7UCth5zxM\\nmftVYAp5zrL44bsCLfWI0yHc1UO4jijAMktLjr7k9udd/lh7nX5WfrGjTDBKMB4G\\nA1UdEQQXMBWCE29ydGhhbmMubGFiLmV4YW1wbGUwHQYDVR0lBBYwFAYIKwYBBQUH\\nAwEGCCsGAQUFBwMCMAkGA1UdEwQCMAAwCgYIKoZIzj0EAwMDZwAwZAIwc4XwkF6G\\nq60biVuffQV+90bjTDU+GpRNqTbfTkM/gr4wSeCdy3D25BLyv71lViSDAjBPxb5x\\n7QUq43HfTSjP9PHFyCo/Ul9C9lODgK7g6yRocLWdE2aVBh2mmD9BjFztHP0=\\n-----END CERTIFICATE-----\\n---\\nServer certificate\\nsubject=O=LibreDVT RC cross-check, CN=orthanc.lab.example\\nissuer=O=LibreDVT RC cross-check, CN=RC cross-check CA\\n---\\nNo client certificate CA names sent\\nPeer signing digest: SHA384\\nPeer signature type: ecdsa_secp384r1_sha384\\nNegotiated TLS1.3 group: X25519MLKEM768\\n---\\nSSL handshake has read 2018 bytes and written 1583 bytes\\nVerification: OK\\nVerified peername: orthanc.lab.example\\n---\\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\\nProtocol: TLSv1.3\\nServer public key is 384 bit\\nThis TLS version forbids renegotiation.\\nCompression: NONE\\nExpansion: NONE\\nNo ALPN negotiated\\nEarly data was not sent\\nVerify return code: 0 (ok)\\n---\\n\", \"timed_out\": false, \"tls_max\": \"\", \"truncated\": false}\n",
+        "tls12": "{\"argv\": [\"s_client\", \"-connect\", \"orthanc.lab.example:8042\", \"-no-interactive\", \"-no_ticket\", \"-showcerts\", \"-verify_return_error\", \"-min_protocol\", \"TLSv1.2\", \"-groups\", \"x25519:secp256r1:secp384r1:secp521r1\", \"-max_protocol\", \"TLSv1.2\", \"-servername\", \"orthanc.lab.example\", \"-verify_hostname\", \"orthanc.lab.example\", \"-CAfile\", \"/pki/ca.crt\"], \"ciphersuites\": \"\", \"client_cert_sent\": false, \"duration_ms\": 9, \"endpoint\": \"orthanc.lab.example:8042\", \"exit\": 0, \"groups\": \"x25519:secp256r1:secp384r1:secp521r1\", \"offer\": \"tls12\", \"started\": \"2026-12-18T20:34:53.943Z\", \"stderr\": \"Connecting to 172.26.0.4\\ndepth=1 O=LibreDVT RC cross-check, CN=RC cross-check CA\\nverify return:1\\ndepth=0 O=LibreDVT RC cross-check, CN=orthanc.lab.example\\nverify return:1\\n\", \"stdout\": \"CONNECTED(00000003)\\n---\\nCertificate chain\\n 0 s:O=LibreDVT RC cross-check, CN=orthanc.lab.example\\n   i:O=LibreDVT RC cross-check, CN=RC cross-check CA\\n   a:PKEY: EC, (secp384r1); sigalg: ecdsa-with-SHA384\\n   v:NotBefore: Dec 18 20:34:40 2026 GMT; NotAfter: Dec 20 20:34:40 2026 GMT\\n-----BEGIN CERTIFICATE-----\\nMIICCDCCAY+gAwIBAgIUTyGVcSm9v+iIpNOTomJrn3x7nn0wCgYIKoZIzj0EAwMw\\nPjEgMB4GA1UECgwXTGlicmVEVlQgUkMgY3Jvc3MtY2hlY2sxGjAYBgNVBAMMEVJD\\nIGNyb3NzLWNoZWNrIENBMB4XDTI2MTIxODIwMzQ0MFoXDTI2MTIyMDIwMzQ0MFow\\nQDEgMB4GA1UECgwXTGlicmVEVlQgUkMgY3Jvc3MtY2hlY2sxHDAaBgNVBAMME29y\\ndGhhbmMubGFiLmV4YW1wbGUwdjAQBgcqhkjOPQIBBgUrgQQAIgNiAAQiktTjcSaQ\\nyozBR70UAy0rZjwatgnxii8KX1SK4mAzFUMhMnOmB2LSrGoN80cUxVp7UCth5zxM\\nmftVYAp5zrL44bsCLfWI0yHc1UO4jijAMktLjr7k9udd/lh7nX5WfrGjTDBKMB4G\\nA1UdEQQXMBWCE29ydGhhbmMubGFiLmV4YW1wbGUwHQYDVR0lBBYwFAYIKwYBBQUH\\nAwEGCCsGAQUFBwMCMAkGA1UdEwQCMAAwCgYIKoZIzj0EAwMDZwAwZAIwc4XwkF6G\\nq60biVuffQV+90bjTDU+GpRNqTbfTkM/gr4wSeCdy3D25BLyv71lViSDAjBPxb5x\\n7QUq43HfTSjP9PHFyCo/Ul9C9lODgK7g6yRocLWdE2aVBh2mmD9BjFztHP0=\\n-----END CERTIFICATE-----\\n---\\nServer certificate\\nsubject=O=LibreDVT RC cross-check, CN=orthanc.lab.example\\nissuer=O=LibreDVT RC cross-check, CN=RC cross-check CA\\n---\\nNo client certificate CA names sent\\nPeer signing digest: SHA256\\nPeer signature type: ecdsa_secp256r1_sha256\\nPeer Temp Key: X25519, 253 bits\\n---\\nSSL handshake has read 853 bytes and written 306 bytes\\nVerification: OK\\nVerified peername: orthanc.lab.example\\n---\\nNew, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384\\nProtocol: TLSv1.2\\nServer public key is 384 bit\\nSecure Renegotiation IS supported\\nCompression: NONE\\nExpansion: NONE\\nNo ALPN negotiated\\nVerify return code: 0 (ok)\\n---\\n\", \"timed_out\": false, \"tls_max\": \"1.2\", \"truncated\": false}\n"
+      },
+      "verdict": "pass with warnings",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "orthanc",
+          "class": "lab",
+          "protocol": "dicomweb",
+          "endpoint": "https://orthanc.lab.example:8042/dicom-web"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "tls",
+            "operation": "TLS-PROBE",
+            "endpoint": "orthanc.lab.example:8042",
+            "started": "2026-12-18T20:34:53.248Z",
+            "duration_ms": 9,
+            "outcome": "completed",
+            "probe": {
+              "offer": "default",
+              "groups": "*X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072",
+              "outcome": "completed",
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "group": "X25519MLKEM768",
+              "group_class": "pq-hybrid",
+              "group_source": "Negotiated TLS1.3 group",
+              "signature_type": "ecdsa_secp384r1_sha384",
+              "signature_type_status": "ok",
+              "signature_type_class": "classical",
+              "authentication": "classical",
+              "certificates": [
+                {
+                  "subject": "CN=orthanc.lab.example,O=LibreDVT RC cross-check",
+                  "key": "EC P-384",
+                  "signature": "ECDSA-SHA384",
+                  "status": "ok",
+                  "cnsa": true,
+                  "auth_class": "classical",
+                  "sha256": "49364c90e08529011a8eec490a435c315d85c260e8524d068335a9ce78539205"
+                }
+              ],
+              "client_cert_sent": false
+            }
+          },
+          {
+            "seq": 2,
+            "protocol": "tls",
+            "operation": "TLS-PROBE",
+            "endpoint": "orthanc.lab.example:8042",
+            "started": "2026-12-18T20:34:53.421Z",
+            "duration_ms": 7,
+            "outcome": "completed",
+            "probe": {
+              "offer": "classical",
+              "groups": "x25519:secp256r1:secp384r1:secp521r1",
+              "outcome": "completed",
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "group": "x25519",
+              "group_class": "classical",
+              "group_source": "Peer Temp Key",
+              "signature_type": "ecdsa_secp384r1_sha384",
+              "signature_type_status": "ok",
+              "signature_type_class": "classical",
+              "authentication": "classical",
+              "certificates": [
+                {
+                  "subject": "CN=orthanc.lab.example,O=LibreDVT RC cross-check",
+                  "key": "EC P-384",
+                  "signature": "ECDSA-SHA384",
+                  "status": "ok",
+                  "cnsa": true,
+                  "auth_class": "classical",
+                  "sha256": "49364c90e08529011a8eec490a435c315d85c260e8524d068335a9ce78539205"
+                }
+              ],
+              "client_cert_sent": false
+            }
+          },
+          {
+            "seq": 3,
+            "protocol": "tls",
+            "operation": "TLS-PROBE",
+            "endpoint": "orthanc.lab.example:8042",
+            "started": "2026-12-18T20:34:53.595Z",
+            "duration_ms": 9,
+            "outcome": "completed",
+            "probe": {
+              "offer": "pq",
+              "groups": "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024",
+              "outcome": "completed",
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "group": "X25519MLKEM768",
+              "group_class": "pq-hybrid",
+              "group_source": "Negotiated TLS1.3 group",
+              "signature_type": "ecdsa_secp384r1_sha384",
+              "signature_type_status": "ok",
+              "signature_type_class": "classical",
+              "authentication": "classical",
+              "certificates": [
+                {
+                  "subject": "CN=orthanc.lab.example,O=LibreDVT RC cross-check",
+                  "key": "EC P-384",
+                  "signature": "ECDSA-SHA384",
+                  "status": "ok",
+                  "cnsa": true,
+                  "auth_class": "classical",
+                  "sha256": "49364c90e08529011a8eec490a435c315d85c260e8524d068335a9ce78539205"
+                }
+              ],
+              "client_cert_sent": false
+            }
+          },
+          {
+            "seq": 4,
+            "protocol": "tls",
+            "operation": "TLS-PROBE",
+            "endpoint": "orthanc.lab.example:8042",
+            "started": "2026-12-18T20:34:53.77Z",
+            "duration_ms": 5,
+            "outcome": "refused",
+            "probe": {
+              "offer": "cnsa",
+              "groups": "SecP384r1MLKEM1024:MLKEM1024",
+              "ciphersuites": "TLS_AES_256_GCM_SHA384",
+              "outcome": "refused",
+              "detail": "the target refused the offer (TLS alert 40, handshake_failure)",
+              "alert": 40,
+              "client_cert_sent": false
+            }
+          },
+          {
+            "seq": 5,
+            "protocol": "tls",
+            "operation": "TLS-PROBE",
+            "endpoint": "orthanc.lab.example:8042",
+            "started": "2026-12-18T20:34:53.943Z",
+            "duration_ms": 9,
+            "outcome": "completed",
+            "probe": {
+              "offer": "tls12",
+              "groups": "x25519:secp256r1:secp384r1:secp521r1",
+              "tls_max": "1.2",
+              "outcome": "completed",
+              "version": "TLSv1.2",
+              "cipher": "ECDHE-ECDSA-AES256-GCM-SHA384",
+              "group": "x25519",
+              "group_class": "classical",
+              "group_source": "Peer Temp Key",
+              "signature_type": "ecdsa_secp256r1_sha256",
+              "signature_type_status": "ok",
+              "signature_type_class": "classical",
+              "authentication": "classical",
+              "certificates": [
+                {
+                  "subject": "CN=orthanc.lab.example,O=LibreDVT RC cross-check",
+                  "key": "EC P-384",
+                  "signature": "ECDSA-SHA384",
+                  "status": "ok",
+                  "cnsa": true,
+                  "auth_class": "classical",
+                  "sha256": "49364c90e08529011a8eec490a435c315d85c260e8524d068335a9ce78539205"
+                }
+              ],
+              "client_cert_sent": false
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "id": "tls_pq.default_pq",
+            "subject": "default offer",
+            "expected": "a pq-hybrid or pq group",
+            "actual": "X25519MLKEM768 (pq-hybrid)",
+            "outcome": "pass"
+          },
+          {
+            "id": "tls_pq.classical_tls13_accepted",
+            "subject": "classical offer",
+            "expected": "refused",
+            "actual": "TLSv1.3, group x25519 (classical)",
+            "outcome": "warn",
+            "message": "classical key exchange accepted on TLS 1.3: the target could refuse classical groups on TLS 1.3 and still meet DICOM PS3.15 B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035)"
+          },
+          {
+            "id": "tls_pq.classical_tls12_accepted",
+            "subject": "tls12 offer",
+            "expected": "refused",
+            "actual": "TLSv1.2, group x25519 (classical)",
+            "outcome": "warn",
+            "message": "classical key exchange accepted on TLS 1.2, which cannot carry ML-KEM; DICOM PS3.15 B.12/B.13 servers must support TLS 1.2, so removing it (TLS 1.3 only, or a gateway for TLS 1.2 clients) takes the link outside B.12/B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035)"
+          },
+          {
+            "id": "tls_pq.certificate_not_flagged",
+            "subject": "certificate 0 of the chain (CN=orthanc.lab.example,O=LibreDVT RC cross-check): EC P-384, ECDSA-SHA384",
+            "expected": "no flagged algorithm",
+            "actual": "ok",
+            "outcome": "pass"
+          },
+          {
+            "id": "tls_pq.signature_not_flagged",
+            "subject": "handshake signature type ecdsa_secp384r1_sha384 (TLSv1.3)",
+            "expected": "no flagged algorithm",
+            "actual": "ok",
+            "outcome": "pass"
+          },
+          {
+            "id": "tls_pq.signature_not_flagged",
+            "subject": "handshake signature type ecdsa_secp256r1_sha256 (TLSv1.2)",
+            "expected": "no flagged algorithm",
+            "actual": "ok",
+            "outcome": "pass"
+          }
+        ],
+        "redactions": 0
+      }
+    }
+  ],
+  "versions": {
+    "dicom-validator": "0.9.0",
+    "dicom3tools": "1.00.snapshot.20260927113651",
+    "libredvt": "0.3.0-rc.1",
+    "openssl-library": "OpenSSL 3.5.10 1 Dec 2026",
+    "openssl-tls-groups": "secp256r1:secp384r1:secp521r1:x25519:x448:brainpoolP256r1tls13:brainpoolP384r1tls13:brainpoolP512r1tls13:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192:MLKEM512:MLKEM768:MLKEM1024:SecP256r1MLKEM768:X25519MLKEM768:SecP384r1MLKEM1024",
+    "openssl-tool": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+    "pydicom": "3.0.2",
+    "pynetdicom": "3.0.4",
+    "python": "3.12.16",
+    "standard-edition": "2026d",
+    "worker": "0.2.0"
+  },
+  "verdict": "pass with warnings",
+  "identity_probe": {
+    "endpoint": "https://orthanc.lab.example:8042/dicom-web",
+    "started": "2026-12-18T20:34:54.295Z",
+    "probe": {
+      "offer": "default",
+      "groups": "*X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072",
+      "outcome": "completed",
+      "version": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "group": "X25519MLKEM768",
+      "group_class": "pq-hybrid",
+      "group_source": "Negotiated TLS1.3 group",
+      "signature_type": "ecdsa_secp384r1_sha384",
+      "signature_type_status": "ok",
+      "signature_type_class": "classical",
+      "authentication": "classical",
+      "certificates": [
+        {
+          "subject": "CN=orthanc.lab.example,O=LibreDVT RC cross-check",
+          "key": "EC P-384",
+          "signature": "ECDSA-SHA384",
+          "status": "ok",
+          "cnsa": true,
+          "auth_class": "classical",
+          "sha256": "49364c90e08529011a8eec490a435c315d85c260e8524d068335a9ce78539205"
+        }
+      ],
+      "client_cert_sent": false
+    }
+  },
+  "tls_settings": {
+    "min_version": "1.2",
+    "legacy_ciphers": "refuse",
+    "old_version_probes": "allowed",
+    "client_cert": false,
+    "trust": "configured CA file",
+    "revocation": "check",
+    "revocation_lookups": "off",
+    "crl_files": 0
+  },
+  "revocation": {
+    "endpoint": "https://orthanc.lab.example:8042/dicom-web",
+    "started": "2026-12-18T20:34:53.960030995Z",
+    "policy": "check",
+    "lookups": false,
+    "status": "no_source",
+    "leaf_sha256": "49364c90e08529011a8eec490a435c315d85c260e8524d068335a9ce78539205",
+    "probed": true,
+    "stapled": false,
+    "certificates": [
+      {
+        "subject": "CN=orthanc.lab.example,O=LibreDVT RC cross-check",
+        "sha256": "49364c90e08529011a8eec490a435c315d85c260e8524d068335a9ce78539205",
+        "status": "no_source"
+      }
+    ]
+  }
+}
