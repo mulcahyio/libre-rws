@@ -1,7 +1,7 @@
 # LibreDVT 0.3.0 release candidate 1 (not tagged)
 
 **Release candidate, approved for release on 2026-12-18** (decisions 46–48;
-wet signature pending). Written by Hermes (Claude), 2026-12-18, for issue
+wet-signed 2026-12-19, REC-0005). Written by Hermes (Claude), 2026-12-18, for issue
 #91 (Kanban `libre-pqc` card L4g). No tag and no images published yet. LibreDVT is a quality-system
 tool (QMS-SOP-011, high risk), not a medical device. Verification record:
 [`docs/dhf/libredvt/evidence/v0.3-rc/`](../dhf/libredvt/evidence/v0.3-rc/README.md).
@@ -98,8 +98,8 @@ reviewed again at the next release.
 - **Approved by Patrick Mulcahy in chat on 2026-12-18** ("Approve 1,2,and
   3."; decision-log entries 46–48): the push and pull request, the tool
   validation (*LibreDVT 0.3 release candidate*) and the v0.3 residual-risk
-  statement (§6), and the tag `libredvt-v0.3.0` after the merge. His wet
-  signature on approval record `DVT-REC-0.3.0-rc.1` is pending.
+  statement (§6), and the tag `libredvt-v0.3.0` after the merge. He signed
+  approval record `DVT-REC-0.3.0-rc.1` by hand on 2026-12-19 (REC-0005).
 
 ## Pull requests
 

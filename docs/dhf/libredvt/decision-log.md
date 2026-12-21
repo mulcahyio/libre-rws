@@ -21,6 +21,7 @@
 | 1.6 | 2026-12-14 | Entries 42–44 added: post-quantum gap analysis LS-DVT-PQC-GAP-001 decisions LS-DVT-Q-01…03 (issue #73) | Hermes (Claude), on Patrick Mulcahy's wet-signed approval of 2026-12-14 |
 | 1.7 | 2026-12-18 | Entry 45 added: the four proposed defaults of the v0.3 plan, confirmed on 2026-12-11 and to be recorded "when the 0.3 release is prepared" (`v0.3-plan.md`); recorded with the 0.3.0-rc.1 tool validation (issue #91) | Hermes (Claude) |
 | 1.8 | 2026-12-18 | Entries 46–48 added: Patrick Mulcahy's approval in chat of the 0.3.0-rc.1 push and pull request, the v0.3 tool validation and residual-risk statement, and the tag `libredvt-v0.3.0` (issue #91); wet-signed record `DVT-REC-0.3.0-rc.1` pending | Hermes (Claude) |
+| 1.9 | 2026-12-21 | Wet-signed approval record `DVT-REC-0.3.0-rc.1` recorded (REC-0005): entries 45–48 confirmed | Hermes (Claude) |
 
 ## Rules
 
@@ -261,12 +262,16 @@ validation and the residual-risk statement, (3) the tag `libredvt-v0.3.0`
 after the merge. As for 0.2 (entry 24), the controlling record is his wet
 signature on the approval record `DVT-REC-0.3.0-rc.1` (vault
 `Projects/Libre RWS/Release Records/`), which he asked to receive for
-signature; until the scan is recorded these entries rest on the chat
-approval.
+signature; signed 2026-12-19 09:00 EST, outcome "Approved", no comments, every page
+initialled (REC-0005, scan SHA-256 `e9f0fa70915a9987e63944855d5c68c5389ec60df9bfb54730695c7c3de5bbc7`;
+recorded 2026-12-21). The four per-item Approve/Change fields in its §1
+(entries 45–48) were left unmarked; the overall outcome "Approved" with no
+changes covers all four. A first scan of 2026-12-21 with the outcome blank
+is kept in the vault as `…-first-scan-incomplete.pdf` and is not the record.
 
 | # | Decision | Status | Where applied |
 |---|---|---|---|
 | 46 | Push `feat/libredvt-0.3-rc` and open the pull request for issue #91 | Final | pull request for #91 |
-| 47 | Approve the tool-validation record *LibreDVT 0.3 release candidate* and the v0.3 residual-risk statement (risk analysis §6) | Final (chat); wet signature pending | `docs/qms/tool-validation/README.md`, `risk-management.md` §6, release notes |
-| 48 | Tag name `libredvt-v0.3.0`, made after the merge from the merge commit on `master`, signed by Patrick Mulcahy with the release-signing keys (proposed default 4, entry 45); image built from the tag with `VERSION=0.3.0` | Final (chat) | release notes; tag not made yet |
+| 47 | Approve the tool-validation record *LibreDVT 0.3 release candidate* and the v0.3 residual-risk statement (risk analysis §6) | Final (wet-signed 2026-12-19, REC-0005) | `docs/qms/tool-validation/README.md`, `risk-management.md` §6, release notes |
+| 48 | Tag name `libredvt-v0.3.0`, made after the merge from the merge commit on `master`, signed by Patrick Mulcahy with the release-signing keys (proposed default 4, entry 45); image built from the tag with `VERSION=0.3.0` | Final (wet-signed 2026-12-19, REC-0005) | release notes; tag not made yet |
 

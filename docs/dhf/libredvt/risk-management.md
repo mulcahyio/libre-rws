@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | DHF-DVT-RISK |
-| Status | **DRAFT for approval** (written 2026-11-10 by Hermes/Claude). The v0.2 residual-risk statement (§5) was **approved by Patrick Mulcahy on 2026-12-01** (decision 24, [decision log](decision-log.md)). The v0.3 residual-risk statement (§6) was **approved by him in chat on 2026-12-18** (decision 47; wet-signed record pending) |
+| Status | **DRAFT for approval** (written 2026-11-10 by Hermes/Claude). The v0.2 residual-risk statement (§5) was **approved by Patrick Mulcahy on 2026-12-01** (decision 24, [decision log](decision-log.md)). The v0.3 residual-risk statement (§6) was **approved by him in chat on 2026-12-18** (decision 47; wet-signed 2026-12-19, REC-0005) |
 | Procedure | QMS-SOP-011 (risk-based tool validation); QMS-SOP-003 used for the structure only |
 | Related | `SRS.md`, `architecture.md`, `docs/qms/tool-validation/README.md` (LibreDVT section), [`decision-log.md`](decision-log.md) (DHF-DVT-DECLOG, Patrick Mulcahy's decisions of 2026-12-01; source Google Doc `105SeQ3hOAHBQeHPIZ_1NC2hrXDQPKRECYsxDBy0_gpo`, last edited 2026-12-01 09:55 EST) |
 
@@ -223,14 +223,15 @@ save (22) and the TLS form behaviour (23), as well as the TLS items 13–15
 and 17, stay on their current, safer defaults until each evaluation card is
 decided. None of them changes this conclusion.
 
-## 6. v0.3 residual risk (approved 2026-12-18, wet signature pending)
+## 6. v0.3 residual risk (approved; wet-signed 2026-12-19)
 
 Statement for LibreDVT 0.3.0-rc.1, written 2026-12-18 by Hermes/Claude
 after card L4g (issue #91). Evidence: `evidence/v0.3-rc/README.md`; tool
 validation: `docs/qms/tool-validation/README.md` (section *LibreDVT 0.3
 release candidate*). **Approved by Patrick Mulcahy in chat on 2026-12-18**
 (decision 47, [`decision-log.md`](decision-log.md)); the controlling record
-is his wet signature on `DVT-REC-0.3.0-rc.1`, pending.
+is his wet signature on `DVT-REC-0.3.0-rc.1`, signed 2026-12-19 09:00 EST
+(REC-0005, [records index](../../qms/records-index.md)).
 
 | Hazard | Controls verified | What remains | Residual risk |
 |---|---|---|---|

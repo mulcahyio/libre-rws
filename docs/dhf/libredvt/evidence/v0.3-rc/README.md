@@ -1,6 +1,6 @@
 # Evidence: LibreDVT 0.3.0 release candidate 1 (card L4g)
 
-**Approved by Patrick Mulcahy in chat on 2026-12-18** (decision 47; wet-signed record `DVT-REC-0.3.0-rc.1` pending). Written 2026-12-18 by Hermes (Claude) for issue
+**Approved by Patrick Mulcahy in chat on 2026-12-18** (decision 47; wet-signed record `DVT-REC-0.3.0-rc.1`, 2026-12-19, REC-0005). Written 2026-12-18 by Hermes (Claude) for issue
 #91 (Kanban `libre-pqc` card L4g, `t_cb98788e`).
 This folder is the verification record of the release candidate; the
 tool-validation summary is in `docs/qms/tool-validation/README.md` (section

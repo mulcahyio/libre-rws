@@ -29,7 +29,7 @@ LibreDCM's behaviour unless stated.
   decision-log entry 45 (the v0.3 plan's proposed defaults) and the
   decision-44 watch-item review. Approved by Patrick Mulcahy in chat on
   2026-12-18 (decision-log entries 46–48: pull request, tool validation and
-  residual risk, tag `libredvt-v0.3.0`; wet-signed record pending); no
+  residual risk, tag `libredvt-v0.3.0`; wet-signed record DVT-REC-0.3.0-rc.1, REC-0005); no
   tag yet. The secret check copied from card L4f now ignores key lines that
   hold only public-key bytes and checks EC private scalars instead (it gave
   false positives on reports that print certificates). Documents, evidence
