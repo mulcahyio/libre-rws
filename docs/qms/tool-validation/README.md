@@ -33,6 +33,8 @@ command output from 2026-11-10 unless stated.
 | Orthanc + DICOMweb plugin | Orthanc 1.13.1, DICOMweb plugin 1.24 (`orthancteam/orthanc:26.11.1@sha256:25738bcd515926ac8d33cacf09729a410a32c0a65d6cb8e61bd86fce81a4cd30`) | Medium | Independent DICOMweb reference for the LibreDVT cross-check; stored files checked byte for byte through Orthanc's own REST API | Fit as a cross-check peer (test container only, not distributed) |
 | LibreDVT | 0.1.0-dev (branch `feat/libredvt-v0.1`; engines pinned in `modules/dvt/worker/requirements.txt`) | High | Scripted positive controls with the real engines (CI job `libredvt`), failure injection, mutation check, end-to-end comparison with DCMTK | Fit for v0.1 use, pending review |
 | LibreDVT 0.2 | 0.2.0-rc.1 (branch `feat/libredvt-0.2-rc`, image `libre/dvt:0.2.0-rc.1`; engines unchanged) | High | Positive and negative controls with the real engines, failure injection, mutation re-run of every v0.2 card on one commit, requirement-by-requirement test evidence, independent cross-checks against DCMTK 3.6.7, Orthanc + DICOMweb and LibreDCM | Fit for v0.2 use. **Approved by Patrick Mulcahy, 2026-12-01** (decision 24, [decision log](../../dhf/libredvt/decision-log.md)); re-validated 2026-12-01 after the base-image security fix (issue #42): unchanged; re-validated 2026-12-01 after the development-build name change (issue #44): release builds unchanged |
+| LibreDVT 0.3 | 0.3.0-rc.1 (`master` `09dd808`, image `libre/dvt:0.3.0-rc.1`; worker on Debian trixie, OpenSSL 3.5.10) | High | Real-engine tests (178 passed), mutation re-run of every v0.2 and v0.3 card (265 of 265 applicable killed), wire cross-check with tshark against DCMTK 3.6.9 / OpenSSL 3.5, DCMTK 3.6.7 and Orthanc (18 of 18 probes agree), comparison with 0.2.0 (0 differences), secret check | Fit for v0.3 use. **Approved by Patrick Mulcahy, 2026-12-18 in chat, wet-signed 2026-12-19** (decision 47, REC-0005, issue #91) |
+| DCMTK 3.6.9 (Debian trixie), tcpdump 4.99.6, Wireshark TShark 4.6.9 | as stated (`v0.3-rc/scripts/dcmtk-trixie.Dockerfile`; `nicolaka/netshoot` digest-pinned) | Medium | Independent references for the LibreDVT 0.3 cross-check: a TLS stack and a TLS decoder that share no code with LibreDVT's OpenSSL; tamper control caught | Fit for the cross-check |
 | Chromium headless (PDF printing) | 155.0.8059.84 (Arch Linux package) | Low (documentation only) | PDF of the sample audit checked by eye against the HTML | Fit for printing reports |
 | Libre WT system test (`scripts/e2e/wt-system-test.sh`, `.py`, `wt_make_data.py`, `wt_compare.py`) | repo version (card WT-0.2/9) | High | Positive control of the comparison, failure injection (no console; already-used console), tightened vacuous checks, independence from the product code, failures on real discrepancies during development | Fit for Libre WT 0.2 verification, pending review |
 | `scripts/e2e/wt-screenshots.mjs` | repo version (card WT-0.2/9) | Low (documentation only) | Negative control of its page-width check | Fit |
@@ -604,6 +606,109 @@ evaluation (13–17, 21–23) keep their current, safer defaults until decided.
 - **Conclusion:** release-build behaviour, and so the approved validation
   of LibreDVT 0.2, is unchanged; development builds identify as intended.
   Fit for the v0.2 intended use.
+
+## LibreDVT 0.3 release candidate (card L4g, 2026-12-18)
+
+(added 2026-12-18 by Hermes/Claude for issue #91, Kanban `libre-pqc` card
+L4g; evidence in `docs/dhf/libredvt/evidence/v0.3-rc/`)
+
+**Approval: Approved in chat** by Patrick Mulcahy, owner / management
+representative, on 2026-12-18 ("Approve 1,2,and 3.") — this record and the
+v0.3 residual-risk statement (`docs/dhf/libredvt/risk-management.md` §6),
+decision 47 of the [decision log](../../dhf/libredvt/decision-log.md). The
+controlling record is his wet signature on approval record
+`DVT-REC-0.3.0-rc.1`, **signed 2026-12-19 09:00 EST, outcome "Approved"**
+(REC-0005 in the [records index](../records-index.md), scan SHA-256
+`e9f0fa70…3de5bbc7`).
+
+- **Intended use (v0.3):** as for v0.2, plus post-quantum readiness
+  evidence: which key-exchange group a TLS target negotiates for given
+  offers, which certificate and signature algorithms it presents, whether
+  it still accepts classical-only key exchange, and certificate revocation
+  status (CRL/OCSP); the *PQC readiness audit* plans for client audits and
+  for LibreDCM's TLS policy levels (`docs/dhf/libredvt/intended-use.md`,
+  `v0.3-plan.md`). No claim that a target is protected against quantum
+  attacks: reports state what was negotiated and presented (DVT-SRS-169).
+- **Risk: high.** As for v0.2, plus a false post-quantum claim
+  (DVT-HAZ-011), a wrong revocation result (DVT-HAZ-012) and verdict drift
+  from the move to OpenSSL 3.5 (DVT-HAZ-013).
+- **Configuration:** module code of `master` `09dd808` (branch
+  `feat/libredvt-0.3-rc` changes documents, evidence and the user guide
+  `modules/dvt/README.md` only); image
+  `libre/dvt:0.3.0-rc.1`
+  (`sha256:42900ff9526652ed046ba16679b67a1a2546571842b115804708d098b1e26224`),
+  test stage `libre/dvt-test:0.3-rc`. Worker base
+  `python:3.12-slim-trixie` (digest-pinned) with OpenSSL 3.5.10; Go 1.27
+  for the binary. Peers: LibreDCM `libre/dcm:dvt-0.3-rc` from the same
+  snapshot; DCMTK 3.6.7 / OpenSSL 3.0.22 (`rws-e2e-dcmtk`); DCMTK 3.6.9 /
+  OpenSSL 3.5.9 (Debian trixie, `evidence/v0.3-rc/scripts/dcmtk-trixie.Dockerfile`);
+  Orthanc 26.11.1 (OpenSSL 3.5.9, digest-pinned). Wire decoding: tcpdump
+  4.99.6 and Wireshark TShark 4.6.9 (`nicolaka/netshoot`, digest-pinned).
+- **Activities and results (real output):**
+  1. *Requirement evidence.* All 19 v0.3 rows set `Active`.
+     `scripts/trace-evidence.py` on the real-engine test log (`go test -v
+     -tags engines ./modules/dvt/...`, exit 0, 10 packages ok, 178 distinct
+     tests passed, 0 failed, 0 skipped): 18 rows with every tagged test
+     passing; DVT-SRS-161 by its manual record from the comparison run.
+     Negative controls: one test's PASS lines removed → 3 rows flagged,
+     exit 1; three tests marked FAIL → 7 rows flagged, exit 1.
+     `trace.py --check`: 112 of 112 active requirements verified.
+  2. *Positive and negative controls, failure injection.* Re-run in the same
+     test run: the v0.1 and v0.2 controls unchanged, and the v0.3 ones —
+     probe parser on recorded real `openssl` output (substring group
+     names, contradicting lines, missing verification, truncated output and
+     a probe that did not run are engine errors; a timeout or another alert
+     is a problem, never a refusal); every `tls_pq` level against Go and
+     OpenSSL peers configured classical-only, hybrid-only,
+     SecP384r1MLKEM1024-only, ML-KEM-1024-only and refusing everything;
+     refusals credited only after an accepted PQ probe; ML-DSA certificates
+     recognised by exact OID; revocation (revoked leaf and intermediate,
+     expired CRL and OCSP response, OCSP response for another certificate,
+     responder without the OCSP-signing EKU, unreachable responder);
+     per-target TLS settings; the PQC readiness audit plans against a
+     classical-only and a hybrid target; worker output that does not match
+     the request, holds session secrets or has unknown fields is refused
+     (`TestPQProbeWorkerContract`).
+  3. *Mutation check.* Every mutation script of v0.2 (cards 2–6) and v0.3
+     (reject-step fix #61, L4c, L4c-fix, L4d, L4e, L4f; L4b's evidence is the
+     v0.2 re-run) re-run unchanged on the release
+     candidate: 259 killed; 6 mutants whose lines later cards had reworded
+     re-aimed at the current code and killed (`mutation-retarget.py`).
+     **265 of 265 applicable mutants killed**, none survived; M18 not
+     applicable, as in 0.2. Not-applied mutants were counted from every log
+     line, because two older wrappers report them without failing.
+  4. *Independent cross-check on OpenSSL 3.5* (`03-crosscheck.log`,
+     expectations E1–E5 written before the run): the bundled PQC readiness
+     audit plans against DCMTK 3.6.9 on OpenSSL 3.5.9 (fail: the server
+     picks secp256r1 and refuses PQ offers), DCMTK 3.6.7 on OpenSSL 3.0
+     (fail) and Orthanc on OpenSSL 3.5.9 (pass with warnings: X25519MLKEM768
+     by default, classical still accepted). Every probe LibreDVT reported,
+     18 of 18, matches the packet capture decoded by tshark with LibreDVT's
+     tables not used; a report with one group changed is caught. DCMTK's
+     own `echoscu` on OpenSSL 3.5 connects to DCMTK 3.6.9 over TLS.
+  5. *Comparison with 0.2.0* (`04-system-compare.log`): released 0.2.0 and
+     the release candidate, same 9 plan runs, peers and PKI: 0 differences
+     in verdicts, step status or 156 assertion outcomes (DVT-SRS-161,
+     DVT-HAZ-013).
+  6. *Secret check.* Synthetic token (three encodings), `PRIVATE KEY`, every
+     private-bearing key line and each EC private scalar: 0 hits in 101 +
+     24 artefacts; planted private material caught.
+- **Findings during validation:** the secret check inherited from card L4f
+  flagged key lines that hold only public-point bytes (false positive in
+  reports that print certificates); the checker was corrected and given
+  planted controls. Six mutants no longer applied as written and were
+  re-aimed; two wrapper scripts report not-applied mutants without failing
+  (a weakness of the old scripts, worked around by reading every log line).
+  DCMTK 3.6.9 does not negotiate ML-KEM with its default `+tls` profile even
+  on OpenSSL 3.5: a peer property, reported correctly. No defect in
+  LibreDVT was found.
+- **Conclusion:** LibreDVT 0.3.0-rc.1 is fit for its v0.3 intended use.
+  Approved by Patrick Mulcahy in chat on 2026-12-18 (decision 47; wet-signed
+  2026-12-19, REC-0005). Use for records or client work starts with the signed
+  tag `libredvt-v0.3.0` (decision 48).
+- **Re-validate:** as for 0.2, plus any OpenSSL version change in the worker
+  image, a change of the probe offers or group table, and a change of a
+  cross-check peer (DCMTK trixie, Orthanc, tshark).
 
 ## Chromium headless (PDF printing)
 

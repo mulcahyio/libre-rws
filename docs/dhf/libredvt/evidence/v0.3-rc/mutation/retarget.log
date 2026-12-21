@@ -1,0 +1,9 @@
+# re-aimed mutants, final run (W2 compiles, G14 added), snapshot of 09dd808 + work tree, 2026-12-18T21:19:34Z
+U9 v0.1 runs get an (empty) identity card: v0.1 report changes: killed :: --- FAIL: TestStoredV01RunLoadsAndRendersUnchanged (0.00s), --- FAIL: TestEndpointIdentity (0.00s)
+W2 TLS fields without the check box silently mean clear text: killed :: --- FAIL: TestTargetFormsUseTheTargetFileSchema (0.00s), --- FAIL: TestTargetsPageKeepsSecretsByReference (0.01s)
+C06 worker echo not checked (suites): killed :: --- FAIL: TestPQProbeWorkerContract (0.02s)
+M20 cnsa level accepts any group: killed :: --- FAIL: TestTLSPQLevels (0.06s), --- FAIL: TestTLSPQCNSACipherAndGroup (0.01s)
+M25 identity probe on a target without TLS: killed :: --- FAIL: TestIdentityProbe (0.00s)
+G14 probe passed the client key: killed :: --- FAIL: TestTLSProbeOutputSchemaAndNoCredentials (0.00s)
+total 6: killed 6, survived 0, invalid 0; files restored byte-identical: yes
+exit 0
