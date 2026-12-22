@@ -43,7 +43,7 @@ organisation) and Google Drive (`LibreRWS/QMS`).
 | 7.5.4 Servicing | Applies as software maintenance | Covered by the SDP (IEC 62304 §6) and the complaint and CAPA procedures |
 | 7.5.5, 7.5.7 Sterile devices, sterilization validation | Not applicable | Software only |
 | 7.5.9.2 Traceability for implantable devices | Not applicable | Not implantable |
-| 7.6 Control of monitoring and measuring equipment | Not applicable | No physical measuring equipment. Software tools used to produce or check records are validated under §4.1.6 (QMS-SOP-011) |
+| 7.6 Control of monitoring and measuring equipment | Not applicable | No physical measuring equipment. Software tools used to produce or check records are validated under §4.1.6 (SOP-DEV-QMS-0011) |
 
 ## 3. Quality policy
 
@@ -59,7 +59,7 @@ organisation) and Google Drive (`LibreRWS/QMS`).
 
 ## 4. Quality objectives
 
-Measured at each management review (QMS-SOP-008). Targets are proposals
+Measured at each management review (SOP-DEV-QMS-0008). Targets are proposals
 for approval.
 
 | # | Objective | Measure | Target |
@@ -87,8 +87,8 @@ for independent review).
 | **QA approver** | Approves controlled documents, release records, CAPA closure, supplier approvals | To be named (interim: Patrick Mulcahy) |
 | **Developer** | Implements changes under the SDP; writes and runs tests; maintains design files | Patrick Mulcahy; AI coding tools (Claude via Hermes / Claude Code) as tools under human review |
 | **Independent reviewer** | Takes part in design reviews and internal audits without responsibility for the work reviewed (ISO 13485 §7.3.5, §8.2.4) | Vacant: external consultant when budget allows |
-| **Security officer** | Vulnerability intake, triage, coordinated disclosure, SBOM review (QMS-SOP-010) | To be named (interim: Patrick Mulcahy) |
-| **Complaint handler** | Receives, records and evaluates complaints; MDR decisions with top management (QMS-SOP-005) | To be named (interim: Patrick Mulcahy) |
+| **Security officer** | Vulnerability intake, triage, coordinated disclosure, SBOM review (SOP-DEV-QMS-0010) | To be named (interim: Patrick Mulcahy) |
+| **Complaint handler** | Receives, records and evaluates complaints; MDR decisions with top management (SOP-DEV-QMS-0005) | To be named (interim: Patrick Mulcahy) |
 
 **AI tools** may draft code, documents and records. Their output is treated
 as tool output: the PR records which tool produced it and a human reviews
@@ -142,17 +142,17 @@ flowchart LR
 | ID | Procedure | File |
 |---|---|---|
 | QMS-SDP-001 | Software development plan: life cycle, change workflow, SOUP, configuration management, problem resolution, AI-agent rules | `SDP.md` |
-| QMS-SOP-001 | Document and record control, incl. Part 11 validation of GitHub + Drive | `sop-001-document-record-control.md` |
-| QMS-SOP-002 | Design and development control | `sop-002-design-control.md` |
-| QMS-SOP-003 | Risk management | `sop-003-risk-management.md` |
-| QMS-SOP-004 | Corrective and preventive action (CAPA) | `sop-004-capa.md` |
-| QMS-SOP-005 | Complaint handling, MDR (21 CFR 803), corrections and removals (21 CFR 806) | `sop-005-complaints-mdr.md` |
-| QMS-SOP-006 | Supplier control and approved supplier list | `sop-006-supplier-control.md` |
-| QMS-SOP-007 | Training | `sop-007-training.md` |
-| QMS-SOP-008 | Internal audit and management review | `sop-008-audit-management-review.md` |
-| QMS-SOP-009 | Labeling and UDI | `sop-009-labeling-udi.md` |
-| QMS-SOP-010 | Cybersecurity, vulnerability management and coordinated disclosure | `sop-010-vulnerability-management.md` |
-| QMS-SOP-011 | Validation of software tools used in the QMS | `sop-011-tool-validation.md` |
+| SOP-DEV-QMS-0001 | Document and record control, incl. Part 11 validation of GitHub + Drive | `sop-dev-qms-0001-document-record-control.md` |
+| SOP-DEV-QMS-0002 | Design and development control | `sop-dev-qms-0002-design-control.md` |
+| SOP-DEV-QMS-0003 | Risk management | `sop-dev-qms-0003-risk-management.md` |
+| SOP-DEV-QMS-0004 | Corrective and preventive action (CAPA) | `sop-dev-qms-0004-capa.md` |
+| SOP-DEV-QMS-0005 | Complaint handling, MDR (21 CFR 803), corrections and removals (21 CFR 806) | `sop-dev-qms-0005-complaints-mdr.md` |
+| SOP-DEV-QMS-0006 | Supplier control and approved supplier list | `sop-dev-qms-0006-supplier-control.md` |
+| SOP-DEV-QMS-0007 | Training | `sop-dev-qms-0007-training.md` |
+| SOP-DEV-QMS-0008 | Internal audit and management review | `sop-dev-qms-0008-audit-management-review.md` |
+| SOP-DEV-QMS-0009 | Labeling and UDI | `sop-dev-qms-0009-labeling-udi.md` |
+| SOP-DEV-QMS-0010 | Cybersecurity, vulnerability management and coordinated disclosure | `sop-dev-qms-0010-vulnerability-management.md` |
+| SOP-DEV-QMS-0011 | Validation of software tools used in the QMS | `sop-dev-qms-0011-tool-validation.md` |
 | QMS-WI-001 | Work instruction: how Libre RWS software is developed (end-to-end process, records, signatures, standards; training material) | `wi-001-development-process.md` |
 | QMS-REG-001 | DICOM UID registry: Libre Systems UID root, layout and allocation log (controlled register, owner Patrick Mulcahy) | `uid-registry.md` |
 

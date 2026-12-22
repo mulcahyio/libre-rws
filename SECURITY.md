@@ -34,7 +34,7 @@ mitigation, through release notes and security advisories.
 Every change is scanned (gosec, govulncheck), the default branch is
 re-scanned weekly against new advisories, parsers are fuzzed weekly, and
 each release ships an SBOM. The full process is
-[QMS-SOP-010](docs/qms/sop-010-vulnerability-management.md).
+[SOP-DEV-QMS-0010](docs/qms/sop-dev-qms-0010-vulnerability-management.md).
 
 ## Supported versions
 

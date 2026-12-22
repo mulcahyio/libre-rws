@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validation tests for the QMS scripts in scripts/qms (QMS-SOP-011).
+"""Validation tests for the QMS scripts in scripts/qms (SOP-DEV-QMS-0011).
 
 Each script is copied into a temporary repository with fixture documents
 and run as a subprocess, so the tests exercise the real command-line

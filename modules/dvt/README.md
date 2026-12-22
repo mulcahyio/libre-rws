@@ -10,7 +10,7 @@ test as a black box reached only over DICOM.
 
 LibreDVT is a quality-system tool, not a medical device. Its results are used
 as verification records, so it is validated as a high-risk tool
-(QMS-SOP-011). Design file: [`docs/dhf/libredvt/`](../../docs/dhf/libredvt/SRS.md).
+(SOP-DEV-QMS-0011). Design file: [`docs/dhf/libredvt/`](../../docs/dhf/libredvt/SRS.md).
 
 > **v0.2 release candidate (0.2.0-rc.1).** Association
 > negotiation and DICOM TLS tests, DICOMweb QIDO-RS, WADO-RS and STOW-RS

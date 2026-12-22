@@ -5,7 +5,7 @@
 | Document | DHF-DCM-SEC |
 | Status | **DRAFT for approval** (threat model and architecture views completed 2026-11-10 by Hermes/Claude; seed of 2026-11-09 in Git history) |
 | Basis | FD&C Act §524B (cyber device); FDA *Cybersecurity in Medical Devices: QMS Considerations and Content of Premarket Submissions* (Feb 2026); IEC 81001-5-1 (13-122); ANSI/AAMI SW96 (13-131); IHE ITI ATNA |
-| Related | `architecture.md`, `risk-management.md` (security risks transferred as HAZ-007, -009, -012), QMS-SOP-003 §6.3 (exploitability scale), QMS-SOP-010 (vulnerability management, when approved) |
+| Related | `architecture.md`, `risk-management.md` (security risks transferred as HAZ-007, -009, -012), SOP-DEV-QMS-0003 §6.3 (exploitability scale), SOP-DEV-QMS-0010 (vulnerability management, when approved) |
 
 ## 1. Why this applies
 
@@ -88,8 +88,8 @@ yet (TM-10).
 
 ## 3. Threat model (STRIDE) with risk and traceability
 
-Exploitability (E): H high, M medium, L low, VL very low (QMS-SOP-003 §6.3;
-mapped to P4/P3/P2/P1). Severity per QMS-SOP-003 §6.1. Status: **C**
+Exploitability (E): H high, M medium, L low, VL very low (SOP-DEV-QMS-0003 §6.3;
+mapped to P4/P3/P2/P1). Severity per SOP-DEV-QMS-0003 §6.1. Status: **C**
 controlled, **P** partly controlled, **O** open.
 
 | ID | STRIDE | Threat | Asset | E | S | Controls in place (requirement / mechanism) | Verification | Status | Planned / gap | Risk file |

@@ -4,7 +4,7 @@
 |---|---|
 | Document | DHF-DCM-RMF |
 | Status | **DRAFT for approval** (scored and report written 2026-11-10 by Hermes/Claude; the initial hazard list of 2026-11-09 is in Git history) |
-| Procedure | QMS-SOP-003 (scales §6, matrix §6.4; the matrix is still a proposal awaiting top-management approval) |
+| Procedure | SOP-DEV-QMS-0003 (scales §6, matrix §6.4; the matrix is still a proposal awaiting top-management approval) |
 | Standards | ISO 14971:2019 (FDA 5-125), ISO/TR 24971:2020, AAMI TIR80002-1 (13-34), ANSI/AAMI SW96:2023 (13-131) |
 | Related | `intended-use.md`, `SRS.md`, `architecture.md`, `cybersecurity.md`, `anomalies.md`, `generated/trace-matrix.md` |
 
@@ -20,14 +20,14 @@
 - **Responsibilities:** risk owner Patrick Mulcahy (interim); analysis
   prepared by Hermes/Claude (AI tool) for human review; independent review
   when available (decision D5).
-- **Acceptability criteria:** QMS-SOP-003 §6.4 (proposal). Severity S1–S5,
+- **Acceptability criteria:** SOP-DEV-QMS-0003 §6.4 (proposal). Severity S1–S5,
   probability P1–P5 (P = P1 × P2 with external controls; software failure
   assumed possible).
 - **Verification of risk controls:** every control is an SRS requirement
   traced to tests by `scripts/qms/trace.py` (CI blocking); effectiveness
   tests exercise the hazardous situation (failure injection, outage,
   invalid input, fuzzing).
-- **Production and post-production information:** QMS-SOP-003 §10; anomaly
+- **Production and post-production information:** SOP-DEV-QMS-0003 §10; anomaly
   list; vulnerability monitoring (govulncheck in CI, quarterly SBOM review).
 - **Review:** every PR marked as affecting a hazard; every release (risk
   management report §6); management review.
@@ -49,7 +49,7 @@ mammography claims or AI, and at system level when the viewer is added.
 
 ## 2. Hazard analysis and risk evaluation
 
-Scores: S = severity, P = probability of harm (QMS-SOP-003). Initial =
+Scores: S = severity, P = probability of harm (SOP-DEV-QMS-0003). Initial =
 before LibreDCM's own risk controls (external controls credited); Residual =
 with the controls implemented today. Evaluation: A acceptable, R reduce as
 far as possible (accept only with rationale), U unacceptable.
@@ -324,5 +324,5 @@ are not for clinical use (limitation L7).
 | Controls implemented and verified | Every control requirement is active and traced to tests (`trace.py`, 2026-11-10); DCM-SRS-003, -043, -055, -056 still rely partly on pre-QMS manual evidence |
 | Residual risks in R | HAZ-001, -002, -003, -004, -007, -009, -011, -012, -013, each with an improvement listed in §2/§5 |
 | Overall residual risk | **Not acceptable for clinical use yet** (§5); acceptable for beta and non-clinical evaluation, as labelled |
-| Post-production information | Processes defined (QMS-SOP-003 §10, QMS-SOP-005, QMS-SOP-010); no field data yet (never used clinically) |
-| Approval | Pending: risk owner and QA approver (Patrick Mulcahy); matrix approval (QMS-SOP-003) pending |
+| Post-production information | Processes defined (SOP-DEV-QMS-0003 §10, SOP-DEV-QMS-0005, SOP-DEV-QMS-0010); no field data yet (never used clinically) |
+| Approval | Pending: risk owner and QA approver (Patrick Mulcahy); matrix approval (SOP-DEV-QMS-0003) pending |

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Template | QMS-TPL-004 (QMS-SOP-008 Part B) |
+| Template | QMS-TPL-004 (SOP-DEV-QMS-0008 Part B) |
 | Review ID / date | MR-YYYY-NN, YYYY-MM-DD |
 | Type | annual full / release / event-driven (what event) |
 | Attendees (name, role) | |

@@ -16,10 +16,10 @@ its design file can support the system's 510(k).
 | [SDP.md](SDP.md): software development plan, change workflow, rules for AI agents | Draft |
 | [release-checklist.md](release-checklist.md): release / design transfer | Draft |
 | [quality-manual.md](quality-manual.md): scope, quality policy, roles, process map, ISO 13485/QMSR cross-reference | Draft for approval (2026-11-10) |
-| [sop-001-document-record-control.md](sop-001-document-record-control.md) with [validation/part11-github-drive.md](validation/part11-github-drive.md) (VAL-0001, executed) | Draft for approval (2026-11-10) |
+| [sop-dev-qms-0001-document-record-control.md](sop-dev-qms-0001-document-record-control.md) with [validation/part11-github-drive.md](validation/part11-github-drive.md) (VAL-0001, executed) | Draft for approval (2026-11-10) |
 | Other SOPs (design control, risk management, CAPA, complaints/MDR, supplier control, training, audits and management review, labeling/UDI, cybersecurity, tool validation) | See the procedure index in the quality manual §7.1 |
-| [sop-010-vulnerability-management.md](sop-010-vulnerability-management.md) | Draft; mailbox, response times, ISAO and support policy need approval |
-| [sop-011-tool-validation.md](sop-011-tool-validation.md) and [tool-validation/README.md](tool-validation/README.md) (executed 2026-11-10) | Draft for approval |
+| [sop-dev-qms-0010-vulnerability-management.md](sop-dev-qms-0010-vulnerability-management.md) | Draft; mailbox, response times, ISAO and support policy need approval |
+| [sop-dev-qms-0011-tool-validation.md](sop-dev-qms-0011-tool-validation.md) and [tool-validation/README.md](tool-validation/README.md) (executed 2026-11-10) | Draft for approval |
 | [wi-001-development-process.md](wi-001-development-process.md): QMS-WI-001, how Libre RWS software is developed (change loop, release, signatures, record locations, standards); training material | Draft for approval (2026-12-18, issue #92) |
 | [uid-registry.md](uid-registry.md): DICOM UID root `1.3.6.1.4.1.67686`, layout and allocation log (QMS-REG-001) | Layout approved 2026-11-17 (issue #30); text draft for approval |
 

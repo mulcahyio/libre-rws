@@ -9,7 +9,7 @@
 #
 # Base images are pinned by digest and engine versions by
 # modules/dvt/worker/requirements.txt (DVT-SRS-065). Changing either needs
-# the LibreDVT tool validation re-run (QMS-SOP-011).
+# the LibreDVT tool validation re-run (SOP-DEV-QMS-0011).
 
 ARG GO_VERSION=1.27.5
 ARG DICOM_EDITION=2026d

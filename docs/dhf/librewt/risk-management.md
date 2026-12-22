@@ -4,7 +4,7 @@
 |---|---|
 | Document | DHF-WT-RMF |
 | Status | **DRAFT** (2026-11-10, prepared by Hermes/Claude for human review); v0.2 analysis added 2026-11-14, **DRAFT for approval**; verification of the first v0.2 controls added 2026-11-16 (card WT-0.2/5); risk management report for 0.2 (residual risk, benefit-risk) added 2026-11-17 (card WT-0.2/9), **DRAFT for approval** |
-| Procedure | QMS-SOP-003 (same scales and matrix as LibreDCM) |
+| Procedure | SOP-DEV-QMS-0003 (same scales and matrix as LibreDCM) |
 
 Libre WT's main hazard is the one it exists to control: a study filed under
 the wrong patient. The system-level hazards HAZ-013 (silent reassignment)
@@ -31,7 +31,7 @@ issue #20). The functions are not implemented yet. The risk controls are
 `Draft` requirements (WT-SRS-013…036, DCM-SRS-080…097). "Target residual" is
 what is expected once the controls are implemented and verified; each row is
 confirmed, with its verification evidence, in the pull request that
-implements it. Scales and matrix: QMS-SOP-003, as for LibreDCM. Initial P is
+implements it. Scales and matrix: SOP-DEV-QMS-0003, as for LibreDCM. Initial P is
 without the controls listed; external controls (trained administrators,
 modalities that keep their queue, radiologists who check the patient banner)
 are credited.
@@ -218,7 +218,7 @@ request of card WT-0.2/8.
 
 Prepared by Hermes (Claude) for human review at the end of card WT-0.2/9
 (issue #20). It closes the risk management of Libre WT 0.2.0 (release
-candidate `0.2.0-rc.1`, not tagged) under QMS-SOP-003 §8 and ISO 14971
+candidate `0.2.0-rc.1`, not tagged) under SOP-DEV-QMS-0003 §8 and ISO 14971
 §8–9. It must be reviewed and signed by the person responsible for risk
 management (Patrick Mulcahy) before the release; until then every
 statement here is a proposal.
@@ -244,7 +244,7 @@ statement here is a proposal.
 ### Residual risk per hazard
 
 Residual P is the estimate with every control in place and verified. Risk
-class from the matrix in QMS-SOP-003 §6.4 (A acceptable, R reduce as far as
+class from the matrix in SOP-DEV-QMS-0003 §6.4 (A acceptable, R reduce as far as
 possible, then acceptable with rationale).
 
 | Hazard | S | Initial | Controls (requirements) | Verified by (examples; full list in the trace matrix) | Residual P | Residual |
@@ -268,7 +268,7 @@ possible, then acceptable with rationale).
 | WT-HAZ-17 actions not traceable | S2 | P3 R | WT-SRS-010, -011, -031, -033 | `TestNoAuditNoConfigAction`, `TestSendFlow`, `TestStudiesAuditLogsAgainstRealLibreDCM`; SYS-91, -95 (LibreDCM records name the Libre WT user and reason; WT log holds every action kind) | P2 | A |
 
 Note 1: the 0.1 table above rates WT-HAZ-04 residual "A". With S4 and P1
-the matrix of QMS-SOP-003 §6.4 gives **R**. This report corrects the class
+the matrix of SOP-DEV-QMS-0003 §6.4 gives **R**. This report corrects the class
 to R; the rationale is the same as for WT-HAZ-08.
 
 ### Rationale for the residual risks in class R
@@ -311,7 +311,7 @@ known after 110 s, uploaded licence file, `librewt.db` holding patient
 identifiers, CSV files leaving the console). Each is accepted there with its
 open decision (D33, D35, D43, D44, D47…D49, D52…D58). None is unacceptable.
 
-### Overall residual risk and benefit-risk (QMS-SOP-003 §8)
+### Overall residual risk and benefit-risk (SOP-DEV-QMS-0003 §8)
 
 **Overall residual risk (proposal):** with all 37 Libre WT requirements
 active and verified, no hazard of Libre WT 0.2 is unacceptable. Five hazards

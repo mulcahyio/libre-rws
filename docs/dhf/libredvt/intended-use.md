@@ -4,7 +4,7 @@
 |---|---|
 | Document | DHF-DVT-IU |
 | Status | **DRAFT for approval** (written 2026-11-10 by Hermes/Claude from Patrick Mulcahy's request and decisions of 2026-11-09/10; v0.2 additions 2026-11-19 from issue #34, decisions D1–D5) |
-| Related | `SRS.md`, `risk-management.md`, QMS-SOP-011 §2 step 1 (intended use of a QMS tool) |
+| Related | `SRS.md`, `risk-management.md`, SOP-DEV-QMS-0011 §2 step 1 (intended use of a QMS tool) |
 
 ## 1. Intended use
 

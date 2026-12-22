@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| Document | QMS-SOP-007 |
+| Document | SOP-DEV-QMS-0007 (formerly QMS-SOP-007) |
 | Status | **DRAFT for approval** (written 2026-11-10 by Hermes/Claude) |
 | Requirements | ISO 13485:2016 §6.2 (via 21 CFR 820.10); 21 CFR 11.10(i) |
-| Related | QMS-QM-001 §5 (roles), QMS-SOP-001 (records) |
+| Related | QMS-QM-001 §5 (roles), SOP-DEV-QMS-0001 (records) |
 | Records | Drive `LibreRWS/QMS/01 Training`: training matrix (Sheet), one training record per person and topic (template `templates/training-record.md`), CVs/qualification evidence, signed e-signature acknowledgements |
 
 ## 1. Purpose and scope
@@ -37,7 +37,7 @@ consultants.
 | Anyone signing electronically | Part 11 responsibilities | SOP-001 §6; signed acknowledgement (QMS-TPL-001) |
 
 **AI tools** are not trained under this SOP; they are controlled as tools
-(QMS-SOP-011) and their operating rules are in SDP §4.1. The **human** who
+(SOP-DEV-QMS-0011) and their operating rules are in SDP §4.1. The **human** who
 directs and reviews AI output must be trained on the SDP and the SOPs that
 apply to the work.
 
@@ -64,4 +64,4 @@ Patrick Mulcahy holds all roles on an interim basis. His experience
 the compliance plan) is to be recorded as qualification evidence, and he
 completes the read-and-understand training on the approved QMS documents
 at the QMS baseline. External competence (regulatory consultant,
-independent reviewer, penetration tester) is obtained through QMS-SOP-006.
+independent reviewer, penetration tester) is obtained through SOP-DEV-QMS-0006.

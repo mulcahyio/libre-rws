@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| Document | QMS-SOP-006 |
+| Document | SOP-DEV-QMS-0006 (formerly QMS-SOP-006) |
 | Status | **DRAFT for approval** (written 2026-11-10 by Hermes/Claude) |
 | Requirements | ISO 13485:2016 §4.1.5 (outsourced processes), §7.4.1–§7.4.3 (purchasing) via 21 CFR 820.10; FDA *Off-The-Shelf Software Use in Medical Devices* (2023); FD&C §524B (SBOM) |
-| Related | SDP §5 (SOUP), QMS-SOP-010 (vulnerabilities), QMS-SOP-011 (tool validation), QMS-SOP-001 (records) |
+| Related | SDP §5 (SOUP), SOP-DEV-QMS-0010 (vulnerabilities), SOP-DEV-QMS-0011 (tool validation), SOP-DEV-QMS-0001 (records) |
 | Records | Approved supplier list (§6, this document); evaluation records and contracts/terms in Drive `LibreRWS/QMS/02 Suppliers` |
 
 ## 1. Purpose and scope
@@ -37,7 +37,7 @@ security or QMS records. Covers:
 | Class | Meaning | Examples | Controls |
 |---|---|---|---|
 | **Critical** | Failure can directly affect the released product, its integrity or QMS records | GitHub (source, CI, releases), container base-image registries, Google Workspace (Drive records), the gonetdicom/godicom projects | Documented evaluation; written terms/contract reviewed; security posture checked (2FA, SOC 2 or equivalent where available); re-evaluated yearly and on any incident |
-| **Major** | Affects development efficiency or quality, with detection by other controls | AI coding tools (all output human-reviewed and tested), Go toolchain, scanners, DCMTK | Evaluation; tool validation where it produces or checks records (QMS-SOP-011); re-evaluated every 2 years |
+| **Major** | Affects development efficiency or quality, with detection by other controls | AI coding tools (all output human-reviewed and tested), Go toolchain, scanners, DCMTK | Evaluation; tool validation where it produces or checks records (SOP-DEV-QMS-0011); re-evaluated every 2 years |
 | **Minor** | No effect on product or records | Office tools, communication | Listed only |
 
 ## 4. Selection and evaluation (§7.4.1)
@@ -81,7 +81,7 @@ re-evaluation: at the first management review.
 | Other SOUP projects (pgx, minio-go, nats.go, prometheus client, modernc sqlite, x/sync, yaml) | Libraries | Major | See `soup.md` | Evaluated per component in `soup.md`; archived yaml.v3 replaced by go.yaml.in/yaml/v3 (2026-11-10) | Approved per `soup.md` |
 | Anthropic, PBC | Claude models used through Hermes and Claude Code as AI coding/documentation tools | Major | Drafting code, tests and documents | Output is treated as tool output: human review, CI gates and tests verify it (SDP §4.1). No patient data or secrets are given to it. Data handling per Anthropic's commercial terms | Approved |
 | Nous Research (Hermes agent, open source) | Agent framework running the AI tools locally | Minor | Orchestration of AI tool sessions | No effect on product beyond the AI tool output, which is reviewed | Listed |
-| DCMTK (OFFIS, open source) | DICOM test tools (storescu, findscu, movescu, echoscu) | Major | System/conformance testing | Widely used reference implementation; tool validation note (QMS-SOP-011) | Approved |
+| DCMTK (OFFIS, open source) | DICOM test tools (storescu, findscu, movescu, echoscu) | Major | System/conformance testing | Widely used reference implementation; tool validation note (SOP-DEV-QMS-0011) | Approved |
 | securego (gosec), Go team (govulncheck), CycloneDX (cyclonedx-gomod) | Scanners and SBOM generator | Major | CI verification records | Pinned versions in CI; tool validation notes | Approved |
 
 ## 7. Monitoring and re-evaluation
@@ -91,5 +91,5 @@ re-evaluation: at the first management review.
 - Inputs: incidents, status pages, security advisories, SOUP vulnerability
   reports, CI failures attributable to the supplier, licence changes.
 - A supplier problem that affected product or records opens a CAPA
-  (QMS-SOP-004). Removing a supplier from the list needs an exit plan
+  (SOP-DEV-QMS-0004). Removing a supplier from the list needs an exit plan
   (e.g. migrate records, replace a component).

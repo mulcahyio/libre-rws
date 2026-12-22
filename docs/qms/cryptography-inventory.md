@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Owner | Libre Systems (QMS) |
-| Procedure | SDP §4.2 (rule 7), QMS-SOP-011 (tool `scripts/qms/cbom.py`) |
+| Procedure | SDP §4.2 (rule 7), SOP-DEV-QMS-0011 (tool `scripts/qms/cbom.py`) |
 | Introduced | issue #79, card L1 (LS-PQC-PLAN-001), 2026-12-15 |
 | Status | **DRAFT for approval** (written by Hermes/Claude; Patrick Mulcahy approves) |
 

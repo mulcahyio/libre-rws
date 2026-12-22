@@ -83,7 +83,7 @@ the release.
   `valid-before` of the lost key to the day it was lost. Releases signed
   before stay valid.
 - **Compromised** (a private key or passphrase may be known to someone
-  else): open a QMS-SOP-010 security intake the same day, set the key's
+  else): open a SOP-DEV-QMS-0010 security intake the same day, set the key's
   `valid-before` to the last date it was known safe, make and publish a new
   pair, re-sign the current releases, and say in the release notes which
   signatures to distrust.

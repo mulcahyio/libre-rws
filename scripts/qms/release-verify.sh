@@ -56,7 +56,7 @@ docker build -q -f deploy/docker/Dockerfile.dicom --build-arg VERSION=$VER --bui
 step "image build (official build)"
 docker build -q -f deploy/docker/Dockerfile.dicom --build-arg VERSION=$VER --build-arg BUILD_DATE=$DATE --build-arg BUILD_TAGS=official -t libre/dcm:$VER-official . > "$OUT/build-official.log" 2>&1 && res "PASS image id $(docker inspect -f '{{.Id}}' libre/dcm:$VER-official)" || res FAIL
 
-step "LibreDVT engine positive controls (tool validation, QMS-SOP-011)"
+step "LibreDVT engine positive controls (tool validation, SOP-DEV-QMS-0011)"
 # --no-cache-filter: the tests must really run for the record, not come from the build cache.
 docker build --progress plain --no-cache-filter test -f deploy/docker/Dockerfile.dvt --target test . > "$OUT/libredvt-engine-tests.log" 2>&1; rc=$?
 n=$(grep -cE '^#[0-9]+ [0-9.]+ ok ' "$OUT/libredvt-engine-tests.log")

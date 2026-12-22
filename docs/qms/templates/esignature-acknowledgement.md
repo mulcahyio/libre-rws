@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Template | QMS-TPL-001 (QMS-SOP-001 §6.2) |
+| Template | QMS-TPL-001 (SOP-DEV-QMS-0001 §6.2) |
 | Completed form | Signed PDF in Drive `LibreRWS/QMS/01 Training`, indexed in `records-index.md` |
 
 I, the undersigned, will use the following accounts to approve documents and

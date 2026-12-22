@@ -8,7 +8,7 @@ on:
     branches: [master, "release/**"]
   schedule:
     # Weekly re-scan of master against the latest vulnerability data
-    # (QMS-SOP-010 §3): new advisories appear without any code change.
+    # (SOP-DEV-QMS-0010 §3): new advisories appear without any code change.
     - cron: "41 5 * * 1"   # Mondays 05:41 UTC
 
 permissions:
@@ -64,7 +64,7 @@ jobs:
         run: python3 scripts/qms/mdlinks.py
       - name: DICOM Conformance Statement check (independent of the Go test)
         run: python3 scripts/qms/dcs.py
-      - name: QMS script validation tests (QMS-SOP-011)
+      - name: QMS script validation tests (SOP-DEV-QMS-0011)
         run: python3 -m unittest scripts/qms/test_qms_tools.py
       - name: Release-signing tests in OpenSSH 10.6 (hybrid ML-DSA-44+Ed25519 key type; issue #71)
         # The runner's OpenSSH (9.6) lacks the hybrid key type, so the tests
@@ -87,7 +87,7 @@ jobs:
 
   image-scan:
     # Container image scan (Trivy) for OS packages of the runtime image
-    # (QMS-SOP-010 §3). Blocking: fixed HIGH/CRITICAL OS vulnerabilities not
+    # (SOP-DEV-QMS-0010 §3). Blocking: fixed HIGH/CRITICAL OS vulnerabilities not
     # justified in .trivyignore.yaml (entries expire). Go libraries are gated
     # by govulncheck (with reachability) in the verify job; Trivy's full
     # report is kept as a record.
@@ -119,7 +119,7 @@ jobs:
           path: trivy-image.txt
 
   libredvt:
-    # LibreDVT (DICOM Validation & Test) is a high-risk QMS tool (QMS-SOP-011):
+    # LibreDVT (DICOM Validation & Test) is a high-risk QMS tool (SOP-DEV-QMS-0011):
     # its positive-control tests run against the real engines on every change.
     runs-on: ubuntu-latest
     env:

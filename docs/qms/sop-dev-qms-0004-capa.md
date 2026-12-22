@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| Document | QMS-SOP-004 |
+| Document | SOP-DEV-QMS-0004 (formerly QMS-SOP-004) |
 | Status | **DRAFT for approval** (written 2026-11-10 by Hermes/Claude) |
 | Requirements | ISO 13485:2016 §8.5.2, §8.5.3, §8.4 (via 21 CFR 820.10); 21 CFR 820.35 (records) |
-| Related | QMS-SOP-005 (complaints), QMS-SOP-003 (risk), QMS-SOP-008 (audit, management review), SDP §9 (problem resolution) |
+| Related | SOP-DEV-QMS-0005 (complaints), SOP-DEV-QMS-0003 (risk), SOP-DEV-QMS-0008 (audit, management review), SDP §9 (problem resolution) |
 | Records | CAPA log `LibreRWS/QMS/07 CAPA/CAPA log` (Google Sheet) with one folder per CAPA; repository work linked through GitHub issues labelled `capa` |
 
 ## 1. Purpose and scope
@@ -34,12 +34,12 @@ source in §3 requires it.
 
 | Source | Open a CAPA when |
 |---|---|
-| Complaints (QMS-SOP-005) | Any complaint involving a possible MDR, a correction or removal, or a trend |
+| Complaints (SOP-DEV-QMS-0005) | Any complaint involving a possible MDR, a correction or removal, or a trend |
 | Anomalies and test failures | Recurring defect class, escaped defect found after release, defect in a risk-control unit |
-| Vulnerabilities (QMS-SOP-010) | Exploitable vulnerability in a released version, or the same weakness class found twice |
+| Vulnerabilities (SOP-DEV-QMS-0010) | Exploitable vulnerability in a released version, or the same weakness class found twice |
 | Internal or external audit | Every major finding; minor findings at the auditor's recommendation |
 | Management review, data analysis (§8.4) | Quality objective missed twice in a row; adverse trend |
-| Suppliers (QMS-SOP-006) | Supplier failure that affected product or records |
+| Suppliers (SOP-DEV-QMS-0006) | Supplier failure that affected product or records |
 | Process monitoring | CI gate bypassed, record missing, change merged without design control |
 
 ## 4. Procedure
@@ -47,7 +47,7 @@ source in §3 requires it.
 1. **Open** — log the CAPA (ID `CAPA-YYYY-NN`), source, description,
    affected products and versions, date, owner. Assess urgency with the risk
    file: if a released product may be unsafe, start containment at once and
-   evaluate field action under QMS-SOP-005 §7 (corrections and removals).
+   evaluate field action under SOP-DEV-QMS-0005 §7 (corrections and removals).
 2. **Contain** (if needed) — immediate actions to limit the effect (advisory
    to customers, workaround, stop distribution of a build, revoke a release
    from the download page).
@@ -61,7 +61,7 @@ source in §3 requires it.
    adversely affect the device's ability to meet regulatory requirements or
    its safety (ISO 13485 §8.5.2 c) and update the risk file if risks change.
 5. **Implement** — through the normal processes (design changes via the SDP,
-   document changes via QMS-SOP-001, training via QMS-SOP-007).
+   document changes via SOP-DEV-QMS-0001, training via SOP-DEV-QMS-0007).
 6. **Verify effectiveness** — define the check in advance (for example: no
    recurrence over N releases, a new CI gate catches the seeded defect, audit
    follow-up). Record the result. If not effective, return to step 3.
@@ -83,7 +83,7 @@ source in §3 requires it.
 Each CAPA folder holds: the CAPA form (template `templates/capa-form.md`),
 investigation evidence, links to issues/PRs, the effectiveness evidence and
 the closure approval. The CAPA log is indexed in `records-index.md`.
-Retention per QMS-SOP-001 §7.3.
+Retention per SOP-DEV-QMS-0001 §7.3.
 
 ## 7. Trend analysis
 

@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| Document | QMS-SOP-005 |
+| Document | SOP-DEV-QMS-0005 (formerly QMS-SOP-005) |
 | Status | **DRAFT for approval** (written 2026-11-10 by Hermes/Claude). Effective for regulated products from first commercial distribution; applied voluntarily before |
 | Requirements | ISO 13485:2016 §8.2.1, §8.2.2, §8.2.3, §8.3.3 (via 21 CFR 820.10); 21 CFR 820.35 (complaint records); 21 CFR Part 803 (MDR, incl. §803.17 written procedures, §803.18 files); 21 CFR Part 806 (reports of corrections and removals) |
-| Related | QMS-SOP-004 (CAPA), QMS-SOP-003 (risk), QMS-SOP-010 (security reports), SDP §9 |
+| Related | SOP-DEV-QMS-0004 (CAPA), SOP-DEV-QMS-0003 (risk), SOP-DEV-QMS-0010 (security reports), SDP §9 |
 | Records | Drive `LibreRWS/QMS/08 Complaints (restricted)`: complaint log (Sheet) and one folder per complaint; MDR event files; correction/removal files |
 
 Regulatory text checked against the eCFR (Title 21 current to 2026-11-06)
@@ -54,7 +54,7 @@ releases used for evaluation.
 | Complaint handler | Logs, acknowledges, evaluates and investigates; prepares MDR decisions |
 | Top management | Decides MDR reportability and field actions with the complaint handler; signs reports to FDA |
 | QA approver | Approves complaint closure |
-| Security officer | Handles vulnerability reports (QMS-SOP-010); passes those with customer impact here |
+| Security officer | Handles vulnerability reports (SOP-DEV-QMS-0010); passes those with customer impact here |
 
 ## 4. Receiving complaints
 
@@ -87,7 +87,7 @@ the content moved to Drive.
    check logs and audit records supplied by the customer (without patient
    data where possible).
 5. **Act:** fix through the SDP (anomaly issue), open a CAPA when the
-   criteria of QMS-SOP-004 §3 are met, update the risk file if the event
+   criteria of SOP-DEV-QMS-0004 §3 are met, update the risk file if the event
    shows a new hazard or a higher probability.
 6. **Reply** to the complainant with the outcome and **close** with QA
    approval. Target: triage within 5 business days; closure within 60 days
@@ -145,10 +145,10 @@ the content moved to Drive.
 ## 8. Trending and management review
 
 Complaints are trended by product, version, type, hazard and root cause at
-each management review (QMS-SOP-008). Adverse trends open a CAPA.
+each management review (SOP-DEV-QMS-0008). Adverse trends open a CAPA.
 
 ## 9. Records and retention
 
 Complaint files, MDR event files and correction/removal files are kept in
 the restricted Drive folder 08, indexed (without patient data) in
-`records-index.md`, and retained per this SOP and QMS-SOP-001 §7.3.
+`records-index.md`, and retained per this SOP and SOP-DEV-QMS-0001 §7.3.
