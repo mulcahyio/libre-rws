@@ -119,7 +119,7 @@ SHA-256 goes into every report.
 ## 6. SOUP (tool configuration items)
 
 LibreDVT is a QMS tool, so these are recorded as tool configuration items
-(QMS-SOP-011, IEC 62304 §8.1.2), not as product SOUP.
+(SOP-DEV-QMS-0011, IEC 62304 §8.1.2), not as product SOUP.
 
 | Item | Version | Purpose | Licence |
 |---|---|---|---|

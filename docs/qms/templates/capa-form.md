@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Template | QMS-TPL-002 (QMS-SOP-004) |
+| Template | QMS-TPL-002 (SOP-DEV-QMS-0004) |
 | CAPA ID | CAPA-YYYY-NN |
 | Opened (date, by) | |
 | Source | complaint / anomaly / vulnerability / audit / management review / supplier / process |
@@ -14,7 +14,7 @@
 ## 2. Risk assessment and containment
 
 - Hazards affected (HAZ-###) and estimated risk:
-- Field action needed? (QMS-SOP-005 §7):
+- Field action needed? (SOP-DEV-QMS-0005 §7):
 - Containment actions taken (date, by):
 
 ## 3. Root cause investigation

@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| Document | QMS-SOP-009 |
+| Document | SOP-DEV-QMS-0009 (formerly QMS-SOP-009) |
 | Status | **DRAFT for approval** (written 2026-11-10 by Hermes/Claude). UDI parts apply once a product is a regulated device; the version-identification parts apply now |
 | Requirements | 21 CFR Part 801 (labeling), incl. §801.1, §801.5/§801.109 (directions for use; prescription devices), §801.20, §801.50 (stand-alone software); 21 CFR Part 830 (UDI system, GUDID); 21 CFR 820.45 (QMSR device labeling and packaging controls); ISO 13485 §7.5.1, §7.5.8; ISO 15223-1 (symbols); FD&C §524B (security labeling) |
-| Related | QMS-SOP-002 (design outputs), `release-checklist.md`, `docs/dhf/<module>/intended-use.md` §8 |
+| Related | SOP-DEV-QMS-0002 (design outputs), `release-checklist.md`, `docs/dhf/<module>/intended-use.md` §8 |
 
 Regulatory text of §801.50 checked against the eCFR (current to
 2026-11-06) on 2026-11-10.
@@ -37,7 +37,7 @@ licence texts and the download page.
 
 ## 3. Process
 
-1. **Define:** labeling content is a design output (QMS-SOP-002 §5);
+1. **Define:** labeling content is a design output (SOP-DEV-QMS-0002 §5);
    requirements that affect labeling are marked in the SRS (e.g.
    DCM-SRS-057) or in `intended-use.md`.
 2. **Review and approve:** labeling changes go through a PR; the QA approver

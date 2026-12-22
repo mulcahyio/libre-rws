@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| Document | QMS-SOP-011 |
+| Document | SOP-DEV-QMS-0011 (formerly QMS-SOP-011) |
 | Status | **DRAFT for approval** (written 2026-11-10 by Hermes/Claude) |
 | Requirements | ISO 13485:2016 §4.1.6 (validation of software used in the QMS), §7.5.6 (process validation, for build/release tooling); FDA *Computer Software Assurance for Production and Quality Management System Software*; IEC 62304 §8.1.2 (identification of tools as configuration items) |
-| Related | QMS-SOP-006 (suppliers), QMS-SDP-001 §7, `tool-validation/` (one note per tool), `validation/part11-github-drive.md` (VAL-0001) |
+| Related | SOP-DEV-QMS-0006 (suppliers), QMS-SDP-001 §7, `tool-validation/` (one note per tool), `validation/part11-github-drive.md` (VAL-0001) |
 
 ## 1. Purpose and scope
 

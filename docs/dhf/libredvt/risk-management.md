@@ -4,7 +4,7 @@
 |---|---|
 | Document | DHF-DVT-RISK |
 | Status | **DRAFT for approval** (written 2026-11-10 by Hermes/Claude). The v0.2 residual-risk statement (§5) was **approved by Patrick Mulcahy on 2026-12-01** (decision 24, [decision log](decision-log.md)). The v0.3 residual-risk statement (§6) was **approved by him in chat on 2026-12-18** (decision 47; wet-signed 2026-12-19, REC-0005) |
-| Procedure | QMS-SOP-011 (risk-based tool validation); QMS-SOP-003 used for the structure only |
+| Procedure | SOP-DEV-QMS-0011 (risk-based tool validation); SOP-DEV-QMS-0003 used for the structure only |
 | Related | `SRS.md`, `architecture.md`, `docs/qms/tool-validation/README.md` (LibreDVT section), [`decision-log.md`](decision-log.md) (DHF-DVT-DECLOG, Patrick Mulcahy's decisions of 2026-12-01; source Google Doc `105SeQ3hOAHBQeHPIZ_1NC2hrXDQPKRECYsxDBy0_gpo`, last edited 2026-12-01 09:55 EST) |
 
 ## 1. Scope and classification
@@ -14,7 +14,7 @@ diagnosis and is not shipped to hospitals as part of the LibreRWS PACS. Its
 risk is the risk to the **quality system**: LibreDVT results will be used as
 verification records for LibreDCM releases and requirements.
 
-**Tool risk: High** (QMS-SOP-011 §2). A silent false pass could release a
+**Tool risk: High** (SOP-DEV-QMS-0011 §2). A silent false pass could release a
 defective LibreDCM build with no other control catching it, because the
 release verification relies on these results. Consequence: scripted tests
 with positive controls, kept under version control and re-run on every

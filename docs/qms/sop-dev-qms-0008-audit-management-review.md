@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| Document | QMS-SOP-008 |
+| Document | SOP-DEV-QMS-0008 (formerly QMS-SOP-008) |
 | Status | **DRAFT for approval** (written 2026-11-10 by Hermes/Claude) |
 | Requirements | ISO 13485:2016 §8.2.4 (internal audit), §5.6 (management review), §8.4 (analysis of data) via 21 CFR 820.10. Under the QMSR, management review, internal audit and supplier audit reports are open to FDA inspection |
-| Related | QMS-QM-001 §4 (objectives), QMS-SOP-004 (CAPA), QMS-SOP-001 (records) |
+| Related | QMS-QM-001 §4 (objectives), SOP-DEV-QMS-0004 (CAPA), SOP-DEV-QMS-0001 (records) |
 | Records | Drive `LibreRWS/QMS/06 Internal Audits` and `05 Management Review`; audit programme and minutes; findings tracked as CAPAs or issues |
 
 ## Part A: Internal audit
@@ -50,7 +50,7 @@ prepare checklists and gather evidence; they are not auditors.
 4. Report within 10 business days: scope, criteria, findings with evidence,
    conclusion. The auditee agrees corrections and corrective actions
    without undue delay.
-5. Follow up: CAPA for major findings (QMS-SOP-004); verify actions and
+5. Follow up: CAPA for major findings (SOP-DEV-QMS-0004); verify actions and
    report the verification.
 
 ## Part B: Management review

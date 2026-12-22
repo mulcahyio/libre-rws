@@ -3,11 +3,11 @@
 | | |
 |---|---|
 | Document | QMS-WI-001 |
-| Status | **DRAFT for approval** (written 2026-12-18 by Hermes/Claude from draft LS-DEV-GUIDE-001 v0.1; issue #92). Becomes effective with the QMS baseline (QMS-SOP-001 §5.3) |
+| Status | **DRAFT for approval** (written 2026-12-18 by Hermes/Claude from draft LS-DEV-GUIDE-001 v0.1; issue #92). Becomes effective with the QMS baseline (SOP-DEV-QMS-0001 §5.3) |
 | Level | 3 (work instruction, quality manual §7). It explains how the level-2 documents are carried out; it adds no new requirements |
-| Implements | [QMS-SDP-001](SDP.md), [QMS-SOP-001](sop-001-document-record-control.md), [QMS-SOP-002](sop-002-design-control.md), [QMS-SOP-003](sop-003-risk-management.md), [QMS-SOP-010](sop-010-vulnerability-management.md), [QMS-SOP-011](sop-011-tool-validation.md), [release checklist](release-checklist.md) |
+| Implements | [QMS-SDP-001](SDP.md), [SOP-DEV-QMS-0001](sop-dev-qms-0001-document-record-control.md), [SOP-DEV-QMS-0002](sop-dev-qms-0002-design-control.md), [SOP-DEV-QMS-0003](sop-dev-qms-0003-risk-management.md), [SOP-DEV-QMS-0010](sop-dev-qms-0010-vulnerability-management.md), [SOP-DEV-QMS-0011](sop-dev-qms-0011-tool-validation.md), [release checklist](release-checklist.md) |
 | Precedence | Where this instruction and the SDP or an SOP disagree, the SDP or SOP wins; the disagreement is a defect in this instruction (open an issue) |
-| Used for | Training (QMS-SOP-007 §3: required for developers, the QA approver and the management representative) of anyone who develops, reviews, releases or signs Libre RWS records; AI tools get its rules through SDP §4.1 |
+| Used for | Training (SOP-DEV-QMS-0007 §3: required for developers, the QA approver and the management representative) of anyone who develops, reviews, releases or signs Libre RWS records; AI tools get its rules through SDP §4.1 |
 
 ## 1. What this work instruction is for
 
@@ -67,14 +67,14 @@ Do these steps once, before the first regulated change. On Libre RWS they were d
 
 1. **Decide the regulatory position.** Work out which parts of the product are devices and at what class. For Libre RWS: an archive/router alone is a non-device (FD&C 520(o)(1)(D)); the 510(k) target is the whole PACS once a diagnostic viewer exists. Record the decision in a plan note.
 2. **Choose the software safety class.** IEC 62304 class B for Libre RWS, with class-C depth (detailed design and extra unit tests) for the units that carry the main risk controls: the store path, the index/patient association and pixel-data integrity. Write the rationale into the SDP and each module's risk file.
-3. **Write the quality system.** A quality manual (QMS-QM-001), the Software Development Plan (QMS-SDP-001) and procedures QMS-SOP-001 to -011: documents and records, design control, risk, CAPA, complaints and MDR, suppliers, training, audit and management review, labeling/UDI, vulnerability management, tool validation. Put them in `docs/qms/` with a header table (Document ID, Status, standards implemented).
+3. **Write the quality system.** A quality manual (QMS-QM-001), the Software Development Plan (QMS-SDP-001) and procedures SOP-DEV-QMS-0001 to -011: documents and records, design control, risk, CAPA, complaints and MDR, suppliers, training, audit and management review, labeling/UDI, vulnerability management, tool validation. Put them in `docs/qms/` with a header table (Document ID, Status, standards implemented).
 4. **Lay out the repository.** `docs/qms/` for the quality system, `docs/dhf/<module>/` for each module's design history file, `docs/releases/` for release records and verification logs, `.github/` for issue and pull-request templates and CI, `scripts/qms/` for the checking tools.
 5. **Write the templates.** Issue templates (requirement, change request, anomaly), a pull-request template with sections for design control, risk impact, security impact, SOUP, verification, regulatory and authorship, and record templates (CAPA form, training record, management review minutes, e-signature acknowledgement).
 6. **Build the CI gate.** One required job (`verify`) that every pull request must pass: vet, race-detector tests, gosec, govulncheck, SBOM, CBOM check, trace check, user-need check, link check, DICOM Conformance Statement check and the QMS scripts' own tests. Add image scanning (Trivy) and module-specific jobs.
 7. **Lock the repository.** Protect `master`: pull request required (admins included), no force pushes or deletions, conversations resolved, `verify` required. Add a ruleset that stops release tags from being moved or deleted. Require 2FA. Required approvals stay at 0 while there is one developer, because GitHub forbids approving your own pull request; the merge itself is the approval.
 8. **Create the Drive record folders** and the records index: 01 Training, 02 Suppliers, 03 Design Reviews (signed), 04 Release Records (signed), 05 Management Review, 06 Internal Audits, 07 CAPA, 08 Complaints (restricted), 09 Regulatory Correspondence, 10 Security Test Reports (restricted).
 9. **Validate the record system for Part 11.** Test that the configuration does what the SOP claims (branch protection, tag protection, access, audit trail, export) and keep the result as a validation record (VAL-0001).
-10. **Validate the tools.** Every tool whose output becomes a record gets a validation note (QMS-SOP-011), with effort scaled to risk (Section 11.3).
+10. **Validate the tools.** Every tool whose output becomes a record gets a validation note (SOP-DEV-QMS-0011), with effort scaled to risk (Section 11.3).
 11. **Create the release keys** and write down their custody (who holds them, how they're backed up, what happens if one is lost). Passphrases never go into a chat, a script argument or CI.
 12. **Prepare the binder.** A Development Log Book with a cover sheet, to hold the printed, signed originals in order.
 
@@ -188,7 +188,7 @@ CI then runs `verify`, `image-scan` and module jobs. `verify` must pass before m
 
 ### Step 07: Review and merge
 
-**What happens.** The human reviews the pull request and merges it. Under QMS-SOP-001 §5.3, **the merge is the approval** of every document in it: the merge record shows who approved, when (UTC) and exactly what (commit SHA). A document becomes Effective when its Status line is changed in the approving pull request (until the QMS baseline, all documents stay DRAFT and are approved together in one baseline pull request plus a signed record).
+**What happens.** The human reviews the pull request and merges it. Under SOP-DEV-QMS-0001 §5.3, **the merge is the approval** of every document in it: the merge record shows who approved, when (UTC) and exactly what (commit SHA). A document becomes Effective when its Status line is changed in the approving pull request (until the QMS baseline, all documents stay DRAFT and are approved together in one baseline pull request plus a signed record).
 
 Stacked pull requests (a chain of branches each built on the previous one) are merged from the top down, so that every change reaches `master`. Issues closed by a child pull request in a stack must be closed by hand, because GitHub only auto-closes when merging into the default branch.
 
@@ -217,7 +217,7 @@ flowchart TD
   I --> BACK["New issue: back to step 03"]
 ```
 
-A release is where design review, system testing and design transfer happen (QMS-SOP-002 §6, §9). Follow `docs/qms/release-checklist.md`; copy it into the release record and tick each item honestly. A release without a complete record is not a release.
+A release is where design review, system testing and design transfer happen (SOP-DEV-QMS-0002 §6, §9). Follow `docs/qms/release-checklist.md`; copy it into the release record and tick each item honestly. A release without a complete record is not a release.
 
 ### Step 08: Release branch and verification of the exact build
 
@@ -225,7 +225,7 @@ Create `release/vX.Y.Z`. Run `scripts/qms/release-verify.sh VERSION OUTDIR`, whi
 
 ### Step 09: Release record
 
-Write the release notes and `docs/releases/<v>-record.md`. Check every claim against the source before writing it. A claim that turns out false becomes a listed **deviation** plus an issue; it is never silently corrected. Open anomalies are listed with their safety impact; none may be unacceptable under QMS-SOP-003. After merge, confirm that the code under test did not change between the verified commit and the merge commit.
+Write the release notes and `docs/releases/<v>-record.md`. Check every claim against the source before writing it. A claim that turns out false becomes a listed **deviation** plus an issue; it is never silently corrected. Open anomalies are listed with their safety impact; none may be unacceptable under SOP-DEV-QMS-0003. After merge, confirm that the code under test did not change between the verified commit and the merge commit.
 
 ### Step 10: Design review and signature
 
@@ -245,10 +245,10 @@ Create the GitHub pre-release with the SBOM, CBOM, source tarball, release recor
 
 **Post-market input.** govulncheck runs in every CI build; Trivy scans the images; public security advisories, `SECURITY.md` reports, complaints and test findings are all inputs. Each one becomes:
 
-- a vulnerability intake `docs/qms/security/VULN-YYYY-NNN-<slug>.md` (QMS-SOP-010) with what was announced, a real code inventory, a runtime check of the released image, an assessment and a response table pointing at cards; unpublished detail goes to a private GitHub advisory and Drive folder 10;
+- a vulnerability intake `docs/qms/security/VULN-YYYY-NNN-<slug>.md` (SOP-DEV-QMS-0010) with what was announced, a real code inventory, a runtime check of the released image, an assessment and a response table pointing at cards; unpublished detail goes to a private GitHub advisory and Drive folder 10;
 - or an anomaly (SDP §9) with cause, affected versions and safety impact;
-- or a complaint (QMS-SOP-005), with MDR and correction/removal decisions;
-- and, for a systemic cause, a CAPA (QMS-SOP-004).
+- or a complaint (SOP-DEV-QMS-0005), with MDR and correction/removal decisions;
+- and, for a systemic cause, a CAPA (SOP-DEV-QMS-0004).
 
 All of them re-enter the loop at **step 03** as a new issue.
 
@@ -282,7 +282,7 @@ Part 11 allows electronic signatures, but only once the system is validated and 
 
 | Kind | Pattern | Example |
 |---|---|---|
-| QMS documents | `QMS-QM-###`, `QMS-SOP-###`, `QMS-SDP-###`, `QMS-REG-###` | QMS-SOP-001 |
+| QMS documents | `QMS-QM-###`, `SOP-DEV-QMS-####` (formerly `QMS-SOP-###`), `QMS-SDP-###`, `QMS-REG-###` | SOP-DEV-QMS-0001 |
 | Design file documents | `DHF-<MOD>-<TYPE>` | DHF-DVT-DECLOG |
 | Requirements | `<PREFIX>-SRS-###` | DCM-SRS-058 |
 | User needs, hazards | `UN-##`, `HAZ-###` | HAZ-010 |
@@ -315,14 +315,14 @@ Part 11 allows electronic signatures, but only once the system is validated and 
 
 | Standard | What it asks for | How it is followed here |
 |---|---|---|
-| 21 CFR 820 (QMSR), which incorporates ISO 13485:2016 | A quality system with design controls and controlled records | Quality manual, eleven SOPs and the SDP; design control per QMS-SOP-002 (planning, inputs, outputs, reviews, verification, validation, transfer, changes, design history file) |
+| 21 CFR 820 (QMSR), which incorporates ISO 13485:2016 | A quality system with design controls and controlled records | Quality manual, eleven SOPs and the SDP; design control per SOP-DEV-QMS-0002 (planning, inputs, outputs, reviews, verification, validation, transfer, changes, design history file) |
 | 21 CFR Part 11 | Trustworthy electronic records and signatures | GitHub + Drive validated (VAL-0001): protected `master`, immutable tags, 2FA, audit trail, export; wet signatures until electronic signatures are validated |
 | IEC 62304 Ed 1.1 | Software life cycle scaled to safety class | Class B with class-C depth for risk-control units; SDP §3 maps each clause (§5.1–§9) to an activity and a record |
 | ISO 14971:2019 and AAMI SW96 | Safety and security risk management | Risk file per module; controls verified by tests that create the hazardous situation (failure injection, outages, invalid input) plus mutation checks; risk report at each release |
-| IEC 81001-5-1, FD&C §524B, FDA cybersecurity guidance | Secure development, SBOM, vulnerability management | Threat model per module; gosec (blocking), govulncheck, Trivy, fuzzing; SBOM per release; QMS-SOP-010 intake and coordinated disclosure; penetration test before submission |
+| IEC 81001-5-1, FD&C §524B, FDA cybersecurity guidance | Secure development, SBOM, vulnerability management | Threat model per module; gosec (blocking), govulncheck, Trivy, fuzzing; SBOM per release; SOP-DEV-QMS-0010 intake and coordinated disclosure; penetration test before submission |
 | AAMI TIR45 | Agile development in a regulated setting | Short iterations; IEC 62304 activities done continuously and closed out at each release |
 | FDA Off-The-Shelf software guidance | Control of third-party components | `soup.md` generated by `soup.py`, four evaluation columns filled by hand, licence check, forks treated as own code |
-| ISO 13485 §4.1.6, FDA Computer Software Assurance | Validate software used in the QMS | QMS-SOP-011, risk-based; validation notes in `docs/qms/tool-validation/` |
+| ISO 13485 §4.1.6, FDA Computer Software Assurance | Validate software used in the QMS | SOP-DEV-QMS-0011, risk-based; validation notes in `docs/qms/tool-validation/` |
 | DICOM PS3, IHE | Interoperability | DICOM Conformance Statement generated from the code and checked independently by `dcs.py`; DCMTK and Libre DVT runs against real containers |
 | FIPS 203/204 and the NSA advisory of 2026-12-02 | Post-quantum cryptography | SDP §4.2: no new P-256, X25519-only or Ed25519 where both ends are ours; hybrids first; CBOM check fails on flagged algorithms; hybrid release signing |
 | IEC 62366-1 | Usability engineering | Planned: use specification and usability validation at system level (viewer, installer, Libre WT) |
@@ -407,14 +407,14 @@ The process is running, but the quality system is not yet formally in force. A r
 - The external-documents list (`docs/qms/external-documents.md`) is to be created at the first management review.
 - Usability engineering (IEC 62366-1) and clinical validation are planned for the system level, when the viewer exists.
 - Some signed records are still in the vault or another Drive account and need copying into `LibreRWS/QMS` (for example REC-0002).
-- The scripts that render records for wet signature and build the monthly status reports run on the developer workstation, outside this repository, and have no validation note under QMS-SOP-011 yet. Their output is checked by eye before signing (page count, "Page X of Y", sign-off rows), which is the interim control.
+- The scripts that render records for wet signature and build the monthly status reports run on the developer workstation, outside this repository, and have no validation note under SOP-DEV-QMS-0011 yet. Their output is checked by eye before signing (page count, "Page X of Y", sign-off rows), which is the interim control.
 
 ## 16. References
 
-- [SDP.md](SDP.md), [quality-manual.md](quality-manual.md), [sop-001-document-record-control.md](sop-001-document-record-control.md), [sop-002-design-control.md](sop-002-design-control.md), [sop-003-risk-management.md](sop-003-risk-management.md), [sop-010-vulnerability-management.md](sop-010-vulnerability-management.md), [sop-011-tool-validation.md](sop-011-tool-validation.md), [records-index.md](records-index.md), [release-checklist.md](release-checklist.md), [release-signing/README.md](release-signing/README.md), [tool-validation/README.md](tool-validation/README.md), [validation/part11-github-drive.md](validation/part11-github-drive.md)
+- [SDP.md](SDP.md), [quality-manual.md](quality-manual.md), [sop-dev-qms-0001-document-record-control.md](sop-dev-qms-0001-document-record-control.md), [sop-dev-qms-0002-design-control.md](sop-dev-qms-0002-design-control.md), [sop-dev-qms-0003-risk-management.md](sop-dev-qms-0003-risk-management.md), [sop-dev-qms-0010-vulnerability-management.md](sop-dev-qms-0010-vulnerability-management.md), [sop-dev-qms-0011-tool-validation.md](sop-dev-qms-0011-tool-validation.md), [records-index.md](records-index.md), [release-checklist.md](release-checklist.md), [release-signing/README.md](release-signing/README.md), [tool-validation/README.md](tool-validation/README.md), [validation/part11-github-drive.md](validation/part11-github-drive.md)
 - [Pull request template](../../.github/pull_request_template.md), [CI workflow](../../.github/workflows/qms.yml)
 - Regulatory background: vault notes *FDA 510(k) Requirements for PACS* and *Libre RWS FDA Compliance Plan* (inputs, not records)
 
 ## 17. Approval and change history
 
-Approved per QMS-SOP-001 §5.3: the merge of the pull request that sets the Status line to `Effective` is the approval; until the QMS baseline it stays DRAFT. The revision history is `git log -- docs/qms/wi-001-development-process.md`.
+Approved per SOP-DEV-QMS-0001 §5.3: the merge of the pull request that sets the Status line to `Effective` is the approval; until the QMS baseline it stays DRAFT. The revision history is `git log -- docs/qms/wi-001-development-process.md`.

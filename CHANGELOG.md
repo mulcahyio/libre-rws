@@ -854,6 +854,14 @@ LibreDCM's behaviour unless stated.
   OS-package vulnerabilities; justified exceptions expire (`.trivyignore.yaml`).
 
 ### Changed
+- **QMS procedures renamed to the Libre Systems SOP naming convention (issue
+  #97).** QMS-SOP-001 to QMS-SOP-011 are now SOP-DEV-QMS-0001 to
+  SOP-DEV-QMS-0011 (same numbers, files `docs/qms/sop-dev-qms-00NN-*.md`),
+  approved by Patrick Mulcahy in the wet-signed company procedure
+  SOP-OPS-COM-0001 v2.0 (2026-12-22). IDs, file names and links only: no
+  procedure content or status changed. SOP-DEV-QMS-0001 gains §5.7 (GitHub
+  `master` is the version of authority; copies in the Libre Systems company
+  SOP library; former-ID table). Completed records keep their old IDs.
 - **Go 1.27 (issue #86).** All modules build with Go 1.27.5 (was 1.26.12):
   `go.mod`, CI and the three Dockerfiles (new pinned `golang` digest).
   Needed for the standard-library `crypto/mldsa` that LibreKey licence v2

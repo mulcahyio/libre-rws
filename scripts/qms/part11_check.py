@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Read the GitHub settings that the Part 11 validation relies on and compare
-them with the validated configuration (QMS-SOP-001 §6,
+them with the validated configuration (SOP-DEV-QMS-0001 §6,
 docs/qms/validation/part11-github-drive.md).
 
 Needs the GitHub CLI (`gh`) logged in with read access to the repository's

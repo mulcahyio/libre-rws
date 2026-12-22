@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| Document | QMS-SOP-003 |
+| Document | SOP-DEV-QMS-0003 (formerly QMS-SOP-003) |
 | Status | **DRAFT for approval** (written 2026-11-10 by Hermes/Claude). The scales and the acceptability matrix in §6 are a top-management decision (ISO 14971 §4.2) |
 | Requirements | ISO 14971:2019 (FDA recognition 5-125); ISO/TR 24971:2020 (guidance); AAMI TIR80002-1 (software); ANSI/AAMI SW96:2023 (security risk); IEC 62304 §4.2, §7; ISO 13485 §7.1 |
-| Related | QMS-SOP-002 (design control), QMS-SOP-010 (cybersecurity), QMS-SOP-005 (complaints), QMS-SOP-004 (CAPA); risk files `docs/dhf/<module>/risk-management.md` |
+| Related | SOP-DEV-QMS-0002 (design control), SOP-DEV-QMS-0010 (cybersecurity), SOP-DEV-QMS-0005 (complaints), SOP-DEV-QMS-0004 (CAPA); risk files `docs/dhf/<module>/risk-management.md` |
 
 ## 1. Purpose and scope
 
@@ -41,7 +41,7 @@ to the system.
 
 People doing risk analysis need knowledge of the product, its clinical use
 (imaging workflow) and of risk management; competence is recorded under
-QMS-SOP-007.
+SOP-DEV-QMS-0007.
 
 ## 4. Process overview
 
@@ -141,7 +141,7 @@ and does not create a larger risk.
    warnings, training).
 2. **Implement:** each control becomes an SRS requirement that names the
    hazard ("Risk control for" column) or a labeling statement in the
-   intended-use document; the change follows QMS-SOP-002.
+   intended-use document; the change follows SOP-DEV-QMS-0002.
 3. **Verify implementation and effectiveness:** every control requirement
    is traced to at least one test (`trace.py`), and the risk file states
    the evidence. Effectiveness is shown by tests that exercise the hazardous
@@ -175,8 +175,8 @@ the independent reviewer.
 ## 10. Production and post-production information
 
 Inputs reviewed at least at each release and each management review:
-complaints and feedback (QMS-SOP-005), anomalies found in testing or the
-field (`anomalies.md`), vulnerabilities and SOUP changes (QMS-SOP-010),
+complaints and feedback (SOP-DEV-QMS-0005), anomalies found in testing or the
+field (`anomalies.md`), vulnerabilities and SOUP changes (SOP-DEV-QMS-0010),
 CAPAs, published information about similar products (FDA MAUDE and recalls
 for LLZ/PACS devices), changes to standards. A new hazard, a higher
 probability or severity than estimated, or an ineffective control triggers
@@ -195,4 +195,4 @@ an update of the risk file and, if needed, a CAPA.
 Risk file per module (`docs/dhf/<module>/risk-management.md`), linked
 cybersecurity file, trace matrix, risk management report per release
 (inside the release record or as `risk-management-report-<version>.md`),
-review evidence in PRs. Retained per QMS-SOP-001.
+review evidence in PRs. Retained per SOP-DEV-QMS-0001.

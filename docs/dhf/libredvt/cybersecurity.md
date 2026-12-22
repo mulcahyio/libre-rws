@@ -288,7 +288,7 @@ DVT-MSR-2026-11-adhoc-1026 (Google Doc
 
 ### Vulnerability intake: base image OS packages (issue #42, 2026-12-01, DRAFT for approval)
 
-QMS-SOP-010 intake record. All three CVEs are public with Debian fixes, so
+SOP-DEV-QMS-0010 intake record. All three CVEs are public with Debian fixes, so
 this record is not confidential.
 
 | | |
@@ -363,7 +363,7 @@ SDP §4.2 cryptography rule.
   LS-PQC-PLAN-001 L9).
 ### Vulnerability intake: Go 1.26.12 and base image OS packages (issue #51, 2026-12-11, DRAFT for approval)
 
-QMS-SOP-010 intake record. All advisories are public with fixes available.
+SOP-DEV-QMS-0010 intake record. All advisories are public with fixes available.
 
 | | |
 |---|---|

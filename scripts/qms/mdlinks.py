@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Check relative Markdown links (files and #anchors) in the repository's
-Markdown files (QMS-SOP-001 §5.2). third_party/ is skipped.
+Markdown files (SOP-DEV-QMS-0001 §5.2). third_party/ is skipped.
 
     python3 scripts/qms/mdlinks.py [ROOT]
 

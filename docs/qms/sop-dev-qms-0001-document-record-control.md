@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| Document | QMS-SOP-001 |
+| Document | SOP-DEV-QMS-0001 (formerly QMS-SOP-001) |
 | Status | **DRAFT for approval** (written 2026-11-10 by Hermes/Claude) |
 | Requirements | ISO 13485:2016 §4.2.4, §4.2.5; 21 CFR 820.35 (QMSR control of records); 21 CFR Part 11 (electronic records, electronic signatures) |
-| Related | QMS-QM-001 §7, `records-index.md`, `validation/part11-github-drive.md` (validation record), QMS-SOP-011 (tool validation) |
+| Related | QMS-QM-001 §7, `records-index.md`, `validation/part11-github-drive.md` (validation record), SOP-DEV-QMS-0011 (tool validation) |
 
 ## 1. Purpose and scope
 
@@ -47,6 +47,7 @@ and Google Drive.
 | Change records | GitHub issues and pull requests (template sections, review comments, CI results) | GitHub |
 | Signed records, records that are not tied to code, sensitive records | Drive `LibreRWS/QMS` subfolders 01–10 | PDF (signed), Google Docs/Sheets |
 | Index of Drive records | `docs/qms/records-index.md` | Markdown |
+| Copies of the procedures (SOP-DEV-QMS-####) in the Libre Systems company SOP library | Drive `Libre Systems/Libre SOP`, folders `DEV/QMS` (§5.7) | Google Doc and PDF copies; **not** the version of authority |
 | Decisions and session notes (input, not records) | Patrick's Second Brain vault | Markdown |
 
 Anything decided in chat, by email or in the vault becomes a record only
@@ -58,7 +59,8 @@ when it is written into the repository or Drive (SDP §4, compliance plan §3.6)
 
 - Each controlled document carries a header table with **Document ID**,
   **Status** and the standards it implements. IDs: `QMS-QM-###` (manual),
-  `QMS-SOP-###` (procedures), `QMS-WI-###` (work instructions),
+  `SOP-DEV-QMS-####` (procedures; `QMS-SOP-###` before 2026-12-22, see
+  §5.7), `QMS-WI-###` (work instructions),
   `QMS-SDP-###` (development plan),
   `DHF-<MOD>-<TYPE>` (design file, e.g. `DHF-DCM-SRS`), `REC-####` (Drive
   records).
@@ -68,6 +70,11 @@ when it is written into the repository or Drive (SDP §4, compliance plan §3.6)
   revision history.
 - Status values: `DRAFT`, `DRAFT for approval`, `Effective` (approved),
   `Superseded`, `Retired`.
+- Procedure IDs follow the company-wide Libre Systems SOP naming
+  convention (`SOP-<DEPT>-<CAT>-<NNNN>`, company procedure
+  SOP-OPS-COM-0001): QMS procedures are department `DEV`, category `QMS`,
+  numbered from 0001 without reuse. The next new procedure is
+  SOP-DEV-QMS-0012.
 
 ### 5.2 Creation and change
 
@@ -113,6 +120,50 @@ edition/date in `docs/qms/external-documents.md` (to be created at the
 first management review). Their applicability is re-checked at each
 management review (fees and guidance versions change yearly).
 
+### 5.7 Company SOP library copies and former IDs
+
+- **Version of authority.** The `master` version of a QMS procedure in this
+  repository is the version of authority. It supersedes every other
+  version: the copies in the Libre Systems company SOP library (Drive
+  `Libre Systems/Libre SOP`), printouts and exports. Where a QMS procedure
+  and a Libre Systems company SOP conflict, the QMS procedure prevails.
+- **Changes start here.** Every change to a QMS procedure is made in this
+  repository under §5.2–§5.3 (issue, branch, pull request, merge by the QA
+  approver). A copy in the company SOP library is never edited; comments on
+  a copy become a GitHub issue before anything changes.
+- **Replication.** Within 2 business days of a merge that changes a QMS
+  procedure, the AI agent copies it into the company SOP library
+  (SOP-OPS-COM-0001 §5.13): text unchanged, labelled with the commit SHA and
+  the pull request, checked against the Markdown at that commit, and logged
+  in the SOP Register. Each quarter the copies are compared with `master`;
+  a copy that differs is replaced. Replication is a copy step and needs no
+  new approval.
+- **Public documents.** QMS procedures are public, like the rest of this
+  repository. The company SOP library's confidentiality statement exempts
+  them. Nothing else from the company SOP library is copied into this
+  repository without the approver's written approval.
+- **Former IDs.** The procedures were renamed on 2026-12-22 for company-wide
+  naming continuity (approved by Patrick Mulcahy, wet-signed
+  SOP-OPS-COM-0001 v2.0, decisions D1, D11, D12). Content and status did not
+  change. Completed records (release records, decision-log entries,
+  evidence, validation records, vulnerability intakes, approved plans of
+  released versions) keep the IDs they were written with; read them through
+  this table.
+
+| Former ID | ID | Former file | File |
+|---|---|---|---|
+| QMS-SOP-001 | SOP-DEV-QMS-0001 | `docs/qms/sop-001-document-record-control.md` | `docs/qms/sop-dev-qms-0001-document-record-control.md` |
+| QMS-SOP-002 | SOP-DEV-QMS-0002 | `docs/qms/sop-002-design-control.md` | `docs/qms/sop-dev-qms-0002-design-control.md` |
+| QMS-SOP-003 | SOP-DEV-QMS-0003 | `docs/qms/sop-003-risk-management.md` | `docs/qms/sop-dev-qms-0003-risk-management.md` |
+| QMS-SOP-004 | SOP-DEV-QMS-0004 | `docs/qms/sop-004-capa.md` | `docs/qms/sop-dev-qms-0004-capa.md` |
+| QMS-SOP-005 | SOP-DEV-QMS-0005 | `docs/qms/sop-005-complaints-mdr.md` | `docs/qms/sop-dev-qms-0005-complaints-mdr.md` |
+| QMS-SOP-006 | SOP-DEV-QMS-0006 | `docs/qms/sop-006-supplier-control.md` | `docs/qms/sop-dev-qms-0006-supplier-control.md` |
+| QMS-SOP-007 | SOP-DEV-QMS-0007 | `docs/qms/sop-007-training.md` | `docs/qms/sop-dev-qms-0007-training.md` |
+| QMS-SOP-008 | SOP-DEV-QMS-0008 | `docs/qms/sop-008-audit-management-review.md` | `docs/qms/sop-dev-qms-0008-audit-management-review.md` |
+| QMS-SOP-009 | SOP-DEV-QMS-0009 | `docs/qms/sop-009-labeling-udi.md` | `docs/qms/sop-dev-qms-0009-labeling-udi.md` |
+| QMS-SOP-010 | SOP-DEV-QMS-0010 | `docs/qms/sop-010-vulnerability-management.md` | `docs/qms/sop-dev-qms-0010-vulnerability-management.md` |
+| QMS-SOP-011 | SOP-DEV-QMS-0011 | `docs/qms/sop-011-tool-validation.md` | `docs/qms/sop-dev-qms-0011-tool-validation.md` |
+
 ## 6. Electronic records and signatures (21 CFR Part 11)
 
 ### 6.1 What Part 11 covers here
@@ -133,7 +184,7 @@ complaint/CAPA/training records in Drive. Electronic signatures: approvals
 | §11.10(e) audit trail | Git commits (author, committer, time, content), PR timeline (who opened, reviewed, merged, when), CI run logs; Drive version history and activity | VT-06 |
 | §11.10(f) operational checks (sequence) | Branch protection forces issue → branch → PR → CI → merge; the release checklist forces the release sequence | VT-01, VT-02 |
 | §11.10(g) authority checks | Only accounts with write/admin role can merge; only the QA approver may approve QMS documents and records (this SOP) | VT-05 |
-| §11.10(i) training | People who create, approve or sign records are trained on this SOP (QMS-SOP-007) | Training records |
+| §11.10(i) training | People who create, approve or sign records are trained on this SOP (SOP-DEV-QMS-0007) | Training records |
 | §11.10(j) accountability | Signers acknowledge in writing that their electronic signature is the legally binding equivalent of their handwritten signature (form in `templates/esignature-acknowledgement.md`, signed copy in Drive 01) | Drive 01 |
 | §11.10(k) documentation control | This SOP; system documentation changes go through PRs | Git history |
 | §11.50 signature manifestation | A GitHub approval/merge shows the signer's account and name, UTC time and action; the meaning is stated in the PR ("Approved for use", "Approved for release"). Signed PDFs show printed name, date, time and meaning | VT-06 |
@@ -141,7 +192,7 @@ complaint/CAPA/training records in Drive. Electronic signatures: approvals
 | §11.100 uniqueness | One personal GitHub account per person for QMS actions; accounts are never shared or reassigned. **A second account controlled by the same person may not approve anything** (§6.3) | VT-05 |
 | §11.100(c) certification to FDA | Before electronic signatures are relied on for FDA-required records, Libre Systems sends FDA the letter certifying that its electronic signatures are the legally binding equivalent of handwritten signatures | Open: action for top management before the first regulated release |
 | §11.200 signature components | Account login with password and second factor; each approval is a deliberate action inside an authenticated session | VT-05 |
-| §11.300 identification codes/passwords | Managed by GitHub/Google (password policy, 2FA, session expiry); lost or compromised credentials are revoked at once and reported as a security incident (QMS-SOP-010) | Supplier controls (QMS-SOP-006) |
+| §11.300 identification codes/passwords | Managed by GitHub/Google (password policy, 2FA, session expiry); lost or compromised credentials are revoked at once and reported as a security incident (SOP-DEV-QMS-0010) | Supplier controls (SOP-DEV-QMS-0006) |
 
 ### 6.3 Current limitations (and how they are handled)
 
@@ -205,7 +256,7 @@ approval of the management representative, and the disposal is logged.
 
 ## 8. Checks
 
-- Internal audit (QMS-SOP-008) samples PRs and Drive records against this
+- Internal audit (SOP-DEV-QMS-0008) samples PRs and Drive records against this
   SOP and re-runs the validation checks in `validation/part11-github-drive.md`
   §5 (configuration read-outs).
 - Any change to branch protection, rulesets, repository access or the Drive

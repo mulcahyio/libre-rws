@@ -6,7 +6,7 @@
 | Status | **DRAFT for approval** (wording). The root and the layout in §2 were approved by Patrick Mulcahy on 2026-11-17 (Telegram: "Approval granted."), recorded in issue #30. On 2026-12-01 he approved the LibreDVT arc (decision 1) and the test-data sub-arcs (decision 3), chose the development-build name `<NAME>_DEV` (decision 2, approved alternative) and asked for a further evaluation of the generator `<site>` rule (decision 4); see the [decision log](../dhf/libredvt/decision-log.md) (DHF-DVT-DECLOG, issue #44). The wording of this document needs his approval |
 | Owner | Patrick Mulcahy (only the owner allocates or changes arcs) |
 | Written by | Hermes (Claude), 2026-11-18; updated 2026-12-01 (issue #44) |
-| Related | QMS-SOP-001 (document control), QMS-SOP-009 (labeling and UDI), `docs/dhf/libredcm/SRS.md` DCM-SRS-099…100, -102, `docs/dhf/libredvt/SRS.md` DVT-SRS-158, `docs/dhf/libredvt/decision-log.md`, `platform/dicomuid`, `modules/dicom/internal/buildinfo` |
+| Related | SOP-DEV-QMS-0001 (document control), SOP-DEV-QMS-0009 (labeling and UDI), `docs/dhf/libredcm/SRS.md` DCM-SRS-099…100, -102, `docs/dhf/libredvt/SRS.md` DVT-SRS-158, `docs/dhf/libredvt/decision-log.md`, `platform/dicomuid`, `modules/dicom/internal/buildinfo` |
 
 ## 1. Root
 
@@ -140,7 +140,7 @@ Third-party test data (pydicom samples, gonetdicom fixtures under
 1. Arcs are permanent: never reuse or renumber an arc, even after a product
    is withdrawn. Mark it *retired* in §8 instead.
 2. Only the owner allocates. An allocation is a document change under
-   QMS-SOP-001: a pull request that adds a row to §8, linked to an issue.
+   SOP-DEV-QMS-0001: a pull request that adds a row to §8, linked to an issue.
 3. Before allocating, check the new UIDs fit 64 characters for every value
    the components can take.
 

@@ -420,7 +420,7 @@ without problems (evidence 33).
 | What | How | Record |
 |---|---|---|
 | Tables 1-1, 1-2, 1-3, 5-5 to 5-8, 6-1 and 7-1 | Generated from the running code by `TestConformanceStatementMatchesCode` (names and tags from the godicom dictionary; "returned" keys found by a real C-FIND at each level); fails when the document differs | DCM-SRS-101 |
-| The same tables, independently | `scripts/qms/dcs.py` reads the Go source as text (no shared code) and fails the CI `verify` job on any difference or a missing section | QMS-SOP-011 tool; `scripts/qms/test_qms_tools.py` |
+| The same tables, independently | `scripts/qms/dcs.py` reads the Go source as text (no shared code) and fails the CI `verify` job on any difference or a missing section | SOP-DEV-QMS-0011 tool; `scripts/qms/test_qms_tools.py` |
 | Every behaviour statement | DCMTK 3.6.7 (`echoscu`, `storescu`, `dcmsend`, `findscu`, `movescu`, `getscu`, `dcmdump`) and pynetdicom 3.0.4 probes against five LibreDCM containers built from this branch | [evidence/dcs-dcmtk](evidence/dcs-dcmtk/README.md); "evidence NN" in this document means log file `NN-*.log` there |
 
 ### 3.4 Terms and Definitions

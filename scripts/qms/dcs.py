@@ -7,7 +7,7 @@ The conformance statement (docs/dhf/libredcm/dicom-conformance-statement.md)
 holds tables between "<!-- dcs:begin NAME -->" and "<!-- dcs:end NAME -->"
 markers. They are generated from the running code by the Go test
 TestConformanceStatementMatchesCode (modules/dicom/internal/gateway). This
-script is the independent second check (QMS-SOP-011): it reads the Go source
+script is the independent second check (SOP-DEV-QMS-0011): it reads the Go source
 as text, shares no code with LibreDCM, and fails when the document and the
 code disagree on
 

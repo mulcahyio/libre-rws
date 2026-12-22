@@ -6,7 +6,7 @@
 | Status | **DRAFT for approval** (completed 2026-11-10; all IEC 62304 §5.1 planning topics covered). Becomes effective when approved at the QMS baseline |
 | Applies to | All Libre RWS software items: LibreDCM, Libre WT, LibreKey client copy, future modules |
 | Standards | IEC 62304 Ed 1.1 (FDA rec. 13-79), ISO 14971:2019 (5-125), IEC 81001-5-1 (13-122), AAMI TIR45:2023 (13-143), ISO 13485:2016 §7.3 via 21 CFR 820 (QMSR) |
-| Related | QMS-QM-001 (quality manual), QMS-SOP-001 (documents and records), QMS-SOP-002 (design control), QMS-SOP-003 (risk), QMS-SOP-010 (cybersecurity), QMS-SOP-011 (tool validation), `release-checklist.md` |
+| Related | QMS-QM-001 (quality manual), SOP-DEV-QMS-0001 (documents and records), SOP-DEV-QMS-0002 (design control), SOP-DEV-QMS-0003 (risk), SOP-DEV-QMS-0010 (cybersecurity), SOP-DEV-QMS-0011 (tool validation), `release-checklist.md` |
 
 ## 1. Purpose and scope
 
@@ -35,7 +35,7 @@ viewer is added (system-level re-classification).
 Agile, per AAMI TIR45: short iterations on GitHub, with the IEC 62304
 activities done continuously and closed out at each release. A release is
 the unit at which design reviews, system testing and design transfer happen
-(QMS-SOP-002).
+(SOP-DEV-QMS-0002).
 
 | IEC 62304 activity | How it is done here | Record |
 |---|---|---|
@@ -48,7 +48,7 @@ the unit at which design reviews, system testing and design transfer happen
 | 5.7 System testing | System test protocol (DCMTK conformance, cluster failover, bus outage, installer upgrade on Linux and Windows) against the tagged build | Signed system test report per release |
 | 5.8 Release | `release-checklist.md` | Release record, tag, archived artifacts |
 | 6 Maintenance | §10 | Issue + PR |
-| 7 Risk management | QMS-SOP-003; risk file per module, updated in every PR with risk impact | `docs/dhf/<module>/risk-management.md` |
+| 7 Risk management | SOP-DEV-QMS-0003; risk file per module, updated in every PR with risk impact | `docs/dhf/<module>/risk-management.md` |
 | 8 Configuration management | §8 | Git history, `soup.md`, SBOM |
 | 9 Problem resolution | §9 | Issue, `anomalies.md`, CAPA log |
 
@@ -160,7 +160,7 @@ Applies to every Libre Systems product and to the release process.
   full test suite green.
 - **Vulnerability review:** every CI run (govulncheck), quarterly full SBOM
   review against NVD and CISA KEV, and on every security advisory affecting
-  a component (QMS-SOP-010).
+  a component (SOP-DEV-QMS-0010).
 - System-level SOUP (Docker, base images, PostgreSQL, NATS, HAProxy) is
   pinned in the deployment files and listed in the architecture document.
 
@@ -176,10 +176,10 @@ Applies to every Libre Systems product and to the release process.
 - Test data is synthetic. No real patient data in the repository.
 - **Effectiveness of risk controls** is shown by tests that create the
   hazardous situation (failure injection, outages, invalid input), not only
-  by happy-path tests (QMS-SOP-003 §7).
+  by happy-path tests (SOP-DEV-QMS-0003 §7).
 - **Security testing:** SAST (gosec, blocking), SCA (govulncheck), fuzzing
   (Go native fuzz targets; seed corpus in every CI run, longer runs before
-  each release), penetration testing before a submission (QMS-SOP-010).
+  each release), penetration testing before a submission (SOP-DEV-QMS-0010).
 
 ### 6.1 Unit acceptance criteria (IEC 62304 §5.5.2–5.5.4)
 
@@ -211,7 +211,7 @@ the CWE Top 25 as a checklist for changes to network-facing code.
 Go toolchain (pinned in the build image), Docker, GitHub, GitHub Actions,
 gosec, govulncheck, cyclonedx-gomod, DCMTK, Python 3 for `scripts/qms/`.
 Tools that produce or check QMS records are validated for their intended
-use (ISO 13485 §4.1.6, QMS-SOP-011): a validation note per tool in
+use (ISO 13485 §4.1.6, SOP-DEV-QMS-0011): a validation note per tool in
 `docs/qms/tool-validation/`.
 
 ## 8. Configuration management
@@ -235,31 +235,31 @@ use (ISO 13485 §4.1.6, QMS-SOP-011): a validation note per tool in
 - **Status accounting:** CHANGELOG (Unreleased + per release), release
   records, GitHub history.
 - **Archive:** released source, SBOM, image digest, checksums and release
-  record attached to the GitHub release; offline mirror per QMS-SOP-001 §7.3.
+  record attached to the GitHub release; offline mirror per SOP-DEV-QMS-0001 §7.3.
 
 ## 9. Problem resolution (IEC 62304 §9)
 
 1. **Report:** every problem (defect, test failure, scan finding, user
    report, vulnerability) becomes a GitHub issue of type *anomaly* or
-   *security* (security issues privately, QMS-SOP-010), or a row in the
+   *security* (security issues privately, SOP-DEV-QMS-0010), or a row in the
    module's `anomalies.md` until it is filed.
 2. **Investigate:** identify the cause, the affected versions, and the
    **safety impact** using the hazards in the risk file (HAZ-###).
 3. **Advise:** tell the relevant people; for released versions consider
-   customer notification and field action (QMS-SOP-005).
+   customer notification and field action (SOP-DEV-QMS-0005).
 4. **Change control:** fix through §4; link the issue to the PR.
 5. **Records:** the issue, PR and anomaly row hold the history.
 6. **Trends:** problems are reviewed for trends at each release and
-   management review; a systemic cause opens a CAPA (QMS-SOP-004).
+   management review; a systemic cause opens a CAPA (SOP-DEV-QMS-0004).
 7. **Verify:** the fix is verified (regression test, or a fuzz crasher kept
    in `testdata/fuzz/` as a permanent regression input).
 8. **Release:** open anomalies are listed with their safety impact in the
-   release record; none may be unacceptable per QMS-SOP-003.
+   release record; none may be unacceptable per SOP-DEV-QMS-0003.
 
 ## 10. Maintenance plan (IEC 62304 §6)
 
 - **Feedback sources:** GitHub issues, `SECURITY.md` reports, complaints
-  (QMS-SOP-005), SOUP and vulnerability monitoring (QMS-SOP-010), test and
+  (SOP-DEV-QMS-0005), SOUP and vulnerability monitoring (SOP-DEV-QMS-0010), test and
   audit findings.
 - **Evaluation:** each item is assessed for safety and security impact and
   whether it is a problem (→ §9) or a change request.
@@ -280,7 +280,7 @@ penetration-test reports or complaints with patient data) live in Google
 Drive (folder `LibreRWS/QMS`, owned by patrick@mulcahy.io until the
 manufacturer, Libre Systems, has its own Workspace), indexed from
 `docs/qms/records-index.md`. Control of documents and records, and the
-Part 11 position, are in QMS-SOP-001; the validation record is
+Part 11 position, are in SOP-DEV-QMS-0001; the validation record is
 `validation/part11-github-drive.md` (VAL-0001).
 
 `master` is protected (pull request required, also for admins; no force
