@@ -14,12 +14,13 @@ QMS and retrospective design-file work for LibreDCM (Kanban board
 LibreDCM's behaviour unless stated.
 
 ### Added
-- **LibreDVT 0.4 plan (draft).** `docs/dhf/libredvt/v0.4-plan.md` turns
+- **LibreDVT 0.4 plan (issue #100).** `docs/dhf/libredvt/v0.4-plan.md` turns
   the 0.4 scope already decided (decision log entries 29, 40, 41) into work
   items, card order and proposed defaults: Modality Worklist, MPPS and
   Storage Commitment tests, modality and PACS/RIS emulators, certificate
-  management and a lab-only test-PKI generator. Draft for Patrick
-  Mulcahy's approval; no design inputs or code yet.
+  management and a lab-only test-PKI generator. Patrick Mulcahy approved
+  the nine defaults on 2026-12-22 (decision log entries 49–57); no design
+  inputs or code yet.
 - **LibreDVT 0.3.0 release candidate 1 (issue #91, PQC card L4g).** All 19
   v0.3 requirements set `Active` after verification of image
   `libre/dvt:0.3.0-rc.1` (code of `master` `09dd808`): real-engine tests

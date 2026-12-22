@@ -35,7 +35,7 @@ as verification records, so it is validated as a high-risk tool
 > validation was approved (wet-signed 2026-12-19, REC-0005) and LibreDVT
 > 0.3.0 was released on 2026-12-21 as the signed tag `libredvt-v0.3.0`.
 > Storage Commitment, MPPS, MWL and emulators move to v0.4, with
-> certificate management; see the draft
+> certificate management; see the
 > [v0.4 plan](../../docs/dhf/libredvt/v0.4-plan.md).
 > The sections below describe v0.1 unless they say v0.2 or v0.3.
 >
