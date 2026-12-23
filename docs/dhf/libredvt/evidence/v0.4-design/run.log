@@ -1,0 +1,128 @@
+
+== wlmscpfs (DCMTK)
+MWL station+date+modality: final 0x0000, 1 item(s)
+    FF00 LIBREDVT-1 SPSID='SPS1' absent=[] extra=[]
+MWL date range: final 0x0000, 2 item(s)
+    FF00 LIBREDVT-2 SPSID='SPS2' absent=[] extra=[]
+    FF00 LIBREDVT-1 SPSID='SPS1' absent=[] extra=[]
+MWL no matching keys: final 0x0000, 2 item(s)
+    FF00 LIBREDVT-2 SPSID='SPS2' absent=[] extra=[]
+    FF00 LIBREDVT-1 SPSID='SPS1' absent=[] extra=[]
+MWL no match: final 0x0000, 0 item(s)
+MWL optional key RequestedProcedureID=RP2: final 0x0000, 1 item(s)
+    FF00 LIBREDVT-2 SPSID='SPS2' absent=[] extra=[]
+     10 W: Added missing type 2 sequence attribute (0008,1110) to the current record
+     10 W: Added missing type 2 sequence attribute (0008,1120) to the current record
+      1 W: (notice: dcmdata auto correction disabled.)
+      5 W: Worklist file "/wl/WLM/3.wl" is incomplete, file will be ignored
+
+== Orthanc: worklist, then Storage Commitment
+MWL station+date+modality: final 0x0000, 2 item(s)
+    FF00 LIBREDVT-1 SPSID='SPS1' absent=['ReferringPhysicianName', 'RequestingPhysician', 'RequestedProcedurePriority'] extra=['SpecificCharacterSet']
+    FF00 LIBREDVT-3 SPSID='<absent>' absent=['ReferringPhysicianName', 'RequestingPhysician', 'RequestedProcedurePriority', 'ScheduledProcedureStepID'] extra=['SpecificCharacterSet']
+MWL date range: final 0x0000, 3 item(s)
+    FF00 LIBREDVT-1 SPSID='SPS1' absent=['ReferringPhysicianName', 'RequestingPhysician', 'RequestedProcedurePriority'] extra=['SpecificCharacterSet']
+    FF00 LIBREDVT-2 SPSID='SPS2' absent=['ReferringPhysicianName', 'RequestingPhysician', 'RequestedProcedurePriority'] extra=['SpecificCharacterSet']
+    FF00 LIBREDVT-3 SPSID='<absent>' absent=['ReferringPhysicianName', 'RequestingPhysician', 'RequestedProcedurePriority', 'ScheduledProcedureStepID'] extra=['SpecificCharacterSet']
+MWL no matching keys: final 0x0000, 3 item(s)
+    FF00 LIBREDVT-1 SPSID='SPS1' absent=['ReferringPhysicianName', 'RequestingPhysician', 'RequestedProcedurePriority'] extra=['SpecificCharacterSet']
+    FF00 LIBREDVT-2 SPSID='SPS2' absent=['ReferringPhysicianName', 'RequestingPhysician', 'RequestedProcedurePriority'] extra=['SpecificCharacterSet']
+    FF00 LIBREDVT-3 SPSID='<absent>' absent=['ReferringPhysicianName', 'RequestingPhysician', 'RequestedProcedurePriority', 'ScheduledProcedureStepID'] extra=['SpecificCharacterSet']
+MWL no match: final 0x0000, 0 item(s)
+MWL optional key RequestedProcedureID=RP2: final 0x0000, 1 item(s)
+    FF00 LIBREDVT-2 SPSID='SPS2' absent=['ReferringPhysicianName', 'RequestingPhysician', 'RequestedProcedurePriority'] extra=['SpecificCharacterSet']
+stored 1.dcm
+COMMIT one stored (new): N-ACTION 0x0000
+   incoming association from ORTHANC roles {'Storage Commitment Push Model SOP Class': (False, True)}
+   report after 0.05s on a new association, requestor ORTHANC, event type 1, transaction matches, referenced ['1.1.1'], failed []
+COMMIT one stored, one unknown (new): N-ACTION 0x0000
+   incoming association from ORTHANC roles {'Storage Commitment Push Model SOP Class': (False, True)}
+   report after 0.05s on a new association, requestor ORTHANC, event type 2, transaction matches, referenced ['1.1.1'], failed [('.1.77', '0112')]
+COMMIT one stored (same): N-ACTION 0x0000
+   incoming association from ORTHANC roles {'Storage Commitment Push Model SOP Class': (False, True)}
+   report after 0.05s on a new association, requestor ORTHANC, event type 1, transaction matches, referenced ['1.1.1'], failed []
+COMMIT one stored, one unknown (same): N-ACTION 0x0000
+   incoming association from ORTHANC roles {'Storage Commitment Push Model SOP Class': (False, True)}
+   report after 0.05s on a new association, requestor ORTHANC, event type 2, transaction matches, referenced ['1.1.1'], failed [('.1.77', '0112')]
+
+== mppsscp (dcm4che), default validation
+MPPS N-CREATE IN PROGRESS: 0x0000
+MPPS N-CREATE same UID again: 0x0111
+MPPS N-CREATE with status COMPLETED: 0x0106
+MPPS N-CREATE without Modality (Type 1): 0x0120
+MPPS N-SET unknown UID: 0x0112
+MPPS N-SET COMPLETED: 0x0000
+MPPS N-SET after COMPLETED: 0x0110 ErrorComment='Performed Procedure Step Object may no longer be updated' ErrorID=0xa710
+
+== dcmqrscp (dcm4che), commitment, same association
+stored 1.dcm
+COMMIT one stored (same): N-ACTION 0x0000
+   report after 0.05s on the same association, requestor DVTMOD, event type 1, transaction matches, referenced ['1.1.1'], failed []
+COMMIT one stored, one unknown (same): N-ACTION 0x0000
+   report after 0.04s on the same association, requestor DVTMOD, event type 2, transaction matches, referenced ['1.1.1'], failed [('.1.77', '0112')]
+
+== dcmqrscp (dcm4che), commitment, new association
+stored 1.dcm
+COMMIT one stored (new): N-ACTION 0x0000
+   incoming association from QRSCP roles {'Storage Commitment Push Model SOP Class': (False, True)}
+   report after 0.05s on a new association, requestor QRSCP, event type 1, transaction matches, referenced ['1.1.1'], failed []
+COMMIT one stored, one unknown (new): N-ACTION 0x0000
+   incoming association from QRSCP roles {'Storage Commitment Push Model SOP Class': (False, True)}
+   report after 0.05s on a new association, requestor QRSCP, event type 2, transaction matches, referenced ['1.1.1'], failed [('.1.77', '0112')]
+
+== pynetdicom emulator prototype against independent clients, report on a new association
+- DCMTK findscu -W, items returned:
+2
+- dcm4che findscu -M MWL
+C-FIND-RSP[pcid=1, status=ff00H
+C-FIND-RSP[pcid=1, status=ff00H
+C-FIND-RSP[pcid=1, status=0H
+- dcm4che modality --mpps --stgcmt
+A-ASSOCIATE-RQ[
+DVTMOD->DVTPACS(1) << 1:N-CREATE-RQ[pcid=3
+DVTMOD->DVTPACS(1) >> 1:N-CREATE-RSP[pcid=3, status=0H
+DVTMOD->DVTPACS(1) << 2:N-SET-RQ[pcid=3
+DVTMOD->DVTPACS(1) >> 2:N-SET-RSP[pcid=3, status=0H
+A-ASSOCIATE-RQ[
+DVTMOD->DVTPACS(2) << 1:C-STORE-RQ[pcid=5, prior=0
+DVTMOD->DVTPACS(2) >> 1:C-STORE-RSP[pcid=5, status=0H
+DVTMOD->DVTPACS(2) << 2:C-STORE-RQ[pcid=5, prior=0
+DVTMOD->DVTPACS(2) >> 2:C-STORE-RSP[pcid=5, status=0H
+A-ASSOCIATE-RQ[
+- emulator log
+EMU C-FIND from DVTMOD keys 2
+EMU C-FIND from DVTMOD keys 1
+EMU N-CREATE IN PROGRESS uid given: True
+EMU N-SET COMPLETED known: True images: 2
+EMU C-STORE 00.1.1.1
+EMU C-STORE 00.1.1.2
+    raise ValueError(
+ValueError: 'context_id' must be an odd integer between 1 and 255, inclusive
+
+== same emulator, Orthanc as Storage Commitment SCU
+stored 1.dcm
+Orthanc saw: Failure success ['1.1.1'] failures [('.1.77', 'One or more of the elements in the Referenced SOP Instance Sequence was not available')]
+- emulator log
+EMU C-STORE 00.1.1.1
+EMU N-ACTION from ORTHANC refs 2 event type 2
+EMU report, new association: response received
+
+== dcm4che stgcmtscu against the emulator (even presentation context ID)
+DVTMOD->DVTPACS(1) << A-ASSOCIATE-RQ
+A-ASSOCIATE-RQ[
+Awaiting A-ASSOCIATE-AC or A-ASSOCIATE-RJ PDU
+stopped after 12 s: no answer to the association request
+- emulator log
+    raise ValueError(
+ValueError: 'context_id' must be an odd integer between 1 and 255, inclusive
+
+== report sent before the N-ACTION response (pynetdicom on both sides)
+stored 1.dcm
+COMMIT one stored (same): N-ACTION 0x0000
+   report after 0.09s on the same association, requestor DVTMOD, event type 1, transaction matches, referenced ['1.1.1'], failed []
+COMMIT one stored, one unknown (same): N-ACTION 0x0000
+   report after 0.09s on the same association, requestor DVTMOD, event type 2, transaction matches, referenced ['1.1.1'], failed [('.1.77', '0112')]
+
+== raw A-ASSOCIATE-RQ of dcm4che stgcmtscu
+context id 1 abstract syntax 1.2.840.10008.1.1
+context id 2 abstract syntax 1.2.840.10008.1.20.1

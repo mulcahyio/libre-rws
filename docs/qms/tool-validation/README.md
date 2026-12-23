@@ -31,6 +31,7 @@ command output from 2026-11-10 unless stated.
 | OpenSSH (`ssh-keygen -Y`, `git` SSH signing) | 10.6p2 (workstation; CI: `deploy/docker/Dockerfile.sigtest`, Arch Linux Archive snapshot 2026-12-14) | High | Through the release-signing tests above: bad, foreign, expired, wrong-namespace and wrong-type signatures rejected | Fit |
 | DCMTK | 3.6.7 (image `rws-e2e-dcmtk`) | Medium | Reference implementation; behaviour cross-checked by Go end-to-end tests | Fit |
 | Orthanc + DICOMweb plugin | Orthanc 1.13.1, DICOMweb plugin 1.24 (`orthancteam/orthanc:26.11.1@sha256:25738bcd515926ac8d33cacf09729a410a32c0a65d6cb8e61bd86fce81a4cd30`) | Medium | Independent DICOMweb reference for the LibreDVT cross-check; stored files checked byte for byte through Orthanc's own REST API | Fit as a cross-check peer (test container only, not distributed) |
+| dcm4che tools | 5.35.1 (`dcm4che/dcm4che-tools:5.35.1@sha256:b5a622b6e2050ca24c38788b5defa71347bfc9f76e3aa467266d4d8cc9bbd6ce`) | Medium | Behaviour compared with PS3.4 F.7.2 and J.3 in the LibreDVT 0.4 design spike; one fault found | Proposed for the v0.4 cross-check, with limits (issue #102) |
 | LibreDVT | 0.1.0-dev (branch `feat/libredvt-v0.1`; engines pinned in `modules/dvt/worker/requirements.txt`) | High | Scripted positive controls with the real engines (CI job `libredvt`), failure injection, mutation check, end-to-end comparison with DCMTK | Fit for v0.1 use, pending review |
 | LibreDVT 0.2 | 0.2.0-rc.1 (branch `feat/libredvt-0.2-rc`, image `libre/dvt:0.2.0-rc.1`; engines unchanged) | High | Positive and negative controls with the real engines, failure injection, mutation re-run of every v0.2 card on one commit, requirement-by-requirement test evidence, independent cross-checks against DCMTK 3.6.7, Orthanc + DICOMweb and LibreDCM | Fit for v0.2 use. **Approved by Patrick Mulcahy, 2026-12-01** (decision 24, [decision log](../../dhf/libredvt/decision-log.md)); re-validated 2026-12-01 after the base-image security fix (issue #42): unchanged; re-validated 2026-12-01 after the development-build name change (issue #44): release builds unchanged |
 | LibreDVT 0.3 | 0.3.0-rc.1 (`master` `09dd808`, image `libre/dvt:0.3.0-rc.1`; worker on Debian trixie, OpenSSL 3.5.10) | High | Real-engine tests (178 passed), mutation re-run of every v0.2 and v0.3 card (265 of 265 applicable killed), wire cross-check with tshark against DCMTK 3.6.9 / OpenSSL 3.5, DCMTK 3.6.7 and Orthanc (18 of 18 probes agree), comparison with 0.2.0 (0 differences), secret check | Fit for v0.3 use. **Approved by Patrick Mulcahy, 2026-12-18 in chat, wet-signed 2026-12-19** (decision 47, REC-0005, issue #91) |
@@ -232,6 +233,30 @@ command output from 2026-11-10 unless stated.
   files are compared byte for byte with the fixtures through Orthanc's own
   REST API, outside DICOMweb, so the STOW result does not rest on LibreDVT
   alone.
+- **Re-validate:** on a change of the image digest.
+
+## dcm4che tools (test container)
+
+(added 2026-12-23 by Hermes/Claude for issue #102, card W0, DRAFT for approval)
+
+- **Intended use:** independent peers for LibreDVT 0.4: `mppsscp` (MPPS),
+  `dcmqrscp` (Storage Commitment, the only peer here that can report on the
+  same association), and `mppsscu`, `modality` and `findscu` as clients of
+  the emulator. Neither DCMTK nor Orthanc has an MPPS SCP. Not part of any
+  product; never distributed.
+- **Configuration item:** `dcm4che/dcm4che-tools:5.35.1@sha256:b5a622b6e2050ca24c38788b5defa71347bfc9f76e3aa467266d4d8cc9bbd6ce`.
+  Release 5.35.2 has no image yet.
+- **Risk: medium.** A fault in it could make a correct LibreDVT check look
+  wrong, which is seen and investigated. It could hide a LibreDVT fault only
+  if both share it; it is Java and shares no code with pynetdicom.
+- **Checked:** `mppsscp` gives the status codes of PS3.4 F.7.2 for a valid
+  create and set and for five wrong requests; `dcmqrscp` commits a stored
+  instance and reports one it never got as failed (0x0112), on the same and
+  on a new association (`docs/dhf/libredvt/evidence/v0.4-design/run.log`).
+- **Known fault:** `stgcmtscu` and `modality --stgcmt` send presentation
+  context ID 2, which PS3.8 does not allow. They are not used as commitment
+  clients; Orthanc is. `stgcmtscu` stays as a positive control for
+  DVT-SRS-262.
 - **Re-validate:** on a change of the image digest.
 
 ## LibreDVT 0.1 (DICOM Validation & Test)

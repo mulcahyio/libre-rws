@@ -450,6 +450,62 @@ tester, and the inventory gives the reason for each:
 - the `tls_reject` TLS 1.0/1.1 probe at OpenSSL `SECLEVEL=0`, which the
   target must refuse.
 
+## v0.4 threat model additions: workflow services (DRAFT)
+
+Added 2026-12-23 by Hermes/Claude (issue #102, card W0). Not implemented.
+
+### What changes
+
+1. **LibreDVT listens for longer.** Until 0.3 the only listener was the
+   Storage SCP during a `move` step. New: a listener for commitment reports
+   during a `commit` step (up to 30 minutes per wait), and the PACS/RIS
+   emulator for the length of a plan.
+2. **LibreDVT connects to a port the plan names.** The emulator sends
+   commitment reports to the device under test.
+3. **LibreDVT reads worklists, which hold patient data.** On a lab system
+   they should be synthetic. On a production system they are real.
+
+```mermaid
+flowchart LR
+  subgraph C["libre/dvt container"]
+    G[Go: runner, verdicts]
+    W[Python worker: SCU steps]
+    E["Emulator / commitment listener<br/>only during a plan or step"]
+  end
+  T["PACS/RIS under test"]
+  D["Modality under test (lab)"]
+  X["Any other host"]
+  W -- "C-FIND, N-CREATE, N-SET, N-ACTION" --> T
+  T -- "commitment report" --> E
+  D -- "listed AE titles only" --> E
+  E -- "commitment report, target host only" --> D
+  X -. "rejected and recorded" .-> E
+  E -- "events, one JSON line each" --> G
+```
+
+### Threats and controls
+
+| Threat | Control |
+|---|---|
+| An unknown system sends data to the listener | Calling and called AE titles checked against the plan (DVT-SRS-242, -261). An AE title is not proof of identity: with a `tls` block the peer also needs a client certificate from the target's CA (DVT-SRS-197). Port published on 127.0.0.1 unless the installer changes it (DVT-SRS-063) |
+| The listener is left open | Bound only during the plan or step; closed on pass, failure, cancel and worker death (DVT-SRS-260) |
+| A malformed association request stops the listener, and the run hangs or passes. Seen in the spike: a presentation context ID of 2 ended pynetdicom's reactor thread, the client got no answer, and nothing reported it | The request is checked before pynetdicom handles it; the connection is closed and recorded; the run fails; a dead listener is an engine error (DVT-SRS-262) |
+| Disk or memory filled through the emulator | Limits on associations, instances and bytes; received objects deleted with the run (DVT-SRS-261, -265) |
+| A device under test sends real patient studies | Objects without the test marker are refused before anything is written; only the SOP Instance UID is recorded (DVT-SRS-265). The data still reaches the worker's memory |
+| Patient data from a production worklist in reports | Narrow query without patient keys (DVT-SRS-191); the worker drops the values, and Go refuses a result that holds one (DVT-SRS-192) |
+| The commitment report is used to reach other hosts from LibreDVT | The host is always the target's; only the port comes from the plan (DVT-SRS-266) |
+| A forged commitment report makes a bad archive look good | Report accepted only for the step's random Transaction UID, from the target's AE title, over TLS when the target has it (DVT-SRS-242, -244). Without TLS a host on the same network could still forge one; the report shows whether TLS was used |
+
+### Residual risk and open points
+
+- Without TLS, AE titles are the only check on who connects. Run emulator
+  plans on an isolated lab network.
+- The container publishes one DICOM port (11115). An emulator on another
+  port needs that port published by the installer; the user guide will say so.
+- Masking protects LibreDVT's records, not the network: a clear-text
+  worklist query on a production network carries patient data in the clear,
+  as the modality's own query does.
+
 ## Static analysis (2026-11-10)
 
 gosec v2.30.0 on `modules/dvt`: 26 findings, triaged to 0 open. Fixed: file
