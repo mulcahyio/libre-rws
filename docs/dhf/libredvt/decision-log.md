@@ -12,7 +12,6 @@
 
 | Version | Date | Change | By |
 |---|---|---|---|
-| 1.11 | 2026-12-23 | Entries 58–62 record Patrick Mulcahy's approval of the v0.4 workflow design inputs and resolve the five open W0 defaults (issue #102, PR pending) | Hermes (Claude), on Patrick Mulcahy's instruction quoted above |
 | 1.0 | 2026-12-01 | Created. Records Patrick Mulcahy's answers of 2026-12-01 to the 27 open decisions of status report DVT-MSR-2026-11-adhoc-1026 §8 (issue #44) | Hermes (Claude), on Patrick Mulcahy's instruction "Merge my answers into the official documentation" |
 | 1.1 | 2026-12-11 | Entries 28–29 added: LibreDVT 0.3 scope (PQC readiness) and 0.4 deferrals; evaluation cards 13–16 re-homed into the 0.3 work (issue #48) | Hermes (Claude), on Patrick Mulcahy's decision of 2026-12-11 |
 | 1.2 | 2026-12-11 | Entry 30 added: revocation default `check` (decides evaluation card `t_05481380`, item 16) | Hermes (Claude), on Patrick Mulcahy's decision of 2026-12-11 |
@@ -24,6 +23,7 @@
 | 1.8 | 2026-12-18 | Entries 46–48 added: Patrick Mulcahy's approval in chat of the 0.3.0-rc.1 push and pull request, the v0.3 tool validation and residual-risk statement, and the tag `libredvt-v0.3.0` (issue #91); wet-signed record `DVT-REC-0.3.0-rc.1` pending | Hermes (Claude) |
 | 1.9 | 2026-12-21 | Wet-signed approval record `DVT-REC-0.3.0-rc.1` recorded (REC-0005): entries 45–48 confirmed | Hermes (Claude) |
 | 1.10 | 2026-12-22 | Entries 49–57 added: the nine proposed defaults of the LibreDVT 0.4 plan (`v0.4-plan.md`, issue #100) | Hermes (Claude), on Patrick Mulcahy's approval of 2026-12-22 |
+| 1.11 | 2026-12-23 | Entries 58–62 record Patrick Mulcahy's approval of the v0.4 workflow design inputs and resolve the five open W0 defaults (issue #102, PR #106) | Hermes (Claude), on Patrick Mulcahy's instruction quoted above |
 
 ## Rules
 

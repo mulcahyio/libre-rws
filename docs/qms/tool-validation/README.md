@@ -216,7 +216,7 @@ command output from 2026-11-10 unless stated.
 
 ## Orthanc + DICOMweb plugin (test container)
 
-(added 2026-11-22 by Hermes/Claude for card DVT-0.2/4, approved in chat on 2026-12-23, wet signature pending)
+(added 2026-11-22 by Hermes/Claude for card DVT-0.2/4, DRAFT for approval)
 
 - **Intended use:** independent DICOMweb server (QIDO-RS, WADO-RS,
   STOW-RS over HTTPS, mutual TLS and loopback HTTP) for the LibreDVT v0.2
@@ -325,7 +325,7 @@ command output from 2026-11-10 unless stated.
   A-ASSOCIATE-RQ read off the wire and a received file's (0002,0012)/(0002,0013)
   carry LibreDVT's values). Mutation check: see the PR. Fit for use, pending
   review.
-- **Change 2026-11-19 (issue #34, card DVT-0.2/2, approved in chat on 2026-12-23, wet signature pending):**
+- **Change 2026-11-19 (issue #34, card DVT-0.2/2, DRAFT for approval):**
   v0.2 foundation: `dimse`/`dicomweb` targets with TLS and secret file
   references, strict target and plan schema, production guard extended to
   `stow`/`qido`/`wado`, protocol-neutral evidence and verdict rule,
@@ -339,7 +339,7 @@ command output from 2026-11-10 unless stated.
   ad-hoc target, and this build with a v0.2 target file. Fit for v0.1 use
   unchanged; the v0.2 functions are not yet released for use (validated
   in card DVT-0.2/6).
-- **Change 2026-11-19 (issue #34, card DVT-0.2/3, approved in chat on 2026-12-23, wet signature pending):**
+- **Change 2026-11-19 (issue #34, card DVT-0.2/3, DRAFT for approval):**
   association negotiation (`associate`) and TLS refusal (`tls_reject`)
   steps, DICOM TLS for every DIMSE step and for the Storage SCP during a
   move. Re-validation (real output, evidence in
@@ -382,7 +382,7 @@ command output from 2026-11-10 unless stated.
     Fit for v0.1 use
     unchanged; the v0.2 functions are not yet released for use (validated
     in card DVT-0.2/6).
-- **Change 2026-11-22 (issue #34, card DVT-0.2/4, approved in chat on 2026-12-23, wet signature pending):**
+- **Change 2026-11-22 (issue #34, card DVT-0.2/4, DRAFT for approval):**
   DICOMweb `qido`, `wado` and `stow` steps and `tls_reject` on DICOMweb
   targets. Client in the worker on Python's standard library; no new
   dependency. Re-validation (real output, evidence in
@@ -428,7 +428,7 @@ command output from 2026-11-10 unless stated.
     base64url) in the JSON, HTML or JUnit artefacts.
   - Fit for v0.1 use unchanged; the v0.2 functions are not yet released
     for use (validated in card DVT-0.2/6).
-- **Change 2026-11-22 (issue #34, card DVT-0.2/5, approved in chat on 2026-12-23, wet signature pending):**
+- **Change 2026-11-22 (issue #34, card DVT-0.2/5, DRAFT for approval):**
   web UI target forms for DIMSE-TLS and DICOMweb targets (secrets by file
   reference under `secrets_dir`), report sections for the v0.2 evidence
   (HTML, JUnit, JSON; endpoint identity with TLS version, certificate

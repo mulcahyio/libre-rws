@@ -271,7 +271,7 @@ Terms used below:
 Sections 18 to 22 are the v0.4 design inputs for the workflow services
 (issue #102, card W0 of board `libredvt-v04`), written 2026-12-23 by
 Hermes/Claude from the approved plan (`v0.4-plan.md`, decision log entries
-49–57), DICOM PS3.4 2026e (Annexes F, J and K) and the design spike in
+49–62), DICOM PS3.4 2026e (Annexes F, J and K) and the design spike in
 `evidence/v0.4-design/`. The rows stay `Draft` until their cards build and
 verify them. Certificate management gets its own section later (issue #69).
 Unused numbers stay free for later rows.
