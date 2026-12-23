@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | DHF-DVT-SCHEMA |
-| Status | **DRAFT for approval** (written 2026-11-19 by Hermes/Claude for issue #34; §6 added 2026-12-23 for v0.4, issue #102) |
+| Status | **Approved design inputs; implementation pending** (written 2026-11-19 by Hermes/Claude for issue #34; §6 added 2026-12-23 for v0.4, issue #102) |
 | Related | `SRS.md` §3 and §6–§12, `evidence-model.md`, `architecture.md`, `cybersecurity.md` |
 
 This document fixes the v0.2 schema before code, so the later cards

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | DHF-DVT-EVIDENCE |
-| Status | **DRAFT for approval** (written 2026-11-19 by Hermes/Claude for issue #34) |
+| Status | **Approved design inputs; implementation pending** (written 2026-11-19 by Hermes/Claude for issue #34) |
 | Related | `SRS.md` (DVT-SRS-143, -144, -145, -152), `plan-schema.md`, `architecture.md`, `risk-management.md` (DVT-HAZ-001, -004, -007, -009) |
 
 ## 1. Purpose

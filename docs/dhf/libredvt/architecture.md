@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | DHF-DVT-ARCH |
-| Status | **DRAFT for approval** (written 2026-11-10 by Hermes/Claude) |
+| Status | **Approved design inputs; implementation pending** (written 2026-11-10 by Hermes/Claude) |
 | Related | `SRS.md`, `risk-management.md`, `cybersecurity.md`, `plan-schema.md`, `evidence-model.md`; research: vault note *LibreDCMTK Research* |
 
 ## 1. Purpose

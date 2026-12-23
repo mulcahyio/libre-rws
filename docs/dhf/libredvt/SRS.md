@@ -6,7 +6,7 @@
 | Status | **DRAFT for approval** (written 2026-11-10 by Hermes/Claude from issue #12 and Patrick Mulcahy's decisions of 2026-11-10) |
 | Software item | LibreDVT (DICOM Validation & Test), a module of the libre-rws repository |
 | Regulatory role | Not a medical device and not part of the LibreRWS PACS. A software tool used in the quality system to produce verification records (ISO 13485 §4.1.6, SOP-DEV-QMS-0011). Validated as a **high-risk tool** (see `risk-management.md`) |
-| Release | v0.1 scope (§1–§5, Active). v0.2 additions (§6–§12) written 2026-11-19 by Hermes/Claude from issue #34 and Patrick Mulcahy's decisions D1–D5 of 2026-11-19 (`v0.2-plan.md`); set `Active` on 2026-11-23 in card DVT-0.2/6 after verification (tool-validation record, `docs/qms/tool-validation/README.md`). v0.3 additions (§13–§17) written 2026-12-11 by Hermes/Claude from issue #48 and Patrick Mulcahy's decisions of 2026-12-11 (`v0.3-plan.md`). DVT-SRS-186…188 added and -168 (the `cnsa` level and certificate expectation) and the `cnsa` offer definition refined on 2026-12-14 from issue #73, implementing gap analysis LS-DVT-PQC-GAP-001 fixes A1–A3 (decision log entry 42); all still Draft; DVT-SRS-189 added and -168 (`tls12` probe refused at `pq-required`/`cnsa`), -185 (decision log entry 43) and the offer definitions refined on 2026-12-15 from issue #75; all 19 v0.3 rows (DVT-SRS-160…189) set `Active` on 2026-12-18 in card L4g after verification (issue #91, `evidence/v0.3-rc/`, tool-validation record). v0.4 additions for the workflow services (§18–§22, DVT-SRS-190…270) written 2026-12-23 by Hermes/Claude from issue #102 and the approved plan (`v0.4-plan.md`, decision log entries 49–57); all Draft |
+| Release | v0.1 scope (§1–§5, Active). v0.2 additions (§6–§12) written 2026-11-19 by Hermes/Claude from issue #34 and Patrick Mulcahy's decisions D1–D5 of 2026-11-19 (`v0.2-plan.md`); set `Active` on 2026-11-23 in card DVT-0.2/6 after verification (tool-validation record, `docs/qms/tool-validation/README.md`). v0.3 additions (§13–§17) written 2026-12-11 by Hermes/Claude from issue #48 and Patrick Mulcahy's decisions of 2026-12-11 (`v0.3-plan.md`). DVT-SRS-186…188 added and -168 (the `cnsa` level and certificate expectation) and the `cnsa` offer definition refined on 2026-12-14 from issue #73, implementing gap analysis LS-DVT-PQC-GAP-001 fixes A1–A3 (decision log entry 42); all still Draft; DVT-SRS-189 added and -168 (`tls12` probe refused at `pq-required`/`cnsa`), -185 (decision log entry 43) and the offer definitions refined on 2026-12-15 from issue #75; all 19 v0.3 rows (DVT-SRS-160…189) set `Active` on 2026-12-18 in card L4g after verification (issue #91, `evidence/v0.3-rc/`, tool-validation record). v0.4 additions for the workflow services (§18–§22, DVT-SRS-190…270) written 2026-12-23 by Hermes/Claude from issue #102 and the approved plan (`v0.4-plan.md`, decision log entries 49–62); design inputs approved in chat on 2026-12-23 (decision-log entries 58–62); all requirements remain Draft until implementation and verification |
 | Decisions | Patrick Mulcahy's answers of 2026-12-01 to the 27 open decisions of status report DVT-MSR-2026-11-adhoc-1026 are recorded in the [decision log](decision-log.md) (DHF-DVT-DECLOG; source: Google Doc ID `105SeQ3hOAHBQeHPIZ_1NC2hrXDQPKRECYsxDBy0_gpo`, last edited 2026-12-01 09:55 EST, copy in `evidence/decisions-2026-12-01.txt`). Requirements whose behaviour rests on an item marked "interim default pending evaluation" there (items 13–17, 21–23) keep the current, safer behaviour until that item is decided. DVT-SRS-082 is retired and replaced by DVT-SRS-158 (issue #44) |
 
 Rules: the same as the LibreDCM SRS. IDs are permanent; never renumber or
@@ -276,24 +276,13 @@ Hermes/Claude from the approved plan (`v0.4-plan.md`, decision log entries
 verify them. Certificate management gets its own section later (issue #69).
 Unused numbers stay free for later rows.
 
-**Open for confirmation by Patrick Mulcahy** (the safest default is written
-into the rows):
-
-1. **UIDs LibreDVT generates at run time** (DVT-SRS-193). Entry 51 puts them
-   under the test arc `1.3.6.1.4.1.67686.9.3`, but the UID registry
-   (QMS-REG-001 §6) and DCM-SRS-100 forbid that arc in shipped code, and a
-   test enforces it. Proposed: allocate the sub-arc
-   `1.3.6.1.4.1.67686.9.3.1000` for LibreDVT's run-time synthetic data and
-   narrow the rule to allow only that sub-arc, only in LibreDVT. No code
-   generates a UID until this is decided.
-2. **Worklists on production systems** (DVT-SRS-191, -192). A production
-   worklist holds real patients. Default: no patient keys in the query, and
-   no returned value is kept, only whether each check passed.
-3. **A missing Type 2 return key** fails the `mwl` step (DVT-SRS-202).
-   Alternative: a warning.
-4. **One target per plan** stays (DVT-SRS-195), so the modality emulator
-   needs a system that offers worklist, MPPS, storage and commitment at one
-   address and AE title. Alternative: a target per step.
+**Design-input approval:** Patrick Mulcahy approved these inputs in the Hermes
+desktop chat on 2026-12-23, verbatim: "I approve: Merge PR #101.
+Approve the
+design inputs, with any changes.
+Push them and open their PR." The five open
+items were resolved in decision-log entries 58–62. The requirements remain
+`Draft` until their implementation and verification cards complete.
 
 Terms used below:
 

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | DHF-DVT-CYBER |
-| Status | **DRAFT for approval** (written 2026-11-10 by Hermes/Claude) |
+| Status | **Approved design inputs; implementation pending** (written 2026-11-10 by Hermes/Claude) |
 | Related | `risk-management.md` (DVT-HAZ-002, DVT-HAZ-003), `architecture.md`, [`decision-log.md`](decision-log.md) (decisions of 2026-12-01) |
 
 LibreDVT is an internal test tool, not a cyber device under FD&C §524B. It
