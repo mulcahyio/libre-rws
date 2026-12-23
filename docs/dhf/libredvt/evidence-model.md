@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | DHF-DVT-EVIDENCE |
-| Status | **DRAFT for approval** (written 2026-11-19 by Hermes/Claude for issue #34) |
+| Status | **Approved design inputs; implementation pending** (written 2026-11-19 by Hermes/Claude for issue #34) |
 | Related | `SRS.md` (DVT-SRS-143, -144, -145, -152), `plan-schema.md`, `architecture.md`, `risk-management.md` (DVT-HAZ-001, -004, -007, -009) |
 
 ## 1. Purpose
@@ -231,3 +231,37 @@ comparison or validation, as in v0.1 moves.
      or the web UI writes them.
   The configured secrets are read from the target's files at the start of
   the run, so every step is covered, including `validate` steps.
+
+## 8. v0.4 additions: workflow services (DRAFT)
+
+Written 2026-12-23 by Hermes/Claude (issue #102, card W0). Not implemented.
+Only optional fields are added; the schema stays `libredvt.evidence/1`.
+
+`Exchange.operation` gains `C-FIND`, `C-CANCEL`, `N-CREATE`, `N-SET`,
+`N-ACTION` and `N-EVENT-REPORT`. `Exchange` gains `direction` (`out` or
+`in`) and `dimse` = {`message_id`, `status`, `error_comment`, `error_id`,
+`sop_class_uid`, `sop_instance_uid`} (DVT-SRS-196).
+
+`Evidence` gains one of:
+
+- `worklist` = {`keys` (what was asked), `masked` (boolean), `items` = list
+  of {`index`, `attributes` = list of {`name`, `present`, `empty`,
+  `matched`, `value`}}}. With `masked: true` no `value` field may exist, and
+  Go refuses the evidence when one does (DVT-SRS-192).
+- `mpps` = {`sop_instance_uid`, `final`, `references` (count), `refusals` =
+  list of {`case`, `expected_status`, `status`, `credited`}, `left_open`
+  (list of UIDs)}.
+- `commitment` = list of {`transaction_uid`, `control` (boolean),
+  `requested` (count), `report` = {`association` (`same` or `new`),
+  `event_type`, `after_ms`, `referenced` and `failed` (lists of UIDs, failed
+  ones with `reason`)}}. The per-instance result is also in `instances`.
+
+A run with an `emulator` block carries `emulator` = {`aet`, `port`, `tls`,
+`services`, `events` = list of {`time`, `kind` (`accepted`, `rejected`,
+`malformed`, `query`, `mpps`, `stored`, `refused`, `commitment`), `peer`,
+`calling_aet`, `detail`}}. A `refused` event never holds a patient value
+(DVT-SRS-265).
+
+New assertion names start with `mwl.`, `mpps.`, `commit.` and `emulator.`,
+for example `mwl.item.matches`, `mpps.refused.after_final`,
+`commit.instance.referenced` and `commit.control.failed`.

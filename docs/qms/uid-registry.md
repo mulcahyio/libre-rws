@@ -129,7 +129,8 @@ Sub-arcs (by product number; approved 2026-12-01, decision 3):
 |---|---|
 | `1.3.6.1.4.1.67686.9.1` | LibreDCM tests (`modules/dicom`) |
 | `1.3.6.1.4.1.67686.9.2` | Libre WT tests and the fake LibreDCM (`modules/wt`) |
-| `1.3.6.1.4.1.67686.9.3` | LibreDVT tests (reserved) |
+| `1.3.6.1.4.1.67686.9.3` | LibreDVT test-data root (no run-time UID allocation) |
+| `1.3.6.1.4.1.67686.9.3.1000` | LibreDVT run-time synthetic data and workflow test UIDs |
 | `1.3.6.1.4.1.67686.9.4` | LibreKey tests (reserved) |
 
 Third-party test data (pydicom samples, gonetdicom fixtures under
@@ -162,10 +163,12 @@ Third-party test data (pydicom samples, gonetdicom fixtures under
 | 2026-11-17 | `1.3.6.1.4.1.67686.9` | Test data only | Active | Patrick Mulcahy | issue #30 |
 | 2026-11-18 | `1.3.6.1.4.1.67686.9.1`, `.9.2` | LibreDCM tests, Libre WT tests | Active | Patrick Mulcahy, 2026-12-01 (decision 3) | issue #30, decision log |
 | 2026-11-18 | `1.3.6.1.4.1.67686.9.3`, `.9.4` | LibreDVT tests, LibreKey tests | Reserved | Patrick Mulcahy, 2026-12-01 (decision 3) | issue #30, decision log |
+| 2026-12-23 | `1.3.6.1.4.1.67686.9.3.1000` | LibreDVT run-time synthetic data and workflow test UIDs | Active | Patrick Mulcahy, decision 58 | issue #102, decision log |
 
 ## 9. Change history
 
 | Date | Change | Approved by | Reference |
 |---|---|---|---|
 | 2026-11-18 | Registry written from the approved root and layout | Patrick Mulcahy (root, layout) | issue #30 |
+| 2026-12-23 | LibreDVT run-time UID sub-arc `.9.3.1000` allocated for workflow test data (decision 58) | Patrick Mulcahy | issue #102, decision log |
 | 2026-12-01 | LibreDVT arc and test sub-arcs approved; development builds send `<NAME>_DEV` (§2 amendment, §4 rule 3); generator `<site>` rule marked interim pending evaluation (§5) | Patrick Mulcahy (decisions 1–4 of DVT-MSR-2026-11-adhoc-1026) | issue #44, [decision log](../dhf/libredvt/decision-log.md) |

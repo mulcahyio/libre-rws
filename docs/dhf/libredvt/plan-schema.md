@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | DHF-DVT-SCHEMA |
-| Status | **DRAFT for approval** (written 2026-11-19 by Hermes/Claude for issue #34) |
+| Status | **Approved design inputs; implementation pending** (written 2026-11-19 by Hermes/Claude for issue #34; §6 added 2026-12-23 for v0.4, issue #102) |
 | Related | `SRS.md` §3 and §6–§12, `evidence-model.md`, `architecture.md`, `cybersecurity.md` |
 
 This document fixes the v0.2 schema before code, so the later cards
@@ -331,3 +331,119 @@ details the tables above leave open. **DRAFT for approval.**
    types are parsed and checked but fail as an engine error without
    sending anything, and a v0.1 DIMSE step against a target with a `tls`
    block fails the same way, so LibreDVT never falls back to clear text.
+
+## 6. v0.4 additions: workflow services (DRAFT)
+
+Written 2026-12-23 by Hermes/Claude (issue #102, card W0). Not implemented.
+Requirements: `SRS.md` §18–§22. All new steps are for `dimse` targets. The
+rules of §1 apply.
+
+| Type | Lab only | Fields (all others rejected) |
+|---|---|---|
+| `mwl` | no, with limits (DVT-SRS-191) | §6.1 |
+| `mpps` | yes (DVT-SRS-190) | §6.2 |
+| `commit` | yes | §6.3 |
+| `store` with `synthetic` | yes (as every `store`) | §6.4 |
+| `emulator_check` | yes (the whole plan) | §6.5 |
+
+### 6.1 `mwl`
+
+| Field | Type | Rule |
+|---|---|---|
+| `station_aet` | AE title | matching key; required for a `production` target |
+| `start_date` | `YYYYMMDD`, `YYYYMMDD-YYYYMMDD` or `today` | matching key; required for a `production` target, there at most 7 days |
+| `start_time` | `HHMMSS-HHMMSS` | matching key; only with `start_date` |
+| `modality` | code string | matching key |
+| `patient_id`, `patient_name`, `performing_physician` | string | matching keys; names may use `*` and `?`. The two patient keys are refused for a `production` target |
+| `expect_items` | list of {`accession_number` or `sps_id`} | one of these three is required |
+| `min_items` | integer ≥ 1 | |
+| `expect_none` | boolean | excludes the other two |
+| `max_items` | integer 1–1000 | default 100; at most 100 for a `production` target |
+| `profile` | `ihe-rad-5` | optional (DVT-SRS-207) |
+
+At least one matching key is required. Reason: PS3.4 K.4.1.3.1 says a query
+without one has no matches, but DCMTK and Orthanc both return the whole
+worklist (`evidence/v0.4-design/`).
+
+### 6.2 `mpps`
+
+| Field | Type | Rule |
+|---|---|---|
+| `final` | `completed` or `discontinued` | default `completed` |
+| `from_worklist` | step id of an earlier `mwl` step | optional; without it LibreDVT makes up an unscheduled step |
+| `item` | {`accession_number` or `sps_id`} | which item, when the query returned several marked ones |
+| `from_store` | boolean | default true: reference what earlier `store` steps sent |
+| `phase` | `both`, `start` or `finish` | default `both`; `start` and `finish` split the step around a `store` |
+| `start` | step id | required with `phase: finish`: the step that created the instance |
+| `refusals` | boolean | default true (DVT-SRS-222); not allowed with `phase: start` |
+
+With `phase: start` the step passes on an accepted N-CREATE. If the plan ends
+before its `finish` step, the clean-up of DVT-SRS-225 applies.
+
+### 6.3 `commit`
+
+| Field | Type | Rule |
+|---|---|---|
+| `wait` | duration 1 s – 30 min | default `60s` |
+| `association` | `keep` or `release` | default `keep` (DVT-SRS-247) |
+| `control` | boolean | default true (DVT-SRS-245) |
+
+The instances are always those of the plan's earlier `store` steps. The
+report comes to LibreDVT's calling AE title for this target, on the Storage
+SCP port. The target must have that AE title, LibreDVT's address and the
+port in its own configuration.
+
+### 6.4 `store` with `synthetic`
+
+`synthetic` replaces `files`: {`count` 1–20 (default 2), `from_worklist`
+(step id), `item` (as in §6.2), `modality` (required without
+`from_worklist`)}.
+
+### 6.5 `emulator` (plan block) and `emulator_check`
+
+| `emulator` field | Type | Rule |
+|---|---|---|
+| `aet` | AE title | required |
+| `port` | integer 1024–65535 | default the Storage SCP port; not that port when the plan has `move` or `commit` steps |
+| `calling_aets` | list, 1–8 | required; no wild card |
+| `services` | list of `worklist`, `mpps`, `storage`, `commitment` | required |
+| `worklist` | path of a YAML file, relative to the plan | required with the `worklist` service |
+| `report` | `new` or `same` | default `new` |
+| `report_port` | integer | required with `commitment` and `report: new`; the host is always the target's |
+| `max_instances`, `max_bytes` | integers | defaults 500 and 1 GiB |
+
+| `emulator_check` field | Type | Rule |
+|---|---|---|
+| `wait` | duration 1 s – 30 min | default `5m` |
+| `expect` | list of `worklist_queried`, `mpps_started`, `mpps_completed`, `mpps_discontinued`, `stored`, `commitment_requested` | required, at least one |
+| `min_stored` | integer ≥ 1 | default 1; only with `stored` |
+| `match_worklist` | boolean | default true when the `worklist` service is on (DVT-SRS-268) |
+
+The step ends when every expected event has happened or `wait` is over.
+
+### 6.6 Example: modality emulation
+
+```yaml
+name: Scheduled workflow against a lab PACS/RIS
+target: vendor-pacs-lab
+steps:
+  - id: worklist
+    type: mwl
+    station_aet: LIBREDVT
+    start_date: today
+    min_items: 1
+  - id: start
+    type: mpps
+    phase: start
+    from_worklist: worklist
+  - id: images
+    type: store
+    synthetic: {count: 2, from_worklist: worklist}
+  - id: finish
+    type: mpps
+    phase: finish
+    start: start
+  - id: commit
+    type: commit
+    wait: 5m
+```

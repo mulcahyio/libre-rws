@@ -23,6 +23,7 @@
 | 1.8 | 2026-12-18 | Entries 46–48 added: Patrick Mulcahy's approval in chat of the 0.3.0-rc.1 push and pull request, the v0.3 tool validation and residual-risk statement, and the tag `libredvt-v0.3.0` (issue #91); wet-signed record `DVT-REC-0.3.0-rc.1` pending | Hermes (Claude) |
 | 1.9 | 2026-12-21 | Wet-signed approval record `DVT-REC-0.3.0-rc.1` recorded (REC-0005): entries 45–48 confirmed | Hermes (Claude) |
 | 1.10 | 2026-12-22 | Entries 49–57 added: the nine proposed defaults of the LibreDVT 0.4 plan (`v0.4-plan.md`, issue #100) | Hermes (Claude), on Patrick Mulcahy's approval of 2026-12-22 |
+| 1.11 | 2026-12-23 | Entries 58–62 record Patrick Mulcahy's approval of the v0.4 workflow design inputs and resolve the five open W0 defaults (issue #102, PR #106) | Hermes (Claude), on Patrick Mulcahy's instruction quoted above |
 
 ## Rules
 
@@ -277,6 +278,8 @@ is kept in the vault as `…-first-scan-incomplete.pdf` and is not the record.
 | 48 | Tag name `libredvt-v0.3.0`, made after the merge from the merge commit on `master`, signed by Patrick Mulcahy with the release-signing keys (proposed default 4, entry 45); image built from the tag with `VERSION=0.3.0` | Final (wet-signed 2026-12-19, REC-0005) | release notes; tag not made yet |
 
 
+
+
 ## LibreDVT 0.4 proposed defaults (2026-12-22, issue #100)
 
 Source: Patrick Mulcahy in the Hermes desktop chat, 2026-12-22 about 17:55
@@ -296,3 +299,15 @@ The scope itself was not changed.
 | 55 | Cross-check peers, test only and never in the image: DCMTK `wlmscpfs` and the Orthanc worklist plugin (MWL), Orthanc's Storage Commitment SCP, dcm4che `mppsscp` (MPPS; new test configuration item evaluated under SOP-DEV-QMS-0006, fallback dcm4chee-arc-light). A pynetdicom peer alone is not a cross-check | Final | design inputs (card W0), tool validation |
 | 56 | New permanent ID ranges: DVT-SRS-190…199 shared workflow rules, -200…219 MWL, -220…239 MPPS, -240…259 Storage Commitment, -260…279 emulators, -280…299 certificate management and test PKI; hazards from DVT-HAZ-014; user needs from UN-13 | Final | SRS, risk analysis, intended use |
 | 57 | Hazards to analyse in the design inputs: false pass on Storage Commitment; MPPS or emulator data written to a production RIS/PACS; emulator listener reachable by unknown peers or outside a run; mis-attributed worklist match; private-key exposure through the import path | Final | `risk-management.md` (cards W0, C0) |
+
+## LibreDVT 0.4 workflow design inputs approved (2026-12-23, issue #102)
+
+Source: Patrick Mulcahy in the Hermes desktop chat on 2026-12-23 17:22 EST, verbatim: "I approve: Merge PR #101.\nApprove the design inputs, with any changes.\nPush them and open their PR." This approves the W0 design inputs on the stacked branch, not the implementation code.
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 58 | LibreDVT run-time synthetic UIDs use `1.3.6.1.4.1.67686.9.3.1000`, a dedicated sub-arc under the LibreDVT test arc; only LibreDVT test data may use it | Final | `docs/qms/uid-registry.md`, DVT-SRS-193, evidence fixtures |
+| 59 | Production MWL checks use no patient keys and retain no returned patient values; reports retain only presence, emptiness and match results | Final | DVT-SRS-191, -192, cybersecurity and evidence model |
+| 60 | A missing requested Type 2 MWL return key fails the step | Final | DVT-SRS-202 and MWL acceptance criteria |
+| 61 | One target per plan remains the v0.4 rule; a modality-emulation target provides the required services at one address and AE title | Final | DVT-SRS-195 and plan schema §6 |
+| 62 | dcm4che tools are approved as a test-only cross-check item, subject to SOP-DEV-QMS-0006 evaluation; they are never shipped in LibreDVT | Final | supplier control, tool validation, architecture §9.3 |

@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | DHF-DVT-RISK |
-| Status | **DRAFT for approval** (written 2026-11-10 by Hermes/Claude). The v0.2 residual-risk statement (§5) was **approved by Patrick Mulcahy on 2026-12-01** (decision 24, [decision log](decision-log.md)). The v0.3 residual-risk statement (§6) was **approved by him in chat on 2026-12-18** (decision 47; wet-signed 2026-12-19, REC-0005) |
+| Status | **Approved design inputs; implementation pending** (written 2026-11-10 by Hermes/Claude). The v0.2 residual-risk statement (§5) was **approved by Patrick Mulcahy on 2026-12-01** (decision 24, [decision log](decision-log.md)). The v0.3 residual-risk statement (§6) was **approved by him in chat on 2026-12-18** (decision 47; wet-signed 2026-12-19, REC-0005) |
 | Procedure | SOP-DEV-QMS-0011 (risk-based tool validation); SOP-DEV-QMS-0003 used for the structure only |
 | Related | `SRS.md`, `architecture.md`, `docs/qms/tool-validation/README.md` (LibreDVT section), [`decision-log.md`](decision-log.md) (DHF-DVT-DECLOG, Patrick Mulcahy's decisions of 2026-12-01; source Google Doc `105SeQ3hOAHBQeHPIZ_1NC2hrXDQPKRECYsxDBy0_gpo`, last edited 2026-12-01 09:55 EST) |
 
@@ -67,6 +67,39 @@ expectation; revocation positive controls (revoked, expired CRL, wrong OCSP
 response, unreachable responder); a 0.2.0-vs-0.3 comparison run of every
 bundled plan and positive control; mutation checks on the parser, the
 refusal rule and the revocation rule.
+
+### 2.3 v0.4 hazards: workflow services (DRAFT)
+
+Added 2026-12-23 by Hermes/Claude (issue #102, card W0) from decision log
+entry 57 and the design spike `evidence/v0.4-design/`. The requirements are
+`Draft`; these controls count once they are `Active`. DVT-HAZ-019 was not on
+the list of entry 57: it follows from allowing worklist queries on
+production systems (entry 50). The hazard of private-key import comes with
+the certificate-management design inputs (issue #69).
+
+| ID | Hazard | Cause | Consequence | Controls (requirements) |
+|---|---|---|---|---|
+| DVT-HAZ-014 | **False storage commitment**: LibreDVT reports that a target commits to instances when it does not | The accepted N-ACTION read as the commitment; a missing or late report read as success; the Failed SOP Sequence or the Event Type ID ignored; a report for another transaction counted; an SCP that commits everything it is asked for | A site trusts the archive and deletes the images on the modality; images are lost. A LibreDCM commitment defect is released | DVT-SRS-240, -241 (N-ACTION alone never passes), -242 (every report path accepted, only from the target), -243 (no report = fail), -244 (exact sets, transaction, event type), -245 (an instance never sent must be reported as failed), -246, -247, -266; one positive control and one mutant per rule |
+| DVT-HAZ-015 | **Wrong worklist result**: an item for another patient, station or day is taken as a match, or an incomplete worklist passes | Returned items not checked against the keys; an SCP that ignores a key; an empty result read as success; wrong character set; attributes of the wrong item carried into images and MPPS | A modality shows the wrong patient or misses one, and the audit says it works; test images filed under the wrong order | DVT-SRS-194, -200…-204, -206, -263, -268; optional keys are never used for matching, because an SCP may ignore them |
+| DVT-HAZ-016 | **False pass on MPPS**: an SCP that loses or overwrites procedure steps is reported as correct | Only the good case tested; a server that refuses everything credited with correct refusals; warnings dropped; an answer of Success taken as proof that the data was kept | Procedure status and dose or billing data wrong at a client; a LibreDCM MPPS defect is released | DVT-SRS-198 (the report says what was not checked), -220…-224, -264, -268 |
+| DVT-HAZ-017 | **Test workflow data in a clinical RIS or PACS** (extends DVT-HAZ-002, -008) | Target class wrong or missing; synthetic images filed under a real patient's order; an MPPS instance left IN PROGRESS | A real order shown as started or completed; test images in a patient's study | DVT-SRS-020, -190 (lab only), -193 (test marker, own UID arc), -194 (only marked worklist items), -225 (clean-up), -263, -269 |
+| DVT-HAZ-018 | **Open listener**: the emulator or the commitment listener accepts data from an unknown system, stays open outside a run, or hangs | Any AE title accepted; no limits; listener left behind after a crash; a malformed request stops the listener thread without an error (seen in the spike with pynetdicom 3.0.4) | Unwanted data stored, disk filled, a run that waits without end or passes although the listener was dead | DVT-SRS-197, -242, -260, -261, -262, -265, -266 (reports only to the target's host); port published on 127.0.0.1 by default (DVT-SRS-063) |
+| DVT-HAZ-019 | **Real patient data in LibreDVT's records** (extends DVT-HAZ-003, -010) | A production worklist returns names, birth dates and orders; a device under test sends a real study to the emulator | Patient data in reports, the results store or a client's audit file; privacy breach | DVT-SRS-191 (narrow query, no patient keys), -192 (values dropped in the worker, checked in Go), -265 (unmarked objects refused and not written) |
+
+v0.4 assurance activities (added to §4 when the cards are built):
+
+- positive controls from scripted Go peers for every rule above;
+- cross-check with peers that do not share the worker's DICOM library:
+  DCMTK 3.6.9 `wlmscpfs` and `findscu`, Orthanc 1.13.1 (worklist,
+  commitment as SCP and SCU), dcm4che 5.35.1 (`mppsscp`, `mppsscu`,
+  `modality`, `dcmqrscp`, `findscu`);
+- one packet capture per service, decoded with tshark and compared with the
+  report;
+- a search of every artefact for the values a peer served as production
+  worklist, with a planted value as negative control;
+- mutation checks on masking, matching, refusal credit, the commitment sets
+  and the lab guard;
+- a comparison run of every bundled plan against 0.3.0 with 0 differences.
 
 ## 3. Residual risk
 

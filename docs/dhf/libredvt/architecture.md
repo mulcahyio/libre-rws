@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | DHF-DVT-ARCH |
-| Status | **DRAFT for approval** (written 2026-11-10 by Hermes/Claude) |
+| Status | **Approved design inputs; implementation pending** (written 2026-11-10 by Hermes/Claude) |
 | Related | `SRS.md`, `risk-management.md`, `cybersecurity.md`, `plan-schema.md`, `evidence-model.md`; research: vault note *LibreDCMTK Research* |
 
 ## 1. Purpose
@@ -517,3 +517,55 @@ probe result (DVT-SRS-165).
 | OpenSSL (library and `openssl` tool) | 3.0 → 3.5 (Debian trixie); tool newly used as an engine |
 | dicom3tools, dicom-validator, pydicom, pynetdicom | Same versions, reinstalled on the new base; covered by DVT-SRS-161 |
 | DCMTK (test-only cross-check peer) | Debian trixie package, OpenSSL 3.5 |
+
+## 9. v0.4 design: workflow services (DRAFT)
+
+Written 2026-12-23 by Hermes/Claude (issue #102, card W0) after the design
+spike in `evidence/v0.4-design/`. Requirements: `SRS.md` §18–§22; schema:
+`plan-schema.md` §6. Not implemented.
+
+### 9.1 Where the work happens
+
+The split stays: the worker talks DICOM and reports facts, Go decides
+(decision log entry 54). No new library enters the image. New worker
+commands:
+
+| Command | Lifetime | Output |
+|---|---|---|
+| `mwl` | one query | one JSON document; for a `production` target without values (DVT-SRS-192) |
+| `mpps` | one step or phase | one JSON document |
+| `commit` | request, listener and wait in one process | one JSON document |
+| `emulate` | the whole plan | one JSON line per event, read by Go while the plan runs; ends when Go closes its standard input |
+
+`emulate` is the first worker command that streams. Go checks every line
+against the schema as it arrives; an unknown or broken line, or an exit
+before Go asked for it, is an engine error.
+
+The attributes a later step needs from a worklist item stay in Go's memory
+for the run and reach the worker on standard input, not on the command line.
+
+### 9.2 What the spike showed
+
+| Question | Result | Effect on the design |
+|---|---|---|
+| Can pynetdicom 3.0.4 receive a commitment report in every way the standard allows? | Yes: on the same association, on a new one (the target proposes the SCP role), and before the N-ACTION response | One `commit` command; the listener is always on, because Orthanc reports on a new association even when the first is still open |
+| Do independent SCPs refuse what they must? | dcm4che `mppsscp` answers 0x0106, 0x0111, 0x0112, 0x0120 and 0x0110 with Error ID 0xA710, as PS3.4 F.7.2 says | The exact codes can be expected; other failure codes are only a warning |
+| Do independent worklist servers return every requested key? | `wlmscpfs` does, and ignores incomplete items. Orthanc's plugin leaves out attributes its file does not hold, Type 1 included | The return-key check finds a real fault in a real product; Orthanc serves as its positive control |
+| What does a query without matching keys do? | Both servers return the whole worklist | A matching key is required |
+| Can pynetdicom play the PACS/RIS side? | Yes for DCMTK `findscu`, dcm4che `findscu` and `modality --mpps`, and Orthanc as commitment SCU | The emulator can be built on it |
+| What happens on a malformed association request? | dcm4che `stgcmtscu` and `modality --stgcmt` send presentation context ID 2 (PS3.8 allows only odd IDs). pynetdicom's reactor thread ends with an exception, the client waits without an answer, and the server reports nothing | DVT-SRS-262. Candidate, to be proven in card W3: check the first PDU with the worker's own PS3.8 code (used by `associate`) before pynetdicom handles it |
+
+### 9.3 Test configuration items
+
+Test only, never in the image (decision log entry 55):
+
+| Item | Version | Use | Licence |
+|---|---|---|---|
+| DCMTK | 3.6.9 (Debian trixie) | `wlmscpfs`; `findscu -W` against the emulator | BSD |
+| Orthanc | the image already used since 0.2 (1.13.1, `sha256:25738bcd…`), with its Worklists plugin | worklist; commitment as SCP and as SCU | GPL-3.0 / AGPL-3.0 |
+| dcm4che tools (new) | `dcm4che/dcm4che-tools:5.35.1@sha256:b5a622b6e2050ca24c38788b5defa71347bfc9f76e3aa467266d4d8cc9bbd6ce` | `mppsscp`; `dcmqrscp` (the only peer here that reports on the same association); `mppsscu`, `modality` and `findscu` against the emulator | MPL-1.1 / GPL-2.0 / LGPL-2.1 |
+| Go peer `internal/fakepeer` | this repository | scripted wrong answers for the positive controls | — |
+
+dcm4che cannot test the emulator's commitment service because of the context
+ID fault above; Orthanc does that. Evaluation of dcm4che:
+`docs/qms/tool-validation/README.md` and SOP-DEV-QMS-0006 §6.

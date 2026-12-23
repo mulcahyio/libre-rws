@@ -14,13 +14,19 @@ QMS and retrospective design-file work for LibreDCM (Kanban board
 LibreDCM's behaviour unless stated.
 
 ### Added
+- **LibreDVT 0.4 design inputs for the workflow services (issue #102,
+  Draft).** Requirements DVT-SRS-190 to -270 (Modality Worklist, MPPS,
+  Storage Commitment, modality and PACS/RIS emulators), user needs UN-13 to
+  UN-16, hazards DVT-HAZ-014 to -019, threat model, plan schema, evidence
+  model and architecture, based on a design spike against DCMTK, Orthanc and
+  dcm4che (`docs/dhf/libredvt/evidence/v0.4-design/`). dcm4che tools proposed
+  as a new test-only item. Design inputs approved by Patrick Mulcahy in chat on 2026-12-23 (decision-log entries 58–62); no code yet.
 - **LibreDVT 0.4 plan (issue #100).** `docs/dhf/libredvt/v0.4-plan.md` turns
   the 0.4 scope already decided (decision log entries 29, 40, 41) into work
   items, card order and proposed defaults: Modality Worklist, MPPS and
   Storage Commitment tests, modality and PACS/RIS emulators, certificate
   management and a lab-only test-PKI generator. Patrick Mulcahy approved
-  the nine defaults on 2026-12-22 (decision log entries 49–57); no design
-  inputs or code yet.
+  the nine defaults on 2026-12-22 (decision log entries 49–57).
 - **LibreDVT 0.3.0 release candidate 1 (issue #91, PQC card L4g).** All 19
   v0.3 requirements set `Active` after verification of image
   `libre/dvt:0.3.0-rc.1` (code of `master` `09dd808`): real-engine tests
