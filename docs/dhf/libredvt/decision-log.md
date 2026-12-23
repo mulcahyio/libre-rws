@@ -22,6 +22,7 @@
 | 1.7 | 2026-12-18 | Entry 45 added: the four proposed defaults of the v0.3 plan, confirmed on 2026-12-11 and to be recorded "when the 0.3 release is prepared" (`v0.3-plan.md`); recorded with the 0.3.0-rc.1 tool validation (issue #91) | Hermes (Claude) |
 | 1.8 | 2026-12-18 | Entries 46–48 added: Patrick Mulcahy's approval in chat of the 0.3.0-rc.1 push and pull request, the v0.3 tool validation and residual-risk statement, and the tag `libredvt-v0.3.0` (issue #91); wet-signed record `DVT-REC-0.3.0-rc.1` pending | Hermes (Claude) |
 | 1.9 | 2026-12-21 | Wet-signed approval record `DVT-REC-0.3.0-rc.1` recorded (REC-0005): entries 45–48 confirmed | Hermes (Claude) |
+| 1.10 | 2026-12-22 | Entries 49–57 added: the nine proposed defaults of the LibreDVT 0.4 plan (`v0.4-plan.md`, issue #100) | Hermes (Claude), on Patrick Mulcahy's approval of 2026-12-22 |
 
 ## Rules
 
@@ -275,3 +276,23 @@ is kept in the vault as `…-first-scan-incomplete.pdf` and is not the record.
 | 47 | Approve the tool-validation record *LibreDVT 0.3 release candidate* and the v0.3 residual-risk statement (risk analysis §6) | Final (wet-signed 2026-12-19, REC-0005) | `docs/qms/tool-validation/README.md`, `risk-management.md` §6, release notes |
 | 48 | Tag name `libredvt-v0.3.0`, made after the merge from the merge commit on `master`, signed by Patrick Mulcahy with the release-signing keys (proposed default 4, entry 45); image built from the tag with `VERSION=0.3.0` | Final (wet-signed 2026-12-19, REC-0005) | release notes; tag not made yet |
 
+
+## LibreDVT 0.4 proposed defaults (2026-12-22, issue #100)
+
+Source: Patrick Mulcahy in the Hermes desktop chat, 2026-12-22 about 17:55
+EST, verbatim: "I approve the proposed 9 defaults". It answered the nine
+"proposed defaults for Patrick to confirm" of [`v0.4-plan.md`](v0.4-plan.md)
+(written 2026-12-21, commit `9a9a209`), which build on entries 29, 40 and 41.
+The scope itself was not changed.
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 49 | Order: Modality Worklist, MPPS, Storage Commitment, emulators, then certificate management, the test-PKI generator last; one 0.4.0 release. If certificate management would delay the release by more than about two weeks after the workflow cards are done, it moves to 0.5 with a new entry | Final | `v0.4-plan.md` work breakdown |
+| 50 | Write guard: `mpps`, `commit` and every emulator plan that stores run only against `lab` targets (as DVT-SRS-028, -134); `mwl` is read only and may run against `production` targets, one query at a time with a result-count limit (as DVT-SRS-154, -155) | Final | design inputs (card W0) |
+| 51 | Synthetic data only: everything LibreDVT creates or serves (MPPS instances, emulator images, worklist items) uses test patient values and UIDs under the LibreDVT test arc `1.3.6.1.4.1.67686.9.3` (QMS-REG-001); the PACS/RIS emulator refuses a worklist file without the test marker | Final | design inputs (card W0) |
+| 52 | Storage Commitment: report on the same association and on a new association are both supported; default wait 60 s, settable per step up to 30 min; no report within the wait fails the step. The new-association mode reuses the Storage SCP listener and its TLS rules (DVT-SRS-108) | Final | design inputs (card W0) |
+| 53 | The emulator listener starts only while a plan runs, binds the port the plan names, accepts only the calling AE titles the plan lists, uses TLS when the plan's target does, and stops at the end of the run; it never listens while LibreDVT is idle | Final | design inputs (card W0), `cybersecurity.md` |
+| 54 | All new DIMSE work runs in the Python worker on pynetdicom/pydicom (existing tool configuration items); no new worker library; the Go side orchestrates and asserts | Final | design inputs (card W0), `architecture.md` |
+| 55 | Cross-check peers, test only and never in the image: DCMTK `wlmscpfs` and the Orthanc worklist plugin (MWL), Orthanc's Storage Commitment SCP, dcm4che `mppsscp` (MPPS; new test configuration item evaluated under SOP-DEV-QMS-0006, fallback dcm4chee-arc-light). A pynetdicom peer alone is not a cross-check | Final | design inputs (card W0), tool validation |
+| 56 | New permanent ID ranges: DVT-SRS-190…199 shared workflow rules, -200…219 MWL, -220…239 MPPS, -240…259 Storage Commitment, -260…279 emulators, -280…299 certificate management and test PKI; hazards from DVT-HAZ-014; user needs from UN-13 | Final | SRS, risk analysis, intended use |
+| 57 | Hazards to analyse in the design inputs: false pass on Storage Commitment; MPPS or emulator data written to a production RIS/PACS; emulator listener reachable by unknown peers or outside a run; mis-attributed worklist match; private-key exposure through the import path | Final | `risk-management.md` (cards W0, C0) |

@@ -32,9 +32,11 @@ as verification records, so it is validated as a high-risk tool
 > revocation checking (CRL/OCSP) are built and verified (issue #91); see the
 > [release notes](../../docs/releases/libredvt-v0.3.0-rc.1.md) and the
 > [v0.3 plan](../../docs/dhf/libredvt/v0.3-plan.md). The v0.3 tool
-> validation awaits Patrick Mulcahy's approval; use the v0.3 functions for
-> records or client work once `libredvt-v0.3.0` is tagged and signed.
-> Storage Commitment, MPPS, MWL and emulators move to v0.4.
+> validation was approved (wet-signed 2026-12-19, REC-0005) and LibreDVT
+> 0.3.0 was released on 2026-12-21 as the signed tag `libredvt-v0.3.0`.
+> Storage Commitment, MPPS, MWL and emulators move to v0.4, with
+> certificate management; see the
+> [v0.4 plan](../../docs/dhf/libredvt/v0.4-plan.md).
 > The sections below describe v0.1 unless they say v0.2 or v0.3.
 >
 > **Known limitation (v0.2):** LibreDVT 0.2 does **not** check certificate
