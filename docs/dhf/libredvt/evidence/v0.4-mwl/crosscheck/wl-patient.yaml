@@ -1,0 +1,5 @@
+name: wl-patient
+target: wl-lab
+timeout: 10s
+steps:
+  - {id: q, type: mwl, patient_id: ZQXID3, expect_items: [{accession_number: ZQXA3}]}

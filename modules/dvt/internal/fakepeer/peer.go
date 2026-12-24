@@ -88,6 +88,7 @@ type Script struct {
 
 	Release string // "" reply, "abort", "close", "silent"
 	Move    *MoveScript
+	Find    *FindScript // nil: C-FIND is not answered
 }
 
 // SubResult records a move sub-association.
@@ -108,6 +109,8 @@ type Conn struct {
 	PDUs       []byte // PDU types received after the A-ASSOCIATE-RQ
 	PData      int
 	Sub        *SubResult
+	Commands   []uint16 // command fields received, in order
+	FindQuery  []byte   // identifier of the last C-FIND-RQ
 }
 
 // Peer is a scripted DICOM upper-layer peer.
@@ -492,6 +495,8 @@ type cmdSet map[uint32][]byte
 type connState struct {
 	bufs    map[byte]*bytes.Buffer
 	pending map[byte]cmdSet // command waiting for its data set
+	data    []byte          // its data set so far
+	cancel  chan struct{}   // closed by C-CANCEL during an endless C-FIND answer
 }
 
 func parseCmd(b []byte) (cmdSet, error) {
@@ -562,11 +567,12 @@ func (p *Peer) pdata(c net.Conn, body []byte, st *connState, rec *Conn) bool {
 		}
 		pcid, ctrl, data := body[4], body[5], body[6:4+n]
 		body = body[4+n:]
-		if ctrl&0x01 == 0 { // data set fragment (C-MOVE identifier): answer once it is complete
+		if ctrl&0x01 == 0 { // data set fragment (C-MOVE, C-FIND identifier): answer once it is complete
+			st.data = append(st.data, data...)
 			if ctrl&0x02 != 0 && st.pending[pcid] != nil {
 				cs := st.pending[pcid]
 				delete(st.pending, pcid)
-				if !p.answer(c, pcid, cs, rec) {
+				if !p.answer(c, pcid, cs, rec, st) {
 					return false
 				}
 			}
@@ -587,21 +593,34 @@ func (p *Peer) pdata(c net.Conn, body []byte, st *connState, rec *Conn) bool {
 			return false
 		}
 		if cs.us(0x00000800) != 0x0101 { // a data set follows
-			st.pending[pcid] = cs
+			st.pending[pcid], st.data = cs, nil
 			continue
 		}
-		if !p.answer(c, pcid, cs, rec) {
+		if !p.answer(c, pcid, cs, rec, st) {
 			return false
 		}
 	}
 	return true
 }
 
-// answer responds to a complete request: C-ECHO and C-MOVE get success.
-func (p *Peer) answer(c net.Conn, pcid byte, cs cmdSet, rec *Conn) bool {
+// answer responds to a complete request: C-ECHO and C-MOVE get success,
+// C-FIND gets the scripted responses.
+func (p *Peer) answer(c net.Conn, pcid byte, cs cmdSet, rec *Conn, st *connState) bool {
 	sop := uidText(cs[0x00000002])
 	msgID := cs.us(0x00000110)
+	p.update(func() { rec.Commands = append(rec.Commands, cs.us(0x00000100)) })
 	switch cs.us(0x00000100) {
+	case 0x0020: // C-FIND-RQ
+		q := append([]byte{}, st.data...)
+		p.update(func() { rec.FindQuery = q })
+		if p.script.Find != nil {
+			return p.find(c, pcid, msgID, st)
+		}
+	case 0x0FFF: // C-CANCEL-RQ
+		if st.cancel != nil && !p.script.Find.Deaf {
+			close(st.cancel)
+			st.cancel = nil
+		}
 	case 0x0030: // C-ECHO-RQ
 		rsp := encodeCmd(elem(0x00000002, uidVal(sop)), elem(0x00000100, us(0x8030)), elem(0x00000120, us(msgID)),
 			elem(0x00000800, us(0x0101)), elem(0x00000900, us(0)))

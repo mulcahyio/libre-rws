@@ -812,29 +812,91 @@ func (s *Step) checkStow(where string, add func(string, ...any)) {
 	}
 }
 
-func (s *Step) checkMWL(where string, add func(string, ...any)) {
-	if s.StationAET == "" && s.StartDate == "" && s.StartTime == "" && s.Modality == "" && s.PatientID == "" && s.PatientName == "" && s.PerformingPhysician == "" {
-		add("%s: mwl needs at least one matching key", where)
+var (
+	mwlTimeRe     = regexp.MustCompile(`^([01][0-9]|2[0-3])[0-5][0-9][0-5][0-9]-([01][0-9]|2[0-3])[0-5][0-9][0-5][0-9]$`)
+	mwlModalityRe = regexp.MustCompile(`^[A-Z0-9_]{1,16}$`)
+)
+
+// DateRangeDays is the number of days a start_date value covers, both ends
+// included; 0 when it is not "today", YYYYMMDD or YYYYMMDD-YYYYMMDD with
+// real dates in order.
+func DateRangeDays(s string) int {
+	if s == "today" {
+		return 1
 	}
-	if s.StationAET != "" && !ValidAET(s.StationAET) {
-		add("%s: station_aet is not a valid AE title", where)
+	from, to, isRange := strings.Cut(s, "-")
+	if !isRange {
+		to = from
 	}
-	if s.StartDate != "" && s.StartDate != "today" {
-		if !regexp.MustCompile(`^\d{8}(?:-\d{8})?$`).MatchString(s.StartDate) {
-			add("%s: start_date must be YYYYMMDD, YYYYMMDD-YYYYMMDD or today", where)
+	a, err1 := time.Parse("20060102", from)
+	b, err2 := time.Parse("20060102", to)
+	if err1 != nil || err2 != nil || b.Before(a) {
+		return 0
+	}
+	return int(b.Sub(a).Hours()/24) + 1
+}
+
+// mwlText reports whether s can be a matching or expected value: 1-64
+// characters, no surrounding spaces, control characters or backslash. Wild
+// cards only where allowed, and never alone: that would match every item.
+func mwlText(s string, wild bool) bool {
+	if s == "" || strings.TrimSpace(s) != s || len([]rune(s)) > 64 {
+		return false
+	}
+	for _, r := range s {
+		if r < 0x20 || r == '\\' || (r >= 0x7f && r <= 0x9f) || (!wild && (r == '*' || r == '?')) {
+			return false
 		}
 	}
-	if s.StartTime != "" && !regexp.MustCompile(`^\d{6}-\d{6}$`).MatchString(s.StartTime) {
-		add("%s: start_time must be HHMMSS-HHMMSS", where)
+	return strings.Trim(s, "*?^= ") != ""
+}
+
+// checkMWL applies plan-schema.md §6.1 (DVT-SRS-195, -200, -204).
+func (s *Step) checkMWL(where string, add func(string, ...any)) {
+	matching := false
+	for _, f := range []struct {
+		name, value string
+		ok          bool
+	}{
+		{"station_aet", s.StationAET, ValidAET(s.StationAET) && mwlText(s.StationAET, false)},
+		{"start_date", s.StartDate, DateRangeDays(s.StartDate) > 0},
+		{"start_time", s.StartTime, mwlTimeRe.MatchString(s.StartTime)},
+		{"modality", s.Modality, mwlModalityRe.MatchString(s.Modality)},
+		{"patient_id", s.PatientID, mwlText(s.PatientID, false)},
+		{"patient_name", s.PatientName, mwlText(s.PatientName, true)},
+		{"performing_physician", s.PerformingPhysician, mwlText(s.PerformingPhysician, true)},
+	} {
+		if !s.keys[f.name] && f.value == "" {
+			continue
+		}
+		matching = true
+		if !f.ok { // also a key without a value: it must not drop a check silently
+			add("%s: %s is not a valid matching key", where, f.name)
+		}
 	}
-	if s.Profile != "" && s.Profile != "ihe-rad-5" {
+	if !matching {
+		add("%s: mwl needs at least one matching key", where)
+	}
+	if s.StartTime != "" {
+		from, to, _ := strings.Cut(s.StartTime, "-")
+		if s.StartDate == "" {
+			add("%s: start_time needs start_date", where)
+		} else if DateRangeDays(s.StartDate) == 1 && to < from {
+			add("%s: start_time ends before it starts", where)
+		}
+	}
+	if s.keys["profile"] && s.Profile != "ihe-rad-5" {
 		add("%s: profile must be ihe-rad-5", where)
 	}
-	if s.MaxItems != nil && (*s.MaxItems < 1 || *s.MaxItems > 1000) {
-		add("%s: max_items must be 1-1000", where)
+	limit := 100
+	if s.MaxItems != nil {
+		limit = *s.MaxItems
+		if limit < 1 || limit > 1000 {
+			add("%s: max_items must be 1-1000", where)
+		}
 	}
-	if s.MinItems != nil && *s.MinItems < 1 {
-		add("%s: min_items must be at least 1", where)
+	if s.MinItems != nil && (*s.MinItems < 1 || *s.MinItems > limit) {
+		add("%s: min_items must be between 1 and max_items (%d)", where, limit)
 	}
 	if s.ExpectNone && (len(s.MwlExpectItems) > 0 || s.MinItems != nil) {
 		add("%s: expect_none excludes expect_items and min_items", where)
@@ -842,10 +904,18 @@ func (s *Step) checkMWL(where string, add func(string, ...any)) {
 	if !s.ExpectNone && len(s.MwlExpectItems) == 0 && s.MinItems == nil {
 		add("%s: mwl needs expect_items, min_items or expect_none", where)
 	}
+	if len(s.MwlExpectItems) > limit {
+		add("%s: more expect_items than max_items (%d)", where, limit)
+	}
+	seen := map[MwlExpectedItem]bool{}
 	for i, e := range s.MwlExpectItems {
-		if (e.AccessionNumber == "") == (e.SPSID == "") {
-			add("%s: expect_items[%d] needs exactly one of accession_number or sps_id", where, i)
+		if (e.AccessionNumber == "") == (e.SPSID == "") || !mwlText(e.AccessionNumber+e.SPSID, false) {
+			add("%s: expect_items %d needs exactly one valid accession_number or sps_id", where, i+1)
 		}
+		if seen[e] {
+			add("%s: expect_items %d is a duplicate", where, i+1)
+		}
+		seen[e] = true
 	}
 }
 

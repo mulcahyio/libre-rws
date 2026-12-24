@@ -1,0 +1,3386 @@
+{
+  "id": "20261224-203822-f084f079",
+  "plan": "Generic DICOMweb audit",
+  "plan_sha256": "e86593f1a9c756171d9a5511c5dd3659c7dc4717dce34712c84e0b83183b843b",
+  "target": "dicomweb-lab",
+  "target_desc": "dicomweb-lab (dicomweb https://orthanc-https:8042/dicom-web, auth bearer, class lab)",
+  "target_info": {
+    "name": "dicomweb-lab",
+    "class": "lab",
+    "protocol": "dicomweb",
+    "endpoint": "https://orthanc-https:8042/dicom-web"
+  },
+  "started": "2026-12-24T20:38:22.106731342Z",
+  "finished": "2026-12-24T20:38:25.872873023Z",
+  "steps": [
+    {
+      "id": "plaintext-refused",
+      "type": "tls_reject",
+      "status": "passed",
+      "messages": [
+        "1 assertion(s) checked; verdict pass"
+      ],
+      "started": "2026-12-24T20:38:22.558065993Z",
+      "duration": 164086992,
+      "verdict": "pass",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "dicomweb-lab",
+          "class": "lab",
+          "protocol": "dicomweb",
+          "endpoint": "https://orthanc-https:8042/dicom-web"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "http",
+            "operation": "GET",
+            "endpoint": "https://orthanc-https:8042/dicom-web/studies?limit=1",
+            "started": "2026-12-24T20:38:22.714Z",
+            "duration_ms": 0,
+            "outcome": "refused",
+            "http": {
+              "method": "GET",
+              "url": "https://orthanc-https:8042/dicom-web/studies?limit=1",
+              "status": 0
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "id": "tls_reject.refused",
+            "subject": "plaintext",
+            "expected": "refused",
+            "actual": "refused",
+            "outcome": "pass",
+            "message": "connection_closed: the target closed the connection without answering"
+          }
+        ],
+        "redactions": 0
+      }
+    },
+    {
+      "id": "tls11-refused",
+      "type": "tls_reject",
+      "status": "passed",
+      "messages": [
+        "1 assertion(s) checked; verdict pass"
+      ],
+      "started": "2026-12-24T20:38:22.722229473Z",
+      "duration": 166187488,
+      "verdict": "pass",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "dicomweb-lab",
+          "class": "lab",
+          "protocol": "dicomweb",
+          "endpoint": "https://orthanc-https:8042/dicom-web"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "tls",
+            "operation": "TLS-HANDSHAKE",
+            "endpoint": "https://orthanc-https:8042/dicom-web",
+            "started": "2026-12-24T20:38:22.879Z",
+            "duration_ms": 0,
+            "outcome": "refused",
+            "error": {
+              "kind": "tls",
+              "message": "the target sent a TLS alert: TLSV1_ALERT_PROTOCOL_VERSION"
+            },
+            "tls": {
+              "version": "",
+              "cipher": "",
+              "verified": false,
+              "client_cert_sent": false
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "id": "tls_reject.refused",
+            "subject": "TLS 1.1 only",
+            "expected": "refused",
+            "actual": "refused",
+            "outcome": "pass",
+            "message": "handshake_alert: the target sent a TLS alert: TLSV1_ALERT_PROTOCOL_VERSION"
+          }
+        ],
+        "redactions": 0
+      }
+    },
+    {
+      "id": "stow-samples",
+      "type": "stow",
+      "status": "passed",
+      "messages": [
+        "33 assertion(s) checked; verdict pass",
+        "6 of 6 files stored and referenced by the target",
+        "TLS: TLSv1.3 TLS_AES_256_GCM_SHA384, certificate verified; peer subject \"O=LibreDVT RC verification,CN=orthanc-https\", issuer \"O=LibreDVT RC verification,CN=dvt06-test-ca\", SAN DNS [orthanc-https], SAN IP [], valid 2026-12-24T20:38:02.000Z to 2026-12-26T20:38:02.000Z, SHA-256 df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7; client certificate offered: false"
+      ],
+      "started": "2026-12-24T20:38:22.888448503Z",
+      "duration": 1060653051,
+      "verdict": "pass",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "dicomweb-lab",
+          "class": "lab",
+          "protocol": "dicomweb",
+          "endpoint": "https://orthanc-https:8042/dicom-web"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "http",
+            "operation": "POST",
+            "endpoint": "https://orthanc-https:8042/dicom-web/studies",
+            "started": "2026-12-24T20:38:23.365Z",
+            "duration_ms": 27,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "verified": true,
+              "peer": {
+                "subject": "O=LibreDVT RC verification,CN=orthanc-https",
+                "issuer": "O=LibreDVT RC verification,CN=dvt06-test-ca",
+                "san_dns": [
+                  "orthanc-https"
+                ],
+                "not_before": "2026-12-24T20:38:02.000Z",
+                "not_after": "2026-12-26T20:38:02.000Z",
+                "sha256": "df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7"
+              },
+              "client_cert_sent": false
+            },
+            "http": {
+              "method": "POST",
+              "url": "https://orthanc-https:8042/dicom-web/studies",
+              "request_headers": {
+                "Accept": [
+                  "application/dicom+json"
+                ],
+                "Authorization": [
+                  "[REDACTED]"
+                ],
+                "Connection": [
+                  "close"
+                ],
+                "Content-Length": [
+                  "57121"
+                ],
+                "Content-Type": [
+                  "multipart/related; type=\"application/dicom\"; boundary=libredvt-bcd23d4c6e1f459481cab46ea0147666"
+                ],
+                "Host": [
+                  "orthanc-https:8042"
+                ],
+                "User-Agent": [
+                  "LibreDVT-worker/0.2.0"
+                ]
+              },
+              "status": 200,
+              "response_headers": {
+                "Connection": [
+                  "keep-alive"
+                ],
+                "Content-Length": [
+                  "2548"
+                ],
+                "Content-Type": [
+                  "application/dicom+json"
+                ],
+                "Keep-Alive": [
+                  "timeout=1"
+                ],
+                "X-Content-Type-Options": [
+                  "nosniff"
+                ]
+              },
+              "body": {
+                "content_type": "application/dicom+json",
+                "size": 2548,
+                "sha256": "edcee78bf13a381af85943da8b39020262ce3967e633048d244ad41469b3a428"
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "protocol": "http",
+            "operation": "POST",
+            "endpoint": "https://orthanc-https:8042/dicom-web/studies",
+            "started": "2026-12-24T20:38:23.393Z",
+            "duration_ms": 8,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "verified": true,
+              "peer": {
+                "subject": "O=LibreDVT RC verification,CN=orthanc-https",
+                "issuer": "O=LibreDVT RC verification,CN=dvt06-test-ca",
+                "san_dns": [
+                  "orthanc-https"
+                ],
+                "not_before": "2026-12-24T20:38:02.000Z",
+                "not_after": "2026-12-26T20:38:02.000Z",
+                "sha256": "df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7"
+              },
+              "client_cert_sent": false
+            },
+            "http": {
+              "method": "POST",
+              "url": "https://orthanc-https:8042/dicom-web/studies",
+              "request_headers": {
+                "Accept": [
+                  "application/dicom+json"
+                ],
+                "Authorization": [
+                  "[REDACTED]"
+                ],
+                "Connection": [
+                  "close"
+                ],
+                "Content-Length": [
+                  "8839"
+                ],
+                "Content-Type": [
+                  "multipart/related; type=\"application/dicom\"; boundary=libredvt-6c9c5caaeefe48d7bc226780ce8c3f97"
+                ],
+                "Host": [
+                  "orthanc-https:8042"
+                ],
+                "User-Agent": [
+                  "LibreDVT-worker/0.2.0"
+                ]
+              },
+              "status": 200,
+              "response_headers": {
+                "Connection": [
+                  "keep-alive"
+                ],
+                "Content-Length": [
+                  "1527"
+                ],
+                "Content-Type": [
+                  "application/dicom+json"
+                ],
+                "Keep-Alive": [
+                  "timeout=1"
+                ],
+                "X-Content-Type-Options": [
+                  "nosniff"
+                ]
+              },
+              "body": {
+                "content_type": "application/dicom+json",
+                "size": 1527,
+                "sha256": "3b1e4f1c107e1926dcc1c6ae7876adc54869fe4597f9a2275a21da3ebc4f9f73"
+              }
+            }
+          },
+          {
+            "seq": 3,
+            "protocol": "http",
+            "operation": "GET",
+            "endpoint": "https://orthanc-https:8042/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322/series/1.3.6.1.4.1.5962.1.3.1.1.20040119072730.12322/instances/1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322",
+            "started": "2026-12-24T20:38:23.567Z",
+            "duration_ms": 11,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "verified": true,
+              "peer": {
+                "subject": "O=LibreDVT RC verification,CN=orthanc-https",
+                "issuer": "O=LibreDVT RC verification,CN=dvt06-test-ca",
+                "san_dns": [
+                  "orthanc-https"
+                ],
+                "not_before": "2026-12-24T20:38:02.000Z",
+                "not_after": "2026-12-26T20:38:02.000Z",
+                "sha256": "df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7"
+              },
+              "client_cert_sent": false
+            },
+            "http": {
+              "method": "GET",
+              "url": "https://orthanc-https:8042/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322/series/1.3.6.1.4.1.5962.1.3.1.1.20040119072730.12322/instances/1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322",
+              "request_headers": {
+                "Accept": [
+                  "multipart/related; type=\"application/dicom\"; transfer-syntax=*"
+                ],
+                "Authorization": [
+                  "[REDACTED]"
+                ],
+                "Connection": [
+                  "close"
+                ],
+                "Host": [
+                  "orthanc-https:8042"
+                ],
+                "User-Agent": [
+                  "LibreDVT-worker/0.2.0"
+                ]
+              },
+              "status": 200,
+              "response_headers": {
+                "Connection": [
+                  "keep-alive"
+                ],
+                "Content-Length": [
+                  "39435"
+                ],
+                "Content-Type": [
+                  "multipart/related; type=\"application/dicom\"; boundary=73921588-03e8-49dd-b1d4-138d569209fb-eb001fae-b379-4932-9597-d4d90f38b"
+                ],
+                "Keep-Alive": [
+                  "timeout=1"
+                ],
+                "X-Content-Type-Options": [
+                  "nosniff"
+                ]
+              },
+              "body": {
+                "content_type": "multipart/related; type=\"application/dicom\"; boundary=73921588-03e8-49dd-b1d4-138d569209fb-eb001fae-b379-4932-9597-d4d90f38b",
+                "size": 39435,
+                "sha256": "035d18080541929d26be7d1cf01ecc1c6efad0aa20eff65986e0b2f7ad70e4c9"
+              },
+              "parts": [
+                {
+                  "index": 1,
+                  "content_type": "application/dicom",
+                  "transfer_syntax": "1.2.840.10008.1.2.1",
+                  "sop_instance_uid": "1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322",
+                  "size": 39206,
+                  "sha256": "3dd31e5cc835b3f2cdd46c9da1982f59251e78518fefa8163d914631c66437d6"
+                }
+              ]
+            }
+          },
+          {
+            "seq": 4,
+            "protocol": "http",
+            "operation": "GET",
+            "endpoint": "https://orthanc-https:8042/dicom-web/studies/1.2.276.0.7230010.3.1.2.296485376.1.1521713414.1800996/series/1.2.276.0.7230010.3.1.3.296485376.1.1521713419.1802493/instances/1.2.826.0.1.3680043.2.1143.6234428899086018376578420169896863246",
+            "started": "2026-12-24T20:38:23.658Z",
+            "duration_ms": 5,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "verified": true,
+              "peer": {
+                "subject": "O=LibreDVT RC verification,CN=orthanc-https",
+                "issuer": "O=LibreDVT RC verification,CN=dvt06-test-ca",
+                "san_dns": [
+                  "orthanc-https"
+                ],
+                "not_before": "2026-12-24T20:38:02.000Z",
+                "not_after": "2026-12-26T20:38:02.000Z",
+                "sha256": "df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7"
+              },
+              "client_cert_sent": false
+            },
+            "http": {
+              "method": "GET",
+              "url": "https://orthanc-https:8042/dicom-web/studies/1.2.276.0.7230010.3.1.2.296485376.1.1521713414.1800996/series/1.2.276.0.7230010.3.1.3.296485376.1.1521713419.1802493/instances/1.2.826.0.1.3680043.2.1143.6234428899086018376578420169896863246",
+              "request_headers": {
+                "Accept": [
+                  "multipart/related; type=\"application/dicom\"; transfer-syntax=*"
+                ],
+                "Authorization": [
+                  "[REDACTED]"
+                ],
+                "Connection": [
+                  "close"
+                ],
+                "Host": [
+                  "orthanc-https:8042"
+                ],
+                "User-Agent": [
+                  "LibreDVT-worker/0.2.0"
+                ]
+              },
+              "status": 200,
+              "response_headers": {
+                "Connection": [
+                  "keep-alive"
+                ],
+                "Content-Length": [
+                  "3818"
+                ],
+                "Content-Type": [
+                  "multipart/related; type=\"application/dicom\"; boundary=b2c7d5a6-5527-477c-96ac-a2c52ae74ee4-1132b7fb-e0b4-481a-995f-7c5b8acfa"
+                ],
+                "Keep-Alive": [
+                  "timeout=1"
+                ],
+                "X-Content-Type-Options": [
+                  "nosniff"
+                ]
+              },
+              "body": {
+                "content_type": "multipart/related; type=\"application/dicom\"; boundary=b2c7d5a6-5527-477c-96ac-a2c52ae74ee4-1132b7fb-e0b4-481a-995f-7c5b8acfa",
+                "size": 3818,
+                "sha256": "b45cc32cc1cb15b07fc29ea65de58b7b1e8cead943f1c10649a3262a553ada62"
+              },
+              "parts": [
+                {
+                  "index": 1,
+                  "content_type": "application/dicom",
+                  "transfer_syntax": "1.2.840.10008.1.2.4.91",
+                  "sop_instance_uid": "1.2.826.0.1.3680043.2.1143.6234428899086018376578420169896863246",
+                  "size": 3590,
+                  "sha256": "8d5d503fd46b9a59c628762d71d7391ea1a2a5fd8d339ac82ef9e281a15ef65f"
+                }
+              ]
+            }
+          },
+          {
+            "seq": 5,
+            "protocol": "http",
+            "operation": "GET",
+            "endpoint": "https://orthanc-https:8042/dicom-web/studies/1.3.6.1.4.1.5962.1.2.4.20040826185059.5457/series/1.3.6.1.4.1.5962.1.3.4.1.20040826185059.5457/instances/1.2.826.0.1.3680043.8.498.33398961699581875222868204465690831265",
+            "started": "2026-12-24T20:38:23.664Z",
+            "duration_ms": 4,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "verified": true,
+              "peer": {
+                "subject": "O=LibreDVT RC verification,CN=orthanc-https",
+                "issuer": "O=LibreDVT RC verification,CN=dvt06-test-ca",
+                "san_dns": [
+                  "orthanc-https"
+                ],
+                "not_before": "2026-12-24T20:38:02.000Z",
+                "not_after": "2026-12-26T20:38:02.000Z",
+                "sha256": "df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7"
+              },
+              "client_cert_sent": false
+            },
+            "http": {
+              "method": "GET",
+              "url": "https://orthanc-https:8042/dicom-web/studies/1.3.6.1.4.1.5962.1.2.4.20040826185059.5457/series/1.3.6.1.4.1.5962.1.3.4.1.20040826185059.5457/instances/1.2.826.0.1.3680043.8.498.33398961699581875222868204465690831265",
+              "request_headers": {
+                "Accept": [
+                  "multipart/related; type=\"application/dicom\"; transfer-syntax=*"
+                ],
+                "Authorization": [
+                  "[REDACTED]"
+                ],
+                "Connection": [
+                  "close"
+                ],
+                "Host": [
+                  "orthanc-https:8042"
+                ],
+                "User-Agent": [
+                  "LibreDVT-worker/0.2.0"
+                ]
+              },
+              "status": 200,
+              "response_headers": {
+                "Connection": [
+                  "keep-alive"
+                ],
+                "Content-Length": [
+                  "6388"
+                ],
+                "Content-Type": [
+                  "multipart/related; type=\"application/dicom\"; boundary=e96325d6-cd86-48a4-ae23-25604f44924c-359e4ca4-b0b5-4246-aca4-be0fc76c2"
+                ],
+                "Keep-Alive": [
+                  "timeout=1"
+                ],
+                "X-Content-Type-Options": [
+                  "nosniff"
+                ]
+              },
+              "body": {
+                "content_type": "multipart/related; type=\"application/dicom\"; boundary=e96325d6-cd86-48a4-ae23-25604f44924c-359e4ca4-b0b5-4246-aca4-be0fc76c2",
+                "size": 6388,
+                "sha256": "f725c8d2c6882c171f0595da774ee468f7e2d04d506e1d6dfd8ec89711a3a0e2"
+              },
+              "parts": [
+                {
+                  "index": 1,
+                  "content_type": "application/dicom",
+                  "transfer_syntax": "1.2.840.10008.1.2.4.80",
+                  "sop_instance_uid": "1.2.826.0.1.3680043.8.498.33398961699581875222868204465690831265",
+                  "size": 6160,
+                  "sha256": "662d134797a2efdb5fff52a4d7e4ab199a579a47ff8535d56037f42aa6028de7"
+                }
+              ]
+            }
+          },
+          {
+            "seq": 6,
+            "protocol": "http",
+            "operation": "GET",
+            "endpoint": "https://orthanc-https:8042/dicom-web/studies/1.3.6.1.4.1.5962.1.2.4.20040826185059.5457/series/1.3.6.1.4.1.5962.1.3.4.1.20040826185059.5457/instances/1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457",
+            "started": "2026-12-24T20:38:23.669Z",
+            "duration_ms": 4,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "verified": true,
+              "peer": {
+                "subject": "O=LibreDVT RC verification,CN=orthanc-https",
+                "issuer": "O=LibreDVT RC verification,CN=dvt06-test-ca",
+                "san_dns": [
+                  "orthanc-https"
+                ],
+                "not_before": "2026-12-24T20:38:02.000Z",
+                "not_after": "2026-12-26T20:38:02.000Z",
+                "sha256": "df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7"
+              },
+              "client_cert_sent": false
+            },
+            "http": {
+              "method": "GET",
+              "url": "https://orthanc-https:8042/dicom-web/studies/1.3.6.1.4.1.5962.1.2.4.20040826185059.5457/series/1.3.6.1.4.1.5962.1.3.4.1.20040826185059.5457/instances/1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457",
+              "request_headers": {
+                "Accept": [
+                  "multipart/related; type=\"application/dicom\"; transfer-syntax=*"
+                ],
+                "Authorization": [
+                  "[REDACTED]"
+                ],
+                "Connection": [
+                  "close"
+                ],
+                "Host": [
+                  "orthanc-https:8042"
+                ],
+                "User-Agent": [
+                  "LibreDVT-worker/0.2.0"
+                ]
+              },
+              "status": 200,
+              "response_headers": {
+                "Connection": [
+                  "keep-alive"
+                ],
+                "Content-Length": [
+                  "8018"
+                ],
+                "Content-Type": [
+                  "multipart/related; type=\"application/dicom\"; boundary=0541152c-8d31-4bd9-a410-c0eec8e3ed61-941c0996-2e7a-4103-880f-efe3364c0"
+                ],
+                "Keep-Alive": [
+                  "timeout=1"
+                ],
+                "X-Content-Type-Options": [
+                  "nosniff"
+                ]
+              },
+              "body": {
+                "content_type": "multipart/related; type=\"application/dicom\"; boundary=0541152c-8d31-4bd9-a410-c0eec8e3ed61-941c0996-2e7a-4103-880f-efe3364c0",
+                "size": 8018,
+                "sha256": "c95eb2b664bed3906512c1d466d457c4561e8ffd9b2684a07bc0aa8cdd172f72"
+              },
+              "parts": [
+                {
+                  "index": 1,
+                  "content_type": "application/dicom",
+                  "transfer_syntax": "1.2.840.10008.1.2.5",
+                  "sop_instance_uid": "1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457",
+                  "size": 7790,
+                  "sha256": "2e5cb60878dc0acc494298ccdad28fce2cf14c51096e5d8cedab40248ea02e6c"
+                }
+              ]
+            }
+          },
+          {
+            "seq": 7,
+            "protocol": "http",
+            "operation": "GET",
+            "endpoint": "https://orthanc-https:8042/dicom-web/studies/1.2.826.0.1.3680043.8.498.12406831542731051035295345080039845114/series/1.2.826.0.1.3680043.8.498.16157229083793556332623330502397121062/instances/1.2.276.0.7230010.3.1.4.8323329.15150.1506363677.126194",
+            "started": "2026-12-24T20:38:23.674Z",
+            "duration_ms": 4,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "verified": true,
+              "peer": {
+                "subject": "O=LibreDVT RC verification,CN=orthanc-https",
+                "issuer": "O=LibreDVT RC verification,CN=dvt06-test-ca",
+                "san_dns": [
+                  "orthanc-https"
+                ],
+                "not_before": "2026-12-24T20:38:02.000Z",
+                "not_after": "2026-12-26T20:38:02.000Z",
+                "sha256": "df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7"
+              },
+              "client_cert_sent": false
+            },
+            "http": {
+              "method": "GET",
+              "url": "https://orthanc-https:8042/dicom-web/studies/1.2.826.0.1.3680043.8.498.12406831542731051035295345080039845114/series/1.2.826.0.1.3680043.8.498.16157229083793556332623330502397121062/instances/1.2.276.0.7230010.3.1.4.8323329.15150.1506363677.126194",
+              "request_headers": {
+                "Accept": [
+                  "multipart/related; type=\"application/dicom\"; transfer-syntax=*"
+                ],
+                "Authorization": [
+                  "[REDACTED]"
+                ],
+                "Connection": [
+                  "close"
+                ],
+                "Host": [
+                  "orthanc-https:8042"
+                ],
+                "User-Agent": [
+                  "LibreDVT-worker/0.2.0"
+                ]
+              },
+              "status": 200,
+              "response_headers": {
+                "Connection": [
+                  "keep-alive"
+                ],
+                "Content-Length": [
+                  "3652"
+                ],
+                "Content-Type": [
+                  "multipart/related; type=\"application/dicom\"; boundary=de140e8f-d856-4aa6-9135-93785bf5eca9-0e03cff0-9e4a-41a3-aa04-907ff0958"
+                ],
+                "Keep-Alive": [
+                  "timeout=1"
+                ],
+                "X-Content-Type-Options": [
+                  "nosniff"
+                ]
+              },
+              "body": {
+                "content_type": "multipart/related; type=\"application/dicom\"; boundary=de140e8f-d856-4aa6-9135-93785bf5eca9-0e03cff0-9e4a-41a3-aa04-907ff0958",
+                "size": 3652,
+                "sha256": "9b0da6ee65f9953c1688a966bb4aaab183876f9013556ae38bd1a6cfa932263b"
+              },
+              "parts": [
+                {
+                  "index": 1,
+                  "content_type": "application/dicom",
+                  "transfer_syntax": "1.2.840.10008.1.2.4.50",
+                  "sop_instance_uid": "1.2.276.0.7230010.3.1.4.8323329.15150.1506363677.126194",
+                  "size": 3424,
+                  "sha256": "6548a45a0800626cf70a59766146ff3b790a393ee0c9fca359f92c70f370b382"
+                }
+              ]
+            }
+          },
+          {
+            "seq": 8,
+            "protocol": "http",
+            "operation": "GET",
+            "endpoint": "https://orthanc-https:8042/dicom-web/studies/1.2.826.0.1.3680043.8.498.12406831542731051035295345080039845114/series/1.2.826.0.1.3680043.8.498.16157229083793556332623330502397121062/instances/1.2.826.0.1.3680043.8.498.49043964482360854182530167603505525116",
+            "started": "2026-12-24T20:38:23.678Z",
+            "duration_ms": 4,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "verified": true,
+              "peer": {
+                "subject": "O=LibreDVT RC verification,CN=orthanc-https",
+                "issuer": "O=LibreDVT RC verification,CN=dvt06-test-ca",
+                "san_dns": [
+                  "orthanc-https"
+                ],
+                "not_before": "2026-12-24T20:38:02.000Z",
+                "not_after": "2026-12-26T20:38:02.000Z",
+                "sha256": "df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7"
+              },
+              "client_cert_sent": false
+            },
+            "http": {
+              "method": "GET",
+              "url": "https://orthanc-https:8042/dicom-web/studies/1.2.826.0.1.3680043.8.498.12406831542731051035295345080039845114/series/1.2.826.0.1.3680043.8.498.16157229083793556332623330502397121062/instances/1.2.826.0.1.3680043.8.498.49043964482360854182530167603505525116",
+              "request_headers": {
+                "Accept": [
+                  "multipart/related; type=\"application/dicom\"; transfer-syntax=*"
+                ],
+                "Authorization": [
+                  "[REDACTED]"
+                ],
+                "Connection": [
+                  "close"
+                ],
+                "Host": [
+                  "orthanc-https:8042"
+                ],
+                "User-Agent": [
+                  "LibreDVT-worker/0.2.0"
+                ]
+              },
+              "status": 200,
+              "response_headers": {
+                "Connection": [
+                  "keep-alive"
+                ],
+                "Content-Length": [
+                  "5432"
+                ],
+                "Content-Type": [
+                  "multipart/related; type=\"application/dicom\"; boundary=327ebe1d-efea-4af5-ba29-88a1a3b8ccbc-78e0b2f2-e442-4453-ba02-ab398c383"
+                ],
+                "Keep-Alive": [
+                  "timeout=1"
+                ],
+                "X-Content-Type-Options": [
+                  "nosniff"
+                ]
+              },
+              "body": {
+                "content_type": "multipart/related; type=\"application/dicom\"; boundary=327ebe1d-efea-4af5-ba29-88a1a3b8ccbc-78e0b2f2-e442-4453-ba02-ab398c383",
+                "size": 5432,
+                "sha256": "09cfa4b04bcd4834349987d46238f6c19b20e65d50706eef35fd7c77ad1e25dd"
+              },
+              "parts": [
+                {
+                  "index": 1,
+                  "content_type": "application/dicom",
+                  "transfer_syntax": "1.2.840.10008.1.2.4.70",
+                  "sop_instance_uid": "1.2.826.0.1.3680043.8.498.49043964482360854182530167603505525116",
+                  "size": 5204,
+                  "sha256": "a492ed4a120c51a076126a6021e8cab1acb0172da3d42c62843b2a34a8ddd252"
+                }
+              ]
+            }
+          }
+        ],
+        "instances": [
+          {
+            "sop_instance_uid": "1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322",
+            "sop_class_uid": "1.2.840.10008.5.1.4.1.1.2",
+            "transfer_syntax": "1.2.840.10008.1.2.1",
+            "file": "fixtures/ct_explicit_le.dcm",
+            "size": 39206,
+            "sha256": "3dd31e5cc835b3f2cdd46c9da1982f59251e78518fefa8163d914631c66437d6",
+            "remote_result": "success",
+            "retrieve_url": "https://orthanc-https:8042/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322/series/1.3.6.1.4.1.5962.1.3.1.1.20040119072730.12322/instances/1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322",
+            "pixel_sha256_sent": "7a481f6ffff833aef4d8bd54819bd8f472aaa7232090208e056c90eacf079926",
+            "pixel_sha256_received": "7a481f6ffff833aef4d8bd54819bd8f472aaa7232090208e056c90eacf079926"
+          },
+          {
+            "sop_instance_uid": "1.2.826.0.1.3680043.2.1143.6234428899086018376578420169896863246",
+            "sop_class_uid": "1.2.840.10008.5.1.4.1.1.2",
+            "transfer_syntax": "1.2.840.10008.1.2.4.91",
+            "file": "fixtures/ct_j2k.dcm",
+            "size": 3590,
+            "sha256": "8d5d503fd46b9a59c628762d71d7391ea1a2a5fd8d339ac82ef9e281a15ef65f",
+            "remote_result": "success",
+            "retrieve_url": "https://orthanc-https:8042/dicom-web/studies/1.2.276.0.7230010.3.1.2.296485376.1.1521713414.1800996/series/1.2.276.0.7230010.3.1.3.296485376.1.1521713419.1802493/instances/1.2.826.0.1.3680043.2.1143.6234428899086018376578420169896863246",
+            "pixel_sha256_sent": "68aee8e22a687912dc27c2958f233ea32f7f926a81c29ac53385bd8034045dd5",
+            "pixel_sha256_received": "68aee8e22a687912dc27c2958f233ea32f7f926a81c29ac53385bd8034045dd5"
+          },
+          {
+            "sop_instance_uid": "1.2.826.0.1.3680043.8.498.33398961699581875222868204465690831265",
+            "sop_class_uid": "1.2.840.10008.5.1.4.1.1.4",
+            "transfer_syntax": "1.2.840.10008.1.2.4.80",
+            "file": "fixtures/mr_jpeg_ls.dcm",
+            "size": 6160,
+            "sha256": "662d134797a2efdb5fff52a4d7e4ab199a579a47ff8535d56037f42aa6028de7",
+            "remote_result": "success",
+            "retrieve_url": "https://orthanc-https:8042/dicom-web/studies/1.3.6.1.4.1.5962.1.2.4.20040826185059.5457/series/1.3.6.1.4.1.5962.1.3.4.1.20040826185059.5457/instances/1.2.826.0.1.3680043.8.498.33398961699581875222868204465690831265",
+            "pixel_sha256_sent": "72a751d89e33873b3c3df8a480dbcd712a6b3954e268fa35a0173d7ca5c39d76",
+            "pixel_sha256_received": "72a751d89e33873b3c3df8a480dbcd712a6b3954e268fa35a0173d7ca5c39d76"
+          },
+          {
+            "sop_instance_uid": "1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457",
+            "sop_class_uid": "1.2.840.10008.5.1.4.1.1.4",
+            "transfer_syntax": "1.2.840.10008.1.2.5",
+            "file": "fixtures/mr_rle.dcm",
+            "size": 7790,
+            "sha256": "2e5cb60878dc0acc494298ccdad28fce2cf14c51096e5d8cedab40248ea02e6c",
+            "remote_result": "success",
+            "retrieve_url": "https://orthanc-https:8042/dicom-web/studies/1.3.6.1.4.1.5962.1.2.4.20040826185059.5457/series/1.3.6.1.4.1.5962.1.3.4.1.20040826185059.5457/instances/1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457",
+            "pixel_sha256_sent": "27629e20b89cb49ee78393d4951ed360dbc5612461c683341cfa32063952abd6",
+            "pixel_sha256_received": "27629e20b89cb49ee78393d4951ed360dbc5612461c683341cfa32063952abd6"
+          },
+          {
+            "sop_instance_uid": "1.2.276.0.7230010.3.1.4.8323329.15150.1506363677.126194",
+            "sop_class_uid": "1.2.840.10008.5.1.4.1.1.7",
+            "transfer_syntax": "1.2.840.10008.1.2.4.50",
+            "file": "fixtures/sc_jpeg_baseline.dcm",
+            "size": 3424,
+            "sha256": "6548a45a0800626cf70a59766146ff3b790a393ee0c9fca359f92c70f370b382",
+            "remote_result": "success",
+            "retrieve_url": "https://orthanc-https:8042/dicom-web/studies/1.2.826.0.1.3680043.8.498.12406831542731051035295345080039845114/series/1.2.826.0.1.3680043.8.498.16157229083793556332623330502397121062/instances/1.2.276.0.7230010.3.1.4.8323329.15150.1506363677.126194",
+            "pixel_sha256_sent": "f58bd091427b02f28175d7e48b82c864b43d6fe7447055326e9d608660a15b31",
+            "pixel_sha256_received": "f58bd091427b02f28175d7e48b82c864b43d6fe7447055326e9d608660a15b31"
+          },
+          {
+            "sop_instance_uid": "1.2.826.0.1.3680043.8.498.49043964482360854182530167603505525116",
+            "sop_class_uid": "1.2.840.10008.5.1.4.1.1.7",
+            "transfer_syntax": "1.2.840.10008.1.2.4.70",
+            "file": "fixtures/sc_jpeg_lossless.dcm",
+            "size": 5204,
+            "sha256": "a492ed4a120c51a076126a6021e8cab1acb0172da3d42c62843b2a34a8ddd252",
+            "remote_result": "success",
+            "retrieve_url": "https://orthanc-https:8042/dicom-web/studies/1.2.826.0.1.3680043.8.498.12406831542731051035295345080039845114/series/1.2.826.0.1.3680043.8.498.16157229083793556332623330502397121062/instances/1.2.826.0.1.3680043.8.498.49043964482360854182530167603505525116",
+            "pixel_sha256_sent": "169629625bae012550b474e64a8d4d8232710177c01ecaccf3fe4f987200afdf",
+            "pixel_sha256_received": "169629625bae012550b474e64a8d4d8232710177c01ecaccf3fe4f987200afdf"
+          },
+          {
+            "sop_instance_uid": "1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322",
+            "sop_class_uid": "1.2.840.10008.5.1.4.1.1.2",
+            "transfer_syntax": "1.2.840.10008.1.2.1",
+            "file": "fixtures/ct_explicit_le.dcm",
+            "size": 39206,
+            "sha256": "3dd31e5cc835b3f2cdd46c9da1982f59251e78518fefa8163d914631c66437d6",
+            "remote_result": "success",
+            "pixel_sha256_sent": "7a481f6ffff833aef4d8bd54819bd8f472aaa7232090208e056c90eacf079926",
+            "pixel_sha256_received": "7a481f6ffff833aef4d8bd54819bd8f472aaa7232090208e056c90eacf079926"
+          },
+          {
+            "sop_instance_uid": "1.2.826.0.1.3680043.2.1143.6234428899086018376578420169896863246",
+            "sop_class_uid": "1.2.840.10008.5.1.4.1.1.2",
+            "transfer_syntax": "1.2.840.10008.1.2.4.91",
+            "file": "fixtures/ct_j2k.dcm",
+            "size": 3590,
+            "sha256": "8d5d503fd46b9a59c628762d71d7391ea1a2a5fd8d339ac82ef9e281a15ef65f",
+            "remote_result": "success",
+            "pixel_sha256_sent": "68aee8e22a687912dc27c2958f233ea32f7f926a81c29ac53385bd8034045dd5",
+            "pixel_sha256_received": "68aee8e22a687912dc27c2958f233ea32f7f926a81c29ac53385bd8034045dd5"
+          },
+          {
+            "sop_instance_uid": "1.2.826.0.1.3680043.8.498.33398961699581875222868204465690831265",
+            "sop_class_uid": "1.2.840.10008.5.1.4.1.1.4",
+            "transfer_syntax": "1.2.840.10008.1.2.4.80",
+            "file": "fixtures/mr_jpeg_ls.dcm",
+            "size": 6160,
+            "sha256": "662d134797a2efdb5fff52a4d7e4ab199a579a47ff8535d56037f42aa6028de7",
+            "remote_result": "success",
+            "pixel_sha256_sent": "72a751d89e33873b3c3df8a480dbcd712a6b3954e268fa35a0173d7ca5c39d76",
+            "pixel_sha256_received": "72a751d89e33873b3c3df8a480dbcd712a6b3954e268fa35a0173d7ca5c39d76"
+          },
+          {
+            "sop_instance_uid": "1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457",
+            "sop_class_uid": "1.2.840.10008.5.1.4.1.1.4",
+            "transfer_syntax": "1.2.840.10008.1.2.5",
+            "file": "fixtures/mr_rle.dcm",
+            "size": 7790,
+            "sha256": "2e5cb60878dc0acc494298ccdad28fce2cf14c51096e5d8cedab40248ea02e6c",
+            "remote_result": "success",
+            "pixel_sha256_sent": "27629e20b89cb49ee78393d4951ed360dbc5612461c683341cfa32063952abd6",
+            "pixel_sha256_received": "27629e20b89cb49ee78393d4951ed360dbc5612461c683341cfa32063952abd6"
+          },
+          {
+            "sop_instance_uid": "1.2.276.0.7230010.3.1.4.8323329.15150.1506363677.126194",
+            "sop_class_uid": "1.2.840.10008.5.1.4.1.1.7",
+            "transfer_syntax": "1.2.840.10008.1.2.4.50",
+            "file": "fixtures/sc_jpeg_baseline.dcm",
+            "size": 3424,
+            "sha256": "6548a45a0800626cf70a59766146ff3b790a393ee0c9fca359f92c70f370b382",
+            "remote_result": "success",
+            "pixel_sha256_sent": "f58bd091427b02f28175d7e48b82c864b43d6fe7447055326e9d608660a15b31",
+            "pixel_sha256_received": "f58bd091427b02f28175d7e48b82c864b43d6fe7447055326e9d608660a15b31"
+          },
+          {
+            "sop_instance_uid": "1.2.826.0.1.3680043.8.498.49043964482360854182530167603505525116",
+            "sop_class_uid": "1.2.840.10008.5.1.4.1.1.7",
+            "transfer_syntax": "1.2.840.10008.1.2.4.70",
+            "file": "fixtures/sc_jpeg_lossless.dcm",
+            "size": 5204,
+            "sha256": "a492ed4a120c51a076126a6021e8cab1acb0172da3d42c62843b2a34a8ddd252",
+            "remote_result": "success",
+            "pixel_sha256_sent": "169629625bae012550b474e64a8d4d8232710177c01ecaccf3fe4f987200afdf",
+            "pixel_sha256_received": "169629625bae012550b474e64a8d4d8232710177c01ecaccf3fe4f987200afdf"
+          }
+        ],
+        "assertions": [
+          {
+            "id": "stow.instance.referenced",
+            "subject": "1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322",
+            "expected": "referenced with SOP Class 1.2.840.10008.5.1.4.1.1.2",
+            "actual": "referenced with SOP Class 1.2.840.10008.5.1.4.1.1.2",
+            "outcome": "pass"
+          },
+          {
+            "id": "stow.instance.referenced",
+            "subject": "1.2.826.0.1.3680043.2.1143.6234428899086018376578420169896863246",
+            "expected": "referenced with SOP Class 1.2.840.10008.5.1.4.1.1.2",
+            "actual": "referenced with SOP Class 1.2.840.10008.5.1.4.1.1.2",
+            "outcome": "pass"
+          },
+          {
+            "id": "stow.instance.referenced",
+            "subject": "1.2.826.0.1.3680043.8.498.33398961699581875222868204465690831265",
+            "expected": "referenced with SOP Class 1.2.840.10008.5.1.4.1.1.4",
+            "actual": "referenced with SOP Class 1.2.840.10008.5.1.4.1.1.4",
+            "outcome": "pass"
+          },
+          {
+            "id": "stow.instance.referenced",
+            "subject": "1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457",
+            "expected": "referenced with SOP Class 1.2.840.10008.5.1.4.1.1.4",
+            "actual": "referenced with SOP Class 1.2.840.10008.5.1.4.1.1.4",
+            "outcome": "pass"
+          },
+          {
+            "id": "stow.status",
+            "subject": "https://orthanc-https:8042/dicom-web/studies",
+            "expected": "200",
+            "actual": "200",
+            "outcome": "pass"
+          },
+          {
+            "id": "stow.instance.referenced",
+            "subject": "1.2.276.0.7230010.3.1.4.8323329.15150.1506363677.126194",
+            "expected": "referenced with SOP Class 1.2.840.10008.5.1.4.1.1.7",
+            "actual": "referenced with SOP Class 1.2.840.10008.5.1.4.1.1.7",
+            "outcome": "pass"
+          },
+          {
+            "id": "stow.instance.referenced",
+            "subject": "1.2.826.0.1.3680043.8.498.49043964482360854182530167603505525116",
+            "expected": "referenced with SOP Class 1.2.840.10008.5.1.4.1.1.7",
+            "actual": "referenced with SOP Class 1.2.840.10008.5.1.4.1.1.7",
+            "outcome": "pass"
+          },
+          {
+            "id": "stow.status",
+            "subject": "https://orthanc-https:8042/dicom-web/studies",
+            "expected": "200",
+            "actual": "200",
+            "outcome": "pass"
+          },
+          {
+            "id": "stow.verify.status",
+            "subject": "https://orthanc-https:8042/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322/series/1.3.6.1.4.1.5962.1.3.1.1.20040119072730.12322/instances/1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322",
+            "expected": "200",
+            "actual": "200",
+            "outcome": "pass"
+          },
+          {
+            "id": "stow.verify.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322/series/1.3.6.1.4.1.5962.1.3.1.1.20040119072730.12322/instances/1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322",
+            "expected": "multipart/related",
+            "actual": "multipart/related",
+            "outcome": "pass"
+          },
+          {
+            "id": "stow.verify.status",
+            "subject": "https://orthanc-https:8042/dicom-web/studies/1.2.276.0.7230010.3.1.2.296485376.1.1521713414.1800996/series/1.2.276.0.7230010.3.1.3.296485376.1.1521713419.1802493/instances/1.2.826.0.1.3680043.2.1143.6234428899086018376578420169896863246",
+            "expected": "200",
+            "actual": "200",
+            "outcome": "pass"
+          },
+          {
+            "id": "stow.verify.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/studies/1.2.276.0.7230010.3.1.2.296485376.1.1521713414.1800996/series/1.2.276.0.7230010.3.1.3.296485376.1.1521713419.1802493/instances/1.2.826.0.1.3680043.2.1143.6234428899086018376578420169896863246",
+            "expected": "multipart/related",
+            "actual": "multipart/related",
+            "outcome": "pass"
+          },
+          {
+            "id": "stow.verify.status",
+            "subject": "https://orthanc-https:8042/dicom-web/studies/1.3.6.1.4.1.5962.1.2.4.20040826185059.5457/series/1.3.6.1.4.1.5962.1.3.4.1.20040826185059.5457/instances/1.2.826.0.1.3680043.8.498.33398961699581875222868204465690831265",
+            "expected": "200",
+            "actual": "200",
+            "outcome": "pass"
+          },
+          {
+            "id": "stow.verify.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/studies/1.3.6.1.4.1.5962.1.2.4.20040826185059.5457/series/1.3.6.1.4.1.5962.1.3.4.1.20040826185059.5457/instances/1.2.826.0.1.3680043.8.498.33398961699581875222868204465690831265",
+            "expected": "multipart/related",
+            "actual": "multipart/related",
+            "outcome": "pass"
+          },
+          {
+            "id": "stow.verify.status",
+            "subject": "https://orthanc-https:8042/dicom-web/studies/1.3.6.1.4.1.5962.1.2.4.20040826185059.5457/series/1.3.6.1.4.1.5962.1.3.4.1.20040826185059.5457/instances/1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457",
+            "expected": "200",
+            "actual": "200",
+            "outcome": "pass"
+          },
+          {
+            "id": "stow.verify.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/studies/1.3.6.1.4.1.5962.1.2.4.20040826185059.5457/series/1.3.6.1.4.1.5962.1.3.4.1.20040826185059.5457/instances/1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457",
+            "expected": "multipart/related",
+            "actual": "multipart/related",
+            "outcome": "pass"
+          },
+          {
+            "id": "stow.verify.status",
+            "subject": "https://orthanc-https:8042/dicom-web/studies/1.2.826.0.1.3680043.8.498.12406831542731051035295345080039845114/series/1.2.826.0.1.3680043.8.498.16157229083793556332623330502397121062/instances/1.2.276.0.7230010.3.1.4.8323329.15150.1506363677.126194",
+            "expected": "200",
+            "actual": "200",
+            "outcome": "pass"
+          },
+          {
+            "id": "stow.verify.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/studies/1.2.826.0.1.3680043.8.498.12406831542731051035295345080039845114/series/1.2.826.0.1.3680043.8.498.16157229083793556332623330502397121062/instances/1.2.276.0.7230010.3.1.4.8323329.15150.1506363677.126194",
+            "expected": "multipart/related",
+            "actual": "multipart/related",
+            "outcome": "pass"
+          },
+          {
+            "id": "stow.verify.status",
+            "subject": "https://orthanc-https:8042/dicom-web/studies/1.2.826.0.1.3680043.8.498.12406831542731051035295345080039845114/series/1.2.826.0.1.3680043.8.498.16157229083793556332623330502397121062/instances/1.2.826.0.1.3680043.8.498.49043964482360854182530167603505525116",
+            "expected": "200",
+            "actual": "200",
+            "outcome": "pass"
+          },
+          {
+            "id": "stow.verify.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/studies/1.2.826.0.1.3680043.8.498.12406831542731051035295345080039845114/series/1.2.826.0.1.3680043.8.498.16157229083793556332623330502397121062/instances/1.2.826.0.1.3680043.8.498.49043964482360854182530167603505525116",
+            "expected": "multipart/related",
+            "actual": "multipart/related",
+            "outcome": "pass"
+          },
+          {
+            "id": "stow.verify.part.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322/series/1.3.6.1.4.1.5962.1.3.1.1.20040119072730.12322/instances/1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322 part 1",
+            "expected": "application/dicom",
+            "actual": "application/dicom",
+            "outcome": "pass"
+          },
+          {
+            "id": "stow.verify.part.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/studies/1.2.276.0.7230010.3.1.2.296485376.1.1521713414.1800996/series/1.2.276.0.7230010.3.1.3.296485376.1.1521713419.1802493/instances/1.2.826.0.1.3680043.2.1143.6234428899086018376578420169896863246 part 1",
+            "expected": "application/dicom",
+            "actual": "application/dicom",
+            "outcome": "pass"
+          },
+          {
+            "id": "stow.verify.part.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/studies/1.3.6.1.4.1.5962.1.2.4.20040826185059.5457/series/1.3.6.1.4.1.5962.1.3.4.1.20040826185059.5457/instances/1.2.826.0.1.3680043.8.498.33398961699581875222868204465690831265 part 1",
+            "expected": "application/dicom",
+            "actual": "application/dicom",
+            "outcome": "pass"
+          },
+          {
+            "id": "stow.verify.part.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/studies/1.3.6.1.4.1.5962.1.2.4.20040826185059.5457/series/1.3.6.1.4.1.5962.1.3.4.1.20040826185059.5457/instances/1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457 part 1",
+            "expected": "application/dicom",
+            "actual": "application/dicom",
+            "outcome": "pass"
+          },
+          {
+            "id": "stow.verify.part.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/studies/1.2.826.0.1.3680043.8.498.12406831542731051035295345080039845114/series/1.2.826.0.1.3680043.8.498.16157229083793556332623330502397121062/instances/1.2.276.0.7230010.3.1.4.8323329.15150.1506363677.126194 part 1",
+            "expected": "application/dicom",
+            "actual": "application/dicom",
+            "outcome": "pass"
+          },
+          {
+            "id": "stow.verify.part.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/studies/1.2.826.0.1.3680043.8.498.12406831542731051035295345080039845114/series/1.2.826.0.1.3680043.8.498.16157229083793556332623330502397121062/instances/1.2.826.0.1.3680043.8.498.49043964482360854182530167603505525116 part 1",
+            "expected": "application/dicom",
+            "actual": "application/dicom",
+            "outcome": "pass"
+          },
+          {
+            "id": "stow.verify.uid.set",
+            "subject": "retrieved instances",
+            "expected": "exactly the 6 expected",
+            "actual": "6 received",
+            "outcome": "pass"
+          },
+          {
+            "id": "stow.verify.pixels",
+            "subject": "fixtures/ct_explicit_le.dcm",
+            "expected": "pixel data identical to the sent file",
+            "actual": "identical",
+            "outcome": "pass"
+          },
+          {
+            "id": "stow.verify.pixels",
+            "subject": "fixtures/ct_j2k.dcm",
+            "expected": "pixel data identical to the sent file",
+            "actual": "identical",
+            "outcome": "pass"
+          },
+          {
+            "id": "stow.verify.pixels",
+            "subject": "fixtures/mr_jpeg_ls.dcm",
+            "expected": "pixel data identical to the sent file",
+            "actual": "identical",
+            "outcome": "pass"
+          },
+          {
+            "id": "stow.verify.pixels",
+            "subject": "fixtures/mr_rle.dcm",
+            "expected": "pixel data identical to the sent file",
+            "actual": "identical",
+            "outcome": "pass"
+          },
+          {
+            "id": "stow.verify.pixels",
+            "subject": "fixtures/sc_jpeg_baseline.dcm",
+            "expected": "pixel data identical to the sent file",
+            "actual": "identical",
+            "outcome": "pass"
+          },
+          {
+            "id": "stow.verify.pixels",
+            "subject": "fixtures/sc_jpeg_lossless.dcm",
+            "expected": "pixel data identical to the sent file",
+            "actual": "identical",
+            "outcome": "pass"
+          }
+        ],
+        "redactions": 0
+      }
+    },
+    {
+      "id": "qido-studies",
+      "type": "qido",
+      "status": "passed",
+      "messages": [
+        "18 assertion(s) checked; verdict pass",
+        "4 search request(s), 4 object(s) returned at level studies",
+        "TLS: TLSv1.3 TLS_AES_256_GCM_SHA384, certificate verified; peer subject \"O=LibreDVT RC verification,CN=orthanc-https\", issuer \"O=LibreDVT RC verification,CN=dvt06-test-ca\", SAN DNS [orthanc-https], SAN IP [], valid 2026-12-24T20:38:02.000Z to 2026-12-26T20:38:02.000Z, SHA-256 df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7; client certificate offered: false"
+      ],
+      "started": "2026-12-24T20:38:23.949349402Z",
+      "duration": 267867393,
+      "verdict": "pass",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "dicomweb-lab",
+          "class": "lab",
+          "protocol": "dicomweb",
+          "endpoint": "https://orthanc-https:8042/dicom-web"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "http",
+            "operation": "GET",
+            "endpoint": "https://orthanc-https:8042/dicom-web/studies?0020000D=1.2.276.0.7230010.3.1.2.296485376.1.1521713414.1800996",
+            "started": "2026-12-24T20:38:24.179Z",
+            "duration_ms": 10,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "verified": true,
+              "peer": {
+                "subject": "O=LibreDVT RC verification,CN=orthanc-https",
+                "issuer": "O=LibreDVT RC verification,CN=dvt06-test-ca",
+                "san_dns": [
+                  "orthanc-https"
+                ],
+                "not_before": "2026-12-24T20:38:02.000Z",
+                "not_after": "2026-12-26T20:38:02.000Z",
+                "sha256": "df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7"
+              },
+              "client_cert_sent": false
+            },
+            "http": {
+              "method": "GET",
+              "url": "https://orthanc-https:8042/dicom-web/studies?0020000D=1.2.276.0.7230010.3.1.2.296485376.1.1521713414.1800996",
+              "request_headers": {
+                "Accept": [
+                  "application/dicom+json"
+                ],
+                "Authorization": [
+                  "[REDACTED]"
+                ],
+                "Connection": [
+                  "close"
+                ],
+                "Host": [
+                  "orthanc-https:8042"
+                ],
+                "User-Agent": [
+                  "LibreDVT-worker/0.2.0"
+                ]
+              },
+              "status": 200,
+              "response_headers": {
+                "Connection": [
+                  "keep-alive"
+                ],
+                "Content-Length": [
+                  "982"
+                ],
+                "Content-Type": [
+                  "application/dicom+json"
+                ],
+                "Keep-Alive": [
+                  "timeout=1"
+                ],
+                "X-Content-Type-Options": [
+                  "nosniff"
+                ]
+              },
+              "body": {
+                "content_type": "application/dicom+json",
+                "size": 982,
+                "sha256": "471807b0cd74d2d791b94f8f6352b1a031a89c1f25d9cf502d8ede0a31866ecc"
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "protocol": "http",
+            "operation": "GET",
+            "endpoint": "https://orthanc-https:8042/dicom-web/studies?0020000D=1.2.826.0.1.3680043.8.498.12406831542731051035295345080039845114",
+            "started": "2026-12-24T20:38:24.19Z",
+            "duration_ms": 4,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "verified": true,
+              "peer": {
+                "subject": "O=LibreDVT RC verification,CN=orthanc-https",
+                "issuer": "O=LibreDVT RC verification,CN=dvt06-test-ca",
+                "san_dns": [
+                  "orthanc-https"
+                ],
+                "not_before": "2026-12-24T20:38:02.000Z",
+                "not_after": "2026-12-26T20:38:02.000Z",
+                "sha256": "df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7"
+              },
+              "client_cert_sent": false
+            },
+            "http": {
+              "method": "GET",
+              "url": "https://orthanc-https:8042/dicom-web/studies?0020000D=1.2.826.0.1.3680043.8.498.12406831542731051035295345080039845114",
+              "request_headers": {
+                "Accept": [
+                  "application/dicom+json"
+                ],
+                "Authorization": [
+                  "[REDACTED]"
+                ],
+                "Connection": [
+                  "close"
+                ],
+                "Host": [
+                  "orthanc-https:8042"
+                ],
+                "User-Agent": [
+                  "LibreDVT-worker/0.2.0"
+                ]
+              },
+              "status": 200,
+              "response_headers": {
+                "Connection": [
+                  "keep-alive"
+                ],
+                "Content-Length": [
+                  "1187"
+                ],
+                "Content-Type": [
+                  "application/dicom+json"
+                ],
+                "Keep-Alive": [
+                  "timeout=1"
+                ],
+                "X-Content-Type-Options": [
+                  "nosniff"
+                ]
+              },
+              "body": {
+                "content_type": "application/dicom+json",
+                "size": 1187,
+                "sha256": "f463547c66d394d402c20943e3e50eef4a770f914659f96112a5b3d3a648c54c"
+              }
+            }
+          },
+          {
+            "seq": 3,
+            "protocol": "http",
+            "operation": "GET",
+            "endpoint": "https://orthanc-https:8042/dicom-web/studies?0020000D=1.3.6.1.4.1.5962.1.2.1.20040119072730.12322",
+            "started": "2026-12-24T20:38:24.194Z",
+            "duration_ms": 3,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "verified": true,
+              "peer": {
+                "subject": "O=LibreDVT RC verification,CN=orthanc-https",
+                "issuer": "O=LibreDVT RC verification,CN=dvt06-test-ca",
+                "san_dns": [
+                  "orthanc-https"
+                ],
+                "not_before": "2026-12-24T20:38:02.000Z",
+                "not_after": "2026-12-26T20:38:02.000Z",
+                "sha256": "df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7"
+              },
+              "client_cert_sent": false
+            },
+            "http": {
+              "method": "GET",
+              "url": "https://orthanc-https:8042/dicom-web/studies?0020000D=1.3.6.1.4.1.5962.1.2.1.20040119072730.12322",
+              "request_headers": {
+                "Accept": [
+                  "application/dicom+json"
+                ],
+                "Authorization": [
+                  "[REDACTED]"
+                ],
+                "Connection": [
+                  "close"
+                ],
+                "Host": [
+                  "orthanc-https:8042"
+                ],
+                "User-Agent": [
+                  "LibreDVT-worker/0.2.0"
+                ]
+              },
+              "status": 200,
+              "response_headers": {
+                "Connection": [
+                  "keep-alive"
+                ],
+                "Content-Length": [
+                  "1161"
+                ],
+                "Content-Type": [
+                  "application/dicom+json"
+                ],
+                "Keep-Alive": [
+                  "timeout=1"
+                ],
+                "X-Content-Type-Options": [
+                  "nosniff"
+                ]
+              },
+              "body": {
+                "content_type": "application/dicom+json",
+                "size": 1161,
+                "sha256": "1efcde4289199485d073881787e12611e766f344735103f919dd150a190d2c7d"
+              }
+            }
+          },
+          {
+            "seq": 4,
+            "protocol": "http",
+            "operation": "GET",
+            "endpoint": "https://orthanc-https:8042/dicom-web/studies?0020000D=1.3.6.1.4.1.5962.1.2.4.20040826185059.5457",
+            "started": "2026-12-24T20:38:24.198Z",
+            "duration_ms": 3,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "verified": true,
+              "peer": {
+                "subject": "O=LibreDVT RC verification,CN=orthanc-https",
+                "issuer": "O=LibreDVT RC verification,CN=dvt06-test-ca",
+                "san_dns": [
+                  "orthanc-https"
+                ],
+                "not_before": "2026-12-24T20:38:02.000Z",
+                "not_after": "2026-12-26T20:38:02.000Z",
+                "sha256": "df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7"
+              },
+              "client_cert_sent": false
+            },
+            "http": {
+              "method": "GET",
+              "url": "https://orthanc-https:8042/dicom-web/studies?0020000D=1.3.6.1.4.1.5962.1.2.4.20040826185059.5457",
+              "request_headers": {
+                "Accept": [
+                  "application/dicom+json"
+                ],
+                "Authorization": [
+                  "[REDACTED]"
+                ],
+                "Connection": [
+                  "close"
+                ],
+                "Host": [
+                  "orthanc-https:8042"
+                ],
+                "User-Agent": [
+                  "LibreDVT-worker/0.2.0"
+                ]
+              },
+              "status": 200,
+              "response_headers": {
+                "Connection": [
+                  "keep-alive"
+                ],
+                "Content-Length": [
+                  "1159"
+                ],
+                "Content-Type": [
+                  "application/dicom+json"
+                ],
+                "Keep-Alive": [
+                  "timeout=1"
+                ],
+                "X-Content-Type-Options": [
+                  "nosniff"
+                ]
+              },
+              "body": {
+                "content_type": "application/dicom+json",
+                "size": 1159,
+                "sha256": "26c7397c52a76086647ba59f332207125b6df5bccd854963013303b1163c47ce"
+              }
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "id": "qido.status",
+            "subject": "https://orthanc-https:8042/dicom-web/studies?0020000D=1.2.276.0.7230010.3.1.2.296485376.1.1521713414.1800996",
+            "expected": "200",
+            "actual": "200",
+            "outcome": "pass",
+            "message": "PS3.18: 200 with matches; 204 means no match"
+          },
+          {
+            "id": "qido.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/studies?0020000D=1.2.276.0.7230010.3.1.2.296485376.1.1521713414.1800996",
+            "expected": "application/dicom+json",
+            "actual": "application/dicom+json",
+            "outcome": "pass"
+          },
+          {
+            "id": "qido.json",
+            "subject": "https://orthanc-https:8042/dicom-web/studies?0020000D=1.2.276.0.7230010.3.1.2.296485376.1.1521713414.1800996",
+            "expected": "JSON array of DICOM JSON objects",
+            "actual": "array ",
+            "outcome": "pass",
+            "message": "PS3.18 Annex F"
+          },
+          {
+            "id": "qido.status",
+            "subject": "https://orthanc-https:8042/dicom-web/studies?0020000D=1.2.826.0.1.3680043.8.498.12406831542731051035295345080039845114",
+            "expected": "200",
+            "actual": "200",
+            "outcome": "pass",
+            "message": "PS3.18: 200 with matches; 204 means no match"
+          },
+          {
+            "id": "qido.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/studies?0020000D=1.2.826.0.1.3680043.8.498.12406831542731051035295345080039845114",
+            "expected": "application/dicom+json",
+            "actual": "application/dicom+json",
+            "outcome": "pass"
+          },
+          {
+            "id": "qido.json",
+            "subject": "https://orthanc-https:8042/dicom-web/studies?0020000D=1.2.826.0.1.3680043.8.498.12406831542731051035295345080039845114",
+            "expected": "JSON array of DICOM JSON objects",
+            "actual": "array ",
+            "outcome": "pass",
+            "message": "PS3.18 Annex F"
+          },
+          {
+            "id": "qido.status",
+            "subject": "https://orthanc-https:8042/dicom-web/studies?0020000D=1.3.6.1.4.1.5962.1.2.1.20040119072730.12322",
+            "expected": "200",
+            "actual": "200",
+            "outcome": "pass",
+            "message": "PS3.18: 200 with matches; 204 means no match"
+          },
+          {
+            "id": "qido.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/studies?0020000D=1.3.6.1.4.1.5962.1.2.1.20040119072730.12322",
+            "expected": "application/dicom+json",
+            "actual": "application/dicom+json",
+            "outcome": "pass"
+          },
+          {
+            "id": "qido.json",
+            "subject": "https://orthanc-https:8042/dicom-web/studies?0020000D=1.3.6.1.4.1.5962.1.2.1.20040119072730.12322",
+            "expected": "JSON array of DICOM JSON objects",
+            "actual": "array ",
+            "outcome": "pass",
+            "message": "PS3.18 Annex F"
+          },
+          {
+            "id": "qido.status",
+            "subject": "https://orthanc-https:8042/dicom-web/studies?0020000D=1.3.6.1.4.1.5962.1.2.4.20040826185059.5457",
+            "expected": "200",
+            "actual": "200",
+            "outcome": "pass",
+            "message": "PS3.18: 200 with matches; 204 means no match"
+          },
+          {
+            "id": "qido.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/studies?0020000D=1.3.6.1.4.1.5962.1.2.4.20040826185059.5457",
+            "expected": "application/dicom+json",
+            "actual": "application/dicom+json",
+            "outcome": "pass"
+          },
+          {
+            "id": "qido.json",
+            "subject": "https://orthanc-https:8042/dicom-web/studies?0020000D=1.3.6.1.4.1.5962.1.2.4.20040826185059.5457",
+            "expected": "JSON array of DICOM JSON objects",
+            "actual": "array ",
+            "outcome": "pass",
+            "message": "PS3.18 Annex F"
+          },
+          {
+            "id": "qido.object.unique_key",
+            "subject": "studies",
+            "expected": "0020000D in every object",
+            "actual": "4 of 4",
+            "outcome": "pass"
+          },
+          {
+            "id": "qido.object.attribute",
+            "subject": "studies",
+            "expected": "StudyInstanceUID, PatientID, StudyDate in every object",
+            "actual": "4 of 4",
+            "outcome": "pass"
+          },
+          {
+            "id": "qido.uid.present",
+            "subject": "1.2.276.0.7230010.3.1.2.296485376.1.1521713414.1800996",
+            "expected": "present",
+            "actual": "present",
+            "outcome": "pass"
+          },
+          {
+            "id": "qido.uid.present",
+            "subject": "1.2.826.0.1.3680043.8.498.12406831542731051035295345080039845114",
+            "expected": "present",
+            "actual": "present",
+            "outcome": "pass"
+          },
+          {
+            "id": "qido.uid.present",
+            "subject": "1.3.6.1.4.1.5962.1.2.1.20040119072730.12322",
+            "expected": "present",
+            "actual": "present",
+            "outcome": "pass"
+          },
+          {
+            "id": "qido.uid.present",
+            "subject": "1.3.6.1.4.1.5962.1.2.4.20040826185059.5457",
+            "expected": "present",
+            "actual": "present",
+            "outcome": "pass"
+          }
+        ],
+        "redactions": 0
+      }
+    },
+    {
+      "id": "qido-series",
+      "type": "qido",
+      "status": "passed",
+      "messages": [
+        "18 assertion(s) checked; verdict pass",
+        "4 search request(s), 4 object(s) returned at level series",
+        "TLS: TLSv1.3 TLS_AES_256_GCM_SHA384, certificate verified; peer subject \"O=LibreDVT RC verification,CN=orthanc-https\", issuer \"O=LibreDVT RC verification,CN=dvt06-test-ca\", SAN DNS [orthanc-https], SAN IP [], valid 2026-12-24T20:38:02.000Z to 2026-12-26T20:38:02.000Z, SHA-256 df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7; client certificate offered: false"
+      ],
+      "started": "2026-12-24T20:38:24.217297313Z",
+      "duration": 265330722,
+      "verdict": "pass",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "dicomweb-lab",
+          "class": "lab",
+          "protocol": "dicomweb",
+          "endpoint": "https://orthanc-https:8042/dicom-web"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "http",
+            "operation": "GET",
+            "endpoint": "https://orthanc-https:8042/dicom-web/series?0020000E=1.2.276.0.7230010.3.1.3.296485376.1.1521713419.1802493",
+            "started": "2026-12-24T20:38:24.444Z",
+            "duration_ms": 10,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "verified": true,
+              "peer": {
+                "subject": "O=LibreDVT RC verification,CN=orthanc-https",
+                "issuer": "O=LibreDVT RC verification,CN=dvt06-test-ca",
+                "san_dns": [
+                  "orthanc-https"
+                ],
+                "not_before": "2026-12-24T20:38:02.000Z",
+                "not_after": "2026-12-26T20:38:02.000Z",
+                "sha256": "df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7"
+              },
+              "client_cert_sent": false
+            },
+            "http": {
+              "method": "GET",
+              "url": "https://orthanc-https:8042/dicom-web/series?0020000E=1.2.276.0.7230010.3.1.3.296485376.1.1521713419.1802493",
+              "request_headers": {
+                "Accept": [
+                  "application/dicom+json"
+                ],
+                "Authorization": [
+                  "[REDACTED]"
+                ],
+                "Connection": [
+                  "close"
+                ],
+                "Host": [
+                  "orthanc-https:8042"
+                ],
+                "User-Agent": [
+                  "LibreDVT-worker/0.2.0"
+                ]
+              },
+              "status": 200,
+              "response_headers": {
+                "Connection": [
+                  "keep-alive"
+                ],
+                "Content-Length": [
+                  "1237"
+                ],
+                "Content-Type": [
+                  "application/dicom+json"
+                ],
+                "Keep-Alive": [
+                  "timeout=1"
+                ],
+                "X-Content-Type-Options": [
+                  "nosniff"
+                ]
+              },
+              "body": {
+                "content_type": "application/dicom+json",
+                "size": 1237,
+                "sha256": "eb4f4591f05fea7b2035ce77439b3928277b652f1a1bceab0de25cf1d9ccc604"
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "protocol": "http",
+            "operation": "GET",
+            "endpoint": "https://orthanc-https:8042/dicom-web/series?0020000E=1.2.826.0.1.3680043.8.498.16157229083793556332623330502397121062",
+            "started": "2026-12-24T20:38:24.455Z",
+            "duration_ms": 4,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "verified": true,
+              "peer": {
+                "subject": "O=LibreDVT RC verification,CN=orthanc-https",
+                "issuer": "O=LibreDVT RC verification,CN=dvt06-test-ca",
+                "san_dns": [
+                  "orthanc-https"
+                ],
+                "not_before": "2026-12-24T20:38:02.000Z",
+                "not_after": "2026-12-26T20:38:02.000Z",
+                "sha256": "df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7"
+              },
+              "client_cert_sent": false
+            },
+            "http": {
+              "method": "GET",
+              "url": "https://orthanc-https:8042/dicom-web/series?0020000E=1.2.826.0.1.3680043.8.498.16157229083793556332623330502397121062",
+              "request_headers": {
+                "Accept": [
+                  "application/dicom+json"
+                ],
+                "Authorization": [
+                  "[REDACTED]"
+                ],
+                "Connection": [
+                  "close"
+                ],
+                "Host": [
+                  "orthanc-https:8042"
+                ],
+                "User-Agent": [
+                  "LibreDVT-worker/0.2.0"
+                ]
+              },
+              "status": 200,
+              "response_headers": {
+                "Connection": [
+                  "keep-alive"
+                ],
+                "Content-Length": [
+                  "1387"
+                ],
+                "Content-Type": [
+                  "application/dicom+json"
+                ],
+                "Keep-Alive": [
+                  "timeout=1"
+                ],
+                "X-Content-Type-Options": [
+                  "nosniff"
+                ]
+              },
+              "body": {
+                "content_type": "application/dicom+json",
+                "size": 1387,
+                "sha256": "f6166d92d62bab8a7691d940dc13b8ff4d0f44a6735a13d18a8b2c6e7c3acc1c"
+              }
+            }
+          },
+          {
+            "seq": 3,
+            "protocol": "http",
+            "operation": "GET",
+            "endpoint": "https://orthanc-https:8042/dicom-web/series?0020000E=1.3.6.1.4.1.5962.1.3.1.1.20040119072730.12322",
+            "started": "2026-12-24T20:38:24.46Z",
+            "duration_ms": 4,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "verified": true,
+              "peer": {
+                "subject": "O=LibreDVT RC verification,CN=orthanc-https",
+                "issuer": "O=LibreDVT RC verification,CN=dvt06-test-ca",
+                "san_dns": [
+                  "orthanc-https"
+                ],
+                "not_before": "2026-12-24T20:38:02.000Z",
+                "not_after": "2026-12-26T20:38:02.000Z",
+                "sha256": "df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7"
+              },
+              "client_cert_sent": false
+            },
+            "http": {
+              "method": "GET",
+              "url": "https://orthanc-https:8042/dicom-web/series?0020000E=1.3.6.1.4.1.5962.1.3.1.1.20040119072730.12322",
+              "request_headers": {
+                "Accept": [
+                  "application/dicom+json"
+                ],
+                "Authorization": [
+                  "[REDACTED]"
+                ],
+                "Connection": [
+                  "close"
+                ],
+                "Host": [
+                  "orthanc-https:8042"
+                ],
+                "User-Agent": [
+                  "LibreDVT-worker/0.2.0"
+                ]
+              },
+              "status": 200,
+              "response_headers": {
+                "Connection": [
+                  "keep-alive"
+                ],
+                "Content-Length": [
+                  "1323"
+                ],
+                "Content-Type": [
+                  "application/dicom+json"
+                ],
+                "Keep-Alive": [
+                  "timeout=1"
+                ],
+                "X-Content-Type-Options": [
+                  "nosniff"
+                ]
+              },
+              "body": {
+                "content_type": "application/dicom+json",
+                "size": 1323,
+                "sha256": "a3b29e614594daba1016bb93fd69a0af672a1234373b9bb64dcd4446ce817688"
+              }
+            }
+          },
+          {
+            "seq": 4,
+            "protocol": "http",
+            "operation": "GET",
+            "endpoint": "https://orthanc-https:8042/dicom-web/series?0020000E=1.3.6.1.4.1.5962.1.3.4.1.20040826185059.5457",
+            "started": "2026-12-24T20:38:24.464Z",
+            "duration_ms": 4,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "verified": true,
+              "peer": {
+                "subject": "O=LibreDVT RC verification,CN=orthanc-https",
+                "issuer": "O=LibreDVT RC verification,CN=dvt06-test-ca",
+                "san_dns": [
+                  "orthanc-https"
+                ],
+                "not_before": "2026-12-24T20:38:02.000Z",
+                "not_after": "2026-12-26T20:38:02.000Z",
+                "sha256": "df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7"
+              },
+              "client_cert_sent": false
+            },
+            "http": {
+              "method": "GET",
+              "url": "https://orthanc-https:8042/dicom-web/series?0020000E=1.3.6.1.4.1.5962.1.3.4.1.20040826185059.5457",
+              "request_headers": {
+                "Accept": [
+                  "application/dicom+json"
+                ],
+                "Authorization": [
+                  "[REDACTED]"
+                ],
+                "Connection": [
+                  "close"
+                ],
+                "Host": [
+                  "orthanc-https:8042"
+                ],
+                "User-Agent": [
+                  "LibreDVT-worker/0.2.0"
+                ]
+              },
+              "status": 200,
+              "response_headers": {
+                "Connection": [
+                  "keep-alive"
+                ],
+                "Content-Length": [
+                  "1319"
+                ],
+                "Content-Type": [
+                  "application/dicom+json"
+                ],
+                "Keep-Alive": [
+                  "timeout=1"
+                ],
+                "X-Content-Type-Options": [
+                  "nosniff"
+                ]
+              },
+              "body": {
+                "content_type": "application/dicom+json",
+                "size": 1319,
+                "sha256": "789ab7c0d734c43c733da2e2a81c37069f8497f66b2cd52c4ab7798b7b057881"
+              }
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "id": "qido.status",
+            "subject": "https://orthanc-https:8042/dicom-web/series?0020000E=1.2.276.0.7230010.3.1.3.296485376.1.1521713419.1802493",
+            "expected": "200",
+            "actual": "200",
+            "outcome": "pass",
+            "message": "PS3.18: 200 with matches; 204 means no match"
+          },
+          {
+            "id": "qido.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/series?0020000E=1.2.276.0.7230010.3.1.3.296485376.1.1521713419.1802493",
+            "expected": "application/dicom+json",
+            "actual": "application/dicom+json",
+            "outcome": "pass"
+          },
+          {
+            "id": "qido.json",
+            "subject": "https://orthanc-https:8042/dicom-web/series?0020000E=1.2.276.0.7230010.3.1.3.296485376.1.1521713419.1802493",
+            "expected": "JSON array of DICOM JSON objects",
+            "actual": "array ",
+            "outcome": "pass",
+            "message": "PS3.18 Annex F"
+          },
+          {
+            "id": "qido.status",
+            "subject": "https://orthanc-https:8042/dicom-web/series?0020000E=1.2.826.0.1.3680043.8.498.16157229083793556332623330502397121062",
+            "expected": "200",
+            "actual": "200",
+            "outcome": "pass",
+            "message": "PS3.18: 200 with matches; 204 means no match"
+          },
+          {
+            "id": "qido.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/series?0020000E=1.2.826.0.1.3680043.8.498.16157229083793556332623330502397121062",
+            "expected": "application/dicom+json",
+            "actual": "application/dicom+json",
+            "outcome": "pass"
+          },
+          {
+            "id": "qido.json",
+            "subject": "https://orthanc-https:8042/dicom-web/series?0020000E=1.2.826.0.1.3680043.8.498.16157229083793556332623330502397121062",
+            "expected": "JSON array of DICOM JSON objects",
+            "actual": "array ",
+            "outcome": "pass",
+            "message": "PS3.18 Annex F"
+          },
+          {
+            "id": "qido.status",
+            "subject": "https://orthanc-https:8042/dicom-web/series?0020000E=1.3.6.1.4.1.5962.1.3.1.1.20040119072730.12322",
+            "expected": "200",
+            "actual": "200",
+            "outcome": "pass",
+            "message": "PS3.18: 200 with matches; 204 means no match"
+          },
+          {
+            "id": "qido.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/series?0020000E=1.3.6.1.4.1.5962.1.3.1.1.20040119072730.12322",
+            "expected": "application/dicom+json",
+            "actual": "application/dicom+json",
+            "outcome": "pass"
+          },
+          {
+            "id": "qido.json",
+            "subject": "https://orthanc-https:8042/dicom-web/series?0020000E=1.3.6.1.4.1.5962.1.3.1.1.20040119072730.12322",
+            "expected": "JSON array of DICOM JSON objects",
+            "actual": "array ",
+            "outcome": "pass",
+            "message": "PS3.18 Annex F"
+          },
+          {
+            "id": "qido.status",
+            "subject": "https://orthanc-https:8042/dicom-web/series?0020000E=1.3.6.1.4.1.5962.1.3.4.1.20040826185059.5457",
+            "expected": "200",
+            "actual": "200",
+            "outcome": "pass",
+            "message": "PS3.18: 200 with matches; 204 means no match"
+          },
+          {
+            "id": "qido.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/series?0020000E=1.3.6.1.4.1.5962.1.3.4.1.20040826185059.5457",
+            "expected": "application/dicom+json",
+            "actual": "application/dicom+json",
+            "outcome": "pass"
+          },
+          {
+            "id": "qido.json",
+            "subject": "https://orthanc-https:8042/dicom-web/series?0020000E=1.3.6.1.4.1.5962.1.3.4.1.20040826185059.5457",
+            "expected": "JSON array of DICOM JSON objects",
+            "actual": "array ",
+            "outcome": "pass",
+            "message": "PS3.18 Annex F"
+          },
+          {
+            "id": "qido.object.unique_key",
+            "subject": "series",
+            "expected": "0020000E in every object",
+            "actual": "4 of 4",
+            "outcome": "pass"
+          },
+          {
+            "id": "qido.object.attribute",
+            "subject": "series",
+            "expected": "SeriesInstanceUID, Modality in every object",
+            "actual": "4 of 4",
+            "outcome": "pass"
+          },
+          {
+            "id": "qido.uid.present",
+            "subject": "1.2.276.0.7230010.3.1.3.296485376.1.1521713419.1802493",
+            "expected": "present",
+            "actual": "present",
+            "outcome": "pass"
+          },
+          {
+            "id": "qido.uid.present",
+            "subject": "1.2.826.0.1.3680043.8.498.16157229083793556332623330502397121062",
+            "expected": "present",
+            "actual": "present",
+            "outcome": "pass"
+          },
+          {
+            "id": "qido.uid.present",
+            "subject": "1.3.6.1.4.1.5962.1.3.1.1.20040119072730.12322",
+            "expected": "present",
+            "actual": "present",
+            "outcome": "pass"
+          },
+          {
+            "id": "qido.uid.present",
+            "subject": "1.3.6.1.4.1.5962.1.3.4.1.20040826185059.5457",
+            "expected": "present",
+            "actual": "present",
+            "outcome": "pass"
+          }
+        ],
+        "redactions": 0
+      }
+    },
+    {
+      "id": "qido-instances",
+      "type": "qido",
+      "status": "passed",
+      "messages": [
+        "26 assertion(s) checked; verdict pass",
+        "6 search request(s), 6 object(s) returned at level instances",
+        "TLS: TLSv1.3 TLS_AES_256_GCM_SHA384, certificate verified; peer subject \"O=LibreDVT RC verification,CN=orthanc-https\", issuer \"O=LibreDVT RC verification,CN=dvt06-test-ca\", SAN DNS [orthanc-https], SAN IP [], valid 2026-12-24T20:38:02.000Z to 2026-12-26T20:38:02.000Z, SHA-256 df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7; client certificate offered: false"
+      ],
+      "started": "2026-12-24T20:38:24.482724218Z",
+      "duration": 277409467,
+      "verdict": "pass",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "dicomweb-lab",
+          "class": "lab",
+          "protocol": "dicomweb",
+          "endpoint": "https://orthanc-https:8042/dicom-web"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "http",
+            "operation": "GET",
+            "endpoint": "https://orthanc-https:8042/dicom-web/instances?00080018=1.2.276.0.7230010.3.1.4.8323329.15150.1506363677.126194",
+            "started": "2026-12-24T20:38:24.709Z",
+            "duration_ms": 11,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "verified": true,
+              "peer": {
+                "subject": "O=LibreDVT RC verification,CN=orthanc-https",
+                "issuer": "O=LibreDVT RC verification,CN=dvt06-test-ca",
+                "san_dns": [
+                  "orthanc-https"
+                ],
+                "not_before": "2026-12-24T20:38:02.000Z",
+                "not_after": "2026-12-26T20:38:02.000Z",
+                "sha256": "df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7"
+              },
+              "client_cert_sent": false
+            },
+            "http": {
+              "method": "GET",
+              "url": "https://orthanc-https:8042/dicom-web/instances?00080018=1.2.276.0.7230010.3.1.4.8323329.15150.1506363677.126194",
+              "request_headers": {
+                "Accept": [
+                  "application/dicom+json"
+                ],
+                "Authorization": [
+                  "[REDACTED]"
+                ],
+                "Connection": [
+                  "close"
+                ],
+                "Host": [
+                  "orthanc-https:8042"
+                ],
+                "User-Agent": [
+                  "LibreDVT-worker/0.2.0"
+                ]
+              },
+              "status": 200,
+              "response_headers": {
+                "Connection": [
+                  "keep-alive"
+                ],
+                "Content-Length": [
+                  "1924"
+                ],
+                "Content-Type": [
+                  "application/dicom+json"
+                ],
+                "Keep-Alive": [
+                  "timeout=1"
+                ],
+                "X-Content-Type-Options": [
+                  "nosniff"
+                ]
+              },
+              "body": {
+                "content_type": "application/dicom+json",
+                "size": 1924,
+                "sha256": "3913eb1217d896f0cce80eff025de5af843c9e563760980e3d1049af80ce6b5c"
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "protocol": "http",
+            "operation": "GET",
+            "endpoint": "https://orthanc-https:8042/dicom-web/instances?00080018=1.2.826.0.1.3680043.2.1143.6234428899086018376578420169896863246",
+            "started": "2026-12-24T20:38:24.721Z",
+            "duration_ms": 4,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "verified": true,
+              "peer": {
+                "subject": "O=LibreDVT RC verification,CN=orthanc-https",
+                "issuer": "O=LibreDVT RC verification,CN=dvt06-test-ca",
+                "san_dns": [
+                  "orthanc-https"
+                ],
+                "not_before": "2026-12-24T20:38:02.000Z",
+                "not_after": "2026-12-26T20:38:02.000Z",
+                "sha256": "df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7"
+              },
+              "client_cert_sent": false
+            },
+            "http": {
+              "method": "GET",
+              "url": "https://orthanc-https:8042/dicom-web/instances?00080018=1.2.826.0.1.3680043.2.1143.6234428899086018376578420169896863246",
+              "request_headers": {
+                "Accept": [
+                  "application/dicom+json"
+                ],
+                "Authorization": [
+                  "[REDACTED]"
+                ],
+                "Connection": [
+                  "close"
+                ],
+                "Host": [
+                  "orthanc-https:8042"
+                ],
+                "User-Agent": [
+                  "LibreDVT-worker/0.2.0"
+                ]
+              },
+              "status": 200,
+              "response_headers": {
+                "Connection": [
+                  "keep-alive"
+                ],
+                "Content-Length": [
+                  "1794"
+                ],
+                "Content-Type": [
+                  "application/dicom+json"
+                ],
+                "Keep-Alive": [
+                  "timeout=1"
+                ],
+                "X-Content-Type-Options": [
+                  "nosniff"
+                ]
+              },
+              "body": {
+                "content_type": "application/dicom+json",
+                "size": 1794,
+                "sha256": "c5335ad59cb7fa4cc27a9655d970f687e69c8c71cc8ca01185d2d4f8863d0c43"
+              }
+            }
+          },
+          {
+            "seq": 3,
+            "protocol": "http",
+            "operation": "GET",
+            "endpoint": "https://orthanc-https:8042/dicom-web/instances?00080018=1.2.826.0.1.3680043.8.498.33398961699581875222868204465690831265",
+            "started": "2026-12-24T20:38:24.726Z",
+            "duration_ms": 4,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "verified": true,
+              "peer": {
+                "subject": "O=LibreDVT RC verification,CN=orthanc-https",
+                "issuer": "O=LibreDVT RC verification,CN=dvt06-test-ca",
+                "san_dns": [
+                  "orthanc-https"
+                ],
+                "not_before": "2026-12-24T20:38:02.000Z",
+                "not_after": "2026-12-26T20:38:02.000Z",
+                "sha256": "df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7"
+              },
+              "client_cert_sent": false
+            },
+            "http": {
+              "method": "GET",
+              "url": "https://orthanc-https:8042/dicom-web/instances?00080018=1.2.826.0.1.3680043.8.498.33398961699581875222868204465690831265",
+              "request_headers": {
+                "Accept": [
+                  "application/dicom+json"
+                ],
+                "Authorization": [
+                  "[REDACTED]"
+                ],
+                "Connection": [
+                  "close"
+                ],
+                "Host": [
+                  "orthanc-https:8042"
+                ],
+                "User-Agent": [
+                  "LibreDVT-worker/0.2.0"
+                ]
+              },
+              "status": 200,
+              "response_headers": {
+                "Connection": [
+                  "keep-alive"
+                ],
+                "Content-Length": [
+                  "1873"
+                ],
+                "Content-Type": [
+                  "application/dicom+json"
+                ],
+                "Keep-Alive": [
+                  "timeout=1"
+                ],
+                "X-Content-Type-Options": [
+                  "nosniff"
+                ]
+              },
+              "body": {
+                "content_type": "application/dicom+json",
+                "size": 1873,
+                "sha256": "acc46bb778b2f7a5cb7ac0ce50484faaabb1d41dd8f437c1546ad3384bfa874e"
+              }
+            }
+          },
+          {
+            "seq": 4,
+            "protocol": "http",
+            "operation": "GET",
+            "endpoint": "https://orthanc-https:8042/dicom-web/instances?00080018=1.2.826.0.1.3680043.8.498.49043964482360854182530167603505525116",
+            "started": "2026-12-24T20:38:24.73Z",
+            "duration_ms": 4,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "verified": true,
+              "peer": {
+                "subject": "O=LibreDVT RC verification,CN=orthanc-https",
+                "issuer": "O=LibreDVT RC verification,CN=dvt06-test-ca",
+                "san_dns": [
+                  "orthanc-https"
+                ],
+                "not_before": "2026-12-24T20:38:02.000Z",
+                "not_after": "2026-12-26T20:38:02.000Z",
+                "sha256": "df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7"
+              },
+              "client_cert_sent": false
+            },
+            "http": {
+              "method": "GET",
+              "url": "https://orthanc-https:8042/dicom-web/instances?00080018=1.2.826.0.1.3680043.8.498.49043964482360854182530167603505525116",
+              "request_headers": {
+                "Accept": [
+                  "application/dicom+json"
+                ],
+                "Authorization": [
+                  "[REDACTED]"
+                ],
+                "Connection": [
+                  "close"
+                ],
+                "Host": [
+                  "orthanc-https:8042"
+                ],
+                "User-Agent": [
+                  "LibreDVT-worker/0.2.0"
+                ]
+              },
+              "status": 200,
+              "response_headers": {
+                "Connection": [
+                  "keep-alive"
+                ],
+                "Content-Length": [
+                  "1942"
+                ],
+                "Content-Type": [
+                  "application/dicom+json"
+                ],
+                "Keep-Alive": [
+                  "timeout=1"
+                ],
+                "X-Content-Type-Options": [
+                  "nosniff"
+                ]
+              },
+              "body": {
+                "content_type": "application/dicom+json",
+                "size": 1942,
+                "sha256": "ad6e209271a0103099e1cb2d9f5c701151ea1b588a898a60ccbbb2fde43ac120"
+              }
+            }
+          },
+          {
+            "seq": 5,
+            "protocol": "http",
+            "operation": "GET",
+            "endpoint": "https://orthanc-https:8042/dicom-web/instances?00080018=1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322",
+            "started": "2026-12-24T20:38:24.735Z",
+            "duration_ms": 5,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "verified": true,
+              "peer": {
+                "subject": "O=LibreDVT RC verification,CN=orthanc-https",
+                "issuer": "O=LibreDVT RC verification,CN=dvt06-test-ca",
+                "san_dns": [
+                  "orthanc-https"
+                ],
+                "not_before": "2026-12-24T20:38:02.000Z",
+                "not_after": "2026-12-26T20:38:02.000Z",
+                "sha256": "df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7"
+              },
+              "client_cert_sent": false
+            },
+            "http": {
+              "method": "GET",
+              "url": "https://orthanc-https:8042/dicom-web/instances?00080018=1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322",
+              "request_headers": {
+                "Accept": [
+                  "application/dicom+json"
+                ],
+                "Authorization": [
+                  "[REDACTED]"
+                ],
+                "Connection": [
+                  "close"
+                ],
+                "Host": [
+                  "orthanc-https:8042"
+                ],
+                "User-Agent": [
+                  "LibreDVT-worker/0.2.0"
+                ]
+              },
+              "status": 200,
+              "response_headers": {
+                "Connection": [
+                  "keep-alive"
+                ],
+                "Content-Length": [
+                  "1845"
+                ],
+                "Content-Type": [
+                  "application/dicom+json"
+                ],
+                "Keep-Alive": [
+                  "timeout=1"
+                ],
+                "X-Content-Type-Options": [
+                  "nosniff"
+                ]
+              },
+              "body": {
+                "content_type": "application/dicom+json",
+                "size": 1845,
+                "sha256": "485886b01b9294bccbdafb4cdd3643614981bffa2454b6d1dc1de84cfdd54e02"
+              }
+            }
+          },
+          {
+            "seq": 6,
+            "protocol": "http",
+            "operation": "GET",
+            "endpoint": "https://orthanc-https:8042/dicom-web/instances?00080018=1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457",
+            "started": "2026-12-24T20:38:24.74Z",
+            "duration_ms": 3,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "verified": true,
+              "peer": {
+                "subject": "O=LibreDVT RC verification,CN=orthanc-https",
+                "issuer": "O=LibreDVT RC verification,CN=dvt06-test-ca",
+                "san_dns": [
+                  "orthanc-https"
+                ],
+                "not_before": "2026-12-24T20:38:02.000Z",
+                "not_after": "2026-12-26T20:38:02.000Z",
+                "sha256": "df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7"
+              },
+              "client_cert_sent": false
+            },
+            "http": {
+              "method": "GET",
+              "url": "https://orthanc-https:8042/dicom-web/instances?00080018=1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457",
+              "request_headers": {
+                "Accept": [
+                  "application/dicom+json"
+                ],
+                "Authorization": [
+                  "[REDACTED]"
+                ],
+                "Connection": [
+                  "close"
+                ],
+                "Host": [
+                  "orthanc-https:8042"
+                ],
+                "User-Agent": [
+                  "LibreDVT-worker/0.2.0"
+                ]
+              },
+              "status": 200,
+              "response_headers": {
+                "Connection": [
+                  "keep-alive"
+                ],
+                "Content-Length": [
+                  "1837"
+                ],
+                "Content-Type": [
+                  "application/dicom+json"
+                ],
+                "Keep-Alive": [
+                  "timeout=1"
+                ],
+                "X-Content-Type-Options": [
+                  "nosniff"
+                ]
+              },
+              "body": {
+                "content_type": "application/dicom+json",
+                "size": 1837,
+                "sha256": "0815d1d576ff30b9f5c82ffd0f40e00d3c5a2e0ab1a41cfa3e602c4d07f4916a"
+              }
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "id": "qido.status",
+            "subject": "https://orthanc-https:8042/dicom-web/instances?00080018=1.2.276.0.7230010.3.1.4.8323329.15150.1506363677.126194",
+            "expected": "200",
+            "actual": "200",
+            "outcome": "pass",
+            "message": "PS3.18: 200 with matches; 204 means no match"
+          },
+          {
+            "id": "qido.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/instances?00080018=1.2.276.0.7230010.3.1.4.8323329.15150.1506363677.126194",
+            "expected": "application/dicom+json",
+            "actual": "application/dicom+json",
+            "outcome": "pass"
+          },
+          {
+            "id": "qido.json",
+            "subject": "https://orthanc-https:8042/dicom-web/instances?00080018=1.2.276.0.7230010.3.1.4.8323329.15150.1506363677.126194",
+            "expected": "JSON array of DICOM JSON objects",
+            "actual": "array ",
+            "outcome": "pass",
+            "message": "PS3.18 Annex F"
+          },
+          {
+            "id": "qido.status",
+            "subject": "https://orthanc-https:8042/dicom-web/instances?00080018=1.2.826.0.1.3680043.2.1143.6234428899086018376578420169896863246",
+            "expected": "200",
+            "actual": "200",
+            "outcome": "pass",
+            "message": "PS3.18: 200 with matches; 204 means no match"
+          },
+          {
+            "id": "qido.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/instances?00080018=1.2.826.0.1.3680043.2.1143.6234428899086018376578420169896863246",
+            "expected": "application/dicom+json",
+            "actual": "application/dicom+json",
+            "outcome": "pass"
+          },
+          {
+            "id": "qido.json",
+            "subject": "https://orthanc-https:8042/dicom-web/instances?00080018=1.2.826.0.1.3680043.2.1143.6234428899086018376578420169896863246",
+            "expected": "JSON array of DICOM JSON objects",
+            "actual": "array ",
+            "outcome": "pass",
+            "message": "PS3.18 Annex F"
+          },
+          {
+            "id": "qido.status",
+            "subject": "https://orthanc-https:8042/dicom-web/instances?00080018=1.2.826.0.1.3680043.8.498.33398961699581875222868204465690831265",
+            "expected": "200",
+            "actual": "200",
+            "outcome": "pass",
+            "message": "PS3.18: 200 with matches; 204 means no match"
+          },
+          {
+            "id": "qido.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/instances?00080018=1.2.826.0.1.3680043.8.498.33398961699581875222868204465690831265",
+            "expected": "application/dicom+json",
+            "actual": "application/dicom+json",
+            "outcome": "pass"
+          },
+          {
+            "id": "qido.json",
+            "subject": "https://orthanc-https:8042/dicom-web/instances?00080018=1.2.826.0.1.3680043.8.498.33398961699581875222868204465690831265",
+            "expected": "JSON array of DICOM JSON objects",
+            "actual": "array ",
+            "outcome": "pass",
+            "message": "PS3.18 Annex F"
+          },
+          {
+            "id": "qido.status",
+            "subject": "https://orthanc-https:8042/dicom-web/instances?00080018=1.2.826.0.1.3680043.8.498.49043964482360854182530167603505525116",
+            "expected": "200",
+            "actual": "200",
+            "outcome": "pass",
+            "message": "PS3.18: 200 with matches; 204 means no match"
+          },
+          {
+            "id": "qido.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/instances?00080018=1.2.826.0.1.3680043.8.498.49043964482360854182530167603505525116",
+            "expected": "application/dicom+json",
+            "actual": "application/dicom+json",
+            "outcome": "pass"
+          },
+          {
+            "id": "qido.json",
+            "subject": "https://orthanc-https:8042/dicom-web/instances?00080018=1.2.826.0.1.3680043.8.498.49043964482360854182530167603505525116",
+            "expected": "JSON array of DICOM JSON objects",
+            "actual": "array ",
+            "outcome": "pass",
+            "message": "PS3.18 Annex F"
+          },
+          {
+            "id": "qido.status",
+            "subject": "https://orthanc-https:8042/dicom-web/instances?00080018=1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322",
+            "expected": "200",
+            "actual": "200",
+            "outcome": "pass",
+            "message": "PS3.18: 200 with matches; 204 means no match"
+          },
+          {
+            "id": "qido.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/instances?00080018=1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322",
+            "expected": "application/dicom+json",
+            "actual": "application/dicom+json",
+            "outcome": "pass"
+          },
+          {
+            "id": "qido.json",
+            "subject": "https://orthanc-https:8042/dicom-web/instances?00080018=1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322",
+            "expected": "JSON array of DICOM JSON objects",
+            "actual": "array ",
+            "outcome": "pass",
+            "message": "PS3.18 Annex F"
+          },
+          {
+            "id": "qido.status",
+            "subject": "https://orthanc-https:8042/dicom-web/instances?00080018=1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457",
+            "expected": "200",
+            "actual": "200",
+            "outcome": "pass",
+            "message": "PS3.18: 200 with matches; 204 means no match"
+          },
+          {
+            "id": "qido.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/instances?00080018=1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457",
+            "expected": "application/dicom+json",
+            "actual": "application/dicom+json",
+            "outcome": "pass"
+          },
+          {
+            "id": "qido.json",
+            "subject": "https://orthanc-https:8042/dicom-web/instances?00080018=1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457",
+            "expected": "JSON array of DICOM JSON objects",
+            "actual": "array ",
+            "outcome": "pass",
+            "message": "PS3.18 Annex F"
+          },
+          {
+            "id": "qido.object.unique_key",
+            "subject": "instances",
+            "expected": "00080018 in every object",
+            "actual": "6 of 6",
+            "outcome": "pass"
+          },
+          {
+            "id": "qido.object.attribute",
+            "subject": "instances",
+            "expected": "SOPClassUID, SOPInstanceUID in every object",
+            "actual": "6 of 6",
+            "outcome": "pass"
+          },
+          {
+            "id": "qido.uid.present",
+            "subject": "1.2.276.0.7230010.3.1.4.8323329.15150.1506363677.126194",
+            "expected": "present",
+            "actual": "present",
+            "outcome": "pass"
+          },
+          {
+            "id": "qido.uid.present",
+            "subject": "1.2.826.0.1.3680043.2.1143.6234428899086018376578420169896863246",
+            "expected": "present",
+            "actual": "present",
+            "outcome": "pass"
+          },
+          {
+            "id": "qido.uid.present",
+            "subject": "1.2.826.0.1.3680043.8.498.33398961699581875222868204465690831265",
+            "expected": "present",
+            "actual": "present",
+            "outcome": "pass"
+          },
+          {
+            "id": "qido.uid.present",
+            "subject": "1.2.826.0.1.3680043.8.498.49043964482360854182530167603505525116",
+            "expected": "present",
+            "actual": "present",
+            "outcome": "pass"
+          },
+          {
+            "id": "qido.uid.present",
+            "subject": "1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322",
+            "expected": "present",
+            "actual": "present",
+            "outcome": "pass"
+          },
+          {
+            "id": "qido.uid.present",
+            "subject": "1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457",
+            "expected": "present",
+            "actual": "present",
+            "outcome": "pass"
+          }
+        ],
+        "redactions": 0
+      }
+    },
+    {
+      "id": "qido-no-match",
+      "type": "qido",
+      "status": "passed",
+      "messages": [
+        "2 assertion(s) checked; verdict pass",
+        "1 search request(s), 0 object(s) returned at level studies",
+        "TLS: TLSv1.3 TLS_AES_256_GCM_SHA384, certificate verified; peer subject \"O=LibreDVT RC verification,CN=orthanc-https\", issuer \"O=LibreDVT RC verification,CN=dvt06-test-ca\", SAN DNS [orthanc-https], SAN IP [], valid 2026-12-24T20:38:02.000Z to 2026-12-26T20:38:02.000Z, SHA-256 df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7; client certificate offered: false"
+      ],
+      "started": "2026-12-24T20:38:24.760209867Z",
+      "duration": 253517584,
+      "verdict": "pass",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "dicomweb-lab",
+          "class": "lab",
+          "protocol": "dicomweb",
+          "endpoint": "https://orthanc-https:8042/dicom-web"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "http",
+            "operation": "GET",
+            "endpoint": "https://orthanc-https:8042/dicom-web/studies?PatientID=NOBODY-LIBREDVT",
+            "started": "2026-12-24T20:38:24.989Z",
+            "duration_ms": 11,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "verified": true,
+              "peer": {
+                "subject": "O=LibreDVT RC verification,CN=orthanc-https",
+                "issuer": "O=LibreDVT RC verification,CN=dvt06-test-ca",
+                "san_dns": [
+                  "orthanc-https"
+                ],
+                "not_before": "2026-12-24T20:38:02.000Z",
+                "not_after": "2026-12-26T20:38:02.000Z",
+                "sha256": "df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7"
+              },
+              "client_cert_sent": false
+            },
+            "http": {
+              "method": "GET",
+              "url": "https://orthanc-https:8042/dicom-web/studies?PatientID=NOBODY-LIBREDVT",
+              "request_headers": {
+                "Accept": [
+                  "application/dicom+json"
+                ],
+                "Authorization": [
+                  "[REDACTED]"
+                ],
+                "Connection": [
+                  "close"
+                ],
+                "Host": [
+                  "orthanc-https:8042"
+                ],
+                "User-Agent": [
+                  "LibreDVT-worker/0.2.0"
+                ]
+              },
+              "status": 200,
+              "response_headers": {
+                "Connection": [
+                  "keep-alive"
+                ],
+                "Content-Length": [
+                  "2"
+                ],
+                "Content-Type": [
+                  "application/dicom+json"
+                ],
+                "Keep-Alive": [
+                  "timeout=1"
+                ],
+                "X-Content-Type-Options": [
+                  "nosniff"
+                ]
+              },
+              "body": {
+                "content_type": "application/dicom+json",
+                "size": 2,
+                "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+              }
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "id": "qido.none",
+            "subject": "https://orthanc-https:8042/dicom-web/studies?PatientID=NOBODY-LIBREDVT",
+            "expected": "204, or 200 with an empty JSON array",
+            "actual": "200, array, 0 object(s)",
+            "outcome": "pass"
+          },
+          {
+            "id": "qido.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/studies?PatientID=NOBODY-LIBREDVT",
+            "expected": "application/dicom+json",
+            "actual": "application/dicom+json",
+            "outcome": "pass"
+          }
+        ],
+        "redactions": 0
+      }
+    },
+    {
+      "id": "wado-and-compare-pixels",
+      "type": "wado",
+      "status": "passed",
+      "messages": [
+        "21 assertion(s) checked; verdict pass",
+        "TLS: TLSv1.3 TLS_AES_256_GCM_SHA384, certificate verified; peer subject \"O=LibreDVT RC verification,CN=orthanc-https\", issuer \"O=LibreDVT RC verification,CN=dvt06-test-ca\", SAN DNS [orthanc-https], SAN IP [], valid 2026-12-24T20:38:02.000Z to 2026-12-26T20:38:02.000Z, SHA-256 df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7; client certificate offered: false"
+      ],
+      "started": "2026-12-24T20:38:25.013783351Z",
+      "duration": 513466237,
+      "verdict": "pass",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "dicomweb-lab",
+          "class": "lab",
+          "protocol": "dicomweb",
+          "endpoint": "https://orthanc-https:8042/dicom-web"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "http",
+            "operation": "GET",
+            "endpoint": "https://orthanc-https:8042/dicom-web/studies/1.2.276.0.7230010.3.1.2.296485376.1.1521713414.1800996",
+            "started": "2026-12-24T20:38:25.164Z",
+            "duration_ms": 11,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "verified": true,
+              "peer": {
+                "subject": "O=LibreDVT RC verification,CN=orthanc-https",
+                "issuer": "O=LibreDVT RC verification,CN=dvt06-test-ca",
+                "san_dns": [
+                  "orthanc-https"
+                ],
+                "not_before": "2026-12-24T20:38:02.000Z",
+                "not_after": "2026-12-26T20:38:02.000Z",
+                "sha256": "df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7"
+              },
+              "client_cert_sent": false
+            },
+            "http": {
+              "method": "GET",
+              "url": "https://orthanc-https:8042/dicom-web/studies/1.2.276.0.7230010.3.1.2.296485376.1.1521713414.1800996",
+              "request_headers": {
+                "Accept": [
+                  "multipart/related; type=\"application/dicom\"; transfer-syntax=*"
+                ],
+                "Authorization": [
+                  "[REDACTED]"
+                ],
+                "Connection": [
+                  "close"
+                ],
+                "Host": [
+                  "orthanc-https:8042"
+                ],
+                "User-Agent": [
+                  "LibreDVT-worker/0.2.0"
+                ]
+              },
+              "status": 200,
+              "response_headers": {
+                "Connection": [
+                  "keep-alive"
+                ],
+                "Content-Length": [
+                  "3818"
+                ],
+                "Content-Type": [
+                  "multipart/related; type=\"application/dicom\"; boundary=7e8b41b6-6c86-47f0-b8f6-303ced2d9e4f-d92f6c50-9401-48d9-8ed5-01203f60d"
+                ],
+                "Keep-Alive": [
+                  "timeout=1"
+                ],
+                "X-Content-Type-Options": [
+                  "nosniff"
+                ]
+              },
+              "body": {
+                "content_type": "multipart/related; type=\"application/dicom\"; boundary=7e8b41b6-6c86-47f0-b8f6-303ced2d9e4f-d92f6c50-9401-48d9-8ed5-01203f60d",
+                "size": 3818,
+                "sha256": "0fe13413ede9f03ae2f2826c7fc40ea70586cfb0ffd4190542396ebcf27b6b13"
+              },
+              "parts": [
+                {
+                  "index": 1,
+                  "content_type": "application/dicom",
+                  "transfer_syntax": "1.2.840.10008.1.2.4.91",
+                  "sop_instance_uid": "1.2.826.0.1.3680043.2.1143.6234428899086018376578420169896863246",
+                  "size": 3590,
+                  "sha256": "8d5d503fd46b9a59c628762d71d7391ea1a2a5fd8d339ac82ef9e281a15ef65f"
+                }
+              ]
+            }
+          },
+          {
+            "seq": 2,
+            "protocol": "http",
+            "operation": "GET",
+            "endpoint": "https://orthanc-https:8042/dicom-web/studies/1.2.826.0.1.3680043.8.498.12406831542731051035295345080039845114",
+            "started": "2026-12-24T20:38:25.254Z",
+            "duration_ms": 5,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "verified": true,
+              "peer": {
+                "subject": "O=LibreDVT RC verification,CN=orthanc-https",
+                "issuer": "O=LibreDVT RC verification,CN=dvt06-test-ca",
+                "san_dns": [
+                  "orthanc-https"
+                ],
+                "not_before": "2026-12-24T20:38:02.000Z",
+                "not_after": "2026-12-26T20:38:02.000Z",
+                "sha256": "df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7"
+              },
+              "client_cert_sent": false
+            },
+            "http": {
+              "method": "GET",
+              "url": "https://orthanc-https:8042/dicom-web/studies/1.2.826.0.1.3680043.8.498.12406831542731051035295345080039845114",
+              "request_headers": {
+                "Accept": [
+                  "multipart/related; type=\"application/dicom\"; transfer-syntax=*"
+                ],
+                "Authorization": [
+                  "[REDACTED]"
+                ],
+                "Connection": [
+                  "close"
+                ],
+                "Host": [
+                  "orthanc-https:8042"
+                ],
+                "User-Agent": [
+                  "LibreDVT-worker/0.2.0"
+                ]
+              },
+              "status": 200,
+              "response_headers": {
+                "Connection": [
+                  "close"
+                ],
+                "Content-Type": [
+                  "multipart/related; type=\"application/dicom\"; boundary=ae9f73c7-3e28-4ee1-9def-ce0d2d558c4b-6fae24e5-5905-4e8e-8da7-f1fcceabf"
+                ]
+              },
+              "body": {
+                "content_type": "multipart/related; type=\"application/dicom\"; boundary=ae9f73c7-3e28-4ee1-9def-ce0d2d558c4b-6fae24e5-5905-4e8e-8da7-f1fcceabf",
+                "size": 9008,
+                "sha256": "f3874728615e13f568a5f72515bc246f128b5d140db9d009b829ab6e0610ad57"
+              },
+              "parts": [
+                {
+                  "index": 1,
+                  "content_type": "application/dicom",
+                  "transfer_syntax": "1.2.840.10008.1.2.4.70",
+                  "sop_instance_uid": "1.2.826.0.1.3680043.8.498.49043964482360854182530167603505525116",
+                  "size": 5204,
+                  "sha256": "a492ed4a120c51a076126a6021e8cab1acb0172da3d42c62843b2a34a8ddd252"
+                },
+                {
+                  "index": 2,
+                  "content_type": "application/dicom",
+                  "transfer_syntax": "1.2.840.10008.1.2.4.50",
+                  "sop_instance_uid": "1.2.276.0.7230010.3.1.4.8323329.15150.1506363677.126194",
+                  "size": 3424,
+                  "sha256": "6548a45a0800626cf70a59766146ff3b790a393ee0c9fca359f92c70f370b382"
+                }
+              ]
+            }
+          },
+          {
+            "seq": 3,
+            "protocol": "http",
+            "operation": "GET",
+            "endpoint": "https://orthanc-https:8042/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322",
+            "started": "2026-12-24T20:38:25.26Z",
+            "duration_ms": 4,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "verified": true,
+              "peer": {
+                "subject": "O=LibreDVT RC verification,CN=orthanc-https",
+                "issuer": "O=LibreDVT RC verification,CN=dvt06-test-ca",
+                "san_dns": [
+                  "orthanc-https"
+                ],
+                "not_before": "2026-12-24T20:38:02.000Z",
+                "not_after": "2026-12-26T20:38:02.000Z",
+                "sha256": "df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7"
+              },
+              "client_cert_sent": false
+            },
+            "http": {
+              "method": "GET",
+              "url": "https://orthanc-https:8042/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322",
+              "request_headers": {
+                "Accept": [
+                  "multipart/related; type=\"application/dicom\"; transfer-syntax=*"
+                ],
+                "Authorization": [
+                  "[REDACTED]"
+                ],
+                "Connection": [
+                  "close"
+                ],
+                "Host": [
+                  "orthanc-https:8042"
+                ],
+                "User-Agent": [
+                  "LibreDVT-worker/0.2.0"
+                ]
+              },
+              "status": 200,
+              "response_headers": {
+                "Connection": [
+                  "keep-alive"
+                ],
+                "Content-Length": [
+                  "39435"
+                ],
+                "Content-Type": [
+                  "multipart/related; type=\"application/dicom\"; boundary=c01b8cad-a9d7-4a50-897f-5a3e13ea3e8c-db819036-5724-4c50-9dcf-eeb29eb30"
+                ],
+                "Keep-Alive": [
+                  "timeout=1"
+                ],
+                "X-Content-Type-Options": [
+                  "nosniff"
+                ]
+              },
+              "body": {
+                "content_type": "multipart/related; type=\"application/dicom\"; boundary=c01b8cad-a9d7-4a50-897f-5a3e13ea3e8c-db819036-5724-4c50-9dcf-eeb29eb30",
+                "size": 39435,
+                "sha256": "0cb7af921f223acd7d4c74d9c3d1b7806c57069effb8bc86ec15e3d1adbbb4a9"
+              },
+              "parts": [
+                {
+                  "index": 1,
+                  "content_type": "application/dicom",
+                  "transfer_syntax": "1.2.840.10008.1.2.1",
+                  "sop_instance_uid": "1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322",
+                  "size": 39206,
+                  "sha256": "3dd31e5cc835b3f2cdd46c9da1982f59251e78518fefa8163d914631c66437d6"
+                }
+              ]
+            }
+          },
+          {
+            "seq": 4,
+            "protocol": "http",
+            "operation": "GET",
+            "endpoint": "https://orthanc-https:8042/dicom-web/studies/1.3.6.1.4.1.5962.1.2.4.20040826185059.5457",
+            "started": "2026-12-24T20:38:25.264Z",
+            "duration_ms": 4,
+            "outcome": "completed",
+            "tls": {
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "verified": true,
+              "peer": {
+                "subject": "O=LibreDVT RC verification,CN=orthanc-https",
+                "issuer": "O=LibreDVT RC verification,CN=dvt06-test-ca",
+                "san_dns": [
+                  "orthanc-https"
+                ],
+                "not_before": "2026-12-24T20:38:02.000Z",
+                "not_after": "2026-12-26T20:38:02.000Z",
+                "sha256": "df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7"
+              },
+              "client_cert_sent": false
+            },
+            "http": {
+              "method": "GET",
+              "url": "https://orthanc-https:8042/dicom-web/studies/1.3.6.1.4.1.5962.1.2.4.20040826185059.5457",
+              "request_headers": {
+                "Accept": [
+                  "multipart/related; type=\"application/dicom\"; transfer-syntax=*"
+                ],
+                "Authorization": [
+                  "[REDACTED]"
+                ],
+                "Connection": [
+                  "close"
+                ],
+                "Host": [
+                  "orthanc-https:8042"
+                ],
+                "User-Agent": [
+                  "LibreDVT-worker/0.2.0"
+                ]
+              },
+              "status": 200,
+              "response_headers": {
+                "Connection": [
+                  "close"
+                ],
+                "Content-Type": [
+                  "multipart/related; type=\"application/dicom\"; boundary=5c5b248c-e82d-471e-bff6-993ba5b9cbbb-ec6321ee-015d-4ef7-90e2-209cf1a35"
+                ]
+              },
+              "body": {
+                "content_type": "multipart/related; type=\"application/dicom\"; boundary=5c5b248c-e82d-471e-bff6-993ba5b9cbbb-ec6321ee-015d-4ef7-90e2-209cf1a35",
+                "size": 14330,
+                "sha256": "77be45cd448fe8828b4c31bf1202d01bc5592a7d51bc5f14d0446206961964ac"
+              },
+              "parts": [
+                {
+                  "index": 1,
+                  "content_type": "application/dicom",
+                  "transfer_syntax": "1.2.840.10008.1.2.5",
+                  "sop_instance_uid": "1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457",
+                  "size": 7790,
+                  "sha256": "2e5cb60878dc0acc494298ccdad28fce2cf14c51096e5d8cedab40248ea02e6c"
+                },
+                {
+                  "index": 2,
+                  "content_type": "application/dicom",
+                  "transfer_syntax": "1.2.840.10008.1.2.4.80",
+                  "sop_instance_uid": "1.2.826.0.1.3680043.8.498.33398961699581875222868204465690831265",
+                  "size": 6160,
+                  "sha256": "662d134797a2efdb5fff52a4d7e4ab199a579a47ff8535d56037f42aa6028de7"
+                }
+              ]
+            }
+          }
+        ],
+        "instances": [
+          {
+            "sop_instance_uid": "1.2.826.0.1.3680043.2.1143.6234428899086018376578420169896863246",
+            "sop_class_uid": "1.2.840.10008.5.1.4.1.1.2",
+            "transfer_syntax": "1.2.840.10008.1.2.4.91",
+            "file": "fixtures/ct_j2k.dcm",
+            "size": 3590,
+            "sha256": "8d5d503fd46b9a59c628762d71d7391ea1a2a5fd8d339ac82ef9e281a15ef65f",
+            "remote_result": "success",
+            "pixel_sha256_sent": "68aee8e22a687912dc27c2958f233ea32f7f926a81c29ac53385bd8034045dd5",
+            "pixel_sha256_received": "68aee8e22a687912dc27c2958f233ea32f7f926a81c29ac53385bd8034045dd5"
+          },
+          {
+            "sop_instance_uid": "1.2.826.0.1.3680043.8.498.49043964482360854182530167603505525116",
+            "sop_class_uid": "1.2.840.10008.5.1.4.1.1.7",
+            "transfer_syntax": "1.2.840.10008.1.2.4.70",
+            "file": "fixtures/sc_jpeg_lossless.dcm",
+            "size": 5204,
+            "sha256": "a492ed4a120c51a076126a6021e8cab1acb0172da3d42c62843b2a34a8ddd252",
+            "remote_result": "success",
+            "pixel_sha256_sent": "169629625bae012550b474e64a8d4d8232710177c01ecaccf3fe4f987200afdf",
+            "pixel_sha256_received": "169629625bae012550b474e64a8d4d8232710177c01ecaccf3fe4f987200afdf"
+          },
+          {
+            "sop_instance_uid": "1.2.276.0.7230010.3.1.4.8323329.15150.1506363677.126194",
+            "sop_class_uid": "1.2.840.10008.5.1.4.1.1.7",
+            "transfer_syntax": "1.2.840.10008.1.2.4.50",
+            "file": "fixtures/sc_jpeg_baseline.dcm",
+            "size": 3424,
+            "sha256": "6548a45a0800626cf70a59766146ff3b790a393ee0c9fca359f92c70f370b382",
+            "remote_result": "success",
+            "pixel_sha256_sent": "f58bd091427b02f28175d7e48b82c864b43d6fe7447055326e9d608660a15b31",
+            "pixel_sha256_received": "f58bd091427b02f28175d7e48b82c864b43d6fe7447055326e9d608660a15b31"
+          },
+          {
+            "sop_instance_uid": "1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322",
+            "sop_class_uid": "1.2.840.10008.5.1.4.1.1.2",
+            "transfer_syntax": "1.2.840.10008.1.2.1",
+            "file": "fixtures/ct_explicit_le.dcm",
+            "size": 39206,
+            "sha256": "3dd31e5cc835b3f2cdd46c9da1982f59251e78518fefa8163d914631c66437d6",
+            "remote_result": "success",
+            "pixel_sha256_sent": "7a481f6ffff833aef4d8bd54819bd8f472aaa7232090208e056c90eacf079926",
+            "pixel_sha256_received": "7a481f6ffff833aef4d8bd54819bd8f472aaa7232090208e056c90eacf079926"
+          },
+          {
+            "sop_instance_uid": "1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457",
+            "sop_class_uid": "1.2.840.10008.5.1.4.1.1.4",
+            "transfer_syntax": "1.2.840.10008.1.2.5",
+            "file": "fixtures/mr_rle.dcm",
+            "size": 7790,
+            "sha256": "2e5cb60878dc0acc494298ccdad28fce2cf14c51096e5d8cedab40248ea02e6c",
+            "remote_result": "success",
+            "pixel_sha256_sent": "27629e20b89cb49ee78393d4951ed360dbc5612461c683341cfa32063952abd6",
+            "pixel_sha256_received": "27629e20b89cb49ee78393d4951ed360dbc5612461c683341cfa32063952abd6"
+          },
+          {
+            "sop_instance_uid": "1.2.826.0.1.3680043.8.498.33398961699581875222868204465690831265",
+            "sop_class_uid": "1.2.840.10008.5.1.4.1.1.4",
+            "transfer_syntax": "1.2.840.10008.1.2.4.80",
+            "file": "fixtures/mr_jpeg_ls.dcm",
+            "size": 6160,
+            "sha256": "662d134797a2efdb5fff52a4d7e4ab199a579a47ff8535d56037f42aa6028de7",
+            "remote_result": "success",
+            "pixel_sha256_sent": "72a751d89e33873b3c3df8a480dbcd712a6b3954e268fa35a0173d7ca5c39d76",
+            "pixel_sha256_received": "72a751d89e33873b3c3df8a480dbcd712a6b3954e268fa35a0173d7ca5c39d76"
+          }
+        ],
+        "assertions": [
+          {
+            "id": "wado.status",
+            "subject": "https://orthanc-https:8042/dicom-web/studies/1.2.276.0.7230010.3.1.2.296485376.1.1521713414.1800996",
+            "expected": "200",
+            "actual": "200",
+            "outcome": "pass"
+          },
+          {
+            "id": "wado.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/studies/1.2.276.0.7230010.3.1.2.296485376.1.1521713414.1800996",
+            "expected": "multipart/related",
+            "actual": "multipart/related",
+            "outcome": "pass"
+          },
+          {
+            "id": "wado.status",
+            "subject": "https://orthanc-https:8042/dicom-web/studies/1.2.826.0.1.3680043.8.498.12406831542731051035295345080039845114",
+            "expected": "200",
+            "actual": "200",
+            "outcome": "pass"
+          },
+          {
+            "id": "wado.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/studies/1.2.826.0.1.3680043.8.498.12406831542731051035295345080039845114",
+            "expected": "multipart/related",
+            "actual": "multipart/related",
+            "outcome": "pass"
+          },
+          {
+            "id": "wado.status",
+            "subject": "https://orthanc-https:8042/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322",
+            "expected": "200",
+            "actual": "200",
+            "outcome": "pass"
+          },
+          {
+            "id": "wado.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322",
+            "expected": "multipart/related",
+            "actual": "multipart/related",
+            "outcome": "pass"
+          },
+          {
+            "id": "wado.status",
+            "subject": "https://orthanc-https:8042/dicom-web/studies/1.3.6.1.4.1.5962.1.2.4.20040826185059.5457",
+            "expected": "200",
+            "actual": "200",
+            "outcome": "pass"
+          },
+          {
+            "id": "wado.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/studies/1.3.6.1.4.1.5962.1.2.4.20040826185059.5457",
+            "expected": "multipart/related",
+            "actual": "multipart/related",
+            "outcome": "pass"
+          },
+          {
+            "id": "wado.part.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/studies/1.2.276.0.7230010.3.1.2.296485376.1.1521713414.1800996 part 1",
+            "expected": "application/dicom",
+            "actual": "application/dicom",
+            "outcome": "pass"
+          },
+          {
+            "id": "wado.part.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/studies/1.2.826.0.1.3680043.8.498.12406831542731051035295345080039845114 part 1",
+            "expected": "application/dicom",
+            "actual": "application/dicom",
+            "outcome": "pass"
+          },
+          {
+            "id": "wado.part.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/studies/1.2.826.0.1.3680043.8.498.12406831542731051035295345080039845114 part 2",
+            "expected": "application/dicom",
+            "actual": "application/dicom",
+            "outcome": "pass"
+          },
+          {
+            "id": "wado.part.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322 part 1",
+            "expected": "application/dicom",
+            "actual": "application/dicom",
+            "outcome": "pass"
+          },
+          {
+            "id": "wado.part.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/studies/1.3.6.1.4.1.5962.1.2.4.20040826185059.5457 part 1",
+            "expected": "application/dicom",
+            "actual": "application/dicom",
+            "outcome": "pass"
+          },
+          {
+            "id": "wado.part.content_type",
+            "subject": "https://orthanc-https:8042/dicom-web/studies/1.3.6.1.4.1.5962.1.2.4.20040826185059.5457 part 2",
+            "expected": "application/dicom",
+            "actual": "application/dicom",
+            "outcome": "pass"
+          },
+          {
+            "id": "wado.uid.set",
+            "subject": "retrieved instances",
+            "expected": "exactly the 6 expected",
+            "actual": "6 received",
+            "outcome": "pass"
+          },
+          {
+            "id": "wado.pixels",
+            "subject": "fixtures/ct_explicit_le.dcm",
+            "expected": "pixel data identical to the sent file",
+            "actual": "identical",
+            "outcome": "pass"
+          },
+          {
+            "id": "wado.pixels",
+            "subject": "fixtures/ct_j2k.dcm",
+            "expected": "pixel data identical to the sent file",
+            "actual": "identical",
+            "outcome": "pass"
+          },
+          {
+            "id": "wado.pixels",
+            "subject": "fixtures/mr_jpeg_ls.dcm",
+            "expected": "pixel data identical to the sent file",
+            "actual": "identical",
+            "outcome": "pass"
+          },
+          {
+            "id": "wado.pixels",
+            "subject": "fixtures/mr_rle.dcm",
+            "expected": "pixel data identical to the sent file",
+            "actual": "identical",
+            "outcome": "pass"
+          },
+          {
+            "id": "wado.pixels",
+            "subject": "fixtures/sc_jpeg_baseline.dcm",
+            "expected": "pixel data identical to the sent file",
+            "actual": "identical",
+            "outcome": "pass"
+          },
+          {
+            "id": "wado.pixels",
+            "subject": "fixtures/sc_jpeg_lossless.dcm",
+            "expected": "pixel data identical to the sent file",
+            "actual": "identical",
+            "outcome": "pass"
+          }
+        ],
+        "redactions": 0
+      }
+    }
+  ],
+  "versions": {
+    "dicom-validator": "0.9.0",
+    "dicom3tools": "1.00.snapshot.20260927113651",
+    "libredvt": "0.3.0",
+    "openssl-library": "OpenSSL 3.5.10 1 Dec 2026",
+    "openssl-tls-groups": "secp256r1:secp384r1:secp521r1:x25519:x448:brainpoolP256r1tls13:brainpoolP384r1tls13:brainpoolP512r1tls13:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192:MLKEM512:MLKEM768:MLKEM1024:SecP256r1MLKEM768:X25519MLKEM768:SecP384r1MLKEM1024",
+    "openssl-tool": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+    "pydicom": "3.0.2",
+    "pynetdicom": "3.0.4",
+    "python": "3.12.16",
+    "standard-edition": "2026d",
+    "worker": "0.2.0"
+  },
+  "verdict": "pass",
+  "identity_probe": {
+    "endpoint": "https://orthanc-https:8042/dicom-web",
+    "started": "2026-12-24T20:38:25.857Z",
+    "probe": {
+      "offer": "default",
+      "groups": "*X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072",
+      "outcome": "completed",
+      "version": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "group": "X25519MLKEM768",
+      "group_class": "pq-hybrid",
+      "group_source": "Negotiated TLS1.3 group",
+      "signature_type": "rsa_pss_rsae_sha256",
+      "signature_type_status": "ok",
+      "signature_type_class": "classical",
+      "authentication": "classical",
+      "certificates": [
+        {
+          "subject": "CN=orthanc-https,O=LibreDVT RC verification",
+          "key": "RSA 2048",
+          "signature": "SHA256-RSA",
+          "status": "flagged",
+          "reasons": [
+            "RSA-2048 key (below 3072 bits, SDP §4.2 rule 3)"
+          ],
+          "cnsa": false,
+          "auth_class": "classical",
+          "sha256": "df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7"
+        }
+      ],
+      "client_cert_sent": false
+    }
+  },
+  "tls_settings": {
+    "min_version": "1.2",
+    "legacy_ciphers": "refuse",
+    "old_version_probes": "allowed",
+    "client_cert": false,
+    "trust": "configured CA file",
+    "revocation": "check",
+    "revocation_lookups": "off",
+    "crl_files": 0
+  },
+  "revocation": {
+    "endpoint": "https://orthanc-https:8042/dicom-web",
+    "started": "2026-12-24T20:38:25.527372298Z",
+    "policy": "check",
+    "lookups": false,
+    "status": "no_source",
+    "leaf_sha256": "df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7",
+    "probed": true,
+    "stapled": false,
+    "certificates": [
+      {
+        "subject": "CN=orthanc-https,O=LibreDVT RC verification",
+        "sha256": "df28f9f68b6739dacf78f212a21826f9eaad00d18568d276cfb53b5b672248b7",
+        "status": "no_source"
+      }
+    ]
+  }
+}

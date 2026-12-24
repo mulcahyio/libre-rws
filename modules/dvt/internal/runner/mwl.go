@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"strings"
+	"time"
 
 	"github.com/mulcahyio/libre-rws/modules/dvt/internal/engine"
 	"github.com/mulcahyio/libre-rws/modules/dvt/internal/plan"
@@ -11,141 +12,212 @@ import (
 	"github.com/mulcahyio/libre-rws/modules/dvt/internal/store"
 )
 
-func (rn *Runner) runFind(ctx context.Context, p *plan.Plan, ps plan.Step, t *store.Target, st *sent, s *result.Step) {
-	studies := ps.Studies
-	if ps.FromStore {
-		studies = keys(st.instances)
+const (
+	mwlMaxItems           = 100 // default, and the most a production target allows
+	mwlMaxProductionDays  = 7
+	mwlProfileUnavailable = "profile ihe-rad-5: this build does not hold the IHE RAD-5 return-key list (DVT-SRS-207); nothing was sent"
+)
+
+// mwlGuard returns why an mwl step may not run against a target that is not
+// a lab system, or "" (DVT-SRS-191).
+func mwlGuard(ps plan.Step) string {
+	switch {
+	case ps.PatientID != "" || ps.PatientName != "":
+		return "patient_id and patient_name are not allowed"
+	case ps.StationAET == "":
+		return "station_aet is required"
+	case ps.StartDate == "":
+		return "start_date is required"
+	case plan.DateRangeDays(ps.StartDate) < 1 || plan.DateRangeDays(ps.StartDate) > mwlMaxProductionDays:
+		return fmt.Sprintf("start_date must cover at most %d days", mwlMaxProductionDays)
+	case ps.MaxItems != nil && *ps.MaxItems > mwlMaxItems:
+		return fmt.Sprintf("max_items must be at most %d", mwlMaxItems)
 	}
-	if len(studies) == 0 {
-		s.Failf("no studies to query (no earlier store step succeeded)")
+	return ""
+}
+
+// mwl runs an mwl step (DVT-SRS-200…-206): the worker reports what came
+// back, the checks and the verdict are here and in result.DecideStep.
+func (rn *Runner) mwl(ctx context.Context, p *plan.Plan, ps plan.Step, t *store.Target, s *result.Step) {
+	ev := result.NewEvidence(t.Info())
+	defer func() {
+		s.ApplyEvidence(ev)
+		addTLSNote(s, ev.Exchanges)
+	}()
+	if ps.Profile != "" { // fail closed: a profile that is not checked must not look checked
+		ev.Problemf(result.ProblemConfig, "%s", mwlProfileUnavailable)
 		return
 	}
-	res, raw, err := rn.Engines.Find(ctx, rn.peer(p, t), studies)
-	s.Details = rawJSON(raw)
-	if err != nil {
-		s.Failf("engine error: " + err.Error())
+	q := engine.MwlRequest{
+		StationAET: ps.StationAET, StartDate: ps.StartDate, StartTime: ps.StartTime, Modality: ps.Modality,
+		PatientID: ps.PatientID, PatientName: ps.PatientName, PerformingPhysician: ps.PerformingPhysician,
+		MaxItems: mwlMaxItems, Mask: t.Class != store.Lab,
+	}
+	if q.StartDate == "today" {
+		q.StartDate = time.Now().Format("20060102")
+	}
+	if ps.MaxItems != nil {
+		q.MaxItems = *ps.MaxItems
+	}
+	for _, e := range ps.MwlExpectItems {
+		q.Expect = append(q.Expect, engine.MwlExpect{AccessionNumber: e.AccessionNumber, SPSID: e.SPSID})
+	}
+	res, _, err := rn.Engines.MWL(ctx, rn.peer(p, t), q)
+	if err == nil {
+		err = res.Check(q, t.TLS != nil)
+	}
+	if err != nil { // nothing of an unusable result is kept
+		ev.Problemf(result.ProblemEngine, "engine error: %v", err)
 		return
 	}
-	if !v01TLS(s, t, res.TLS, res.TLSError) || !res.Associated {
-		if s.Status != result.StepFailed {
-			s.Failf("association not established: " + res.Error)
+	ev.Exchanges = res.Exchanges
+	for _, x := range ev.Exchanges {
+		if x.Error != nil && x.Operation != engine.OpRelease {
+			ev.Problemf(x.Error.Kind, "%s: %s", x.Operation, x.Error.Message)
 		}
+	}
+	if !res.Associated {
+		got := "no association"
+		if x := findExchange(ev.Exchanges, engine.OpAssociate); x != nil && x.Association != nil {
+			got = x.Association.Result
+			if len(x.Association.Contexts) == 1 && x.Association.Contexts[0].Reason != "" {
+				got += ": " + x.Association.Contexts[0].Reason
+			}
+		}
+		ev.AssertIf("mwl.association", t.Endpoint(), "accepted with the Modality Worklist context", got, false, "")
 		return
 	}
-	byStudy := map[string]engine.FindQuery{}
-	for _, q := range res.Queries {
-		byStudy[q.Study] = q
+	ev.Worklist = &result.Worklist{Keys: q.Keys(), Masked: q.Mask}
+	for _, it := range res.Items {
+		ev.Worklist.Items = append(ev.Worklist.Items, result.WorklistItem{Index: it.Index, Attributes: it.Attributes})
 	}
-	for _, uid := range studies {
-		q, ok := byStudy[uid]
-		switch {
-		case !ok:
-			s.Failf(uid + ": no result from engine")
-		case !isSuccess(q.FinalStatus):
-			s.Failf(fmt.Sprintf("%s: final C-FIND status %s", uid, statusText(q.FinalStatus)))
-		case !contains(q.Matches, uid):
-			s.Failf(uid + ": study not returned")
-		default:
-			s.Messages = append(s.Messages, fmt.Sprintf("%s: found (%d match(es))", uid, len(q.Matches)))
+	checkMwlEnd(ev, res, q, p.Timeout)
+	for _, it := range res.Items {
+		checkMwlItem(ev, it, q)
+	}
+	checkMwlExpect(ev, ps, res)
+	if res.Ended == engine.MwlFinal {
+		if x := findExchange(ev.Exchanges, engine.OpRelease); x == nil || x.Error != nil {
+			ev.Warn("mwl.release", t.Endpoint(), "released", "not released", "")
 		}
 	}
 }
 
-// Values are requested in lab runs; production runs ask the worker to mask
-// them and retain only presence, emptiness and matching facts (DVT-SRS-192).
-func (rn *Runner) runMWL(ctx context.Context, p *plan.Plan, ps plan.Step, t *store.Target, s *result.Step) {
-	q := engine.MwlRequest{
-		StationAET: ps.StationAET, StartDate: ps.StartDate, StartTime: ps.StartTime,
-		Modality: ps.Modality, PatientID: ps.PatientID, PatientName: ps.PatientName,
-		PerformingPhysician: ps.PerformingPhysician,
-		MaskValues:          t.Class == store.Production,
+// checkMwlEnd judges how the query ended (DVT-SRS-201, -205).
+func checkMwlEnd(ev *result.Evidence, res engine.MwlResult, q engine.MwlRequest, timeout time.Duration) {
+	if res.Received > q.MaxItems {
+		ev.Problemf(result.ProblemLimit, "more than max_items (%d) worklist items arrived; C-CANCEL sent: %t", q.MaxItems, res.Cancelled)
 	}
-	if len(ps.MwlExpectItems) == 1 {
-		q.ExpectAccession = ps.MwlExpectItems[0].AccessionNumber
-		q.ExpectSPS = ps.MwlExpectItems[0].SPSID
+	switch res.Ended {
+	case engine.MwlTimeout:
+		ev.Problemf(result.ProblemTimeout, "no final C-FIND response within %s", timeout)
+	case engine.MwlClosed:
+		ev.Problemf(result.ProblemConnectionClosed, "the association ended without a final C-FIND response")
+	case engine.MwlError:
+		ev.Problemf(result.ProblemEngine, "the worker did not finish the query")
 	}
-	res, raw, err := rn.Engines.MWL(ctx, rn.peer(p, t), q)
-	s.Details = rawJSON(raw)
-	if err != nil {
-		s.Failf("engine error: " + err.Error())
+	ev.Assert("mwl.final_status", "", "0x0000", statusText(res.FinalStatus), "")
+	if res.FinalIdentifier {
+		ev.Problemf(result.ProblemProtocol, "the final C-FIND response carried an identifier")
+	}
+}
+
+// checkMwlItem judges one returned item (DVT-SRS-201, -202, -203, -206).
+// Texts name attributes, never values: they are the same for lab and
+// production targets.
+func checkMwlItem(ev *result.Evidence, it engine.MwlItem, q engine.MwlRequest) {
+	subj := fmt.Sprintf("item %d", it.Index)
+	if !ev.Assert("mwl.item.identifier", subj, engine.MwlIdentOK, it.Identifier, "") {
 		return
 	}
-	if !v01TLS(s, t, res.TLS, res.TLSError) || !res.Associated {
-		if s.Status != result.StepFailed {
-			s.Failf("association not established: " + res.Error)
-		}
-		return
+	ev.Assert("mwl.item.scheduled_steps", subj, "1", fmt.Sprint(it.SPSCount), "items in the Scheduled Procedure Step Sequence")
+
+	by := map[string]result.WorklistAttribute{}
+	for _, a := range it.Attributes {
+		by[a.Name] = a
 	}
-	if res.FinalStatus == nil {
-		s.Failf("missing final C-FIND status")
-		return
-	}
-	if !isSuccess(res.FinalStatus) {
-		s.Failf("C-FIND final status " + statusText(res.FinalStatus))
-		return
-	}
-	max := 100
-	if ps.MaxItems != nil {
-		max = *ps.MaxItems
-	}
-	if len(res.Items) > max {
-		s.Failf(fmt.Sprintf("C-FIND returned %d items, exceeding max_items %d", len(res.Items), max))
-		return
-	}
-	if res.Pending != len(res.Items) {
-		s.Failf(fmt.Sprintf("worker reported %d pending responses but %d items", res.Pending, len(res.Items)))
-		return
-	}
-	if ps.ExpectNone && len(res.Items) != 0 {
-		s.Failf(fmt.Sprintf("expected no worklist items, received %d", len(res.Items)))
-		return
-	}
-	if ps.MinItems != nil && len(res.Items) < *ps.MinItems {
-		s.Failf(fmt.Sprintf("expected at least %d worklist items, received %d", *ps.MinItems, len(res.Items)))
-		return
-	}
-	for i, item := range res.Items {
-		if !item.Identifier {
-			s.Failf(fmt.Sprintf("pending response %d had no identifier", i+1))
-			continue
-		}
-		if item.SPSCount != 1 {
-			s.Failf(fmt.Sprintf("item %d Scheduled Procedure Step Sequence has %d items, want exactly 1", i+1, item.SPSCount))
-		}
-		for _, a := range item.Attributes {
-			if !a.Present {
-				// Type 2 keys may be absent only when an SCP failed to return a requested key;
-				// every requested key is checked, so this is always a failure.
-				s.Failf(fmt.Sprintf("item %d missing return key %s", i+1, a.Name))
-			}
-		}
-		for _, a := range item.SPS {
-			if !a.Present {
-				s.Failf(fmt.Sprintf("item %d missing SPS return key %s", i+1, a.Name))
-			}
-		}
-		for key, matched := range item.Matches {
-			if !matched {
-				s.Failf(fmt.Sprintf("item %d does not match requested key %s", i+1, key))
-			}
-		}
-		for _, a := range append(append([]engine.MwlAttribute{}, item.Attributes...), item.SPS...) {
-			if a.Name == "PatientName" || a.Name == "PatientID" || a.Name == "ScheduledStationAETitle" || a.Name == "Modality" {
-				continue
-			}
-			if a.Present && !a.Empty && strings.TrimSpace(a.Value) == "" && !res.Masked {
-				s.Failf(fmt.Sprintf("item %d return key %s contains only spaces", i+1, a.Name))
-			}
+	var bad []string
+	need := func(name string, value bool) {
+		switch a := by[name]; {
+		case !a.Present:
+			bad = append(bad, name+" absent")
+		case value && a.Empty:
+			bad = append(bad, name+" empty")
 		}
 	}
-	for i, expected := range ps.MwlExpectItems {
-		if len(ps.MwlExpectItems) == 1 {
-			if len(res.Items) == 0 || (expected.AccessionNumber != "" && (res.Items[0].ExpectedAccession == nil || !*res.Items[0].ExpectedAccession)) || (expected.SPSID != "" && (res.Items[0].ExpectedSPS == nil || !*res.Items[0].ExpectedSPS)) {
-				s.Failf(fmt.Sprintf("expected worklist item %d was not returned", i+1))
-			}
+	for _, k := range engine.MwlKeys {
+		if k.Type != engine.MwlPair {
+			need(k.Name, k.Type == engine.MwlType1)
 		}
 	}
-	if s.Status != result.StepFailed {
-		s.Messages = append(s.Messages, fmt.Sprintf("MWL C-FIND Success: %d pending item(s), values %s", len(res.Items), map[bool]string{true: "masked", false: "retained for lab evidence"}[res.Masked]))
+	for _, a := range it.Attributes { // UIDs of a returned reference are Type 1
+		if strings.HasPrefix(a.Name, "Referenced") && strings.Contains(a.Name, ".") {
+			need(a.Name, true)
+		}
 	}
+	for _, pair := range [][2]string{
+		{engine.MwlStep + "ScheduledProcedureStepDescription", engine.MwlStep + "ScheduledProtocolCodeSequence"},
+		{"RequestedProcedureDescription", "RequestedProcedureCodeSequence"},
+	} {
+		if by[pair[0]].Empty && by[pair[1]].Empty {
+			bad = append(bad, "neither "+pair[0]+" nor "+pair[1]+" has a value")
+		}
+	}
+	ev.AssertIf("mwl.item.return_keys", subj, "every Type 1 key with a value, every Type 2 key present", listOr(bad, "complete"), len(bad) == 0, "PS3.4 Table K.6-1")
+
+	var miss []string
+	for _, k := range q.Keys() {
+		if m := by[k.Name].Matched; m == nil || !*m {
+			miss = append(miss, k.Name)
+		}
+	}
+	got := "all keys match"
+	if len(miss) > 0 {
+		got = "no match for " + strings.Join(miss, ", ")
+	}
+	ev.AssertIf("mwl.item.matches", subj, "all keys match", got, len(miss) == 0, "")
+
+	var text []string
+	for _, c := range it.CharsetErrors {
+		why := "cannot be decoded"
+		if c.Reason == "missing" {
+			why = "needs a Specific Character Set"
+		}
+		text = append(text, c.Name+" "+why)
+	}
+	ev.AssertIf("mwl.item.character_set", subj, "all text decodes", listOr(text, "all text decodes"), len(text) == 0, "")
+}
+
+func listOr(list []string, none string) string {
+	if len(list) == 0 {
+		return none
+	}
+	return strings.Join(list, "; ")
+}
+
+// checkMwlExpect applies the step's expectation (DVT-SRS-204). Expected
+// items are named by their place in the plan, not by value.
+func checkMwlExpect(ev *result.Evidence, ps plan.Step, res engine.MwlResult) {
+	seen := make([]int, len(ps.MwlExpectItems))
+	for _, it := range res.Items {
+		for _, i := range it.Expected {
+			seen[i]++
+		}
+	}
+	for i, n := range seen {
+		ev.Assert("mwl.expected_item", fmt.Sprintf("expect_items %d", i+1), "returned once", fmt.Sprintf("returned %s", times(n)), "")
+	}
+	if ps.MinItems != nil {
+		ev.AssertIf("mwl.min_items", "", fmt.Sprintf("at least %d", *ps.MinItems), fmt.Sprint(res.Received), res.Received >= *ps.MinItems, "")
+	}
+	if ps.ExpectNone {
+		ev.Assert("mwl.expect_none", "", "0", fmt.Sprint(res.Received), "")
+	}
+}
+
+func times(n int) string {
+	if n == 1 {
+		return "once"
+	}
+	return fmt.Sprintf("%d times", n)
 }

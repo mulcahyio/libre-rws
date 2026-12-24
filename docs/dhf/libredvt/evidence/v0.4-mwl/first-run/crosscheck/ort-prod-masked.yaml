@@ -1,0 +1,5 @@
+name: ort-prod-masked
+target: ort-prod
+timeout: 10s
+steps:
+  - {id: q, type: mwl, station_aet: DVTMOD, start_date: 20261223, modality: CT, min_items: 1}

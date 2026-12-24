@@ -1,0 +1,5 @@
+name: wl-prod-refused
+target: wl-prod
+timeout: 10s
+steps:
+  - {id: q, type: mwl, station_aet: DVTMOD, start_date: 20261223, modality: CT, patient_id: "1", min_items: 1}

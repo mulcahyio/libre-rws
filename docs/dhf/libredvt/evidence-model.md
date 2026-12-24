@@ -234,7 +234,8 @@ comparison or validation, as in v0.1 moves.
 
 ## 8. v0.4 additions: workflow services (DRAFT)
 
-Written 2026-12-23 by Hermes/Claude (issue #102, card W0). Not implemented.
+Written 2026-12-23 by Hermes/Claude (issue #102, card W0). Only the `mwl`
+parts are built so far (card W1, `evidence/v0.4-mwl/`).
 Only optional fields are added; the schema stays `libredvt.evidence/1`.
 
 `Exchange.operation` gains `C-FIND`, `C-CANCEL`, `N-CREATE`, `N-SET`,

@@ -1,0 +1,382 @@
+{
+  "id": "20261224-200354-8e8585aa",
+  "plan": "ort-prod-masked",
+  "plan_sha256": "b925a8581600e90af0892c25fd8e0f3b4b584b6edbbc7651fe79baf36e6992e3",
+  "target": "ort-prod",
+  "target_desc": "ort-prod (ort:4242, called AE ORTHANC, calling AE DVTMOD, class production)",
+  "target_info": {
+    "name": "ort-prod",
+    "class": "production",
+    "protocol": "dimse",
+    "endpoint": "ort:4242"
+  },
+  "started": "2026-12-24T20:03:54.632537911Z",
+  "finished": "2026-12-24T20:03:55.412134397Z",
+  "steps": [
+    {
+      "id": "q",
+      "type": "mwl",
+      "status": "failed",
+      "messages": [
+        "fail mwl.item.return_keys item 1: expected every Type 1 key with a value, every Type 2 key present, got ConfidentialityConstraintOnPatientDataDescription absent; PatientState absent; PregnancyStatus absent; MedicalAlerts absent; Allergies absent; SpecialNeeds absent; AdmissionID absent; CurrentPatientLocation absent; ReferencedPatientSequence absent; ReferencedStudySequence absent; RequestedProcedurePriority absent; PatientTransportArrangements absent; ScheduledProcedureStepSequence.ScheduledStationName absent; ScheduledProcedureStepSequence.ScheduledProcedureStepLocation absent PS3.4 Table K.6-1"
+      ],
+      "started": "2026-12-24T20:03:55.083655181Z",
+      "duration": 328466828,
+      "verdict": "fail",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "ort-prod",
+          "class": "production",
+          "protocol": "dimse",
+          "endpoint": "ort:4242"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "dimse",
+            "operation": "A-ASSOCIATE",
+            "endpoint": "ort:4242",
+            "started": "2026-12-24T20:03:55.339Z",
+            "duration_ms": 8,
+            "outcome": "completed",
+            "association": {
+              "result": "accepted",
+              "impl_class_uid": "1.2.276.0.7230010.3.0.3.7.1",
+              "impl_version": "OFFIS_DCMTK_371",
+              "contexts": [
+                {
+                  "id": 1,
+                  "abstract_syntax": "1.2.840.10008.5.1.4.31",
+                  "proposed_transfer_syntaxes": [
+                    "1.2.840.10008.1.2",
+                    "1.2.840.10008.1.2.1"
+                  ],
+                  "result": "accepted",
+                  "accepted_transfer_syntax": "1.2.840.10008.1.2.1"
+                }
+              ],
+              "released": true
+            }
+          },
+          {
+            "seq": 2,
+            "protocol": "dimse",
+            "operation": "C-FIND",
+            "endpoint": "ort:4242",
+            "started": "2026-12-24T20:03:55.348Z",
+            "duration_ms": 1,
+            "outcome": "completed",
+            "direction": "out",
+            "dimse": {
+              "message_id": 1,
+              "sop_class_uid": "1.2.840.10008.5.1.4.31"
+            }
+          },
+          {
+            "seq": 3,
+            "protocol": "dimse",
+            "operation": "C-FIND",
+            "endpoint": "ort:4242",
+            "started": "2026-12-24T20:03:55.393Z",
+            "duration_ms": 0,
+            "outcome": "completed",
+            "dimse_status": "0xFF00",
+            "direction": "in",
+            "dimse": {
+              "message_id": 1,
+              "status": "0xFF00"
+            }
+          },
+          {
+            "seq": 4,
+            "protocol": "dimse",
+            "operation": "C-FIND",
+            "endpoint": "ort:4242",
+            "started": "2026-12-24T20:03:55.393Z",
+            "duration_ms": 0,
+            "outcome": "completed",
+            "dimse_status": "0x0000",
+            "direction": "in",
+            "dimse": {
+              "message_id": 1,
+              "status": "0x0000"
+            }
+          },
+          {
+            "seq": 5,
+            "protocol": "dimse",
+            "operation": "A-RELEASE",
+            "endpoint": "ort:4242",
+            "started": "2026-12-24T20:03:55.393Z",
+            "duration_ms": 1,
+            "outcome": "completed"
+          }
+        ],
+        "worklist": {
+          "keys": [
+            {
+              "name": "ScheduledProcedureStepSequence.ScheduledStationAETitle",
+              "value": "DVTMOD"
+            },
+            {
+              "name": "ScheduledProcedureStepSequence.ScheduledProcedureStepStartDate",
+              "value": "20261223"
+            },
+            {
+              "name": "ScheduledProcedureStepSequence.Modality",
+              "value": "CT"
+            }
+          ],
+          "masked": true,
+          "items": [
+            {
+              "index": 1,
+              "attributes": [
+                {
+                  "name": "PatientName",
+                  "present": true,
+                  "empty": false
+                },
+                {
+                  "name": "PatientID",
+                  "present": true,
+                  "empty": false
+                },
+                {
+                  "name": "PatientBirthDate",
+                  "present": true,
+                  "empty": false
+                },
+                {
+                  "name": "PatientSex",
+                  "present": true,
+                  "empty": false
+                },
+                {
+                  "name": "PatientWeight",
+                  "present": true,
+                  "empty": true
+                },
+                {
+                  "name": "ConfidentialityConstraintOnPatientDataDescription",
+                  "present": false,
+                  "empty": true
+                },
+                {
+                  "name": "PatientState",
+                  "present": false,
+                  "empty": true
+                },
+                {
+                  "name": "PregnancyStatus",
+                  "present": false,
+                  "empty": true
+                },
+                {
+                  "name": "MedicalAlerts",
+                  "present": false,
+                  "empty": true
+                },
+                {
+                  "name": "Allergies",
+                  "present": false,
+                  "empty": true
+                },
+                {
+                  "name": "SpecialNeeds",
+                  "present": false,
+                  "empty": true
+                },
+                {
+                  "name": "AccessionNumber",
+                  "present": true,
+                  "empty": false
+                },
+                {
+                  "name": "RequestingPhysician",
+                  "present": true,
+                  "empty": false
+                },
+                {
+                  "name": "ReferringPhysicianName",
+                  "present": true,
+                  "empty": false
+                },
+                {
+                  "name": "AdmissionID",
+                  "present": false,
+                  "empty": true
+                },
+                {
+                  "name": "CurrentPatientLocation",
+                  "present": false,
+                  "empty": true
+                },
+                {
+                  "name": "ReferencedPatientSequence",
+                  "present": false,
+                  "empty": true
+                },
+                {
+                  "name": "ReferencedStudySequence",
+                  "present": false,
+                  "empty": true
+                },
+                {
+                  "name": "StudyInstanceUID",
+                  "present": true,
+                  "empty": false
+                },
+                {
+                  "name": "RequestedProcedureID",
+                  "present": true,
+                  "empty": false
+                },
+                {
+                  "name": "RequestedProcedureDescription",
+                  "present": true,
+                  "empty": false
+                },
+                {
+                  "name": "RequestedProcedureCodeSequence",
+                  "present": false,
+                  "empty": true
+                },
+                {
+                  "name": "RequestedProcedurePriority",
+                  "present": false,
+                  "empty": true
+                },
+                {
+                  "name": "PatientTransportArrangements",
+                  "present": false,
+                  "empty": true
+                },
+                {
+                  "name": "ScheduledProcedureStepSequence.ScheduledStationAETitle",
+                  "present": true,
+                  "empty": false,
+                  "matched": true
+                },
+                {
+                  "name": "ScheduledProcedureStepSequence.ScheduledProcedureStepStartDate",
+                  "present": true,
+                  "empty": false,
+                  "matched": true
+                },
+                {
+                  "name": "ScheduledProcedureStepSequence.ScheduledProcedureStepStartTime",
+                  "present": true,
+                  "empty": false
+                },
+                {
+                  "name": "ScheduledProcedureStepSequence.Modality",
+                  "present": true,
+                  "empty": false,
+                  "matched": true
+                },
+                {
+                  "name": "ScheduledProcedureStepSequence.ScheduledPerformingPhysicianName",
+                  "present": true,
+                  "empty": true
+                },
+                {
+                  "name": "ScheduledProcedureStepSequence.ScheduledProcedureStepDescription",
+                  "present": true,
+                  "empty": false
+                },
+                {
+                  "name": "ScheduledProcedureStepSequence.ScheduledProtocolCodeSequence",
+                  "present": false,
+                  "empty": true
+                },
+                {
+                  "name": "ScheduledProcedureStepSequence.ScheduledStationName",
+                  "present": false,
+                  "empty": true
+                },
+                {
+                  "name": "ScheduledProcedureStepSequence.ScheduledProcedureStepLocation",
+                  "present": false,
+                  "empty": true
+                },
+                {
+                  "name": "ScheduledProcedureStepSequence.ScheduledProcedureStepID",
+                  "present": true,
+                  "empty": false
+                }
+              ]
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "id": "mwl.final_status",
+            "expected": "0x0000",
+            "actual": "0x0000",
+            "outcome": "pass"
+          },
+          {
+            "id": "mwl.item.identifier",
+            "subject": "item 1",
+            "expected": "ok",
+            "actual": "ok",
+            "outcome": "pass"
+          },
+          {
+            "id": "mwl.item.scheduled_steps",
+            "subject": "item 1",
+            "expected": "1",
+            "actual": "1",
+            "outcome": "pass",
+            "message": "items in the Scheduled Procedure Step Sequence"
+          },
+          {
+            "id": "mwl.item.return_keys",
+            "subject": "item 1",
+            "expected": "every Type 1 key with a value, every Type 2 key present",
+            "actual": "ConfidentialityConstraintOnPatientDataDescription absent; PatientState absent; PregnancyStatus absent; MedicalAlerts absent; Allergies absent; SpecialNeeds absent; AdmissionID absent; CurrentPatientLocation absent; ReferencedPatientSequence absent; ReferencedStudySequence absent; RequestedProcedurePriority absent; PatientTransportArrangements absent; ScheduledProcedureStepSequence.ScheduledStationName absent; ScheduledProcedureStepSequence.ScheduledProcedureStepLocation absent",
+            "outcome": "fail",
+            "message": "PS3.4 Table K.6-1"
+          },
+          {
+            "id": "mwl.item.matches",
+            "subject": "item 1",
+            "expected": "all keys match",
+            "actual": "all keys match",
+            "outcome": "pass"
+          },
+          {
+            "id": "mwl.item.character_set",
+            "subject": "item 1",
+            "expected": "all text decodes",
+            "actual": "all text decodes",
+            "outcome": "pass"
+          },
+          {
+            "id": "mwl.min_items",
+            "expected": "at least 1",
+            "actual": "1",
+            "outcome": "pass"
+          }
+        ],
+        "redactions": 0
+      }
+    }
+  ],
+  "versions": {
+    "dicom-validator": "0.9.0",
+    "dicom3tools": "1.00.snapshot.20260927113651",
+    "libredvt": "0.4.0-dev",
+    "openssl-library": "OpenSSL 3.5.10 1 Dec 2026",
+    "openssl-tls-groups": "secp256r1:secp384r1:secp521r1:x25519:x448:brainpoolP256r1tls13:brainpoolP384r1tls13:brainpoolP512r1tls13:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192:MLKEM512:MLKEM768:MLKEM1024:SecP256r1MLKEM768:X25519MLKEM768:SecP384r1MLKEM1024",
+    "openssl-tool": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+    "pydicom": "3.0.2",
+    "pynetdicom": "3.0.4",
+    "python": "3.12.16",
+    "standard-edition": "2026d",
+    "worker": "0.2.0"
+  },
+  "verdict": "fail"
+}

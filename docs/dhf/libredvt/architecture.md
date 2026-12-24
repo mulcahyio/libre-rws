@@ -522,7 +522,7 @@ probe result (DVT-SRS-165).
 
 Written 2026-12-23 by Hermes/Claude (issue #102, card W0) after the design
 spike in `evidence/v0.4-design/`. Requirements: `SRS.md` §18–§22; schema:
-`plan-schema.md` §6. Not implemented.
+`plan-schema.md` §6. Only `mwl` is built so far (card W1, `evidence/v0.4-mwl/`).
 
 ### 9.1 Where the work happens
 

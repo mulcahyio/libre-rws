@@ -101,6 +101,11 @@ v0.4 assurance activities (added to §4 when the cards are built):
   and the lab guard;
 - a comparison run of every bundled plan against 0.3.0 with 0 differences.
 
+Status 2026-12-24 (card W1, DRAFT for approval): all of these are done for the
+`mwl` step, results in `evidence/v0.4-mwl/`; they are repeated for each later
+card and on the release candidate. Of the controls above, DVT-SRS-191, -192
+and -200…206 are `Active`.
+
 ## 3. Residual risk
 
 With the controls verified, residual risk is acceptable for a test tool:

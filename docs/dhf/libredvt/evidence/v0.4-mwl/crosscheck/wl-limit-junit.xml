@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="LibreDVT" tests="1" failures="1" time="0.869">
+  <testsuite name="wl-limit" tests="1" failures="1" timestamp="2026-12-24T20:09:55Z" time="0.869">
+    <properties>
+      <property name="run_id" value="20261224-200955-07a801e9"></property>
+      <property name="plan_sha256" value="193a887ddef909a37e451774a8af7baa789e435684c9336a6d829702e9e81511"></property>
+      <property name="target" value="wl-lab (wl:11112, called AE WLM, calling AE DVTMOD, class lab)"></property>
+      <property name="verdict" value="fail"></property>
+      <property name="target.name" value="wl-lab"></property>
+      <property name="target.protocol" value="dimse"></property>
+      <property name="target.endpoint" value="wl:11112"></property>
+      <property name="target.class" value="lab"></property>
+      <property name="identity.implementation.1.class_uid" value="1.2.276.0.7230010.3.0.3.6.9"></property>
+      <property name="identity.implementation.1.version_name" value="OFFIS_DCMTK_369"></property>
+      <property name="version.dicom-validator" value="0.9.0"></property>
+      <property name="version.dicom3tools" value="1.00.snapshot.20260927113651"></property>
+      <property name="version.libredvt" value="0.4.0-dev"></property>
+      <property name="version.openssl-library" value="OpenSSL 3.5.10 1 Dec 2026"></property>
+      <property name="version.openssl-tls-groups" value="secp256r1:secp384r1:secp521r1:x25519:x448:brainpoolP256r1tls13:brainpoolP384r1tls13:brainpoolP512r1tls13:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192:MLKEM512:MLKEM768:MLKEM1024:SecP256r1MLKEM768:X25519MLKEM768:SecP384r1MLKEM1024"></property>
+      <property name="version.openssl-tool" value="OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)"></property>
+      <property name="version.pydicom" value="3.0.2"></property>
+      <property name="version.pynetdicom" value="3.0.4"></property>
+      <property name="version.python" value="3.12.16"></property>
+      <property name="version.standard-edition" value="2026d"></property>
+      <property name="version.worker" value="0.2.0"></property>
+    </properties>
+    <testcase name="q" classname="libredvt.mwl" time="0.412">
+      <properties>
+        <property name="verdict" value="fail"></property>
+        <property name="assertions" value="7 passed, 0 warned, 0 failed"></property>
+        <property name="target.protocol" value="dimse"></property>
+        <property name="target.endpoint" value="wl:11112"></property>
+        <property name="exchange.1" value="dimse A-ASSOCIATE wl:11112: completed (association accepted)"></property>
+        <property name="exchange.1.association.result" value="accepted"></property>
+        <property name="exchange.1.association.impl_class_uid" value="1.2.276.0.7230010.3.0.3.6.9"></property>
+        <property name="exchange.1.association.impl_version" value="OFFIS_DCMTK_369"></property>
+        <property name="exchange.1.association.context.1" value="1.2.840.10008.5.1.4.31 accepted 1.2.840.10008.1.2.1"></property>
+        <property name="exchange.2" value="dimse C-FIND (out) wl:11112: completed"></property>
+        <property name="exchange.3" value="dimse C-FIND (in) wl:11112: completed (status 0xFF00)"></property>
+        <property name="exchange.4" value="dimse C-FIND (in) wl:11112: completed (status 0xFF00)"></property>
+        <property name="exchange.5" value="dimse C-CANCEL (out) wl:11112: completed"></property>
+        <property name="exchange.6" value="dimse C-FIND (in) wl:11112: completed (status 0x0000)"></property>
+        <property name="exchange.7" value="dimse A-RELEASE wl:11112: completed"></property>
+        <property name="workflow.statement" value="These results are what the target answered in this run. They are not proof of IHE conformance."></property>
+        <property name="worklist.masked" value="no"></property>
+        <property name="worklist.items" value="1"></property>
+        <property name="worklist.key.ScheduledProcedureStepSequence.ScheduledStationAETitle" value="DVTMOD"></property>
+        <property name="worklist.key.ScheduledProcedureStepSequence.ScheduledProcedureStepStartDate" value="20261223-20261224"></property>
+        <property name="problem.1" value="limit: more than max_items (1) worklist items arrived; C-CANCEL sent: true"></property>
+      </properties>
+      <failure message="limit error: more than max_items (1) worklist items arrived; C-CANCEL sent: true" type="failed">limit error: more than max_items (1) worklist items arrived; C-CANCEL sent: true</failure>
+      <system-out>limit error: more than max_items (1) worklist items arrived; C-CANCEL sent: true&#xA;assertions:&#xA;  pass mwl.final_status: expected 0x0000, got 0x0000&#xA;  pass mwl.item.identifier item 1: expected ok, got ok&#xA;  pass mwl.item.scheduled_steps item 1: expected 1, got 1 (items in the Scheduled Procedure Step Sequence)&#xA;  pass mwl.item.return_keys item 1: expected every Type 1 key with a value, every Type 2 key present, got complete (PS3.4 Table K.6-1)&#xA;  pass mwl.item.matches item 1: expected all keys match, got all keys match&#xA;  pass mwl.item.character_set item 1: expected all text decodes, got all text decodes&#xA;  pass mwl.min_items: expected at least 1, got 2</system-out>
+    </testcase>
+  </testsuite>
+</testsuites>

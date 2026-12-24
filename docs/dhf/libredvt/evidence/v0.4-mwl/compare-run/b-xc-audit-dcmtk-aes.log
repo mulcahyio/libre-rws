@@ -1,0 +1,18 @@
+target: dcmtk-aes (dcmtk-aes:11112, called AE STORESCP, calling AE LIBREDVT, TLS 1.2+, class lab)
+failed   negotiate-verification   associate tls error: TLS-HANDSHAKE: the target sent a TLS alert: SSLV3_ALERT_HANDSHAKE_FAILURE; TLS: not established
+failed   echo-over-tls            echo      TLS error: the target sent a TLS alert: SSLV3_ALERT_HANDSHAKE_FAILURE
+passed   plaintext-refused        tls_reject 1 assertion(s) checked; verdict pass
+failed   tls10-refused            tls_reject fail tls_reject.refused TLS 1.0 only: expected refused, got accepted handshake_completed: handshake completed with TLSv1
+failed   tls11-refused            tls_reject fail tls_reject.refused TLS 1.1 only: expected refused, got accepted handshake_completed: handshake completed with TLSv1.1
+identity: TLS TLSv1, TLSv1.1, cipher AES128-SHA
+identity: certificate "O=LibreDVT RC verification,CN=dcmtk-peer" issued by "O=LibreDVT RC verification,CN=dvt06-test-ca", valid until 2026-12-26T20:38:02.000Z (valid at the start of the run, 1 day(s) left), SHA-256 cf82cef3317029a0a051f155bb215a3bc79e391d15299f4868735a3ab119a856, verified
+identity: key exchange TLSv1.2, group RSA (classical), by a probe with the default offer at 2026-12-24T20:39:12Z; authentication: classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035) (information only; Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps.)
+identity: certificate algorithms CN=dcmtk-peer,O=LibreDVT RC verification: key RSA 2048, signature SHA256-RSA, flagged (RSA-2048 key (below 3072 bits, SDP §4.2 rule 3)); classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)
+identity: certificate algorithms CN=dvt06-test-ca,O=LibreDVT RC verification: key RSA 2048, signature SHA256-RSA, flagged (RSA-2048 key (below 3072 bits, SDP §4.2 rule 3)); classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)
+tls settings: TLS 1.2 or later; legacy cipher suites: refuse; old-version probes: allowed; client certificate: no; trust: configured CA file; revocation: check (lookups off, 0 CRL file(s)); client certificate on C-MOVE to LibreDVT: required
+failed TLS handshakes: 2
+failed TLS handshake: target dcmtk-aes, called AE STORESCP, dcmtk-aes:11112, step negotiate-verification: tls error: the target sent a TLS alert: SSLV3_ALERT_HANDSHAKE_FAILURE (offered TLS 1.2 or later, forward-secret suites only)
+failed TLS handshake: target dcmtk-aes, called AE STORESCP, dcmtk-aes:11112, step echo-over-tls: tls error: the target sent a TLS alert: SSLV3_ALERT_HANDSHAKE_FAILURE (offered TLS 1.2 or later, forward-secret suites only)
+revocation: not checked: no revocation source (no CRL file, no lookups allowed, no OCSP response stapled) (policy check, OCSP response stapled: no)
+revocation: certificate CN=dcmtk-peer,O=LibreDVT RC verification: no_source
+verdict: fail (Generic DICOM TLS audit)

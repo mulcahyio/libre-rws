@@ -335,7 +335,9 @@ details the tables above leave open. **DRAFT for approval.**
 ## 6. v0.4 additions: workflow services (DRAFT)
 
 Written 2026-12-23 by Hermes/Claude (issue #102, card W0). The `mwl`
-step is implemented in W1; the remaining workflow steps remain unimplemented.
+step is built and verified (card W1, issue #107, `evidence/v0.4-mwl/`),
+except its `profile` field, which is refused at run time (DVT-SRS-207 is
+open: `evidence/v0.4-mwl/rad-5-return-keys.md`). The other workflow steps are not implemented.
 Requirements: `SRS.md` §18–§22. All new steps are for `dimse` targets. The
 rules of §1 apply.
 
@@ -365,6 +367,13 @@ rules of §1 apply.
 At least one matching key is required. Reason: PS3.4 K.4.1.3.1 says a query
 without one has no matches, but DCMTK and Orthanc both return the whole
 worklist (`evidence/v0.4-design/`).
+
+Also refused: a key without a value, a name key made of wild cards only,
+`min_items` or more `expect_items` than `max_items`, and an expected item
+listed twice. `today` is the local date of the machine LibreDVT runs on. A
+date range and a time range together are one period, from the first date and
+time to the last (PS3.4 Table K.6-1). `timeout` covers the whole query, from
+the request to the final response.
 
 ### 6.2 `mpps`
 

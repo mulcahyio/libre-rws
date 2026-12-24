@@ -49,6 +49,7 @@ type Evidence struct {
 	Target     TargetInfo  `json:"target"`
 	Exchanges  []Exchange  `json:"exchanges"`
 	Instances  []Instance  `json:"instances,omitempty"`
+	Worklist   *Worklist   `json:"worklist,omitempty"` // mwl (evidence-model.md §8)
 	Assertions []Assertion `json:"assertions"`
 	Errors     []Problem   `json:"errors,omitempty"`
 	Redactions int         `json:"redactions"`
@@ -76,6 +77,8 @@ type Exchange struct {
 	Association *AssociationInfo `json:"association,omitempty"`
 	HTTP        *HTTPInfo        `json:"http,omitempty"`
 	DIMSEStatus string           `json:"dimse_status,omitempty"`
+	Direction   string           `json:"direction,omitempty"` // out or in (DVT-SRS-196)
+	DIMSE       *DIMSEInfo       `json:"dimse,omitempty"`
 	Probe       *ProbeInfo       `json:"probe,omitempty"` // TLS-PROBE exchanges (DVT-SRS-165)
 }
 
@@ -358,6 +361,9 @@ func (e *Evidence) Check() error {
 		if x.Operation == "" || x.Endpoint == "" {
 			add("exchange %d: operation and endpoint are required", i+1)
 		}
+		if !oneOf(x.Direction, "", DirOut, DirIn) {
+			add("exchange %d: direction %q", i+1, x.Direction)
+		}
 		if pr := x.Probe; pr != nil {
 			if !oneOf(pr.Offer, "default", "classical", "pq", "cnsa", "tls12") || !oneOf(pr.Outcome, "completed", "refused", "problem") {
 				add("exchange %d: probe offer %q, outcome %q", i+1, pr.Offer, pr.Outcome)
@@ -382,6 +388,9 @@ func (e *Evidence) Check() error {
 		if !oneOf(p.Kind, ProblemEngine, ProblemProtocol, ProblemTimeout, ProblemConnectionClosed, ProblemTLS, ProblemLimit, ProblemConfig, ProblemGuard) {
 			add("problem %d: kind %q", i+1, p.Kind)
 		}
+	}
+	if w := e.Worklist; w != nil && w.Masked && w.holdsValue() {
+		add("masked worklist holds a returned value")
 	}
 	if e.Redactions < 0 {
 		add("redactions is negative")

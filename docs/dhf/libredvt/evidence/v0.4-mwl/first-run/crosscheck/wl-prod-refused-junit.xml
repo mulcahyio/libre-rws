@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="LibreDVT" tests="1" failures="1" time="0.451">
+  <testsuite name="wl-prod-refused" tests="1" failures="1" timestamp="2026-12-24T20:03:52Z" time="0.451">
+    <properties>
+      <property name="run_id" value="20261224-200352-9b1e2d00"></property>
+      <property name="plan_sha256" value="17a624f385030802367bb537790baab351b2c5317068b9c272a62bac3ab71e22"></property>
+      <property name="target" value="wl-prod (wl:11112, called AE WLM, calling AE DVTMOD, class production)"></property>
+      <property name="verdict" value="fail"></property>
+      <property name="target.name" value="wl-prod"></property>
+      <property name="target.protocol" value="dimse"></property>
+      <property name="target.endpoint" value="wl:11112"></property>
+      <property name="target.class" value="production"></property>
+      <property name="version.dicom-validator" value="0.9.0"></property>
+      <property name="version.dicom3tools" value="1.00.snapshot.20260927113651"></property>
+      <property name="version.libredvt" value="0.4.0-dev"></property>
+      <property name="version.openssl-library" value="OpenSSL 3.5.10 1 Dec 2026"></property>
+      <property name="version.openssl-tls-groups" value="secp256r1:secp384r1:secp521r1:x25519:x448:brainpoolP256r1tls13:brainpoolP384r1tls13:brainpoolP512r1tls13:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192:MLKEM512:MLKEM768:MLKEM1024:SecP256r1MLKEM768:X25519MLKEM768:SecP384r1MLKEM1024"></property>
+      <property name="version.openssl-tool" value="OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)"></property>
+      <property name="version.pydicom" value="3.0.2"></property>
+      <property name="version.pynetdicom" value="3.0.4"></property>
+      <property name="version.python" value="3.12.16"></property>
+      <property name="version.standard-edition" value="2026d"></property>
+      <property name="version.worker" value="0.2.0"></property>
+    </properties>
+    <testcase name="q" classname="libredvt.mwl" time="0.000">
+      <properties>
+        <property name="verdict" value="fail"></property>
+        <property name="assertions" value="0 passed, 0 warned, 0 failed"></property>
+        <property name="target.protocol" value="dimse"></property>
+        <property name="target.endpoint" value="wl:11112"></property>
+        <property name="problem.1" value="guard: refused, nothing was sent: mwl against wl-prod (class production): patient_id and patient_name are not allowed (DVT-SRS-191)"></property>
+      </properties>
+      <failure message="guard error: refused, nothing was sent: mwl against wl-prod (class production): patient_id and patient_name are not allowed (DVT-SRS-191)" type="failed">guard error: refused, nothing was sent: mwl against wl-prod (class production): patient_id and patient_name are not allowed (DVT-SRS-191)</failure>
+      <system-out>guard error: refused, nothing was sent: mwl against wl-prod (class production): patient_id and patient_name are not allowed (DVT-SRS-191)&#xA;assertions:</system-out>
+    </testcase>
+  </testsuite>
+</testsuites>

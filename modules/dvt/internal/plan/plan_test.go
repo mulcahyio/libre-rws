@@ -100,32 +100,69 @@ func TestValidAET(t *testing.T) {
 	}
 }
 
-// Verifies: DVT-SRS-200 DVT-SRS-201 DVT-SRS-202 DVT-SRS-203 DVT-SRS-204 DVT-SRS-205 DVT-SRS-206 DVT-SRS-207
-func TestMWLValidation(t *testing.T) {
-	valid := `name: mwl
-target: t
-steps:
-  - id: q
-    type: mwl
-    station_aet: MODALITY
-    start_date: today
-    min_items: 1
-`
-	p, err := Parse([]byte(valid), ".")
+func mwlPlan(fields string) error {
+	_, err := Parse([]byte("name: q\ntarget: t\nsteps:\n  - {id: q, type: mwl, "+fields+"}\n"), "/plans")
+	return err
+}
+
+// Verifies: DVT-SRS-195, DVT-SRS-200, DVT-SRS-204
+func TestMWLPlanFields(t *testing.T) {
+	for _, ok := range []string{
+		"station_aet: CT1, start_date: today, min_items: 1",
+		"start_date: 20261223-20270102, start_time: 220000-060000, expect_none: true",
+		"start_date: 20261223, start_time: 080000-170000, modality: CT, max_items: 1000, min_items: 1000",
+		`patient_id: "0012", patient_name: "LIBREDVT^*", performing_physician: "D?C*", expect_items: [{accession_number: A1}, {sps_id: S1}]`,
+		"modality: MR, profile: ihe-rad-5, min_items: 1",
+	} {
+		if err := mwlPlan(ok); err != nil {
+			t.Errorf("%s: %v", ok, err)
+		}
+	}
+	for name, bad := range map[string]string{
+		"no matching key":            "min_items: 1",
+		"no expectation":             "modality: CT",
+		"expect_none false only":     "modality: CT, expect_none: false",
+		"none and minimum":           "modality: CT, expect_none: true, min_items: 1",
+		"none and items":             "modality: CT, expect_none: true, expect_items: [{sps_id: S1}]",
+		"empty key":                  `modality: CT, station_aet: "", min_items: 1`,
+		"wild card station":          `station_aet: "CT*", min_items: 1`,
+		"wild card patient id":       `patient_id: "1*", min_items: 1`,
+		"name that matches all":      `patient_name: "*", min_items: 1`,
+		"two values":                 `patient_id: 'A\B', min_items: 1`,
+		"not a date":                 "start_date: 20261324, min_items: 1",
+		"dates in the wrong order":   "start_date: 20261224-20261223, min_items: 1",
+		"open range":                 `start_date: "20261224-", min_items: 1`,
+		"time without date":          "start_time: 080000-090000, min_items: 1",
+		"not a time":                 "start_date: today, start_time: 080000-250000, min_items: 1",
+		"time in the wrong order":    "start_date: today, start_time: 090000-080000, min_items: 1",
+		"limit 0":                    "modality: CT, max_items: 0, min_items: 1",
+		"limit 1001":                 "modality: CT, max_items: 1001, min_items: 1",
+		"minimum 0":                  "modality: CT, min_items: 0",
+		"minimum above the limit":    "modality: CT, min_items: 101",
+		"other profile":              "modality: CT, profile: swf, min_items: 1",
+		"item with both":             "modality: CT, expect_items: [{accession_number: A1, sps_id: S1}]",
+		"item with none":             "modality: CT, expect_items: [{}]",
+		"item twice":                 "modality: CT, expect_items: [{sps_id: S1}, {sps_id: S1}]",
+		"unknown field in an item":   "modality: CT, expect_items: [{patient_id: P1}]",
+		"field of another step type": "modality: CT, min_items: 1, studies: [1.2.3]",
+	} {
+		if mwlPlan(bad) == nil {
+			t.Errorf("%s: accepted", name)
+		}
+	}
+	p, err := Parse([]byte("name: q\ntarget: t\nsteps:\n  - {id: q, type: mwl, modality: CT, min_items: 1}\n"), "/plans")
 	if err != nil {
-		t.Fatalf("valid MWL plan rejected: %v", err)
+		t.Fatal(err)
 	}
-	if p.Steps[0].Type != MWL {
-		t.Fatalf("type = %q, want %q", p.Steps[0].Type, MWL)
+	if p.CheckTarget("t", ProtocolDIMSE, false) != nil || p.CheckTarget("t", ProtocolDICOMweb, true) == nil {
+		t.Error("mwl must run against DIMSE targets only")
 	}
-	invalid := `name: mwl
-target: t
-steps:
-  - id: q
-    type: mwl
-    expect_none: true
-`
-	if _, err := Parse([]byte(invalid), "."); err == nil {
-		t.Fatal("invalid MWL shape accepted")
+}
+
+func TestDateRangeDays(t *testing.T) {
+	for s, want := range map[string]int{"today": 1, "20261223": 1, "20261228-20270103": 7, "20261228-20270104": 8, "": 0, "x": 0, "20270103-20261228": 0} {
+		if got := DateRangeDays(s); got != want {
+			t.Errorf("%q: %d days, want %d", s, got, want)
+		}
 	}
 }

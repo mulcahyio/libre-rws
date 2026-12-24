@@ -191,7 +191,7 @@ func (f *fake) MWL(_ context.Context, _ engine.Peer, q engine.MwlRequest) (engin
 	if f.mwl != nil {
 		return f.mwl(q), "{}", f.err
 	}
-	return engine.MwlResult{Associated: true, FinalStatus: ip(0), Masked: q.MaskValues}, "{}", f.err
+	return engine.MwlResult{}, "{}", f.err
 }
 
 func (f *fake) Move(_ context.Context, _ engine.Peer, _ engine.SCP, _ string, studies []string, _ int) (engine.MoveResult, string, error) {

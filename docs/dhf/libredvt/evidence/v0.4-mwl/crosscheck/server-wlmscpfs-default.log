@@ -1,0 +1,204 @@
+W: (notice: dcmdata auto correction disabled.)
+I: Association Received (boring_fermat:DVTMOD -> WLM)
+I: Association Acknowledged (Max Send PDV: 16370)
+I: ===================== INCOMING DIMSE MESSAGE ====================
+I: Message Type                  : C-FIND RQ
+I: Presentation Context ID       : 1
+I: Message ID                    : 1
+I: Affected SOP Class UID        : FINDModalityWorklistInformationModel
+I: Data Set                      : present
+I: Priority                      : low
+I: ======================= END DIMSE MESSAGE =======================
+I: Find SCP Request Identifiers:
+I: 
+I: # Dicom-Data-Set
+I: # Used TransferSyntax: Little Endian Explicit
+I: (0008,0050) SH (no value available)                     #   0, 0 AccessionNumber
+I: (0008,0090) PN (no value available)                     #   0, 0 ReferringPhysicianName
+I: (0008,1110) SQ (Sequence with explicit length #=1)      #  24, 1 ReferencedStudySequence
+I:   (fffe,e000) na (Item with explicit length #=2)          #  16, 1 Item
+I:     (0008,1150) UI (no value available)                     #   0, 0 ReferencedSOPClassUID
+I:     (0008,1155) UI (no value available)                     #   0, 0 ReferencedSOPInstanceUID
+I:   (fffe,e00d) na (ItemDelimitationItem for re-encoding)   #   0, 0 ItemDelimitationItem
+I: (fffe,e0dd) na (SequenceDelimitationItem for re-encod.) #   0, 0 SequenceDelimitationItem
+I: (0008,1120) SQ (Sequence with explicit length #=1)      #  24, 1 ReferencedPatientSequence
+I:   (fffe,e000) na (Item with explicit length #=2)          #  16, 1 Item
+I:     (0008,1150) UI (no value available)                     #   0, 0 ReferencedSOPClassUID
+I:     (0008,1155) UI (no value available)                     #   0, 0 ReferencedSOPInstanceUID
+I:   (fffe,e00d) na (ItemDelimitationItem for re-encoding)   #   0, 0 ItemDelimitationItem
+I: (fffe,e0dd) na (SequenceDelimitationItem for re-encod.) #   0, 0 SequenceDelimitationItem
+I: (0010,0010) PN (no value available)                     #   0, 0 PatientName
+I: (0010,0020) LO (no value available)                     #   0, 0 PatientID
+I: (0010,0030) DA (no value available)                     #   0, 0 PatientBirthDate
+I: (0010,0040) CS (no value available)                     #   0, 0 PatientSex
+I: (0010,1030) DS (no value available)                     #   0, 0 PatientWeight
+I: (0010,2000) LO (no value available)                     #   0, 0 MedicalAlerts
+I: (0010,2110) LO (no value available)                     #   0, 0 Allergies
+I: (0010,21c0) US (no value available)                     #   0, 0 PregnancyStatus
+I: (0020,000d) UI (no value available)                     #   0, 0 StudyInstanceUID
+I: (0032,1032) PN (no value available)                     #   0, 0 RequestingPhysician
+I: (0032,1060) LO (no value available)                     #   0, 0 RequestedProcedureDescription
+I: (0032,1064) SQ (Sequence with explicit length #=1)      #  24, 1 RequestedProcedureCodeSequence
+I:   (fffe,e000) na (Item with explicit length #=2)          #  16, 1 Item
+I:     (0008,0100) SH (no value available)                     #   0, 0 CodeValue
+I:     (0008,0102) SH (no value available)                     #   0, 0 CodingSchemeDesignator
+I:   (fffe,e00d) na (ItemDelimitationItem for re-encoding)   #   0, 0 ItemDelimitationItem
+I: (fffe,e0dd) na (SequenceDelimitationItem for re-encod.) #   0, 0 SequenceDelimitationItem
+I: (0038,0010) LO (no value available)                     #   0, 0 AdmissionID
+I: (0038,0050) LO (no value available)                     #   0, 0 SpecialNeeds
+I: (0038,0300) LO (no value available)                     #   0, 0 CurrentPatientLocation
+I: (0038,0500) LO (no value available)                     #   0, 0 PatientState
+I: (0040,0100) SQ (Sequence with explicit length #=1)      # 132, 1 ScheduledProcedureStepSequence
+I:   (fffe,e000) na (Item with explicit length #=10)         # 124, 1 Item
+I:     (0008,0060) CS [CT]                                     #   2, 1 Modality
+I:     (0040,0001) AE [DVTMOD]                                 #   6, 1 ScheduledStationAETitle
+I:     (0040,0002) DA [20261223]                               #   8, 1 ScheduledProcedureStepStartDate
+I:     (0040,0003) TM (no value available)                     #   0, 0 ScheduledProcedureStepStartTime
+I:     (0040,0006) PN (no value available)                     #   0, 0 ScheduledPerformingPhysicianName
+I:     (0040,0007) LO (no value available)                     #   0, 0 ScheduledProcedureStepDescription
+I:     (0040,0008) SQ (Sequence with explicit length #=1)      #  24, 1 ScheduledProtocolCodeSequence
+I:       (fffe,e000) na (Item with explicit length #=2)          #  16, 1 Item
+I:         (0008,0100) SH (no value available)                     #   0, 0 CodeValue
+I:         (0008,0102) SH (no value available)                     #   0, 0 CodingSchemeDesignator
+I:       (fffe,e00d) na (ItemDelimitationItem for re-encoding)   #   0, 0 ItemDelimitationItem
+I:     (fffe,e0dd) na (SequenceDelimitationItem for re-encod.) #   0, 0 SequenceDelimitationItem
+I:     (0040,0009) SH (no value available)                     #   0, 0 ScheduledProcedureStepID
+I:     (0040,0010) SH (no value available)                     #   0, 0 ScheduledStationName
+I:     (0040,0011) SH (no value available)                     #   0, 0 ScheduledProcedureStepLocation
+I:   (fffe,e00d) na (ItemDelimitationItem for re-encoding)   #   0, 0 ItemDelimitationItem
+I: (fffe,e0dd) na (SequenceDelimitationItem for re-encod.) #   0, 0 SequenceDelimitationItem
+I: (0040,1001) SH (no value available)                     #   0, 0 RequestedProcedureID
+I: (0040,1003) SH (no value available)                     #   0, 0 RequestedProcedurePriority
+I: (0040,1004) LO (no value available)                     #   0, 0 PatientTransportArrangements
+I: (0040,3001) LO (no value available)                     #   0, 0 ConfidentialityConstraintOnPatientDataDescription
+I: 
+I: =============================
+I: Checking the search mask
+I: Expanded Find SCP Request Identifiers:
+I: 
+I: # Dicom-Data-Set
+I: # Used TransferSyntax: Little Endian Explicit
+I: (0008,0050) SH (no value available)                     #   0, 0 AccessionNumber
+I: (0008,0090) PN (no value available)                     #   0, 0 ReferringPhysicianName
+I: (0008,1110) SQ (Sequence with explicit length #=1)      #  24, 1 ReferencedStudySequence
+I:   (fffe,e000) na (Item with explicit length #=2)          #  16, 1 Item
+I:     (0008,1150) UI (no value available)                     #   0, 0 ReferencedSOPClassUID
+I:     (0008,1155) UI (no value available)                     #   0, 0 ReferencedSOPInstanceUID
+I:   (fffe,e00d) na (ItemDelimitationItem for re-encoding)   #   0, 0 ItemDelimitationItem
+I: (fffe,e0dd) na (SequenceDelimitationItem for re-encod.) #   0, 0 SequenceDelimitationItem
+I: (0008,1120) SQ (Sequence with explicit length #=1)      #  24, 1 ReferencedPatientSequence
+I:   (fffe,e000) na (Item with explicit length #=2)          #  16, 1 Item
+I:     (0008,1150) UI (no value available)                     #   0, 0 ReferencedSOPClassUID
+I:     (0008,1155) UI (no value available)                     #   0, 0 ReferencedSOPInstanceUID
+I:   (fffe,e00d) na (ItemDelimitationItem for re-encoding)   #   0, 0 ItemDelimitationItem
+I: (fffe,e0dd) na (SequenceDelimitationItem for re-encod.) #   0, 0 SequenceDelimitationItem
+I: (0010,0010) PN (no value available)                     #   0, 0 PatientName
+I: (0010,0020) LO (no value available)                     #   0, 0 PatientID
+I: (0010,0030) DA (no value available)                     #   0, 0 PatientBirthDate
+I: (0010,0040) CS (no value available)                     #   0, 0 PatientSex
+I: (0010,1030) DS (no value available)                     #   0, 0 PatientWeight
+I: (0010,2000) LO (no value available)                     #   0, 0 MedicalAlerts
+I: (0010,2110) LO (no value available)                     #   0, 0 Allergies
+I: (0010,21c0) US (no value available)                     #   0, 0 PregnancyStatus
+I: (0020,000d) UI (no value available)                     #   0, 0 StudyInstanceUID
+I: (0032,1032) PN (no value available)                     #   0, 0 RequestingPhysician
+I: (0032,1060) LO (no value available)                     #   0, 0 RequestedProcedureDescription
+I: (0032,1064) SQ (Sequence with explicit length #=1)      #  24, 1 RequestedProcedureCodeSequence
+I:   (fffe,e000) na (Item with explicit length #=2)          #  16, 1 Item
+I:     (0008,0100) SH (no value available)                     #   0, 0 CodeValue
+I:     (0008,0102) SH (no value available)                     #   0, 0 CodingSchemeDesignator
+I:   (fffe,e00d) na (ItemDelimitationItem for re-encoding)   #   0, 0 ItemDelimitationItem
+I: (fffe,e0dd) na (SequenceDelimitationItem for re-encod.) #   0, 0 SequenceDelimitationItem
+I: (0038,0010) LO (no value available)                     #   0, 0 AdmissionID
+I: (0038,0050) LO (no value available)                     #   0, 0 SpecialNeeds
+I: (0038,0300) LO (no value available)                     #   0, 0 CurrentPatientLocation
+I: (0038,0500) LO (no value available)                     #   0, 0 PatientState
+I: (0040,0100) SQ (Sequence with explicit length #=1)      # 132, 1 ScheduledProcedureStepSequence
+I:   (fffe,e000) na (Item with explicit length #=10)         # 124, 1 Item
+I:     (0008,0060) CS [CT]                                     #   2, 1 Modality
+I:     (0040,0001) AE [DVTMOD]                                 #   6, 1 ScheduledStationAETitle
+I:     (0040,0002) DA [20261223]                               #   8, 1 ScheduledProcedureStepStartDate
+I:     (0040,0003) TM (no value available)                     #   0, 0 ScheduledProcedureStepStartTime
+I:     (0040,0006) PN (no value available)                     #   0, 0 ScheduledPerformingPhysicianName
+I:     (0040,0007) LO (no value available)                     #   0, 0 ScheduledProcedureStepDescription
+I:     (0040,0008) SQ (Sequence with explicit length #=1)      #  24, 1 ScheduledProtocolCodeSequence
+I:       (fffe,e000) na (Item with explicit length #=2)          #  16, 1 Item
+I:         (0008,0100) SH (no value available)                     #   0, 0 CodeValue
+I:         (0008,0102) SH (no value available)                     #   0, 0 CodingSchemeDesignator
+I:       (fffe,e00d) na (ItemDelimitationItem for re-encoding)   #   0, 0 ItemDelimitationItem
+I:     (fffe,e0dd) na (SequenceDelimitationItem for re-encod.) #   0, 0 SequenceDelimitationItem
+I:     (0040,0009) SH (no value available)                     #   0, 0 ScheduledProcedureStepID
+I:     (0040,0010) SH (no value available)                     #   0, 0 ScheduledStationName
+I:     (0040,0011) SH (no value available)                     #   0, 0 ScheduledProcedureStepLocation
+I:   (fffe,e00d) na (ItemDelimitationItem for re-encoding)   #   0, 0 ItemDelimitationItem
+I: (fffe,e0dd) na (SequenceDelimitationItem for re-encod.) #   0, 0 SequenceDelimitationItem
+I: (0040,1001) SH (no value available)                     #   0, 0 RequestedProcedureID
+I: (0040,1003) SH (no value available)                     #   0, 0 RequestedProcedurePriority
+I: (0040,1004) LO (no value available)                     #   0, 0 PatientTransportArrangements
+I: (0040,3001) LO (no value available)                     #   0, 0 ConfidentialityConstraintOnPatientDataDescription
+I: 
+I: =============================
+I: Determining matching records from worklist files
+I: Checking whether worklist file "/wl/WLM/1.wl" is complete
+W: Added missing type 2 sequence attribute (0008,1110) to the current record
+W: Added missing type 2 sequence attribute (0008,1120) to the current record
+I: Information from worklist file "/wl/WLM/1.wl" matches query
+I: Checking whether worklist file "/wl/WLM/2.wl" is complete
+W: Added missing type 2 sequence attribute (0008,1110) to the current record
+W: Added missing type 2 sequence attribute (0008,1120) to the current record
+I: Information from worklist file "/wl/WLM/2.wl" does not match query
+I: Checking whether worklist file "/wl/WLM/3.wl" is complete
+W: Added missing type 2 sequence attribute (0008,1110) to the current record
+W: Added missing type 2 sequence attribute (0008,1120) to the current record
+I: Information from worklist file "/wl/WLM/3.wl" does not match query
+I: Matching results: 1 matching records found in worklist files
+I:   Processing matching result no. 0
+I: =============================
+I: Worklist Find SCP Response 1 (Pending)
+I: 
+I: # Dicom-Data-Set
+I: # Used TransferSyntax: Little Endian Explicit
+I: (0008,0050) SH [ZQXA1 ]                                 #   6, 1 AccessionNumber
+I: (0008,0090) PN [LIBREDVT^ZQXDOC ]                       #  16, 1 ReferringPhysicianName
+I: (0008,1110) SQ (Sequence with explicit length #=0)      #  24, 1 ReferencedStudySequence
+I: (fffe,e0dd) na (SequenceDelimitationItem for re-encod.) #   0, 0 SequenceDelimitationItem
+I: (0008,1120) SQ (Sequence with explicit length #=0)      #  24, 1 ReferencedPatientSequence
+I: (fffe,e0dd) na (SequenceDelimitationItem for re-encod.) #   0, 0 SequenceDelimitationItem
+I: (0010,0010) PN [LIBREDVT^ZQXJ�rg1 ]                     #  18, 1 PatientName
+I: (0010,0020) LO [ZQXID1]                                 #   6, 1 PatientID
+I: (0010,0030) DA [19010203]                               #   8, 1 PatientBirthDate
+I: (0010,0040) CS [O ]                                     #   2, 1 PatientSex
+I: (0010,1030) DS (no value available)                     #   0, 0 PatientWeight
+I: (0010,2000) LO (no value available)                     #   0, 0 MedicalAlerts
+I: (0010,2110) LO (no value available)                     #   0, 0 Allergies
+I: (0010,21c0) US 4                                        #   2, 1 PregnancyStatus
+I: (0020,000d) UI [1.3.6.1.4.1.67686.9.3.1000.1]           #  28, 1 StudyInstanceUID
+I: (0032,1032) PN [LIBREDVT^ZQXDOC ]                       #  16, 1 RequestingPhysician
+I: (0032,1060) LO [ZQX PROCEDURE ]                         #  14, 1 RequestedProcedureDescription
+I: (0038,0010) LO (no value available)                     #   0, 0 AdmissionID
+I: (0038,0050) LO (no value available)                     #   0, 0 SpecialNeeds
+I: (0038,0300) LO (no value available)                     #   0, 0 CurrentPatientLocation
+I: (0038,0500) LO (no value available)                     #   0, 0 PatientState
+I: (0040,0100) SQ (Sequence with explicit length #=1)      # 132, 1 ScheduledProcedureStepSequence
+I:   (fffe,e000) na (Item with explicit length #=9)          # 124, 1 Item
+I:     (0008,0060) CS [CT]                                     #   2, 1 Modality
+I:     (0040,0001) AE [DVTMOD]                                 #   6, 1 ScheduledStationAETitle
+I:     (0040,0002) DA [20261223]                               #   8, 1 ScheduledProcedureStepStartDate
+I:     (0040,0003) TM [090000]                                 #   6, 1 ScheduledProcedureStepStartTime
+I:     (0040,0006) PN (no value available)                     #   0, 0 ScheduledPerformingPhysicianName
+I:     (0040,0007) LO [ZQX STEP]                               #   8, 1 ScheduledProcedureStepDescription
+I:     (0040,0009) SH [ZQXS1 ]                                 #   6, 1 ScheduledProcedureStepID
+I:     (0040,0010) SH (no value available)                     #   0, 0 ScheduledStationName
+I:     (0040,0011) SH (no value available)                     #   0, 0 ScheduledProcedureStepLocation
+I:   (fffe,e00d) na (ItemDelimitationItem for re-encoding)   #   0, 0 ItemDelimitationItem
+I: (fffe,e0dd) na (SequenceDelimitationItem for re-encod.) #   0, 0 SequenceDelimitationItem
+I: (0040,1001) SH [ZQXR1 ]                                 #   6, 1 RequestedProcedureID
+I: (0040,1003) SH (no value available)                     #   0, 0 RequestedProcedurePriority
+I: (0040,1004) LO (no value available)                     #   0, 0 PatientTransportArrangements
+I: (0040,3001) LO (no value available)                     #   0, 0 ConfidentialityConstraintOnPatientDataDescription
+I: 
+I: -----------------------------
+I: Worklist Find SCP Response 2 (Success)
+I: Association Release
+I: +++++++++++++++++++++++++++++
+I: Cleaned up after child (7)
