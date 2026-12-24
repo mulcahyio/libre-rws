@@ -452,7 +452,8 @@ tester, and the inventory gives the reason for each:
 
 ## v0.4 threat model additions: workflow services (DRAFT)
 
-Added 2026-12-23 by Hermes/Claude (issue #102, card W0). Not implemented.
+Added 2026-12-23 by Hermes/Claude (issue #102, card W0). Only the `mwl`
+parts are built so far (card W1, `evidence/v0.4-mwl/`).
 
 ### What changes
 

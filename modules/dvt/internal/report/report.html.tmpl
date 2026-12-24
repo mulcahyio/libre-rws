@@ -147,7 +147,7 @@
   <h3>Exchanges</h3>
   <div class="scroll"><table>
     <tr><th>#</th><th>Protocol</th><th>Operation</th><th>Endpoint</th><th>Outcome</th><th>Result</th><th>Time</th></tr>
-    {{range $e.Exchanges}}<tr><td>{{.Seq}}</td><td>{{.Protocol}}</td><td class="mono">{{.Operation}}</td><td class="mono wrap">{{.Endpoint}}</td>
+    {{range $e.Exchanges}}<tr><td>{{.Seq}}</td><td>{{.Protocol}}</td><td class="mono">{{xop .}}</td><td class="mono wrap">{{.Endpoint}}</td>
     <td><span class="badge {{if eq .Outcome "error"}}fail{{else}}muted{{end}}">{{.Outcome}}</span></td><td>{{xresult .}}</td><td class="nowrap">{{.DurationMS}} ms</td></tr>{{end}}
   </table></div>
   {{if probes $e}}
@@ -216,6 +216,19 @@
     <td>{{pixels .PixelSHA256Sent .PixelSHA256Received}}</td><td class="mono wrap">{{.RetrieveURL}}</td></tr>{{end}}
   </table></div>
   {{end}}
+  {{- with $e.Worklist}}
+  <h3>Worklist</h3>
+  <p class="muted">{{workflow}}</p>
+  <dl class="meta">
+    {{range .Keys}}<dt>{{.Name}}</dt><dd class="mono">{{.Value}}</dd>{{end}}
+    <dt>Returned values</dt><dd>{{if .Masked}}dropped: not a lab target{{else}}kept: lab target{{end}}</dd>
+  </dl>
+  {{range .Items}}<details><summary>Item {{.Index}}</summary>
+  <div class="scroll"><table>
+    <tr><th>Attribute</th><th>Present</th><th>Empty</th><th>Matches the key</th><th>Value</th></tr>
+    {{range .Attributes}}<tr><td class="mono">{{.Name}}</td><td>{{yesno .Present}}</td><td>{{yesno .Empty}}</td><td>{{matched .Matched}}</td><td class="wrap">{{.Value}}</td></tr>{{end}}
+  </table></div></details>{{end}}
+  {{- end}}
   {{if $e.Assertions}}
   <h3>Assertions</h3>
   <div class="scroll"><table>

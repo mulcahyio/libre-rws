@@ -1,0 +1,147 @@
+{
+  "id": "20261224-200348-9d558912",
+  "plan": "wl-none-minimum",
+  "plan_sha256": "77dcc00632b56d2596f73ca86df34220eea2e28d946d008cd31fe3d670ea28f1",
+  "target": "wl-lab",
+  "target_desc": "wl-lab (wl:11112, called AE WLM, calling AE DVTMOD, class lab)",
+  "target_info": {
+    "name": "wl-lab",
+    "class": "lab",
+    "protocol": "dimse",
+    "endpoint": "wl:11112"
+  },
+  "started": "2026-12-24T20:03:48.025533946Z",
+  "finished": "2026-12-24T20:03:48.855442142Z",
+  "steps": [
+    {
+      "id": "q",
+      "type": "mwl",
+      "status": "failed",
+      "messages": [
+        "fail mwl.min_items : expected at least 1, got 0 "
+      ],
+      "started": "2026-12-24T20:03:48.482006548Z",
+      "duration": 373419827,
+      "verdict": "fail",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "wl-lab",
+          "class": "lab",
+          "protocol": "dimse",
+          "endpoint": "wl:11112"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "dimse",
+            "operation": "A-ASSOCIATE",
+            "endpoint": "wl:11112",
+            "started": "2026-12-24T20:03:48.742Z",
+            "duration_ms": 8,
+            "outcome": "completed",
+            "association": {
+              "result": "accepted",
+              "impl_class_uid": "1.2.276.0.7230010.3.0.3.6.9",
+              "impl_version": "OFFIS_DCMTK_369",
+              "contexts": [
+                {
+                  "id": 1,
+                  "abstract_syntax": "1.2.840.10008.5.1.4.31",
+                  "proposed_transfer_syntaxes": [
+                    "1.2.840.10008.1.2",
+                    "1.2.840.10008.1.2.1"
+                  ],
+                  "result": "accepted",
+                  "accepted_transfer_syntax": "1.2.840.10008.1.2.1"
+                }
+              ],
+              "released": true
+            }
+          },
+          {
+            "seq": 2,
+            "protocol": "dimse",
+            "operation": "C-FIND",
+            "endpoint": "wl:11112",
+            "started": "2026-12-24T20:03:48.75Z",
+            "duration_ms": 1,
+            "outcome": "completed",
+            "direction": "out",
+            "dimse": {
+              "message_id": 1,
+              "sop_class_uid": "1.2.840.10008.5.1.4.31"
+            }
+          },
+          {
+            "seq": 3,
+            "protocol": "dimse",
+            "operation": "C-FIND",
+            "endpoint": "wl:11112",
+            "started": "2026-12-24T20:03:48.835Z",
+            "duration_ms": 0,
+            "outcome": "completed",
+            "dimse_status": "0x0000",
+            "direction": "in",
+            "dimse": {
+              "message_id": 1,
+              "status": "0x0000"
+            }
+          },
+          {
+            "seq": 4,
+            "protocol": "dimse",
+            "operation": "A-RELEASE",
+            "endpoint": "wl:11112",
+            "started": "2026-12-24T20:03:48.835Z",
+            "duration_ms": 2,
+            "outcome": "completed"
+          }
+        ],
+        "worklist": {
+          "keys": [
+            {
+              "name": "ScheduledProcedureStepSequence.ScheduledStationAETitle",
+              "value": "NOBODY"
+            },
+            {
+              "name": "ScheduledProcedureStepSequence.ScheduledProcedureStepStartDate",
+              "value": "20261223"
+            }
+          ],
+          "masked": false,
+          "items": null
+        },
+        "assertions": [
+          {
+            "id": "mwl.final_status",
+            "expected": "0x0000",
+            "actual": "0x0000",
+            "outcome": "pass"
+          },
+          {
+            "id": "mwl.min_items",
+            "expected": "at least 1",
+            "actual": "0",
+            "outcome": "fail"
+          }
+        ],
+        "redactions": 0
+      }
+    }
+  ],
+  "versions": {
+    "dicom-validator": "0.9.0",
+    "dicom3tools": "1.00.snapshot.20260927113651",
+    "libredvt": "0.4.0-dev",
+    "openssl-library": "OpenSSL 3.5.10 1 Dec 2026",
+    "openssl-tls-groups": "secp256r1:secp384r1:secp521r1:x25519:x448:brainpoolP256r1tls13:brainpoolP384r1tls13:brainpoolP512r1tls13:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192:MLKEM512:MLKEM768:MLKEM1024:SecP256r1MLKEM768:X25519MLKEM768:SecP384r1MLKEM1024",
+    "openssl-tool": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+    "pydicom": "3.0.2",
+    "pynetdicom": "3.0.4",
+    "python": "3.12.16",
+    "standard-edition": "2026d",
+    "worker": "0.2.0"
+  },
+  "verdict": "fail"
+}

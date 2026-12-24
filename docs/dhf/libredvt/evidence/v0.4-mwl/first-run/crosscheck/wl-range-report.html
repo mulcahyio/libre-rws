@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LibreDVT report: wl-range</title><style>/* LibreDVT stylesheet. Colours are the LibreRWS Brand Book v1.4 tokens. */
+:root {
+  --libre-teal: #0A7570; --libre-teal-soft: #D5ECEA; --on-libre-teal: #FFFFFF;
+  --ink: #0F1B24; --ink-muted: #4A5B64; --line: #C9D3D6; --line-strong: #7D8E96;
+  --surface-100: #F4F7F7; --surface-200: #FFFFFF; --surface-300: #E7EDEE;
+  --ok: #1F7A4D; --warn: #8A5A00; --error: #B3261E; --focus: #0A7570;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --libre-teal: #3FC6BA; --libre-teal-soft: #103532; --on-libre-teal: #06201E;
+    --ink: #E6EDEF; --ink-muted: #9AACB4; --line: #2B3A42; --line-strong: #5E727C;
+    --surface-100: #0B1216; --surface-200: #121B21; --surface-300: #1A252C;
+    --ok: #5DD39A; --warn: #E8C14A; --error: #FF8A80; --focus: #3FC6BA;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--surface-100); }
+a { color: var(--libre-teal); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+header.top { display: flex; align-items: center; gap: 1.5rem; padding: .6rem 1.5rem; background: var(--surface-200); border-bottom: 1px solid var(--line); }
+header.top .brand { font-weight: 700; letter-spacing: .02em; color: var(--ink); text-decoration: none; }
+header.top .brand span { color: var(--libre-teal); }
+header.top nav { display: flex; gap: 1rem; flex: 1; }
+header.top nav a { text-decoration: none; color: var(--ink-muted); }
+header.top nav a.active, header.top nav a:hover { color: var(--libre-teal); }
+main { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
+h1 { font-size: 1.5rem; margin: 0 0 1rem; }
+h2 { font-size: 1.15rem; margin: 1.5rem 0 .6rem; }
+.card { background: var(--surface-200); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.2rem; margin-bottom: 1rem; }
+.notice { border-left: 4px solid var(--warn); background: var(--surface-200); padding: .6rem 1rem; margin-bottom: 1rem; border-radius: 4px; }
+.flash { border-left: 4px solid var(--error); }
+table { width: 100%; border-collapse: collapse; background: var(--surface-200); }
+th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 600; color: var(--ink-muted); font-size: .85rem; text-transform: uppercase; letter-spacing: .03em; }
+td.mono, .mono { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: .85rem; word-break: break-all; }
+.badge { display: inline-block; padding: .05rem .55rem; border-radius: 999px; font-size: .8rem; font-weight: 600; border: 1px solid currentColor; white-space: nowrap; }
+.pass { color: var(--ok); } .warn { color: var(--warn); } .fail { color: var(--error); }
+.sev-error { color: var(--error); font-weight: 600; } .sev-warning { color: var(--warn); }
+.verdict { font-size: 1.1rem; }
+form.inline { display: inline; }
+label { display: block; font-weight: 600; margin: .6rem 0 .2rem; }
+input[type=text], input[type=password], input[type=number], select, textarea { width: 100%; max-width: 420px; padding: .4rem .5rem; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--surface-100); color: var(--ink); font: inherit; }
+button, .button { display: inline-block; padding: .45rem 1rem; border: 0; border-radius: 4px; background: var(--libre-teal); color: var(--on-libre-teal); font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
+button.secondary { background: transparent; color: var(--error); border: 1px solid var(--error); padding: .2rem .6rem; font-size: .85rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+.muted { color: var(--ink-muted); }
+details > summary { cursor: pointer; color: var(--ink-muted); }
+pre { white-space: pre-wrap; word-break: break-all; background: var(--surface-300); padding: .6rem; border-radius: 4px; font-size: .8rem; max-height: 30rem; overflow: auto; }
+dl.meta { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; margin: 0; }
+dl.meta dt { color: var(--ink-muted); }
+dl.meta dd { margin: 0; }
+footer { text-align: center; color: var(--ink-muted); font-size: .8rem; padding: 2rem 0; }
+/* v0.2: evidence sections, protocol target forms */
+h3 { font-size: 1rem; margin: 1.2rem 0 .4rem; }
+.scroll { overflow-x: auto; }
+.wrap { word-break: break-all; }
+.evidence table { font-size: .9rem; }
+.evidence details { margin: .5rem 0; }
+fieldset { border: 1px solid var(--line); border-radius: 6px; margin: .8rem 0; padding: .4rem 1rem .8rem; }
+legend { font-weight: 600; color: var(--ink-muted); padding: 0 .3rem; }
+label.check { display: flex; gap: .5rem; align-items: center; font-weight: 600; }
+.hint { color: var(--ink-muted); font-size: .85rem; margin: .2rem 0 0; }
+td.nowrap, .nowrap { white-space: nowrap; word-break: normal; }
+.spaced { margin-top: 1rem; }
+/* v0.2: the first (name) column breaks between words only; printed reports (PDF) */
+td.mono:first-child { word-break: normal; overflow-wrap: break-word; }
+@media print {
+  :root {
+    --libre-teal: #0A7570; --libre-teal-soft: #D5ECEA; --on-libre-teal: #FFFFFF;
+    --ink: #0F1B24; --ink-muted: #4A5B64; --line: #C9D3D6; --line-strong: #7D8E96;
+    --surface-100: #FFFFFF; --surface-200: #FFFFFF; --surface-300: #F4F7F7;
+    --ok: #1F7A4D; --warn: #8A5A00; --error: #B3261E; --focus: #0A7570;
+  }
+  @page { margin: 14mm 12mm; }
+  body { font-size: 10pt; }
+  header.top, form, button { display: none; }
+  main { max-width: none; padding: 0; }
+  table { table-layout: auto; }
+  tr, dl.meta, .badge { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  .scroll { overflow: visible; }
+  pre { max-height: none; overflow: visible; }
+  details::details-content { content-visibility: visible; display: block; }
+}
+</style></head>
+<body><main>
+<h1>LibreDVT test report: wl-range</h1>
+
+<div class="card">
+  <p class="verdict">Verdict: <span class="badge fail">fail</span></p>
+  
+  <dl class="meta">
+    <dt>Plan</dt><dd>wl-range</dd>
+    <dt>Plan SHA-256</dt><dd class="mono">d4ebef1c984e3f969429dc1a2ff4c0b5b7b07c433a054fed0c99d47a31306838</dd>
+    <dt>Target</dt><dd>wl-lab (wl:11112, called AE WLM, calling AE DVTMOD, class lab)</dd>
+    <dt>Protocol</dt><dd>dimse</dd>
+    <dt>Endpoint</dt><dd class="mono">wl:11112</dd>
+    <dt>Class</dt><dd>lab</dd>
+    <dt>Run</dt><dd class="mono">20261224-200344-f8b49bd4</dd>
+    <dt>Started</dt><dd>2026-12-24 20:03:44 UTC</dd>
+    <dt>Finished</dt><dd>2026-12-24 20:03:45 UTC</dd>
+  </dl>
+</div>
+<table>
+  <tr><th>Step</th><th>Type</th><th>Verifies</th><th>Result</th><th>Details</th><th>Time</th></tr>
+  
+  <tr><td class="mono">q</td><td>mwl</td><td class="mono"></td>
+    <td><span class="badge fail">failed</span></td>
+    <td><div>fail mwl.item.character_set item 1: expected all text decodes, got PatientName needs a Specific Character Set </div><div>fail mwl.item.character_set item 2: expected all text decodes, got PatientName needs a Specific Character Set </div></td><td>382ms</td></tr>
+  
+</table>
+<div class="card" id="endpoint-identity">
+  <h2>Endpoint identity</h2>
+  <p class="muted">What the system under test presented during this run. Values are taken from the exchanges below.</p>
+  <dl class="meta">
+    
+    <dt>Implementation Class UID</dt><dd class="mono">1.2.276.0.7230010.3.0.3.6.9</dd>
+    <dt>Implementation Version Name</dt><dd class="mono">OFFIS_DCMTK_369</dd>
+  </dl>
+  
+  
+</div>
+
+
+<div class="card evidence" id="evidence-q">
+  <h2>Step <span class="mono">q</span>: mwl <span class="badge fail">fail</span></h2>
+  <dl class="meta">
+    <dt>Target</dt><dd>wl-lab · dimse · <span class="mono">wl:11112</span> · class lab</dd>
+    <dt>Assertions</dt><dd>10 passed, 0 warned, 2 failed</dd>
+    <dt>Exchanges</dt><dd>6</dd>
+    
+  </dl>
+  
+  
+  <h3>Exchanges</h3>
+  <div class="scroll"><table>
+    <tr><th>#</th><th>Protocol</th><th>Operation</th><th>Endpoint</th><th>Outcome</th><th>Result</th><th>Time</th></tr>
+    <tr><td>1</td><td>dimse</td><td class="mono">A-ASSOCIATE</td><td class="mono wrap">wl:11112</td>
+    <td><span class="badge muted">completed</span></td><td>association accepted</td><td class="nowrap">8 ms</td></tr><tr><td>2</td><td>dimse</td><td class="mono">C-FIND (out)</td><td class="mono wrap">wl:11112</td>
+    <td><span class="badge muted">completed</span></td><td></td><td class="nowrap">1 ms</td></tr><tr><td>3</td><td>dimse</td><td class="mono">C-FIND (in)</td><td class="mono wrap">wl:11112</td>
+    <td><span class="badge muted">completed</span></td><td>status 0xFF00</td><td class="nowrap">0 ms</td></tr><tr><td>4</td><td>dimse</td><td class="mono">C-FIND (in)</td><td class="mono wrap">wl:11112</td>
+    <td><span class="badge muted">completed</span></td><td>status 0xFF00</td><td class="nowrap">0 ms</td></tr><tr><td>5</td><td>dimse</td><td class="mono">C-FIND (in)</td><td class="mono wrap">wl:11112</td>
+    <td><span class="badge muted">completed</span></td><td>status 0x0000</td><td class="nowrap">0 ms</td></tr><tr><td>6</td><td>dimse</td><td class="mono">A-RELEASE</td><td class="mono wrap">wl:11112</td>
+    <td><span class="badge muted">completed</span></td><td></td><td class="nowrap">12 ms</td></tr>
+  </table></div>
+  
+  
+  
+  
+  <h3>Association, exchange 1</h3>
+  <dl class="meta">
+    <dt>Result</dt><dd>accepted</dd>
+    
+    
+    <dt>Implementation Class UID</dt><dd class="mono">1.2.276.0.7230010.3.0.3.6.9</dd>
+    <dt>Implementation Version Name</dt><dd class="mono">OFFIS_DCMTK_369</dd>
+    
+    
+    <dt>Released</dt><dd>yes</dd>
+  </dl>
+  <div class="scroll"><table>
+    <tr><th>ID</th><th>Abstract syntax</th><th>Proposed transfer syntaxes</th><th>Result</th><th>Accepted transfer syntax</th><th>Roles</th></tr>
+    <tr><td>1</td><td class="mono">1.2.840.10008.5.1.4.31</td><td class="mono">1.2.840.10008.1.2, 1.2.840.10008.1.2.1</td>
+    <td><span class="badge pass">accepted</span></td><td class="mono">1.2.840.10008.1.2.1</td><td></td></tr>
+  </table></div>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <h3>Worklist</h3>
+  <p class="muted">These results are what the target answered in this run. They are not proof of IHE conformance.</p>
+  <dl class="meta">
+    <dt>ScheduledProcedureStepSequence.ScheduledStationAETitle</dt><dd class="mono">DVTMOD</dd><dt>ScheduledProcedureStepSequence.ScheduledProcedureStepStartDate</dt><dd class="mono">20261223-20261224</dd>
+    <dt>Returned values</dt><dd>kept: lab target</dd>
+  </dl>
+  <details><summary>Item 1</summary>
+  <div class="scroll"><table>
+    <tr><th>Attribute</th><th>Present</th><th>Empty</th><th>Matches the key</th><th>Value</th></tr>
+    <tr><td class="mono">PatientName</td><td>yes</td><td>no</td><td></td><td class="wrap"></td></tr><tr><td class="mono">PatientID</td><td>yes</td><td>no</td><td></td><td class="wrap">ZQXID2</td></tr><tr><td class="mono">PatientBirthDate</td><td>yes</td><td>no</td><td></td><td class="wrap">19010203</td></tr><tr><td class="mono">PatientSex</td><td>yes</td><td>no</td><td></td><td class="wrap">O</td></tr><tr><td class="mono">PatientWeight</td><td>yes</td><td>yes</td><td></td><td class="wrap"></td></tr><tr><td class="mono">ConfidentialityConstraintOnPatientDataDescription</td><td>yes</td><td>yes</td><td></td><td class="wrap"></td></tr><tr><td class="mono">PatientState</td><td>yes</td><td>yes</td><td></td><td class="wrap"></td></tr><tr><td class="mono">PregnancyStatus</td><td>yes</td><td>no</td><td></td><td class="wrap">4</td></tr><tr><td class="mono">MedicalAlerts</td><td>yes</td><td>yes</td><td></td><td class="wrap"></td></tr><tr><td class="mono">Allergies</td><td>yes</td><td>yes</td><td></td><td class="wrap"></td></tr><tr><td class="mono">SpecialNeeds</td><td>yes</td><td>yes</td><td></td><td class="wrap"></td></tr><tr><td class="mono">AccessionNumber</td><td>yes</td><td>no</td><td></td><td class="wrap">ZQXA2</td></tr><tr><td class="mono">RequestingPhysician</td><td>yes</td><td>no</td><td></td><td class="wrap">LIBREDVT^ZQXDOC</td></tr><tr><td class="mono">ReferringPhysicianName</td><td>yes</td><td>no</td><td></td><td class="wrap">LIBREDVT^ZQXDOC</td></tr><tr><td class="mono">AdmissionID</td><td>yes</td><td>yes</td><td></td><td class="wrap"></td></tr><tr><td class="mono">CurrentPatientLocation</td><td>yes</td><td>yes</td><td></td><td class="wrap"></td></tr><tr><td class="mono">ReferencedPatientSequence</td><td>yes</td><td>yes</td><td></td><td class="wrap"></td></tr><tr><td class="mono">ReferencedStudySequence</td><td>yes</td><td>yes</td><td></td><td class="wrap"></td></tr><tr><td class="mono">StudyInstanceUID</td><td>yes</td><td>no</td><td></td><td class="wrap">1.3.6.1.4.1.67686.9.3.1000.2</td></tr><tr><td class="mono">RequestedProcedureID</td><td>yes</td><td>no</td><td></td><td class="wrap">ZQXR2</td></tr><tr><td class="mono">RequestedProcedureDescription</td><td>yes</td><td>no</td><td></td><td class="wrap">ZQX PROCEDURE</td></tr><tr><td class="mono">RequestedProcedureCodeSequence</td><td>no</td><td>yes</td><td></td><td class="wrap"></td></tr><tr><td class="mono">RequestedProcedurePriority</td><td>yes</td><td>yes</td><td></td><td class="wrap"></td></tr><tr><td class="mono">PatientTransportArrangements</td><td>yes</td><td>yes</td><td></td><td class="wrap"></td></tr><tr><td class="mono">ScheduledProcedureStepSequence.ScheduledStationAETitle</td><td>yes</td><td>no</td><td>yes</td><td class="wrap">DVTMOD</td></tr><tr><td class="mono">ScheduledProcedureStepSequence.ScheduledProcedureStepStartDate</td><td>yes</td><td>no</td><td>yes</td><td class="wrap">20261224</td></tr><tr><td class="mono">ScheduledProcedureStepSequence.ScheduledProcedureStepStartTime</td><td>yes</td><td>no</td><td></td><td class="wrap">090000</td></tr><tr><td class="mono">ScheduledProcedureStepSequence.Modality</td><td>yes</td><td>no</td><td></td><td class="wrap">CT</td></tr><tr><td class="mono">ScheduledProcedureStepSequence.ScheduledPerformingPhysicianName</td><td>yes</td><td>yes</td><td></td><td class="wrap"></td></tr><tr><td class="mono">ScheduledProcedureStepSequence.ScheduledProcedureStepDescription</td><td>yes</td><td>no</td><td></td><td class="wrap">ZQX STEP</td></tr><tr><td class="mono">ScheduledProcedureStepSequence.ScheduledProtocolCodeSequence</td><td>no</td><td>yes</td><td></td><td class="wrap"></td></tr><tr><td class="mono">ScheduledProcedureStepSequence.ScheduledStationName</td><td>yes</td><td>yes</td><td></td><td class="wrap"></td></tr><tr><td class="mono">ScheduledProcedureStepSequence.ScheduledProcedureStepLocation</td><td>yes</td><td>yes</td><td></td><td class="wrap"></td></tr><tr><td class="mono">ScheduledProcedureStepSequence.ScheduledProcedureStepID</td><td>yes</td><td>no</td><td></td><td class="wrap">ZQXS2</td></tr>
+  </table></div></details><details><summary>Item 2</summary>
+  <div class="scroll"><table>
+    <tr><th>Attribute</th><th>Present</th><th>Empty</th><th>Matches the key</th><th>Value</th></tr>
+    <tr><td class="mono">PatientName</td><td>yes</td><td>no</td><td></td><td class="wrap"></td></tr><tr><td class="mono">PatientID</td><td>yes</td><td>no</td><td></td><td class="wrap">ZQXID1</td></tr><tr><td class="mono">PatientBirthDate</td><td>yes</td><td>no</td><td></td><td class="wrap">19010203</td></tr><tr><td class="mono">PatientSex</td><td>yes</td><td>no</td><td></td><td class="wrap">O</td></tr><tr><td class="mono">PatientWeight</td><td>yes</td><td>yes</td><td></td><td class="wrap"></td></tr><tr><td class="mono">ConfidentialityConstraintOnPatientDataDescription</td><td>yes</td><td>yes</td><td></td><td class="wrap"></td></tr><tr><td class="mono">PatientState</td><td>yes</td><td>yes</td><td></td><td class="wrap"></td></tr><tr><td class="mono">PregnancyStatus</td><td>yes</td><td>no</td><td></td><td class="wrap">4</td></tr><tr><td class="mono">MedicalAlerts</td><td>yes</td><td>yes</td><td></td><td class="wrap"></td></tr><tr><td class="mono">Allergies</td><td>yes</td><td>yes</td><td></td><td class="wrap"></td></tr><tr><td class="mono">SpecialNeeds</td><td>yes</td><td>yes</td><td></td><td class="wrap"></td></tr><tr><td class="mono">AccessionNumber</td><td>yes</td><td>no</td><td></td><td class="wrap">ZQXA1</td></tr><tr><td class="mono">RequestingPhysician</td><td>yes</td><td>no</td><td></td><td class="wrap">LIBREDVT^ZQXDOC</td></tr><tr><td class="mono">ReferringPhysicianName</td><td>yes</td><td>no</td><td></td><td class="wrap">LIBREDVT^ZQXDOC</td></tr><tr><td class="mono">AdmissionID</td><td>yes</td><td>yes</td><td></td><td class="wrap"></td></tr><tr><td class="mono">CurrentPatientLocation</td><td>yes</td><td>yes</td><td></td><td class="wrap"></td></tr><tr><td class="mono">ReferencedPatientSequence</td><td>yes</td><td>yes</td><td></td><td class="wrap"></td></tr><tr><td class="mono">ReferencedStudySequence</td><td>yes</td><td>yes</td><td></td><td class="wrap"></td></tr><tr><td class="mono">StudyInstanceUID</td><td>yes</td><td>no</td><td></td><td class="wrap">1.3.6.1.4.1.67686.9.3.1000.1</td></tr><tr><td class="mono">RequestedProcedureID</td><td>yes</td><td>no</td><td></td><td class="wrap">ZQXR1</td></tr><tr><td class="mono">RequestedProcedureDescription</td><td>yes</td><td>no</td><td></td><td class="wrap">ZQX PROCEDURE</td></tr><tr><td class="mono">RequestedProcedureCodeSequence</td><td>no</td><td>yes</td><td></td><td class="wrap"></td></tr><tr><td class="mono">RequestedProcedurePriority</td><td>yes</td><td>yes</td><td></td><td class="wrap"></td></tr><tr><td class="mono">PatientTransportArrangements</td><td>yes</td><td>yes</td><td></td><td class="wrap"></td></tr><tr><td class="mono">ScheduledProcedureStepSequence.ScheduledStationAETitle</td><td>yes</td><td>no</td><td>yes</td><td class="wrap">DVTMOD</td></tr><tr><td class="mono">ScheduledProcedureStepSequence.ScheduledProcedureStepStartDate</td><td>yes</td><td>no</td><td>yes</td><td class="wrap">20261223</td></tr><tr><td class="mono">ScheduledProcedureStepSequence.ScheduledProcedureStepStartTime</td><td>yes</td><td>no</td><td></td><td class="wrap">090000</td></tr><tr><td class="mono">ScheduledProcedureStepSequence.Modality</td><td>yes</td><td>no</td><td></td><td class="wrap">CT</td></tr><tr><td class="mono">ScheduledProcedureStepSequence.ScheduledPerformingPhysicianName</td><td>yes</td><td>yes</td><td></td><td class="wrap"></td></tr><tr><td class="mono">ScheduledProcedureStepSequence.ScheduledProcedureStepDescription</td><td>yes</td><td>no</td><td></td><td class="wrap">ZQX STEP</td></tr><tr><td class="mono">ScheduledProcedureStepSequence.ScheduledProtocolCodeSequence</td><td>no</td><td>yes</td><td></td><td class="wrap"></td></tr><tr><td class="mono">ScheduledProcedureStepSequence.ScheduledStationName</td><td>yes</td><td>yes</td><td></td><td class="wrap"></td></tr><tr><td class="mono">ScheduledProcedureStepSequence.ScheduledProcedureStepLocation</td><td>yes</td><td>yes</td><td></td><td class="wrap"></td></tr><tr><td class="mono">ScheduledProcedureStepSequence.ScheduledProcedureStepID</td><td>yes</td><td>no</td><td></td><td class="wrap">ZQXS1</td></tr>
+  </table></div></details>
+  
+  <h3>Assertions</h3>
+  <div class="scroll"><table>
+    <tr><th>Outcome</th><th>Check</th><th>Subject</th><th>Expected</th><th>Actual</th><th>Note</th></tr>
+    <tr><td><span class="badge pass">pass</span></td><td class="mono">mwl.final_status</td><td class="mono wrap"></td><td class="wrap">0x0000</td><td class="wrap">0x0000</td><td></td></tr><tr><td><span class="badge pass">pass</span></td><td class="mono">mwl.item.identifier</td><td class="mono wrap">item 1</td><td class="wrap">ok</td><td class="wrap">ok</td><td></td></tr><tr><td><span class="badge pass">pass</span></td><td class="mono">mwl.item.scheduled_steps</td><td class="mono wrap">item 1</td><td class="wrap">1</td><td class="wrap">1</td><td>items in the Scheduled Procedure Step Sequence</td></tr><tr><td><span class="badge pass">pass</span></td><td class="mono">mwl.item.return_keys</td><td class="mono wrap">item 1</td><td class="wrap">every Type 1 key with a value, every Type 2 key present</td><td class="wrap">complete</td><td>PS3.4 Table K.6-1</td></tr><tr><td><span class="badge pass">pass</span></td><td class="mono">mwl.item.matches</td><td class="mono wrap">item 1</td><td class="wrap">all keys match</td><td class="wrap">all keys match</td><td></td></tr><tr><td><span class="badge fail">fail</span></td><td class="mono">mwl.item.character_set</td><td class="mono wrap">item 1</td><td class="wrap">all text decodes</td><td class="wrap">PatientName needs a Specific Character Set</td><td></td></tr><tr><td><span class="badge pass">pass</span></td><td class="mono">mwl.item.identifier</td><td class="mono wrap">item 2</td><td class="wrap">ok</td><td class="wrap">ok</td><td></td></tr><tr><td><span class="badge pass">pass</span></td><td class="mono">mwl.item.scheduled_steps</td><td class="mono wrap">item 2</td><td class="wrap">1</td><td class="wrap">1</td><td>items in the Scheduled Procedure Step Sequence</td></tr><tr><td><span class="badge pass">pass</span></td><td class="mono">mwl.item.return_keys</td><td class="mono wrap">item 2</td><td class="wrap">every Type 1 key with a value, every Type 2 key present</td><td class="wrap">complete</td><td>PS3.4 Table K.6-1</td></tr><tr><td><span class="badge pass">pass</span></td><td class="mono">mwl.item.matches</td><td class="mono wrap">item 2</td><td class="wrap">all keys match</td><td class="wrap">all keys match</td><td></td></tr><tr><td><span class="badge fail">fail</span></td><td class="mono">mwl.item.character_set</td><td class="mono wrap">item 2</td><td class="wrap">all text decodes</td><td class="wrap">PatientName needs a Specific Character Set</td><td></td></tr><tr><td><span class="badge pass">pass</span></td><td class="mono">mwl.min_items</td><td class="mono wrap"></td><td class="wrap">at least 2</td><td class="wrap">2</td><td></td></tr>
+  </table></div>
+  
+</div>
+
+<div class="card"><h2>Versions</h2><dl class="meta"><dt>dicom-validator</dt><dd class="mono">0.9.0</dd><dt>dicom3tools</dt><dd class="mono">1.00.snapshot.20260927113651</dd><dt>libredvt</dt><dd class="mono">0.4.0-dev</dd><dt>openssl-library</dt><dd class="mono">OpenSSL 3.5.10 1 Dec 2026</dd><dt>openssl-tls-groups</dt><dd class="mono">secp256r1:secp384r1:secp521r1:x25519:x448:brainpoolP256r1tls13:brainpoolP384r1tls13:brainpoolP512r1tls13:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192:MLKEM512:MLKEM768:MLKEM1024:SecP256r1MLKEM768:X25519MLKEM768:SecP384r1MLKEM1024</dd><dt>openssl-tool</dt><dd class="mono">OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)</dd><dt>pydicom</dt><dd class="mono">3.0.2</dd><dt>pynetdicom</dt><dd class="mono">3.0.4</dd><dt>python</dt><dd class="mono">3.12.16</dd><dt>standard-edition</dt><dd class="mono">2026d</dd><dt>worker</dt><dd class="mono">0.2.0</dd></dl></div>
+
+<footer>Generated by LibreDVT. Test data only: this report must not contain patient data.</footer>
+</main></body></html>

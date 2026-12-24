@@ -1,0 +1,5 @@
+name: wire-limit
+target: wl-lab
+timeout: 10s
+steps:
+  - {id: q, type: mwl, station_aet: DVTMOD, start_date: 20261223-20261224, max_items: 1, min_items: 1}

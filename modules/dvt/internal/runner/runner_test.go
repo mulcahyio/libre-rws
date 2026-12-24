@@ -24,6 +24,7 @@ type fake struct {
 	reject   engine.RejectResult
 	storeFn  func(files []string) engine.StoreResult
 	find     func(studies []string) engine.FindResult
+	mwl      func(q engine.MwlRequest) engine.MwlResult
 	move     func(studies []string) engine.MoveResult
 	compare  func(sent []string) []engine.CompareFile
 	assoc    func(p engine.Peer, req engine.AssociateRequest) engine.AssociateResult
@@ -185,6 +186,14 @@ func (f *fake) Find(_ context.Context, _ engine.Peer, studies []string) (engine.
 	}
 	return r, "{}", f.err
 }
+func (f *fake) MWL(_ context.Context, _ engine.Peer, q engine.MwlRequest) (engine.MwlResult, string, error) {
+	f.calls = append(f.calls, "mwl")
+	if f.mwl != nil {
+		return f.mwl(q), "{}", f.err
+	}
+	return engine.MwlResult{}, "{}", f.err
+}
+
 func (f *fake) Move(_ context.Context, _ engine.Peer, _ engine.SCP, _ string, studies []string, _ int) (engine.MoveResult, string, error) {
 	f.calls = append(f.calls, "move")
 	if f.move != nil {

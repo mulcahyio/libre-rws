@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="LibreDVT" tests="6" failures="1" time="2.688">
+  <testsuite name="PQC readiness audit (DIMSE)" tests="6" failures="1" timestamp="2026-12-24T20:38:37Z" time="2.688">
+    <properties>
+      <property name="run_id" value="20261224-203837-7f1946f1"></property>
+      <property name="plan_sha256" value="81c5af1edd6a6a2bc7b1ba48ae0c96b6d4452273803987ac47bd5f75609578fc"></property>
+      <property name="target" value="libredcm-tls-lab (libredcm:11112, called AE LIBREDCM, calling AE LIBREDVT, TLS 1.2+, class lab)"></property>
+      <property name="verdict" value="fail"></property>
+      <property name="target.name" value="libredcm-tls-lab"></property>
+      <property name="target.protocol" value="dimse"></property>
+      <property name="target.endpoint" value="libredcm:11112"></property>
+      <property name="target.class" value="lab"></property>
+      <property name="identity.tls_versions" value="TLSv1.3"></property>
+      <property name="identity.cipher_suites" value="TLS_AES_128_GCM_SHA256"></property>
+      <property name="identity.cert.1.subject" value="O=LibreDVT RC verification,CN=libredcm"></property>
+      <property name="identity.cert.1.issuer" value="O=LibreDVT RC verification,CN=dvt06-test-ca"></property>
+      <property name="identity.cert.1.san_dns" value="libredcm"></property>
+      <property name="identity.cert.1.san_ip" value=""></property>
+      <property name="identity.cert.1.not_before" value="2026-12-24T20:38:02.000Z"></property>
+      <property name="identity.cert.1.not_after" value="2026-12-26T20:38:02.000Z"></property>
+      <property name="identity.cert.1.sha256" value="28e4ed6fe5966a559d13a1468f59fe4933cd2f602208042ad7d6a0cfbe0b7e7c"></property>
+      <property name="identity.cert.1.verified" value="yes"></property>
+      <property name="identity.cert.1.at_run" value="valid at the start of the run, 1 day(s) left"></property>
+      <property name="identity.implementation.1.class_uid" value="1.3.6.1.4.1.67686.1.1.1.0.0"></property>
+      <property name="identity.implementation.1.version_name" value="LIBREDCM_DEV"></property>
+      <property name="identity.key_exchange" value="TLSv1.3, group X25519MLKEM768 (pq-hybrid), by a probe with the default offer at 2026-12-24T20:38:39Z; authentication: classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+      <property name="identity.key_exchange.statement" value="Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps."></property>
+      <property name="identity.key_exchange.offer" value="default"></property>
+      <property name="identity.key_exchange.offered_groups" value="*X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072"></property>
+      <property name="identity.key_exchange.outcome" value="completed"></property>
+      <property name="identity.key_exchange.version" value="TLSv1.3"></property>
+      <property name="identity.key_exchange.group" value="X25519MLKEM768"></property>
+      <property name="identity.key_exchange.group_class" value="pq-hybrid"></property>
+      <property name="identity.key_exchange.group_source" value="Negotiated TLS1.3 group"></property>
+      <property name="identity.key_exchange.cipher" value="TLS_AES_128_GCM_SHA256"></property>
+      <property name="identity.key_exchange.authentication" value="classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+      <property name="identity.key_exchange.signature_type" value="rsa_pss_rsae_sha256 (ok); classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+      <property name="identity.key_exchange.certificate.0" value="CN=libredcm,O=LibreDVT RC verification: key RSA 2048, signature SHA256-RSA, flagged (RSA-2048 key (below 3072 bits, SDP §4.2 rule 3)); classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+      <property name="tls_settings" value="TLS 1.2 or later; legacy cipher suites: refuse; old-version probes: allowed; client certificate: no; trust: configured CA file; revocation: check (lookups off, 0 CRL file(s)); client certificate on C-MOVE to LibreDVT: required"></property>
+      <property name="tls.handshake_failures" value="0"></property>
+      <property name="revocation" value="not checked: no revocation source (no CRL file, no lookups allowed, no OCSP response stapled) (policy check, OCSP response stapled: no)"></property>
+      <property name="revocation.status" value="no_source"></property>
+      <property name="revocation.certificate.1" value="CN=libredcm,O=LibreDVT RC verification: no_source"></property>
+      <property name="version.dicom-validator" value="0.9.0"></property>
+      <property name="version.dicom3tools" value="1.00.snapshot.20260927113651"></property>
+      <property name="version.libredvt" value="0.3.0"></property>
+      <property name="version.openssl-library" value="OpenSSL 3.5.10 1 Dec 2026"></property>
+      <property name="version.openssl-tls-groups" value="secp256r1:secp384r1:secp521r1:x25519:x448:brainpoolP256r1tls13:brainpoolP384r1tls13:brainpoolP512r1tls13:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192:MLKEM512:MLKEM768:MLKEM1024:SecP256r1MLKEM768:X25519MLKEM768:SecP384r1MLKEM1024"></property>
+      <property name="version.openssl-tool" value="OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)"></property>
+      <property name="version.pydicom" value="3.0.2"></property>
+      <property name="version.pynetdicom" value="3.0.4"></property>
+      <property name="version.python" value="3.12.16"></property>
+      <property name="version.standard-edition" value="2026d"></property>
+      <property name="version.worker" value="0.2.0"></property>
+    </properties>
+    <testcase name="negotiate-verification" classname="libredvt.associate" time="0.206">
+      <properties>
+        <property name="verdict" value="pass"></property>
+        <property name="assertions" value="3 passed, 0 warned, 0 failed"></property>
+        <property name="target.protocol" value="dimse"></property>
+        <property name="target.endpoint" value="libredcm:11112"></property>
+        <property name="exchange.1" value="tls TLS-HANDSHAKE libredcm:11112: completed (TLSv1.3)"></property>
+        <property name="exchange.1.tls.version" value="TLSv1.3"></property>
+        <property name="exchange.1.tls.cipher" value="TLS_AES_128_GCM_SHA256"></property>
+        <property name="exchange.1.tls.verified" value="yes"></property>
+        <property name="exchange.1.tls.client_cert_sent" value="no"></property>
+        <property name="exchange.1.tls.peer_subject" value="O=LibreDVT RC verification,CN=libredcm"></property>
+        <property name="exchange.1.tls.peer_issuer" value="O=LibreDVT RC verification,CN=dvt06-test-ca"></property>
+        <property name="exchange.1.tls.peer_not_after" value="2026-12-26T20:38:02.000Z"></property>
+        <property name="exchange.1.tls.peer_sha256" value="28e4ed6fe5966a559d13a1468f59fe4933cd2f602208042ad7d6a0cfbe0b7e7c"></property>
+        <property name="exchange.2" value="dimse A-ASSOCIATE libredcm:11112: completed (association accepted)"></property>
+        <property name="exchange.2.association.result" value="accepted"></property>
+        <property name="exchange.2.association.impl_class_uid" value="1.3.6.1.4.1.67686.1.1.1.0.0"></property>
+        <property name="exchange.2.association.impl_version" value="LIBREDCM_DEV"></property>
+        <property name="exchange.2.association.context.1" value="1.2.840.10008.1.1 accepted 1.2.840.10008.1.2.1"></property>
+        <property name="exchange.3" value="dimse A-RELEASE libredcm:11112: completed"></property>
+      </properties>
+      <system-out>3 assertion(s) checked; verdict pass&#xA;TLS: TLSv1.3 TLS_AES_128_GCM_SHA256, certificate verified; peer subject &#34;O=LibreDVT RC verification,CN=libredcm&#34;, issuer &#34;O=LibreDVT RC verification,CN=dvt06-test-ca&#34;, SAN DNS [libredcm], SAN IP [], valid 2026-12-24T20:38:02.000Z to 2026-12-26T20:38:02.000Z, SHA-256 28e4ed6fe5966a559d13a1468f59fe4933cd2f602208042ad7d6a0cfbe0b7e7c; client certificate offered: false&#xA;association accepted; max PDU 131072, Implementation Class UID &#34;1.3.6.1.4.1.67686.1.1.1.0.0&#34;, Version Name &#34;LIBREDCM_DEV&#34;&#xA;assertions:&#xA;  pass assoc.result libredcm:11112: expected accepted, got accepted&#xA;  pass assoc.context.result context 1 (1.2.840.10008.1.1): expected accepted, got accepted&#xA;  pass assoc.release libredcm:11112: expected released, got released</system-out>
+    </testcase>
+    <testcase name="echo-over-tls" classname="libredvt.echo" time="0.327">
+      <properties></properties>
+      <system-out>TLS: TLSv1.3 TLS_AES_128_GCM_SHA256, certificate verified; peer subject &#34;O=LibreDVT RC verification,CN=libredcm&#34;, issuer &#34;O=LibreDVT RC verification,CN=dvt06-test-ca&#34;, SAN DNS [libredcm], SAN IP [], valid 2026-12-24T20:38:02.000Z to 2026-12-26T20:38:02.000Z, SHA-256 28e4ed6fe5966a559d13a1468f59fe4933cd2f602208042ad7d6a0cfbe0b7e7c; client certificate offered: false&#xA;C-ECHO status 0x0000 (Success)</system-out>
+    </testcase>
+    <testcase name="plaintext-refused" classname="libredvt.tls_reject" time="0.162">
+      <properties>
+        <property name="verdict" value="pass"></property>
+        <property name="assertions" value="1 passed, 0 warned, 0 failed"></property>
+        <property name="target.protocol" value="dimse"></property>
+        <property name="target.endpoint" value="libredcm:11112"></property>
+        <property name="exchange.1" value="dimse A-ASSOCIATE libredcm:11112: refused (association no_response)"></property>
+        <property name="exchange.1.association.result" value="no_response"></property>
+      </properties>
+      <system-out>1 assertion(s) checked; verdict pass&#xA;assertions:&#xA;  pass tls_reject.refused plaintext: expected refused, got refused (connection_closed: the target closed the connection without answering)</system-out>
+    </testcase>
+    <testcase name="tls10-refused" classname="libredvt.tls_reject" time="0.162">
+      <properties>
+        <property name="verdict" value="pass"></property>
+        <property name="assertions" value="1 passed, 0 warned, 0 failed"></property>
+        <property name="target.protocol" value="dimse"></property>
+        <property name="target.endpoint" value="libredcm:11112"></property>
+        <property name="exchange.1" value="tls TLS-HANDSHAKE libredcm:11112: refused (tls error: the target sent a TLS alert: TLSV1_ALERT_PROTOCOL_VERSION)"></property>
+        <property name="exchange.1.tls.version" value=""></property>
+        <property name="exchange.1.tls.cipher" value=""></property>
+        <property name="exchange.1.tls.verified" value="no"></property>
+        <property name="exchange.1.tls.client_cert_sent" value="no"></property>
+      </properties>
+      <system-out>1 assertion(s) checked; verdict pass&#xA;assertions:&#xA;  pass tls_reject.refused TLS 1.0 only: expected refused, got refused (handshake_alert: the target sent a TLS alert: TLSV1_ALERT_PROTOCOL_VERSION)</system-out>
+    </testcase>
+    <testcase name="tls11-refused" classname="libredvt.tls_reject" time="0.166">
+      <properties>
+        <property name="verdict" value="pass"></property>
+        <property name="assertions" value="1 passed, 0 warned, 0 failed"></property>
+        <property name="target.protocol" value="dimse"></property>
+        <property name="target.endpoint" value="libredcm:11112"></property>
+        <property name="exchange.1" value="tls TLS-HANDSHAKE libredcm:11112: refused (tls error: the target sent a TLS alert: TLSV1_ALERT_PROTOCOL_VERSION)"></property>
+        <property name="exchange.1.tls.version" value=""></property>
+        <property name="exchange.1.tls.cipher" value=""></property>
+        <property name="exchange.1.tls.verified" value="no"></property>
+        <property name="exchange.1.tls.client_cert_sent" value="no"></property>
+      </properties>
+      <system-out>1 assertion(s) checked; verdict pass&#xA;assertions:&#xA;  pass tls_reject.refused TLS 1.1 only: expected refused, got refused (handshake_alert: the target sent a TLS alert: TLSV1_ALERT_PROTOCOL_VERSION)</system-out>
+    </testcase>
+    <testcase name="pqc-readiness" classname="libredvt.tls_pq" time="0.868">
+      <properties>
+        <property name="verdict" value="fail"></property>
+        <property name="assertions" value="2 passed, 2 warned, 1 failed"></property>
+        <property name="target.protocol" value="dimse"></property>
+        <property name="target.endpoint" value="libredcm:11112"></property>
+        <property name="exchange.1" value="tls TLS-PROBE libredcm:11112: completed (offer default: TLSv1.3, group X25519MLKEM768 (pq-hybrid))"></property>
+        <property name="exchange.1.probe.offer" value="default"></property>
+        <property name="exchange.1.probe.offered_groups" value="*X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072"></property>
+        <property name="exchange.1.probe.outcome" value="completed"></property>
+        <property name="exchange.1.probe.version" value="TLSv1.3"></property>
+        <property name="exchange.1.probe.group" value="X25519MLKEM768"></property>
+        <property name="exchange.1.probe.group_class" value="pq-hybrid"></property>
+        <property name="exchange.1.probe.group_source" value="Negotiated TLS1.3 group"></property>
+        <property name="exchange.1.probe.cipher" value="TLS_AES_128_GCM_SHA256"></property>
+        <property name="exchange.1.probe.authentication" value="classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+        <property name="exchange.1.probe.signature_type" value="rsa_pss_rsae_sha256 (ok); classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+        <property name="exchange.1.probe.certificate.0" value="CN=libredcm,O=LibreDVT RC verification: key RSA 2048, signature SHA256-RSA, flagged (RSA-2048 key (below 3072 bits, SDP §4.2 rule 3)); classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+        <property name="exchange.2" value="tls TLS-PROBE libredcm:11112: completed (offer classical: TLSv1.3, group secp384r1 (classical))"></property>
+        <property name="exchange.2.probe.offer" value="classical"></property>
+        <property name="exchange.2.probe.offered_groups" value="x25519:secp256r1:secp384r1:secp521r1"></property>
+        <property name="exchange.2.probe.outcome" value="completed"></property>
+        <property name="exchange.2.probe.version" value="TLSv1.3"></property>
+        <property name="exchange.2.probe.group" value="secp384r1"></property>
+        <property name="exchange.2.probe.group_class" value="classical"></property>
+        <property name="exchange.2.probe.group_source" value="Peer Temp Key"></property>
+        <property name="exchange.2.probe.cipher" value="TLS_AES_128_GCM_SHA256"></property>
+        <property name="exchange.2.probe.authentication" value="classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+        <property name="exchange.2.probe.signature_type" value="rsa_pss_rsae_sha256 (ok); classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+        <property name="exchange.2.probe.certificate.0" value="CN=libredcm,O=LibreDVT RC verification: key RSA 2048, signature SHA256-RSA, flagged (RSA-2048 key (below 3072 bits, SDP §4.2 rule 3)); classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+        <property name="exchange.3" value="tls TLS-PROBE libredcm:11112: completed (offer pq: TLSv1.3, group X25519MLKEM768 (pq-hybrid))"></property>
+        <property name="exchange.3.probe.offer" value="pq"></property>
+        <property name="exchange.3.probe.offered_groups" value="X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024"></property>
+        <property name="exchange.3.probe.outcome" value="completed"></property>
+        <property name="exchange.3.probe.version" value="TLSv1.3"></property>
+        <property name="exchange.3.probe.group" value="X25519MLKEM768"></property>
+        <property name="exchange.3.probe.group_class" value="pq-hybrid"></property>
+        <property name="exchange.3.probe.group_source" value="Negotiated TLS1.3 group"></property>
+        <property name="exchange.3.probe.cipher" value="TLS_AES_128_GCM_SHA256"></property>
+        <property name="exchange.3.probe.authentication" value="classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+        <property name="exchange.3.probe.signature_type" value="rsa_pss_rsae_sha256 (ok); classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+        <property name="exchange.3.probe.certificate.0" value="CN=libredcm,O=LibreDVT RC verification: key RSA 2048, signature SHA256-RSA, flagged (RSA-2048 key (below 3072 bits, SDP §4.2 rule 3)); classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+        <property name="exchange.4" value="tls TLS-PROBE libredcm:11112: completed (offer cnsa: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid))"></property>
+        <property name="exchange.4.probe.offer" value="cnsa"></property>
+        <property name="exchange.4.probe.offered_groups" value="SecP384r1MLKEM1024:MLKEM1024"></property>
+        <property name="exchange.4.probe.outcome" value="completed"></property>
+        <property name="exchange.4.probe.offered_ciphersuites" value="TLS_AES_256_GCM_SHA384"></property>
+        <property name="exchange.4.probe.version" value="TLSv1.3"></property>
+        <property name="exchange.4.probe.group" value="SecP384r1MLKEM1024"></property>
+        <property name="exchange.4.probe.group_class" value="pq-hybrid"></property>
+        <property name="exchange.4.probe.group_source" value="Negotiated TLS1.3 group"></property>
+        <property name="exchange.4.probe.cipher" value="TLS_AES_256_GCM_SHA384"></property>
+        <property name="exchange.4.probe.authentication" value="classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+        <property name="exchange.4.probe.signature_type" value="rsa_pss_rsae_sha256 (ok); classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+        <property name="exchange.4.probe.certificate.0" value="CN=libredcm,O=LibreDVT RC verification: key RSA 2048, signature SHA256-RSA, flagged (RSA-2048 key (below 3072 bits, SDP §4.2 rule 3)); classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+        <property name="exchange.5" value="tls TLS-PROBE libredcm:11112: completed (offer tls12: TLSv1.2, group secp384r1 (classical))"></property>
+        <property name="exchange.5.probe.offer" value="tls12"></property>
+        <property name="exchange.5.probe.offered_groups" value="x25519:secp256r1:secp384r1:secp521r1"></property>
+        <property name="exchange.5.probe.outcome" value="completed"></property>
+        <property name="exchange.5.probe.version" value="TLSv1.2"></property>
+        <property name="exchange.5.probe.group" value="secp384r1"></property>
+        <property name="exchange.5.probe.group_class" value="classical"></property>
+        <property name="exchange.5.probe.group_source" value="Peer Temp Key"></property>
+        <property name="exchange.5.probe.cipher" value="ECDHE-RSA-AES128-GCM-SHA256"></property>
+        <property name="exchange.5.probe.authentication" value="classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+        <property name="exchange.5.probe.signature_type" value="rsa_pss_rsae_sha256 (ok); classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+        <property name="exchange.5.probe.certificate.0" value="CN=libredcm,O=LibreDVT RC verification: key RSA 2048, signature SHA256-RSA, flagged (RSA-2048 key (below 3072 bits, SDP §4.2 rule 3)); classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+      </properties>
+      <failure message="Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps." type="failed">Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps.&#xA;probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-24T20:38:38Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256&#xA;probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-24T20:38:38Z: TLSv1.3, group secp384r1 (classical), cipher TLS_AES_128_GCM_SHA256&#xA;probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-24T20:38:39Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256&#xA;probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-24T20:38:39Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384&#xA;probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-24T20:38:39Z: TLSv1.2, group secp384r1 (classical), cipher ECDHE-RSA-AES128-GCM-SHA256&#xA;warn tls_pq.classical_tls13_accepted classical offer: expected refused, got TLSv1.3, group secp384r1 (classical) classical key exchange accepted on TLS 1.3: the target could refuse classical groups on TLS 1.3 and still meet DICOM PS3.15 B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035)&#xA;warn tls_pq.classical_tls12_accepted tls12 offer: expected refused, got TLSv1.2, group secp384r1 (classical) classical key exchange accepted on TLS 1.2, which cannot carry ML-KEM; DICOM PS3.15 B.12/B.13 servers must support TLS 1.2, so removing it (TLS 1.3 only, or a gateway for TLS 1.2 clients) takes the link outside B.12/B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035)&#xA;fail tls_pq.certificate_not_flagged certificate 0 of the chain (CN=libredcm,O=LibreDVT RC verification): RSA 2048, SHA256-RSA: expected no flagged algorithm, got flagged RSA-2048 key (below 3072 bits, SDP §4.2 rule 3)</failure>
+      <system-out>Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps.&#xA;probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-24T20:38:38Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256&#xA;probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-24T20:38:38Z: TLSv1.3, group secp384r1 (classical), cipher TLS_AES_128_GCM_SHA256&#xA;probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-24T20:38:39Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256&#xA;probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-24T20:38:39Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384&#xA;probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-24T20:38:39Z: TLSv1.2, group secp384r1 (classical), cipher ECDHE-RSA-AES128-GCM-SHA256&#xA;warn tls_pq.classical_tls13_accepted classical offer: expected refused, got TLSv1.3, group secp384r1 (classical) classical key exchange accepted on TLS 1.3: the target could refuse classical groups on TLS 1.3 and still meet DICOM PS3.15 B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035)&#xA;warn tls_pq.classical_tls12_accepted tls12 offer: expected refused, got TLSv1.2, group secp384r1 (classical) classical key exchange accepted on TLS 1.2, which cannot carry ML-KEM; DICOM PS3.15 B.12/B.13 servers must support TLS 1.2, so removing it (TLS 1.3 only, or a gateway for TLS 1.2 clients) takes the link outside B.12/B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035)&#xA;fail tls_pq.certificate_not_flagged certificate 0 of the chain (CN=libredcm,O=LibreDVT RC verification): RSA 2048, SHA256-RSA: expected no flagged algorithm, got flagged RSA-2048 key (below 3072 bits, SDP §4.2 rule 3)&#xA;assertions:&#xA;  pass tls_pq.default_pq default offer: expected a pq-hybrid or pq group, got X25519MLKEM768 (pq-hybrid)&#xA;  warn tls_pq.classical_tls13_accepted classical offer: expected refused, got TLSv1.3, group secp384r1 (classical) (classical key exchange accepted on TLS 1.3: the target could refuse classical groups on TLS 1.3 and still meet DICOM PS3.15 B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035))&#xA;  warn tls_pq.classical_tls12_accepted tls12 offer: expected refused, got TLSv1.2, group secp384r1 (classical) (classical key exchange accepted on TLS 1.2, which cannot carry ML-KEM; DICOM PS3.15 B.12/B.13 servers must support TLS 1.2, so removing it (TLS 1.3 only, or a gateway for TLS 1.2 clients) takes the link outside B.12/B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035))&#xA;  fail tls_pq.certificate_not_flagged certificate 0 of the chain (CN=libredcm,O=LibreDVT RC verification): RSA 2048, SHA256-RSA: expected no flagged algorithm, got flagged (RSA-2048 key (below 3072 bits, SDP §4.2 rule 3))&#xA;  pass tls_pq.signature_not_flagged handshake signature type rsa_pss_rsae_sha256 (TLSv1.3): expected no flagged algorithm, got ok</system-out>
+    </testcase>
+  </testsuite>
+</testsuites>

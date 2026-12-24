@@ -1,0 +1,27 @@
+baseline rules: pass
+R01 repeated element accepted: killed :: FAIL: test_unreadable_identifiers
+R02 truncated element accepted: killed :: FAIL: test_unreadable_identifiers
+R03 no nesting limit: killed :: FAIL: test_unreadable_identifiers
+R04 no identifier size limit: killed :: FAIL: test_unreadable_identifiers
+R05 leftover escape sequences accepted: killed :: FAIL: test_wrong_or_missing_set
+R06 undeclared escape sequence skipped: killed :: FAIL: test_wrong_or_missing_set
+R07 missing character set reported as undecodable: killed :: FAIL: test_wrong_or_missing_set
+R08 value kept in a masked item: killed :: FAIL: test_no_returned_value_leaves_the_worker
+R09 comment kept in a masked query: killed :: FAIL: test_masked_comment_is_dropped
+R10 time range applied to every day: killed :: FAIL: test_date_and_time_are_one_period
+R11 end of the date range ignored: killed :: FAIL: test_date_and_time_are_one_period
+R12 name key used as a regular expression: killed :: FAIL: test_complete_item_in_every_encoding
+R13 name always matches: killed :: FAIL: test_missing_value_never_matches
+R14 no C-CANCEL sent: killed :: FAIL: test_endless_peer_that_ignores_the_cancel
+R15 C-CANCEL sent for every further item: killed :: FAIL: test_endless_peer_that_ignores_the_cancel
+R16 no overall deadline: killed :: FAIL: no-end-within-10s
+R17 identifier with the final status ignored: killed :: FAIL: test_final_statuses_and_identifiers
+R18 response to another message accepted: killed :: ERROR: test_response_to_another_message
+R19 limit off by one: killed :: FAIL: test_endless_peer_that_ignores_the_cancel
+R20 code sequence without a code has a value: killed :: FAIL: test_sequence_cardinality_and_empty_forms
+R21 second scheduled step hidden: killed :: FAIL: test_sequence_cardinality_and_empty_forms
+R22 step ID compared with the accession number: killed :: FAIL: test_expected_items
+R23 pending response without identifier accepted: killed :: FAIL: test_unreadable_identifiers
+total 23: killed 23, survived 0, invalid 0
+Go and engines mutants listed: 33, text not found once: 0
+Go and engines mutants: NOT RUN in this mode

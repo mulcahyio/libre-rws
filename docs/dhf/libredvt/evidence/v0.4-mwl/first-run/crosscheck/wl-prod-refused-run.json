@@ -1,0 +1,60 @@
+{
+  "id": "20261224-200352-9b1e2d00",
+  "plan": "wl-prod-refused",
+  "plan_sha256": "17a624f385030802367bb537790baab351b2c5317068b9c272a62bac3ab71e22",
+  "target": "wl-prod",
+  "target_desc": "wl-prod (wl:11112, called AE WLM, calling AE DVTMOD, class production)",
+  "target_info": {
+    "name": "wl-prod",
+    "class": "production",
+    "protocol": "dimse",
+    "endpoint": "wl:11112"
+  },
+  "started": "2026-12-24T20:03:52.737917417Z",
+  "finished": "2026-12-24T20:03:53.189062805Z",
+  "steps": [
+    {
+      "id": "q",
+      "type": "mwl",
+      "status": "failed",
+      "messages": [
+        "guard error: refused, nothing was sent: mwl against wl-prod (class production): patient_id and patient_name are not allowed (DVT-SRS-191)"
+      ],
+      "started": "2026-12-24T20:03:53.189017937Z",
+      "duration": 12252,
+      "verdict": "fail",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "wl-prod",
+          "class": "production",
+          "protocol": "dimse",
+          "endpoint": "wl:11112"
+        },
+        "exchanges": [],
+        "assertions": [],
+        "errors": [
+          {
+            "kind": "guard",
+            "message": "refused, nothing was sent: mwl against wl-prod (class production): patient_id and patient_name are not allowed (DVT-SRS-191)"
+          }
+        ],
+        "redactions": 0
+      }
+    }
+  ],
+  "versions": {
+    "dicom-validator": "0.9.0",
+    "dicom3tools": "1.00.snapshot.20260927113651",
+    "libredvt": "0.4.0-dev",
+    "openssl-library": "OpenSSL 3.5.10 1 Dec 2026",
+    "openssl-tls-groups": "secp256r1:secp384r1:secp521r1:x25519:x448:brainpoolP256r1tls13:brainpoolP384r1tls13:brainpoolP512r1tls13:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192:MLKEM512:MLKEM768:MLKEM1024:SecP256r1MLKEM768:X25519MLKEM768:SecP384r1MLKEM1024",
+    "openssl-tool": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+    "pydicom": "3.0.2",
+    "pynetdicom": "3.0.4",
+    "python": "3.12.16",
+    "standard-edition": "2026d",
+    "worker": "0.2.0"
+  },
+  "verdict": "fail"
+}

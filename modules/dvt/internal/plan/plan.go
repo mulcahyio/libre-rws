@@ -38,6 +38,7 @@ const (
 	Qido      = "qido"
 	Wado      = "wado"
 	Stow      = "stow"
+	MWL       = "mwl" // v0.4 Modality Worklist (DVT-SRS-200)
 )
 
 // Target protocols a step type needs (plan-schema.md §3.2).
@@ -51,7 +52,7 @@ const (
 // StepProtocol returns the target protocol a step type runs against.
 func StepProtocol(typ string) string {
 	switch typ {
-	case Echo, Store, Find, Move, Reject, Associate:
+	case Echo, Store, Find, Move, Reject, Associate, MWL:
 		return ProtocolDIMSE
 	case Qido, Wado, Stow:
 		return ProtocolDICOMweb
@@ -83,6 +84,12 @@ type Plan struct {
 	Limits Limits `yaml:"-"` // resolved limits (DVT-SRS-154)
 	SHA256 string `yaml:"-"` // of the plan bytes (DVT-SRS-044)
 	Dir    string `yaml:"-"` // directory that relative file patterns resolve against
+}
+
+// MwlExpectedItem identifies an item by a non-sensitive worklist key.
+type MwlExpectedItem struct {
+	AccessionNumber string `yaml:"accession_number"`
+	SPSID           string `yaml:"sps_id"`
 }
 
 // Step is one plan step.
@@ -132,6 +139,19 @@ type Step struct {
 	BatchSize         *int              `yaml:"batch_size"`
 	AllowWarnings     bool              `yaml:"allow_warnings"`
 	VerifyRetrieve    bool              `yaml:"verify_retrieve"`
+
+	// mwl (v0.4, DVT-SRS-200…207)
+	StationAET          string            `yaml:"station_aet"`
+	StartDate           string            `yaml:"start_date"`
+	StartTime           string            `yaml:"start_time"`
+	Modality            string            `yaml:"modality"`
+	PatientID           string            `yaml:"patient_id"`
+	PatientName         string            `yaml:"patient_name"`
+	PerformingPhysician string            `yaml:"performing_physician"`
+	MaxItems            *int              `yaml:"max_items"`
+	MinItems            *int              `yaml:"min_items"`
+	Profile             string            `yaml:"profile"`
+	MwlExpectItems      []MwlExpectedItem `yaml:"expect_items"`
 
 	keys map[string]bool // keys present in the YAML step mapping
 }
@@ -337,6 +357,7 @@ var (
 		Qido:      {"level", "study", "series", "query", "includefield", "fuzzymatching", "limit", "offset", "expect_uids", "from_store", "expect_none", "require_attributes"},
 		Wado:      {"level", "study", "series", "instance", "from_store", "transfer_syntax", "compare_pixels", "metadata", "compare_attributes", "validate", "files"},
 		Stow:      {"files", "study", "batch_size", "allow_warnings", "verify_retrieve"},
+		MWL:       {"station_aet", "start_date", "start_time", "modality", "patient_id", "patient_name", "performing_physician", "expect_items", "min_items", "expect_none", "max_items", "profile"},
 	}
 )
 
@@ -445,6 +466,8 @@ func (p *Plan) check() error {
 		case Stow:
 			stored = true
 			s.checkStow(where, add)
+		case MWL:
+			s.checkMWL(where, add)
 		case "":
 			add("%s: type is required", where)
 		default:
@@ -786,6 +809,113 @@ func (s *Step) checkStow(where string, add func(string, ...any)) {
 	checkUIDField(where, "study", s.Study, add)
 	if s.BatchSize != nil && (*s.BatchSize < 1 || *s.BatchSize > 100) {
 		add("%s: batch_size must be 1-100", where)
+	}
+}
+
+var (
+	mwlTimeRe     = regexp.MustCompile(`^([01][0-9]|2[0-3])[0-5][0-9][0-5][0-9]-([01][0-9]|2[0-3])[0-5][0-9][0-5][0-9]$`)
+	mwlModalityRe = regexp.MustCompile(`^[A-Z0-9_]{1,16}$`)
+)
+
+// DateRangeDays is the number of days a start_date value covers, both ends
+// included; 0 when it is not "today", YYYYMMDD or YYYYMMDD-YYYYMMDD with
+// real dates in order.
+func DateRangeDays(s string) int {
+	if s == "today" {
+		return 1
+	}
+	from, to, isRange := strings.Cut(s, "-")
+	if !isRange {
+		to = from
+	}
+	a, err1 := time.Parse("20060102", from)
+	b, err2 := time.Parse("20060102", to)
+	if err1 != nil || err2 != nil || b.Before(a) {
+		return 0
+	}
+	return int(b.Sub(a).Hours()/24) + 1
+}
+
+// mwlText reports whether s can be a matching or expected value: 1-64
+// characters, no surrounding spaces, control characters or backslash. Wild
+// cards only where allowed, and never alone: that would match every item.
+func mwlText(s string, wild bool) bool {
+	if s == "" || strings.TrimSpace(s) != s || len([]rune(s)) > 64 {
+		return false
+	}
+	for _, r := range s {
+		if r < 0x20 || r == '\\' || (r >= 0x7f && r <= 0x9f) || (!wild && (r == '*' || r == '?')) {
+			return false
+		}
+	}
+	return strings.Trim(s, "*?^= ") != ""
+}
+
+// checkMWL applies plan-schema.md §6.1 (DVT-SRS-195, -200, -204).
+func (s *Step) checkMWL(where string, add func(string, ...any)) {
+	matching := false
+	for _, f := range []struct {
+		name, value string
+		ok          bool
+	}{
+		{"station_aet", s.StationAET, ValidAET(s.StationAET) && mwlText(s.StationAET, false)},
+		{"start_date", s.StartDate, DateRangeDays(s.StartDate) > 0},
+		{"start_time", s.StartTime, mwlTimeRe.MatchString(s.StartTime)},
+		{"modality", s.Modality, mwlModalityRe.MatchString(s.Modality)},
+		{"patient_id", s.PatientID, mwlText(s.PatientID, false)},
+		{"patient_name", s.PatientName, mwlText(s.PatientName, true)},
+		{"performing_physician", s.PerformingPhysician, mwlText(s.PerformingPhysician, true)},
+	} {
+		if !s.keys[f.name] && f.value == "" {
+			continue
+		}
+		matching = true
+		if !f.ok { // also a key without a value: it must not drop a check silently
+			add("%s: %s is not a valid matching key", where, f.name)
+		}
+	}
+	if !matching {
+		add("%s: mwl needs at least one matching key", where)
+	}
+	if s.StartTime != "" {
+		from, to, _ := strings.Cut(s.StartTime, "-")
+		if s.StartDate == "" {
+			add("%s: start_time needs start_date", where)
+		} else if DateRangeDays(s.StartDate) == 1 && to < from {
+			add("%s: start_time ends before it starts", where)
+		}
+	}
+	if s.keys["profile"] && s.Profile != "ihe-rad-5" {
+		add("%s: profile must be ihe-rad-5", where)
+	}
+	limit := 100
+	if s.MaxItems != nil {
+		limit = *s.MaxItems
+		if limit < 1 || limit > 1000 {
+			add("%s: max_items must be 1-1000", where)
+		}
+	}
+	if s.MinItems != nil && (*s.MinItems < 1 || *s.MinItems > limit) {
+		add("%s: min_items must be between 1 and max_items (%d)", where, limit)
+	}
+	if s.ExpectNone && (len(s.MwlExpectItems) > 0 || s.MinItems != nil) {
+		add("%s: expect_none excludes expect_items and min_items", where)
+	}
+	if !s.ExpectNone && len(s.MwlExpectItems) == 0 && s.MinItems == nil {
+		add("%s: mwl needs expect_items, min_items or expect_none", where)
+	}
+	if len(s.MwlExpectItems) > limit {
+		add("%s: more expect_items than max_items (%d)", where, limit)
+	}
+	seen := map[MwlExpectedItem]bool{}
+	for i, e := range s.MwlExpectItems {
+		if (e.AccessionNumber == "") == (e.SPSID == "") || !mwlText(e.AccessionNumber+e.SPSID, false) {
+			add("%s: expect_items %d needs exactly one valid accession_number or sps_id", where, i+1)
+		}
+		if seen[e] {
+			add("%s: expect_items %d is a duplicate", where, i+1)
+		}
+		seen[e] = true
 	}
 }
 

@@ -30,6 +30,7 @@ type Engines interface {
 	Reject(ctx context.Context, p engine.Peer) (engine.RejectResult, string, error)
 	Store(ctx context.Context, p engine.Peer, files []string) (engine.StoreResult, string, error)
 	Find(ctx context.Context, p engine.Peer, studies []string) (engine.FindResult, string, error)
+	MWL(ctx context.Context, p engine.Peer, q engine.MwlRequest) (engine.MwlResult, string, error)
 	Move(ctx context.Context, p engine.Peer, scp engine.SCP, outDir string, studies []string, expected int) (engine.MoveResult, string, error)
 	Compare(ctx context.Context, sent []string, dir string) ([]engine.CompareFile, string, error)
 	Associate(ctx context.Context, p engine.Peer, req engine.AssociateRequest) (engine.AssociateResult, string, error)
@@ -178,7 +179,7 @@ func isSuccess(st *int) bool { return st != nil && *st == 0 }
 // v02 reports whether a step type uses the v0.2 evidence model.
 func v02(typ string) bool {
 	switch typ {
-	case plan.Associate, plan.TLSReject, plan.TLSPQ, plan.Qido, plan.Wado, plan.Stow:
+	case plan.Associate, plan.TLSReject, plan.TLSPQ, plan.Qido, plan.Wado, plan.Stow, plan.MWL:
 		return true
 	}
 	return false
@@ -213,6 +214,13 @@ func (rn *Runner) preflight(ps plan.Step, t *store.Target, s *result.Step, secre
 	if plan.LabOnly(ps.Type) && t.Class != store.Lab {
 		refuse(s, ps.Type, t, result.ProblemGuard, fmt.Sprintf("refused: %s steps only run against targets of class lab; %s is %s", ps.Type, t.Name, t.Class))
 		return false
+	}
+	// Worklist queries outside the lab are narrow and hold no patient key.
+	if ps.Type == plan.MWL && t.Class != store.Lab {
+		if why := mwlGuard(ps); why != "" {
+			refuse(s, ps.Type, t, result.ProblemGuard, fmt.Sprintf("refused, nothing was sent: mwl against %s (class %s): %s (DVT-SRS-191)", t.Name, t.Class, why))
+			return false
+		}
 	}
 	// Secret and certificate files (DVT-SRS-141).
 	if err := t.LoadSecrets(rn.SecretsDir, secrets); err != nil {
@@ -423,6 +431,9 @@ func (rn *Runner) step(ctx context.Context, p *plan.Plan, ps plan.Step, t *store
 				s.Messages = append(s.Messages, fmt.Sprintf("%s: found (%d match(es))", uid, len(q.Matches)))
 			}
 		}
+
+	case plan.MWL:
+		rn.mwl(ctx, p, ps, t, s)
 
 	case plan.Move:
 		rn.move(ctx, p, ps, t, st, s)

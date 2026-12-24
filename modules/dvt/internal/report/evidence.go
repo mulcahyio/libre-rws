@@ -126,6 +126,9 @@ func ExchangeResult(x result.Exchange) string {
 		out = "association " + x.Association.Result
 	case x.DIMSEStatus != "":
 		out = "status " + x.DIMSEStatus
+		if x.DIMSE != nil && x.DIMSE.ErrorComment != "" {
+			out += " (" + x.DIMSE.ErrorComment + ")"
+		}
 	case x.TLS != nil && x.TLS.Version != "":
 		out = x.TLS.Version
 	}
@@ -133,6 +136,34 @@ func ExchangeResult(x result.Exchange) string {
 		out = strings.TrimSpace(out + " " + x.Error.Kind + " error: " + x.Error.Message)
 	}
 	return out
+}
+
+// OperationText is an exchange's operation, with its direction when one was
+// recorded (DVT-SRS-196).
+func OperationText(x result.Exchange) string {
+	if x.Direction == "" {
+		return x.Operation
+	}
+	return x.Operation + " (" + x.Direction + ")"
+}
+
+// matchText says whether an attribute matched the key sent for it.
+func matchText(m *bool) string {
+	if m == nil {
+		return ""
+	}
+	return yesno(*m)
+}
+
+// junitWorklist are the facts of a worklist query as properties
+// (DVT-SRS-196, -198).
+func junitWorklist(w *result.Worklist) []junitProperty {
+	ps := []junitProperty{{"workflow.statement", result.WorkflowStatement},
+		{"worklist.masked", yesno(w.Masked)}, {"worklist.items", fmt.Sprint(len(w.Items))}}
+	for _, k := range w.Keys {
+		ps = append(ps, junitProperty{"worklist.key." + k.Name, k.Value})
+	}
+	return ps
 }
 
 // ProbeLine is one probe on one line: offer, outcome and group
@@ -193,7 +224,7 @@ func CertAlgLine(c result.CertAlgInfo) string {
 
 // exchangeLine is one exchange on one line (JUnit).
 func exchangeLine(x result.Exchange) string {
-	s := fmt.Sprintf("%s %s %s: %s", x.Protocol, x.Operation, x.Endpoint, x.Outcome)
+	s := fmt.Sprintf("%s %s %s: %s", x.Protocol, OperationText(x), x.Endpoint, x.Outcome)
 	if r := ExchangeResult(x); r != "" {
 		s += " (" + r + ")"
 	}
@@ -379,6 +410,9 @@ func junitEvidence(s result.Step) []junitProperty {
 			v += "; pixels " + px
 		}
 		ps = append(ps, junitProperty{fmt.Sprintf("instance.%d", i+1), v})
+	}
+	if e.Worklist != nil {
+		ps = append(ps, junitWorklist(e.Worklist)...)
 	}
 	for i, p := range e.Errors {
 		ps = append(ps, junitProperty{fmt.Sprintf("problem.%d", i+1), p.Kind + ": " + p.Message})

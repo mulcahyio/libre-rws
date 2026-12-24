@@ -18,6 +18,8 @@ Commands:
   echo   TARGET-ARGS
   store  TARGET-ARGS FILE...
   find   TARGET-ARGS --study UID...
+  mwl    TARGET-ARGS [--station-aet A --start-date D[-D] --start-time T-T --modality M --patient-id I
+         --patient-name N --performing-physician N] [--max-items N] [--expect KEY=VALUE]... [--mask-values]
   move   TARGET-ARGS --dest-aet AE --scp-port N --out DIR --study UID...
   reject TARGET-ARGS
   compare --sent FILE... --received DIR
@@ -959,12 +961,12 @@ def _describe(err):
     return str(err).replace("TCP Initialisation Error: ", "", 1)
 
 
-def _associate(ae, a, contexts=None):
+def _associate(ae, a, contexts=None, handlers=()):
     """Request an association; with --tls over the one TLS context factory
     (DVT-SRS-100..104). TLS facts and errors go into the command's output
     (DVT-SRS-107)."""
     if not getattr(a, "tls", False):
-        return ae.associate(a.host, a.port, contexts=contexts, ae_title=a.called_aet)
+        return ae.associate(a.host, a.port, contexts=contexts, ae_title=a.called_aet, evt_handlers=list(handlers))
     from pynetdicom import evt
 
     _TLS["used"] = True
@@ -984,7 +986,7 @@ def _associate(ae, a, contexts=None):
 
     try:
         assoc = ae.associate(a.host, a.port, contexts=contexts, ae_title=a.called_aet,
-                             tls_args=(ctx, _server_name(a)), evt_handlers=[(evt.EVT_CONN_OPEN, on_open)])
+                             tls_args=(ctx, _server_name(a)), evt_handlers=[(evt.EVT_CONN_OPEN, on_open), *handlers])
     finally:
         logger.removeHandler(cap)
     if cap.error is not None and _TLS["facts"] is None:
@@ -1169,6 +1171,592 @@ def cmd_find(args):
         queries.append({"study": uid, "final_status": final, "matches": found, "pending": pending})
     assoc.release()
     out({"associated": True, "queries": queries})
+
+
+# ---------------------------------------------------------------- mwl
+#
+# Modality Worklist C-FIND (DVT-SRS-200..206). pynetdicom carries the
+# messages; the identifiers are read here from their bytes, because pydicom
+# accepts a truncated data set and replaces characters it cannot decode, and
+# both must fail the step (DVT-SRS-201, -206). For a masked query no returned
+# value may leave this process (DVT-SRS-192).
+
+MWL_SOP_CLASS = "1.2.840.10008.5.1.4.31"
+EXPLICIT_LE = "1.2.840.10008.1.2.1"
+MWL_MAX_IDENTIFIER = 1 << 20  # bytes of one identifier
+MWL_MAX_VALUE = 256  # characters of one value kept in lab evidence
+CHARSET_TAG, SPS_TAG = 0x00080005, 0x00400100
+_REF_SOP = (("ReferencedSOPClassUID", 0x00081150, "UI"), ("ReferencedSOPInstanceUID", 0x00081155, "UI"))
+_CODE = (("CodeValue", 0x00080100, "SH"), ("CodingSchemeDesignator", 0x00080102, "SH"))
+
+# Return keys asked for: PS3.4 Table K.6-1, Type 1 and Type 2 without a
+# condition, plus the two description/code pairs of DVT-SRS-202. Go holds the
+# same names with their types (engine/mwl.go) and refuses any other list.
+MWL_TOP = (
+    ("PatientName", 0x00100010, "PN"), ("PatientID", 0x00100020, "LO"), ("PatientBirthDate", 0x00100030, "DA"),
+    ("PatientSex", 0x00100040, "CS"), ("PatientWeight", 0x00101030, "DS"),
+    ("ConfidentialityConstraintOnPatientDataDescription", 0x00403001, "LO"), ("PatientState", 0x00380500, "LO"),
+    ("PregnancyStatus", 0x001021C0, "US"), ("MedicalAlerts", 0x00102000, "LO"), ("Allergies", 0x00102110, "LO"),
+    ("SpecialNeeds", 0x00380050, "LO"), ("AccessionNumber", 0x00080050, "SH"), ("RequestingPhysician", 0x00321032, "PN"),
+    ("ReferringPhysicianName", 0x00080090, "PN"), ("AdmissionID", 0x00380010, "LO"),
+    ("CurrentPatientLocation", 0x00380300, "LO"), ("ReferencedPatientSequence", 0x00081120, "SQ"),
+    ("ReferencedStudySequence", 0x00081110, "SQ"), ("StudyInstanceUID", 0x0020000D, "UI"),
+    ("RequestedProcedureID", 0x00401001, "SH"), ("RequestedProcedureDescription", 0x00321060, "LO"),
+    ("RequestedProcedureCodeSequence", 0x00321064, "SQ"), ("RequestedProcedurePriority", 0x00401003, "SH"),
+    ("PatientTransportArrangements", 0x00401004, "LO"))
+MWL_SPS = (
+    ("ScheduledStationAETitle", 0x00400001, "AE"), ("ScheduledProcedureStepStartDate", 0x00400002, "DA"),
+    ("ScheduledProcedureStepStartTime", 0x00400003, "TM"), ("Modality", 0x00080060, "CS"),
+    ("ScheduledPerformingPhysicianName", 0x00400006, "PN"), ("ScheduledProcedureStepDescription", 0x00400007, "LO"),
+    ("ScheduledProtocolCodeSequence", 0x00400008, "SQ"), ("ScheduledStationName", 0x00400010, "SH"),
+    ("ScheduledProcedureStepLocation", 0x00400011, "SH"), ("ScheduledProcedureStepID", 0x00400009, "SH"))
+MWL_NESTED = {0x00081120: _REF_SOP, 0x00081110: _REF_SOP, 0x00321064: _CODE, 0x00400008: _CODE}
+_MWL_VR = {t: vr for keys in (MWL_TOP, MWL_SPS, _REF_SOP, _CODE) for _, t, vr in keys}
+_MWL_VR.update({CHARSET_TAG: "CS", SPS_TAG: "SQ"})
+_MWL_NAME = {t: k for keys in (MWL_TOP, MWL_SPS, _REF_SOP, _CODE) for k, t, _ in keys}
+
+
+class BadDataset(ValueError):
+    """An identifier that is not a well-formed data set. The text never holds
+    a value of the data set."""
+
+
+def _mwl_vr(tag):
+    """VR of a tag in an implicit VR data set."""
+    if tag in _MWL_VR:
+        return _MWL_VR[tag]
+    if tag >> 16 & 1:
+        return "UN"
+    return _vr(f"{tag:08X}")
+
+
+_LONG_VR = {"OB", "OD", "OF", "OL", "OV", "OW", "SQ", "SV", "UC", "UN", "UR", "UT", "UV"}
+_SHORT_VR = {"AE", "AS", "AT", "CS", "DA", "DS", "DT", "FD", "FL", "IS", "LO", "LT", "PN", "SH", "SL", "SS",
+             "ST", "TM", "UI", "UL", "US"}
+_UNDEFINED = 0xFFFFFFFF
+_ITEM, _ITEM_END, _SQ_END = 0xFFFEE000, 0xFFFEE00D, 0xFFFEE0DD
+
+
+def read_dataset(b, explicit, vr_of=_mwl_vr):
+    """Strict little-endian data set reader: {tag: (VR, bytes or list of
+    items)}. Every length must fit and tags must rise, so a truncated or
+    repeated element is an error."""
+    return _read_elements(b, 0, len(b), explicit, vr_of, False, 0)[0]
+
+
+def _tag_at(b, pos, end):
+    if pos + 8 > end:
+        raise BadDataset("truncated element header")
+    g, e = struct.unpack_from("<HH", b, pos)
+    return g << 16 | e
+
+
+def _read_elements(b, pos, end, explicit, vr_of, delimited, depth):
+    if depth > 16:
+        raise BadDataset("sequences nested too deeply")
+    ds, last = {}, -1
+    while pos < end:
+        tag = _tag_at(b, pos, end)
+        if tag == _ITEM_END and delimited:
+            return ds, pos + 8
+        if tag >> 16 == 0xFFFE:
+            raise BadDataset("unexpected item or delimiter")
+        if tag <= last:
+            raise BadDataset("elements not in rising order")
+        last = tag
+        if explicit:
+            vr = b[pos + 4:pos + 6].decode("latin-1")
+            if vr in _LONG_VR:
+                if pos + 12 > end:
+                    raise BadDataset("truncated element header")
+                n, pos = struct.unpack_from("<I", b, pos + 8)[0], pos + 12
+            elif vr in _SHORT_VR:
+                n, pos = struct.unpack_from("<H", b, pos + 6)[0], pos + 8
+            else:
+                raise BadDataset("unknown value representation")
+        else:
+            vr, n, pos = vr_of(tag), struct.unpack_from("<I", b, pos + 4)[0], pos + 8
+        if vr == "SQ" or n == _UNDEFINED:
+            if vr not in ("SQ", "UN"):
+                raise BadDataset("undefined length on an element that is not a sequence")
+            # A UN element of undefined length is an implicit VR sequence (PS3.5 6.2.2).
+            value, pos = _read_items(b, pos, end, n, explicit and vr == "SQ", vr_of, depth + 1)
+            vr = "SQ"
+        else:
+            if pos + n > end:
+                raise BadDataset("element runs past the end of the data set")
+            value, pos = b[pos:pos + n], pos + n
+        ds[tag] = (vr, value)
+    if delimited:
+        raise BadDataset("item without its delimiter")
+    return ds, pos
+
+
+def _read_items(b, pos, end, n, explicit, vr_of, depth):
+    undefined = n == _UNDEFINED
+    if not undefined:
+        if pos + n > end:
+            raise BadDataset("sequence runs past the end of the data set")
+        end = pos + n
+    items = []
+    while undefined or pos < end:
+        tag = _tag_at(b, pos, end)
+        size, pos = struct.unpack_from("<I", b, pos + 4)[0], pos + 8
+        if tag == _SQ_END and undefined:
+            return items, pos
+        if tag != _ITEM:
+            raise BadDataset("sequence holds something other than items")
+        if size == _UNDEFINED:
+            ds, pos = _read_elements(b, pos, end, explicit, vr_of, True, depth)
+        else:
+            if pos + size > end:
+                raise BadDataset("item runs past the end of its sequence")
+            ds, pos = _read_elements(b, pos, pos + size, explicit, vr_of, False, depth)
+        items.append(ds)
+    return items, pos
+
+
+# Specific Character Set (PS3.3 C.12.1.1.2, PS3.5 6.1.2): Python codecs of
+# the terms without code extensions, and the escape sequences of those with.
+_CHARSETS = {"": "ascii", "ISO_IR 6": "ascii", "ISO_IR 100": "iso8859_1", "ISO_IR 101": "iso8859_2",
+             "ISO_IR 109": "iso8859_3", "ISO_IR 110": "iso8859_4", "ISO_IR 144": "iso8859_5",
+             "ISO_IR 127": "iso8859_6", "ISO_IR 126": "iso8859_7", "ISO_IR 138": "iso8859_8",
+             "ISO_IR 148": "iso8859_9", "ISO_IR 203": "iso8859_15", "ISO_IR 13": "shift_jis",
+             "ISO_IR 166": "iso8859_11", "ISO_IR 192": "utf-8", "GB18030": "gb18030", "GBK": "gbk"}
+_G1 = {"100": b"-A", "101": b"-B", "109": b"-C", "110": b"-D", "144": b"-L", "127": b"-G", "126": b"-F",
+       "138": b"-H", "148": b"-M", "203": b"-b", "166": b"-T"}
+# term: its code elements as (escape for G0 or None, escape for G1 or None, codec, bytes per character)
+_ISO2022 = {"ISO 2022 IR " + n: ((None, b"\x1b" + e, _CHARSETS["ISO_IR " + n], 1),) for n, e in _G1.items()}
+_ISO2022.update({
+    "ISO 2022 IR 6": (),
+    "ISO 2022 IR 13": ((b"\x1b(J", None, "ascii", 1), (None, b"\x1b)I", "shift_jis", 1)),
+    "ISO 2022 IR 87": ((b"\x1b$B", None, "iso2022_jp", 2),),
+    "ISO 2022 IR 159": ((b"\x1b$(D", None, "iso2022_jp_1", 2),),
+    "ISO 2022 IR 149": ((None, b"\x1b$)C", "euc_kr", 2),),
+    "ISO 2022 IR 58": ((None, b"\x1b$)A", "gb2312", 2),)})
+_ASCII_G0 = (b"\x1b(B", None, "ascii", 1)
+_TEXT_VR = {"LO", "LT", "PN", "SH", "ST", "UC", "UT"}
+_ASCII_VR = {"AE", "AS", "CS", "DA", "DS", "DT", "IS", "TM", "UI", "UR"}
+
+
+def decode_text(b, terms, pn=False):
+    """Decode a text value strictly; UnicodeError when it does not fit terms
+    (the values of Specific Character Set)."""
+    terms = [t.strip() for t in terms] or [""]
+    if len(terms) == 1 and terms[0] in _CHARSETS:
+        s = b.decode(_CHARSETS[terms[0]], "strict")
+    else:
+        s = _decode_2022(b, terms, pn)
+    # Escape characters that no declared term explains, and C1 controls (what
+    # Latin-1 makes of many bytes of other character sets), are not text.
+    if any(c == "\x1b" or "\x80" <= c <= "\x9f" for c in s):
+        raise UnicodeError("control characters")
+    return s
+
+
+def _decode_2022(b, terms, pn):
+    escapes = {_ASCII_G0[0]: (0, _ASCII_G0)}
+    start = [_ASCII_G0, None]
+    for i, t in enumerate(terms):
+        if i == 0 and t == "":
+            continue
+        if t not in _ISO2022:
+            raise UnicodeError("character set not defined or not allowed with code extensions")
+        for c in _ISO2022[t]:
+            g = 0 if c[0] else 1
+            escapes[c[g]] = (g, c)
+            if i == 0 and c[3] == 1:  # active at the start of every value
+                start[g] = c
+    state, outv, pos = list(start), [], 0
+    ends = b"\\^=\t\n\f\r" if pn else b"\\\t\n\f\r"
+    while pos < len(b):
+        x = b[pos]
+        if x == 0x1B:
+            esc = next((e for e in escapes if b.startswith(e, pos)), None)
+            if esc is None:
+                raise UnicodeError("undeclared escape sequence")
+            g, c = escapes[esc]
+            state[g] = c
+            pos += len(esc)
+            continue
+        c = state[0] if x < 0x80 else state[1]
+        if c is None:
+            raise UnicodeError("no character set for bytes above 7F")
+        if x < 0x21 or (x in ends and c[3] == 1):  # never the start of a two-byte character
+            outv.append(chr(x))
+            if x in ends:
+                state = list(start)
+            pos += 1
+            continue
+        ch = b[pos:pos + c[3]]
+        if len(ch) < c[3] or (c[3] == 2 and (ch[1] < 0x80) != (x < 0x80)):
+            raise UnicodeError("incomplete two-byte character")
+        outv.append((c[0] + ch if c[3] == 2 and c[0] else ch).decode(c[2], "strict"))
+        pos += len(ch)
+    return "".join(outv)
+
+
+def _strip(s):
+    return s.strip(" \x00")
+
+
+def _raw(ds, tag):
+    vr, v = ds.get(tag, ("", b""))
+    return b"" if vr == "SQ" else v
+
+
+def _charset(ds, inherited):
+    if CHARSET_TAG not in ds:
+        return list(inherited)
+    return [_strip(t) for t in _raw(ds, CHARSET_TAG).decode("latin-1").split("\\")]
+
+
+def check_text(ds, inherited=(), bad=None):
+    """Names of all elements, also in nested items, whose text does not fit
+    the Specific Character Set in force: [(name, "undecodable"|"missing")]."""
+    bad = [] if bad is None else bad
+    terms = _charset(ds, inherited)
+    for tag, (vr, v) in ds.items():
+        if vr == "SQ":
+            for it in v:
+                check_text(it, terms, bad)
+            continue
+        if vr not in _TEXT_VR and vr not in _ASCII_VR:
+            continue
+        try:
+            if vr in _TEXT_VR:
+                decode_text(v, terms, vr == "PN")
+            else:
+                v.decode("ascii")
+        except (UnicodeError, LookupError):
+            name = _MWL_NAME.get(tag) or f"({tag >> 16:04x},{tag & 0xFFFF:04x})"
+            entry = (name, "undecodable" if any(terms) or vr in _ASCII_VR else "missing")
+            if entry not in bad:
+                bad.append(entry)
+    return bad
+
+
+def _text(ds, tag, terms):
+    vr, v = ds.get(tag, ("", b""))
+    if vr in ("", "SQ"):
+        return ""
+    if vr == "US":
+        return "\\".join(str(x) for x in struct.unpack(f"<{len(v) // 2}H", v[:len(v) // 2 * 2]))
+    try:
+        s = decode_text(v, terms if vr in _TEXT_VR else [""], vr == "PN")
+    except (UnicodeError, LookupError):
+        return ""  # reported by check_text; an unreadable value never matches
+    return _strip(s)
+
+
+def _has_value(ds, tag):
+    """Whether an element has a value. A sequence has one when an item does:
+    a code sequence needs a code, not only a meaning, and an SCP may return
+    an empty Type 2 sequence as no item or as one empty item."""
+    if tag not in ds:
+        return False
+    vr, v = ds[tag]
+    if vr == "SQ":
+        # Code Value, Long Code Value, URN Code Value
+        codes = (0x00080100, 0x00080119, 0x00080120) if MWL_NESTED.get(tag) is _CODE else None
+        return any(_has_value(it, t) for it in v for t in codes or it)
+    if vr == "PN":
+        return bool(v.strip(b" \x00\\^="))
+    if vr in _TEXT_VR or vr in _ASCII_VR:
+        return bool(v.strip(b" \x00\\"))
+    return bool(v)
+
+
+def match_name(key, value):
+    """PN matching: wild cards, no regard to case; each component group of
+    the key is compared with the same group of the value."""
+    def norm(s):
+        return "^".join(c.strip() for c in s.split("^")).rstrip("^").casefold()
+
+    groups = value.split("=")
+    for i, k in enumerate(key.split("=")):
+        if not k.strip(" ^"):
+            continue
+        v = norm(groups[i]) if i < len(groups) else ""
+        pat = "".join(".*" if c == "*" else "." if c == "?" else re.escape(c)
+                      for c in re.sub(r"\*+", "*", norm(k)))
+        if not v or not re.fullmatch(pat, v, re.S):
+            return False
+    return True
+
+
+def _date(s):
+    if not re.fullmatch(r"[0-9]{8}", s):
+        return None
+    try:
+        datetime.date(int(s[:4]), int(s[4:6]), int(s[6:]))
+    except ValueError:
+        return None
+    return s
+
+
+def _time(s):
+    """HH[MM[SS[.F]]] as HHMMSS; a fraction of the last second counts as that second."""
+    if not re.fullmatch(r"[0-9]{2}([0-9]{2}([0-9]{2}(\.[0-9]{1,6})?)?)?", s):
+        return None
+    s = (s.split(".")[0] + "0000")[:6]
+    return s if s[:2] < "24" and s[2:4] < "60" and s[4:] <= "60" else None
+
+
+def match_start(date_key, time_key, date_value, time_value):
+    """(date matches, time matches) of a scheduled start. A date range and a
+    time range together are one period (PS3.4 C.2.2.2.5, Table K.6-1)."""
+    d, t = _date(date_value), _time(time_value)
+    lo, _, hi = date_key.partition("-")
+    hi = hi or lo
+    date_ok = d is not None and lo <= d <= hi
+    if not time_key:
+        return date_ok, True
+    tlo, _, thi = time_key.partition("-")
+    return date_ok, d is not None and t is not None and lo + tlo <= d + t <= hi + thi
+
+
+def match_keys(keys, top, step, terms, step_terms):
+    """{key name: whether the returned item matches it} (DVT-SRS-203)."""
+    m = {}
+    for name, tag, ds, tt in (("ScheduledStationAETitle", 0x00400001, step, step_terms),
+                              ("Modality", 0x00080060, step, step_terms), ("PatientID", 0x00100020, top, terms)):
+        if keys.get(name):  # Scheduled Station AE Title may hold several values
+            m[name] = _strip(keys[name]) in [_strip(x) for x in _text(ds, tag, tt).split("\\")]
+    if keys.get("PatientName"):
+        m["PatientName"] = match_name(keys["PatientName"], _text(top, 0x00100010, terms))
+    if keys.get("ScheduledPerformingPhysicianName"):
+        m["ScheduledPerformingPhysicianName"] = match_name(
+            keys["ScheduledPerformingPhysicianName"], _text(step, 0x00400006, step_terms))
+    dk, tk = keys.get("ScheduledProcedureStepStartDate", ""), keys.get("ScheduledProcedureStepStartTime", "")
+    if dk:
+        d, t = match_start(dk, tk, _text(step, 0x00400002, step_terms), _text(step, 0x00400003, step_terms))
+        m["ScheduledProcedureStepStartDate"] = d
+        if tk:
+            m["ScheduledProcedureStepStartTime"] = t
+    return m
+
+
+def worklist_item(index, data, explicit, keys, expect, mask):
+    """What Go needs to judge one pending response. data is None when the
+    response had no identifier."""
+    if data is None:
+        return {"index": index, "identifier": "missing"}
+    if len(data) > MWL_MAX_IDENTIFIER:
+        return {"index": index, "identifier": "too_large"}
+    try:
+        ds = read_dataset(data, explicit)
+    except BadDataset:
+        return {"index": index, "identifier": "undecodable"}
+    if not ds:
+        return {"index": index, "identifier": "missing"}
+    sq = ds.get(SPS_TAG, ("SQ", []))
+    steps = sq[1] if sq[0] == "SQ" else []
+    step = steps[0] if steps else {}
+    terms = _charset(ds, [])
+    step_terms = _charset(step, terms)
+    matched = match_keys(keys, ds, step, terms, step_terms)
+    attrs = []
+
+    def add(name, present, has_value, text, match=None):
+        a = {"name": name, "present": present, "empty": not has_value}
+        if match is not None:
+            a["matched"] = match
+        if not mask and text:
+            a["value"] = text[:MWL_MAX_VALUE]
+        attrs.append(a)
+
+    for prefix, node, tt, table in (("", ds, terms, MWL_TOP),
+                                    ("ScheduledProcedureStepSequence.", step, step_terms, MWL_SPS)):
+        for name, tag, _ in table:
+            add(prefix + name, tag in node, _has_value(node, tag), _text(node, tag, tt), matched.get(name))
+            if MWL_NESTED.get(tag) is _REF_SOP and _has_value(node, tag):
+                its = node[tag][1]
+                for sub, st, _ in _REF_SOP:
+                    add(f"{prefix}{name}.{sub}", all(st in it for it in its),
+                        all(_has_value(it, st) for it in its), _text(its[0], st, tt))
+    acc, sid = _text(ds, 0x00080050, terms), _text(step, 0x00400009, step_terms)
+    return {"index": index, "identifier": "ok", "sps_count": len(steps), "attributes": attrs,
+            "charset_errors": [{"name": n, "reason": r} for n, r in check_text(ds)],
+            "expected": [i for i, (k, v) in enumerate(expect)
+                         if _strip(v) == (acc if k == "accession_number" else sid)]}
+
+
+def _mwl_query(keys):
+    """The C-FIND-RQ identifier: every return key empty, the matching keys
+    with their values at their own level."""
+    from pydicom.dataset import Dataset
+    from pydicom.sequence import Sequence
+
+    def level(table):
+        ds = Dataset()
+        for name, tag, vr in table:
+            if vr == "SQ":
+                setattr(ds, name, Sequence([level(MWL_NESTED[tag])]))
+            else:
+                setattr(ds, name, keys.get(name) or None)
+        return ds
+
+    q = level(MWL_TOP)
+    q.ScheduledProcedureStepSequence = Sequence([level(MWL_SPS)])
+    if not all(v.isascii() for v in keys.values()):
+        q.SpecificCharacterSet = "ISO_IR 192"
+    return q
+
+
+def cmd_mwl(args):
+    xs = Exchanges(f"{args.host}:{args.port}")
+    doc = {"masked": bool(args.mask_values), "associated": False, "ended": "", "received": 0,
+           "cancelled": False, "final_status": None, "final_identifier": False, "items": []}
+    try:
+        _mwl_run(args, xs, doc)
+    except Exception as e:
+        # The class only: an exception text could hold a returned value (DVT-SRS-192).
+        x = next((x for x in xs.items if "_t0" in x), None) or xs.start("dimse", "C-FIND")
+        x.pop("association", None)
+        xs.done(x, "error", "engine", f"worker error: {e.__class__.__name__}")
+        doc["ended"] = "error"
+    doc["exchanges"] = xs.doc()
+    _TLS["used"] = False  # the TLS facts are in the exchanges
+    out(doc)
+
+
+def _mwl_run(args, xs, doc):
+    import collections
+
+    from pynetdicom import evt
+
+    keys = {k: v for k, v in (
+        ("ScheduledStationAETitle", args.station_aet), ("ScheduledProcedureStepStartDate", args.start_date),
+        ("ScheduledProcedureStepStartTime", args.start_time), ("Modality", args.modality),
+        ("PatientID", args.patient_id), ("PatientName", args.patient_name),
+        ("ScheduledPerformingPhysicianName", args.performing_physician)) if v}
+    expect = [tuple(e.split("=", 1)) for e in args.expect or []]
+    responses, answers = collections.deque(), []
+
+    def on_dimse(event):  # runs before pynetdicom hands the response to _mwl_find
+        m = event.message
+        cs = m.command_set
+        data = m.data_set.getvalue() if m.data_set is not None else b""
+        responses.append({"status": cs.get("Status"), "to": cs.get("MessageIDBeingRespondedTo"),
+                          "has_data": cs.get("CommandDataSetType") != 0x0101, "data": data,
+                          "comment": str(cs.get("ErrorComment") or "")})
+
+    def on_acse(event):
+        answers.append(event.primitive)
+
+    x = xs.start("tls", "TLS-HANDSHAKE") if args.tls else xs.start("dimse", "A-ASSOCIATE")
+    query = _mwl_query(keys)
+    ae = _ae(args)
+    ae.add_requested_context(MWL_SOP_CLASS, [IMPLICIT_LE, EXPLICIT_LE])
+    assoc = _associate(ae, args, handlers=[(evt.EVT_DIMSE_RECV, on_dimse), (evt.EVT_ACSE_RECV, on_acse)])
+    if args.tls:
+        if _TLS["facts"] is None:
+            msg = _TLS["error"] or "no TLS connection was established"
+            x["tls"] = {"version": "", "cipher": "", "verified": False, "client_cert_sent": False}
+            xs.done(x, "error", "config" if msg.endswith("nothing was sent") else "tls", msg)
+            return
+        x["tls"] = _TLS["facts"]
+        xs.done(x)
+        x = xs.start("dimse", "A-ASSOCIATE")
+    info = {"result": "no_response", "released": False, "contexts": [{
+        "id": 1, "abstract_syntax": MWL_SOP_CLASS, "proposed_transfer_syntaxes": [IMPLICIT_LE, EXPLICIT_LE],
+        "result": "missing"}]}
+    x["association"] = info
+    if not assoc.is_established:
+        _mwl_not_associated(assoc, answers, info, x, xs)
+        return
+    cx = assoc.accepted_contexts[0]
+    syntax = str(cx.transfer_syntax[0])
+    info["result"] = "accepted"
+    info["impl_class_uid"] = str(assoc.acceptor.implementation_class_uid or "")
+    info["impl_version"] = str(assoc.acceptor.implementation_version_name or "")
+    info["contexts"][0].update(id=cx.context_id, result="accepted", accepted_transfer_syntax=syntax)
+    xs.done(x)
+    doc["associated"] = True
+
+    try:
+        _mwl_find(assoc, query, args, keys, expect, syntax == EXPLICIT_LE, responses, xs, doc)
+    finally:
+        if doc["ended"] != "final" and assoc.is_established:
+            assoc.abort()
+    if doc["ended"] != "final":
+        return
+    x = xs.start("dimse", "A-RELEASE")
+    if assoc.is_established:
+        assoc.release()
+    info["released"] = bool(assoc.is_released)
+    if info["released"]:
+        xs.done(x)
+    else:
+        xs.done(x, "error", "protocol", "the target did not release the association")
+
+
+def _mwl_not_associated(assoc, answers, info, x, xs):
+    a = answers[0] if answers else None
+    result = getattr(a, "result", None)
+    if assoc.is_rejected and result:
+        info["result"] = "rejected"
+        info["reject"] = {"result": int(result), "source": int(getattr(a, "result_source", 0) or 0),
+                          "reason": int(getattr(a, "diagnostic", 0) or 0)}
+        info["contexts"][0].update(result="rejected", reason="association rejected")
+        xs.done(x, "refused")
+    elif result == 0:
+        info["result"] = "accepted"
+        info["contexts"][0].update(result="rejected", reason="Modality Worklist context not accepted")
+        xs.done(x, "refused")
+    elif assoc.is_aborted and a is not None:
+        info["result"] = "aborted"
+        xs.done(x, "error", "protocol", "the target aborted the association")
+    else:
+        xs.done(x, "error", "connection_closed", "no association (connection failed, closed or no answer)")
+
+
+def _mwl_find(assoc, query, args, keys, expect, explicit, responses, xs, doc):
+    """One C-FIND-RQ and its responses, all within the step timeout; C-CANCEL
+    once when more than --max-items items arrive (DVT-SRS-205)."""
+    deadline = time.monotonic() + args.timeout
+    x = xs.start("dimse", "C-FIND")
+    x["direction"], x["dimse"] = "out", {"message_id": 1, "sop_class_uid": MWL_SOP_CLASS}
+    replies = assoc.send_c_find(query, MWL_SOP_CLASS, msg_id=1)
+    xs.done(x)
+    while True:
+        left = deadline - time.monotonic()
+        if left <= 0:
+            doc["ended"] = "timeout"
+            return
+        assoc.dimse_timeout = left
+        status, _ = next(replies, (None, None))
+        if _status(status) is None or not responses:
+            doc["ended"] = "timeout" if deadline - time.monotonic() < 0.05 else "closed"
+            return
+        r = responses.popleft()
+        st = int(r["status"])
+        pending = st in (0xFF00, 0xFF01)
+        if pending:
+            doc["received"] += 1
+        if not pending or doc["received"] <= args.max_items + 1:  # an endless peer must not fill the evidence
+            x = xs.start("dimse", "C-FIND")
+            x["direction"], x["dimse_status"] = "in", f"0x{st:04X}"
+            x["dimse"] = {"message_id": int(r["to"] or 0), "status": x["dimse_status"]}
+            if r["comment"] and not args.mask_values:
+                x["dimse"]["error_comment"] = r["comment"][:MWL_MAX_VALUE]
+            if r["to"] == 1:
+                xs.done(x)
+            else:
+                xs.done(x, "error", "protocol", "response to another message")
+        if not pending:
+            doc["ended"], doc["final_status"], doc["final_identifier"] = "final", st, bool(r["has_data"])
+            return
+        if doc["received"] <= args.max_items:
+            doc["items"].append(worklist_item(doc["received"], r["data"] if r["has_data"] else None,
+                                              explicit, keys, expect, args.mask_values))
+        elif not doc["cancelled"]:
+            x = xs.start("dimse", "C-CANCEL")
+            x["direction"], x["dimse"] = "out", {"message_id": 1, "sop_class_uid": MWL_SOP_CLASS}
+            assoc.send_c_cancel(1, query_model=MWL_SOP_CLASS)
+            xs.done(x)
+            doc["cancelled"] = True
 
 
 # ---------------------------------------------------------------- move
@@ -2368,6 +2956,18 @@ def main(argv=None):
     f = sub.add_parser("find")
     target(f)
     f.add_argument("--study", action="append", required=True)
+    w = sub.add_parser("mwl")
+    target(w)
+    w.add_argument("--station-aet", default="")
+    w.add_argument("--start-date", default="")
+    w.add_argument("--start-time", default="")
+    w.add_argument("--modality", default="")
+    w.add_argument("--patient-id", default="")
+    w.add_argument("--patient-name", default="")
+    w.add_argument("--performing-physician", default="")
+    w.add_argument("--max-items", type=int, default=100)
+    w.add_argument("--mask-values", action="store_true")  # production targets (DVT-SRS-192)
+    w.add_argument("--expect", action="append")  # accession_number=V or sps_id=V
     m = sub.add_parser("move")
     target(m)
     m.add_argument("--dest-aet", required=True)
@@ -2472,10 +3072,17 @@ def main(argv=None):
         p.error("--client-cert and --client-key go together")
     if args.cmd == "qido" and args.limit is not None and not 1 <= args.limit <= 1000:
         p.error("--limit must be 1-1000")
+    if args.cmd == "mwl":
+        if not 1 <= args.max_items <= 1000:
+            p.error("--max-items must be 1-1000")
+        if args.start_time and not args.start_date:
+            p.error("--start-time needs --start-date")
+        if not all(re.match("(accession_number|sps_id)=.", e) for e in args.expect or []):
+            p.error("--expect must be accession_number=VALUE or sps_id=VALUE")
     if args.cmd == "stow" and not 1 <= args.batch_size <= 100:
         p.error("--batch-size must be 1-100")
     {"versions": cmd_versions, "probe": cmd_probe, "iod": cmd_iod, "echo": cmd_echo,
-     "reject": cmd_reject, "store": cmd_store, "find": cmd_find, "move": cmd_move,
+     "reject": cmd_reject, "store": cmd_store, "find": cmd_find, "mwl": cmd_mwl, "move": cmd_move,
      "compare": cmd_compare, "associate": cmd_associate, "tls-probe": cmd_tls_probe,
      "pq-probe": cmd_pq_probe,
      "revocation-probe": cmd_revocation_probe,
