@@ -334,7 +334,8 @@ details the tables above leave open. **DRAFT for approval.**
 
 ## 6. v0.4 additions: workflow services (DRAFT)
 
-Written 2026-12-23 by Hermes/Claude (issue #102, card W0). Not implemented.
+Written 2026-12-23 by Hermes/Claude (issue #102, card W0). The `mwl`
+step is implemented in W1; the remaining workflow steps remain unimplemented.
 Requirements: `SRS.md` §18–§22. All new steps are for `dimse` targets. The
 rules of §1 apply.
 

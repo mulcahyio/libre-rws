@@ -38,6 +38,7 @@ const (
 	Qido      = "qido"
 	Wado      = "wado"
 	Stow      = "stow"
+	MWL       = "mwl" // v0.4 Modality Worklist (DVT-SRS-200)
 )
 
 // Target protocols a step type needs (plan-schema.md §3.2).
@@ -51,7 +52,7 @@ const (
 // StepProtocol returns the target protocol a step type runs against.
 func StepProtocol(typ string) string {
 	switch typ {
-	case Echo, Store, Find, Move, Reject, Associate:
+	case Echo, Store, Find, Move, Reject, Associate, MWL:
 		return ProtocolDIMSE
 	case Qido, Wado, Stow:
 		return ProtocolDICOMweb
@@ -83,6 +84,12 @@ type Plan struct {
 	Limits Limits `yaml:"-"` // resolved limits (DVT-SRS-154)
 	SHA256 string `yaml:"-"` // of the plan bytes (DVT-SRS-044)
 	Dir    string `yaml:"-"` // directory that relative file patterns resolve against
+}
+
+// MwlExpectedItem identifies an item by a non-sensitive worklist key.
+type MwlExpectedItem struct {
+	AccessionNumber string `yaml:"accession_number"`
+	SPSID           string `yaml:"sps_id"`
 }
 
 // Step is one plan step.
@@ -132,6 +139,19 @@ type Step struct {
 	BatchSize         *int              `yaml:"batch_size"`
 	AllowWarnings     bool              `yaml:"allow_warnings"`
 	VerifyRetrieve    bool              `yaml:"verify_retrieve"`
+
+	// mwl (v0.4, DVT-SRS-200…207)
+	StationAET          string            `yaml:"station_aet"`
+	StartDate           string            `yaml:"start_date"`
+	StartTime           string            `yaml:"start_time"`
+	Modality            string            `yaml:"modality"`
+	PatientID           string            `yaml:"patient_id"`
+	PatientName         string            `yaml:"patient_name"`
+	PerformingPhysician string            `yaml:"performing_physician"`
+	MaxItems            *int              `yaml:"max_items"`
+	MinItems            *int              `yaml:"min_items"`
+	Profile             string            `yaml:"profile"`
+	MwlExpectItems      []MwlExpectedItem `yaml:"expect_items"`
 
 	keys map[string]bool // keys present in the YAML step mapping
 }
@@ -337,6 +357,7 @@ var (
 		Qido:      {"level", "study", "series", "query", "includefield", "fuzzymatching", "limit", "offset", "expect_uids", "from_store", "expect_none", "require_attributes"},
 		Wado:      {"level", "study", "series", "instance", "from_store", "transfer_syntax", "compare_pixels", "metadata", "compare_attributes", "validate", "files"},
 		Stow:      {"files", "study", "batch_size", "allow_warnings", "verify_retrieve"},
+		MWL:       {"station_aet", "start_date", "start_time", "modality", "patient_id", "patient_name", "performing_physician", "expect_items", "min_items", "expect_none", "max_items", "profile"},
 	}
 )
 
@@ -445,6 +466,8 @@ func (p *Plan) check() error {
 		case Stow:
 			stored = true
 			s.checkStow(where, add)
+		case MWL:
+			s.checkMWL(where, add)
 		case "":
 			add("%s: type is required", where)
 		default:
@@ -786,6 +809,43 @@ func (s *Step) checkStow(where string, add func(string, ...any)) {
 	checkUIDField(where, "study", s.Study, add)
 	if s.BatchSize != nil && (*s.BatchSize < 1 || *s.BatchSize > 100) {
 		add("%s: batch_size must be 1-100", where)
+	}
+}
+
+func (s *Step) checkMWL(where string, add func(string, ...any)) {
+	if s.StationAET == "" && s.StartDate == "" && s.StartTime == "" && s.Modality == "" && s.PatientID == "" && s.PatientName == "" && s.PerformingPhysician == "" {
+		add("%s: mwl needs at least one matching key", where)
+	}
+	if s.StationAET != "" && !ValidAET(s.StationAET) {
+		add("%s: station_aet is not a valid AE title", where)
+	}
+	if s.StartDate != "" && s.StartDate != "today" {
+		if !regexp.MustCompile(`^\d{8}(?:-\d{8})?$`).MatchString(s.StartDate) {
+			add("%s: start_date must be YYYYMMDD, YYYYMMDD-YYYYMMDD or today", where)
+		}
+	}
+	if s.StartTime != "" && !regexp.MustCompile(`^\d{6}-\d{6}$`).MatchString(s.StartTime) {
+		add("%s: start_time must be HHMMSS-HHMMSS", where)
+	}
+	if s.Profile != "" && s.Profile != "ihe-rad-5" {
+		add("%s: profile must be ihe-rad-5", where)
+	}
+	if s.MaxItems != nil && (*s.MaxItems < 1 || *s.MaxItems > 1000) {
+		add("%s: max_items must be 1-1000", where)
+	}
+	if s.MinItems != nil && *s.MinItems < 1 {
+		add("%s: min_items must be at least 1", where)
+	}
+	if s.ExpectNone && (len(s.MwlExpectItems) > 0 || s.MinItems != nil) {
+		add("%s: expect_none excludes expect_items and min_items", where)
+	}
+	if !s.ExpectNone && len(s.MwlExpectItems) == 0 && s.MinItems == nil {
+		add("%s: mwl needs expect_items, min_items or expect_none", where)
+	}
+	for i, e := range s.MwlExpectItems {
+		if (e.AccessionNumber == "") == (e.SPSID == "") {
+			add("%s: expect_items[%d] needs exactly one of accession_number or sps_id", where, i)
+		}
 	}
 }
 

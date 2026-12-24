@@ -99,3 +99,33 @@ func TestValidAET(t *testing.T) {
 		}
 	}
 }
+
+// Verifies: DVT-SRS-200 DVT-SRS-201 DVT-SRS-202 DVT-SRS-203 DVT-SRS-204 DVT-SRS-205 DVT-SRS-206 DVT-SRS-207
+func TestMWLValidation(t *testing.T) {
+	valid := `name: mwl
+target: t
+steps:
+  - id: q
+    type: mwl
+    station_aet: MODALITY
+    start_date: today
+    min_items: 1
+`
+	p, err := Parse([]byte(valid), ".")
+	if err != nil {
+		t.Fatalf("valid MWL plan rejected: %v", err)
+	}
+	if p.Steps[0].Type != MWL {
+		t.Fatalf("type = %q, want %q", p.Steps[0].Type, MWL)
+	}
+	invalid := `name: mwl
+target: t
+steps:
+  - id: q
+    type: mwl
+    expect_none: true
+`
+	if _, err := Parse([]byte(invalid), "."); err == nil {
+		t.Fatal("invalid MWL shape accepted")
+	}
+}

@@ -140,7 +140,76 @@ func (c Config) Find(ctx context.Context, p Peer, studies []string) (FindResult,
 	return r, raw, err
 }
 
-// MoveStudy is the outcome for one study retrieve.
+// MwlRequest describes a Modality Worklist query. Values are DICOM matching keys.
+type MwlRequest struct {
+	StationAET          string
+	StartDate           string
+	StartTime           string
+	Modality            string
+	PatientID           string
+	PatientName         string
+	PerformingPhysician string
+	MaskValues          bool
+	ExpectAccession     string
+	ExpectSPS           string
+}
+
+// MwlAttribute is a return-key presence fact; Value is omitted by the worker for production targets.
+type MwlAttribute struct {
+	Name    string `json:"name"`
+	Present bool   `json:"present"`
+	Empty   bool   `json:"empty"`
+	Value   string `json:"value,omitempty"`
+}
+
+type MwlItem struct {
+	Identifier        bool            `json:"identifier"`
+	Attributes        []MwlAttribute  `json:"attributes"`
+	SPS               []MwlAttribute  `json:"sps"`
+	SPSCount          int             `json:"sps_count"`
+	ExpectedAccession *bool           `json:"expected_accession,omitempty"`
+	ExpectedSPS       *bool           `json:"expected_sps,omitempty"`
+	Matches           map[string]bool `json:"matches,omitempty"`
+}
+
+type MwlResult struct {
+	Associated   bool            `json:"associated"`
+	Rejected     bool            `json:"rejected"`
+	Error        string          `json:"error"`
+	FinalStatus  *int            `json:"final_status"`
+	Pending      int             `json:"pending"`
+	Items        []MwlItem       `json:"items"`
+	MatchingKeys []string        `json:"matching_keys"`
+	Masked       bool            `json:"masked"`
+	TLS          *result.TLSInfo `json:"tls"`
+	TLSError     string          `json:"tls_error"`
+}
+
+// MWL sends one Modality Worklist C-FIND request (DVT-SRS-200).
+func (c Config) MWL(ctx context.Context, p Peer, q MwlRequest) (MwlResult, string, error) {
+	var r MwlResult
+	args := c.peerArgs(p, "mwl")
+	add := func(flag, value string) {
+		if value != "" {
+			args = append(args, flag, value)
+		}
+	}
+	add("--station-aet", q.StationAET)
+	add("--start-date", q.StartDate)
+	add("--start-time", q.StartTime)
+	add("--modality", q.Modality)
+	add("--patient-id", q.PatientID)
+	add("--patient-name", q.PatientName)
+	add("--performing-physician", q.PerformingPhysician)
+	if q.MaskValues {
+		args = append(args, "--mask-values")
+	}
+	add("--expect-accession", q.ExpectAccession)
+	add("--expect-sps", q.ExpectSPS)
+	raw, err := c.WorkerCall(ctx, p.processTimeout(1), &r, args...)
+	return r, raw, err
+}
+
 type MoveStudy struct {
 	Study       string `json:"study"`
 	FinalStatus *int   `json:"final_status"`

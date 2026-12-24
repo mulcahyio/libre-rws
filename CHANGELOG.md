@@ -20,7 +20,10 @@ LibreDCM's behaviour unless stated.
   UN-16, hazards DVT-HAZ-014 to -019, threat model, plan schema, evidence
   model and architecture, based on a design spike against DCMTK, Orthanc and
   dcm4che (`docs/dhf/libredvt/evidence/v0.4-design/`). dcm4che tools proposed
-  as a new test-only item. Design inputs approved by Patrick Mulcahy in chat on 2026-12-23 (decision-log entries 58–62); no code yet.
+  as a new test-only item. Design inputs approved by Patrick Mulcahy in chat on 2026-12-23 (decision-log entries 58–62).
+- **LibreDVT 0.4 W1 Modality Worklist C-FIND (issue #107).** Added the `mwl`
+  plan step, worker DIMSE query, return-key and matching-key validation, item
+  limits, production-safe masking/guards and DVT-SRS-200…207 trace coverage.
 - **LibreDVT 0.4 plan (issue #100).** `docs/dhf/libredvt/v0.4-plan.md` turns
   the 0.4 scope already decided (decision log entries 29, 40, 41) into work
   items, card order and proposed defaults: Modality Worklist, MPPS and

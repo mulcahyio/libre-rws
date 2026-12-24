@@ -30,6 +30,7 @@ type Engines interface {
 	Reject(ctx context.Context, p engine.Peer) (engine.RejectResult, string, error)
 	Store(ctx context.Context, p engine.Peer, files []string) (engine.StoreResult, string, error)
 	Find(ctx context.Context, p engine.Peer, studies []string) (engine.FindResult, string, error)
+	MWL(ctx context.Context, p engine.Peer, q engine.MwlRequest) (engine.MwlResult, string, error)
 	Move(ctx context.Context, p engine.Peer, scp engine.SCP, outDir string, studies []string, expected int) (engine.MoveResult, string, error)
 	Compare(ctx context.Context, sent []string, dir string) ([]engine.CompareFile, string, error)
 	Associate(ctx context.Context, p engine.Peer, req engine.AssociateRequest) (engine.AssociateResult, string, error)
@@ -214,6 +215,16 @@ func (rn *Runner) preflight(ps plan.Step, t *store.Target, s *result.Step, secre
 		refuse(s, ps.Type, t, result.ProblemGuard, fmt.Sprintf("refused: %s steps only run against targets of class lab; %s is %s", ps.Type, t.Name, t.Class))
 		return false
 	}
+	if ps.Type == plan.MWL && t.Class == store.Production {
+		max := 100
+		if ps.MaxItems != nil {
+			max = *ps.MaxItems
+		}
+		if ps.PatientID != "" || ps.PatientName != "" || ps.MaxItems != nil && max > 100 || ps.StationAET == "" || ps.StartDate == "" {
+			refuse(s, ps.Type, t, result.ProblemGuard, "refused: production MWL requires station_aet and start_date, max_items <= 100, and no patient keys")
+			return false
+		}
+	}
 	// Secret and certificate files (DVT-SRS-141).
 	if err := t.LoadSecrets(rn.SecretsDir, secrets); err != nil {
 		refuse(s, ps.Type, t, result.ProblemConfig, "configuration error, nothing was sent: "+err.Error())
@@ -385,44 +396,10 @@ func (rn *Runner) step(ctx context.Context, p *plan.Plan, ps plan.Step, t *store
 		s.Messages = append(s.Messages, fmt.Sprintf("%d of %d files stored with status 0x0000", ok, len(files)))
 
 	case plan.Find:
-		studies := ps.Studies
-		if ps.FromStore {
-			studies = keys(st.instances)
-		}
-		if len(studies) == 0 {
-			s.Failf("no studies to query (no earlier store step succeeded)")
-			return
-		}
-		res, raw, err := rn.Engines.Find(ctx, rn.peer(p, t), studies)
-		s.Details = rawJSON(raw)
-		if err != nil {
-			s.Failf("engine error: " + err.Error())
-			return
-		}
-		if !v01TLS(s, t, res.TLS, res.TLSError) {
-			return
-		}
-		if !res.Associated {
-			s.Failf("association not established: " + res.Error)
-			return
-		}
-		byStudy := map[string]engine.FindQuery{}
-		for _, q := range res.Queries {
-			byStudy[q.Study] = q
-		}
-		for _, uid := range studies {
-			q, ok := byStudy[uid]
-			switch {
-			case !ok:
-				s.Failf(uid + ": no result from engine")
-			case !isSuccess(q.FinalStatus):
-				s.Failf(fmt.Sprintf("%s: final C-FIND status %s", uid, statusText(q.FinalStatus)))
-			case !contains(q.Matches, uid):
-				s.Failf(uid + ": study not returned")
-			default:
-				s.Messages = append(s.Messages, fmt.Sprintf("%s: found (%d match(es))", uid, len(q.Matches)))
-			}
-		}
+		rn.runFind(ctx, p, ps, t, st, s)
+
+	case plan.MWL:
+		rn.runMWL(ctx, p, ps, t, s)
 
 	case plan.Move:
 		rn.move(ctx, p, ps, t, st, s)

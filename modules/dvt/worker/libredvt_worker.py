@@ -1171,7 +1171,99 @@ def cmd_find(args):
     out({"associated": True, "queries": queries})
 
 
-# ---------------------------------------------------------------- move
+# ---------------------------------------------------------------- mwl
+
+MWL_SOP_CLASS = "1.2.840.10008.5.1.4.31"
+
+
+def _mwl_value(ds, keyword):
+    value = ds.get(keyword, None)
+    if value is None:
+        return None
+    if hasattr(value, "value"):
+        value = value.value
+    if isinstance(value, (list, tuple)):
+        return [str(x) for x in value]
+    return str(value)
+
+
+def _mwl_attr(ds, keyword, mask):
+    value = _mwl_value(ds, keyword)
+    entry = {"name": keyword, "present": value is not None, "empty": value in (None, "", [])}
+    if not mask:
+        entry["value"] = value if value is not None else ""
+    return entry
+
+
+def cmd_mwl(args):
+    from pydicom.dataset import Dataset
+    from pydicom.sequence import Sequence
+    from pynetdicom.sop_class import ModalityWorklistInformationFind
+
+    ae = _ae(args)
+    ae.add_requested_context(ModalityWorklistInformationFind)
+    assoc = _associate(ae, args)
+    if not assoc.is_established:
+        out({"associated": False, **_assoc_failure(assoc), "items": []})
+        return
+    q = Dataset()
+    # Matching keys are also requested return keys (PS3.4 K.6.1).
+    match = {}
+    for keyword, value in (("ScheduledStationAETitle", args.station_aet),
+                           ("Modality", args.modality),
+                           ("PatientID", args.patient_id),
+                           ("PatientName", args.patient_name),
+                           ("ScheduledPerformingPhysicianName", args.performing_physician)):
+        if value:
+            setattr(q, keyword, value)
+            match[keyword] = value
+    if args.start_date:
+        setattr(q, "ScheduledProcedureStepStartDate", args.start_date)
+        match["ScheduledProcedureStepStartDate"] = args.start_date
+    if args.start_time:
+        setattr(q, "ScheduledProcedureStepStartTime", args.start_time)
+        match["ScheduledProcedureStepStartTime"] = args.start_time
+    # Type 1/2 return keys required by the WLM Information Model.
+    top = ("PatientName", "PatientID", "PatientBirthDate", "PatientSex", "AccessionNumber",
+           "StudyInstanceUID", "RequestedProcedureID", "RequestedProcedureDescription",
+           "RequestingPhysician", "ReferringPhysicianName", "RequestedProcedurePriority")
+    sps = ("ScheduledStationAETitle", "Modality", "ScheduledProcedureStepStartDate",
+           "ScheduledProcedureStepStartTime", "ScheduledPerformingPhysicianName",
+           "ScheduledProcedureStepDescription", "ScheduledProcedureStepID",
+           "ScheduledProtocolCodeSequence")
+    for k in top:
+        if k not in q:
+            setattr(q, k, "")
+    sq = Dataset()
+    for k in sps:
+        setattr(sq, k, "")
+    q.ScheduledProcedureStepSequence = Sequence([sq])
+    items, final, pending = [], None, 0
+    for status, ident in assoc.send_c_find(q, ModalityWorklistInformationFind):
+        st = _status(status)
+        if st in (0xFF00, 0xFF01):
+            pending += 1
+            if ident is None:
+                items.append({"identifier": False})
+                continue
+            step = ident.ScheduledProcedureStepSequence[0] if ident.get("ScheduledProcedureStepSequence") else Dataset()
+            row = {"identifier": True, "sps_count": len(ident.get("ScheduledProcedureStepSequence") or []),
+                   "attributes": [_mwl_attr(ident, k, args.mask_values) for k in top],
+                   "sps": [_mwl_attr(step, k, args.mask_values) for k in sps]}
+            # Expected-item checks are done here when values are masked, so no patient value leaves the worker.
+            if args.expect_accession:
+                row["expected_accession"] = _mwl_value(ident, "AccessionNumber") == args.expect_accession
+            if args.expect_sps:
+                row["expected_sps"] = _mwl_value(step, "ScheduledProcedureStepID") == args.expect_sps
+            row["matches"] = {k: _mwl_value(ident, k) == v or (k in step and _mwl_value(step, k) == v) for k, v in match.items()}
+            items.append(row)
+        else:
+            final = st
+    assoc.release()
+    out({"associated": True, "final_status": final, "pending": pending, "items": items,
+         "matching_keys": list(match), "masked": bool(args.mask_values)})
+
+
 
 def cmd_move(args):
     from pydicom.dataset import Dataset
@@ -2368,6 +2460,18 @@ def main(argv=None):
     f = sub.add_parser("find")
     target(f)
     f.add_argument("--study", action="append", required=True)
+    w = sub.add_parser("mwl")
+    target(w)
+    w.add_argument("--station-aet", default="")
+    w.add_argument("--start-date", default="")
+    w.add_argument("--start-time", default="")
+    w.add_argument("--modality", default="")
+    w.add_argument("--patient-id", default="")
+    w.add_argument("--patient-name", default="")
+    w.add_argument("--performing-physician", default="")
+    w.add_argument("--mask-values", action="store_true")
+    w.add_argument("--expect-accession", default="")
+    w.add_argument("--expect-sps", default="")
     m = sub.add_parser("move")
     target(m)
     m.add_argument("--dest-aet", required=True)
@@ -2475,7 +2579,7 @@ def main(argv=None):
     if args.cmd == "stow" and not 1 <= args.batch_size <= 100:
         p.error("--batch-size must be 1-100")
     {"versions": cmd_versions, "probe": cmd_probe, "iod": cmd_iod, "echo": cmd_echo,
-     "reject": cmd_reject, "store": cmd_store, "find": cmd_find, "move": cmd_move,
+     "reject": cmd_reject, "store": cmd_store, "find": cmd_find, "mwl": cmd_mwl, "move": cmd_move,
      "compare": cmd_compare, "associate": cmd_associate, "tls-probe": cmd_tls_probe,
      "pq-probe": cmd_pq_probe,
      "revocation-probe": cmd_revocation_probe,
