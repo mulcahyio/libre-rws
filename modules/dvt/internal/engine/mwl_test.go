@@ -29,7 +29,7 @@ func TestMwlMaskedCallWithholdsWorkerText(t *testing.T) {
 	}
 }
 
-// Verifies: DVT-SRS-192, DVT-SRS-200
+// Verifies: DVT-SRS-192, DVT-SRS-200, DVT-SRS-207
 func TestMwlArguments(t *testing.T) {
 	argv := func(q MwlRequest) string {
 		c, dir := jsonWorker(t, mwlLeak+"}")
@@ -44,6 +44,9 @@ func TestMwlArguments(t *testing.T) {
 		if !strings.Contains(got, want) {
 			t.Errorf("argv lacks %q:\n%s", want, got)
 		}
+	}
+	if !strings.Contains(argv(MwlRequest{Modality: "CT", MaxItems: 1, Profile: MwlProfileRAD5}), "--profile=ihe-rad-5\n") || strings.Contains(got, "--profile") {
+		t.Error("--profile does not follow the request")
 	}
 	if strings.Contains(got, "--mask-values") || strings.Contains(got, "--station-aet") {
 		t.Errorf("argv holds options nobody asked for:\n%s", got)

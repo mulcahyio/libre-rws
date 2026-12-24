@@ -163,6 +163,9 @@ func junitWorklist(w *result.Worklist) []junitProperty {
 	for _, k := range w.Keys {
 		ps = append(ps, junitProperty{"worklist.key." + k.Name, k.Value})
 	}
+	if w.Profile != "" {
+		ps = append(ps, junitProperty{"worklist.profile", w.Profile})
+	}
 	return ps
 }
 

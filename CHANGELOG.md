@@ -30,7 +30,9 @@ LibreDCM's behaviour unless stated.
   and Orthanc as independent worklist servers, a packet capture that agrees
   with the report, and no change in any plan bundled with 0.3.0
   (`docs/dhf/libredvt/evidence/v0.4-mwl/`). `profile: ihe-rad-5`
-  (DVT-SRS-207) is refused until three questions on its key list are decided.
+  also checks the return keys of the IHE Radiology Technical Framework
+  (Volume 2, Rev. 23.0, transaction RAD-5; DVT-SRS-207, decision-log entries
+  63–65, `docs/dhf/libredvt/evidence/v0.4-mwl-rad5/`).
 - **LibreDVT 0.4 plan (issue #100).** `docs/dhf/libredvt/v0.4-plan.md` turns
   the 0.4 scope already decided (decision log entries 29, 40, 41) into work
   items, card order and proposed defaults: Modality Worklist, MPPS and

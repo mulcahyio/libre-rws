@@ -13,9 +13,8 @@ import (
 )
 
 const (
-	mwlMaxItems           = 100 // default, and the most a production target allows
-	mwlMaxProductionDays  = 7
-	mwlProfileUnavailable = "profile ihe-rad-5: this build does not hold the IHE RAD-5 return-key list (DVT-SRS-207); nothing was sent"
+	mwlMaxItems          = 100 // default, and the most a production target allows
+	mwlMaxProductionDays = 7
 )
 
 // mwlGuard returns why an mwl step may not run against a target that is not
@@ -36,7 +35,7 @@ func mwlGuard(ps plan.Step) string {
 	return ""
 }
 
-// mwl runs an mwl step (DVT-SRS-200…-206): the worker reports what came
+// mwl runs an mwl step (DVT-SRS-200…-207): the worker reports what came
 // back, the checks and the verdict are here and in result.DecideStep.
 func (rn *Runner) mwl(ctx context.Context, p *plan.Plan, ps plan.Step, t *store.Target, s *result.Step) {
 	ev := result.NewEvidence(t.Info())
@@ -44,14 +43,10 @@ func (rn *Runner) mwl(ctx context.Context, p *plan.Plan, ps plan.Step, t *store.
 		s.ApplyEvidence(ev)
 		addTLSNote(s, ev.Exchanges)
 	}()
-	if ps.Profile != "" { // fail closed: a profile that is not checked must not look checked
-		ev.Problemf(result.ProblemConfig, "%s", mwlProfileUnavailable)
-		return
-	}
 	q := engine.MwlRequest{
 		StationAET: ps.StationAET, StartDate: ps.StartDate, StartTime: ps.StartTime, Modality: ps.Modality,
 		PatientID: ps.PatientID, PatientName: ps.PatientName, PerformingPhysician: ps.PerformingPhysician,
-		MaxItems: mwlMaxItems, Mask: t.Class != store.Lab,
+		MaxItems: mwlMaxItems, Mask: t.Class != store.Lab, Profile: ps.Profile,
 	}
 	if q.StartDate == "today" {
 		q.StartDate = time.Now().Format("20060102")
@@ -88,6 +83,9 @@ func (rn *Runner) mwl(ctx context.Context, p *plan.Plan, ps plan.Step, t *store.
 		return
 	}
 	ev.Worklist = &result.Worklist{Keys: q.Keys(), Masked: q.Mask}
+	if q.Profile != "" {
+		ev.Worklist.Profile = engine.MwlRAD5Source
+	}
 	for _, it := range res.Items {
 		ev.Worklist.Items = append(ev.Worklist.Items, result.WorklistItem{Index: it.Index, Attributes: it.Attributes})
 	}
@@ -186,6 +184,38 @@ func checkMwlItem(ev *result.Evidence, it engine.MwlItem, q engine.MwlRequest) {
 		text = append(text, c.Name+" "+why)
 	}
 	ev.AssertIf("mwl.item.character_set", subj, "all text decodes", listOr(text, "all text decodes"), len(text) == 0, "")
+
+	if it.RAD5 != nil {
+		checkMwlRAD5(ev, subj, by, *it.RAD5)
+	}
+}
+
+// checkMwlRAD5 judges the return keys of the profile ihe-rad-5
+// (DVT-SRS-207; the rules are listed at engine.MwlProfileRAD5).
+func checkMwlRAD5(ev *result.Evidence, subj string, by map[string]result.WorklistAttribute, f engine.MwlRAD5) {
+	var bad []string
+	if by["AccessionNumber"].Empty {
+		bad = append(bad, "AccessionNumber has no value")
+	}
+	for _, s := range []struct {
+		name string
+		c    engine.MwlCodes
+	}{
+		{"RequestedProcedureCodeSequence", f.RequestedProcedureCodes},
+		{engine.MwlStep + "ScheduledProtocolCodeSequence", f.ProtocolCodes},
+		{"ReasonForRequestedProcedureCodeSequence", f.ReasonCodes},
+	} {
+		if n := s.c.Items - s.c.WithMeaning; n > 0 {
+			bad = append(bad, fmt.Sprintf("%s: CodeMeaning absent in %d of %d items", s.name, n, s.c.Items))
+		}
+	}
+	switch {
+	case f.StudyReferences > 1:
+		bad = append(bad, fmt.Sprintf("ReferencedStudySequence holds %d references", f.StudyReferences))
+	case f.StudyReferences == 1 && !f.StudyReferenceMatches:
+		bad = append(bad, "ReferencedStudySequence does not refer to the StudyInstanceUID")
+	}
+	ev.AssertIf("mwl.item.profile", subj, "the return keys that ihe-rad-5 adds", listOr(bad, "complete"), len(bad) == 0, engine.MwlRAD5Source)
 }
 
 func listOr(list []string, none string) string {
