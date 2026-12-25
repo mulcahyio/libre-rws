@@ -245,8 +245,10 @@ Only optional fields are added; the schema stays `libredvt.evidence/1`.
 
 `Evidence` gains one of:
 
-- `worklist` = {`keys` (what was asked), `masked` (boolean), `items` = list
-  of {`index`, `attributes` = list of {`name`, `present`, `empty`,
+- `worklist` = {`keys` (what was asked), `profile` (the framework revision
+  whose return keys were checked, only with a profile; DVT-SRS-207; its
+  verdict per item is the assertion `mwl.item.profile`), `masked` (boolean),
+  `items` = list of {`index`, `attributes` = list of {`name`, `present`, `empty`,
   `matched`, `value`}}}. With `masked: true` no `value` field may exist, and
   Go refuses the evidence when one does (DVT-SRS-192).
 - `mpps` = {`sop_instance_uid`, `final`, `references` (count), `refusals` =

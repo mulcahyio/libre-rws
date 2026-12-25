@@ -55,6 +55,38 @@ var mwlReferences = map[string]bool{"ReferencedPatientSequence": true, "Referenc
 // mwlNested are the keys of an item of a mwlReferences sequence.
 var mwlNested = []string{"ReferencedSOPClassUID", "ReferencedSOPInstanceUID"}
 
+// The profile ihe-rad-5 (DVT-SRS-207): the return keys the IHE Radiology
+// Technical Framework requires of the RAD-5 responder beyond PS3.4 Table
+// K.6-1. Decided in decision-log entries 63-65. The worker asks for the
+// same keys (RAD5_REASON and _MEANING in libredvt_worker.py):
+//
+//   - Accession Number has a value (R+, note IHE-3: when it was requested,
+//     and LibreDVT always requests it);
+//   - Code Meaning is present in every returned item of the three code
+//     sequences of MwlRAD5 (R+; Type 3 in DICOM, so it may be empty);
+//   - a Referenced Study Sequence that is not empty holds one reference, to
+//     the Study Instance UID (note IHE-6).
+const (
+	MwlProfileRAD5 = "ihe-rad-5"
+	MwlRAD5Source  = "IHE RAD TF-2 Rev. 23.0, Final Text, 2025-08-08, transaction RAD-5, Table 4.5-3"
+)
+
+// MwlCodes counts the returned items of a code sequence.
+type MwlCodes struct {
+	Items       int `json:"items"`
+	WithMeaning int `json:"with_meaning"` // items that hold Code Meaning, also when empty
+}
+
+// MwlRAD5 are the facts of one item for the profile. It has no field that
+// could hold a returned value (DVT-SRS-192).
+type MwlRAD5 struct {
+	RequestedProcedureCodes MwlCodes `json:"requested_procedure_codes"`
+	ProtocolCodes           MwlCodes `json:"protocol_codes"`
+	ReasonCodes             MwlCodes `json:"reason_codes"`
+	StudyReferences         int      `json:"study_references"`
+	StudyReferenceMatches   bool     `json:"study_reference_matches"`
+}
+
 // MwlExpect identifies an expected item by exactly one of its fields.
 type MwlExpect struct {
 	AccessionNumber string
@@ -68,7 +100,8 @@ type MwlRequest struct {
 
 	MaxItems int
 	Expect   []MwlExpect
-	Mask     bool // the worker drops every returned value (DVT-SRS-192)
+	Mask     bool   // the worker drops every returned value (DVT-SRS-192)
+	Profile  string // "" or MwlProfileRAD5
 }
 
 // Keys are the matching keys that are sent, by return-key name.
@@ -121,6 +154,7 @@ type MwlItem struct {
 	Attributes    []result.WorklistAttribute `json:"attributes"`
 	CharsetErrors []MwlCharsetError          `json:"charset_errors"`
 	Expected      []int                      `json:"expected"` // indexes into MwlRequest.Expect
+	RAD5          *MwlRAD5                   `json:"rad5"`     // readable items of a query with MwlProfileRAD5 only
 }
 
 // MwlResult is the worker's record of a query. The runner decides.
@@ -170,6 +204,7 @@ func (c Config) MWL(ctx context.Context, p Peer, q MwlRequest) (MwlResult, strin
 			add("--expect", "sps_id="+e.SPSID)
 		}
 	}
+	add("--profile", q.Profile)
 	if q.Mask {
 		args = append(args, "--mask-values")
 	}
@@ -301,7 +336,7 @@ func (it MwlItem) check(q MwlRequest) error {
 	switch it.Identifier {
 	case MwlIdentOK:
 	case MwlIdentMissing, MwlIdentUndecodable, MwlIdentTooLarge:
-		if len(it.Attributes) != 0 {
+		if len(it.Attributes) != 0 || it.RAD5 != nil {
 			return errors.New("attributes without a readable identifier")
 		}
 		return nil
@@ -351,6 +386,28 @@ func (it MwlItem) check(q MwlRequest) error {
 	for _, e := range it.Expected {
 		if e < 0 || e >= len(q.Expect) {
 			return errors.New("unknown expected item")
+		}
+	}
+	return it.checkRAD5(q)
+}
+
+// checkRAD5: the profile's facts are there exactly when it was asked for,
+// and they fit each other and the attributes.
+func (it MwlItem) checkRAD5(q MwlRequest) error {
+	if (it.RAD5 != nil) != (q.Profile != "") {
+		return errors.New("profile facts do not fit the query")
+	}
+	if it.RAD5 == nil {
+		return nil
+	}
+	for _, c := range []MwlCodes{it.RAD5.RequestedProcedureCodes, it.RAD5.ProtocolCodes, it.RAD5.ReasonCodes} {
+		if c.WithMeaning < 0 || c.WithMeaning > c.Items {
+			return errors.New("malformed code sequence counts")
+		}
+	}
+	for _, a := range it.Attributes {
+		if a.Name == "ReferencedStudySequence" && a.Empty != (it.RAD5.StudyReferences == 0) {
+			return errors.New("number of study references does not fit the sequence")
 		}
 	}
 	return nil

@@ -1,0 +1,98 @@
+image libre/dvt:rad5-test sha256:aeae0fefb1e43284de6038c25f5df96cc84d611d883400f21191adc83902dc49, 2026-12-24T23:41:39Z
+baseline rules: pass
+R01 repeated element accepted: killed :: FAIL: test_unreadable_identifiers
+R02 truncated element accepted: killed :: FAIL: test_unreadable_identifiers
+R03 no nesting limit: killed :: FAIL: test_unreadable_identifiers
+R04 no identifier size limit: killed :: FAIL: test_unreadable_identifiers
+R05 leftover escape sequences accepted: killed :: FAIL: test_wrong_or_missing_set
+R06 undeclared escape sequence skipped: killed :: FAIL: test_wrong_or_missing_set
+R07 missing character set reported as undecodable: killed :: FAIL: test_wrong_or_missing_set
+R08 value kept in a masked item: killed :: FAIL: test_no_returned_value_leaves_the_worker
+R09 comment kept in a masked query: killed :: FAIL: test_masked_comment_is_dropped
+R10 time range applied to every day: killed :: FAIL: test_date_and_time_are_one_period
+R11 end of the date range ignored: killed :: FAIL: test_date_and_time_are_one_period
+R12 name key used as a regular expression: killed :: FAIL: test_complete_item_in_every_encoding
+R13 name always matches: killed :: FAIL: test_missing_value_never_matches
+R14 no C-CANCEL sent: killed :: FAIL: test_endless_peer_that_ignores_the_cancel
+R15 C-CANCEL sent for every further item: killed :: FAIL: test_endless_peer_that_ignores_the_cancel
+R16 no overall deadline: killed :: FAIL: no-end-within-10s
+R17 identifier with the final status ignored: killed :: FAIL: test_final_statuses_and_identifiers
+R18 response to another message accepted: killed :: ERROR: test_response_to_another_message
+R19 limit off by one: killed :: FAIL: test_endless_peer_that_ignores_the_cancel
+R20 code sequence without a code has a value: killed :: FAIL: test_sequence_cardinality_and_empty_forms
+R21 second scheduled step hidden: killed :: FAIL: test_sequence_cardinality_and_empty_forms
+R22 step ID compared with the accession number: killed :: FAIL: test_expected_items
+R23 pending response without identifier accepted: killed :: FAIL: test_unreadable_identifiers
+R24 station always matches: killed :: FAIL: test_missing_value_never_matches
+R25 modality always matches: killed :: FAIL: test_missing_value_never_matches
+R26 patient ID always matches: killed :: FAIL: test_no_returned_value_leaves_the_worker
+R27 performing physician always matches: killed :: FAIL: test_missing_value_never_matches
+R28 start date always matches: killed :: FAIL: test_missing_value_never_matches
+R29 start time always matches: killed :: FAIL: test_missing_value_never_matches
+R30 start of the date range ignored: killed :: FAIL: test_date_and_time_are_one_period
+Q01 every item counted as having a meaning: killed :: FAIL: test_code_meaning_is_counted_per_sequence
+Q02 one empty item counted as an item: killed :: FAIL: test_code_meaning_is_counted_per_sequence
+Q03 one matching reference is enough: killed :: FAIL: test_study_reference
+Q04 study reference always matches: killed :: FAIL: test_study_reference
+Q05 two empty UIDs match: killed :: FAIL: test_study_reference
+Q06 reason codes read from the scheduled step: killed :: FAIL: test_code_meaning_is_counted_per_sequence
+Q07 facts given without the profile: killed :: FAIL: test_only_with_the_profile_and_without_values
+total 37: killed 37, survived 0, invalid 0
+Go and engines mutants listed: 53, text not found once: 0
+baseline go: pass
+baseline engines: pass
+G01 production guard off: killed :: --- FAIL: TestMwlProductionGuard
+G02 guard: patient keys allowed: killed :: --- FAIL: TestMwlProductionGuard
+G03 guard: no station needed: killed :: --- FAIL: TestMwlProductionGuard
+G04 guard: no date needed: killed :: --- FAIL: TestMwlProductionGuard
+G06 guard: limit above 100 allowed: killed :: --- FAIL: TestMwlProductionGuard
+G07 masking not requested: killed :: --- FAIL: TestMwlProductionValuesRefused
+G08 masked output returned: killed :: --- FAIL: TestMwlMaskedCallWithholdsWorkerText
+G09 masked error text returned: killed :: --- FAIL: TestMwlMaskedCallWithholdsWorkerText
+G10 final status not judged: killed :: --- FAIL: TestMwlFailures
+G11 identifier with the final status accepted: killed :: --- FAIL: TestMwlFailures
+G12 limit not reported: killed :: --- FAIL: TestMwlFailures
+G13 unreadable identifier accepted: killed :: --- FAIL: TestMwlFailures
+G14 number of scheduled steps not judged: killed :: --- FAIL: TestMwlFailures
+G15 absent return key accepted: killed :: --- FAIL: TestMwlFailures
+G16 empty Type 1 key accepted: killed :: --- FAIL: TestMwlFailures
+G17 description/code pair not judged: killed :: --- FAIL: TestMwlFailures
+G18 mismatch accepted: killed :: --- FAIL: TestMwlFailures
+G19 character set errors accepted: killed :: --- FAIL: TestMwlFailures
+G20 too few items accepted: killed :: --- FAIL: TestMwlFailures
+G21 items accepted with expect_none: killed :: --- FAIL: TestMwlFailures
+G22 missing expected item accepted: killed :: --- FAIL: TestMwlFailures
+G24 second request accepted: killed :: --- FAIL: TestMwlResultSchemaFailsClosed
+G25 missing return-key record accepted: killed :: --- FAIL: TestMwlProductionValuesRefused
+G26 plan without an expectation accepted: killed :: --- FAIL: TestMWLPlanFields
+G27 plan without a matching key accepted: killed :: --- FAIL: TestMWLPlanFields
+G05 guard: 8 days allowed: killed :: --- FAIL: TestMwlProductionGuard
+P01 empty accession number accepted: killed :: --- FAIL: TestMwlProfileRAD5
+P02 absent Code Meaning accepted: killed :: --- FAIL: TestMwlProfileRAD5
+P03 procedure codes not judged: killed :: --- FAIL: TestMwlProfileRAD5
+P04 protocol codes not judged: killed :: --- FAIL: TestMwlProfileRAD5
+P05 reason codes not judged: killed :: --- FAIL: TestMwlProfileRAD5
+P06 several study references accepted: killed :: --- FAIL: TestMwlProfileRAD5
+P07 reference to another study accepted: killed :: --- FAIL: TestMwlProfileRAD5
+P08 result of the rules ignored: killed :: --- FAIL: TestMwlProfileRAD5
+P09 rules not applied: killed :: --- FAIL: TestMwlProfileRAD5
+P10 revision not in the evidence: killed :: --- FAIL: TestMwlProfileRAD5
+P11 profile silently ignored: killed :: --- FAIL: TestMwlProfileRAD5
+P12 profile not passed to the worker: killed :: --- FAIL: TestMwlArguments
+P13 missing or unasked facts accepted: killed :: --- FAIL: TestMwlProfileFactsAreChecked
+P14 impossible counts accepted: killed :: --- FAIL: TestMwlProfileFactsAreChecked
+P15 reference count that does not fit accepted: killed :: --- FAIL: TestMwlProfileFactsAreChecked
+P16 facts of an unreadable item accepted: killed :: --- FAIL: TestMwlProfileFactsAreChecked
+P17 revision not in JUnit: killed :: --- FAIL: TestMwlProfileRAD5
+P18 revision not in HTML: killed :: --- FAIL: TestMwlProfileRAD5
+N01 matching keys not sent: killed :: --- FAIL: TestRealMwlRequest
+N02 scheduled step keys sent at the top level: killed :: --- FAIL: TestRealMwlRequest
+N03 comment kept in a masked query: killed :: --- FAIL: TestRealMwlProductionKeepsNoValue
+N04 value kept in a masked item: killed :: --- FAIL: TestRealMwlRequest
+N05 no C-CANCEL sent: killed :: --- FAIL: TestRealMwlLimit
+N06 identifier read with the wrong syntax: killed :: --- FAIL: TestRealMwlRequest
+N07 Code Meaning not requested: killed :: --- FAIL: TestRealMwlProfileRAD5
+N08 reason code sequence not requested: killed :: --- FAIL: TestRealMwlProfileRAD5
+N09 profile keys requested without the profile: killed :: --- FAIL: TestRealMwlRequest
+total 53: killed 53, survived 0, invalid 0
+exit 0

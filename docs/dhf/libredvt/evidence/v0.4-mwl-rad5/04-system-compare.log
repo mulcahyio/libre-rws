@@ -1,0 +1,113 @@
+commit 9cd278f, 2026-12-24T23:40:09Z
+image libre/dvt:0.3.0 sha256:11a7e808aa2f92c4a1530a9cb60c8a074a1bf66b2f1c73c7ff27af9f0ed17e59
+image libre/dvt:rad5 sha256:198e9a6206f93eb7c8f466dfa8546d8b0007a87234fa6a49ff5baeb02ce82c50
+image libre/dcm:dvt-0.3-rc sha256:c1653a5156fca4cca85466c4caa42e9e2bce23cd7f4d721f60a87123c8f0c178
+image rws-e2e-dcmtk sha256:a43f0e598a80880690838e1c6537342e7301aca6f181766cfa2d94a76bbe6487
+image orthancteam/orthanc:26.11.1@sha256:25738bcd515926ac8d33cacf09729a410a32c0a65d6cb8e61bd86fce81a4cd30 sha256:25738bcd515926ac8d33cacf09729a410a32c0a65d6cb8e61bd86fce81a4cd30
+libredvt version (libre/dvt:0.3.0): LibreDVT 0.3.0
+libredvt version (libre/dvt:rad5): LibreDVT 0.4.0-dev
+== synthetic PKI (openssl 4.1.1)
+libredcm: subject=O=LibreDVT RC verification, CN=libredcm X509v3 Subject Alternative Name:      DNS:libredcm 
+dcmtk-peer: subject=O=LibreDVT RC verification, CN=dcmtk-peer X509v3 Subject Alternative Name:      DNS:dcmtk-tls, DNS:dcmtk-aes 
+wrong-host: subject=O=LibreDVT RC verification, CN=other X509v3 Subject Alternative Name:      DNS:other.test 
+orthanc: subject=O=LibreDVT RC verification, CN=orthanc-https X509v3 Subject Alternative Name:      DNS:orthanc-https 
+sample-pacs: subject=O=Example Clinic Lab, CN=pacs.lab.example X509v3 Subject Alternative Name:      DNS:pacs.lab.example 
+plan generic-dicom-tls-audit.yaml: same file in both images
+plan generic-dicomweb-audit.yaml: same file in both images
+plan libredcm-conformance.yaml: same file in both images
+plan libredcm-smoke-tls.yaml: same file in both images
+plan pqc-readiness-audit-dicomweb.yaml: same file in both images
+plan pqc-readiness-audit-dimse.yaml: same file in both images
+=== pass a- image libre/dvt:0.3.0
+dvt06-libredcm-tls health: healthy
+dvt06-libredcm-plain health: healthy
+dvt06-sample-pacs health: healthy
+orthanc: 1 start line(s)
+== 1. release candidate against real systems
+a-rc-libredcm-smoke (target libredcm-tls-lab, plan libredcm-smoke-tls.yaml): exit 0 :: verdict: pass (LibreDCM smoke (DIMSE + TLS))
+a-rc-dicom-tls-audit-libredcm (target libredcm-tls-lab, plan generic-dicom-tls-audit.yaml): exit 0 :: verdict: pass (Generic DICOM TLS audit)
+a-rc-libredcm-conformance-v01 (target libredcm-lab, plan libredcm-conformance.yaml): exit 0 :: verdict: pass (LibreDCM conformance)
+a-rc-dicomweb-audit (target dicomweb-lab, plan generic-dicomweb-audit.yaml): exit 0 :: verdict: pass (Generic DICOMweb audit)
+== 2. Generic DICOM TLS audit against DCMTK storescp
+a-xc-audit-dcmtk-tls (target dcmtk-tls, plan generic-dicom-tls-audit.yaml): exit 0 :: verdict: pass (Generic DICOM TLS audit)
+a-xc-audit-dcmtk-plain (target dcmtk-plain, plan generic-dicom-tls-audit.yaml): exit 1 :: verdict: fail (Generic DICOM TLS audit)
+a-xc-audit-dcmtk-aes (target dcmtk-aes, plan generic-dicom-tls-audit.yaml): exit 1 :: verdict: fail (Generic DICOM TLS audit)
+a-xc-audit-dcmtk-wrong-host (target dcmtk-wrong-host, plan generic-dicom-tls-audit.yaml): exit 1 :: verdict: fail (Generic DICOM TLS audit)
+== 3. anonymised sample audit
+a-sample-dicom-tls-audit (target example-clinic-lab-pacs, plan generic-dicom-tls-audit.yaml): exit 0 :: verdict: pass (Generic DICOM TLS audit)
+== 4. PQC readiness audits
+a-pqc-dimse-libredcm (target libredcm-tls-lab, plan pqc-readiness-audit-dimse.yaml): exit 1 :: verdict: fail (PQC readiness audit (DIMSE))
+a-pqc-dimse-dcmtk-tls (target dcmtk-tls, plan pqc-readiness-audit-dimse.yaml): exit 1 :: verdict: fail (PQC readiness audit (DIMSE))
+a-pqc-dicomweb-orthanc (target dicomweb-lab, plan pqc-readiness-audit-dicomweb.yaml): exit 1 :: verdict: fail (PQC readiness audit (DICOMweb))
+== server logs
+=== pass b- image libre/dvt:rad5
+dvt06-libredcm-tls health: healthy
+dvt06-libredcm-plain health: healthy
+dvt06-sample-pacs health: healthy
+orthanc: 1 start line(s)
+== 1. release candidate against real systems
+b-rc-libredcm-smoke (target libredcm-tls-lab, plan libredcm-smoke-tls.yaml): exit 0 :: verdict: pass (LibreDCM smoke (DIMSE + TLS))
+b-rc-dicom-tls-audit-libredcm (target libredcm-tls-lab, plan generic-dicom-tls-audit.yaml): exit 0 :: verdict: pass (Generic DICOM TLS audit)
+b-rc-libredcm-conformance-v01 (target libredcm-lab, plan libredcm-conformance.yaml): exit 0 :: verdict: pass (LibreDCM conformance)
+b-rc-dicomweb-audit (target dicomweb-lab, plan generic-dicomweb-audit.yaml): exit 0 :: verdict: pass (Generic DICOMweb audit)
+== 2. Generic DICOM TLS audit against DCMTK storescp
+b-xc-audit-dcmtk-tls (target dcmtk-tls, plan generic-dicom-tls-audit.yaml): exit 0 :: verdict: pass (Generic DICOM TLS audit)
+b-xc-audit-dcmtk-plain (target dcmtk-plain, plan generic-dicom-tls-audit.yaml): exit 1 :: verdict: fail (Generic DICOM TLS audit)
+b-xc-audit-dcmtk-aes (target dcmtk-aes, plan generic-dicom-tls-audit.yaml): exit 1 :: verdict: fail (Generic DICOM TLS audit)
+b-xc-audit-dcmtk-wrong-host (target dcmtk-wrong-host, plan generic-dicom-tls-audit.yaml): exit 1 :: verdict: fail (Generic DICOM TLS audit)
+== 3. anonymised sample audit
+b-sample-dicom-tls-audit (target example-clinic-lab-pacs, plan generic-dicom-tls-audit.yaml): exit 0 :: verdict: pass (Generic DICOM TLS audit)
+== 4. PQC readiness audits
+b-pqc-dimse-libredcm (target libredcm-tls-lab, plan pqc-readiness-audit-dimse.yaml): exit 1 :: verdict: fail (PQC readiness audit (DIMSE))
+b-pqc-dimse-dcmtk-tls (target dcmtk-tls, plan pqc-readiness-audit-dimse.yaml): exit 1 :: verdict: fail (PQC readiness audit (DIMSE))
+b-pqc-dicomweb-orthanc (target dicomweb-lab, plan pqc-readiness-audit-dicomweb.yaml): exit 1 :: verdict: fail (PQC readiness audit (DICOMweb))
+== server logs
+-- DCMTK echoscu against the same servers (DCMTK does not check host names)
+echoscu libredcm-tls: exit 0
+echoscu libredcm-plain: exit 1
+echoscu dcmtk-tls-tls: exit 0
+echoscu dcmtk-tls-plain: exit 1
+echoscu dcmtk-plain-tls: exit 1
+echoscu dcmtk-plain-plain: exit 0
+echoscu dcmtk-aes-tls: exit 1
+echoscu dcmtk-aes-plain: exit 1
+echoscu dcmtk-wrong-tls: exit 0
+echoscu dcmtk-wrong-plain: exit 1
+echoscu dcmtk-aes-tls-aes-profile: exit 0
+== TLS versions and suites each DCMTK server recorded (its own log, independent of LibreDVT)
+dcmtk-tls: 11 Association Received;19 Association Received: dvt-runner;1 Ciphersuite : DHE-RSA-AES256-GCM-SHA384, encryption: 256 bits;10 Ciphersuite : TLS_AES_256_GCM_SHA384, encryption: 256 bits;4 Constructing Associate AC PDU;15 Our Max PDU Receive Size: 16384;4 Parsing an A-ASSOCIATE PDU;2 PDU Type: Associate Request, PDU Length: 225 + 6 bytes PDU header;2 PDU Type: Associate Request, PDU Length: 274 + 6 bytes PDU header;1 Protocol : TLSv1.2;10 Protocol : TLSv1.3;2 Receiving Association failed: 000b:0865 TLS error: no suitable key share;4 Receiving Association failed: 000b:0902 TLS error: unsupported protocol;2 Receiving Association failed: 000b:090b TLS error: wrong version number;7 Their Max PDU Receive Size: 0;4 Their Max PDU Receive Size: 16382;4 Their Max PDU Receive Size: 16384
+dcmtk-plain: 1 Association Aborted;1 Association Received;7 Association Received: dvt-runner;1 Constructing Associate AC PDU;2 Our Max PDU Receive Size: 16384;1 Parsing an A-ASSOCIATE PDU;1 PDU Type: Associate Request, PDU Length: 202 + 6 bytes PDU header;6 Receiving Association failed: 0006:0321 Unrecognized PDU type: 16;2 Their Max PDU Receive Size: 16384
+dcmtk-aes: 4 Association Received;7 Association Received: dvt-runner;4 Ciphersuite : AES128-SHA, encryption: 128 bits;4 Our Max PDU Receive Size: 16384;1 Protocol : TLSv1;1 Protocol : TLSv1.1;2 Protocol : TLSv1.2;2 Receiving Association failed: 000b:08c1 TLS error: no shared cipher;1 Receiving Association failed: 000b:090b TLS error: wrong version number;4 Their Max PDU Receive Size: 0
+dcmtk-wrong: 7 Association Received: dvt-runner;2 Receiving Association failed: 000b:0902 TLS error: unsupported protocol;1 Receiving Association failed: 000b:090b TLS error: wrong version number;4 Receiving Association failed: 000b:0c12 TLS error: sslv3 alert bad certificate
+orthanc stored instances (REST): OCIruntimeexecfailed:execfailed:unabletostartcontainerprocess:exec:"curl":executablefilenotfoundin$PATH
+# DVT-SRS-195 comparison: libre/dvt:0.3.0 (a) vs the build with the mwl step (b)
+
+| Run | Verdict a | Verdict b | Steps | Passed a | Passed b | Assertions | Result |
+|---|---|---|---|---|---|---|---|
+| pqc-dicomweb-orthanc | fail | fail | 4 | 3 | 3 | 8 | same |
+| pqc-dimse-dcmtk-tls | fail | fail | 6 | 5 | 5 | 12 | same |
+| pqc-dimse-libredcm | fail | fail | 6 | 5 | 5 | 11 | same |
+| rc-dicom-tls-audit-libredcm | pass | pass | 5 | 5 | 5 | 6 | same |
+| rc-dicomweb-audit | pass | pass | 8 | 8 | 8 | 120 | same |
+| rc-libredcm-conformance-v01 | pass | pass | 5 | 5 | 5 | 0 | same |
+| rc-libredcm-smoke | pass | pass | 5 | 5 | 5 | 9 | same |
+| sample-dicom-tls-audit | pass | pass | 5 | 5 | 5 | 6 | same |
+| xc-audit-dcmtk-aes | fail | fail | 5 | 1 | 1 | 3 | same |
+| xc-audit-dcmtk-plain | fail | fail | 5 | 2 | 2 | 3 | same |
+| xc-audit-dcmtk-tls | pass | pass | 5 | 5 | 5 | 6 | same |
+| xc-audit-dcmtk-wrong-host | fail | fail | 5 | 3 | 3 | 3 | same |
+
+**Runs compared: 12. Differences in verdicts, step status or assertion outcomes: 0.**
+
+## Differences (FAIL)
+
+none
+
+## Evidence that changed without changing any outcome (INFO, for review)
+
+none
+
+compare exit 0
+secret check: 125 artefacts, 144 needles (token forms, key lines, EC scalars; 35 public-key-only lines not used), 0 leaks
+secret check exit 0
+script exit 0

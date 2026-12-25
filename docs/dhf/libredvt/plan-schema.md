@@ -335,9 +335,8 @@ details the tables above leave open. **DRAFT for approval.**
 ## 6. v0.4 additions: workflow services (DRAFT)
 
 Written 2026-12-23 by Hermes/Claude (issue #102, card W0). The `mwl`
-step is built and verified (card W1, issue #107, `evidence/v0.4-mwl/`),
-except its `profile` field, which is refused at run time (DVT-SRS-207 is
-open: `evidence/v0.4-mwl/rad-5-return-keys.md`). The other workflow steps are not implemented.
+step is built and verified (card W1, issue #107, `evidence/v0.4-mwl/` and
+`evidence/v0.4-mwl-rad5/`). The other workflow steps are not implemented.
 Requirements: `SRS.md` §18–§22. All new steps are for `dimse` targets. The
 rules of §1 apply.
 
@@ -362,7 +361,7 @@ rules of §1 apply.
 | `min_items` | integer ≥ 1 | |
 | `expect_none` | boolean | excludes the other two |
 | `max_items` | integer 1–1000 | default 100; at most 100 for a `production` target |
-| `profile` | `ihe-rad-5` | optional (DVT-SRS-207) |
+| `profile` | `ihe-rad-5` | optional; also asks for and checks the return keys of IHE RAD TF-2 Rev. 23.0, Table 4.5-3 (DVT-SRS-207, list in `evidence/v0.4-mwl-rad5/rad-5-return-keys.md`) |
 
 At least one matching key is required. Reason: PS3.4 K.4.1.3.1 says a query
 without one has no matches, but DCMTK and Orthanc both return the whole

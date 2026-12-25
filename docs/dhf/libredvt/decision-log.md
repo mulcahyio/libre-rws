@@ -24,6 +24,7 @@
 | 1.9 | 2026-12-21 | Wet-signed approval record `DVT-REC-0.3.0-rc.1` recorded (REC-0005): entries 45–48 confirmed | Hermes (Claude) |
 | 1.10 | 2026-12-22 | Entries 49–57 added: the nine proposed defaults of the LibreDVT 0.4 plan (`v0.4-plan.md`, issue #100) | Hermes (Claude), on Patrick Mulcahy's approval of 2026-12-22 |
 | 1.11 | 2026-12-23 | Entries 58–62 record Patrick Mulcahy's approval of the v0.4 workflow design inputs and resolve the five open W0 defaults (issue #102, PR #106) | Hermes (Claude), on Patrick Mulcahy's instruction quoted above |
+| 1.12 | 2026-12-24 | Entries 63–65 added: the return keys of the IHE RAD-5 profile (DVT-SRS-207, issue #107) | Hermes (Claude), on Patrick Mulcahy's decision of 2026-12-24 |
 
 ## Rules
 
@@ -311,3 +312,13 @@ Source: Patrick Mulcahy in the Hermes desktop chat on 2026-12-23 17:22 EST, verb
 | 60 | A missing requested Type 2 MWL return key fails the step | Final | DVT-SRS-202 and MWL acceptance criteria |
 | 61 | One target per plan remains the v0.4 rule; a modality-emulation target provides the required services at one address and AE title | Final | DVT-SRS-195 and plan schema §6 |
 | 62 | dcm4che tools are approved as a test-only cross-check item, subject to SOP-DEV-QMS-0006 evaluation; they are never shipped in LibreDVT | Final | supplier control, tool validation, architecture §9.3 |
+
+## IHE RAD-5 profile of the `mwl` step (2026-12-24, issue #107)
+
+Source: Patrick Mulcahy in the Hermes desktop chat on 2026-12-24, verbatim: "Yes to the three recomendations". The recommendations are the three proposed answers in `evidence/v0.4-mwl/rad-5-return-keys.md`.
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 63 | `profile: ihe-rad-5` adds to every `mwl` step: Accession Number has a value; Code Meaning is present (it may be empty) in every returned item of the Requested Procedure Code, Scheduled Protocol Code and Reason for Requested Procedure Code Sequences; the Referenced Study Sequence holds one reference, to the Study Instance UID. Source: IHE RAD TF-2 Rev. 23.0, Table 4.5-3. The REM-NM and Enterprise Identity Option keys are not included | Final | DVT-SRS-207, `evidence/v0.4-mwl-rad5/rad-5-return-keys.md` |
+| 64 | A description or a code sequence is enough, as in DVT-SRS-202; the profile does not demand both | Final | DVT-SRS-202, -207 |
+| 65 | An empty Referenced Study Sequence is allowed; the reference rule applies only when it has an item | Final | DVT-SRS-207 |

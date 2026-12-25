@@ -37,6 +37,9 @@ func mwlOK(q engine.MwlRequest, n int) engine.MwlResult {
 	for i := 1; i <= n; i++ {
 		respond("0xFF00")
 		it := engine.MwlItem{Index: i, Identifier: engine.MwlIdentOK, SPSCount: 1}
+		if q.Profile != "" {
+			it.RAD5 = &engine.MwlRAD5{RequestedProcedureCodes: engine.MwlCodes{Items: 1, WithMeaning: 1}, ProtocolCodes: engine.MwlCodes{Items: 1, WithMeaning: 1}}
+		}
 		for _, k := range engine.MwlKeys {
 			at := result.WorklistAttribute{Name: k.Name, Present: true, Empty: k.Type == engine.MwlType2}
 			if sent[k.Name] {
@@ -329,11 +332,99 @@ func TestMwlEmptyWorklist(t *testing.T) {
 	}
 }
 
-// The profile fails closed until its return-key list is confirmed against
-// the IHE framework (DVT-SRS-207, open).
-func TestMwlProfileIsNotSilentlyIgnored(t *testing.T) {
-	s, _, f := runMwl(t, mwlFields+"min_items: 1, profile: ihe-rad-5", store.Lab, 1, nil)
-	if s.Status != result.StepFailed || len(f.calls) != 0 || problemKinds(s.Evidence) != result.ProblemConfig {
-		t.Errorf("%s %v %v", s.Status, f.calls, s.Messages)
+const rad5Fields = mwlFields + "min_items: 1, profile: ihe-rad-5"
+
+// withAccession gives the fake item the value the profile needs.
+func withAccession(r *engine.MwlResult) {
+	mwlAttr(r, 0, "AccessionNumber").Empty = false
+}
+
+// withReference gives the fake item n study references.
+func withReference(r *engine.MwlResult, n int, matches bool) {
+	it := &r.Items[0]
+	for i, a := range it.Attributes {
+		if a.Name != "ReferencedStudySequence" {
+			continue
+		}
+		it.Attributes[i].Empty = false
+		rest := append([]result.WorklistAttribute{
+			{Name: a.Name + ".ReferencedSOPClassUID", Present: true}, {Name: a.Name + ".ReferencedSOPInstanceUID", Present: true},
+		}, it.Attributes[i+1:]...)
+		it.Attributes = append(it.Attributes[:i+1:i+1], rest...)
+		break
+	}
+	it.RAD5.StudyReferences, it.RAD5.StudyReferenceMatches = n, matches
+}
+
+// Each rule of the profile, with the message that names it.
+// Verifies: DVT-SRS-207
+func TestMwlProfileRAD5(t *testing.T) {
+	for name, c := range map[string]struct {
+		mod  func(*engine.MwlResult)
+		want string // "" passes
+	}{
+		"complete":            {func(r *engine.MwlResult) {}, ""},
+		"no codes at all":     {func(r *engine.MwlResult) { *r.Items[0].RAD5 = engine.MwlRAD5{} }, ""},
+		"one study reference": {func(r *engine.MwlResult) { withReference(r, 1, true) }, ""},
+		"no accession number": {func(r *engine.MwlResult) { mwlAttr(r, 0, "AccessionNumber").Empty = true }, "AccessionNumber has no value"},
+		"procedure code": {func(r *engine.MwlResult) { r.Items[0].RAD5.RequestedProcedureCodes.WithMeaning = 0 },
+			"RequestedProcedureCodeSequence: CodeMeaning absent in 1 of 1 items"},
+		"protocol code": {func(r *engine.MwlResult) { r.Items[0].RAD5.ProtocolCodes = engine.MwlCodes{Items: 2, WithMeaning: 1} },
+			"ScheduledProtocolCodeSequence: CodeMeaning absent in 1 of 2 items"},
+		"reason code": {func(r *engine.MwlResult) { r.Items[0].RAD5.ReasonCodes.Items = 1 },
+			"ReasonForRequestedProcedureCodeSequence: CodeMeaning absent in 1 of 1 items"},
+		"two references": {func(r *engine.MwlResult) { withReference(r, 2, true) }, "ReferencedStudySequence holds 2 references"},
+		"another study":  {func(r *engine.MwlResult) { withReference(r, 1, false) }, "ReferencedStudySequence does not refer to the StudyInstanceUID"},
+	} {
+		s, r, _ := runMwl(t, rad5Fields, store.Lab, 1, func(r *engine.MwlResult) { withAccession(r); c.mod(r) })
+		failed := mwlFailedAssertions(s.Evidence)
+		if c.want == "" && (s.Status != result.StepPassed || failed != "") {
+			t.Errorf("%s: %s %q %v", name, s.Status, failed, s.Messages)
+		}
+		if c.want != "" && (s.Status != result.StepFailed || failed != "fail:mwl.item.profile" || !strings.Contains(strings.Join(s.Messages, " "), c.want)) {
+			t.Errorf("%s: %s %q %v, want %q", name, s.Status, failed, s.Messages, c.want)
+		}
+		html, err1 := report.HTML(r)
+		junit, err2 := report.JUnit(r)
+		if err1 != nil || err2 != nil {
+			t.Fatal(err1, err2)
+		}
+		if w := s.Evidence.Worklist; w.Profile != engine.MwlRAD5Source || !strings.Contains(string(html), "<dt>Profile</dt><dd>IHE RAD TF-2 Rev. 23.0") ||
+			!strings.Contains(string(junit), `name="worklist.profile" value="IHE RAD TF-2 Rev. 23.0`) {
+			t.Errorf("%s: the framework revision is not in every report", name)
+		}
+	}
+	// Without the profile nothing of it is checked or shown.
+	s, _, _ := runMwl(t, mwlFields+"min_items: 1", store.Lab, 1, nil)
+	for _, a := range s.Evidence.Assertions {
+		if a.ID == "mwl.item.profile" {
+			t.Error("the profile was judged without being asked for")
+		}
+	}
+	if s.Status != result.StepPassed || s.Evidence.Worklist.Profile != "" {
+		t.Errorf("without the profile: %s %+v", s.Status, s.Evidence.Worklist)
+	}
+}
+
+// Facts that are missing or do not fit are an engine error, never a pass.
+// Verifies: DVT-SRS-207
+func TestMwlProfileFactsAreChecked(t *testing.T) {
+	for name, mod := range map[string]func(*engine.MwlResult){
+		"no facts":               func(r *engine.MwlResult) { r.Items[0].RAD5 = nil },
+		"more meanings":          func(r *engine.MwlResult) { r.Items[0].RAD5.ReasonCodes.WithMeaning = 1 },
+		"negative count":         func(r *engine.MwlResult) { r.Items[0].RAD5.ReasonCodes.WithMeaning = -1 },
+		"reference not reported": func(r *engine.MwlResult) { r.Items[0].RAD5.StudyReferences = 1 },
+		"facts, not readable": func(r *engine.MwlResult) {
+			r.Items[0].Identifier, r.Items[0].Attributes = engine.MwlIdentUndecodable, nil
+		},
+	} {
+		s, _, _ := runMwl(t, rad5Fields, store.Lab, 1, func(r *engine.MwlResult) { withAccession(r); mod(r) })
+		if s.Status != result.StepFailed || problemKinds(s.Evidence) != result.ProblemEngine {
+			t.Errorf("%s: %s %v", name, s.Status, s.Messages)
+		}
+	}
+	s, _, _ := runMwl(t, mwlFields+"min_items: 1", store.Lab, 1, func(r *engine.MwlResult) { r.Items[0].RAD5 = &engine.MwlRAD5{} })
+	if problemKinds(s.Evidence) != result.ProblemEngine {
+		t.Errorf("facts nobody asked for: %s %v", s.Status, s.Messages)
 	}
 }

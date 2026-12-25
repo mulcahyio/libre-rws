@@ -19,9 +19,10 @@ type DIMSEInfo struct {
 // Worklist is what a Modality Worklist query asked and got back. With
 // Masked no item holds a value (DVT-SRS-192).
 type Worklist struct {
-	Keys   []WorklistKey  `json:"keys"`
-	Masked bool           `json:"masked"`
-	Items  []WorklistItem `json:"items"`
+	Keys    []WorklistKey  `json:"keys"`
+	Profile string         `json:"profile,omitempty"` // source of the profile's return keys (DVT-SRS-207)
+	Masked  bool           `json:"masked"`
+	Items   []WorklistItem `json:"items"`
 }
 
 // WorklistKey is one matching key that was sent.

@@ -221,6 +221,7 @@
   <p class="muted">{{workflow}}</p>
   <dl class="meta">
     {{range .Keys}}<dt>{{.Name}}</dt><dd class="mono">{{.Value}}</dd>{{end}}
+    {{with .Profile}}<dt>Profile</dt><dd>{{.}}</dd>{{end}}
     <dt>Returned values</dt><dd>{{if .Masked}}dropped: not a lab target{{else}}kept: lab target{{end}}</dd>
   </dl>
   {{range .Items}}<details><summary>Item {{.Index}}</summary>

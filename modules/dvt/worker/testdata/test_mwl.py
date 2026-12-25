@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Rule tests of the worker's Modality Worklist code (DVT-SRS-200..206, -192).
+"""Rule tests of the worker's Modality Worklist code (DVT-SRS-200..207, -192).
 
 Standard library only: the rules work on bytes, and the message loop runs
 against a scripted stand-in for the association. This does not test
@@ -74,8 +74,8 @@ def build(top=None, step=None, steps=None, explicit=True, undefined=False):
     return ds(t, explicit, undefined)
 
 
-def item(data, keys=KEYS, expect=(), mask=False, explicit=True):
-    return w.worklist_item(1, data, explicit, keys, list(expect), mask)
+def item(data, keys=KEYS, expect=(), mask=False, explicit=True, profile=""):
+    return w.worklist_item(1, data, explicit, keys, list(expect), mask, profile)
 
 
 def attr(it, name):
@@ -244,6 +244,48 @@ class Masking(unittest.TestCase):
                          {"name": "PatientID", "present": True, "empty": False, "matched": False})
 
 
+class ProfileRAD5(unittest.TestCase):
+    """The facts for ihe-rad-5 (DVT-SRS-207); the verdict is in Go."""
+    CODE = {0x00080100: ("SH", "C1"), 0x00080102: ("SH", "99LDVT")}
+    MEANING = {**CODE, 0x00080104: ("LO", "ZQXM")}
+
+    @staticmethod
+    def facts(mask=False, **ch):
+        return item(build(**ch), mask=mask, profile="ihe-rad-5")["rad5"]
+
+    def test_code_meaning_is_counted_per_sequence(self):
+        none = {"items": 0, "with_meaning": 0}
+        for key, tag, level in (("requested_procedure_codes", 0x00321064, "top"), ("protocol_codes", 0x00400008, "step"),
+                                ("reason_codes", 0x0040100A, "top")):
+            for items, want in (
+                    (None, none), ([], none), ([b""], none), ([ds({0x00080100: ("SH", ""), 0x00080102: ("SH", "")})], none),
+                    ([ds(self.MEANING)], {"items": 1, "with_meaning": 1}),
+                    ([ds({**self.CODE, 0x00080104: ("LO", "")})], {"items": 1, "with_meaning": 1}),  # Type 2: may be empty
+                    ([ds(self.CODE)], {"items": 1, "with_meaning": 0}),
+                    ([ds(self.MEANING), ds(self.CODE)], {"items": 2, "with_meaning": 1})):
+                f = self.facts(**{level: {tag: None if items is None else ("SQ", items)}})
+                self.assertEqual(f[key], want, (key, items))
+                for other in {"requested_procedure_codes", "protocol_codes", "reason_codes"} - {key}:
+                    self.assertEqual(f[other], none, (key, items))
+
+    def test_study_reference(self):
+        def ref(uid):
+            return ds({0x00081150: ("UI", "1.2.840.10008.3.1.2.3.1"), 0x00081155: ("UI", uid)})
+        same, other = ref(ARC + ".1"), ref(ARC + ".2")
+        for items, want in (([], (0, False)), ([b""], (0, False)), ([same], (1, True)), ([other], (1, False)),
+                            ([same, same], (2, True)), ([same, other], (2, False)), ([ref("")], (1, False))):
+            f = self.facts(top={0x00081110: ("SQ", items)})
+            self.assertEqual((f["study_references"], f["study_reference_matches"]), want, items)
+        f = self.facts(top={0x00081110: ("SQ", [ref("")]), 0x0020000D: ("UI", "")})  # two empty UIDs are no match
+        self.assertFalse(f["study_reference_matches"])
+
+    def test_only_with_the_profile_and_without_values(self):
+        ch = dict(top={0x0040100A: ("SQ", [ds(self.MEANING)]), 0x00321064: ("SQ", [ds(self.MEANING)])})
+        self.assertNotIn("rad5", item(build(**ch)))
+        self.assertNotIn("rad5", item(b"NOT A DATA SET..", profile="ihe-rad-5"))
+        self.assertNotIn("ZQX", json.dumps(item(build(**ch), mask=True, profile="ihe-rad-5")))
+
+
 class Rsp(dict):
     """Stands in for a status data set."""
     def __getattr__(self, k):
@@ -280,7 +322,7 @@ def exchange(script, max_items=2, timeout=5, mask=False):
     q = collections.deque()
     a, xs = Assoc(script, q), w.Exchanges("h:104")
     doc = {"ended": "", "received": 0, "cancelled": False, "final_status": None, "final_identifier": False, "items": []}
-    args = argparse.Namespace(timeout=timeout, max_items=max_items, mask_values=mask)
+    args = argparse.Namespace(timeout=timeout, max_items=max_items, mask_values=mask, profile="")
     w._mwl_find(a, None, args, {}, [], True, q, xs, doc)
     doc["exchanges"] = xs.doc()
     return a, doc

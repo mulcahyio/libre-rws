@@ -20,6 +20,7 @@ Commands:
   find   TARGET-ARGS --study UID...
   mwl    TARGET-ARGS [--station-aet A --start-date D[-D] --start-time T-T --modality M --patient-id I
          --patient-name N --performing-physician N] [--max-items N] [--expect KEY=VALUE]... [--mask-values]
+         [--profile ihe-rad-5]
   move   TARGET-ARGS --dest-aet AE --scp-port N --out DIR --study UID...
   reject TARGET-ARGS
   compare --sent FILE... --received DIR
@@ -1175,7 +1176,7 @@ def cmd_find(args):
 
 # ---------------------------------------------------------------- mwl
 #
-# Modality Worklist C-FIND (DVT-SRS-200..206). pynetdicom carries the
+# Modality Worklist C-FIND (DVT-SRS-200..207). pynetdicom carries the
 # messages; the identifiers are read here from their bytes, because pydicom
 # accepts a truncated data set and replaces characters it cannot decode, and
 # both must fail the step (DVT-SRS-201, -206). For a masked query no returned
@@ -1188,6 +1189,7 @@ MWL_MAX_VALUE = 256  # characters of one value kept in lab evidence
 CHARSET_TAG, SPS_TAG = 0x00080005, 0x00400100
 _REF_SOP = (("ReferencedSOPClassUID", 0x00081150, "UI"), ("ReferencedSOPInstanceUID", 0x00081155, "UI"))
 _CODE = (("CodeValue", 0x00080100, "SH"), ("CodingSchemeDesignator", 0x00080102, "SH"))
+_MEANING = ("CodeMeaning", 0x00080104, "LO")
 
 # Return keys asked for: PS3.4 Table K.6-1, Type 1 and Type 2 without a
 # condition, plus the two description/code pairs of DVT-SRS-202. Go holds the
@@ -1211,9 +1213,12 @@ MWL_SPS = (
     ("ScheduledProtocolCodeSequence", 0x00400008, "SQ"), ("ScheduledStationName", 0x00400010, "SH"),
     ("ScheduledProcedureStepLocation", 0x00400011, "SH"), ("ScheduledProcedureStepID", 0x00400009, "SH"))
 MWL_NESTED = {0x00081120: _REF_SOP, 0x00081110: _REF_SOP, 0x00321064: _CODE, 0x00400008: _CODE}
-_MWL_VR = {t: vr for keys in (MWL_TOP, MWL_SPS, _REF_SOP, _CODE) for _, t, vr in keys}
+# What the profile ihe-rad-5 asks for in addition (DVT-SRS-207): IHE RAD TF-2
+# Rev. 23.0, Table 4.5-3; the rules are in engine/mwl.go.
+RAD5_REASON = ("ReasonForRequestedProcedureCodeSequence", 0x0040100A, "SQ")
+_MWL_VR = {t: vr for keys in (MWL_TOP, MWL_SPS, _REF_SOP, _CODE, (_MEANING, RAD5_REASON)) for _, t, vr in keys}
 _MWL_VR.update({CHARSET_TAG: "CS", SPS_TAG: "SQ"})
-_MWL_NAME = {t: k for keys in (MWL_TOP, MWL_SPS, _REF_SOP, _CODE) for k, t, _ in keys}
+_MWL_NAME = {t: k for keys in (MWL_TOP, MWL_SPS, _REF_SOP, _CODE, (_MEANING, RAD5_REASON)) for k, t, _ in keys}
 
 
 class BadDataset(ValueError):
@@ -1537,7 +1542,28 @@ def match_keys(keys, top, step, terms, step_terms):
     return m
 
 
-def worklist_item(index, data, explicit, keys, expect, mask):
+def _returned_items(ds, tag):
+    """The items of a sequence; none when no item holds a value, because an
+    SCP may return an empty sequence as one empty item."""
+    vr, v = ds.get(tag, ("SQ", []))
+    return v if vr == "SQ" and any(_has_value(it, t) for it in v for t in it) else []
+
+
+def rad5_facts(top, step, terms):
+    """What Go needs for the RAD-5 rules (DVT-SRS-207): counts and one match
+    result, no value."""
+    def codes(ds, tag):
+        items = _returned_items(ds, tag)
+        return {"items": len(items), "with_meaning": sum(_MEANING[1] in it for it in items)}
+
+    study = _text(top, 0x0020000D, terms)
+    refs = _returned_items(top, 0x00081110)
+    return {"requested_procedure_codes": codes(top, 0x00321064), "protocol_codes": codes(step, 0x00400008),
+            "reason_codes": codes(top, RAD5_REASON[1]), "study_references": len(refs),
+            "study_reference_matches": bool(study) and bool(refs) and all(_text(it, 0x00081155, terms) == study for it in refs)}
+
+
+def worklist_item(index, data, explicit, keys, expect, mask, profile=""):
     """What Go needs to judge one pending response. data is None when the
     response had no identifier."""
     if data is None:
@@ -1576,15 +1602,17 @@ def worklist_item(index, data, explicit, keys, expect, mask):
                     add(f"{prefix}{name}.{sub}", all(st in it for it in its),
                         all(_has_value(it, st) for it in its), _text(its[0], st, tt))
     acc, sid = _text(ds, 0x00080050, terms), _text(step, 0x00400009, step_terms)
-    return {"index": index, "identifier": "ok", "sps_count": len(steps), "attributes": attrs,
+    return {**({"rad5": rad5_facts(ds, step, terms)} if profile else {}), "index": index, "identifier": "ok", "sps_count": len(steps), "attributes": attrs,
             "charset_errors": [{"name": n, "reason": r} for n, r in check_text(ds)],
             "expected": [i for i, (k, v) in enumerate(expect)
                          if _strip(v) == (acc if k == "accession_number" else sid)]}
 
 
-def _mwl_query(keys):
+def _mwl_query(keys, profile=""):
     """The C-FIND-RQ identifier: every return key empty, the matching keys
     with their values at their own level."""
+    code = _CODE + ((_MEANING,) if profile else ())
+    nested = {tag: code if sub is _CODE else sub for tag, sub in {**MWL_NESTED, RAD5_REASON[1]: _CODE}.items()}
     from pydicom.dataset import Dataset
     from pydicom.sequence import Sequence
 
@@ -1592,12 +1620,12 @@ def _mwl_query(keys):
         ds = Dataset()
         for name, tag, vr in table:
             if vr == "SQ":
-                setattr(ds, name, Sequence([level(MWL_NESTED[tag])]))
+                setattr(ds, name, Sequence([level(nested[tag])]))
             else:
                 setattr(ds, name, keys.get(name) or None)
         return ds
 
-    q = level(MWL_TOP)
+    q = level(MWL_TOP + ((RAD5_REASON,) if profile else ()))
     q.ScheduledProcedureStepSequence = Sequence([level(MWL_SPS)])
     if not all(v.isascii() for v in keys.values()):
         q.SpecificCharacterSet = "ISO_IR 192"
@@ -1646,7 +1674,7 @@ def _mwl_run(args, xs, doc):
         answers.append(event.primitive)
 
     x = xs.start("tls", "TLS-HANDSHAKE") if args.tls else xs.start("dimse", "A-ASSOCIATE")
-    query = _mwl_query(keys)
+    query = _mwl_query(keys, args.profile)
     ae = _ae(args)
     ae.add_requested_context(MWL_SOP_CLASS, [IMPLICIT_LE, EXPLICIT_LE])
     assoc = _associate(ae, args, handlers=[(evt.EVT_DIMSE_RECV, on_dimse), (evt.EVT_ACSE_RECV, on_acse)])
@@ -1750,7 +1778,7 @@ def _mwl_find(assoc, query, args, keys, expect, explicit, responses, xs, doc):
             return
         if doc["received"] <= args.max_items:
             doc["items"].append(worklist_item(doc["received"], r["data"] if r["has_data"] else None,
-                                              explicit, keys, expect, args.mask_values))
+                                              explicit, keys, expect, args.mask_values, args.profile))
         elif not doc["cancelled"]:
             x = xs.start("dimse", "C-CANCEL")
             x["direction"], x["dimse"] = "out", {"message_id": 1, "sop_class_uid": MWL_SOP_CLASS}
@@ -2968,6 +2996,7 @@ def main(argv=None):
     w.add_argument("--max-items", type=int, default=100)
     w.add_argument("--mask-values", action="store_true")  # production targets (DVT-SRS-192)
     w.add_argument("--expect", action="append")  # accession_number=V or sps_id=V
+    w.add_argument("--profile", choices=["", "ihe-rad-5"], default="")
     m = sub.add_parser("move")
     target(m)
     m.add_argument("--dest-aet", required=True)

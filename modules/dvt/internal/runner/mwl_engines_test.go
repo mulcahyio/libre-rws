@@ -7,6 +7,7 @@
 package runner
 
 import (
+	"bytes"
 	"crypto/tls"
 	"encoding/binary"
 	"encoding/json"
@@ -81,7 +82,7 @@ func queryTags(t *testing.T, b []byte, out elems) {
 		switch tag {
 		case 0xFFFEE000, 0xFFFEE00D, 0xFFFEE0DD:
 			continue
-		case 0x00400100, 0x00081110, 0x00081120, 0x00321064, 0x00400008:
+		case 0x00400100, 0x00081110, 0x00081120, 0x00321064, 0x00400008, 0x0040100A:
 			out[tag] = ""
 			continue
 		}
@@ -174,6 +175,69 @@ func TestRealMwlPositiveControls(t *testing.T) {
 	}
 }
 
+// sq is the value of a sequence for wlItem.
+func sq(items ...[]fakepeer.Elem) string {
+	return string(fakepeer.Dataset([]fakepeer.Elem{{Tag: 0x00081110, Items: items}})[8:])
+}
+
+// Each return key the profile adds, left out by the peer: the step fails
+// with the profile and passes without it.
+// Verifies: DVT-SRS-207, DVT-SRS-192
+func TestRealMwlProfileRAD5(t *testing.T) {
+	code := []fakepeer.Elem{{Tag: 0x00080100, Value: "C1"}, {Tag: 0x00080102, Value: "99LDVT"}}
+	named := append([]fakepeer.Elem{{Tag: 0x00080104, Value: "ZQXMEANING"}}, code...)
+	study := func(uid string) []fakepeer.Elem {
+		return []fakepeer.Elem{{Tag: 0x00081150, Value: "1.2.840.10008.3.1.2.3.1"}, {Tag: 0x00081155, Value: uid}}
+	}
+	same, other := study("1.3.6.1.4.1.67686.9.3.1000.1"), study("1.3.6.1.4.1.67686.9.3.1000.2")
+	full := elems{0x00321064: sq(named), 0x00400008: sq(named), 0x0040100A: sq(named), 0x00081110: sq(same)}
+	for name, c := range map[string]struct {
+		change elems
+		want   string // "" passes with the profile
+	}{
+		"complete":            {nil, ""},
+		"no optional content": {elems{0x00321064: "", 0x00400008: "", 0x0040100A: "-", 0x00081110: ""}, ""},
+		"accession number":    {elems{0x00080050: ""}, "AccessionNumber has no value"},
+		"procedure code":      {elems{0x00321064: sq(code)}, "RequestedProcedureCodeSequence: CodeMeaning absent in 1 of 1 items"},
+		"protocol code":       {elems{0x00400008: sq(named, code)}, "ScheduledProtocolCodeSequence: CodeMeaning absent in 1 of 2 items"},
+		"reason code":         {elems{0x0040100A: sq(code)}, "ReasonForRequestedProcedureCodeSequence: CodeMeaning absent in 1 of 1 items"},
+		"two references":      {elems{0x00081110: sq(same, same)}, "ReferencedStudySequence holds 2 references"},
+		"another study":       {elems{0x00081110: sq(other)}, "ReferencedStudySequence does not refer to the StudyInstanceUID"},
+	} {
+		ch := elems{}
+		for _, m := range []elems{full, c.change} {
+			for k, v := range m {
+				ch[k] = v
+			}
+		}
+		script := fakepeer.FindScript{Responses: []fakepeer.FindResponse{pending(wlItem(ch)), wlDone}}
+		for _, class := range []string{store.Lab, store.Production} {
+			r, p := realMwl(t, mwlFields+"min_items: 1, profile: ihe-rad-5", class, script)
+			s := r.Steps[0]
+			text := strings.Join(s.Messages, " ")
+			if c.want == "" && s.Status != result.StepPassed ||
+				c.want != "" && (failedIDs(s.Evidence) != "fail:mwl.item.profile" || !strings.Contains(text, c.want)) {
+				t.Errorf("%s, %s: %s, failed %q: %v", name, class, s.Status, failedIDs(s.Evidence), s.Messages)
+			}
+			if s.Evidence.Worklist == nil || s.Evidence.Worklist.Profile != engine.MwlRAD5Source {
+				t.Errorf("%s, %s: no framework revision in the evidence", name, class)
+			}
+			got := elems{}
+			q := p.Conns()[0].FindQuery
+			queryTags(t, q, got)
+			if _, ok := got[0x0040100A]; !ok || bytes.Count(q, []byte{8, 0, 4, 1, 0, 0, 0, 0}) != 3 {
+				t.Errorf("%s: Code Meaning was not requested in the three code sequences", name)
+			}
+			if b, err := json.Marshal(r); err != nil || strings.Contains(string(b), "ZQX") {
+				t.Errorf("%s, %s: a returned Code Meaning is in the result (%v)", name, class, err)
+			}
+		}
+		if r, _ := realMwl(t, mwlFields+"min_items: 1", store.Lab, script); r.Steps[0].Status != result.StepPassed {
+			t.Errorf("%s: fails without the profile: %v", name, r.Steps[0].Messages)
+		}
+	}
+}
+
 // Verifies: DVT-SRS-205
 func TestRealMwlLimit(t *testing.T) {
 	for _, deaf := range []bool{false, true} {
@@ -261,7 +325,7 @@ func TestRealMwlOverTLS(t *testing.T) {
 }
 
 // The worker's own rule tests (standard library only).
-// Verifies: DVT-SRS-201, DVT-SRS-202, DVT-SRS-203, DVT-SRS-205, DVT-SRS-206
+// Verifies: DVT-SRS-201, DVT-SRS-202, DVT-SRS-203, DVT-SRS-205, DVT-SRS-206, DVT-SRS-207
 func TestWorkerMwlRules(t *testing.T) {
 	out, err := exec.Command("python3", "-B", "../../worker/testdata/test_mwl.py").CombinedOutput()
 	if err != nil || !strings.Contains(string(out), "OK") {
