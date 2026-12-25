@@ -28,6 +28,7 @@ If you remember nothing else, remember these. Everything later in this instructi
 5. **Paper for the signatures that matter.** Plans, decision packs, design reviews, release records and monthly status reports are printed, initialled and dated on every page, signed by hand, scanned and filed. This covers the gap until electronic signatures are validated under 21 CFR Part 11.
 6. **Two record systems, one index.** Design records live in the public GitHub repository. Signed, non-code and sensitive records live in Google Drive (folder `LibreRWS/QMS`), listed in `docs/qms/records-index.md`. Chat and notes are inputs, not records: a decision counts only once it is written into the repository or Drive.
 7. **When in doubt, take the safest default and say so.** If a design question hasn't been answered, the safest option is built, written into the requirements as "open for confirmation", and listed for the human to decide.
+8. **Protocol behavior is specification-driven and source-informed.** Define behavior from the applicable DICOM standard first; use relevant open-source implementations such as DCMTK to expose practical edge cases; use wire observations to resolve remaining ambiguity; then implement Libre RWS behavior independently in idiomatic Go.
 
 ## 3. Roles
 
@@ -134,7 +135,20 @@ Steps 03 to 07 run for every change. Steps 01 and 02 run when a new module, a ne
 
 **Automated check.** `trace.py` checks that every requirement is verified by at least one test (or a documented manual test). `needs.py` checks that every requirement serves a user need. Both run in CI and fail the build if anything is missing.
 
-**Why.** Requirements must be complete, unambiguous and testable before they are approved (ISO 13485 §7.3.3), and the link from user need to requirement to test is what a reviewer follows to see the design is verified.
+### Protocol features: specification-driven, source-informed workflow
+
+For a new or materially changed DICOM protocol feature, including MWL, MPPS, Storage Commitment and future DIMSE services, use this sequence before implementation:
+
+1. **Specify first.** Read the applicable DICOM Parts and record the intended behavior, inputs, outputs, state transitions, status codes, matching rules and error behavior as permanent SRS requirements. Cite the standard section in the design note or SRS row.
+2. **Study a reference implementation.** Read the relevant DCMTK source and documentation for practical edge cases, interoperability conventions and failure paths. Treat DCMTK as an implementation reference, not as a line-by-line port target. Record source observations separately from normative requirements.
+3. **Observe the wire where needed.** Run focused scenarios against an independent reference peer, such as DCMTK, and capture the association, DIMSE messages, status values and relevant timing or refusal behavior. Use packet inspection for questions the specification and source do not settle. Label runtime observations and unknowns; do not infer behavior from a single successful trace.
+4. **Build the validator first.** Add the corresponding LibreDVT probe, emulator or positive/negative control before adding the LibreDCM behavior. The test engine must not share the system-under-test's DICOM library. Store scripts, fixtures, captures, run logs and limitations under the module DHF evidence directory.
+5. **Implement independently.** Design the LibreDCM Go interfaces and state machines from the approved requirements and observations. Use idiomatic Go (`context.Context`, explicit errors, bounded parsing and streaming) rather than translating DCMTK's C++ class hierarchy or memory-management patterns.
+6. **Cross-validate and trace.** Run the same scenarios against DCMTK and LibreDCM through LibreDVT, compare wire behavior and application results, document intentional differences, and link each result to SRS, user need, hazard and verification evidence.
+
+The records must distinguish four kinds of statements: **normative requirement** (DICOM standard), **source observation** (DCMTK or another implementation), **runtime observation** (captured behavior), and **Libre design decision** (the behavior chosen for Libre RWS). A disagreement goes into the requirements/design decision log; it is not silently resolved by copying the reference implementation.
+
+**Why.** This preserves independent implementation and validation, prevents common-mode defects, and makes the rationale for MWL/MPPS behavior reviewable without treating DCMTK as the product specification.
 
 ### Step 03: Open an issue
 
@@ -374,6 +388,8 @@ These are SDP §4.1 plus the working rules that grew out of experience. Give the
 | A known vulnerability in a dependency or image | govulncheck every build; Trivy gate on images |
 | AI output reaching `master` unseen | Branch protection + human OK before push + human merge |
 | A release record that overstates what was tested | Claims checked against logs; false claims become deviations |
+| A protocol implementation copied from a reference without independent rationale | Specification-driven, source-informed workflow separates normative requirements, source observations, runtime observations and Libre design decisions |
+| A protocol tester and system under test share a DICOM library | Architecture rule plus LibreDVT cross-check against an independent reference such as DCMTK |
 | A record changed after signing | SHA-256 recorded; signed records never regenerated; Git history immutable |
 | Work lost between tools or sessions | Vault handoffs, Daily log, Kanban cards |
 
@@ -390,9 +406,10 @@ These are SDP §4.1 plus the working rules that grew out of experience. Give the
 9. Set up the notes vault, Daily log, handoff format and task boards.
 10. Give the AI tool the rules in Section 12.
 11. For each module: research → decision → signed plan → design inputs → issues → the change loop.
-12. For each release: release checklist → verification of the exact build → record → review and wet signature → signed tag → publish → re-verify → archive.
-13. Each month: status report → wet signature → decisions into the decision log.
-14. Feed every anomaly, vulnerability and complaint back in as a new issue.
+12. For each new or materially changed DICOM protocol feature: specification → reference-source study → focused wire observation → LibreDVT validator → independent LibreDCM implementation → cross-validation and DHF trace.
+13. For each release: release checklist → verification of the exact build → record → review and wet signature → signed tag → publish → re-verify → archive.
+14. Each month: status report → wet signature → decisions into the decision log.
+15. Feed every anomaly, vulnerability and complaint back in as a new issue.
 
 ## 15. Known gaps (status 2026-12-18)
 
