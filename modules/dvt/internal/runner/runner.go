@@ -31,6 +31,7 @@ type Engines interface {
 	Store(ctx context.Context, p engine.Peer, files []string) (engine.StoreResult, string, error)
 	Find(ctx context.Context, p engine.Peer, studies []string) (engine.FindResult, string, error)
 	MWL(ctx context.Context, p engine.Peer, q engine.MwlRequest) (engine.MwlResult, string, error)
+	MPPS(ctx context.Context, p engine.Peer, q engine.MppsRequest) (engine.MppsResult, string, error)
 	Move(ctx context.Context, p engine.Peer, scp engine.SCP, outDir string, studies []string, expected int) (engine.MoveResult, string, error)
 	Compare(ctx context.Context, sent []string, dir string) ([]engine.CompareFile, string, error)
 	Associate(ctx context.Context, p engine.Peer, req engine.AssociateRequest) (engine.AssociateResult, string, error)
@@ -61,6 +62,9 @@ type sent struct {
 	files     []string            // successfully stored files
 	instances map[string][]string // study UID -> SOP instance UIDs
 	list      []sentInstance      // each stored instance once, in order
+
+	orders map[string][]engine.WorkOrder // mwl step ID -> the items it returned, when a later step uses them
+	open   map[string]*openMPPS          // mpps step ID -> instance created and not yet final
 }
 
 // sentInstance is one instance an earlier store or stow step stored
@@ -111,7 +115,7 @@ func (rn *Runner) Run(ctx context.Context, id string, p *plan.Plan, t *store.Tar
 		}
 	}
 	ctx = engine.WithSecrets(ctx, secrets)
-	st := &sent{instances: map[string][]string{}, versions: r.Versions}
+	st := &sent{instances: map[string][]string{}, versions: r.Versions, orders: map[string][]engine.WorkOrder{}, open: map[string]*openMPPS{}}
 	for _, ps := range p.Steps {
 		s := result.Step{ID: ps.ID, Type: ps.Type, Verifies: ps.Verifies, Status: result.StepNotRun, Started: time.Now().UTC()}
 		switch {
@@ -123,10 +127,19 @@ func (rn *Runner) Run(ctx context.Context, id string, p *plan.Plan, t *store.Tar
 			rn.step(ctx, p, ps, t, st, &s, secrets)
 			v02Cipher(&s, t) // DVT-SRS-175
 			finishV01(&s)
+			if s.Status != result.StepPassed {
+				delete(st.orders, ps.ID) // no step builds on a worklist that failed its checks
+			}
 		}
 		s.Duration = time.Since(s.Started)
 		s.Redact(secrets)
 		r.Steps = append(r.Steps, s)
+		if progress != nil {
+			progress(r)
+		}
+	}
+	if t != nil && len(st.open) > 0 { // DVT-SRS-225
+		rn.closeUnfinished(ctx, p, t, st, r)
 		if progress != nil {
 			progress(r)
 		}
@@ -179,7 +192,7 @@ func isSuccess(st *int) bool { return st != nil && *st == 0 }
 // v02 reports whether a step type uses the v0.2 evidence model.
 func v02(typ string) bool {
 	switch typ {
-	case plan.Associate, plan.TLSReject, plan.TLSPQ, plan.Qido, plan.Wado, plan.Stow, plan.MWL:
+	case plan.Associate, plan.TLSReject, plan.TLSPQ, plan.Qido, plan.Wado, plan.Stow, plan.MWL, plan.MPPS:
 		return true
 	}
 	return false
@@ -433,7 +446,10 @@ func (rn *Runner) step(ctx context.Context, p *plan.Plan, ps plan.Step, t *store
 		}
 
 	case plan.MWL:
-		rn.mwl(ctx, p, ps, t, s)
+		rn.mwl(ctx, p, ps, t, st, s)
+
+	case plan.MPPS:
+		rn.mpps(ctx, p, ps, t, st, s)
 
 	case plan.Move:
 		rn.move(ctx, p, ps, t, st, s)

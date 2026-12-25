@@ -102,6 +102,7 @@ type MwlRequest struct {
 	Expect   []MwlExpect
 	Mask     bool   // the worker drops every returned value (DVT-SRS-192)
 	Profile  string // "" or MwlProfileRAD5
+	Orders   bool   // report each item's order for a later mpps step; never with Mask
 }
 
 // Keys are the matching keys that are sent, by return-key name.
@@ -155,6 +156,7 @@ type MwlItem struct {
 	CharsetErrors []MwlCharsetError          `json:"charset_errors"`
 	Expected      []int                      `json:"expected"` // indexes into MwlRequest.Expect
 	RAD5          *MwlRAD5                   `json:"rad5"`     // readable items of a query with MwlProfileRAD5 only
+	Order         *WorkOrder                 `json:"order"`    // readable items of a query with Orders only
 }
 
 // MwlResult is the worker's record of a query. The runner decides.
@@ -207,6 +209,9 @@ func (c Config) MWL(ctx context.Context, p Peer, q MwlRequest) (MwlResult, strin
 	add("--profile", q.Profile)
 	if q.Mask {
 		args = append(args, "--mask-values")
+	}
+	if q.Orders {
+		args = append(args, "--orders")
 	}
 	raw, err := c.workerCallStrict(ctx, p.processTimeout(2), &r, args...)
 	if q.Mask {
@@ -336,7 +341,7 @@ func (it MwlItem) check(q MwlRequest) error {
 	switch it.Identifier {
 	case MwlIdentOK:
 	case MwlIdentMissing, MwlIdentUndecodable, MwlIdentTooLarge:
-		if len(it.Attributes) != 0 || it.RAD5 != nil {
+		if len(it.Attributes) != 0 || it.RAD5 != nil || it.Order != nil {
 			return errors.New("attributes without a readable identifier")
 		}
 		return nil
@@ -387,6 +392,9 @@ func (it MwlItem) check(q MwlRequest) error {
 		if e < 0 || e >= len(q.Expect) {
 			return errors.New("unknown expected item")
 		}
+	}
+	if (it.Order != nil) != q.Orders {
+		return errors.New("order does not fit the query")
 	}
 	return it.checkRAD5(q)
 }

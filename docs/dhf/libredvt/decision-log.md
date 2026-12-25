@@ -25,6 +25,7 @@
 | 1.10 | 2026-12-22 | Entries 49–57 added: the nine proposed defaults of the LibreDVT 0.4 plan (`v0.4-plan.md`, issue #100) | Hermes (Claude), on Patrick Mulcahy's approval of 2026-12-22 |
 | 1.11 | 2026-12-23 | Entries 58–62 record Patrick Mulcahy's approval of the v0.4 workflow design inputs and resolve the five open W0 defaults (issue #102, PR #106) | Hermes (Claude), on Patrick Mulcahy's instruction quoted above |
 | 1.12 | 2026-12-24 | Entries 63–65 added: the return keys of the IHE RAD-5 profile (DVT-SRS-207, issue #107) | Hermes (Claude), on Patrick Mulcahy's decision of 2026-12-24 |
+| 1.13 | 2026-12-25 | Entry 66 added: release of the fix for the undetected client-certificate rejection (issue #104) | Hermes (Claude), on Patrick Mulcahy's decision of 2026-12-25 |
 
 ## Rules
 
@@ -322,3 +323,11 @@ Source: Patrick Mulcahy in the Hermes desktop chat on 2026-12-24, verbatim: "Yes
 | 63 | `profile: ihe-rad-5` adds to every `mwl` step: Accession Number has a value; Code Meaning is present (it may be empty) in every returned item of the Requested Procedure Code, Scheduled Protocol Code and Reason for Requested Procedure Code Sequences; the Referenced Study Sequence holds one reference, to the Study Instance UID. Source: IHE RAD TF-2 Rev. 23.0, Table 4.5-3. The REM-NM and Enterprise Identity Option keys are not included | Final | DVT-SRS-207, `evidence/v0.4-mwl-rad5/rad-5-return-keys.md` |
 | 64 | A description or a code sequence is enough, as in DVT-SRS-202; the profile does not demand both | Final | DVT-SRS-202, -207 |
 | 65 | An empty Referenced Study Sequence is allowed; the reference rule applies only when it has an item | Final | DVT-SRS-207 |
+
+## Release of the `tls_pq` client-certificate fix (2026-12-25, issue #104)
+
+Source: Patrick Mulcahy in the Hermes desktop chat on 2026-12-25 at about 09:23 EST, verbatim: "#104 should go in 0.4".
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 66 | The fix for issue #104 (`tls_pq` can pass although the server rejects the client certificate, with changing verdicts) is released with 0.4.0; there is no 0.3.1 for it. How the rejection is judged (failure or warning) is still to be decided | Final | issue #104, 0.4.0 |

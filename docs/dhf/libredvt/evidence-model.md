@@ -235,7 +235,8 @@ comparison or validation, as in v0.1 moves.
 ## 8. v0.4 additions: workflow services (DRAFT)
 
 Written 2026-12-23 by Hermes/Claude (issue #102, card W0). Only the `mwl`
-parts are built so far (card W1, `evidence/v0.4-mwl/`).
+and `mpps` parts are built so far (cards W1 and W2, `evidence/v0.4-mwl/`,
+`evidence/v0.4-mpps/`).
 Only optional fields are added; the schema stays `libredvt.evidence/1`.
 
 `Exchange.operation` gains `C-FIND`, `C-CANCEL`, `N-CREATE`, `N-SET`,
@@ -253,7 +254,8 @@ Only optional fields are added; the schema stays `libredvt.evidence/1`.
   Go refuses the evidence when one does (DVT-SRS-192).
 - `mpps` = {`sop_instance_uid`, `final`, `references` (count), `refusals` =
   list of {`case`, `expected_status`, `status`, `credited`}, `left_open`
-  (list of UIDs)}.
+  (list of UIDs)}. The clean-up of DVT-SRS-225 is the assertion
+  `mpps.cleanup`; its messages follow the step's own in `exchanges`.
 - `commitment` = list of {`transaction_uid`, `control` (boolean),
   `requested` (count), `report` = {`association` (`same` or `new`),
   `event_type`, `after_ms`, `referenced` and `failed` (lists of UIDs, failed

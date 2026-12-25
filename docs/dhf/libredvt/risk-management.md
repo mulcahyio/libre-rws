@@ -107,6 +107,12 @@ card and on the release candidate. Of the controls above, DVT-SRS-191, -192
 and -200…206 are `Active`, and DVT-SRS-207 since
 `evidence/v0.4-mwl-rad5/`.
 
+Status 2026-12-25 (card W2, DRAFT for approval): done for the `mpps` step as
+well, results in `evidence/v0.4-mpps/`, except the artefact search for
+production values, which does not apply because the step never runs outside
+the lab class. DVT-SRS-220…225 are `Active`. DVT-SRS-190, -193 and -194 are
+verified for `mpps` and stay `Draft` until the later steps they cover exist.
+
 ## 3. Residual risk
 
 With the controls verified, residual risk is acceptable for a test tool:

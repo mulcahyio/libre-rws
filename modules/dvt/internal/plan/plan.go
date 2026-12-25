@@ -38,7 +38,8 @@ const (
 	Qido      = "qido"
 	Wado      = "wado"
 	Stow      = "stow"
-	MWL       = "mwl" // v0.4 Modality Worklist (DVT-SRS-200)
+	MWL       = "mwl"  // v0.4 Modality Worklist (DVT-SRS-200)
+	MPPS      = "mpps" // v0.4 Modality Performed Procedure Step (DVT-SRS-220)
 )
 
 // Target protocols a step type needs (plan-schema.md §3.2).
@@ -52,7 +53,7 @@ const (
 // StepProtocol returns the target protocol a step type runs against.
 func StepProtocol(typ string) string {
 	switch typ {
-	case Echo, Store, Find, Move, Reject, Associate, MWL:
+	case Echo, Store, Find, Move, Reject, Associate, MWL, MPPS:
 		return ProtocolDIMSE
 	case Qido, Wado, Stow:
 		return ProtocolDICOMweb
@@ -63,11 +64,11 @@ func StepProtocol(typ string) string {
 }
 
 // LabOnly reports whether a step type may only run against a lab target:
-// store operations (C-STORE, STOW-RS) and the steps that pull or push
-// image data (DVT-SRS-028, DVT-SRS-134).
+// store operations (C-STORE, STOW-RS), the steps that pull or push image
+// data, and procedure steps (DVT-SRS-028, DVT-SRS-134, DVT-SRS-190).
 func LabOnly(typ string) bool {
 	switch typ {
-	case Store, Move, Qido, Wado, Stow:
+	case Store, Move, Qido, Wado, Stow, MPPS:
 		return true
 	}
 	return false
@@ -152,6 +153,14 @@ type Step struct {
 	MinItems            *int              `yaml:"min_items"`
 	Profile             string            `yaml:"profile"`
 	MwlExpectItems      []MwlExpectedItem `yaml:"expect_items"`
+
+	// mpps (v0.4, DVT-SRS-220…225); also uses from_store, default true
+	Final        string           `yaml:"final"`
+	FromWorklist string           `yaml:"from_worklist"`
+	Item         *MwlExpectedItem `yaml:"item"`
+	Phase        string           `yaml:"phase"`
+	Start        string           `yaml:"start"`
+	Refusals     *bool            `yaml:"refusals"`
 
 	keys map[string]bool // keys present in the YAML step mapping
 }
@@ -358,6 +367,7 @@ var (
 		Wado:      {"level", "study", "series", "instance", "from_store", "transfer_syntax", "compare_pixels", "metadata", "compare_attributes", "validate", "files"},
 		Stow:      {"files", "study", "batch_size", "allow_warnings", "verify_retrieve"},
 		MWL:       {"station_aet", "start_date", "start_time", "modality", "patient_id", "patient_name", "performing_physician", "expect_items", "min_items", "expect_none", "max_items", "profile"},
+		MPPS:      {"final", "from_worklist", "item", "from_store", "phase", "start", "refusals"},
 	}
 )
 
@@ -468,6 +478,8 @@ func (p *Plan) check() error {
 			s.checkStow(where, add)
 		case MWL:
 			s.checkMWL(where, add)
+		case MPPS:
+			s.checkMPPS(where, p.Steps[:i], add)
 		case "":
 			add("%s: type is required", where)
 		default:
@@ -916,6 +928,68 @@ func (s *Step) checkMWL(where string, add func(string, ...any)) {
 			add("%s: expect_items %d is a duplicate", where, i+1)
 		}
 		seen[e] = true
+	}
+}
+
+// checkMPPS applies plan-schema.md §6.2 (DVT-SRS-195) and fills the
+// defaults. earlier are the steps before this one.
+func (s *Step) checkMPPS(where string, earlier []Step, add func(string, ...any)) {
+	if !s.keys["phase"] {
+		s.Phase = "both"
+	}
+	if !s.keys["final"] {
+		s.Final = "completed"
+	}
+	if !s.keys["from_store"] {
+		s.FromStore = true
+	}
+	if s.Refusals == nil {
+		yes := true
+		s.Refusals = &yes
+	}
+	if s.Final != "completed" && s.Final != "discontinued" {
+		add("%s: final must be completed or discontinued", where)
+	}
+	refused := map[string][]string{"both": {"start"}, "start": {"start", "final", "from_store", "refusals"}, "finish": {"from_worklist", "item"}}
+	not, known := refused[s.Phase]
+	if !known {
+		add("%s: phase must be both, start or finish", where)
+	}
+	for _, k := range not {
+		if s.keys[k] {
+			add("%s: %s is not allowed with phase %s", where, k, s.Phase)
+		}
+	}
+	find := func(id string) *Step {
+		for i := range earlier {
+			if id != "" && earlier[i].ID == id {
+				return &earlier[i]
+			}
+		}
+		return nil
+	}
+	if s.Phase == "finish" {
+		if x := find(s.Start); x == nil || x.Type != MPPS || x.Phase != "start" {
+			add("%s: start must name an earlier mpps step with phase: start", where)
+		}
+		for _, x := range earlier {
+			if x.Type == MPPS && x.Phase == "finish" && x.Start == s.Start {
+				add("%s: step %s already finishes %s", where, x.ID, s.Start)
+			}
+		}
+	}
+	if s.keys["from_worklist"] {
+		if x := find(s.FromWorklist); x == nil || x.Type != MWL {
+			add("%s: from_worklist must name an earlier mwl step", where)
+		}
+	}
+	if s.keys["item"] {
+		if s.FromWorklist == "" {
+			add("%s: item needs from_worklist", where)
+		}
+		if e := s.Item; e == nil || (e.AccessionNumber == "") == (e.SPSID == "") || !mwlText(e.AccessionNumber+e.SPSID, false) {
+			add("%s: item needs exactly one valid accession_number or sps_id", where)
+		}
 	}
 }
 

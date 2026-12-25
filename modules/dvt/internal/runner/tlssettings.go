@@ -72,7 +72,7 @@ func finishV01(s *result.Step) {
 // and suites are their result, not a TLS problem of the step.
 func ownConnections(typ string) bool {
 	switch typ {
-	case plan.Associate, plan.Qido, plan.Wado, plan.Stow, plan.MWL:
+	case plan.Associate, plan.Qido, plan.Wado, plan.Stow, plan.MWL, plan.MPPS:
 		return true
 	}
 	return false

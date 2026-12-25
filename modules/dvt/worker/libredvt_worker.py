@@ -20,7 +20,8 @@ Commands:
   find   TARGET-ARGS --study UID...
   mwl    TARGET-ARGS [--station-aet A --start-date D[-D] --start-time T-T --modality M --patient-id I
          --patient-name N --performing-physician N] [--max-items N] [--expect KEY=VALUE]... [--mask-values]
-         [--profile ihe-rad-5]
+         [--profile ihe-rad-5] [--orders]
+  mpps   TARGET-ARGS   (the request is a JSON document on standard input)
   move   TARGET-ARGS --dest-aet AE --scp-port N --out DIR --study UID...
   reject TARGET-ARGS
   compare --sent FILE... --received DIR
@@ -1563,7 +1564,36 @@ def rad5_facts(top, step, terms):
             "study_reference_matches": bool(study) and bool(refs) and all(_text(it, 0x00081155, terms) == study for it in refs)}
 
 
-def worklist_item(index, data, explicit, keys, expect, mask, profile=""):
+def worklist_order(top, step, terms, step_terms):
+    """The patient and order attributes a later mpps step copies from this
+    item (DVT-SRS-194). Lab targets only."""
+    def codes(ds, tag, tt):
+        found = []
+        for it in _returned_items(ds, tag):
+            for kind, t in (("CodeValue", 0x00080100), ("LongCodeValue", 0x00080119), ("URNCodeValue", 0x00080120)):
+                if _has_value(it, t):
+                    found.append({"kind": kind, "value": _text(it, t, tt), "scheme": _text(it, 0x00080102, tt),
+                                  "version": _text(it, 0x00080103, tt), "meaning": _text(it, 0x00080104, tt)})
+                    break
+        return found
+
+    def refs(tag):
+        its = [{"class": _text(it, 0x00081150, terms), "instance": _text(it, 0x00081155, terms)}
+               for it in _returned_items(top, tag)]
+        return [r for r in its if r["class"] and r["instance"]]
+
+    doc = {k: _text(top, t, terms) for k, t in (
+        ("patient_name", 0x00100010), ("patient_id", 0x00100020), ("patient_birth_date", 0x00100030),
+        ("patient_sex", 0x00100040), ("study_instance_uid", 0x0020000D), ("accession_number", 0x00080050),
+        ("requested_procedure_id", 0x00401001), ("requested_procedure_description", 0x00321060))}
+    doc.update({k: _text(step, t, step_terms) for k, t in (
+        ("sps_id", 0x00400009), ("sps_description", 0x00400007), ("modality", 0x00080060))})
+    doc.update(referenced_study=refs(0x00081110), referenced_patient=refs(0x00081120),
+               requested_procedure_codes=codes(top, 0x00321064, terms), protocol_codes=codes(step, 0x00400008, step_terms))
+    return doc
+
+
+def worklist_item(index, data, explicit, keys, expect, mask, profile="", orders=False):
     """What Go needs to judge one pending response. data is None when the
     response had no identifier."""
     if data is None:
@@ -1602,7 +1632,10 @@ def worklist_item(index, data, explicit, keys, expect, mask, profile=""):
                     add(f"{prefix}{name}.{sub}", all(st in it for it in its),
                         all(_has_value(it, st) for it in its), _text(its[0], st, tt))
     acc, sid = _text(ds, 0x00080050, terms), _text(step, 0x00400009, step_terms)
-    return {**({"rad5": rad5_facts(ds, step, terms)} if profile else {}), "index": index, "identifier": "ok", "sps_count": len(steps), "attributes": attrs,
+    more = {"rad5": rad5_facts(ds, step, terms)} if profile else {}
+    if orders and not mask:
+        more["order"] = worklist_order(ds, step, terms, step_terms)
+    return {**more, "index": index, "identifier": "ok", "sps_count": len(steps), "attributes": attrs,
             "charset_errors": [{"name": n, "reason": r} for n, r in check_text(ds)],
             "expected": [i for i, (k, v) in enumerate(expect)
                          if _strip(v) == (acc if k == "accession_number" else sid)]}
@@ -1652,15 +1685,13 @@ def cmd_mwl(args):
 def _mwl_run(args, xs, doc):
     import collections
 
-    from pynetdicom import evt
-
     keys = {k: v for k, v in (
         ("ScheduledStationAETitle", args.station_aet), ("ScheduledProcedureStepStartDate", args.start_date),
         ("ScheduledProcedureStepStartTime", args.start_time), ("Modality", args.modality),
         ("PatientID", args.patient_id), ("PatientName", args.patient_name),
         ("ScheduledPerformingPhysicianName", args.performing_physician)) if v}
     expect = [tuple(e.split("=", 1)) for e in args.expect or []]
-    responses, answers = collections.deque(), []
+    responses = collections.deque()
 
     def on_dimse(event):  # runs before pynetdicom hands the response to _mwl_find
         m = event.message
@@ -1670,37 +1701,10 @@ def _mwl_run(args, xs, doc):
                           "has_data": cs.get("CommandDataSetType") != 0x0101, "data": data,
                           "comment": str(cs.get("ErrorComment") or "")})
 
-    def on_acse(event):
-        answers.append(event.primitive)
-
-    x = xs.start("tls", "TLS-HANDSHAKE") if args.tls else xs.start("dimse", "A-ASSOCIATE")
     query = _mwl_query(keys, args.profile)
-    ae = _ae(args)
-    ae.add_requested_context(MWL_SOP_CLASS, [IMPLICIT_LE, EXPLICIT_LE])
-    assoc = _associate(ae, args, handlers=[(evt.EVT_DIMSE_RECV, on_dimse), (evt.EVT_ACSE_RECV, on_acse)])
-    if args.tls:
-        if _TLS["facts"] is None:
-            msg = _TLS["error"] or "no TLS connection was established"
-            x["tls"] = {"version": "", "cipher": "", "verified": False, "client_cert_sent": False}
-            xs.done(x, "error", "config" if msg.endswith("nothing was sent") else "tls", msg)
-            return
-        x["tls"] = _TLS["facts"]
-        xs.done(x)
-        x = xs.start("dimse", "A-ASSOCIATE")
-    info = {"result": "no_response", "released": False, "contexts": [{
-        "id": 1, "abstract_syntax": MWL_SOP_CLASS, "proposed_transfer_syntaxes": [IMPLICIT_LE, EXPLICIT_LE],
-        "result": "missing"}]}
-    x["association"] = info
-    if not assoc.is_established:
-        _mwl_not_associated(assoc, answers, info, x, xs)
+    assoc, info, syntax = _workflow_associate(args, xs, MWL_SOP_CLASS, "Modality Worklist", on_dimse)
+    if assoc is None:
         return
-    cx = assoc.accepted_contexts[0]
-    syntax = str(cx.transfer_syntax[0])
-    info["result"] = "accepted"
-    info["impl_class_uid"] = str(assoc.acceptor.implementation_class_uid or "")
-    info["impl_version"] = str(assoc.acceptor.implementation_version_name or "")
-    info["contexts"][0].update(id=cx.context_id, result="accepted", accepted_transfer_syntax=syntax)
-    xs.done(x)
     doc["associated"] = True
 
     try:
@@ -1708,8 +1712,52 @@ def _mwl_run(args, xs, doc):
     finally:
         if doc["ended"] != "final" and assoc.is_established:
             assoc.abort()
-    if doc["ended"] != "final":
-        return
+    if doc["ended"] == "final":
+        _workflow_release(assoc, info, xs)
+
+
+def _workflow_associate(args, xs, sop_class, name, on_dimse):
+    """[TLS and] association of a workflow step with one presentation context:
+    (association, its record, transfer syntax), or (None, None, "") with the
+    reason in the exchanges."""
+    from pynetdicom import evt
+
+    answers = []
+
+    def on_acse(event):
+        answers.append(event.primitive)
+
+    x = xs.start("tls", "TLS-HANDSHAKE") if args.tls else xs.start("dimse", "A-ASSOCIATE")
+    ae = _ae(args)
+    ae.add_requested_context(sop_class, [IMPLICIT_LE, EXPLICIT_LE])
+    assoc = _associate(ae, args, handlers=[(evt.EVT_DIMSE_RECV, on_dimse), (evt.EVT_ACSE_RECV, on_acse)])
+    if args.tls:
+        if _TLS["facts"] is None:
+            msg = _TLS["error"] or "no TLS connection was established"
+            x["tls"] = {"version": "", "cipher": "", "verified": False, "client_cert_sent": False}
+            xs.done(x, "error", "config" if msg.endswith("nothing was sent") else "tls", msg)
+            return None, None, ""
+        x["tls"] = _TLS["facts"]
+        xs.done(x)
+        x = xs.start("dimse", "A-ASSOCIATE")
+    info = {"result": "no_response", "released": False, "contexts": [{
+        "id": 1, "abstract_syntax": sop_class, "proposed_transfer_syntaxes": [IMPLICIT_LE, EXPLICIT_LE],
+        "result": "missing"}]}
+    x["association"] = info
+    if not assoc.is_established:
+        _workflow_not_associated(assoc, answers, info, x, xs, name)
+        return None, None, ""
+    cx = assoc.accepted_contexts[0]
+    syntax = str(cx.transfer_syntax[0])
+    info["result"] = "accepted"
+    info["impl_class_uid"] = str(assoc.acceptor.implementation_class_uid or "")
+    info["impl_version"] = str(assoc.acceptor.implementation_version_name or "")
+    info["contexts"][0].update(id=cx.context_id, result="accepted", accepted_transfer_syntax=syntax)
+    xs.done(x)
+    return assoc, info, syntax
+
+
+def _workflow_release(assoc, info, xs):
     x = xs.start("dimse", "A-RELEASE")
     if assoc.is_established:
         assoc.release()
@@ -1720,7 +1768,7 @@ def _mwl_run(args, xs, doc):
         xs.done(x, "error", "protocol", "the target did not release the association")
 
 
-def _mwl_not_associated(assoc, answers, info, x, xs):
+def _workflow_not_associated(assoc, answers, info, x, xs, name):
     a = answers[0] if answers else None
     result = getattr(a, "result", None)
     if assoc.is_rejected and result:
@@ -1731,7 +1779,7 @@ def _mwl_not_associated(assoc, answers, info, x, xs):
         xs.done(x, "refused")
     elif result == 0:
         info["result"] = "accepted"
-        info["contexts"][0].update(result="rejected", reason="Modality Worklist context not accepted")
+        info["contexts"][0].update(result="rejected", reason=f"{name} context not accepted")
         xs.done(x, "refused")
     elif assoc.is_aborted and a is not None:
         info["result"] = "aborted"
@@ -1778,13 +1826,219 @@ def _mwl_find(assoc, query, args, keys, expect, explicit, responses, xs, doc):
             return
         if doc["received"] <= args.max_items:
             doc["items"].append(worklist_item(doc["received"], r["data"] if r["has_data"] else None,
-                                              explicit, keys, expect, args.mask_values, args.profile))
+                                              explicit, keys, expect, args.mask_values, args.profile, args.orders))
         elif not doc["cancelled"]:
             x = xs.start("dimse", "C-CANCEL")
             x["direction"], x["dimse"] = "out", {"message_id": 1, "sop_class_uid": MWL_SOP_CLASS}
             assoc.send_c_cancel(1, query_model=MWL_SOP_CLASS)
             xs.done(x)
             doc["cancelled"] = True
+
+
+# ---------------------------------------------------------------- mpps
+#
+# Modality Performed Procedure Step, N-CREATE and N-SET (DVT-SRS-220..225).
+# Go supplies every UID and value; this side builds the messages, sends them
+# in a fixed order and reports each answer. It judges nothing: it only stops
+# when going on would make no sense.
+
+MPPS_SOP_CLASS = "1.2.840.10008.3.1.2.3.3"
+MPPS_RESPONSES = {"N-CREATE": 0x8140, "N-SET": 0x8120}
+
+
+def _performed(status):
+    """Whether an operation was performed: Success or a warning (PS3.7 Annex C)."""
+    return status is not None and (status in (0x0000, 0x0001, 0x0107, 0x0116) or status >> 12 == 0xB)
+
+
+def _make(**values):
+    from pydicom.dataset import Dataset
+
+    ds = Dataset()
+    for name, v in values.items():
+        setattr(ds, name, v)
+    return ds
+
+
+def _codes(codes):
+    from pydicom.sequence import Sequence
+
+    items = []
+    for c in codes:
+        it = _make(**{c["kind"]: c["value"]})
+        if c["scheme"]:
+            it.CodingSchemeDesignator = c["scheme"]
+        if c["version"]:
+            it.CodingSchemeVersion = c["version"]
+        it.CodeMeaning = c["meaning"] or c["value"][:64]  # Type 1 here, Type 3 in a worklist item
+        items.append(it)
+    return Sequence(items)
+
+
+def _refs(refs):
+    from pydicom.sequence import Sequence
+
+    return Sequence([_make(ReferencedSOPClassUID=r["class"], ReferencedSOPInstanceUID=r["instance"]) for r in refs])
+
+
+def mpps_create(req, status="IN PROGRESS"):
+    """The N-CREATE attribute list: every Type 1 and Type 2 attribute of
+    PS3.4 Table F.7.2-1. What the final N-SET sets is created empty here,
+    because an attribute must be created before it can be set (F.7.2.1.2)."""
+    from pydicom.sequence import Sequence
+
+    o = req["order"]
+    ds = _make(
+        ScheduledStepAttributesSequence=Sequence([_make(
+            StudyInstanceUID=o["study_instance_uid"], ReferencedStudySequence=_refs(o["referenced_study"]),
+            AccessionNumber=o["accession_number"], RequestedProcedureID=o["requested_procedure_id"],
+            RequestedProcedureDescription=o["requested_procedure_description"],
+            ScheduledProcedureStepID=o["sps_id"], ScheduledProcedureStepDescription=o["sps_description"],
+            ScheduledProtocolCodeSequence=_codes(o["protocol_codes"]))]),
+        PatientName=o["patient_name"], PatientID=o["patient_id"], PatientBirthDate=o["patient_birth_date"],
+        PatientSex=o["patient_sex"], ReferencedPatientSequence=_refs(o["referenced_patient"]),
+        PerformedProcedureStepID=req["pps_id"], PerformedStationAETitle=req["station_aet"],
+        PerformedStationName="", PerformedLocation="",
+        PerformedProcedureStepStartDate=req["date"], PerformedProcedureStepStartTime=req["time"],
+        PerformedProcedureStepStatus=status, PerformedProcedureStepDescription="",
+        PerformedProcedureTypeDescription="", ProcedureCodeSequence=_codes(o["requested_procedure_codes"]),
+        PerformedProcedureStepEndDate="", PerformedProcedureStepEndTime="",
+        Modality=o["modality"], StudyID="", PerformedProtocolCodeSequence=Sequence([]),
+        PerformedSeriesSequence=Sequence([]))
+    if o["requested_procedure_codes"]:  # Type 3
+        ds.ScheduledStepAttributesSequence[0].RequestedProcedureCodeSequence = _codes(o["requested_procedure_codes"])
+    if not json.dumps(o, ensure_ascii=False).isascii():
+        ds.SpecificCharacterSet = "ISO_IR 192"
+    return ds
+
+
+def mpps_final(req, status, series):
+    """The N-SET modification list with the final state: all that Table
+    F.7.2-1 requires then, and nothing it does not allow in an N-SET."""
+    from pydicom.sequence import Sequence
+
+    return _make(
+        PerformedProcedureStepStatus=status, PerformedProcedureStepEndDate=req["date"],
+        PerformedProcedureStepEndTime=req["time"],
+        PerformedSeriesSequence=Sequence([_make(
+            PerformingPhysicianName="", ProtocolName="LIBREDVT TEST", OperatorsName="", SeriesInstanceUID=s["uid"],
+            SeriesDescription="", RetrieveAETitle="", ReferencedImageSequence=_refs(s["images"]),
+            ReferencedNonImageCompositeSOPInstanceSequence=_refs(s["others"])) for s in series]))
+
+
+def mpps_series(req):
+    """The instances to reference by series (DVT-SRS-224): (series, count).
+    The SOP Class comes from the file that was sent."""
+    from pydicom import dcmread
+
+    series, count = {}, 0
+    for f in req["files"]:
+        ds = dcmread(f["file"], stop_before_pixels=True, specific_tags=["SOPClassUID", "SOPInstanceUID", "SeriesInstanceUID", "Rows"])
+        if str(ds.get("SOPInstanceUID")) != f["instance"] or str(ds.get("SeriesInstanceUID")) != f["series"]:
+            raise ValueError("a stored file changed since it was sent")
+        s = series.setdefault(f["series"], {"uid": f["series"], "images": [], "others": []})
+        s["images" if "Rows" in ds else "others"].append({"class": str(ds.SOPClassUID), "instance": f["instance"]})
+        count += 1
+    return list(series.values()) or [{"uid": req["series_uid"], "images": [], "others": []}], count
+
+
+def cmd_mpps(args):
+    req = json.load(sys.stdin)
+    xs = Exchanges(f"{args.host}:{args.port}")
+    series, count = mpps_series(req)  # before anything is sent
+    doc = {"associated": False, "sent": [], "references": count}
+    try:
+        _mpps_run(args, req, series, xs, doc)
+    except Exception as e:
+        x = next((x for x in xs.items if "_t0" in x), None) or xs.start("dimse", "A-RELEASE")
+        x.pop("association", None)
+        xs.done(x, "error", "engine", f"worker error: {e.__class__.__name__}")
+    doc["exchanges"] = xs.doc()
+    _TLS["used"] = False  # the TLS facts are in the exchanges
+    out(doc)
+
+
+def _mpps_run(args, req, series, xs, doc):
+    responses = []
+
+    def on_dimse(event):
+        cs = event.message.command_set
+        responses.append({k: cs.get(k) for k in ("CommandField", "Status", "MessageIDBeingRespondedTo", "ErrorComment",
+                                                 "ErrorID", "AffectedSOPClassUID", "AffectedSOPInstanceUID")})
+
+    assoc, info, _ = _workflow_associate(args, xs, MPPS_SOP_CLASS, "Modality Performed Procedure Step", on_dimse)
+    if assoc is None:
+        return
+    doc["associated"] = True
+
+    def send(case, op, ds, uid):
+        """Send one request; its status, or None when there was no usable answer."""
+        n = len(doc["sent"]) + 1
+        doc["sent"].append(case)
+        responses.clear()
+        started = time.monotonic()
+        x = xs.start("dimse", op)
+        x["direction"] = "out"
+        x["dimse"] = {"message_id": n, "sop_class_uid": MPPS_SOP_CLASS, "sop_instance_uid": uid}
+        if assoc.is_established:
+            (assoc.send_n_create if op == "N-CREATE" else assoc.send_n_set)(ds, MPPS_SOP_CLASS, uid, msg_id=n)
+        waited = time.monotonic() - started
+        xs.done(x)
+        x = xs.start("dimse", op)
+        x["direction"] = "in"
+        if not responses:
+            if waited >= args.timeout - 0.05:
+                xs.done(x, "error", "timeout", f"no response to the {op} request in time")
+            else:
+                xs.done(x, "error", "connection_closed", f"the association ended without a usable response to the {op} request")
+            return None
+        r = responses[0]
+        status = r["Status"]
+        x["dimse"] = {"message_id": int(r["MessageIDBeingRespondedTo"] or 0),
+                      "sop_class_uid": str(r["AffectedSOPClassUID"] or ""),
+                      "sop_instance_uid": str(r["AffectedSOPInstanceUID"] or "")}
+        if status is not None:
+            x["dimse_status"] = x["dimse"]["status"] = f"0x{int(status):04X}"
+        if r["ErrorComment"]:
+            x["dimse"]["error_comment"] = str(r["ErrorComment"])[:64]
+        if r["ErrorID"] is not None:
+            x["dimse"]["error_id"] = int(r["ErrorID"])
+        if r["CommandField"] != MPPS_RESPONSES[op] or r["MessageIDBeingRespondedTo"] != n or status is None or len(responses) != 1:
+            xs.done(x, "error", "protocol", f"the answer to the {op} request is not one matching response with a status")
+            return None
+        xs.done(x)
+        return int(status)
+
+    try:
+        _mpps_messages(req, series, send)
+    finally:
+        if assoc.is_established and any("error" in x for x in xs.items):
+            assoc.abort()
+    if assoc.is_established:
+        _workflow_release(assoc, info, xs)
+
+
+def _mpps_messages(req, series, send):
+    """The messages of a phase, in order. Each wrong request is valid except
+    for the one thing it tests (DVT-SRS-222)."""
+    uid, phase, final = req["uid"], req["phase"], req["final"]
+    if phase == "cleanup":  # DVT-SRS-225
+        for u in req["cleanup"]:
+            if send("cleanup", "N-SET", mpps_final(req, "DISCONTINUED", series), u) is None:
+                return
+        return
+    if phase != "finish" and not _performed(send("create", "N-CREATE", mpps_create(req), uid)):
+        return
+    if phase == "start":
+        return
+    if req["refusals"]:
+        if send("duplicate", "N-CREATE", mpps_create(req), uid) is None:
+            return
+        if send("not_in_progress", "N-CREATE", mpps_create(req, "COMPLETED"), req["wrong_uid"]) is None:
+            return
+    if _performed(send("final", "N-SET", mpps_final(req, final, series), uid)) and req["refusals"]:
+        other = "DISCONTINUED" if final == "COMPLETED" else "COMPLETED"
+        send("after_final", "N-SET", mpps_final(req, other, series), uid)
 
 
 # ---------------------------------------------------------------- move
@@ -2997,6 +3251,8 @@ def main(argv=None):
     w.add_argument("--mask-values", action="store_true")  # production targets (DVT-SRS-192)
     w.add_argument("--expect", action="append")  # accession_number=V or sps_id=V
     w.add_argument("--profile", choices=["", "ihe-rad-5"], default="")
+    w.add_argument("--orders", action="store_true")  # a later mpps step uses an item (lab targets)
+    target(sub.add_parser("mpps"))
     m = sub.add_parser("move")
     target(m)
     m.add_argument("--dest-aet", required=True)
@@ -3111,7 +3367,7 @@ def main(argv=None):
     if args.cmd == "stow" and not 1 <= args.batch_size <= 100:
         p.error("--batch-size must be 1-100")
     {"versions": cmd_versions, "probe": cmd_probe, "iod": cmd_iod, "echo": cmd_echo,
-     "reject": cmd_reject, "store": cmd_store, "find": cmd_find, "mwl": cmd_mwl, "move": cmd_move,
+     "reject": cmd_reject, "store": cmd_store, "find": cmd_find, "mwl": cmd_mwl, "mpps": cmd_mpps, "move": cmd_move,
      "compare": cmd_compare, "associate": cmd_associate, "tls-probe": cmd_tls_probe,
      "pq-probe": cmd_pq_probe,
      "revocation-probe": cmd_revocation_probe,

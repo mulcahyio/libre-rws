@@ -151,13 +151,18 @@ func TestEveryAssociationConfigSetsImplementation(t *testing.T) {
 
 // The test-data arc (1.3.6.1.4.1.67686.9) and gonetdicom's root must never
 // appear in shipped code. Test-only fake packages (fake*) are allowed the
-// test-data arc if nothing but tests imports them.
+// test-data arc if nothing but tests imports them. One exception: LibreDVT, a
+// test tool, makes synthetic data while it runs. Its arc (QMS-REG-001,
+// LibreDVT decision-log entry 58) may stand once, in one file.
 // Verifies: DCM-SRS-100
 func TestTestDataArcOnlyInTests(t *testing.T) {
 	root := repoRoot(t)
 	files := goFiles(t, filepath.Join(root, "modules"), filepath.Join(root, "platform"))
 	files = append(files, filepath.Join(root, "modules", "dvt", "worker", "libredvt_worker.py"))
 	fakes := map[string]bool{}
+	synthetic := filepath.Join(root, "modules", "dvt", "internal", "runner", "synthetic.go")
+	const constant = `runtimeArc = "1.3.6.1.4.1.67686.9.3.1000"`
+	allowed := 0
 	for _, p := range files {
 		b, err := os.ReadFile(p)
 		if err != nil {
@@ -166,6 +171,10 @@ func TestTestDataArcOnlyInTests(t *testing.T) {
 		s := string(b)
 		if strings.Contains(s, "3680043.10.541") {
 			t.Errorf("%s contains gonetdicom's UID root", p)
+		}
+		if p == synthetic && strings.Count(s, "67686.9") == 1 && strings.Contains(s, constant) {
+			allowed++
+			continue
 		}
 		if strings.Contains(s, "67686.9") {
 			if strings.HasPrefix(filepath.Base(filepath.Dir(p)), "fake") {
@@ -177,6 +186,9 @@ func TestTestDataArcOnlyInTests(t *testing.T) {
 	}
 	if len(files) < 50 {
 		t.Fatalf("only %d files scanned; the walk is broken", len(files))
+	}
+	if allowed != 1 {
+		t.Errorf("LibreDVT's run-time arc found in %d places, want 1: update this exception and QMS-REG-001", allowed)
 	}
 	// A fake package with test data must only be imported by tests.
 	for dir := range fakes {

@@ -21,6 +21,13 @@ LibreDCM's behaviour unless stated.
   model and architecture, based on a design spike against DCMTK, Orthanc and
   dcm4che (`docs/dhf/libredvt/evidence/v0.4-design/`). dcm4che tools proposed
   as a new test-only item. Design inputs approved by Patrick Mulcahy in chat on 2026-12-23 (decision-log entries 58–62).
+- **LibreDVT 0.4 W2 Modality Performed Procedure Step (issue #112).** New
+  `mpps` plan step, for `lab` targets only: N-CREATE and N-SET with every
+  attribute of PS3.4 2026e Table F.7.2-1, three requests a correct server must
+  refuse, references to the instances the plan stored, order data from a
+  worklist item with the test marker, and one clean-up attempt when an
+  instance would stay IN PROGRESS. DVT-SRS-220 to -225 are `Active`
+  (`docs/dhf/libredvt/evidence/v0.4-mpps/`).
 - **LibreDVT 0.4 W1 Modality Worklist C-FIND (issue #107).** New `mwl` plan
   step: one query, checks of the final status, return keys (PS3.4 2026e
   Table K.6-1), matching keys, character set and expected items, a limit with

@@ -186,19 +186,20 @@ var Funcs = template.FuncMap{
 		}
 		return false
 	},
-	"certalg":     CertAlgLine,
-	"offered":     OfferedText,
-	"authtext":    AuthText,
-	"xresult":     ExchangeResult,
-	"xop":         OperationText,
-	"matched":     matchText,
-	"workflow":    func() string { return result.WorkflowStatement },
-	"acounts":     AssertionCounts,
-	"headers":     headerLines,
-	"pixels":      pixels,
-	"roles":       roles,
-	"yesno":       yesno,
-	"assertClass": assertClass,
+	"certalg":       CertAlgLine,
+	"offered":       OfferedText,
+	"authtext":      AuthText,
+	"xresult":       ExchangeResult,
+	"xop":           OperationText,
+	"matched":       matchText,
+	"workflow":      func() string { return result.WorkflowStatement },
+	"mppsStatement": func() string { return result.MPPSStatement },
+	"acounts":       AssertionCounts,
+	"headers":       headerLines,
+	"pixels":        pixels,
+	"roles":         roles,
+	"yesno":         yesno,
+	"assertClass":   assertClass,
 }
 
 // cssSafe marks the embedded stylesheet as trusted CSS for the template.

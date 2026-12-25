@@ -230,6 +230,20 @@
     {{range .Attributes}}<tr><td class="mono">{{.Name}}</td><td>{{yesno .Present}}</td><td>{{yesno .Empty}}</td><td>{{matched .Matched}}</td><td class="wrap">{{.Value}}</td></tr>{{end}}
   </table></div></details>{{end}}
   {{- end}}
+  {{- with $e.MPPS}}
+  <h3>Performed procedure step</h3>
+  <p class="muted">{{workflow}} {{mppsStatement}}</p>
+  <dl class="meta">
+    <dt>SOP Instance UID</dt><dd class="mono wrap">{{.SOPInstanceUID}}</dd>
+    {{with .Final}}<dt>Final status</dt><dd>{{.}}</dd>{{end}}
+    <dt>Instances referenced</dt><dd>{{.References}}</dd>
+    {{range .LeftOpen}}<dt>May still be open</dt><dd class="mono wrap">{{.}}</dd>{{end}}
+  </dl>
+  {{if .Refusals}}<div class="scroll"><table>
+    <tr><th>Wrong request</th><th>Expected status</th><th>Status</th><th>Counts as a refusal</th></tr>
+    {{range .Refusals}}<tr><td class="mono">{{.Case}}</td><td>{{.ExpectedStatus}}</td><td>{{.Status}}</td><td>{{yesno .Credited}}</td></tr>{{end}}
+  </table></div>{{end}}
+  {{- end}}
   {{if $e.Assertions}}
   <h3>Assertions</h3>
   <div class="scroll"><table>

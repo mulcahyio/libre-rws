@@ -75,8 +75,12 @@ func (t *TLS) args() []string {
 // workerCallStrict is WorkerCall with unknown JSON fields rejected: the
 // v0.2 commands have a fixed output schema (DVT-SRS-150).
 func (c Config) workerCallStrict(ctx context.Context, timeout time.Duration, v any, args ...string) (string, error) {
+	return c.workerCallStrictInput(ctx, timeout, nil, v, args...)
+}
+
+func (c Config) workerCallStrictInput(ctx context.Context, timeout time.Duration, input []byte, v any, args ...string) (string, error) {
 	var raw json.RawMessage
-	out, err := c.WorkerCall(ctx, timeout, &raw, args...)
+	out, err := c.workerCallInput(ctx, timeout, input, &raw, args...)
 	if err != nil {
 		return out, err
 	}
