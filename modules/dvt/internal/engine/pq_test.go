@@ -5,6 +5,7 @@ import (
 	"crypto/x509"
 	"crypto/x509/pkix"
 	"encoding/asn1"
+	"encoding/json"
 	"encoding/pem"
 	"os"
 	"path/filepath"
@@ -31,7 +32,14 @@ func fixture(t *testing.T, name string) PQProbeResult {
 	if err != nil {
 		t.Fatal(err)
 	}
-	return PQProbeResult{Stdout: read(".out"), Stderr: read(".err"), Exit: &code}
+	r := PQProbeResult{Stdout: read(".out"), Stderr: read(".err"), Exit: &code}
+	// The client-certificate cases also hold what ended the connection.
+	if b, err := os.ReadFile(filepath.Join("testdata", "sclient", name+".end")); err == nil {
+		if err := json.Unmarshal(b, &r); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return r
 }
 
 // Verifies: DVT-SRS-166
@@ -413,7 +421,7 @@ func TestSigTypeStatus(t *testing.T) {
 // Verifies: DVT-SRS-165, DVT-SRS-186, DVT-SRS-189
 func TestPQProbeWorkerContract(t *testing.T) {
 	good := `{"offer":"pq","groups":"X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024","endpoint":"h:2762","started":"2026-12-12T23:00:00.000Z",
-"duration_ms":5,"exit":0,"timed_out":false,"stdout":"x","stderr":"","truncated":false,"client_cert_sent":true,"argv":["s_client"]}`
+"duration_ms":5,"exit":0,"timed_out":false,"stdout":"x","stderr":"","truncated":false,"client_cert_sent":true,"ended_by":"probe","waited_ms":0,"ticket":true,"argv":["s_client"]}`
 	tl := &TLS{CAFile: "/pki/ca.pem", ServerName: "pacs.test", ClientCert: "/pki/c.pem", ClientKey: "/pki/c.key", MinVersion: "1.3"}
 	target := PQTarget{Host: "h", Port: 2762, TLS: tl, Timeout: 3 * time.Second}
 	c, dir := jsonWorker(t, good)
@@ -422,7 +430,7 @@ func TestPQProbeWorkerContract(t *testing.T) {
 		t.Fatalf("good output refused: %v", err)
 	}
 	argv, _ := os.ReadFile(filepath.Join(dir, "argv"))
-	want := "pq-probe\n--host\nh\n--port\n2762\n--timeout\n3\n--offer\npq\n--groups\nX25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024\n" +
+	want := "pq-probe\n--host\nh\n--port\n2762\n--timeout\n3\n--offer\npq\n--groups\nX25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024\n--client-auth-wait\n5\n" +
 		"--tls-min\n1.3\n--ca-file\n/pki/ca.pem\n--server-name\npacs.test\n--client-cert\n/pki/c.pem\n--client-key\n/pki/c.key\n"
 	if string(argv) != want {
 		t.Errorf("argv:\n%s\nwant:\n%s", argv, want)
@@ -454,7 +462,7 @@ func TestPQProbeWorkerContract(t *testing.T) {
 		t.Fatalf("good cnsa output refused: %v", err)
 	}
 	argv, _ = os.ReadFile(filepath.Join(dir, "argv"))
-	if !strings.Contains(string(argv), "--groups\nSecP384r1MLKEM1024:MLKEM1024\n--ciphersuites\nTLS_AES_256_GCM_SHA384\n") {
+	if !strings.Contains(string(argv), "--groups\nSecP384r1MLKEM1024:MLKEM1024\n--client-auth-wait\n5\n--ciphersuites\nTLS_AES_256_GCM_SHA384\n") {
 		t.Errorf("cnsa argv lacks the cipher suites:\n%s", argv)
 	}
 	for name, out := range map[string]string{
@@ -480,7 +488,7 @@ func TestPQProbeWorkerContract(t *testing.T) {
 		t.Fatalf("good tls12 output refused: %v", err)
 	}
 	argv, _ = os.ReadFile(filepath.Join(dir, "argv"))
-	if !strings.Contains(string(argv), "--groups\nx25519:secp256r1:secp384r1:secp521r1\n--tls-max\n1.2\n") {
+	if !strings.Contains(string(argv), "--groups\nx25519:secp256r1:secp384r1:secp521r1\n--client-auth-wait\n5\n--tls-max\n1.2\n") {
 		t.Errorf("tls12 argv lacks --tls-max 1.2:\n%s", argv)
 	}
 	c, _ = jsonWorker(t, strings.Replace(t12, `"tls_max":"1.2"`, `"tls_max":""`, 1))

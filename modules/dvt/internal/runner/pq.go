@@ -3,6 +3,7 @@ package runner
 import (
 	"context"
 	"crypto/sha256"
+	"crypto/x509"
 	"encoding/hex"
 	"fmt"
 	"net/url"
@@ -54,7 +55,7 @@ type probe struct {
 
 // runProbe makes one probe handshake and reads it. An error is an engine
 // error: the output could not be trusted (DVT-SRS-166).
-func (rn *Runner) runProbe(ctx context.Context, pt engine.PQTarget, offer string) (*probe, result.Exchange, string, error) {
+func (rn *Runner) runProbe(ctx context.Context, pt engine.PQTarget, client *result.CertAlgInfo, offer string) (*probe, result.Exchange, string, error) {
 	x := result.Exchange{Protocol: "tls", Operation: OpTLSProbe, Endpoint: pt.Host + ":" + strconv.Itoa(pt.Port), Started: time.Now().UTC()}
 	r, raw, err := rn.Engines.PQProbe(ctx, pt, offer)
 	if err == nil {
@@ -65,6 +66,7 @@ func (rn *Runner) runProbe(ctx context.Context, pt engine.PQTarget, offer string
 		var o engine.PQObservation
 		if o, err = engine.ParseSClient(r); err == nil {
 			pr := &probe{offer: offer, obs: o, info: probeInfo(r, o)}
+			pr.info.ClientCertificate = client
 			x.Probe = pr.info
 			switch o.Outcome {
 			case engine.ProbeCompleted:
@@ -86,7 +88,7 @@ func (rn *Runner) runProbe(ctx context.Context, pt engine.PQTarget, offer string
 // probeInfo is the evidence record of a probe.
 func probeInfo(r engine.PQProbeResult, o engine.PQObservation) *result.ProbeInfo {
 	i := &result.ProbeInfo{Offer: r.Offer, Groups: r.Groups, Ciphersuites: r.Ciphersuites, TLSMax: r.TLSMax, Outcome: o.Outcome, Detail: o.Detail, Alert: o.Alert,
-		ClientCertSent: r.ClientCertSent}
+		ClientCertSent: r.ClientCertSent, ClientAuth: o.ClientAuth, ClientAuthDetail: o.ClientAuthDetail}
 	if o.Outcome != engine.ProbeCompleted {
 		return i
 	}
@@ -98,13 +100,44 @@ func probeInfo(r engine.PQProbeResult, o engine.PQObservation) *result.ProbeInfo
 	}
 	var classes []string
 	for k, a := range engine.CertAlgorithms(o.Chain) {
-		sum := sha256.Sum256(o.Chain[k].Raw)
-		i.Certificates = append(i.Certificates, result.CertAlgInfo{Subject: a.Subject, Key: a.Key, Signature: a.Signature,
-			Status: a.Status, Reasons: a.Reasons, CNSA: a.CNSA, AuthClass: a.AuthClass, SHA256: hex.EncodeToString(sum[:])})
+		i.Certificates = append(i.Certificates, certAlgInfo(o.Chain[k], a))
 		classes = append(classes, a.AuthClass)
 	}
 	i.Authentication = engine.AuthSummary(i.SignatureTypeClass, classes)
 	return i
+}
+
+func certAlgInfo(c *x509.Certificate, a engine.CertAlgorithm) result.CertAlgInfo {
+	sum := sha256.Sum256(c.Raw)
+	return result.CertAlgInfo{Subject: a.Subject, Key: a.Key, Signature: a.Signature,
+		Status: a.Status, Reasons: a.Reasons, CNSA: a.CNSA, AuthClass: a.AuthClass, SHA256: hex.EncodeToString(sum[:])}
+}
+
+// clientCertInfo is the subject and algorithms of the client certificate the
+// target is configured with, nil when it has none (DVT-SRS-172).
+func clientCertInfo(pt engine.PQTarget) (*result.CertAlgInfo, error) {
+	if pt.TLS == nil || pt.TLS.ClientCert == "" {
+		return nil, nil
+	}
+	c, err := engine.ClientCertificate(pt.TLS.ClientCert)
+	if err != nil {
+		return nil, fmt.Errorf("client certificate: %w", err)
+	}
+	i := certAlgInfo(c, engine.CertAlgorithms([]*x509.Certificate{c})[0])
+	return &i, nil
+}
+
+// clientAuthText is the target's answer to the client certificate, or empty
+// when it asked for none (DVT-SRS-171).
+func clientAuthText(p *result.ProbeInfo) string {
+	if p.ClientAuth == "" {
+		return ""
+	}
+	what := "the client certificate"
+	if !p.ClientCertSent {
+		what = "a client without a certificate (none is configured)"
+	}
+	return what + ": " + p.ClientAuth + ", " + p.ClientAuthDetail
 }
 
 // probeText is the one-line summary of a probe for every report
@@ -113,7 +146,11 @@ func probeText(p *result.ProbeInfo, started time.Time) string {
 	at := started.UTC().Format(time.RFC3339)
 	switch p.Outcome {
 	case engine.ProbeCompleted:
-		return fmt.Sprintf("probe %s (offered %s) at %s: %s, group %s (%s), cipher %s", p.Offer, offered(p), at, p.Version, p.Group, p.GroupClass, p.Cipher)
+		s := fmt.Sprintf("probe %s (offered %s) at %s: %s, group %s (%s), cipher %s", p.Offer, offered(p), at, p.Version, p.Group, p.GroupClass, p.Cipher)
+		if a := clientAuthText(p); a != "" {
+			s += "; " + a
+		}
+		return s
 	case engine.ProbeRefused:
 		return fmt.Sprintf("probe %s (offered %s) at %s: refused by the target (TLS alert %d)", p.Offer, offered(p), at, p.Alert)
 	}
@@ -148,11 +185,20 @@ func (rn *Runner) tlsPQ(ctx context.Context, p *plan.Plan, ps plan.Step, t *stor
 		s.ApplyEvidence(ev)
 		return
 	}
+	client, err := clientCertInfo(pt)
+	if err != nil {
+		ev.Problemf(result.ProblemConfig, "%v", err)
+		s.ApplyEvidence(ev)
+		return
+	}
 	s.Messages = append(s.Messages, ProbeStatement)
+	if client != nil {
+		s.Messages = append(s.Messages, fmt.Sprintf("client certificate offered: %s, key %s, signature %s", client.Subject, client.Key, client.Signature))
+	}
 	probes := map[string]*probe{}
 	raws := map[string]any{}
 	for _, off := range engine.Offers {
-		pr, x, raw, err := rn.runProbe(ctx, pt, off)
+		pr, x, raw, err := rn.runProbe(ctx, pt, client, off)
 		raws[off] = rawJSON(raw)
 		x.Seq = len(ev.Exchanges) + 1
 		ev.Exchanges = append(ev.Exchanges, x)
@@ -162,16 +208,36 @@ func (rn *Runner) tlsPQ(ctx context.Context, p *plan.Plan, ps plan.Step, t *stor
 		}
 		probes[off] = pr
 		s.Messages = append(s.Messages, probeText(pr.info, x.Started))
-		if pr.obs.Outcome == engine.ProbeProblem {
+		if pr.obs.Outcome == engine.ProbeProblem && pr.obs.ClientAuth != engine.ClientAuthRejected { // a rejection is asserted below
 			ev.Problemf(pr.obs.ProblemKind, "probe %s: %s", off, pr.obs.Detail)
 		}
 	}
 	s.Details = raws
+	assertClientAuth(ev, probes)
 	if len(ev.Errors) == 0 {
 		assertLevel(ev, ps.Level, probes)
 		assertCertificates(ev, ps.Certificates, probes)
 	}
 	s.ApplyEvidence(ev)
+}
+
+// assertClientAuth fails the step for every probe whose client certificate,
+// or lack of one, the target rejected (DVT-SRS-171, decision 71). It is
+// separate from the key-exchange assertions: the group was negotiated all the
+// same. It runs even when another probe had a problem.
+func assertClientAuth(ev *result.Evidence, probes map[string]*probe) {
+	for _, off := range engine.Offers {
+		p := probes[off]
+		if p == nil || p.obs.ClientAuth == "" {
+			continue
+		}
+		msg := ""
+		if p.obs.ClientAuth == engine.ClientAuthRejected && !p.info.ClientCertSent {
+			msg = "the target asks for a client certificate and none is configured for it"
+		}
+		ev.AssertIf("tls_pq.client_certificate", off+" offer", "not rejected by the target", p.obs.ClientAuth+": "+p.obs.ClientAuthDetail,
+			p.obs.ClientAuth == engine.ClientAuthAccepted || p.obs.ClientAuth == engine.ClientAuthNotRejected, msg)
+	}
 }
 
 func completed(p *probe) bool { return p != nil && p.obs.Outcome == engine.ProbeCompleted }
@@ -336,7 +402,12 @@ func (rn *Runner) identityProbe(ctx context.Context, p *plan.Plan, t *store.Targ
 		ip.NotDetermined = err.Error()
 		return ip
 	}
-	pr, x, _, err := rn.runProbe(ctx, pt, engine.OfferDefault)
+	client, err := clientCertInfo(pt)
+	if err != nil {
+		ip.NotDetermined = err.Error()
+		return ip
+	}
+	pr, x, _, err := rn.runProbe(ctx, pt, client, engine.OfferDefault)
 	ip.Started = x.Started
 	switch {
 	case err != nil:

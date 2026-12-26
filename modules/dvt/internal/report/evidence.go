@@ -190,11 +190,31 @@ func junitMPPS(m *result.MPPS) []junitProperty {
 func ProbeLine(p *result.ProbeInfo) string {
 	switch p.Outcome {
 	case "completed":
-		return fmt.Sprintf("offer %s: %s, group %s (%s)", p.Offer, p.Version, p.Group, p.GroupClass)
+		s := fmt.Sprintf("offer %s: %s, group %s (%s)", p.Offer, p.Version, p.Group, p.GroupClass)
+		if p.ClientAuth == result.ClientAuthRejected {
+			s += "; " + ClientAuthLine(p)
+		}
+		return s
 	case "refused":
 		return fmt.Sprintf("offer %s: refused (TLS alert %d)", p.Offer, p.Alert)
 	}
+	if p.ClientAuth == result.ClientAuthRejected {
+		return fmt.Sprintf("offer %s: %s", p.Offer, ClientAuthLine(p))
+	}
 	return fmt.Sprintf("offer %s: no result", p.Offer)
+}
+
+// ClientAuthLine is the target's answer to the client certificate, or to its
+// absence, on one line; empty when it asked for none (DVT-SRS-171).
+func ClientAuthLine(p *result.ProbeInfo) string {
+	if p.ClientAuth == "" {
+		return ""
+	}
+	what := "client certificate"
+	if !p.ClientCertSent {
+		what = "client without a certificate"
+	}
+	return what + " " + p.ClientAuth + " (" + p.ClientAuthDetail + ")"
 }
 
 // KeyExchangeLine is the Endpoint identity probe on one line.
@@ -456,6 +476,12 @@ func probeProps(p string, pr *result.ProbeInfo) []junitProperty {
 	}
 	if pr.Alert != 0 {
 		ps = append(ps, junitProperty{p + ".alert", fmt.Sprint(pr.Alert)})
+	}
+	if pr.ClientAuth != "" {
+		ps = append(ps, junitProperty{p + ".client_auth", ClientAuthLine(pr)})
+	}
+	if pr.ClientCertificate != nil {
+		ps = append(ps, junitProperty{p + ".client_certificate", CertAlgLine(*pr.ClientCertificate)})
 	}
 	if pr.SignatureType != "" {
 		ps = append(ps, junitProperty{p + ".signature_type", pr.SignatureType + " (" + pr.SignatureTypeStatus + ")" + classSuffix(pr.SignatureTypeClass)})

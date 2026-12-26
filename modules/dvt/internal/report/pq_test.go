@@ -210,3 +210,54 @@ func TestReportsShowAuthentication(t *testing.T) {
 		t.Errorf("post-quantum class: %q", got)
 	}
 }
+
+// Reports show the configured client certificate's subject and algorithms,
+// and the target's answer to it, in the step and in Endpoint identity; a
+// rejection is on the exchange line. Nothing is shown when neither exists.
+//
+// Verifies: DVT-SRS-171, DVT-SRS-172
+func TestReportsShowClientAuth(t *testing.T) {
+	render := func(r *result.Run) (string, string) {
+		a, _, err := Render(r, &redact.Set{})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return string(a.HTML), string(a.JUnit)
+	}
+	h, j := render(pqRun())
+	for name, doc := range map[string]string{"HTML": h, "JUnit": j} {
+		if strings.Contains(strings.ToLower(doc), "client certificate offered") || strings.Contains(doc, "client_auth") || strings.Contains(doc, "Client authentication") {
+			t.Errorf("%s names a client certificate that was neither configured nor asked for", name)
+		}
+	}
+	r := pqRun()
+	cc := &result.CertAlgInfo{Subject: "CN=modality-7", Key: "EC P-384", Signature: "ECDSA-SHA384", Status: "ok", AuthClass: "classical", SHA256: "cd34"}
+	for i := range r.Steps[0].Evidence.Exchanges {
+		p := r.Steps[0].Evidence.Exchanges[i].Probe
+		p.ClientCertificate, p.ClientCertSent = cc, true
+		if p.Outcome == "completed" {
+			p.ClientAuth, p.ClientAuthDetail, p.Alert = result.ClientAuthRejected, "the target ended the connection after the handshake (TLS alert 48, unknown_ca)", 48
+		}
+	}
+	h, j = render(r)
+	const cert = "CN=modality-7: key EC P-384, signature ECDSA-SHA384, ok"
+	const answer = "client certificate rejected (the target ended the connection after the handshake (TLS alert 48, unknown_ca))"
+	for name, doc := range map[string]string{"HTML step": card(t, h, "evidence-pq"), "HTML identity": card(t, h, "endpoint-identity"), "JUnit": j} {
+		for _, want := range []string{cert, answer} {
+			if !strings.Contains(doc, want) {
+				t.Errorf("%s lacks %q", name, want)
+			}
+		}
+	}
+	if want := "offer default: TLSv1.3, group X25519MLKEM768 (pq-hybrid); " + answer; !strings.Contains(h, want) || !strings.Contains(j, want) {
+		t.Error("the exchange line does not show the rejection next to the group")
+	}
+	for _, p := range []string{"identity.key_exchange.client_auth", "identity.key_exchange.client_certificate"} {
+		if !strings.Contains(j, p) {
+			t.Errorf("JUnit lacks the property %s", p)
+		}
+	}
+	if s := ClientAuthLine(&result.ProbeInfo{Offer: "tls12", ClientAuth: result.ClientAuthRejected, ClientAuthDetail: "x"}); s != "client without a certificate rejected (x)" {
+		t.Errorf("no certificate configured: %q", s)
+	}
+}

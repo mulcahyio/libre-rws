@@ -2,6 +2,7 @@ package runner
 
 import (
 	"context"
+	"encoding/json"
 	"encoding/pem"
 	"errors"
 	"os"
@@ -38,7 +39,13 @@ func sclient(t *testing.T, name string) engine.PQProbeResult {
 	if err != nil {
 		t.Fatal(err)
 	}
-	return engine.PQProbeResult{Stdout: read(".out"), Stderr: read(".err"), Exit: &code}
+	r := engine.PQProbeResult{Stdout: read(".out"), Stderr: read(".err"), Exit: &code}
+	if b, err := os.ReadFile(filepath.Join("..", "engine", "testdata", "sclient", name+".end")); err == nil {
+		if err := json.Unmarshal(b, &r); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return r
 }
 
 // withCert replaces the certificate in a recorded output (for certificate

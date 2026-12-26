@@ -385,8 +385,9 @@ the evidence. The Go side decides every verdict from the worker's JSON, as
 for all other steps.
 
 *Implemented in card L4c (issue #58):* the worker command `pq-probe` runs
-`s_client -no-interactive -no_ticket -showcerts -verify_return_error
--min_protocol … -groups <offer>` with `-servername`/`-verify_hostname` (or
+`s_client -nocommands -no_ticket -showcerts -verify_return_error
+-min_protocol … -groups <offer>` (until 0.3 `-no-interactive` instead of
+`-nocommands`, see §8.3) with `-servername`/`-verify_hostname` (or
 `-verify_ip`), the target's CA file and, when configured, its client
 certificate. It removes session state (`SSL-Session:` block, tickets,
 resumption secrets) before returning the output; Go parses it
@@ -426,6 +427,16 @@ ephemeral key) is recorded as key exchange `RSA`, class `classical`.
   on TLS 1.2 would have passed `pq-required`. Classical acceptance is reported as a
   warning naming the TLS version (decision 43, DVT-SRS-189). The PQC
   readiness audit plans are plan files only: no new step type.
+- *Added in issue #104:* a TLS 1.3 client completes its handshake before the
+  server has checked the client certificate. The 0.3 probe closed the
+  connection at once (`s_client -no-interactive`), so a rejection was seen or
+  missed by timing. The worker now holds `s_client`'s stdin open and
+  writes nothing. If the target sent a CertificateRequest on TLS 1.3, it
+  waits for the target to end the connection, for a session ticket (a server
+  that asked for a certificate can send one only after the client's flight,
+  RFC 8446 4.6.1), or for 5 seconds; otherwise it closes at once. It
+  reports what ended the connection, how long it waited and whether a ticket
+  came; Go decides the answer (DVT-SRS-171).
 - *Added in issue #73:* the `cnsa` probe limits the TLS 1.3 suites to
   TLS_AES_256_GCM_SHA384 (`s_client -ciphersuites`; the worker echoes the
   suites and Go checks the echo), and the `cnsa` level asserts group and

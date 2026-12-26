@@ -108,7 +108,9 @@
     {{with .Probe}}<dt>Offered groups</dt><dd class="mono wrap">{{offered .}}</dd>
     <dt>Authentication</dt><dd>{{authtext .Authentication}}</dd>
     {{if .SignatureType}}<dt>Handshake signature type</dt><dd class="mono">{{.SignatureType}} ({{.SignatureTypeStatus}}){{if .SignatureTypeClass}}; {{authtext .SignatureTypeClass}}{{end}}</dd>{{end}}
-    {{range .Certificates}}<dt>Certificate algorithms</dt><dd class="mono wrap">{{certalg .}}</dd>{{end}}{{end}}
+    {{range .Certificates}}<dt>Certificate algorithms</dt><dd class="mono wrap">{{certalg .}}</dd>{{end}}
+    {{with .ClientCertificate}}<dt>Client certificate offered</dt><dd class="mono wrap">{{certalg .}}</dd>{{end}}
+    {{with clientauth .}}<dt>Client authentication</dt><dd>{{.}}</dd>{{end}}{{end}}
   </dl>
   {{end}}
   {{range $i, $c := .Certs}}
@@ -153,10 +155,11 @@
   {{if probes $e}}
   <h3>Probe handshakes</h3>
   <p class="muted">{{probeStatement}}</p>
+  {{with probeClientCert $e}}<p>Client certificate offered: <span class="mono wrap">{{certalg .}}</span></p>{{end}}
   <div class="scroll"><table>
     <tr><th>Offer</th><th>Offered groups</th><th>Started</th><th>Outcome</th><th>Version</th><th>Group</th><th>Class</th><th>Signature type</th><th>Certificates</th></tr>
     {{range $e.Exchanges}}{{$x := .}}{{with .Probe}}<tr><td class="mono">{{.Offer}}</td><td class="mono wrap">{{offered .}}</td><td class="nowrap">{{ts $x.Started}}</td>
-    <td>{{.Outcome}}{{if .Alert}} (alert {{.Alert}}){{end}}{{if .Detail}}: {{.Detail}}{{end}}</td><td>{{.Version}}</td><td class="mono">{{.Group}}</td><td>{{.GroupClass}}</td>
+    <td>{{.Outcome}}{{if .Alert}} (alert {{.Alert}}){{end}}{{if .Detail}}: {{.Detail}}{{end}}{{if ne .Outcome "problem"}}{{with clientauth .}}; {{.}}{{end}}{{end}}</td><td>{{.Version}}</td><td class="mono">{{.Group}}</td><td>{{.GroupClass}}</td>
     <td class="mono">{{.SignatureType}}{{if .SignatureTypeStatus}} ({{.SignatureTypeStatus}}){{end}}{{if .SignatureTypeClass}}; {{authtext .SignatureTypeClass}}{{end}}</td>
     <td class="mono wrap">{{range .Certificates}}<div>{{certalg .}}</div>{{end}}</td></tr>{{end}}{{end}}
   </table></div>

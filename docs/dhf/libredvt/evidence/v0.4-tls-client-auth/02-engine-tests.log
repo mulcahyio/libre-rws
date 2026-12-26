@@ -1,0 +1,47 @@
+TestPQClientAuthRepeated with LIBRE_DVT_CLIENT_AUTH_REPEATS=50
+    pq_clientauth_engines_test.go:82: 50 probes: map[rejected (the target ended the handshake after it asked for a client certificate (TLS alert 40, handshake_failure)):50]
+    pq_clientauth_engines_test.go:82: 50 probes: map[accepted (the target sent a session ticket):50]
+    pq_clientauth_engines_test.go:82: 50 probes: map[rejected (the target ended the handshake after it asked for a client certificate (TLS alert 48, unknown_ca)):50]
+    pq_clientauth_engines_test.go:82: 50 probes: map[accepted (the target sent a session ticket):50]
+    pq_clientauth_engines_test.go:82: 50 probes: map[rejected (the target ended the handshake after it asked for a client certificate (TLS alert 48, unknown_ca)):50]
+    pq_clientauth_engines_test.go:82: 50 probes: map[rejected (the target ended the connection after the handshake (TLS alert 116, certificate_required)):50]
+    pq_clientauth_engines_test.go:82: 50 probes: map[rejected (the target ended the handshake after it asked for a client certificate (TLS alert 40, handshake_failure)):50]
+    pq_clientauth_engines_test.go:82: 50 probes: map[rejected (the target ended the connection after the handshake (TLS alert 116, certificate_required)):50]
+    pq_clientauth_engines_test.go:82: 50 probes: map[rejected (the target ended the connection after the handshake (TLS alert 48, unknown_ca)):50]
+    pq_clientauth_engines_test.go:82: 50 probes: map[accepted (the target completed the TLS 1.2 handshake):50]
+    pq_clientauth_engines_test.go:82: 50 probes: map[rejected (the target ended the connection after the handshake (TLS alert 48, unknown_ca)):50]
+    pq_clientauth_engines_test.go:82: 50 probes: map[accepted (the target completed the TLS 1.2 handshake):50]
+--- PASS: TestPQClientAuthRepeated (0.53s)
+    --- PASS: TestPQClientAuthRepeated/openssl/missing/tls12 (21.56s)
+    --- PASS: TestPQClientAuthRepeated/go/trusted/default (22.64s)
+    --- PASS: TestPQClientAuthRepeated/openssl/untrusted/tls12 (22.84s)
+    --- PASS: TestPQClientAuthRepeated/openssl/trusted/default (24.00s)
+    --- PASS: TestPQClientAuthRepeated/go/untrusted/tls12 (18.55s)
+    --- PASS: TestPQClientAuthRepeated/go/missing/default (17.28s)
+    --- PASS: TestPQClientAuthRepeated/go/missing/tls12 (17.79s)
+    --- PASS: TestPQClientAuthRepeated/openssl/missing/default (16.76s)
+    --- PASS: TestPQClientAuthRepeated/openssl/untrusted/default (6.74s)
+    --- PASS: TestPQClientAuthRepeated/openssl/trusted/tls12 (6.89s)
+    --- PASS: TestPQClientAuthRepeated/go/untrusted/default (6.64s)
+    --- PASS: TestPQClientAuthRepeated/go/trusted/tls12 (6.76s)
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	48.053s
+
+TestPQClientAuthStep
+--- PASS: TestPQClientAuthStep (0.22s)
+    --- PASS: TestPQClientAuthStep/dicomweb/not_asked_for (2.39s)
+    --- PASS: TestPQClientAuthStep/dimse/trusted (2.52s)
+    --- PASS: TestPQClientAuthStep/dimse/missing (2.75s)
+    --- PASS: TestPQClientAuthStep/dicomweb/closed_without_an_alert (2.27s)
+    --- PASS: TestPQClientAuthStep/dimse/closed_without_an_alert (2.32s)
+    --- PASS: TestPQClientAuthStep/dicomweb/missing (2.27s)
+    --- PASS: TestPQClientAuthStep/dimse/untrusted (1.54s)
+    --- PASS: TestPQClientAuthStep/dicomweb/untrusted,_no_session_tickets (1.45s)
+    --- PASS: TestPQClientAuthStep/dimse/untrusted,_no_session_tickets (1.47s)
+    --- PASS: TestPQClientAuthStep/dicomweb/untrusted (1.85s)
+    --- PASS: TestPQClientAuthStep/dicomweb/trusted (1.28s)
+    --- PASS: TestPQClientAuthStep/dimse/not_asked_for (1.53s)
+    --- PASS: TestPQClientAuthStep/dimse/optional_and_missing (16.89s)
+    --- PASS: TestPQClientAuthStep/dicomweb/trusted,_no_session_tickets (16.60s)
+    --- PASS: TestPQClientAuthStep/dimse/trusted,_no_session_tickets (16.85s)
+    --- PASS: TestPQClientAuthStep/dicomweb/optional_and_missing (16.12s)
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	27.202s

@@ -104,7 +104,11 @@ TLS 1.3 suites offered when the offer limits them: `cnsa`, DVT-SRS-186), `tls_ma
 `signature_type_class`, `authentication` (`post-quantum`, `classical` or
 empty = not determined, DVT-SRS-188), `certificates` =
 list of {`subject`, `key`, `signature`, `status` (`ok`, `flagged`,
-`unrecognised`), `reasons`, `cnsa`, `auth_class`, `sha256`}, `client_cert_sent`. A probe
+`unrecognised`), `reasons`, `cnsa`, `auth_class`, `sha256`}, `client_cert_sent`,
+`client_certificate` (the configured client certificate, same fields as
+one of `certificates`, DVT-SRS-172), `client_auth` (`accepted`,
+`not rejected`, `rejected`; absent when the target asked for no client
+certificate) and `client_auth_detail` (DVT-SRS-171). A probe
 that did not complete has no group. The raw `s_client` output of each
 probe is kept in the step's `details` (session secrets removed by the
 worker; Go discards any output that still holds one).

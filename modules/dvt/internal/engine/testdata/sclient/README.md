@@ -53,3 +53,13 @@ only (`tls12-refused-hybrid-only`, alert 40), TLS 1.3 only
 (`tls12-refused-tls13-only`, alert 70) and SecP384r1MLKEM1024 + P-384
 (`tls12-p384`). The `SSL-Session:` block was then removed with the
 worker's own `_pq_clean` (as the worker does), so no session key is kept.
+
+The `mtls-*` cases (issue #104, DVT-SRS-171) were recorded on 2026-12-26 with
+OpenSSL 3.5.10 (conda-forge build) through the worker's own `pq-probe`
+command, by
+`docs/dhf/libredvt/evidence/v0.4-tls-client-auth/scripts/record-sclient-mtls.py`,
+against s_server peers that require a client certificate from TEST CA A
+(`-Verify 1 -verify_return_error`): trusted, untrusted (TEST CA B) and no
+certificate, on TLS 1.3 and with the `tls12` offer, and trusted with
+`-num_tickets 0`. Their `.end` file holds the worker's facts about the end of
+the connection.

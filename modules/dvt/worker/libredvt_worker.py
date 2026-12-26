@@ -2951,18 +2951,92 @@ def _pq_clean(text):
     return "\n".join(keep) + ("\n" if keep else "")
 
 
+# s_client has printed its whole handshake summary once the "---" after the
+# "Verify return code:" line is there (it flushes stdout at that point).
+PQ_SUMMARY_RE = re.compile(rb"^ *Verify return code: [0-9]+ [^\n]*\n(?:[^\n]*\n){0,3}?---\n", re.M)
+PQ_CERT_ASKED_RE = re.compile(rb"^Requested Signature Algorithms: ", re.M)
+PQ_TLS13_RE = re.compile(rb"^Protocol: TLSv1\.3$", re.M)
+PQ_TICKET_RE = re.compile(rb"^" + PQ_STOP.encode() + rb"$", re.M)
+
+
+def _pq_run(argv, timeout, client_auth_wait, doc):
+    """Runs s_client with its stdin held open and nothing written to it, so
+    it sends nothing after the handshake. In TLS 1.3 the client finishes
+    before the target has checked the client certificate, so a rejection
+    arrives afterwards (DVT-SRS-171, issue #104). When the target asked for a
+    client certificate, the connection therefore stays open until the
+    target ends it, sends a session ticket (which a server that asked for a
+    certificate sends only after the client's flight, RFC 8446 4.6.1) or
+    client_auth_wait seconds have passed. Otherwise it is closed at once.
+    s_client does not flush a small ticket until it exits, so such a ticket is
+    seen only after the full wait; the answer is the same, only slower.
+    Returns (stdout, stderr), each at most one byte over its limit."""
+    import subprocess
+    import threading
+
+    p = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                         env={"PATH": "/usr/bin:/bin"})
+    bufs = {"out": bytearray(), "err": bytearray()}
+    changed = threading.Condition()
+    open_streams = [2]
+
+    def drain(name, stream, limit):
+        while True:
+            b = stream.read1(65536)
+            with changed:
+                if not b:
+                    open_streams[0] -= 1
+                    changed.notify()
+                    return
+                bufs[name] += b[:max(0, limit + 1 - len(bufs[name]))]
+                changed.notify()
+
+    threads = [threading.Thread(target=drain, args=a, daemon=True)
+               for a in (("out", p.stdout, PQ_MAX_STDOUT), ("err", p.stderr, PQ_MAX_STDERR))]
+    for t in threads:
+        t.start()
+
+    def wait(cond, seconds):
+        """True when cond() holds or both output streams have ended."""
+        with changed:
+            return changed.wait_for(lambda: open_streams[0] == 0 or cond(), seconds)
+
+    try:
+        if not wait(lambda: PQ_SUMMARY_RE.search(bufs["out"]), timeout):
+            doc["timed_out"] = True
+            return bytes(bufs["out"]), bytes(bufs["err"])
+        if PQ_CERT_ASKED_RE.search(bufs["out"]) and PQ_TLS13_RE.search(bufs["out"]):
+            t0 = time.monotonic()
+            wait(lambda: PQ_TICKET_RE.search(bufs["out"]), client_auth_wait)
+            doc["waited_ms"] = int((time.monotonic() - t0) * 1000)
+        with changed:
+            doc["ended_by"] = "target" if open_streams[0] == 0 else "probe"
+        p.stdin.close()  # end of input: s_client sends close_notify and exits
+        try:
+            doc["exit"] = p.wait(timeout)
+        except subprocess.TimeoutExpired:
+            doc["timed_out"] = True
+    finally:
+        if p.poll() is None:
+            p.kill()
+            p.wait()
+        for t in threads:
+            t.join(5)
+    doc["ticket"] = bool(PQ_TICKET_RE.search(bufs["out"]))
+    return bytes(bufs["out"]), bytes(bufs["err"])
+
+
 def cmd_pq_probe(args):
     """Facts for one probe handshake: the argument vector, exit status and
-    both output streams of openssl s_client. stdin is empty and
-    -no-interactive is set, so nothing is sent after the handshake: no
-    DICOM PDU, no HTTP request, no token (DVT-SRS-165)."""
-    import subprocess
+    both output streams of openssl s_client, and what ended the connection.
+    Nothing is written to its stdin, so nothing is sent after the handshake:
+    no DICOM PDU, no HTTP request, no token (DVT-SRS-165)."""
 
     doc = {"offer": args.offer, "groups": args.groups, "ciphersuites": args.ciphersuites or "",
            "tls_max": args.tls_max or "", "endpoint": f"{args.host}:{args.port}",
            "started": _rfc3339(_now()), "duration_ms": 0, "exit": None, "timed_out": False,
            "stdout": "", "stderr": "", "truncated": False, "client_cert_sent": bool(args.client_cert),
-           "argv": []}
+           "ended_by": "", "waited_ms": 0, "ticket": False, "argv": []}
     if not PQ_GROUPS_RE.match(args.groups):
         doc["stderr"] = "refused before running: groups argument has characters outside [A-Za-z0-9*:/-]"
         out(doc)
@@ -2977,7 +3051,7 @@ def cmd_pq_probe(args):
     except ValueError:
         is_ip = False
     argv = [OPENSSL_BIN, "s_client", "-connect", f"{args.host}:{args.port}",
-            "-no-interactive", "-no_ticket", "-showcerts", "-verify_return_error",
+            "-nocommands", "-no_ticket", "-showcerts", "-verify_return_error",
             # the tls12 offer is fixed (TLS 1.2 only) whatever the target's
             # minimum, like every probe offer (DVT-SRS-165, -189)
             "-min_protocol", "TLSv1.3" if args.tls_min == "1.3" and not args.tls_max else "TLSv1.2",
@@ -3001,11 +3075,7 @@ def cmd_pq_probe(args):
     doc["argv"] = argv[1:]
     t0 = time.monotonic()
     try:
-        r = subprocess.run(argv, input=b"", capture_output=True, timeout=args.timeout,
-                           check=False, env={"PATH": "/usr/bin:/bin"})
-        so, se, doc["exit"] = r.stdout, r.stderr, r.returncode
-    except subprocess.TimeoutExpired as e:
-        so, se, doc["timed_out"] = e.stdout or b"", e.stderr or b"", True
+        so, se = _pq_run(argv, args.timeout, args.client_auth_wait, doc)
     except OSError as e:
         so, se = b"", ("could not run openssl: " + type(e).__name__).encode()
     doc["duration_ms"] = int((time.monotonic() - t0) * 1000)
@@ -3280,6 +3350,7 @@ def main(argv=None):
     pq.add_argument("--timeout", type=float, default=30)
     pq.add_argument("--offer", choices=["default", "classical", "pq", "cnsa", "tls12"], required=True)
     pq.add_argument("--groups", required=True)
+    pq.add_argument("--client-auth-wait", type=float, required=True)
     pq.add_argument("--ciphersuites")
     pq.add_argument("--tls-max", choices=["1.2"])
     pq.add_argument("--tls-min", choices=sorted(TLS_MIN), default="1.2")
