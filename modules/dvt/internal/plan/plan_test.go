@@ -166,3 +166,52 @@ func TestDateRangeDays(t *testing.T) {
 		}
 	}
 }
+
+// Verifies: DVT-SRS-195
+func TestMppsSchema(t *testing.T) {
+	const w = "  - {id: w, type: mwl, station_aet: X, min_items: 1}\n"
+	const a = "  - {id: a, type: mpps, phase: start}\n"
+	for src, want := range map[string]string{ // "" is valid
+		"  - {id: m, type: mpps}\n": "",
+		"  - {id: m, type: mpps, final: discontinued, from_store: false, refusals: false, phase: both}\n":          "",
+		w + "  - {id: m, type: mpps, from_worklist: w, item: {sps_id: S1}}\n":                                      "",
+		a + "  - {id: z, type: mpps, phase: finish, start: a, final: discontinued}\n":                              "",
+		"  - {id: m, type: mpps, final: done}\n":                                                                   "final must be",
+		"  - {id: m, type: mpps, final: \"\"}\n":                                                                   "final must be",
+		"  - {id: m, type: mpps, phase: middle}\n":                                                                 "phase must be",
+		"  - {id: m, type: mpps, station_aet: X}\n":                                                                "station_aet is not allowed",
+		"  - {id: m, type: mpps, colour: red}\n":                                                                   "colour",
+		"  - {id: m, type: mpps, start: a}\n":                                                                      "start is not allowed with phase both",
+		"  - {id: m, type: mpps, phase: start, refusals: false}\n":                                                 "refusals is not allowed with phase start",
+		"  - {id: m, type: mpps, phase: start, final: completed}\n":                                                "final is not allowed with phase start",
+		"  - {id: m, type: mpps, phase: start, from_store: true}\n":                                                "from_store is not allowed with phase start",
+		"  - {id: z, type: mpps, phase: finish}\n":                                                                 "start must name",
+		"  - {id: z, type: mpps, phase: finish, start: z}\n":                                                       "start must name",
+		"  - {id: m, type: mpps}\n  - {id: z, type: mpps, phase: finish, start: m}\n":                              "start must name",
+		a + "  - {id: z, type: mpps, phase: finish, start: a}\n  - {id: y, type: mpps, phase: finish, start: a}\n": "already finishes a",
+		w + a + "  - {id: z, type: mpps, phase: finish, start: a, from_worklist: w}\n":                             "from_worklist is not allowed with phase finish",
+		"  - {id: m, type: mpps, from_worklist: w}\n" + w:                                                          "from_worklist must name",
+		a + "  - {id: m, type: mpps, from_worklist: a}\n":                                                          "from_worklist must name",
+		"  - {id: m, type: mpps, item: {sps_id: S1}}\n":                                                            "item needs from_worklist",
+		w + "  - {id: m, type: mpps, from_worklist: w, item: {}}\n":                                                "item needs exactly one",
+		w + "  - {id: m, type: mpps, from_worklist: w, item: {sps_id: S, accession_number: A}}\n":                  "item needs exactly one",
+	} {
+		p, err := Parse([]byte("name: x\ntarget: t\nsteps:\n"+src), ".")
+		if want == "" {
+			if err != nil {
+				t.Errorf("%s: %v", src, err)
+			} else if err := p.CheckTarget("t", ProtocolDICOMweb, false); err == nil {
+				t.Errorf("%s: accepted for a dicomweb target", src)
+			}
+		} else if err == nil || !strings.Contains(err.Error(), want) {
+			t.Errorf("%s: %v, want %q", src, err, want)
+		}
+	}
+	p, err := Parse([]byte("name: x\ntarget: t\nsteps:\n  - {id: m, type: mpps}\n"), ".")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if s := p.Steps[0]; s.Phase != "both" || s.Final != "completed" || !s.FromStore || s.Refusals == nil || !*s.Refusals {
+		t.Errorf("defaults: %+v", s)
+	}
+}

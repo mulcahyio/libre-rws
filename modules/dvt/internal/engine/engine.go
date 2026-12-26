@@ -50,6 +50,11 @@ type Output struct {
 // run starts a process with an argument vector (never a shell) and a timeout.
 // A start failure, a timeout or death by signal is an error.
 func run(ctx context.Context, timeout time.Duration, name string, args ...string) (Output, error) {
+	return runInput(ctx, timeout, nil, name, args...)
+}
+
+// runInput is run with a document on standard input; nil gives an empty one.
+func runInput(ctx context.Context, timeout time.Duration, input []byte, name string, args ...string) (Output, error) {
 	if timeout <= 0 {
 		timeout = 2 * time.Minute
 	}
@@ -61,6 +66,9 @@ func run(ctx context.Context, timeout time.Duration, name string, args ...string
 	cmd := exec.CommandContext(ctx, name, args...) // #nosec G204 -- engine path from admin config; args are validated file paths and plan values, no shell
 	var so, se bytes.Buffer
 	cmd.Stdout, cmd.Stderr = &so, &se
+	if input != nil {
+		cmd.Stdin = bytes.NewReader(input)
+	}
 	cmd.WaitDelay = 2 * time.Second
 	err := cmd.Run()
 	out := Output{Stdout: so.String(), Stderr: se.String(), ExitCode: -1}
@@ -168,10 +176,14 @@ func (c Config) Dcentvfy(ctx context.Context, files []string) ([]result.Finding,
 // WorkerCall runs the worker and decodes its JSON into v. A non-zero exit,
 // a timeout or output that is not one JSON document is an error.
 func (c Config) WorkerCall(ctx context.Context, timeout time.Duration, v any, args ...string) (string, error) {
+	return c.workerCallInput(ctx, timeout, nil, v, args...)
+}
+
+func (c Config) workerCallInput(ctx context.Context, timeout time.Duration, input []byte, v any, args ...string) (string, error) {
 	if timeout <= 0 {
 		timeout = c.Timeout
 	}
-	out, err := run(ctx, timeout, c.Python, append([]string{c.Worker}, args...)...)
+	out, err := runInput(ctx, timeout, input, c.Python, append([]string{c.Worker}, args...)...)
 	if err != nil {
 		return out.Stdout, fmt.Errorf("worker %s: %w: %s", args[0], err, strings.TrimSpace(tail(out.Stderr)))
 	}

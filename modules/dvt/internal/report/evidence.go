@@ -169,6 +169,19 @@ func junitWorklist(w *result.Worklist) []junitProperty {
 	return ps
 }
 
+// junitMPPS are the facts of an mpps step as properties (DVT-SRS-196, -198).
+func junitMPPS(m *result.MPPS) []junitProperty {
+	ps := []junitProperty{{"workflow.statement", result.WorkflowStatement}, {"mpps.statement", result.MPPSStatement},
+		{"mpps.sop_instance_uid", m.SOPInstanceUID}, {"mpps.final", m.Final}, {"mpps.references", fmt.Sprint(m.References)}}
+	for _, r := range m.Refusals {
+		ps = append(ps, junitProperty{"mpps.refusal." + r.Case, fmt.Sprintf("%s, expected %s, credited %s", r.Status, r.ExpectedStatus, yesno(r.Credited))})
+	}
+	for i, u := range m.LeftOpen {
+		ps = append(ps, junitProperty{fmt.Sprintf("mpps.left_open.%d", i+1), u})
+	}
+	return ps
+}
+
 // ProbeLine is one probe on one line: offer, outcome and group
 // (DVT-SRS-169).
 func ProbeLine(p *result.ProbeInfo) string {
@@ -416,6 +429,9 @@ func junitEvidence(s result.Step) []junitProperty {
 	}
 	if e.Worklist != nil {
 		ps = append(ps, junitWorklist(e.Worklist)...)
+	}
+	if e.MPPS != nil {
+		ps = append(ps, junitMPPS(e.MPPS)...)
 	}
 	for i, p := range e.Errors {
 		ps = append(ps, junitProperty{fmt.Sprintf("problem.%d", i+1), p.Kind + ": " + p.Message})

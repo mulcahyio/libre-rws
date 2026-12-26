@@ -336,7 +336,8 @@ details the tables above leave open. **DRAFT for approval.**
 
 Written 2026-12-23 by Hermes/Claude (issue #102, card W0). The `mwl`
 step is built and verified (card W1, issue #107, `evidence/v0.4-mwl/` and
-`evidence/v0.4-mwl-rad5/`). The other workflow steps are not implemented.
+`evidence/v0.4-mwl-rad5/`), and so is `mpps` (card W2, issue #112,
+`evidence/v0.4-mpps/`). The other workflow steps are not implemented.
 Requirements: `SRS.md` §18–§22. All new steps are for `dimse` targets. The
 rules of §1 apply.
 
@@ -388,6 +389,13 @@ the request to the final response.
 
 With `phase: start` the step passes on an accepted N-CREATE. If the plan ends
 before its `finish` step, the clean-up of DVT-SRS-225 applies.
+
+Also refused: `final`, `from_store`, `refusals` and `start` with `phase:
+start`; `start` with `phase: both`; `from_worklist` and `item` with `phase:
+finish`, which keeps the order of its `start` step; and a second `finish` for
+the same `start`. `from_worklist` uses only a worklist step that passed.
+Without it the step belongs to the study of the first stored instance, or to a
+new one. `timeout` applies to each message.
 
 ### 6.3 `commit`
 

@@ -1,0 +1,33 @@
+commit 1420a8627661032ff5ce493e36bffe55c660546a, 2026-12-25T15:13:58Z
+image libre/dvt:w2-mpps sha256:43e846eef37d25331c72699c8f901db19bf2fb76d5c2f36cc396134fdab22e2c
+image dvt-rc-dcmtk-trixie sha256:cc76391f6389437195051de6a3ce788b31cd50d0f7efb3eb7ae02fee72fd548a
+image dcm4che/dcm4che-tools:5.35.1@sha256:b5a622b6e2050ca24c38788b5defa71347bfc9f76e3aa467266d4d8cc9bbd6ce sha256:b5a622b6e2050ca24c38788b5defa71347bfc9f76e3aa467266d4d8cc9bbd6ce
+image nicolaka/netshoot@sha256:7c6d613e96cbd29bc74f2d1d35035eeb2ec5e7b1cfbbc3277bd697bc3db7b40a sha256:7c6d613e96cbd29bc74f2d1d35035eeb2ec5e7b1cfbbc3277bd697bc3db7b40a
+completed: exit 0, as stated: yes
+discontinued: exit 0, as stated: yes
+plain: exit 0, as stated: yes
+phases: exit 0, as stated: yes
+unfinished: exit 0, as stated: yes
+lax: exit 1, as stated: yes
+deaf: exit 1, as stated: yes
+== assertions that did not pass
+completed: verdict pass; none; left open: []
+discontinued: verdict pass; none; left open: []
+plain: verdict pass; none; left open: []
+phases: verdict pass; none; left open: []
+unfinished: verdict pass; none; left open: []
+lax: verdict fail; ['fail:mpps.refused.not_in_progress 0x0000']; left open: []
+deaf: verdict fail; ['fail:mpps.refused.duplicate 0x0000', 'fail:mpps.refused.not_in_progress 0x0000', 'fail:mpps.refused.after_final 0x0000']; left open: []
+== report, capture and stored files
+completed-run.json: 10 messages, 1 instance(s), 38 elements, differences: 0
+discontinued-run.json: 10 messages, 1 instance(s), 38 elements, differences: 0
+plain-run.json: 4 messages, 1 instance(s), 38 elements, differences: 0
+phases-run.json: 10 messages, 1 instance(s), 38 elements, differences: 0
+unfinished-run.json: 4 messages, 1 instance(s), 38 elements, differences: 0
+negative control, another status: 1 difference(s) as expected
+negative control, another message left out: 1 difference(s) as expected
+negative control, another final status: 1 difference(s) as expected
+negative control, another stored Patient ID: 1 difference(s) as expected
+problems: 0
+not as stated: 0
+exit 0

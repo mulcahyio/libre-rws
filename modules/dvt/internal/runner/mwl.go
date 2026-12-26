@@ -37,7 +37,7 @@ func mwlGuard(ps plan.Step) string {
 
 // mwl runs an mwl step (DVT-SRS-200…-207): the worker reports what came
 // back, the checks and the verdict are here and in result.DecideStep.
-func (rn *Runner) mwl(ctx context.Context, p *plan.Plan, ps plan.Step, t *store.Target, s *result.Step) {
+func (rn *Runner) mwl(ctx context.Context, p *plan.Plan, ps plan.Step, t *store.Target, st *sent, s *result.Step) {
 	ev := result.NewEvidence(t.Info())
 	defer func() {
 		s.ApplyEvidence(ev)
@@ -47,6 +47,7 @@ func (rn *Runner) mwl(ctx context.Context, p *plan.Plan, ps plan.Step, t *store.
 		StationAET: ps.StationAET, StartDate: ps.StartDate, StartTime: ps.StartTime, Modality: ps.Modality,
 		PatientID: ps.PatientID, PatientName: ps.PatientName, PerformingPhysician: ps.PerformingPhysician,
 		MaxItems: mwlMaxItems, Mask: t.Class != store.Lab, Profile: ps.Profile,
+		Orders: t.Class == store.Lab && usesWorklist(p, ps.ID),
 	}
 	if q.StartDate == "today" {
 		q.StartDate = time.Now().Format("20060102")
@@ -72,14 +73,7 @@ func (rn *Runner) mwl(ctx context.Context, p *plan.Plan, ps plan.Step, t *store.
 		}
 	}
 	if !res.Associated {
-		got := "no association"
-		if x := findExchange(ev.Exchanges, engine.OpAssociate); x != nil && x.Association != nil {
-			got = x.Association.Result
-			if len(x.Association.Contexts) == 1 && x.Association.Contexts[0].Reason != "" {
-				got += ": " + x.Association.Contexts[0].Reason
-			}
-		}
-		ev.AssertIf("mwl.association", t.Endpoint(), "accepted with the Modality Worklist context", got, false, "")
+		ev.AssertIf("mwl.association", t.Endpoint(), "accepted with the Modality Worklist context", associationText(ev.Exchanges), false, "")
 		return
 	}
 	ev.Worklist = &result.Worklist{Keys: q.Keys(), Masked: q.Mask}
@@ -92,6 +86,9 @@ func (rn *Runner) mwl(ctx context.Context, p *plan.Plan, ps plan.Step, t *store.
 	checkMwlEnd(ev, res, q, p.Timeout)
 	for _, it := range res.Items {
 		checkMwlItem(ev, it, q)
+		if it.Order != nil {
+			st.orders[ps.ID] = append(st.orders[ps.ID], *it.Order)
+		}
 	}
 	checkMwlExpect(ev, ps, res)
 	if res.Ended == engine.MwlFinal {

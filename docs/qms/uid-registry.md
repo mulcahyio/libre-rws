@@ -122,6 +122,9 @@ Only synthetic test data uses this arc. It is never used in shipped product
 code paths: an architecture test fails if a non-test source file contains it
 (DCM-SRS-100, `TestTestDataArcOnlyInTests`). Test-only fake packages
 (`modules/*/internal/fake*`) may use it as long as only tests import them.
+The one other exception is LibreDVT's run-time arc below: LibreDVT is a test
+tool and makes synthetic data while it runs. The test allows that one constant
+in one LibreDVT file and nothing else.
 
 Sub-arcs (by product number; approved 2026-12-01, decision 3):
 
@@ -171,4 +174,5 @@ Third-party test data (pydicom samples, gonetdicom fixtures under
 |---|---|---|---|
 | 2026-11-18 | Registry written from the approved root and layout | Patrick Mulcahy (root, layout) | issue #30 |
 | 2026-12-23 | LibreDVT run-time UID sub-arc `.9.3.1000` allocated for workflow test data (decision 58) | Patrick Mulcahy | issue #102, decision log |
+| 2026-12-25 | §6: exception for LibreDVT's run-time arc written out, as decision 58 implies; no new allocation | DRAFT, waits for Patrick Mulcahy | issue #112 |
 | 2026-12-01 | LibreDVT arc and test sub-arcs approved; development builds send `<NAME>_DEV` (§2 amendment, §4 rule 3); generator `<site>` rule marked interim pending evaluation (§5) | Patrick Mulcahy (decisions 1–4 of DVT-MSR-2026-11-adhoc-1026) | issue #44, [decision log](../dhf/libredvt/decision-log.md) |

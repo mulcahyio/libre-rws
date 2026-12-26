@@ -322,7 +322,7 @@ def exchange(script, max_items=2, timeout=5, mask=False):
     q = collections.deque()
     a, xs = Assoc(script, q), w.Exchanges("h:104")
     doc = {"ended": "", "received": 0, "cancelled": False, "final_status": None, "final_identifier": False, "items": []}
-    args = argparse.Namespace(timeout=timeout, max_items=max_items, mask_values=mask, profile="")
+    args = argparse.Namespace(timeout=timeout, max_items=max_items, mask_values=mask, profile="", orders=False)
     w._mwl_find(a, None, args, {}, [], True, q, xs, doc)
     doc["exchanges"] = xs.doc()
     return a, doc

@@ -50,6 +50,7 @@ type Evidence struct {
 	Exchanges  []Exchange  `json:"exchanges"`
 	Instances  []Instance  `json:"instances,omitempty"`
 	Worklist   *Worklist   `json:"worklist,omitempty"` // mwl (evidence-model.md §8)
+	MPPS       *MPPS       `json:"mpps,omitempty"`     // mpps
 	Assertions []Assertion `json:"assertions"`
 	Errors     []Problem   `json:"errors,omitempty"`
 	Redactions int         `json:"redactions"`

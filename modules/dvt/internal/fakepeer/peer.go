@@ -89,6 +89,10 @@ type Script struct {
 	Release string // "" reply, "abort", "close", "silent"
 	Move    *MoveScript
 	Find    *FindScript // nil: C-FIND is not answered
+
+	Store     func(uid string) uint16 // status of each C-STORE; nil: not answered
+	MPPS      func(NMessage) *NReply  // answers N-CREATE and N-SET; called one at a time
+	MPPSAbort bool                    // close the connection where MPPS returns nil
 }
 
 // SubResult records a move sub-association.
@@ -111,6 +115,7 @@ type Conn struct {
 	Sub        *SubResult
 	Commands   []uint16 // command fields received, in order
 	FindQuery  []byte   // identifier of the last C-FIND-RQ
+	NMessages  []NMessage
 }
 
 // Peer is a scripted DICOM upper-layer peer.
@@ -616,6 +621,15 @@ func (p *Peer) answer(c net.Conn, pcid byte, cs cmdSet, rec *Conn, st *connState
 		if p.script.Find != nil {
 			return p.find(c, pcid, msgID, st)
 		}
+	case 0x0001: // C-STORE-RQ
+		if p.script.Store != nil {
+			uid := uidText(cs[0x00001000])
+			rsp := encodeCmd(elem(0x00000002, uidVal(sop)), elem(0x00000100, us(0x8001)), elem(0x00000120, us(msgID)),
+				elem(0x00000800, us(0x0101)), elem(0x00000900, us(p.script.Store(uid))), elem(0x00001000, uidVal(uid)))
+			return writeCommand(c, pcid, rsp) == nil
+		}
+	case 0x0140, 0x0120: // N-CREATE-RQ, N-SET-RQ
+		return p.mpps(c, pcid, cs, rec, st)
 	case 0x0FFF: // C-CANCEL-RQ
 		if st.cancel != nil && !p.script.Find.Deaf {
 			close(st.cancel)

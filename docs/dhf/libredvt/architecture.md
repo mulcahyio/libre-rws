@@ -522,7 +522,8 @@ probe result (DVT-SRS-165).
 
 Written 2026-12-23 by Hermes/Claude (issue #102, card W0) after the design
 spike in `evidence/v0.4-design/`. Requirements: `SRS.md` §18–§22; schema:
-`plan-schema.md` §6. Only `mwl` is built so far (card W1, `evidence/v0.4-mwl/`).
+`plan-schema.md` §6. `mwl` and `mpps` are built so far (cards W1 and W2,
+`evidence/v0.4-mwl/`, `evidence/v0.4-mpps/`).
 
 ### 9.1 Where the work happens
 
@@ -543,6 +544,10 @@ before Go asked for it, is an engine error.
 
 The attributes a later step needs from a worklist item stay in Go's memory
 for the run and reach the worker on standard input, not on the command line.
+
+The clean-up after an unfinished `mpps` step (DVT-SRS-225) is a separate
+worker call on a new association, started by Go. So it also runs when the
+worker crashed, the association broke or the run was cancelled.
 
 ### 9.2 What the spike showed
 

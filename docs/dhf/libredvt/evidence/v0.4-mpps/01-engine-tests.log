@@ -1,0 +1,1116 @@
+image libre/dvt:w2-mpps-test sha256:74571f343c54cd82dc4cc9a2d57e161ae5389bf2549f9d99fda361f1840b420c
+docker build --progress plain -f deploy/docker/Dockerfile.dvt --target test: output of [test 9/9] RUN go test -count=1 -v -tags engines ./modules/dvt/...
+[test 9/9] RUN go test -count=1 -v -tags engines ./modules/dvt/...
+=== RUN   TestNoLibreDCMDICOMLibraries
+--- PASS: TestNoLibreDCMDICOMLibraries (0.00s)
+=== RUN   TestNoTLSVerificationBypass
+--- PASS: TestNoTLSVerificationBypass (0.01s)
+=== RUN   TestFakePeerOnlyImportedByTests
+--- PASS: TestFakePeerOnlyImportedByTests (0.00s)
+=== RUN   TestComposePublishesOnLocalhostByDefault
+--- PASS: TestComposePublishesOnLocalhostByDefault (0.00s)
+=== RUN   TestImageIsPinnedNonRootAndOffline
+--- PASS: TestImageIsPinnedNonRootAndOffline (0.00s)
+=== RUN   TestRunCommandExitStatusAndOutputs
+passed   v                        validate  1 files: 0 errors, 0 warnings, 0 engine errors; verdict pass
+verdict: pass (good)
+failed   v                        validate  2 files: 1 errors, 0 warnings, 0 engine errors; verdict fail
+verdict: fail (bad)
+plan rejected: plan: yaml: unmarshal errors:
+  line 3: field filez not found in type plan.Step
+not run  e                        echo      not run: target "nowhere" is not registered
+run error: target "nowhere" is not registered
+verdict: fail (n)
+--- PASS: TestRunCommandExitStatusAndOutputs (0.02s)
+=== RUN   TestValidateCommandDirectories
+pass               /tmp/TestValidateCommandDirectories3517228487/001/fx/good.dcm
+verdict: pass (1 files, 0 errors, 0 warnings, 0 engine errors)
+fail               /tmp/TestValidateCommandDirectories3517228487/001/fx/bad.dcm
+    error   dciodvfy        Modality(0008,0060) Missing attribute for Type 1
+pass               /tmp/TestValidateCommandDirectories3517228487/001/fx/good.dcm
+verdict: fail (2 files, 1 errors, 0 warnings, 0 engine errors)
+--- PASS: TestValidateCommandDirectories (0.01s)
+=== RUN   TestRunWithTargetFileKeepsSecretsOutOfArtefacts
+target: web (dicomweb https://pacs.lab.example/dicom-web, auth bearer, class lab)
+failed   v                        validate  1 files: 1 errors, 0 warnings, 0 engine errors; verdict fail; engine error: 2 secret value(s) found in the output and replaced by [REDACTED]; the run fails (DVT-SRS-152)
+failed   q                        qido      engine error: engine error: worker qido: unparseable output: EOF
+identity: key exchange not determined (engine: openssl tool version not recognised: "") (information only; Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps.)
+tls settings: TLS 1.2 or later; legacy cipher suites: refuse; old-version probes: allowed; client certificate: no; trust: image trust store; revocation: check (lookups off, 0 CRL file(s))
+failed TLS handshakes: 0
+revocation: engine error (policy check, OCSP response stapled: no): engine error: worker revocation-probe: unparseable output: EOF
+verdict: fail (web)
+target: web (h:104, called AE A, calling AE LIBREDVT, class lab)
+not run  v                        validate  not run: plan rejected for this target: step 2 (q): a qido step needs a dicomweb target; web is dimse
+not run  q                        qido      not run: plan rejected for this target: step 2 (q): a qido step needs a dicomweb target; web is dimse
+run error: plan rejected for this target: step 2 (q): a qido step needs a dicomweb target; web is dimse
+verdict: fail (web)
+targets rejected: target file: yaml: unmarshal errors:
+  line 2: field token not found in type store.Auth
+--- PASS: TestRunWithTargetFileKeepsSecretsOutOfArtefacts (0.01s)
+=== RUN   TestRealCLIAndWebGiveTheSameResult
+=== RUN   TestRealCLIAndWebGiveTheSameResult/dimse-tls
+target: pacs (127.0.0.1:45657, called AE FAKEPEER, calling AE LIBREDVT, TLS 1.2+, class lab)
+passed   negotiate                associate 9 assertion(s) checked; verdict pass; TLS: TLSv1.3 TLS_AES_128_GCM_SHA256, certificate verified; peer subject "O=LibreDVT test PKI,CN=peer", issuer "O=LibreDVT test PKI,CN=test-root-ca", SAN DNS [], SAN IP [127.0.0.1], valid 2026-12-25T14:07:38.000Z to 2026-12-26T15:07:38.000Z, SHA-256 76b7cc2c5d749fd8172870af13fff3186d4f23ba011702d06f30921a7babc7e6; client certificate offered: false; association accepted; max PDU 16384, Implementation Class UID "1.3.6.1.4.1.67686.9.3.146.9", Version Name "PARITY_PEER"
+passed   plaintext-refused        tls_reject 1 assertion(s) checked; verdict pass
+passed   tls11-refused            tls_reject 1 assertion(s) checked; verdict pass
+identity: TLS TLSv1.3, cipher TLS_AES_128_GCM_SHA256
+identity: certificate "O=LibreDVT test PKI,CN=peer" issued by "O=LibreDVT test PKI,CN=test-root-ca", valid until 2026-12-26T15:07:38.000Z (valid at the start of the run, 0 day(s) left), SHA-256 76b7cc2c5d749fd8172870af13fff3186d4f23ba011702d06f30921a7babc7e6, verified
+identity: Implementation Class UID 1.3.6.1.4.1.67686.9.3.146.9, Version Name PARITY_PEER
+identity: key exchange TLSv1.3, group X25519MLKEM768 (pq-hybrid), by a probe with the default offer at 2026-12-25T15:07:40Z; authentication: classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035) (information only; Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps.)
+identity: certificate algorithms CN=peer,O=LibreDVT test PKI: key EC P-384, signature ECDSA-SHA384, ok; classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)
+tls settings: TLS 1.2 or later; legacy cipher suites: refuse; old-version probes: allowed; client certificate: no; trust: configured CA file; revocation: check (lookups off, 0 CRL file(s)); client certificate on C-MOVE to LibreDVT: required
+failed TLS handshakes: 0
+revocation: not checked: no revocation source (no CRL file, no lookups allowed, no OCSP response stapled) (policy check, OCSP response stapled: no)
+revocation: certificate CN=peer,O=LibreDVT test PKI: no_source
+verdict: pass (parity dimse)
+2026/12/25 15:07:40 INFO login ip=127.0.0.1
+2026/12/25 15:07:40 INFO target saved name=pacs protocol=dimse class=lab tls=true
+2026/12/25 15:07:41 INFO run finished id=20261225-150740-95be4dd7 plan="parity dimse" verdict=pass
+    parity_engines_test.go:103: parity: 3 steps, 11 assertions, verdict pass, identical from CLI and web UI
+=== RUN   TestRealCLIAndWebGiveTheSameResult/dicomweb-tls-bearer
+target: web (dicomweb https://127.0.0.1:35455/dicom-web, auth bearer, class lab)
+2026/12/25 15:07:42 http: TLS handshake error from 127.0.0.1:48962: client sent an HTTP request to an HTTPS server
+passed   plaintext-refused        tls_reject 1 assertion(s) checked; verdict pass
+passed   qido-patient             qido      7 assertion(s) checked; verdict pass; 1 search request(s), 1 object(s) returned at level studies; TLS: TLSv1.3 TLS_AES_128_GCM_SHA256, certificate verified; peer subject "O=LibreDVT test PKI,CN=peer", issuer "O=LibreDVT test PKI,CN=test-root-ca", SAN DNS [], SAN IP [127.0.0.1], valid 2026-12-25T14:07:38.000Z to 2026-12-26T15:07:38.000Z, SHA-256 76b7cc2c5d749fd8172870af13fff3186d4f23ba011702d06f30921a7babc7e6; client certificate offered: false
+passed   qido-instances           qido      5 assertion(s) checked; verdict pass; 1 search request(s), 1 object(s) returned at level instances; TLS: TLSv1.3 TLS_AES_128_GCM_SHA256, certificate verified; peer subject "O=LibreDVT test PKI,CN=peer", issuer "O=LibreDVT test PKI,CN=test-root-ca", SAN DNS [], SAN IP [127.0.0.1], valid 2026-12-25T14:07:38.000Z to 2026-12-26T15:07:38.000Z, SHA-256 76b7cc2c5d749fd8172870af13fff3186d4f23ba011702d06f30921a7babc7e6; client certificate offered: false
+passed   qido-none                qido      1 assertion(s) checked; verdict pass; 1 search request(s), 0 object(s) returned at level studies; TLS: TLSv1.3 TLS_AES_128_GCM_SHA256, certificate verified; peer subject "O=LibreDVT test PKI,CN=peer", issuer "O=LibreDVT test PKI,CN=test-root-ca", SAN DNS [], SAN IP [127.0.0.1], valid 2026-12-25T14:07:38.000Z to 2026-12-26T15:07:38.000Z, SHA-256 76b7cc2c5d749fd8172870af13fff3186d4f23ba011702d06f30921a7babc7e6; client certificate offered: false
+identity: TLS TLSv1.3, cipher TLS_AES_128_GCM_SHA256
+identity: certificate "O=LibreDVT test PKI,CN=peer" issued by "O=LibreDVT test PKI,CN=test-root-ca", valid until 2026-12-26T15:07:38.000Z (valid at the start of the run, 0 day(s) left), SHA-256 76b7cc2c5d749fd8172870af13fff3186d4f23ba011702d06f30921a7babc7e6, verified
+identity: key exchange TLSv1.3, group X25519MLKEM768 (pq-hybrid), by a probe with the default offer at 2026-12-25T15:07:43Z; authentication: classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035) (information only; Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps.)
+identity: certificate algorithms CN=peer,O=LibreDVT test PKI: key EC P-384, signature ECDSA-SHA384, ok; classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)
+tls settings: TLS 1.2 or later; legacy cipher suites: refuse; old-version probes: allowed; client certificate: no; trust: configured CA file; revocation: check (lookups off, 0 CRL file(s))
+failed TLS handshakes: 0
+revocation: not checked: no revocation source (no CRL file, no lookups allowed, no OCSP response stapled) (policy check, OCSP response stapled: no)
+revocation: certificate CN=peer,O=LibreDVT test PKI: no_source
+verdict: pass (parity dicomweb)
+2026/12/25 15:07:43 INFO login ip=127.0.0.1
+2026/12/25 15:07:43 INFO target saved name=web protocol=dicomweb class=lab tls=true
+2026/12/25 15:07:44 http: TLS handshake error from 127.0.0.1:49006: client sent an HTTP request to an HTTPS server
+2026/12/25 15:07:45 INFO run finished id=20261225-150743-ad0531a5 plan="parity dicomweb" verdict=pass
+    parity_engines_test.go:128: parity: 4 steps, 14 assertions, verdict pass, identical from CLI and web UI
+--- PASS: TestRealCLIAndWebGiveTheSameResult (6.53s)
+    --- PASS: TestRealCLIAndWebGiveTheSameResult/dimse-tls (2.83s)
+    --- PASS: TestRealCLIAndWebGiveTheSameResult/dicomweb-tls-bearer (3.69s)
+=== RUN   TestCLIAndWebGiveTheSameResult
+target: web (dicomweb https://pacs.lab.example/dicom-web, auth bearer, class lab)
+passed   good                     validate  1 files: 0 errors, 0 warnings, 0 engine errors; verdict pass
+failed   bad                      validate  1 files: 1 errors, 0 warnings, 0 engine errors; verdict fail
+failed   q                        qido      engine error: engine error: worker qido: unparseable output: EOF
+identity: key exchange not determined (engine: openssl tool version not recognised: "") (information only; Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps.)
+tls settings: TLS 1.2 or later; legacy cipher suites: refuse; old-version probes: allowed; client certificate: no; trust: image trust store; revocation: check (lookups off, 0 CRL file(s))
+failed TLS handshakes: 0
+revocation: engine error (policy check, OCSP response stapled: no): engine error: worker revocation-probe: unparseable output: EOF
+verdict: fail (parity)
+2026/12/25 15:07:45 INFO login ip=127.0.0.1
+2026/12/25 15:07:45 INFO target saved name=web protocol=dicomweb class=lab tls=true
+2026/12/25 15:07:45 INFO run finished id=20261225-150745-79df5ec4 plan=parity verdict=fail
+    parity_test.go:199: parity: 3 steps, 0 assertions, verdict fail, identical from CLI and web UI
+target: web (dicomweb https://pacs.lab.example/dicom-web, auth bearer, class lab)
+passed   good                     validate  1 files: 0 errors, 0 warnings, 0 engine errors; verdict pass
+failed   bad                      validate  1 files: 1 errors, 0 warnings, 0 engine errors; verdict fail
+failed   q                        qido      engine error: engine error: worker qido: unparseable output: EOF
+identity: key exchange not determined (engine: openssl tool version not recognised: "") (information only; Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps.)
+tls settings: TLS 1.2 or later; legacy cipher suites: refuse; old-version probes: allowed; client certificate: no; trust: image trust store; revocation: check (lookups off, 0 CRL file(s))
+failed TLS handshakes: 0
+revocation: engine error (policy check, OCSP response stapled: no): engine error: worker revocation-probe: unparseable output: EOF
+verdict: fail (parity)
+2026/12/25 15:07:45 INFO login ip=127.0.0.1
+2026/12/25 15:07:45 INFO target saved name=web protocol=dicomweb class=production tls=true
+2026/12/25 15:07:45 INFO run finished id=20261225-150745-5f0a027d plan=parity verdict=fail
+--- PASS: TestCLIAndWebGiveTheSameResult (0.04s)
+PASS
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/cmd/libredvt	6.618s
+=== RUN   TestAssociateOutputSchemaFailsClosed
+--- PASS: TestAssociateOutputSchemaFailsClosed (4.04s)
+=== RUN   TestAssociateTLSArgumentsArePathsOnly
+--- PASS: TestAssociateTLSArgumentsArePathsOnly (0.00s)
+=== RUN   TestTLSProbeOutputSchemaAndNoCredentials
+--- PASS: TestTLSProbeOutputSchemaAndNoCredentials (4.02s)
+=== RUN   TestQidoOutputSchemaFailsClosed
+--- PASS: TestQidoOutputSchemaFailsClosed (0.03s)
+=== RUN   TestWadoOutputSchemaFailsClosed
+--- PASS: TestWadoOutputSchemaFailsClosed (0.01s)
+=== RUN   TestStowOutputSchemaFailsClosed
+--- PASS: TestStowOutputSchemaFailsClosed (0.01s)
+=== RUN   TestDICOMwebWorkerFailuresAreEngineErrors
+--- PASS: TestDICOMwebWorkerFailuresAreEngineErrors (4.01s)
+=== RUN   TestTLSProbeWebSchema
+--- PASS: TestTLSProbeWebSchema (0.01s)
+=== RUN   TestParseDciodvfyRealOutput
+--- PASS: TestParseDciodvfyRealOutput (0.00s)
+=== RUN   TestParseDcentvfyRealOutput
+--- PASS: TestParseDcentvfyRealOutput (0.00s)
+=== RUN   TestDicom3toolsUntrustworthyOutputIsEngineError
+--- PASS: TestDicom3toolsUntrustworthyOutputIsEngineError (0.00s)
+=== RUN   TestValidateNonDICOMNotPassedToIODValidators
+--- PASS: TestValidateNonDICOMNotPassedToIODValidators (0.00s)
+=== RUN   TestValidateEngineFailuresNeverPass
+=== RUN   TestValidateEngineFailuresNeverPass/dciodvfy_missing
+=== RUN   TestValidateEngineFailuresNeverPass/dciodvfy_crashes
+=== RUN   TestValidateEngineFailuresNeverPass/dciodvfy_hangs
+=== RUN   TestValidateEngineFailuresNeverPass/dciodvfy_garbage
+=== RUN   TestValidateEngineFailuresNeverPass/worker_crashes
+=== RUN   TestValidateEngineFailuresNeverPass/worker_garbage
+=== RUN   TestValidateEngineFailuresNeverPass/worker_hangs
+=== RUN   TestValidateEngineFailuresNeverPass/worker_drops_results
+--- PASS: TestValidateEngineFailuresNeverPass (20.03s)
+    --- PASS: TestValidateEngineFailuresNeverPass/dciodvfy_missing (0.00s)
+    --- PASS: TestValidateEngineFailuresNeverPass/dciodvfy_crashes (0.00s)
+    --- PASS: TestValidateEngineFailuresNeverPass/dciodvfy_hangs (10.01s)
+    --- PASS: TestValidateEngineFailuresNeverPass/dciodvfy_garbage (0.00s)
+    --- PASS: TestValidateEngineFailuresNeverPass/worker_crashes (0.00s)
+    --- PASS: TestValidateEngineFailuresNeverPass/worker_garbage (0.00s)
+    --- PASS: TestValidateEngineFailuresNeverPass/worker_hangs (10.01s)
+    --- PASS: TestValidateEngineFailuresNeverPass/worker_drops_results (0.00s)
+=== RUN   TestVersionsReported
+--- PASS: TestVersionsReported (0.00s)
+=== RUN   TestPeerTimeoutPassedAndBounded
+--- PASS: TestPeerTimeoutPassedAndBounded (18.50s)
+=== RUN   TestWorkerSendsLibreDVTIdentification
+--- PASS: TestWorkerSendsLibreDVTIdentification (2.35s)
+=== RUN   TestImplementationIdentification
+--- PASS: TestImplementationIdentification (0.00s)
+=== RUN   TestEnginePositiveControlsPerFile
+--- PASS: TestEnginePositiveControlsPerFile (9.13s)
+=== RUN   TestEnginePositiveControlConsistency
+--- PASS: TestEnginePositiveControlConsistency (1.79s)
+=== RUN   TestOpenSSLSelfCheck
+--- PASS: TestOpenSSLSelfCheck (0.46s)
+=== RUN   TestEngineVersionsAndBuiltInStandard
+--- PASS: TestEngineVersionsAndBuiltInStandard (0.45s)
+=== RUN   TestMwlMaskedCallWithholdsWorkerText
+--- PASS: TestMwlMaskedCallWithholdsWorkerText (0.01s)
+=== RUN   TestMwlArguments
+--- PASS: TestMwlArguments (0.00s)
+=== RUN   TestParseSClientRecordedOutput
+--- PASS: TestParseSClientRecordedOutput (0.00s)
+=== RUN   TestParseSClientEngineErrors
+--- PASS: TestParseSClientEngineErrors (0.00s)
+=== RUN   TestGroupClassTable
+--- PASS: TestGroupClassTable (0.00s)
+=== RUN   TestCheckOpenSSL
+--- PASS: TestCheckOpenSSL (0.00s)
+=== RUN   TestCertAlgorithms
+--- PASS: TestCertAlgorithms (0.47s)
+=== RUN   TestCertAlgorithmsMLDSA
+--- PASS: TestCertAlgorithmsMLDSA (0.00s)
+=== RUN   TestAuthSummary
+--- PASS: TestAuthSummary (0.00s)
+=== RUN   TestSigTypeStatus
+--- PASS: TestSigTypeStatus (0.00s)
+=== RUN   TestPQProbeWorkerContract
+--- PASS: TestPQProbeWorkerContract (0.03s)
+=== RUN   TestParseSClientTLS12Offer
+--- PASS: TestParseSClientTLS12Offer (0.00s)
+=== RUN   TestDecodeProbeRecorded
+--- PASS: TestDecodeProbeRecorded (0.00s)
+=== RUN   TestDecodeProbeErrors
+--- PASS: TestDecodeProbeErrors (0.00s)
+=== RUN   TestCheckRevocationRecorded
+--- PASS: TestCheckRevocationRecorded (0.02s)
+=== RUN   TestCheckRevocationCases
+--- PASS: TestCheckRevocationCases (0.05s)
+=== RUN   TestRevocationLookups
+--- PASS: TestRevocationLookups (0.01s)
+=== RUN   TestWorkerNeverGetsSecretsOnArgvOrEnv
+=== RUN   TestWorkerNeverGetsSecretsOnArgvOrEnv/environment
+=== RUN   TestWorkerNeverGetsSecretsOnArgvOrEnv/raw_argument
+=== RUN   TestWorkerNeverGetsSecretsOnArgvOrEnv/base64_argument
+--- PASS: TestWorkerNeverGetsSecretsOnArgvOrEnv (0.00s)
+    --- PASS: TestWorkerNeverGetsSecretsOnArgvOrEnv/environment (0.00s)
+    --- PASS: TestWorkerNeverGetsSecretsOnArgvOrEnv/raw_argument (0.00s)
+    --- PASS: TestWorkerNeverGetsSecretsOnArgvOrEnv/base64_argument (0.00s)
+=== RUN   TestTLSLegacyCipherArgs
+--- PASS: TestTLSLegacyCipherArgs (0.00s)
+PASS
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/engine	65.467s
+=== RUN   TestPKIDefaultsToP384AndOffersKeyAlgorithms
+--- PASS: TestPKIDefaultsToP384AndOffersKeyAlgorithms (0.08s)
+=== RUN   TestWebConcurrencyMeasurement
+--- PASS: TestWebConcurrencyMeasurement (0.54s)
+PASS
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/fakepeer	0.623s
+=== RUN   TestBundledExamplePlans
+--- PASS: TestBundledExamplePlans (0.00s)
+=== RUN   TestBundledPQCReadinessPlans
+--- PASS: TestBundledPQCReadinessPlans (0.00s)
+=== RUN   TestParseGoodPlan
+--- PASS: TestParseGoodPlan (0.00s)
+=== RUN   TestParseRejectsMistakesBeforeRunning
+--- PASS: TestParseRejectsMistakesBeforeRunning (0.00s)
+=== RUN   TestResolveFilesEveryPatternMustMatch
+--- PASS: TestResolveFilesEveryPatternMustMatch (0.00s)
+=== RUN   TestValidAET
+--- PASS: TestValidAET (0.00s)
+=== RUN   TestMWLPlanFields
+--- PASS: TestMWLPlanFields (0.00s)
+=== RUN   TestDateRangeDays
+--- PASS: TestDateRangeDays (0.00s)
+=== RUN   TestMppsSchema
+--- PASS: TestMppsSchema (0.00s)
+=== RUN   TestParseV02StepTypes
+--- PASS: TestParseV02StepTypes (0.00s)
+=== RUN   TestV02PlanRulesRejectBeforeRunning
+--- PASS: TestV02PlanRulesRejectBeforeRunning (0.00s)
+=== RUN   TestCheckTargetMatchesStepTypeToProtocol
+--- PASS: TestCheckTargetMatchesStepTypeToProtocol (0.00s)
+=== RUN   TestBundledV01PlanParsesUnchanged
+--- PASS: TestBundledV01PlanParsesUnchanged (0.00s)
+PASS
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/plan	0.012s
+=== RUN   TestTokenAndEncodingsAreRedacted
+--- PASS: TestTokenAndEncodingsAreRedacted (0.00s)
+=== RUN   TestPEMKeyIsRedacted
+--- PASS: TestPEMKeyIsRedacted (0.00s)
+=== RUN   TestShortFormsAndNilSet
+--- PASS: TestShortFormsAndNilSet (0.00s)
+PASS
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/redact	0.003s
+=== RUN   TestReportsShowProbes
+--- PASS: TestReportsShowProbes (0.00s)
+=== RUN   TestNoQuantumSafeWording
+--- PASS: TestNoQuantumSafeWording (0.01s)
+=== RUN   TestReportsShowAuthentication
+--- PASS: TestReportsShowAuthentication (0.00s)
+=== RUN   TestReportPrintsAllEvidence
+--- PASS: TestReportPrintsAllEvidence (0.00s)
+=== RUN   TestRenderScansEveryArtefactBeforeWriting
+--- PASS: TestRenderScansEveryArtefactBeforeWriting (0.00s)
+=== RUN   TestJUnit
+--- PASS: TestJUnit (0.00s)
+=== RUN   TestHTMLReportSelfContained
+--- PASS: TestHTMLReportSelfContained (0.00s)
+=== RUN   TestStoredV01RunLoadsAndRendersUnchanged
+--- PASS: TestStoredV01RunLoadsAndRendersUnchanged (0.00s)
+=== RUN   TestReportsShowRealDIMSEAndTLSEvidence
+    report_v02_test.go:283: HTML fields checked: 80, JUnit fields checked: 38
+--- PASS: TestReportsShowRealDIMSEAndTLSEvidence (0.00s)
+=== RUN   TestReportsShowRealDICOMwebEvidence
+    report_v02_test.go:313: HTML fields checked: 1124, JUnit fields checked: 437
+--- PASS: TestReportsShowRealDICOMwebEvidence (0.01s)
+=== RUN   TestReportsShowFailuresTargetAndIdentity
+--- PASS: TestReportsShowFailuresTargetAndIdentity (0.00s)
+=== RUN   TestEndpointIdentity
+--- PASS: TestEndpointIdentity (0.00s)
+PASS
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/report	0.041s
+=== RUN   TestDecideStepVerdictRule
+--- PASS: TestDecideStepVerdictRule (0.00s)
+=== RUN   TestApplyEvidenceSetsStatusFromVerdictOnly
+--- PASS: TestApplyEvidenceSetsStatusFromVerdictOnly (0.00s)
+=== RUN   TestEvidenceCheckClosedValueSets
+--- PASS: TestEvidenceCheckClosedValueSets (0.00s)
+=== RUN   TestEvidenceFieldNamesMatchTheModel
+--- PASS: TestEvidenceFieldNamesMatchTheModel (0.00s)
+=== RUN   TestV01StepsKeepTheirJSON
+--- PASS: TestV01StepsKeepTheirJSON (0.00s)
+=== RUN   TestDecideVerdictRules
+--- PASS: TestDecideVerdictRules (0.00s)
+=== RUN   TestValidationFinish
+--- PASS: TestValidationFinish (0.00s)
+=== RUN   TestRunFinish
+--- PASS: TestRunFinish (0.00s)
+PASS
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/result	0.003s
+=== RUN   TestRealAssociateNegotiation
+--- PASS: TestRealAssociateNegotiation (11.43s)
+=== RUN   TestRealAssociateRejectAbortCloseGarbageSilence
+--- PASS: TestRealAssociateRejectAbortCloseGarbageSilence (5.95s)
+=== RUN   TestRealTLSVerification
+--- PASS: TestRealTLSVerification (13.89s)
+=== RUN   TestRealTLSVersions
+--- PASS: TestRealTLSVersions (4.93s)
+=== RUN   TestRealMutualTLS
+--- PASS: TestRealMutualTLS (4.55s)
+=== RUN   TestRealV01EchoOverTLS
+--- PASS: TestRealV01EchoOverTLS (2.35s)
+=== RUN   TestRealTLSReject
+--- PASS: TestRealTLSReject (8.97s)
+=== RUN   TestRealSCPTLSDuringMove
+--- PASS: TestRealSCPTLSDuringMove (6.05s)
+=== RUN   TestRealV01RejectReadsTheRJ
+--- PASS: TestRealV01RejectReadsTheRJ (35.79s)
+=== RUN   TestRealLegacyCiphers
+    assoc_engines_test.go:657: legacy-only peer, allow: worker reported AES128-GCM-SHA256, peer recorded TLS_RSA_WITH_AES_128_GCM_SHA256
+--- PASS: TestRealLegacyCiphers (4.12s)
+=== RUN   TestRealOldVersionProbesRefused
+--- PASS: TestRealOldVersionProbesRefused (1.81s)
+=== RUN   TestRealDICOMwebHappyPath
+    dicomweb_engines_test.go:147:   stow         pass     39 assertion(s) checked; verdict pass | 6 of 6 files stored and referenced by the target
+    dicomweb_engines_test.go:147:   qido-studies pass     18 assertion(s) checked; verdict pass | 4 search request(s), 4 object(s) returned at level studies
+    dicomweb_engines_test.go:147:   qido-series  pass     18 assertion(s) checked; verdict pass | 4 search request(s), 4 object(s) returned at level series
+    dicomweb_engines_test.go:147:   qido-instances pass     25 assertion(s) checked; verdict pass | 6 search request(s), 6 object(s) returned at level instances
+    dicomweb_engines_test.go:147:   qido-patient pass     6 assertion(s) checked; verdict pass | 1 search request(s), 1 object(s) returned at level studies
+    dicomweb_engines_test.go:147:   qido-paged   pass     12 assertion(s) checked; verdict pass | 3 search request(s), 4 object(s) returned at level studies
+    dicomweb_engines_test.go:147:   qido-none    pass     1 assertion(s) checked; verdict pass | 1 search request(s), 0 object(s) returned at level studies
+    dicomweb_engines_test.go:147:   wado-store   pass     27 assertion(s) checked; verdict pass
+    dicomweb_engines_test.go:147:   wado-ts      pass     7 assertion(s) checked; verdict pass
+    dicomweb_engines_test.go:147:   wado-meta    pass     8 assertion(s) checked; verdict pass
+--- PASS: TestRealDICOMwebHappyPath (4.91s)
+=== RUN   TestRealQidoMalformedResponsesFail
+=== RUN   TestRealQidoMalformedResponsesFail//qido
+    dicomweb_engines_test.go:249:   q            pass     7 assertion(s) checked; verdict pass | 1 search request(s), 1 object(s) returned at level studies
+=== RUN   TestRealQidoMalformedResponsesFail//qido#01
+    dicomweb_engines_test.go:249:   q            pass     11 assertion(s) checked; verdict pass | 3 search request(s), 4 object(s) returned at level studies
+=== RUN   TestRealQidoMalformedResponsesFail/qido-drop-first/qido
+    dicomweb_engines_test.go:249:   q            fail     fail qido.status http://127.0.0.1:38651/dicom-web/studies?PatientID=1CT1: expected 200, got 204 PS3.18: 200 with matches; 204 means no match | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected present, got missing  | 1 search request(s), 0 object(s) returned at level studies
+=== RUN   TestRealQidoMalformedResponsesFail/qido-ctype-json/qido
+    dicomweb_engines_test.go:249:   q            fail     fail qido.content_type http://127.0.0.1:39749/dicom-web/studies?PatientID=1CT1: expected application/dicom+json, got application/json  | 1 search request(s), 1 object(s) returned at level studies
+=== RUN   TestRealQidoMalformedResponsesFail/qido-bad-json/qido
+    dicomweb_engines_test.go:249:   q            fail     fail qido.json http://127.0.0.1:44151/dicom-web/studies?PatientID=1CT1: expected JSON array of DICOM JSON objects, got invalid not JSON: JSONDecodeError PS3.18 Annex F | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected present, got missing  | 1 search request(s), 0 object(s) returned at level studies
+=== RUN   TestRealQidoMalformedResponsesFail/qido-html/qido
+    dicomweb_engines_test.go:249:   q            fail     fail qido.content_type http://127.0.0.1:36287/dicom-web/studies?PatientID=1CT1: expected application/dicom+json, got text/html  | fail qido.json http://127.0.0.1:36287/dicom-web/studies?PatientID=1CT1: expected JSON array of DICOM JSON objects, got invalid not JSON: JSONDecodeError PS3.18 Annex F | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected present, got missing  | 1 search request(s), 0 object(s) returned at level studies
+=== RUN   TestRealQidoMalformedResponsesFail/qido-204/qido
+    dicomweb_engines_test.go:249:   q            fail     fail qido.status http://127.0.0.1:37891/dicom-web/studies?PatientID=1CT1: expected 200, got 204 PS3.18: 200 with matches; 204 means no match | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected present, got missing  | 1 search request(s), 0 object(s) returned at level studies
+=== RUN   TestRealQidoMalformedResponsesFail/qido-500/qido
+    dicomweb_engines_test.go:249:   q            fail     fail qido.status http://127.0.0.1:44619/dicom-web/studies?PatientID=1CT1: expected 200, got 500 PS3.18: 200 with matches; 204 means no match | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected present, got missing  | 1 search request(s), 0 object(s) returned at level studies
+=== RUN   TestRealQidoMalformedResponsesFail/qido-no-unique-key/qido
+    dicomweb_engines_test.go:249:   q            fail     fail qido.object.unique_key object 1: expected 0020000D with a value, got missing  | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected present, got missing  | 1 search request(s), 1 object(s) returned at level studies
+=== RUN   TestRealQidoMalformedResponsesFail/qido-wrong-patient/qido
+    dicomweb_engines_test.go:249:   q            fail     fail qido.object.match 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected PatientID = 1CT1, got OTHER-PATIENT returned object does not match the query | 1 search request(s), 1 object(s) returned at level studies
+=== RUN   TestRealQidoMalformedResponsesFail/qido-ignore-limit/qido
+    dicomweb_engines_test.go:249:   q            fail     fail qido.page.size http://127.0.0.1:43123/dicom-web/studies?limit=2&offset=0: expected at most 2 objects, got 4  | 1 search request(s), 4 object(s) returned at level studies
+=== RUN   TestRealQidoMalformedResponsesFail/qido-endless/qido
+    dicomweb_engines_test.go:249:   q            fail     limit error: the target was still returning full pages after limits.max_pages (3) pages | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected present, got missing  | 3 search request(s), 6 object(s) returned at level studies
+=== RUN   TestRealQidoMalformedResponsesFail/qido-huge-json/qido
+    dicomweb_engines_test.go:249:   q            fail     limit error: GET http://127.0.0.1:43775/dicom-web/studies?PatientID=1CT1: DICOM JSON document larger than the limit (65536 bytes) | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected present, got missing  | 1 search request(s), 0 object(s) returned at level studies
+=== RUN   TestRealQidoMalformedResponsesFail/qido-stream-big/qido
+    dicomweb_engines_test.go:249:   q            fail     limit error: GET http://127.0.0.1:40379/dicom-web/studies?PatientID=1CT1: response body larger than the limit (1048576 bytes) | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected present, got missing  | 1 search request(s), 0 object(s) returned at level studies
+=== RUN   TestRealQidoMalformedResponsesFail/redirect/qido
+    dicomweb_engines_test.go:249:   q            fail     protocol error: GET http://127.0.0.1:45447/dicom-web/studies?PatientID=1CT1: HTTP 302 redirect to "http://127.0.0.1:46559/dicom-web/dicom-web/studies" was not followed | fail qido.status http://127.0.0.1:45447/dicom-web/studies?PatientID=1CT1: expected 200, got 302 PS3.18: 200 with matches; 204 means no match | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected present, got missing  | 1 search request(s), 0 object(s) returned at level studies
+=== RUN   TestRealQidoMalformedResponsesFail/http-malformed/qido
+    dicomweb_engines_test.go:249:   q            fail     protocol error: GET http://127.0.0.1:36479/dicom-web/studies?PatientID=1CT1: malformed HTTP response: BadStatusLine: SSH-2.0-not-http
+         | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected present, got missing  | 1 search request(s), 0 object(s) returned at level studies
+=== RUN   TestRealQidoMalformedResponsesFail/truncated-body/qido
+    dicomweb_engines_test.go:249:   q            fail     protocol error: GET http://127.0.0.1:45721/dicom-web/studies?PatientID=1CT1: truncated response body (13 bytes, more expected) | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected present, got missing  | 1 search request(s), 0 object(s) returned at level studies
+--- PASS: TestRealQidoMalformedResponsesFail (11.91s)
+    --- PASS: TestRealQidoMalformedResponsesFail//qido (0.71s)
+    --- PASS: TestRealQidoMalformedResponsesFail//qido#01 (0.65s)
+    --- PASS: TestRealQidoMalformedResponsesFail/qido-drop-first/qido (0.71s)
+    --- PASS: TestRealQidoMalformedResponsesFail/qido-ctype-json/qido (0.73s)
+    --- PASS: TestRealQidoMalformedResponsesFail/qido-bad-json/qido (0.72s)
+    --- PASS: TestRealQidoMalformedResponsesFail/qido-html/qido (0.72s)
+    --- PASS: TestRealQidoMalformedResponsesFail/qido-204/qido (0.71s)
+    --- PASS: TestRealQidoMalformedResponsesFail/qido-500/qido (0.71s)
+    --- PASS: TestRealQidoMalformedResponsesFail/qido-no-unique-key/qido (0.72s)
+    --- PASS: TestRealQidoMalformedResponsesFail/qido-wrong-patient/qido (0.71s)
+    --- PASS: TestRealQidoMalformedResponsesFail/qido-ignore-limit/qido (0.63s)
+    --- PASS: TestRealQidoMalformedResponsesFail/qido-endless/qido (0.65s)
+    --- PASS: TestRealQidoMalformedResponsesFail/qido-huge-json/qido (0.73s)
+    --- PASS: TestRealQidoMalformedResponsesFail/qido-stream-big/qido (0.71s)
+    --- PASS: TestRealQidoMalformedResponsesFail/redirect/qido (0.71s)
+    --- PASS: TestRealQidoMalformedResponsesFail/http-malformed/qido (0.70s)
+    --- PASS: TestRealQidoMalformedResponsesFail/truncated-body/qido (0.71s)
+=== RUN   TestRealWadoMalformedResponsesFail
+=== RUN   TestRealWadoMalformedResponsesFail//a
+    dicomweb_engines_test.go:301:   w            pass     6 assertion(s) checked; verdict pass
+=== RUN   TestRealWadoMalformedResponsesFail//b
+    dicomweb_engines_test.go:301:   w            pass     7 assertion(s) checked; verdict pass
+=== RUN   TestRealWadoMalformedResponsesFail//c
+    dicomweb_engines_test.go:301:   w            pass     6 assertion(s) checked; verdict pass
+=== RUN   TestRealWadoMalformedResponsesFail/wado-boundary-in-data/d
+    dicomweb_engines_test.go:301:   w            pass     6 assertion(s) checked; verdict pass
+=== RUN   TestRealWadoMalformedResponsesFail/wado-truncated/e
+    dicomweb_engines_test.go:301:   w            fail     protocol error: GET http://127.0.0.1:37419/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: multipart: part 1: no closing boundary delimiter (truncated body) | fail wado.uid.set 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected received once, got missing 
+=== RUN   TestRealWadoMalformedResponsesFail/wado-bad-boundary/f
+    dicomweb_engines_test.go:301:   w            fail     protocol error: GET http://127.0.0.1:33119/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: multipart: the body does not contain the boundary from the Content-Type | fail wado.uid.set 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected received once, got missing 
+=== RUN   TestRealWadoMalformedResponsesFail/wado-octet/g
+    dicomweb_engines_test.go:301:   w            fail     protocol error: http://127.0.0.1:35741/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322 part 1: part Content-Type is application/octet-stream, not application/dicom | fail wado.part.content_type http://127.0.0.1:35741/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322 part 1: expected application/dicom, got application/octet-stream  | fail wado.uid.set 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected received once, got missing 
+=== RUN   TestRealWadoMalformedResponsesFail/wado-garbage-part/h
+    dicomweb_engines_test.go:301:   w            fail     protocol error: http://127.0.0.1:46345/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322 part 1: not a DICOM Part 10 object: InvalidDicomError | fail wado.uid.set 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected received once, got missing 
+=== RUN   TestRealWadoMalformedResponsesFail/wado-drop-one/i
+    dicomweb_engines_test.go:301:   w            fail     fail wado.uid.set 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected received once, got missing 
+=== RUN   TestRealWadoMalformedResponsesFail/wado-extra-one/j
+    dicomweb_engines_test.go:301:   w            fail     fail wado.uid.set 1.2.826.0.1.3680043.2.1143.6234428899086018376578420169896863246: expected not expected, got received unexpected instance
+=== RUN   TestRealWadoMalformedResponsesFail/wado-duplicate/k
+    dicomweb_engines_test.go:301:   w            fail     fail wado.uid.set 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected received once, got received 2 times 
+=== RUN   TestRealWadoMalformedResponsesFail/wado-ignore-ts/l
+    dicomweb_engines_test.go:301:   w            fail     fail wado.part.transfer_syntax 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected 1.2.840.10008.1.2.4.70, got 1.2.840.10008.1.2.1 File Meta Transfer Syntax UID | fail wado.part.ts_header 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected 1.2.840.10008.1.2.1, got 1.2.840.10008.1.2.4.70 transfer-syntax parameter of the part's Content-Type
+=== RUN   TestRealWadoMalformedResponsesFail/wado-ts-header/m
+    dicomweb_engines_test.go:301:   w            fail     fail wado.part.ts_header 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected 1.2.840.10008.1.2.1, got 1.2.840.10008.1.2 transfer-syntax parameter of the part's Content-Type
+=== RUN   TestRealWadoMalformedResponsesFail/wado-alter-pixel/n
+    dicomweb_engines_test.go:301:   w            fail     fail wado.pixels fixtures/ct_explicit_le.dcm: expected pixel data identical to the sent file, got pixel data differs 
+=== RUN   TestRealWadoMalformedResponsesFail/wado-206/o
+    dicomweb_engines_test.go:301:   w            fail     fail wado.status http://127.0.0.1:39529/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected 200, got 206  | fail wado.uid.set 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected received once, got missing 
+=== RUN   TestRealWadoMalformedResponsesFail/wado-404/p
+    dicomweb_engines_test.go:301:   w            fail     fail wado.status http://127.0.0.1:42113/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected 200, got 404  | fail wado.uid.set 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected received once, got missing 
+=== RUN   TestRealWadoMalformedResponsesFail/wado-503/q
+    dicomweb_engines_test.go:301:   w            fail     fail wado.status http://127.0.0.1:35441/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected 200, got 503  | fail wado.uid.set 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected received once, got missing 
+=== RUN   TestRealWadoMalformedResponsesFail/wado-not-multipart/r
+    dicomweb_engines_test.go:301:   w            fail     protocol error: GET http://127.0.0.1:32979/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: multipart: Content-Type is application/dicom, not multipart/related | fail wado.uid.set 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected received once, got missing 
+=== RUN   TestRealWadoMalformedResponsesFail/wado-many-parts/s
+    dicomweb_engines_test.go:301:   w            fail     limit error: GET http://127.0.0.1:38887/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: more than 2 parts (limit) | fail wado.uid.set 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected received once, got missing 
+=== RUN   TestRealWadoMalformedResponsesFail//t
+    dicomweb_engines_test.go:301:   w            fail     limit error: GET http://127.0.0.1:44189/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: part 1 is larger than the limit (1024 bytes) | fail wado.uid.set 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected received once, got missing 
+=== RUN   TestRealWadoMalformedResponsesFail/meta-drop-one/u
+    dicomweb_engines_test.go:301:   w            fail     fail wado.metadata.instance 1.2.826.0.1.3680043.8.498.33398961699581875222868204465690831265: expected in the metadata once, got 0 times  | fail wado.metadata.attribute 1.2.826.0.1.3680043.8.498.33398961699581875222868204465690831265 PatientID: expected ["4MR1"], got (instance missing) value in the original file vs. the metadata
+=== RUN   TestRealWadoMalformedResponsesFail/meta-wrong-patient/v
+    dicomweb_engines_test.go:301:   w            fail     fail wado.metadata.attribute 1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457 PatientID: expected ["4MR1"], got ["OTHER-PATIENT"] value in the original file vs. the metadata | fail wado.metadata.attribute 1.2.826.0.1.3680043.8.498.33398961699581875222868204465690831265 PatientID: expected ["4MR1"], got ["OTHER-PATIENT"] value in the original file vs. the metadata
+=== NAME  TestRealWadoMalformedResponsesFail
+    dicomweb_engines_test.go:321:   w            pass     6 assertion(s) checked; verdict pass
+    dicomweb_engines_test.go:321:   w            fail     fail wado.validate x001-p00001.dcm: expected no errors and no engine errors, got 2 errors, 0 engine errors 
+--- PASS: TestRealWadoMalformedResponsesFail (26.24s)
+    --- PASS: TestRealWadoMalformedResponsesFail//a (1.21s)
+    --- PASS: TestRealWadoMalformedResponsesFail//b (1.21s)
+    --- PASS: TestRealWadoMalformedResponsesFail//c (0.97s)
+    --- PASS: TestRealWadoMalformedResponsesFail/wado-boundary-in-data/d (1.23s)
+    --- PASS: TestRealWadoMalformedResponsesFail/wado-truncated/e (0.88s)
+    --- PASS: TestRealWadoMalformedResponsesFail/wado-bad-boundary/f (0.88s)
+    --- PASS: TestRealWadoMalformedResponsesFail/wado-octet/g (0.88s)
+    --- PASS: TestRealWadoMalformedResponsesFail/wado-garbage-part/h (0.96s)
+    --- PASS: TestRealWadoMalformedResponsesFail/wado-drop-one/i (0.88s)
+    --- PASS: TestRealWadoMalformedResponsesFail/wado-extra-one/j (0.97s)
+    --- PASS: TestRealWadoMalformedResponsesFail/wado-duplicate/k (0.96s)
+    --- PASS: TestRealWadoMalformedResponsesFail/wado-ignore-ts/l (0.96s)
+    --- PASS: TestRealWadoMalformedResponsesFail/wado-ts-header/m (0.96s)
+    --- PASS: TestRealWadoMalformedResponsesFail/wado-alter-pixel/n (1.21s)
+    --- PASS: TestRealWadoMalformedResponsesFail/wado-206/o (0.88s)
+    --- PASS: TestRealWadoMalformedResponsesFail/wado-404/p (0.88s)
+    --- PASS: TestRealWadoMalformedResponsesFail/wado-503/q (0.88s)
+    --- PASS: TestRealWadoMalformedResponsesFail/wado-not-multipart/r (0.89s)
+    --- PASS: TestRealWadoMalformedResponsesFail/wado-many-parts/s (0.88s)
+    --- PASS: TestRealWadoMalformedResponsesFail//t (0.87s)
+    --- PASS: TestRealWadoMalformedResponsesFail/meta-drop-one/u (0.96s)
+    --- PASS: TestRealWadoMalformedResponsesFail/meta-wrong-patient/v (0.96s)
+=== RUN   TestRealStowControls
+=== RUN   TestRealStowControls//m,_fixtures/mr_rle.dcm]
+    dicomweb_engines_test.go:363:   s            pass     3 assertion(s) checked; verdict pass | 2 of 2 files stored and referenced by the target
+=== RUN   TestRealStowControls/stow-fail-one/m,_fixtures/mr_rle.dcm]
+    dicomweb_engines_test.go:363:   s            fail     fail stow.instance.failed 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected stored, got failed, Failure Reason 0xA700  | fail stow.status http://127.0.0.1:44081/dicom-web/studies: expected 200 with no failed instance, got 202 with 1 failed instance(s)  | 1 of 2 files stored and referenced by the target
+=== RUN   TestRealStowControls/stow-409/m,_fixtures/mr_rle.dcm]
+    dicomweb_engines_test.go:363:   s            fail     fail stow.instance.failed 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected stored, got failed, Failure Reason 0xA700  | fail stow.instance.failed 1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457: expected stored, got failed, Failure Reason 0xA700  | fail stow.status http://127.0.0.1:37237/dicom-web/studies: expected 200 with no failed instance, got 409 with 2 failed instance(s)  | 0 of 2 files stored and referenced by the target
+=== RUN   TestRealStowControls/stow-omit-one/m,_fixtures/mr_rle.dcm]
+    dicomweb_engines_test.go:363:   s            fail     fail stow.instance.referenced 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected in the Referenced SOP Sequence once, got missing  | 1 of 2 files stored and referenced by the target
+=== RUN   TestRealStowControls/stow-extra-ref/m,_fixtures/mr_rle.dcm]
+    dicomweb_engines_test.go:363:   s            fail     fail stow.instance.extra 1.2.3.4.5.6.7: expected not referenced, got referenced although not sent unexpected extra UID | 2 of 2 files stored and referenced by the target
+=== RUN   TestRealStowControls/stow-wrong-class/m,_fixtures/mr_rle.dcm]
+    dicomweb_engines_test.go:363:   s            fail     fail stow.instance.referenced 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected referenced with SOP Class 1.2.840.10008.5.1.4.1.1.2, got referenced with SOP Class 1.2.840.10008.5.1.4.1.1.7  | 1 of 2 files stored and referenced by the target
+=== RUN   TestRealStowControls/stow-200-with-failure/m,_fixtures/mr_rle.dcm]
+    dicomweb_engines_test.go:363:   s            fail     fail stow.instance.failed 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected stored, got failed, Failure Reason 0xC000  | fail stow.status http://127.0.0.1:44273/dicom-web/studies: expected 200 with no failed instance, got 200 with 1 failed instance(s)  | 1 of 2 files stored and referenced by the target
+=== RUN   TestRealStowControls/stow-warning/m,_fixtures/mr_rle.dcm]
+    dicomweb_engines_test.go:363:   s            fail     fail stow.instance.warning 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected no warning, got Warning Reason 0xB000 set allow_warnings to accept warnings | fail stow.status http://127.0.0.1:34833/dicom-web/studies: expected 200 with no failed instance, got 202 with 0 failed instance(s)  | 2 of 2 files stored and referenced by the target
+=== RUN   TestRealStowControls/stow-warning/],_allow_warnings:_true
+    dicomweb_engines_test.go:363:   s            pass with warnings warn stow.instance.warning 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected no warning, got Warning Reason 0xB000 allowed by allow_warnings | warn stow.status http://127.0.0.1:39129/dicom-web/studies: expected 200, got 202 accepted with warnings (allow_warnings) | 4 assertion(s) checked; verdict pass with warnings | 2 of 2 files stored and referenced by the target
+=== RUN   TestRealStowControls/stow-empty-200/m,_fixtures/mr_rle.dcm]
+    dicomweb_engines_test.go:363:   s            fail     protocol error: http://127.0.0.1:34381/dicom-web/studies: the STOW-RS response is not a DICOM JSON object (empty ) | fail stow.instance.referenced 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected in the Referenced SOP Sequence once, got missing  | fail stow.instance.referenced 1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457: expected in the Referenced SOP Sequence once, got missing  | 0 of 2 files stored and referenced by the target
+=== RUN   TestRealStowControls/stow-xml/m,_fixtures/mr_rle.dcm]
+    dicomweb_engines_test.go:363:   s            fail     protocol error: http://127.0.0.1:44731/dicom-web/studies: the STOW-RS response is not a DICOM JSON object (other_type Content-Type application/dicom+xml) | fail stow.instance.referenced 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected in the Referenced SOP Sequence once, got missing  | fail stow.instance.referenced 1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457: expected in the Referenced SOP Sequence once, got missing  | 0 of 2 files stored and referenced by the target
+=== RUN   TestRealStowControls/stow-json-array/m,_fixtures/mr_rle.dcm]
+    dicomweb_engines_test.go:363:   s            fail     protocol error: http://127.0.0.1:41567/dicom-web/studies: the STOW-RS response is not a DICOM JSON object (not_object a JSON list, not an object) | fail stow.instance.referenced 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected in the Referenced SOP Sequence once, got missing  | fail stow.instance.referenced 1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457: expected in the Referenced SOP Sequence once, got missing  | 0 of 2 files stored and referenced by the target
+=== RUN   TestRealStowControls/stow-bad-json/m,_fixtures/mr_rle.dcm]
+    dicomweb_engines_test.go:363:   s            fail     protocol error: http://127.0.0.1:38279/dicom-web/studies: the STOW-RS response is not a DICOM JSON object (invalid not JSON: JSONDecodeError) | fail stow.instance.referenced 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected in the Referenced SOP Sequence once, got missing  | fail stow.instance.referenced 1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457: expected in the Referenced SOP Sequence once, got missing  | 0 of 2 files stored and referenced by the target
+=== RUN   TestRealStowControls/stow-retrieve-other-origin/m,_fixtures/mr_rle.dcm]
+    dicomweb_engines_test.go:363:   s            pass with warnings warn stow.retrieve_url.origin http://127.0.0.1:40983/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected the target's own origin, got another origin (recorded, not requested)  | warn stow.retrieve_url.origin http://127.0.0.1:40983/dicom-web/studies/1.3.6.1.4.1.5962.1.2.4.20040826185059.5457: expected the target's own origin, got another origin (recorded, not requested)  | 5 assertion(s) checked; verdict pass with warnings | 2 of 2 files stored and referenced by the target
+=== RUN   TestRealStowControls/stow-307/m,_fixtures/mr_rle.dcm]
+    dicomweb_engines_test.go:363:   s            fail     protocol error: POST http://127.0.0.1:32799/dicom-web/studies: HTTP 307 redirect to "http://127.0.0.1:40983/dicom-web/dicom-web/studies" was not followed | protocol error: http://127.0.0.1:32799/dicom-web/studies: the STOW-RS response is not a DICOM JSON object (empty ) | fail stow.instance.referenced 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected in the Referenced SOP Sequence once, got missing  | fail stow.instance.referenced 1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457: expected in the Referenced SOP Sequence once, got missing  | fail stow.status http://127.0.0.1:32799/dicom-web/studies: expected 200 with no failed instance, got 307 with 0 failed instance(s)  | 0 of 2 files stored and referenced by the target
+=== RUN   TestRealStowControls/stow-alter-stored/,_verify_retrieve:_true
+    dicomweb_engines_test.go:363:   s            fail     fail stow.verify.pixels fixtures/ct_explicit_le.dcm: expected pixel data identical to the sent file, got pixel data differs  | fail stow.verify.pixels fixtures/mr_rle.dcm: expected pixel data identical to the sent file, got pixel data differs  | 2 of 2 files stored and referenced by the target
+=== NAME  TestRealStowControls
+    dicomweb_engines_test.go:389:   s            fail     config error: junk.dcm: not a readable DICOM Part 10 file (not a DICOM file); nothing was sent
+    dicomweb_engines_test.go:397:   stow         fail     guard error: refused: stow steps only run against targets of class lab; web is production
+    dicomweb_engines_test.go:397:   qido-studies fail     guard error: refused: qido steps only run against targets of class lab; web is production
+    dicomweb_engines_test.go:397:   qido-series  fail     guard error: refused: qido steps only run against targets of class lab; web is production
+    dicomweb_engines_test.go:397:   qido-instances fail     guard error: refused: qido steps only run against targets of class lab; web is production
+    dicomweb_engines_test.go:397:   qido-patient fail     guard error: refused: qido steps only run against targets of class lab; web is production
+    dicomweb_engines_test.go:397:   qido-paged   fail     guard error: refused: qido steps only run against targets of class lab; web is production
+    dicomweb_engines_test.go:397:   qido-none    fail     guard error: refused: qido steps only run against targets of class lab; web is production
+    dicomweb_engines_test.go:397:   wado-store   fail     guard error: refused: wado steps only run against targets of class lab; web is production
+    dicomweb_engines_test.go:397:   wado-ts      fail     guard error: refused: wado steps only run against targets of class lab; web is production
+    dicomweb_engines_test.go:397:   wado-meta    fail     guard error: refused: wado steps only run against targets of class lab; web is production
+    dicomweb_engines_test.go:397:   stow         fail     guard error: refused: stow steps only run against targets of class lab; web is 
+    dicomweb_engines_test.go:397:   qido-studies fail     guard error: refused: qido steps only run against targets of class lab; web is 
+    dicomweb_engines_test.go:397:   qido-series  fail     guard error: refused: qido steps only run against targets of class lab; web is 
+    dicomweb_engines_test.go:397:   qido-instances fail     guard error: refused: qido steps only run against targets of class lab; web is 
+    dicomweb_engines_test.go:397:   qido-patient fail     guard error: refused: qido steps only run against targets of class lab; web is 
+    dicomweb_engines_test.go:397:   qido-paged   fail     guard error: refused: qido steps only run against targets of class lab; web is 
+    dicomweb_engines_test.go:397:   qido-none    fail     guard error: refused: qido steps only run against targets of class lab; web is 
+    dicomweb_engines_test.go:397:   wado-store   fail     guard error: refused: wado steps only run against targets of class lab; web is 
+    dicomweb_engines_test.go:397:   wado-ts      fail     guard error: refused: wado steps only run against targets of class lab; web is 
+    dicomweb_engines_test.go:397:   wado-meta    fail     guard error: refused: wado steps only run against targets of class lab; web is 
+--- PASS: TestRealStowControls (17.54s)
+    --- PASS: TestRealStowControls//m,_fixtures/mr_rle.dcm] (0.97s)
+    --- PASS: TestRealStowControls/stow-fail-one/m,_fixtures/mr_rle.dcm] (0.96s)
+    --- PASS: TestRealStowControls/stow-409/m,_fixtures/mr_rle.dcm] (0.97s)
+    --- PASS: TestRealStowControls/stow-omit-one/m,_fixtures/mr_rle.dcm] (0.97s)
+    --- PASS: TestRealStowControls/stow-extra-ref/m,_fixtures/mr_rle.dcm] (0.96s)
+    --- PASS: TestRealStowControls/stow-wrong-class/m,_fixtures/mr_rle.dcm] (0.97s)
+    --- PASS: TestRealStowControls/stow-200-with-failure/m,_fixtures/mr_rle.dcm] (0.97s)
+    --- PASS: TestRealStowControls/stow-warning/m,_fixtures/mr_rle.dcm] (0.96s)
+    --- PASS: TestRealStowControls/stow-warning/],_allow_warnings:_true (0.97s)
+    --- PASS: TestRealStowControls/stow-empty-200/m,_fixtures/mr_rle.dcm] (0.96s)
+    --- PASS: TestRealStowControls/stow-xml/m,_fixtures/mr_rle.dcm] (0.96s)
+    --- PASS: TestRealStowControls/stow-json-array/m,_fixtures/mr_rle.dcm] (0.96s)
+    --- PASS: TestRealStowControls/stow-bad-json/m,_fixtures/mr_rle.dcm] (0.96s)
+    --- PASS: TestRealStowControls/stow-retrieve-other-origin/m,_fixtures/mr_rle.dcm] (0.97s)
+    --- PASS: TestRealStowControls/stow-307/m,_fixtures/mr_rle.dcm] (0.96s)
+    --- PASS: TestRealStowControls/stow-alter-stored/,_verify_retrieve:_true (1.48s)
+=== RUN   TestRealDICOMwebOverTLS
+    dicomweb_engines_test.go:436:   q            pass     6 assertion(s) checked; verdict pass | 1 search request(s), 1 object(s) returned at level studies | TLS: TLSv1.3 TLS_AES_128_GCM_SHA256, certificate verified; peer subject "O=LibreDVT test PKI,CN=web", issuer "O=LibreDVT test PKI,CN=test-root-ca", SAN DNS [], SAN IP [127.0.0.1], valid 2026-12-25T14:10:19.000Z to 2026-12-26T15:10:19.000Z, SHA-256 60792f5fefca0912ad9adc5ba49ebbf121f40d9ba58c5d182627850f1754a1bf; client certificate offered: false
+2026/12/25 15:10:21 http: TLS handshake error from 127.0.0.1:47054: local error: tls: bad record MAC
+2026/12/25 15:10:21 http: TLS handshake error from 127.0.0.1:47070: local error: tls: bad record MAC
+2026/12/25 15:10:21 http: TLS handshake error from 127.0.0.1:47076: local error: tls: bad record MAC
+    dicomweb_engines_test.go:448:   q            fail     tls error: GET https://127.0.0.1:39375/dicom-web/studies?PatientID=1CT1: certificate verification failed: Hostname mismatch, certificate is not valid for 'other.test'. (code 62) | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected present, got missing  | 1 search request(s), 0 object(s) returned at level studies
+2026/12/25 15:10:22 http: TLS handshake error from 127.0.0.1:47092: local error: tls: bad record MAC
+2026/12/25 15:10:22 http: TLS handshake error from 127.0.0.1:47106: local error: tls: bad record MAC
+2026/12/25 15:10:22 http: TLS handshake error from 127.0.0.1:47112: local error: tls: bad record MAC
+    dicomweb_engines_test.go:448:   q            fail     tls error: GET https://127.0.0.1:39375/dicom-web/studies?PatientID=1CT1: certificate verification failed: unable to get local issuer certificate (code 20) | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected present, got missing  | 1 search request(s), 0 object(s) returned at level studies
+    dicomweb_engines_test.go:455:   q            pass     6 assertion(s) checked; verdict pass | 1 search request(s), 1 object(s) returned at level studies | TLS: TLSv1.3 TLS_AES_128_GCM_SHA256, certificate verified; peer subject "O=LibreDVT test PKI,CN=web", issuer "O=LibreDVT test PKI,CN=test-root-ca", SAN DNS [], SAN IP [127.0.0.1], valid 2026-12-25T14:10:19.000Z to 2026-12-26T15:10:19.000Z, SHA-256 60792f5fefca0912ad9adc5ba49ebbf121f40d9ba58c5d182627850f1754a1bf; client certificate offered: true
+2026/12/25 15:10:24 http: TLS handshake error from 127.0.0.1:41188: tls: client didn't provide a certificate
+2026/12/25 15:10:24 http: TLS handshake error from 127.0.0.1:41194: tls: client didn't provide a certificate
+2026/12/25 15:10:25 http: TLS handshake error from 127.0.0.1:41200: tls: client didn't provide a certificate
+    dicomweb_engines_test.go:458:   q            fail     tls error: GET https://127.0.0.1:43033/dicom-web/studies?PatientID=1CT1: the target sent a TLS alert: TLSV13_ALERT_CERTIFICATE_REQUIRED | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected present, got missing  | 1 search request(s), 0 object(s) returned at level studies | TLS: TLSv1.3 TLS_AES_128_GCM_SHA256, certificate verified; peer subject "O=LibreDVT test PKI,CN=web", issuer "O=LibreDVT test PKI,CN=test-root-ca", SAN DNS [], SAN IP [127.0.0.1], valid 2026-12-25T14:10:19.000Z to 2026-12-26T15:10:19.000Z, SHA-256 60792f5fefca0912ad9adc5ba49ebbf121f40d9ba58c5d182627850f1754a1bf; client certificate offered: false
+2026/12/25 15:10:25 http: TLS handshake error from 127.0.0.1:47116: client sent an HTTP request to an HTTPS server
+    dicomweb_engines_test.go:476:   p            pass     1 assertion(s) checked; verdict pass
+    dicomweb_engines_test.go:476:   p            fail     fail tls_reject.refused plaintext: expected refused, got accepted http_reply: the target answered with HTTP status 200
+2026/12/25 15:10:27 http: TLS handshake error from 127.0.0.1:47156: tls: client offered only unsupported versions: [302 301]
+    dicomweb_engines_test.go:476:   p            pass     1 assertion(s) checked; verdict pass
+2026/12/25 15:10:28 http: TLS handshake error from 127.0.0.1:39704: tls: client offered only unsupported versions: [304 303]
+2026/12/25 15:10:29 http: TLS handshake error from 127.0.0.1:39710: tls: client offered only unsupported versions: [304 303]
+    dicomweb_engines_test.go:476:   p            fail     fail tls_reject.refused TLS 1.1 only: expected refused, got accepted handshake_completed: handshake completed with TLSv1.1
+2026/12/25 15:10:29 http: TLS handshake error from 127.0.0.1:55740: tls: client didn't provide a certificate
+    dicomweb_engines_test.go:476:   p            pass     1 assertion(s) checked; verdict pass
+    dicomweb_engines_test.go:476:   p            fail     fail tls_reject.refused no_client_cert: expected refused, got accepted http_reply: the target answered with HTTP status 200
+--- PASS: TestRealDICOMwebOverTLS (11.30s)
+=== RUN   TestRealDICOMwebSecretsNeverInArtefacts
+    dicomweb_engines_test.go:498:   stow         pass     39 assertion(s) checked; verdict pass | 6 of 6 files stored and referenced by the target
+    dicomweb_engines_test.go:498:   qido-studies pass     18 assertion(s) checked; verdict pass | 4 search request(s), 4 object(s) returned at level studies
+    dicomweb_engines_test.go:498:   qido-series  pass     18 assertion(s) checked; verdict pass | 4 search request(s), 4 object(s) returned at level series
+    dicomweb_engines_test.go:498:   qido-instances pass     25 assertion(s) checked; verdict pass | 6 search request(s), 6 object(s) returned at level instances
+    dicomweb_engines_test.go:498:   qido-patient pass     6 assertion(s) checked; verdict pass | 1 search request(s), 1 object(s) returned at level studies
+    dicomweb_engines_test.go:498:   qido-paged   pass     12 assertion(s) checked; verdict pass | 3 search request(s), 4 object(s) returned at level studies
+    dicomweb_engines_test.go:498:   qido-none    pass     1 assertion(s) checked; verdict pass | 1 search request(s), 0 object(s) returned at level studies
+    dicomweb_engines_test.go:498:   wado-store   pass     27 assertion(s) checked; verdict pass
+    dicomweb_engines_test.go:498:   wado-ts      pass     7 assertion(s) checked; verdict pass
+    dicomweb_engines_test.go:498:   wado-meta    pass     8 assertion(s) checked; verdict pass
+    dicomweb_engines_test.go:498:   stow         fail     protocol error: http://127.0.0.1:35245/dicom-web/studies: the STOW-RS response is not a DICOM JSON object (other_type Content-Type text/plain) | protocol error: http://127.0.0.1:35245/dicom-web/studies: the STOW-RS response is not a DICOM JSON object (other_type Content-Type text/plain) | fail stow.instance.referenced 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected in the Referenced SOP Sequence once, got missing  | fail stow.instance.referenced 1.2.826.0.1.3680043.2.1143.6234428899086018376578420169896863246: expected in the Referenced SOP Sequence once, got missing  | fail stow.instance.referenced 1.2.826.0.1.3680043.8.498.33398961699581875222868204465690831265: expected in the Referenced SOP Sequence once, got missing  | fail stow.instance.referenced 1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457: expected in the Referenced SOP Sequence once, got missing  | fail stow.status http://127.0.0.1:35245/dicom-web/studies: expected 200 with no failed instance, got 500 with 0 failed instance(s)  | fail stow.instance.referenced 1.2.276.0.7230010.3.1.4.8323329.15150.1506363677.126194: expected in the Referenced SOP Sequence once, got missing  | fail stow.instance.referenced 1.2.826.0.1.3680043.8.498.49043964482360854182530167603505525116: expected in the Referenced SOP Sequence once, got missing  | fail stow.status http://127.0.0.1:35245/dicom-web/studies: expected 200 with no failed instance, got 500 with 0 failed instance(s)  | 0 of 6 files stored and referenced by the target | engine error: 2 secret value(s) found in the output and replaced by [REDACTED]; the run fails (DVT-SRS-152)
+    dicomweb_engines_test.go:498:   qido-studies fail     config error: nothing to search for: no earlier store or stow step sent an object at level studies
+    dicomweb_engines_test.go:498:   qido-series  fail     config error: nothing to search for: no earlier store or stow step sent an object at level series
+    dicomweb_engines_test.go:498:   qido-instances fail     config error: nothing to search for: no earlier store or stow step sent an object at level instances
+    dicomweb_engines_test.go:498:   qido-patient fail     fail qido.status http://127.0.0.1:35245/dicom-web/studies?PatientID=1CT1: expected 200, got 500 PS3.18: 200 with matches; 204 means no match | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected present, got missing  | 1 search request(s), 0 object(s) returned at level studies | engine error: 1 secret value(s) found in the output and replaced by [REDACTED]; the run fails (DVT-SRS-152)
+    dicomweb_engines_test.go:498:   qido-paged   fail     fail qido.status http://127.0.0.1:35245/dicom-web/studies?limit=2&offset=0: expected 200, got 500 PS3.18: 200 with matches; 204 means no match | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: expected present, got missing  | fail qido.uid.present 1.3.6.1.4.1.5962.1.2.4.20040826185059.5457: expected present, got missing  | 1 search request(s), 0 object(s) returned at level studies | engine error: 1 secret value(s) found in the output and replaced by [REDACTED]; the run fails (DVT-SRS-152)
+    dicomweb_engines_test.go:498:   qido-none    fail     fail qido.none http://127.0.0.1:35245/dicom-web/studies?PatientID=NOBODY: expected 204, or 200 with an empty JSON array, got 500, invalid, 0 object(s)  | 1 search request(s), 0 object(s) returned at level studies | engine error: 1 secret value(s) found in the output and replaced by [REDACTED]; the run fails (DVT-SRS-152)
+    dicomweb_engines_test.go:498:   wado-store   fail     config error: nothing to retrieve: no earlier store or stow step sent an instance
+    dicomweb_engines_test.go:498:   wado-ts      fail     fail wado.status http://127.0.0.1:35245/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322/series/1.3.6.1.4.1.5962.1.3.1.1.20040119072730.12322/instances/1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected 200, got 500  | fail wado.uid.set 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322: expected received once, got missing  | engine error: 1 secret value(s) found in the output and replaced by [REDACTED]; the run fails (DVT-SRS-152)
+    dicomweb_engines_test.go:498:   wado-meta    fail     fail wado.status http://127.0.0.1:35245/dicom-web/studies/1.3.6.1.4.1.5962.1.2.4.20040826185059.5457/metadata: expected 200, got 500  | fail wado.metadata.instance 1.2.826.0.1.3680043.8.498.33398961699581875222868204465690831265: expected in the metadata once, got 0 times  | fail wado.metadata.instance 1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457: expected in the metadata once, got 0 times  | fail wado.metadata.attribute 1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457 PatientID: expected ["4MR1"], got (instance missing) value in the original file vs. the metadata | fail wado.metadata.attribute 1.3.6.1.4.1.5962.1.1.4.1.1.20040826185059.5457 Modality: expected ["MR"], got (instance missing) value in the original file vs. the metadata | fail wado.metadata.attribute 1.2.826.0.1.3680043.8.498.33398961699581875222868204465690831265 PatientID: expected ["4MR1"], got (instance missing) value in the original file vs. the metadata | fail wado.metadata.attribute 1.2.826.0.1.3680043.8.498.33398961699581875222868204465690831265 Modality: expected ["MR"], got (instance missing) value in the original file vs. the metadata | engine error: 1 secret value(s) found in the output and replaced by [REDACTED]; the run fails (DVT-SRS-152)
+--- PASS: TestRealDICOMwebSecretsNeverInArtefacts (7.63s)
+=== RUN   TestNetworkPositiveControls
+=== RUN   TestNetworkPositiveControls/ok
+    integration_test.go:126: [ok] echo    passed   C-ECHO status 0x0000 (Success)
+    integration_test.go:126: [ok] reject  passed   association with calling AE "LIBREDVT", called AE "NOT-FAKEPACS" rejected as expected (A-ASSOCIATE-RJ result 1, source 1, reason 7)
+    integration_test.go:126: [ok] store   passed   6 of 6 files stored with status 0x0000
+    integration_test.go:126: [ok] find    passed   1.2.276.0.7230010.3.1.2.296485376.1.1521713414.1800996: found (1 match(es)); 1.2.826.0.1.3680043.8.498.12406831542731051035295345080039845114: found (1 match(es)); 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: found (1 match(es)); 1.3.6.1.4.1.5962.1.2.4.20040826185059.5457: found (1 match(es))
+    integration_test.go:126: [ok] move    passed   6 of 6 expected instances received; pixel data identical for 6 of 6 sent files
+=== RUN   TestNetworkPositiveControls/refuse-store
+    integration_test.go:126: [refuse-store] echo    passed   C-ECHO status 0x0000 (Success)
+    integration_test.go:126: [refuse-store] reject  passed   association with calling AE "LIBREDVT", called AE "NOT-FAKEPACS" rejected as expected (A-ASSOCIATE-RJ result 1, source 1, reason 7)
+    integration_test.go:126: [refuse-store] store   failed   fixtures/ct_explicit_le.dcm: C-STORE status 0xA700 ; fixtures/ct_j2k.dcm: C-STORE status 0xA700 ; fixtures/mr_jpeg_ls.dcm: C-STORE status 0xA700 ; fixtures/mr_rle.dcm: C-STORE status 0xA700 ; fixtures/sc_jpeg_baseline.dcm: C-STORE status 0xA700 ; fixtures/sc_jpeg_lossless.dcm: C-STORE status 0xA700 ; 0 of 6 files stored with status 0x0000
+    integration_test.go:126: [refuse-store] find    failed   no studies to query (no earlier store step succeeded)
+    integration_test.go:126: [refuse-store] move    failed   no studies to retrieve (no earlier store step succeeded or no file matched)
+=== RUN   TestNetworkPositiveControls/drop-one
+    integration_test.go:126: [drop-one] echo    passed   C-ECHO status 0x0000 (Success)
+    integration_test.go:126: [drop-one] reject  passed   association with calling AE "LIBREDVT", called AE "NOT-FAKEPACS" rejected as expected (A-ASSOCIATE-RJ result 1, source 1, reason 7)
+    integration_test.go:126: [drop-one] store   passed   6 of 6 files stored with status 0x0000
+    integration_test.go:126: [drop-one] find    passed   1.2.276.0.7230010.3.1.2.296485376.1.1521713414.1800996: found (1 match(es)); 1.2.826.0.1.3680043.8.498.12406831542731051035295345080039845114: found (1 match(es)); 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: found (1 match(es)); 1.3.6.1.4.1.5962.1.2.4.20040826185059.5457: found (1 match(es))
+    integration_test.go:126: [drop-one] move    failed   4 expected instance(s) not received: [1.2.276.0.7230010.3.1.4.8323329.15150.1506363677.126194 1.2.826.0.1.3680043.2.1143.6234428899086018376578420169896863246 1.2.826.0.1.3680043.8.498.33398961699581875222868204465690831265 1.3.6.1.4.1.5962.1.1.1.1.1.20040119072730.12322]; 2 of 6 expected instances received; fixtures/ct_explicit_le.dcm: not received; fixtures/ct_j2k.dcm: not received; fixtures/mr_jpeg_ls.dcm: not received; fixtures/sc_jpeg_baseline.dcm: not received; pixel data identical for 2 of 6 sent files
+=== RUN   TestNetworkPositiveControls/alter-pixels
+    integration_test.go:126: [alter-pixels] echo    passed   C-ECHO status 0x0000 (Success)
+    integration_test.go:126: [alter-pixels] reject  passed   association with calling AE "LIBREDVT", called AE "NOT-FAKEPACS" rejected as expected (A-ASSOCIATE-RJ result 1, source 1, reason 7)
+    integration_test.go:126: [alter-pixels] store   passed   6 of 6 files stored with status 0x0000
+    integration_test.go:126: [alter-pixels] find    passed   1.2.276.0.7230010.3.1.2.296485376.1.1521713414.1800996: found (1 match(es)); 1.2.826.0.1.3680043.8.498.12406831542731051035295345080039845114: found (1 match(es)); 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: found (1 match(es)); 1.3.6.1.4.1.5962.1.2.4.20040826185059.5457: found (1 match(es))
+    integration_test.go:126: [alter-pixels] move    failed   6 of 6 expected instances received; fixtures/ct_explicit_le.dcm: pixel data differs; fixtures/ct_j2k.dcm: pixel data differs; fixtures/mr_jpeg_ls.dcm: pixel data differs; fixtures/mr_rle.dcm: pixel data differs; fixtures/sc_jpeg_baseline.dcm: pixel data differs; fixtures/sc_jpeg_lossless.dcm: pixel data differs; pixel data identical for 0 of 6 sent files
+=== RUN   TestNetworkPositiveControls/accept-any
+    integration_test.go:126: [accept-any] echo    passed   C-ECHO status 0x0000 (Success)
+    integration_test.go:126: [accept-any] reject  failed   association with calling AE "LIBREDVT", called AE "NOT-FAKEPACS" was accepted; expected a rejection
+    integration_test.go:126: [accept-any] store   passed   6 of 6 files stored with status 0x0000
+    integration_test.go:126: [accept-any] find    passed   1.2.276.0.7230010.3.1.2.296485376.1.1521713414.1800996: found (1 match(es)); 1.2.826.0.1.3680043.8.498.12406831542731051035295345080039845114: found (1 match(es)); 1.3.6.1.4.1.5962.1.2.1.20040119072730.12322: found (1 match(es)); 1.3.6.1.4.1.5962.1.2.4.20040826185059.5457: found (1 match(es))
+    integration_test.go:126: [accept-any] move    passed   6 of 6 expected instances received; pixel data identical for 6 of 6 sent files
+--- PASS: TestNetworkPositiveControls (20.12s)
+    --- PASS: TestNetworkPositiveControls/ok (4.59s)
+    --- PASS: TestNetworkPositiveControls/refuse-store (1.89s)
+    --- PASS: TestNetworkPositiveControls/drop-one (4.44s)
+    --- PASS: TestNetworkPositiveControls/alter-pixels (4.60s)
+    --- PASS: TestNetworkPositiveControls/accept-any (4.60s)
+=== RUN   TestNetworkTargetDownAndProductionGuard
+    integration_test.go:147: [down] echo    failed   association not established: association aborted
+    integration_test.go:147: [down] reject  failed   no association rejection received: connection refused
+    integration_test.go:147: [down] store   failed   association not established: association aborted
+    integration_test.go:147: [down] find    failed   no studies to query (no earlier store step succeeded)
+    integration_test.go:147: [down] move    failed   no studies to retrieve (no earlier store step succeeded or no file matched)
+    integration_test.go:154: [production] echo    passed   C-ECHO status 0x0000 (Success)
+    integration_test.go:154: [production] reject  passed   association with calling AE "LIBREDVT", called AE "NOT-FAKEPACS" rejected as expected (A-ASSOCIATE-RJ result 1, source 1, reason 7)
+    integration_test.go:154: [production] store   failed   refused: store steps only run against targets of class lab; fake is production
+    integration_test.go:154: [production] find    failed   no studies to query (no earlier store step succeeded)
+    integration_test.go:154: [production] move    failed   refused: move steps only run against targets of class lab; fake is production
+--- PASS: TestNetworkTargetDownAndProductionGuard (2.69s)
+=== RUN   TestRealMppsMessages
+--- PASS: TestRealMppsMessages (2.75s)
+=== RUN   TestRealMppsPositiveControls
+=== RUN   TestRealMppsPositiveControls/another_UID
+=== PAUSE TestRealMppsPositiveControls/another_UID
+=== RUN   TestRealMppsPositiveControls/N-SET_response
+=== PAUSE TestRealMppsPositiveControls/N-SET_response
+=== RUN   TestRealMppsPositiveControls/no_status
+=== PAUSE TestRealMppsPositiveControls/no_status
+=== RUN   TestRealMppsPositiveControls/no_answer_to_N-SET
+=== PAUSE TestRealMppsPositiveControls/no_answer_to_N-SET
+=== RUN   TestRealMppsPositiveControls/after_final,_no_ErrorID
+=== PAUSE TestRealMppsPositiveControls/after_final,_no_ErrorID
+=== RUN   TestRealMppsPositiveControls/0x0110_on_N-CREATE
+=== PAUSE TestRealMppsPositiveControls/0x0110_on_N-CREATE
+=== RUN   TestRealMppsPositiveControls/0x0116_on_N-CREATE
+=== PAUSE TestRealMppsPositiveControls/0x0116_on_N-CREATE
+=== RUN   TestRealMppsPositiveControls/0x0112_on_N-SET
+=== PAUSE TestRealMppsPositiveControls/0x0112_on_N-SET
+=== RUN   TestRealMppsPositiveControls/after_final_accepted
+=== PAUSE TestRealMppsPositiveControls/after_final_accepted
+=== RUN   TestRealMppsPositiveControls/no_answer_to_N-CREATE
+=== PAUSE TestRealMppsPositiveControls/no_answer_to_N-CREATE
+=== RUN   TestRealMppsPositiveControls/closed_after_N-CREATE
+=== PAUSE TestRealMppsPositiveControls/closed_after_N-CREATE
+=== RUN   TestRealMppsPositiveControls/another_message_ID
+=== PAUSE TestRealMppsPositiveControls/another_message_ID
+=== RUN   TestRealMppsPositiveControls/duplicate_accepted
+=== PAUSE TestRealMppsPositiveControls/duplicate_accepted
+=== RUN   TestRealMppsPositiveControls/completed,_0x0110
+=== PAUSE TestRealMppsPositiveControls/completed,_0x0110
+=== RUN   TestRealMppsPositiveControls/completed_accepted
+=== PAUSE TestRealMppsPositiveControls/completed_accepted
+=== CONT  TestRealMppsPositiveControls/another_UID
+=== CONT  TestRealMppsPositiveControls/after_final_accepted
+=== CONT  TestRealMppsPositiveControls/duplicate_accepted
+=== CONT  TestRealMppsPositiveControls/completed_accepted
+=== CONT  TestRealMppsPositiveControls/after_final,_no_ErrorID
+=== CONT  TestRealMppsPositiveControls/another_message_ID
+=== CONT  TestRealMppsPositiveControls/completed,_0x0110
+=== CONT  TestRealMppsPositiveControls/N-SET_response
+=== CONT  TestRealMppsPositiveControls/no_answer_to_N-SET
+=== CONT  TestRealMppsPositiveControls/no_status
+=== CONT  TestRealMppsPositiveControls/0x0112_on_N-SET
+=== CONT  TestRealMppsPositiveControls/no_answer_to_N-CREATE
+=== CONT  TestRealMppsPositiveControls/0x0116_on_N-CREATE
+=== CONT  TestRealMppsPositiveControls/0x0110_on_N-CREATE
+=== CONT  TestRealMppsPositiveControls/closed_after_N-CREATE
+--- PASS: TestRealMppsPositiveControls (0.00s)
+    --- PASS: TestRealMppsPositiveControls/0x0110_on_N-CREATE (1.17s)
+    --- PASS: TestRealMppsPositiveControls/0x0116_on_N-CREATE (1.24s)
+    --- PASS: TestRealMppsPositiveControls/after_final_accepted (1.25s)
+    --- PASS: TestRealMppsPositiveControls/duplicate_accepted (1.26s)
+    --- PASS: TestRealMppsPositiveControls/after_final,_no_ErrorID (1.32s)
+    --- PASS: TestRealMppsPositiveControls/completed,_0x0110 (1.33s)
+    --- PASS: TestRealMppsPositiveControls/another_UID (1.36s)
+    --- PASS: TestRealMppsPositiveControls/N-SET_response (1.53s)
+    --- PASS: TestRealMppsPositiveControls/no_status (1.57s)
+    --- PASS: TestRealMppsPositiveControls/closed_after_N-CREATE (1.57s)
+    --- PASS: TestRealMppsPositiveControls/another_message_ID (1.58s)
+    --- PASS: TestRealMppsPositiveControls/completed_accepted (1.66s)
+    --- PASS: TestRealMppsPositiveControls/0x0112_on_N-SET (1.67s)
+    --- PASS: TestRealMppsPositiveControls/no_answer_to_N-CREATE (3.56s)
+    --- PASS: TestRealMppsPositiveControls/no_answer_to_N-SET (3.63s)
+=== RUN   TestRealMppsProductionSendsNothing
+--- PASS: TestRealMppsProductionSendsNothing (0.45s)
+=== RUN   TestRealMppsNoContext
+--- PASS: TestRealMppsNoContext (0.75s)
+=== RUN   TestRealMppsOverTLS
+--- PASS: TestRealMppsOverTLS (2.57s)
+=== RUN   TestRealMppsAroundStore
+--- PASS: TestRealMppsAroundStore (2.12s)
+=== RUN   TestRealMppsFromWorklist
+--- PASS: TestRealMppsFromWorklist (1.30s)
+=== RUN   TestMppsPassAndEvidence
+--- PASS: TestMppsPassAndEvidence (0.00s)
+=== RUN   TestMppsVerdicts
+--- PASS: TestMppsVerdicts (0.00s)
+=== RUN   TestMppsNoCreditWithoutValidRequests
+--- PASS: TestMppsNoCreditWithoutValidRequests (0.00s)
+=== RUN   TestMppsCleanup
+--- PASS: TestMppsCleanup (0.00s)
+=== RUN   TestMppsWorkerFailure
+--- PASS: TestMppsWorkerFailure (0.00s)
+=== RUN   TestMppsPhases
+--- PASS: TestMppsPhases (0.00s)
+=== RUN   TestMppsUnfinishedStart
+--- PASS: TestMppsUnfinishedStart (0.00s)
+=== RUN   TestMppsLabOnly
+--- PASS: TestMppsLabOnly (0.00s)
+=== RUN   TestMppsSyntheticValues
+--- PASS: TestMppsSyntheticValues (0.01s)
+=== RUN   TestMppsFromWorklist
+--- PASS: TestMppsFromWorklist (0.00s)
+=== RUN   TestMwlOrderNotAskedFor
+--- PASS: TestMwlOrderNotAskedFor (0.00s)
+=== RUN   TestMppsNoAssociation
+--- PASS: TestMppsNoAssociation (0.00s)
+=== RUN   TestRealMwlRequest
+--- PASS: TestRealMwlRequest (0.80s)
+=== RUN   TestRealMwlPositiveControls
+--- PASS: TestRealMwlPositiveControls (22.82s)
+=== RUN   TestRealMwlProfileRAD5
+--- PASS: TestRealMwlProfileRAD5 (18.83s)
+=== RUN   TestRealMwlLimit
+--- PASS: TestRealMwlLimit (4.66s)
+=== RUN   TestRealMwlProductionKeepsNoValue
+--- PASS: TestRealMwlProductionKeepsNoValue (4.68s)
+=== RUN   TestRealMwlOverTLS
+--- PASS: TestRealMwlOverTLS (2.39s)
+=== RUN   TestWorkerMwlRules
+--- PASS: TestWorkerMwlRules (0.73s)
+=== RUN   TestMwlPassAndEvidence
+--- PASS: TestMwlPassAndEvidence (0.00s)
+=== RUN   TestMwlFailures
+--- PASS: TestMwlFailures (0.00s)
+=== RUN   TestMwlProductionGuard
+--- PASS: TestMwlProductionGuard (0.00s)
+=== RUN   TestMwlProductionValuesRefused
+--- PASS: TestMwlProductionValuesRefused (0.00s)
+=== RUN   TestMwlResultSchemaFailsClosed
+--- PASS: TestMwlResultSchemaFailsClosed (0.00s)
+=== RUN   TestMwlEmptyWorklist
+--- PASS: TestMwlEmptyWorklist (0.00s)
+=== RUN   TestMwlProfileRAD5
+--- PASS: TestMwlProfileRAD5 (0.00s)
+=== RUN   TestMwlProfileFactsAreChecked
+--- PASS: TestMwlProfileFactsAreChecked (0.00s)
+=== RUN   TestPQProbeGoPeers
+=== RUN   TestPQProbeGoPeers/hybrid-only/pq-required
+    pq_engines_test.go:183:   pass     Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:12:10Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:12:11Z: refused by the target (TLS alert 40) | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:12:11Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:12:11Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384 | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:12:11Z: refused by the target (TLS alert 40) | 3 assertion(s) checked; verdict pass
+    pq_engines_test.go:202: probe groups [X25519MLKEM768 X25519MLKEM768 SecP384r1MLKEM1024 X25519MLKEM768] = Go peer CurveID log [X25519MLKEM768 X25519MLKEM768 SecP384r1MLKEM1024 X25519MLKEM768]
+=== RUN   TestPQProbeGoPeers/classical-only/pq-preferred
+    pq_engines_test.go:183:   fail     Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:12:12Z: TLSv1.3, group x25519 (classical), cipher TLS_AES_128_GCM_SHA256 | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:12:12Z: TLSv1.3, group x25519 (classical), cipher TLS_AES_128_GCM_SHA256 | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:12:12Z: refused by the target (TLS alert 40) | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:12:12Z: refused by the target (TLS alert 40) | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:12:13Z: TLSv1.2, group x25519 (classical), cipher ECDHE-ECDSA-AES128-GCM-SHA256 | fail tls_pq.default_pq default offer: expected a pq-hybrid or pq group, got x25519 (classical)  | warn tls_pq.classical_tls13_accepted classical offer: expected refused, got TLSv1.3, group x25519 (classical) classical key exchange accepted on TLS 1.3: the target could refuse classical groups on TLS 1.3 and still meet DICOM PS3.15 B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035) | warn tls_pq.classical_tls12_accepted tls12 offer: expected refused, got TLSv1.2, group x25519 (classical) classical key exchange accepted on TLS 1.2, which cannot carry ML-KEM; DICOM PS3.15 B.12/B.13 servers must support TLS 1.2, so removing it (TLS 1.3 only, or a gateway for TLS 1.2 clients) takes the link outside B.12/B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035)
+    pq_engines_test.go:202: probe groups [x25519 x25519 x25519 x25519] = Go peer CurveID log [x25519 x25519 x25519 x25519]
+=== RUN   TestPQProbeGoPeers/classical-only/compatible
+    pq_engines_test.go:183:   pass with warnings Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:12:13Z: TLSv1.3, group x25519 (classical), cipher TLS_AES_128_GCM_SHA256 | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:12:14Z: TLSv1.3, group x25519 (classical), cipher TLS_AES_128_GCM_SHA256 | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:12:14Z: refused by the target (TLS alert 40) | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:12:14Z: refused by the target (TLS alert 40) | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:12:14Z: TLSv1.2, group x25519 (classical), cipher ECDHE-ECDSA-AES128-GCM-SHA256 | warn tls_pq.classical_tls13_accepted classical offer: expected refused, got TLSv1.3, group x25519 (classical) classical key exchange accepted on TLS 1.3: the target could refuse classical groups on TLS 1.3 and still meet DICOM PS3.15 B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035) | warn tls_pq.classical_tls12_accepted tls12 offer: expected refused, got TLSv1.2, group x25519 (classical) classical key exchange accepted on TLS 1.2, which cannot carry ML-KEM; DICOM PS3.15 B.12/B.13 servers must support TLS 1.2, so removing it (TLS 1.3 only, or a gateway for TLS 1.2 clients) takes the link outside B.12/B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035) | 3 assertion(s) checked; verdict pass with warnings
+    pq_engines_test.go:202: probe groups [x25519 x25519 x25519 x25519] = Go peer CurveID log [x25519 x25519 x25519 x25519]
+=== RUN   TestPQProbeGoPeers/Go_default/pq-preferred
+    pq_engines_test.go:183:   pass with warnings Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:12:15Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:12:15Z: TLSv1.3, group x25519 (classical), cipher TLS_AES_128_GCM_SHA256 | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:12:15Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:12:15Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384 | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:12:16Z: TLSv1.2, group x25519 (classical), cipher ECDHE-ECDSA-AES128-GCM-SHA256 | warn tls_pq.classical_tls13_accepted classical offer: expected refused, got TLSv1.3, group x25519 (classical) classical key exchange accepted on TLS 1.3: the target could refuse classical groups on TLS 1.3 and still meet DICOM PS3.15 B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035) | warn tls_pq.classical_tls12_accepted tls12 offer: expected refused, got TLSv1.2, group x25519 (classical) classical key exchange accepted on TLS 1.2, which cannot carry ML-KEM; DICOM PS3.15 B.12/B.13 servers must support TLS 1.2, so removing it (TLS 1.3 only, or a gateway for TLS 1.2 clients) takes the link outside B.12/B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035) | 3 assertion(s) checked; verdict pass with warnings
+    pq_engines_test.go:202: probe groups [X25519MLKEM768 x25519 X25519MLKEM768 SecP384r1MLKEM1024 x25519 X25519MLKEM768] = Go peer CurveID log [X25519MLKEM768 x25519 X25519MLKEM768 SecP384r1MLKEM1024 x25519 X25519MLKEM768]
+=== RUN   TestPQProbeGoPeers/Go_default_accepts_classical/pq-required
+    pq_engines_test.go:183:   fail     Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:12:16Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:12:17Z: TLSv1.3, group x25519 (classical), cipher TLS_AES_128_GCM_SHA256 | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:12:17Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:12:17Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384 | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:12:17Z: TLSv1.2, group x25519 (classical), cipher ECDHE-ECDSA-AES128-GCM-SHA256 | fail tls_pq.classical_refused classical offer: expected refused, after a completed pq or cnsa probe, got x25519 (classical)  | fail tls_pq.tls12_refused tls12 offer: expected refused, after a completed pq or cnsa probe, got TLSv1.2, group x25519 (classical) 
+    pq_engines_test.go:202: probe groups [X25519MLKEM768 x25519 X25519MLKEM768 SecP384r1MLKEM1024 x25519 X25519MLKEM768] = Go peer CurveID log [X25519MLKEM768 x25519 X25519MLKEM768 SecP384r1MLKEM1024 x25519 X25519MLKEM768]
+=== RUN   TestPQProbeGoPeers/SecP384r1MLKEM1024_only/cnsa
+    pq_engines_test.go:183:   pass     Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:12:18Z: refused by the target (TLS alert 40) | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:12:18Z: refused by the target (TLS alert 40) | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:12:18Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:12:19Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384 | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:12:19Z: refused by the target (TLS alert 40) | 4 assertion(s) checked; verdict pass
+    pq_engines_test.go:202: probe groups [SecP384r1MLKEM1024 SecP384r1MLKEM1024] = Go peer CurveID log [SecP384r1MLKEM1024 SecP384r1MLKEM1024]
+--- PASS: TestPQProbeGoPeers (9.39s)
+    --- PASS: TestPQProbeGoPeers/hybrid-only/pq-required (1.52s)
+    --- PASS: TestPQProbeGoPeers/classical-only/pq-preferred (1.51s)
+    --- PASS: TestPQProbeGoPeers/classical-only/compatible (1.51s)
+    --- PASS: TestPQProbeGoPeers/Go_default/pq-preferred (1.52s)
+    --- PASS: TestPQProbeGoPeers/Go_default_accepts_classical/pq-required (1.53s)
+    --- PASS: TestPQProbeGoPeers/SecP384r1MLKEM1024_only/cnsa (1.51s)
+=== RUN   TestPQCertificatesGoPeers
+=== RUN   TestPQCertificatesGoPeers/p384/no-flagged
+    pq_engines_test.go:237:   pass     Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:12:20Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:12:20Z: refused by the target (TLS alert 40) | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:12:20Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:12:20Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384 | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:12:20Z: refused by the target (TLS alert 40) | 5 assertion(s) checked; verdict pass
+=== RUN   TestPQCertificatesGoPeers/rsa3072/no-flagged
+    pq_engines_test.go:237:   pass     Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:12:21Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:12:21Z: refused by the target (TLS alert 40) | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:12:22Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:12:22Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384 | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:12:22Z: refused by the target (TLS alert 40) | 5 assertion(s) checked; verdict pass
+=== RUN   TestPQCertificatesGoPeers/p256/no-flagged
+    pq_engines_test.go:237:   fail     Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:12:23Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:12:23Z: refused by the target (TLS alert 40) | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:12:23Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:12:23Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384 | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:12:24Z: refused by the target (TLS alert 40) | fail tls_pq.certificate_not_flagged certificate 0 of the chain (CN=peer,O=LibreDVT test PKI): EC P-256, ECDSA-SHA384: expected no flagged algorithm, got flagged P-256 key (SDP §4.2 rule 1: only P-384 and P-521 curves) | fail tls_pq.signature_not_flagged handshake signature type ecdsa_secp256r1_sha256 (TLSv1.3): expected no flagged algorithm, got flagged 
+=== RUN   TestPQCertificatesGoPeers/rsa2048/no-flagged
+    pq_engines_test.go:237:   fail     Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:12:24Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:12:24Z: refused by the target (TLS alert 40) | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:12:25Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:12:25Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384 | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:12:25Z: refused by the target (TLS alert 40) | fail tls_pq.certificate_not_flagged certificate 0 of the chain (CN=peer,O=LibreDVT test PKI): RSA 2048, ECDSA-SHA384: expected no flagged algorithm, got flagged RSA-2048 key (below 3072 bits, SDP §4.2 rule 3)
+=== RUN   TestPQCertificatesGoPeers/ed25519/no-flagged
+    pq_engines_test.go:237:   fail     Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:12:26Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:12:26Z: refused by the target (TLS alert 40) | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:12:26Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:12:26Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384 | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:12:27Z: refused by the target (TLS alert 40) | fail tls_pq.certificate_not_flagged certificate 0 of the chain (CN=peer,O=LibreDVT test PKI): Ed25519, ECDSA-SHA384: expected no flagged algorithm, got flagged Ed25519 key (EdDSA, SDP §4.2 rule 1) | fail tls_pq.signature_not_flagged handshake signature type ed25519 (TLSv1.3): expected no flagged algorithm, got flagged 
+=== RUN   TestPQCertificatesGoPeers/p256-inter/no-flagged
+    pq_engines_test.go:237:   fail     Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:12:27Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:12:28Z: refused by the target (TLS alert 40) | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:12:28Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:12:28Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384 | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:12:28Z: refused by the target (TLS alert 40) | fail tls_pq.certificate_not_flagged certificate 1 of the chain (CN=p256-inter,O=LibreDVT test PKI): EC P-256, ECDSA-SHA384: expected no flagged algorithm, got flagged P-256 key (SDP §4.2 rule 1: only P-384 and P-521 curves)
+=== RUN   TestPQCertificatesGoPeers/p256/any
+    pq_engines_test.go:237:   pass     Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:12:29Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:12:29Z: refused by the target (TLS alert 40) | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:12:29Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:12:29Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384 | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:12:30Z: refused by the target (TLS alert 40) | 3 assertion(s) checked; verdict pass
+=== RUN   TestPQCertificatesGoPeers/p384/cnsa
+    pq_engines_test.go:237:   pass     Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:12:30Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:12:31Z: refused by the target (TLS alert 40) | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:12:31Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:12:31Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384 | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:12:31Z: refused by the target (TLS alert 40) | 7 assertion(s) checked; verdict pass
+=== RUN   TestPQCertificatesGoPeers/p256-inter/cnsa
+    pq_engines_test.go:237:   fail     Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:12:32Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:12:32Z: refused by the target (TLS alert 40) | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:12:32Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:12:32Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384 | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:12:33Z: refused by the target (TLS alert 40) | fail tls_pq.certificate_cnsa certificate 0 of the chain (CN=peer,O=LibreDVT test PKI): EC P-384, ECDSA-SHA256: expected P-384 or RSA-3072+ key, SHA-384+ signature, got does not meet CNSA  | fail tls_pq.certificate_not_flagged certificate 1 of the chain (CN=p256-inter,O=LibreDVT test PKI): EC P-256, ECDSA-SHA384: expected no flagged algorithm, got flagged P-256 key (SDP §4.2 rule 1: only P-384 and P-521 curves) | fail tls_pq.certificate_cnsa certificate 1 of the chain (CN=p256-inter,O=LibreDVT test PKI): EC P-256, ECDSA-SHA384: expected P-384 or RSA-3072+ key, SHA-384+ signature, got does not meet CNSA 
+--- PASS: TestPQCertificatesGoPeers (13.94s)
+    --- PASS: TestPQCertificatesGoPeers/p384/no-flagged (1.52s)
+    --- PASS: TestPQCertificatesGoPeers/rsa3072/no-flagged (1.54s)
+    --- PASS: TestPQCertificatesGoPeers/p256/no-flagged (1.52s)
+    --- PASS: TestPQCertificatesGoPeers/rsa2048/no-flagged (1.51s)
+    --- PASS: TestPQCertificatesGoPeers/ed25519/no-flagged (1.53s)
+    --- PASS: TestPQCertificatesGoPeers/p256-inter/no-flagged (1.51s)
+    --- PASS: TestPQCertificatesGoPeers/p256/any (1.51s)
+    --- PASS: TestPQCertificatesGoPeers/p384/cnsa (1.53s)
+    --- PASS: TestPQCertificatesGoPeers/p256-inter/cnsa (1.53s)
+=== RUN   TestPQProbeMutualTLS
+    pq_engines_test.go:272:   pass     Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:12:34Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:12:34Z: refused by the target (TLS alert 40) | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:12:34Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:12:34Z: refused by the target (TLS alert 40) | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:12:34Z: refused by the target (TLS alert 40) | 1 assertion(s) checked; verdict pass
+--- PASS: TestPQProbeMutualTLS (1.78s)
+=== RUN   TestPQProbeOpenSSLPeers
+=== RUN   TestPQProbeOpenSSLPeers/default_3.5/pq-required
+    pq_engines_test.go:414:   fail     Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:12:35Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384 | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:12:36Z: TLSv1.3, group x25519 (classical), cipher TLS_AES_256_GCM_SHA384 | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:12:36Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384 | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:12:36Z: refused by the target (TLS alert 40) | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:12:36Z: TLSv1.2, group x25519 (classical), cipher ECDHE-ECDSA-AES256-GCM-SHA384 | fail tls_pq.classical_refused classical offer: expected refused, after a completed pq or cnsa probe, got x25519 (classical)  | fail tls_pq.tls12_refused tls12 offer: expected refused, after a completed pq or cnsa probe, got TLSv1.2, group x25519 (classical) 
+    pq_engines_test.go:430: probe groups [X25519MLKEM768 x25519 X25519MLKEM768 x25519 X25519MLKEM768] = s_server ServerHello log [X25519MLKEM768 x25519 X25519MLKEM768 x25519 X25519MLKEM768]
+=== RUN   TestPQProbeOpenSSLPeers/default_3.5/pq-preferred
+    pq_engines_test.go:414:   pass with warnings Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:12:37Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384 | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:12:37Z: TLSv1.3, group x25519 (classical), cipher TLS_AES_256_GCM_SHA384 | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:12:38Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384 | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:12:38Z: refused by the target (TLS alert 40) | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:12:38Z: TLSv1.2, group x25519 (classical), cipher ECDHE-ECDSA-AES256-GCM-SHA384 | warn tls_pq.classical_tls13_accepted classical offer: expected refused, got TLSv1.3, group x25519 (classical) classical key exchange accepted on TLS 1.3: the target could refuse classical groups on TLS 1.3 and still meet DICOM PS3.15 B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035) | warn tls_pq.classical_tls12_accepted tls12 offer: expected refused, got TLSv1.2, group x25519 (classical) classical key exchange accepted on TLS 1.2, which cannot carry ML-KEM; DICOM PS3.15 B.12/B.13 servers must support TLS 1.2, so removing it (TLS 1.3 only, or a gateway for TLS 1.2 clients) takes the link outside B.12/B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035) | 3 assertion(s) checked; verdict pass with warnings
+    pq_engines_test.go:430: probe groups [X25519MLKEM768 x25519 X25519MLKEM768 x25519 X25519MLKEM768] = s_server ServerHello log [X25519MLKEM768 x25519 X25519MLKEM768 x25519 X25519MLKEM768]
+=== RUN   TestPQProbeOpenSSLPeers/hybrid-only/pq-required
+    pq_engines_test.go:414:   pass     Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:12:39Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384 | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:12:39Z: refused by the target (TLS alert 40) | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:12:39Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384 | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:12:40Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384 | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:12:40Z: refused by the target (TLS alert 40) | 3 assertion(s) checked; verdict pass
+    pq_engines_test.go:430: probe groups [X25519MLKEM768 X25519MLKEM768 SecP384r1MLKEM1024 X25519MLKEM768] = s_server ServerHello log [X25519MLKEM768 X25519MLKEM768 SecP384r1MLKEM1024 X25519MLKEM768]
+=== RUN   TestPQProbeOpenSSLPeers/cnsa/cnsa
+    pq_engines_test.go:414:   pass     Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:12:41Z: refused by the target (TLS alert 40) | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:12:41Z: refused by the target (TLS alert 40) | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:12:41Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384 | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:12:41Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384 | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:12:42Z: refused by the target (TLS alert 40) | 4 assertion(s) checked; verdict pass
+    pq_engines_test.go:430: probe groups [SecP384r1MLKEM1024 SecP384r1MLKEM1024] = s_server ServerHello log [SecP384r1MLKEM1024 SecP384r1MLKEM1024]
+=== RUN   TestPQProbeOpenSSLPeers/refuses_everything/pq-required
+    pq_engines_test.go:414:   fail     Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:12:43Z: refused by the target (TLS alert 40) | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:12:43Z: refused by the target (TLS alert 40) | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:12:43Z: refused by the target (TLS alert 40) | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:12:43Z: refused by the target (TLS alert 40) | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:12:43Z: refused by the target (TLS alert 40) | fail tls_pq.default_pq default offer: expected a pq-hybrid or pq group, got refused  | fail tls_pq.classical_refused classical offer: expected refused, after a completed pq or cnsa probe, got refused, not credited: no pq or cnsa probe to this target completed  | fail tls_pq.tls12_refused tls12 offer: expected refused, after a completed pq or cnsa probe, got refused, not credited: no pq or cnsa probe to this target completed 
+    pq_engines_test.go:430: probe groups [] = s_server ServerHello log []
+--- PASS: TestPQProbeOpenSSLPeers (9.33s)
+    --- PASS: TestPQProbeOpenSSLPeers/default_3.5/pq-required (1.83s)
+    --- PASS: TestPQProbeOpenSSLPeers/default_3.5/pq-preferred (1.83s)
+    --- PASS: TestPQProbeOpenSSLPeers/hybrid-only/pq-required (1.84s)
+    --- PASS: TestPQProbeOpenSSLPeers/cnsa/cnsa (1.83s)
+    --- PASS: TestPQProbeOpenSSLPeers/refuses_everything/pq-required (1.82s)
+=== RUN   TestPQProbeDICOMweb
+2026/12/25 15:12:45 http: TLS handshake error from 127.0.0.1:40340: tls: no key exchanges supported by both client and server
+2026/12/25 15:12:45 http: TLS handshake error from 127.0.0.1:40350: tls: no key exchanges supported by both client and server
+2026/12/25 15:12:46 http: TLS handshake error from 127.0.0.1:40366: tls: no cipher suite supported by both client and server; client offered: [c02c c030 9f cca9 cca8 ccaa c02b c02f 9e c024 c028 6b c023 c027 67 c00a c014 39 c009 c013 33 9d 9c 3d 3c 35 2f]
+    pq_engines_test.go:451:   pass     Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:12:45Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:12:45Z: refused by the target (TLS alert 40) | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:12:45Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:12:45Z: refused by the target (TLS alert 40) | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:12:46Z: refused by the target (TLS alert 40) | 5 assertion(s) checked; verdict pass
+    pq_engines_test.go:460: probe groups [X25519MLKEM768 X25519MLKEM768 X25519MLKEM768] = Go DICOMweb peer CurveID log [X25519MLKEM768 X25519MLKEM768 X25519MLKEM768]; HTTP requests received: 0
+--- PASS: TestPQProbeDICOMweb (1.81s)
+=== RUN   TestPQCNSAPeers
+=== RUN   TestPQCNSAPeers/Go_SecP384r1MLKEM1024_peer
+    pq_engines_test.go:489:   pass     Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:12:46Z: refused by the target (TLS alert 40) | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:12:47Z: refused by the target (TLS alert 40) | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:12:47Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:12:47Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384 | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:12:47Z: refused by the target (TLS alert 40) | 8 assertion(s) checked; verdict pass
+    pq_engines_test.go:498: cnsa probe: SecP384r1MLKEM1024, TLS_AES_256_GCM_SHA384 (Go peer log [SecP384r1MLKEM1024 SecP384r1MLKEM1024])
+=== RUN   TestPQCNSAPeers/AES-128_only
+    pq_engines_test.go:518:   fail     Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:12:48Z: refused by the target (TLS alert 40) | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:12:48Z: refused by the target (TLS alert 40) | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:12:48Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:12:49Z: refused by the target (TLS alert 40) | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:12:49Z: refused by the target (TLS alert 40) | fail tls_pq.cnsa_group cnsa offer: expected SecP384r1MLKEM1024 or MLKEM1024, got refused  | fail tls_pq.cnsa_cipher cnsa offer: expected TLS_AES_256_GCM_SHA384, got no probe 
+    pq_engines_test.go:536: probes default=refused: classical=refused: pq=completed:SecP384r1MLKEM1024 cnsa=refused: tls12=refused:
+=== RUN   TestPQCNSAPeers/ML-KEM-1024_only
+    pq_engines_test.go:518:   pass     Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:12:50Z: refused by the target (TLS alert 40) | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:12:50Z: refused by the target (TLS alert 40) | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:12:50Z: refused by the target (TLS alert 40) | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:12:50Z: TLSv1.3, group MLKEM1024 (pq), cipher TLS_AES_256_GCM_SHA384 | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:12:51Z: refused by the target (TLS alert 40) | 4 assertion(s) checked; verdict pass
+    pq_engines_test.go:536: probes default=refused: classical=refused: pq=refused: cnsa=completed:MLKEM1024 tls12=refused:
+=== RUN   TestPQCNSAPeers/ML-KEM-768_only
+    pq_engines_test.go:518:   fail     Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:12:52Z: refused by the target (TLS alert 40) | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:12:52Z: refused by the target (TLS alert 40) | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:12:52Z: refused by the target (TLS alert 40) | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:12:52Z: refused by the target (TLS alert 40) | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:12:52Z: refused by the target (TLS alert 40) | fail tls_pq.cnsa_group cnsa offer: expected SecP384r1MLKEM1024 or MLKEM1024, got refused  | fail tls_pq.cnsa_cipher cnsa offer: expected TLS_AES_256_GCM_SHA384, got no probe  | fail tls_pq.classical_refused classical offer: expected refused, after a completed pq or cnsa probe, got refused, not credited: no pq or cnsa probe to this target completed  | fail tls_pq.tls12_refused tls12 offer: expected refused, after a completed pq or cnsa probe, got refused, not credited: no pq or cnsa probe to this target completed 
+    pq_engines_test.go:536: probes default=refused: classical=refused: pq=refused: cnsa=refused: tls12=refused:
+--- PASS: TestPQCNSAPeers (7.10s)
+    --- PASS: TestPQCNSAPeers/Go_SecP384r1MLKEM1024_peer (1.52s)
+    --- PASS: TestPQCNSAPeers/AES-128_only (1.82s)
+    --- PASS: TestPQCNSAPeers/ML-KEM-1024_only (1.82s)
+    --- PASS: TestPQCNSAPeers/ML-KEM-768_only (1.81s)
+=== RUN   TestPQMLDSAPeers
+=== RUN   TestPQMLDSAPeers/mldsa87/cnsa
+    pq_engines_test.go:586:   pass     Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:12:53Z: refused by the target (TLS alert 40) | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:12:54Z: refused by the target (TLS alert 40) | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:12:54Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384 | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:12:54Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384 | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:12:54Z: refused by the target (TLS alert 40) | 8 assertion(s) checked; verdict pass
+    pq_engines_test.go:603: cnsa probe: SecP384r1MLKEM1024 TLS_AES_256_GCM_SHA384, signature type mldsa87, leaf ML-DSA-87/ML-DSA-87, authentication post-quantum
+=== RUN   TestPQMLDSAPeers/mldsa65/no-flagged
+    pq_engines_test.go:586:   pass     Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:12:55Z: refused by the target (TLS alert 40) | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:12:55Z: refused by the target (TLS alert 40) | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:12:55Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384 | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:12:56Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384 | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:12:56Z: refused by the target (TLS alert 40) | 6 assertion(s) checked; verdict pass
+    pq_engines_test.go:603: cnsa probe: SecP384r1MLKEM1024 TLS_AES_256_GCM_SHA384, signature type mldsa87, leaf ML-DSA-87/ML-DSA-65, authentication post-quantum
+=== RUN   TestPQMLDSAPeers/mldsa65/cnsa
+    pq_engines_test.go:586:   fail     Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:12:57Z: refused by the target (TLS alert 40) | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:12:57Z: refused by the target (TLS alert 40) | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:12:57Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384 | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:12:57Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384 | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:12:57Z: refused by the target (TLS alert 40) | fail tls_pq.certificate_cnsa certificate 0 of the chain (CN=peer,O=TEST LibreDVT): ML-DSA-87, ML-DSA-65: expected P-384 or RSA-3072+ key, SHA-384+ signature, got does not meet CNSA 
+    pq_engines_test.go:603: cnsa probe: SecP384r1MLKEM1024 TLS_AES_256_GCM_SHA384, signature type mldsa87, leaf ML-DSA-87/ML-DSA-65, authentication post-quantum
+--- PASS: TestPQMLDSAPeers (4.62s)
+    --- PASS: TestPQMLDSAPeers/mldsa87/cnsa (1.54s)
+    --- PASS: TestPQMLDSAPeers/mldsa65/no-flagged (1.55s)
+    --- PASS: TestPQMLDSAPeers/mldsa65/cnsa (1.54s)
+=== RUN   TestTLSPQLevels
+--- PASS: TestTLSPQLevels (0.05s)
+=== RUN   TestTLSPQClassicalFindings
+--- PASS: TestTLSPQClassicalFindings (0.02s)
+=== RUN   TestTLSPQCNSACipherAndGroup
+--- PASS: TestTLSPQCNSACipherAndGroup (0.01s)
+=== RUN   TestTLSPQOpenSSLEngineError
+--- PASS: TestTLSPQOpenSSLEngineError (0.01s)
+=== RUN   TestTLSPQCertificates
+--- PASS: TestTLSPQCertificates (0.05s)
+=== RUN   TestTLSPQMessages
+--- PASS: TestTLSPQMessages (0.00s)
+=== RUN   TestIdentityProbe
+--- PASS: TestIdentityProbe (0.00s)
+=== RUN   TestTLSPQUnrecognisedNeverPasses
+--- PASS: TestTLSPQUnrecognisedNeverPasses (0.00s)
+=== RUN   TestPQCReadinessAuditDIMSE
+=== RUN   TestPQCReadinessAuditDIMSE/classical-only_peer
+    pqaudit_engines_test.go:105:   negotiate-verification pass               3 assertion(s) checked; verdict pass | TLS: TLSv1.3 TLS_AES_128_GCM_SHA256, certificate verified; peer subject "O=LibreDVT test PKI,CN=peer", issuer "O=LibreDVT test PKI,CN=test-root-ca", SAN DNS [], SAN IP [127.0.0.1], valid 2026-12-25T14:12:58.000Z to 2026-12-26T15:12:58.000Z, SHA-256 28ed863ce6e8cd2e09d46eda722851d72369a070d82a63487a9ee09bd94fa330; client certificate offered: false | association accepted; max PDU 16384, Implementation Class UID "1.2.3.9", Version Name "PEER_1"
+    pqaudit_engines_test.go:105:   echo-over-tls                         TLS: TLSv1.3 TLS_AES_128_GCM_SHA256, certificate verified; peer subject "O=LibreDVT test PKI,CN=peer", issuer "O=LibreDVT test PKI,CN=test-root-ca", SAN DNS [], SAN IP [127.0.0.1], valid 2026-12-25T14:12:58.000Z to 2026-12-26T15:12:58.000Z, SHA-256 28ed863ce6e8cd2e09d46eda722851d72369a070d82a63487a9ee09bd94fa330; client certificate offered: false | C-ECHO status 0x0000 (Success)
+    pqaudit_engines_test.go:105:   plaintext-refused  pass               1 assertion(s) checked; verdict pass
+    pqaudit_engines_test.go:105:   tls10-refused      pass               1 assertion(s) checked; verdict pass
+    pqaudit_engines_test.go:105:   tls11-refused      pass               1 assertion(s) checked; verdict pass
+    pqaudit_engines_test.go:105:   pqc-readiness      fail               Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:13:00Z: TLSv1.3, group x25519 (classical), cipher TLS_AES_128_GCM_SHA256 | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:13:00Z: TLSv1.3, group x25519 (classical), cipher TLS_AES_128_GCM_SHA256 | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:13:00Z: refused by the target (TLS alert 40) | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:13:00Z: refused by the target (TLS alert 40) | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:13:00Z: TLSv1.2, group x25519 (classical), cipher ECDHE-ECDSA-AES128-GCM-SHA256 | fail tls_pq.default_pq default offer: expected a pq-hybrid or pq group, got x25519 (classical)  | warn tls_pq.classical_tls13_accepted classical offer: expected refused, got TLSv1.3, group x25519 (classical) classical key exchange accepted on TLS 1.3: the target could refuse classical groups on TLS 1.3 and still meet DICOM PS3.15 B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035) | warn tls_pq.classical_tls12_accepted tls12 offer: expected refused, got TLSv1.2, group x25519 (classical) classical key exchange accepted on TLS 1.2, which cannot carry ML-KEM; DICOM PS3.15 B.12/B.13 servers must support TLS 1.2, so removing it (TLS 1.3 only, or a gateway for TLS 1.2 clients) takes the link outside B.12/B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035)
+=== RUN   TestPQCReadinessAuditDIMSE/Go_default_(hybrid,_accepts_classical)
+    pqaudit_engines_test.go:105:   negotiate-verification pass               3 assertion(s) checked; verdict pass | TLS: TLSv1.3 TLS_AES_128_GCM_SHA256, certificate verified; peer subject "O=LibreDVT test PKI,CN=peer", issuer "O=LibreDVT test PKI,CN=test-root-ca", SAN DNS [], SAN IP [127.0.0.1], valid 2026-12-25T14:12:58.000Z to 2026-12-26T15:12:58.000Z, SHA-256 28ed863ce6e8cd2e09d46eda722851d72369a070d82a63487a9ee09bd94fa330; client certificate offered: false | association accepted; max PDU 16384, Implementation Class UID "1.2.3.9", Version Name "PEER_1"
+    pqaudit_engines_test.go:105:   echo-over-tls                         TLS: TLSv1.3 TLS_AES_128_GCM_SHA256, certificate verified; peer subject "O=LibreDVT test PKI,CN=peer", issuer "O=LibreDVT test PKI,CN=test-root-ca", SAN DNS [], SAN IP [127.0.0.1], valid 2026-12-25T14:12:58.000Z to 2026-12-26T15:12:58.000Z, SHA-256 28ed863ce6e8cd2e09d46eda722851d72369a070d82a63487a9ee09bd94fa330; client certificate offered: false | C-ECHO status 0x0000 (Success)
+    pqaudit_engines_test.go:105:   plaintext-refused  pass               1 assertion(s) checked; verdict pass
+    pqaudit_engines_test.go:105:   tls10-refused      pass               1 assertion(s) checked; verdict pass
+    pqaudit_engines_test.go:105:   tls11-refused      pass               1 assertion(s) checked; verdict pass
+    pqaudit_engines_test.go:105:   pqc-readiness      pass with warnings Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:13:02Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:13:02Z: TLSv1.3, group x25519 (classical), cipher TLS_AES_128_GCM_SHA256 | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:13:03Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:13:03Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384 | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:13:03Z: TLSv1.2, group x25519 (classical), cipher ECDHE-ECDSA-AES128-GCM-SHA256 | warn tls_pq.classical_tls13_accepted classical offer: expected refused, got TLSv1.3, group x25519 (classical) classical key exchange accepted on TLS 1.3: the target could refuse classical groups on TLS 1.3 and still meet DICOM PS3.15 B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035) | warn tls_pq.classical_tls12_accepted tls12 offer: expected refused, got TLSv1.2, group x25519 (classical) classical key exchange accepted on TLS 1.2, which cannot carry ML-KEM; DICOM PS3.15 B.12/B.13 servers must support TLS 1.2, so removing it (TLS 1.3 only, or a gateway for TLS 1.2 clients) takes the link outside B.12/B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035) | 6 assertion(s) checked; verdict pass with warnings
+=== RUN   TestPQCReadinessAuditDIMSE/Go_default,_target_minimum_TLS_1.3
+    pqaudit_engines_test.go:105:   negotiate-verification pass               3 assertion(s) checked; verdict pass | TLS: TLSv1.3 TLS_AES_128_GCM_SHA256, certificate verified; peer subject "O=LibreDVT test PKI,CN=peer", issuer "O=LibreDVT test PKI,CN=test-root-ca", SAN DNS [], SAN IP [127.0.0.1], valid 2026-12-25T14:12:58.000Z to 2026-12-26T15:12:58.000Z, SHA-256 28ed863ce6e8cd2e09d46eda722851d72369a070d82a63487a9ee09bd94fa330; client certificate offered: false | association accepted; max PDU 16384, Implementation Class UID "1.2.3.9", Version Name "PEER_1"
+    pqaudit_engines_test.go:105:   echo-over-tls                         TLS: TLSv1.3 TLS_AES_128_GCM_SHA256, certificate verified; peer subject "O=LibreDVT test PKI,CN=peer", issuer "O=LibreDVT test PKI,CN=test-root-ca", SAN DNS [], SAN IP [127.0.0.1], valid 2026-12-25T14:12:58.000Z to 2026-12-26T15:12:58.000Z, SHA-256 28ed863ce6e8cd2e09d46eda722851d72369a070d82a63487a9ee09bd94fa330; client certificate offered: false | C-ECHO status 0x0000 (Success)
+    pqaudit_engines_test.go:105:   plaintext-refused  pass               1 assertion(s) checked; verdict pass
+    pqaudit_engines_test.go:105:   tls10-refused      pass               1 assertion(s) checked; verdict pass
+    pqaudit_engines_test.go:105:   tls11-refused      pass               1 assertion(s) checked; verdict pass
+    pqaudit_engines_test.go:105:   pqc-readiness      pass with warnings Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:13:05Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:13:05Z: TLSv1.3, group x25519 (classical), cipher TLS_AES_128_GCM_SHA256 | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:13:05Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:13:05Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384 | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:13:05Z: TLSv1.2, group x25519 (classical), cipher ECDHE-ECDSA-AES128-GCM-SHA256 | warn tls_pq.classical_tls13_accepted classical offer: expected refused, got TLSv1.3, group x25519 (classical) classical key exchange accepted on TLS 1.3: the target could refuse classical groups on TLS 1.3 and still meet DICOM PS3.15 B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035) | warn tls_pq.classical_tls12_accepted tls12 offer: expected refused, got TLSv1.2, group x25519 (classical) classical key exchange accepted on TLS 1.2, which cannot carry ML-KEM; DICOM PS3.15 B.12/B.13 servers must support TLS 1.2, so removing it (TLS 1.3 only, or a gateway for TLS 1.2 clients) takes the link outside B.12/B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035) | 6 assertion(s) checked; verdict pass with warnings
+=== RUN   TestPQCReadinessAuditDIMSE/hybrid-only,_P-384_certificate
+    pqaudit_engines_test.go:105:   negotiate-verification pass               3 assertion(s) checked; verdict pass | TLS: TLSv1.3 TLS_AES_128_GCM_SHA256, certificate verified; peer subject "O=LibreDVT test PKI,CN=peer", issuer "O=LibreDVT test PKI,CN=test-root-ca", SAN DNS [], SAN IP [127.0.0.1], valid 2026-12-25T14:12:58.000Z to 2026-12-26T15:12:58.000Z, SHA-256 28ed863ce6e8cd2e09d46eda722851d72369a070d82a63487a9ee09bd94fa330; client certificate offered: false | association accepted; max PDU 16384, Implementation Class UID "1.2.3.9", Version Name "PEER_1"
+    pqaudit_engines_test.go:105:   echo-over-tls                         TLS: TLSv1.3 TLS_AES_128_GCM_SHA256, certificate verified; peer subject "O=LibreDVT test PKI,CN=peer", issuer "O=LibreDVT test PKI,CN=test-root-ca", SAN DNS [], SAN IP [127.0.0.1], valid 2026-12-25T14:12:58.000Z to 2026-12-26T15:12:58.000Z, SHA-256 28ed863ce6e8cd2e09d46eda722851d72369a070d82a63487a9ee09bd94fa330; client certificate offered: false | C-ECHO status 0x0000 (Success)
+    pqaudit_engines_test.go:105:   plaintext-refused  pass               1 assertion(s) checked; verdict pass
+    pqaudit_engines_test.go:105:   tls10-refused      pass               1 assertion(s) checked; verdict pass
+    pqaudit_engines_test.go:105:   tls11-refused      pass               1 assertion(s) checked; verdict pass
+    pqaudit_engines_test.go:105:   pqc-readiness      pass               Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:13:07Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:13:08Z: refused by the target (TLS alert 40) | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:13:08Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:13:08Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384 | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:13:08Z: refused by the target (TLS alert 40) | 3 assertion(s) checked; verdict pass
+=== RUN   TestPQCReadinessAuditDIMSE/hybrid-only,_P-256_certificate
+    pqaudit_engines_test.go:105:   negotiate-verification pass               3 assertion(s) checked; verdict pass | TLS: TLSv1.3 TLS_AES_128_GCM_SHA256, certificate verified; peer subject "O=LibreDVT test PKI,CN=peer", issuer "O=LibreDVT test PKI,CN=test-root-ca", SAN DNS [], SAN IP [127.0.0.1], valid 2026-12-25T14:12:58.000Z to 2026-12-26T15:12:58.000Z, SHA-256 e7d5f731a98011970c6aa489864c62993c2bd2728603044fbfb6b23b6c7a3609; client certificate offered: false | association accepted; max PDU 16384, Implementation Class UID "1.2.3.9", Version Name "PEER_1"
+    pqaudit_engines_test.go:105:   echo-over-tls                         TLS: TLSv1.3 TLS_AES_128_GCM_SHA256, certificate verified; peer subject "O=LibreDVT test PKI,CN=peer", issuer "O=LibreDVT test PKI,CN=test-root-ca", SAN DNS [], SAN IP [127.0.0.1], valid 2026-12-25T14:12:58.000Z to 2026-12-26T15:12:58.000Z, SHA-256 e7d5f731a98011970c6aa489864c62993c2bd2728603044fbfb6b23b6c7a3609; client certificate offered: false | C-ECHO status 0x0000 (Success)
+    pqaudit_engines_test.go:105:   plaintext-refused  pass               1 assertion(s) checked; verdict pass
+    pqaudit_engines_test.go:105:   tls10-refused      pass               1 assertion(s) checked; verdict pass
+    pqaudit_engines_test.go:105:   tls11-refused      pass               1 assertion(s) checked; verdict pass
+    pqaudit_engines_test.go:105:   pqc-readiness      fail               Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:13:10Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:13:10Z: refused by the target (TLS alert 40) | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:13:10Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:13:11Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384 | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:13:11Z: refused by the target (TLS alert 40) | fail tls_pq.certificate_not_flagged certificate 0 of the chain (CN=peer,O=LibreDVT test PKI): EC P-256, ECDSA-SHA384: expected no flagged algorithm, got flagged P-256 key (SDP §4.2 rule 1: only P-384 and P-521 curves) | fail tls_pq.signature_not_flagged handshake signature type ecdsa_secp256r1_sha256 (TLSv1.3): expected no flagged algorithm, got flagged 
+--- PASS: TestPQCReadinessAuditDIMSE (13.28s)
+    --- PASS: TestPQCReadinessAuditDIMSE/classical-only_peer (2.60s)
+    --- PASS: TestPQCReadinessAuditDIMSE/Go_default_(hybrid,_accepts_classical) (2.60s)
+    --- PASS: TestPQCReadinessAuditDIMSE/Go_default,_target_minimum_TLS_1.3 (2.60s)
+    --- PASS: TestPQCReadinessAuditDIMSE/hybrid-only,_P-384_certificate (2.60s)
+    --- PASS: TestPQCReadinessAuditDIMSE/hybrid-only,_P-256_certificate (2.59s)
+=== RUN   TestPQCReadinessAuditDICOMweb
+=== RUN   TestPQCReadinessAuditDICOMweb/classical-only_HTTPS_peer
+2026/12/25 15:13:12 http: TLS handshake error from 127.0.0.1:35742: client sent an HTTP request to an HTTPS server
+2026/12/25 15:13:12 http: TLS handshake error from 127.0.0.1:35752: tls: client offered only unsupported versions: [301]
+2026/12/25 15:13:12 http: TLS handshake error from 127.0.0.1:35756: tls: client offered only unsupported versions: [302 301]
+2026/12/25 15:13:13 http: TLS handshake error from 127.0.0.1:35790: tls: no key exchanges supported by both client and server
+2026/12/25 15:13:13 http: TLS handshake error from 127.0.0.1:35806: tls: no key exchanges supported by both client and server
+    pqaudit_engines_test.go:139:   plaintext-refused  pass               1 assertion(s) checked; verdict pass
+    pqaudit_engines_test.go:139:   tls10-refused      pass               1 assertion(s) checked; verdict pass
+    pqaudit_engines_test.go:139:   tls11-refused      pass               1 assertion(s) checked; verdict pass
+    pqaudit_engines_test.go:139:   pqc-readiness      fail               Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:13:12Z: TLSv1.3, group secp384r1 (classical), cipher TLS_AES_128_GCM_SHA256 | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:13:12Z: TLSv1.3, group secp384r1 (classical), cipher TLS_AES_128_GCM_SHA256 | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:13:13Z: refused by the target (TLS alert 40) | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:13:13Z: refused by the target (TLS alert 40) | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:13:13Z: TLSv1.2, group secp384r1 (classical), cipher ECDHE-ECDSA-AES128-GCM-SHA256 | fail tls_pq.default_pq default offer: expected a pq-hybrid or pq group, got secp384r1 (classical)  | warn tls_pq.classical_tls13_accepted classical offer: expected refused, got TLSv1.3, group secp384r1 (classical) classical key exchange accepted on TLS 1.3: the target could refuse classical groups on TLS 1.3 and still meet DICOM PS3.15 B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035) | warn tls_pq.classical_tls12_accepted tls12 offer: expected refused, got TLSv1.2, group secp384r1 (classical) classical key exchange accepted on TLS 1.2, which cannot carry ML-KEM; DICOM PS3.15 B.12/B.13 servers must support TLS 1.2, so removing it (TLS 1.3 only, or a gateway for TLS 1.2 clients) takes the link outside B.12/B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035)
+=== RUN   TestPQCReadinessAuditDICOMweb/hybrid,_TLS_1.3_only
+2026/12/25 15:13:14 http: TLS handshake error from 127.0.0.1:42592: client sent an HTTP request to an HTTPS server
+2026/12/25 15:13:14 http: TLS handshake error from 127.0.0.1:42608: tls: client offered only unsupported versions: [301]
+2026/12/25 15:13:14 http: TLS handshake error from 127.0.0.1:42624: tls: client offered only unsupported versions: [302 301]
+2026/12/25 15:13:15 http: TLS handshake error from 127.0.0.1:42650: tls: no key exchanges supported by both client and server
+2026/12/25 15:13:15 http: TLS handshake error from 127.0.0.1:42678: tls: client offered only unsupported versions: [303 302 301]
+    pqaudit_engines_test.go:139:   plaintext-refused  pass               1 assertion(s) checked; verdict pass
+    pqaudit_engines_test.go:139:   tls10-refused      pass               1 assertion(s) checked; verdict pass
+    pqaudit_engines_test.go:139:   tls11-refused      pass               1 assertion(s) checked; verdict pass
+    pqaudit_engines_test.go:139:   pqc-readiness      pass               Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps. | probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-25T15:13:14Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-25T15:13:15Z: refused by the target (TLS alert 40) | probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-25T15:13:15Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_128_GCM_SHA256 | probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-25T15:13:15Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384 | probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-25T15:13:15Z: refused by the target (TLS alert 70) | 3 assertion(s) checked; verdict pass
+--- PASS: TestPQCReadinessAuditDICOMweb (4.38s)
+    --- PASS: TestPQCReadinessAuditDICOMweb/classical-only_HTTPS_peer (2.03s)
+    --- PASS: TestPQCReadinessAuditDICOMweb/hybrid,_TLS_1.3_only (2.04s)
+=== RUN   TestRealRevocation
+--- PASS: TestRealRevocation (16.22s)
+=== RUN   TestRealRevocationLookupFailures
+--- PASS: TestRealRevocationLookupFailures (6.47s)
+=== RUN   TestRevocationInRun
+--- PASS: TestRevocationInRun (0.02s)
+=== RUN   TestRevocationOnV02Steps
+--- PASS: TestRevocationOnV02Steps (0.00s)
+=== RUN   TestRevocationReported
+--- PASS: TestRevocationReported (0.00s)
+=== RUN   TestRevocationLinePartly
+--- PASS: TestRevocationLinePartly (0.00s)
+=== RUN   TestAssociatePositiveControls
+--- PASS: TestAssociatePositiveControls (0.00s)
+=== RUN   TestAssociateExpectedRejection
+--- PASS: TestAssociateExpectedRejection (0.00s)
+=== RUN   TestAssociateAbortCloseGarbageTimeoutAndRelease
+--- PASS: TestAssociateAbortCloseGarbageTimeoutAndRelease (0.00s)
+=== RUN   TestProbeVerdictTable
+--- PASS: TestProbeVerdictTable (0.00s)
+=== RUN   TestTLSRejectStep
+--- PASS: TestTLSRejectStep (0.04s)
+=== RUN   TestTLSMoveNeedsSCPCertificate
+--- PASS: TestTLSMoveNeedsSCPCertificate (0.01s)
+=== RUN   TestHappyPathPasses
+--- PASS: TestHappyPathPasses (0.00s)
+=== RUN   TestProductionGuard
+--- PASS: TestProductionGuard (0.00s)
+=== RUN   TestEchoAndRejectFailures
+--- PASS: TestEchoAndRejectFailures (0.00s)
+=== RUN   TestStoreMoveCompareFailures
+--- PASS: TestStoreMoveCompareFailures (0.00s)
+=== RUN   TestUnknownTargetMeansStepsNotRun
+--- PASS: TestUnknownTargetMeansStepsNotRun (0.00s)
+=== RUN   TestNativeReencodingIsNotedNotFailed
+--- PASS: TestNativeReencodingIsNotedNotFailed (0.00s)
+=== RUN   TestDICOMwebDataStepsLabOnly
+--- PASS: TestDICOMwebDataStepsLabOnly (0.01s)
+=== RUN   TestPlanMustFitTargetProtocol
+--- PASS: TestPlanMustFitTargetProtocol (0.00s)
+=== RUN   TestSecretFileProblemsFailBeforeConnecting
+--- PASS: TestSecretFileProblemsFailBeforeConnecting (0.01s)
+=== RUN   TestSecretInjectedIntoOutputIsRedactedAndFailsTheRun
+--- PASS: TestSecretInjectedIntoOutputIsRedactedAndFailsTheRun (0.01s)
+=== RUN   TestStepProtocolTableMatchesRunner
+--- PASS: TestStepProtocolTableMatchesRunner (0.00s)
+=== RUN   TestQidoPositiveControls
+--- PASS: TestQidoPositiveControls (0.03s)
+=== RUN   TestQidoNoMatchAndPaging
+--- PASS: TestQidoNoMatchAndPaging (0.02s)
+=== RUN   TestStowPositiveControls
+--- PASS: TestStowPositiveControls (0.04s)
+=== RUN   TestStowRefusesNonDICOMWithoutSending
+--- PASS: TestStowRefusesNonDICOMWithoutSending (0.00s)
+=== RUN   TestStowThenQidoWadoFromStore
+--- PASS: TestStowThenQidoWadoFromStore (0.02s)
+=== RUN   TestWadoMetadata
+--- PASS: TestWadoMetadata (0.01s)
+=== RUN   TestStowVerifyRetrieve
+--- PASS: TestStowVerifyRetrieve (0.00s)
+=== RUN   TestBearerOverClearTextRefusedBeforeEngine
+--- PASS: TestBearerOverClearTextRefusedBeforeEngine (0.00s)
+=== RUN   TestLegacyCipherSetting
+--- PASS: TestLegacyCipherSetting (0.02s)
+=== RUN   TestLegacyCipherArgs
+--- PASS: TestLegacyCipherArgs (0.00s)
+=== RUN   TestLegacyCipherIgnoresProbes
+--- PASS: TestLegacyCipherIgnoresProbes (0.00s)
+=== RUN   TestOldVersionProbesSetting
+--- PASS: TestOldVersionProbesSetting (0.00s)
+=== RUN   TestHandshakeFailuresByTargetAndAE
+--- PASS: TestHandshakeFailuresByTargetAndAE (0.00s)
+=== RUN   TestNoHandshakeFailures
+--- PASS: TestNoHandshakeFailures (0.00s)
+PASS
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	359.437s
+=== RUN   TestTargetsDefaultToProduction
+--- PASS: TestTargetsDefaultToProduction (0.00s)
+=== RUN   TestTargetValidation
+--- PASS: TestTargetValidation (0.00s)
+=== RUN   TestResultsNewestFirstAndDelete
+--- PASS: TestResultsNewestFirstAndDelete (0.00s)
+=== RUN   TestSafeName
+--- PASS: TestSafeName (0.00s)
+=== RUN   TestSaveUploadZip
+--- PASS: TestSaveUploadZip (0.00s)
+=== RUN   TestV01TargetRecordLoadsAsDIMSE
+--- PASS: TestV01TargetRecordLoadsAsDIMSE (0.00s)
+=== RUN   TestDICOMwebBaseURLRules
+--- PASS: TestDICOMwebBaseURLRules (0.00s)
+=== RUN   TestBearerOverHTTPOnlyToLoopback
+--- PASS: TestBearerOverHTTPOnlyToLoopback (0.00s)
+=== RUN   TestTargetSchemaIsStrict
+--- PASS: TestTargetSchemaIsStrict (0.00s)
+=== RUN   TestTargetFileYAMLSameSchema
+--- PASS: TestTargetFileYAMLSameSchema (0.00s)
+=== RUN   TestLoadSecretsChecksEveryReferencedFile
+--- PASS: TestLoadSecretsChecksEveryReferencedFile (0.00s)
+=== RUN   TestLoadSecretsChecksCAAndClientKeyPair
+--- PASS: TestLoadSecretsChecksCAAndClientKeyPair (0.00s)
+=== RUN   TestTLSSettingsDefaults
+--- PASS: TestTLSSettingsDefaults (0.00s)
+=== RUN   TestRevocationSettings
+--- PASS: TestRevocationSettings (0.00s)
+PASS
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/store	0.015s
+=== RUN   TestRefusesToStartWithoutPassword
+--- PASS: TestRefusesToStartWithoutPassword (0.00s)
+=== RUN   TestEverythingButLoginAndHealthNeedsSession
+--- PASS: TestEverythingButLoginAndHealthNeedsSession (0.00s)
+=== RUN   TestSessionExpiresAfterIdle
+2026/12/25 15:07:39 INFO login ip=127.0.0.1
+--- PASS: TestSessionExpiresAfterIdle (0.00s)
+=== RUN   TestCSRFAndLoginRateLimit
+2026/12/25 15:07:39 INFO login ip=127.0.0.1
+2026/12/25 15:07:39 INFO target saved name=lab protocol=dimse class=lab tls=false
+2026/12/25 15:07:39 WARN login failed ip=127.0.0.1
+2026/12/25 15:07:39 WARN login failed ip=127.0.0.1
+2026/12/25 15:07:39 WARN login failed ip=127.0.0.1
+2026/12/25 15:07:39 WARN login failed ip=127.0.0.1
+2026/12/25 15:07:39 WARN login failed ip=127.0.0.1
+2026/12/25 15:07:39 WARN login rate limited ip=127.0.0.1
+--- PASS: TestCSRFAndLoginRateLimit (0.00s)
+=== RUN   TestUploadValidateAndDelete
+2026/12/25 15:07:39 INFO login ip=127.0.0.1
+2026/12/25 15:07:39 INFO validation finished id=20261225-150739-8921271c files=1 verdict=pass
+2026/12/25 15:07:39 INFO deleted id=20261225-150739-8921271c
+--- PASS: TestUploadValidateAndDelete (0.00s)
+=== RUN   TestTargetFormsUseTheTargetFileSchema
+--- PASS: TestTargetFormsUseTheTargetFileSchema (0.00s)
+=== RUN   TestTargetsPageKeepsSecretsByReference
+2026/12/25 15:07:39 INFO login ip=127.0.0.1
+2026/12/25 15:07:39 INFO target saved name=vendor-web-lab protocol=dicomweb class=lab tls=true
+2026/12/25 15:07:39 INFO target saved name=pacs-tls protocol=dimse class=production tls=true
+2026/12/25 15:07:39 INFO target saved name=missing protocol=dicomweb class=lab tls=true
+--- PASS: TestTargetsPageKeepsSecretsByReference (0.01s)
+=== RUN   TestPlansPageListsBundledExamplePlans
+2026/12/25 15:07:39 INFO login ip=127.0.0.1
+--- PASS: TestPlansPageListsBundledExamplePlans (0.00s)
+PASS
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/web	0.027s
+DONE 364.6s
+docker build exit 0

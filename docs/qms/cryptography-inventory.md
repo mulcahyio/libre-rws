@@ -89,7 +89,7 @@ and L5).
 | `modules/dvt/internal/engine` | crypto/ecdsa, crypto/ed25519, crypto/elliptic, crypto/rsa, crypto/sha256, crypto/x509, crypto/x509/pkix, golang.org/x/crypto/ocsp | A10, A17 |
 | `modules/dvt/internal/fakepeer` | crypto, crypto/ecdsa, crypto/ed25519, crypto/elliptic, crypto/rand, crypto/rsa, crypto/sha256, crypto/tls, crypto/x509, crypto/x509/pkix | A01, A05, A12, A13, A19 |
 | `modules/dvt/internal/plan` | crypto/sha256 | A17 |
-| `modules/dvt/internal/runner` | crypto/sha256, crypto/tls, crypto/x509 | A10, A17 |
+| `modules/dvt/internal/runner` | crypto/rand, crypto/sha256, crypto/tls, crypto/x509 | A10, A17, A19 |
 | `modules/dvt/internal/store` | crypto/rand, crypto/tls, crypto/x509 | A10, A19 |
 | `modules/dvt/internal/web` | crypto/rand, crypto/subtle | A19, A20 |
 | `modules/dvt/worker` | hashlib, openssl-cli, ssl | A01, A02, A03, A04, A05, A17 |
