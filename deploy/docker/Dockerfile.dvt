@@ -67,7 +67,8 @@ COPY third_party/ third_party/
 COPY platform/ platform/
 COPY modules/ modules/
 COPY deploy/ deploy/
-RUN go test -count=1 -v -tags engines ./modules/dvt/...
+# The runner package alone takes 6 to 10 minutes; Go stops a package after 10 by default.
+RUN go test -count=1 -v -timeout 20m -tags engines ./modules/dvt/...
 
 # ---- runtime ------------------------------------------------------------------
 FROM engines
