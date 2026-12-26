@@ -79,7 +79,7 @@ func value(t *testing.T, fs []fakepeer.Flat, tag uint32) string {
 
 // The messages hold what PS3.4 Table F.7.2-1 requires, and the N-SET
 // nothing the table does not allow there.
-// Verifies: DVT-SRS-220, DVT-SRS-222, DVT-SRS-193
+// Verifies: DVT-SRS-220, DVT-SRS-222, DVT-SRS-193, DVT-SRS-227
 func TestRealMppsMessages(t *testing.T) {
 	for _, final := range []string{"COMPLETED", "DISCONTINUED"} {
 		r, p, ms := realMpps(t, mppsSrc(oneMPPS+", final: "+strings.ToLower(final)), mppsPeer(nil))
@@ -129,6 +129,11 @@ func TestRealMppsMessages(t *testing.T) {
 		fs[2][indexOf(fs[2], 0x00400252)].Value = "IN PROGRESS"
 		if !reflect.DeepEqual(fs[0], fs[2]) {
 			t.Error("the N-CREATE that is not IN PROGRESS differs in more than its status")
+		}
+		for _, tag := range []uint32{0x00100020, 0x00080050, 0x00200010} { // DVT-SRS-227
+			if got := value(t, fs[0], tag); got != "TEST-00000001" || got != r.Steps[0].Evidence.MPPS.TestID {
+				t.Errorf("%08X: %q, not the step's test ID", tag, got)
+			}
 		}
 		if value(t, fs[0], 0x00100010) != "LIBREDVT^TEST" {
 			t.Error("no test marker")
@@ -319,7 +324,7 @@ func TestRealMppsAroundStore(t *testing.T) {
 	if err := os.Rename(filepath.Join(dir, "2.dcm"), filepath.Join(dir, "1.dcm")); err != nil {
 		t.Fatal(err)
 	}
-	q := engine.MppsRequest{Phase: engine.MppsFinish, UID: newUID(), Final: "COMPLETED", Files: []engine.MppsFile{{File: filepath.Join(dir, "1.dcm"), Series: want[0][:len(want[0])-2], Instance: want[0]}}}
+	q := engine.MppsRequest{Phase: engine.MppsFinish, UID: DefaultTestIDs().newUID(), Final: "COMPLETED", Files: []engine.MppsFile{{File: filepath.Join(dir, "1.dcm"), Series: want[0][:len(want[0])-2], Instance: want[0]}}}
 	if _, _, err := e.MPPS(t.Context(), peer, q); err == nil || !strings.Contains(err.Error(), "changed since it was sent") {
 		t.Errorf("changed file: %v", err)
 	}
@@ -341,7 +346,7 @@ func TestRealMppsFromWorklist(t *testing.T) {
 		t.Fatalf("%s %+v", r.Verdict, r.Steps)
 	}
 	fs := flat(t, ms[0])
-	for tag, want := range map[uint32]string{0x00080005: "ISO_IR 192", 0x00100010: "LIBREDVT^MÜLLER", 0x00100020: "LIBREDVT-1", 0x00100030: "19700101", 0x00100040: "O",
+	for tag, want := range map[uint32]string{0x00080005: "ISO_IR 192", 0x00100010: "LIBREDVT^MÜLLER", 0x00100020: "LIBREDVT-1", 0x00200010: "", 0x00100030: "19700101", 0x00100040: "O",
 		0x0020000D: "1.3.6.1.4.1.67686.9.3.1000.1", 0x00080050: "LDVT1", 0x00401001: "RP1", 0x00321060: "TEST", 0x00400009: "SPS1", 0x00400007: "TEST STEP", 0x00080060: "CT",
 		0x00081155: "1.3.6.1.4.1.67686.9.3.1000.1"} {
 		if got := value(t, fs, tag); got != want {

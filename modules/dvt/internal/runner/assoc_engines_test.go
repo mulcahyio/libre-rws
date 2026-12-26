@@ -45,7 +45,7 @@ func runReal(t *testing.T, src string, tg *store.Target, scp engine.SCP) *result
 	t.Helper()
 	e := realEngines(t)
 	e.Version = "0.2.0"
-	rn := &Runner{Engines: e, SCP: scp, WorkDir: t.TempDir(), Version: "0.2.0"}
+	rn := &Runner{Engines: e, SCP: scp, WorkDir: t.TempDir(), Version: "0.2.0", TestIDs: DefaultTestIDs(), DataDir: t.TempDir()}
 	ctx, cancel := context.WithTimeout(context.Background(), 2*time.Minute)
 	defer cancel()
 	return rn.Run(ctx, "id", setup(t, src), tg, nil)

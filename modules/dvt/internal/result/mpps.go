@@ -3,8 +3,9 @@ package result
 // MPPS is what an mpps step sent and got back (evidence-model.md §8).
 type MPPS struct {
 	SOPInstanceUID string        `json:"sop_instance_uid"`
-	Final          string        `json:"final,omitempty"` // none with phase start
-	References     int           `json:"references"`      // instances named in the final N-SET
+	TestID         string        `json:"test_id,omitempty"` // Patient ID of a made-up order (DVT-SRS-227)
+	Final          string        `json:"final,omitempty"`   // none with phase start
+	References     int           `json:"references"`        // instances named in the final N-SET
 	Refusals       []MPPSRefusal `json:"refusals,omitempty"`
 	LeftOpen       []string      `json:"left_open,omitempty"` // instances the target may still hold open (DVT-SRS-225)
 }

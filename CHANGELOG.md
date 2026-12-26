@@ -28,6 +28,13 @@ LibreDCM's behaviour unless stated.
   worklist item with the test marker, and one clean-up attempt when an
   instance would stay IN PROGRESS. DVT-SRS-220 to -225 are `Active`
   (`docs/dhf/libredvt/evidence/v0.4-mpps/`).
+- **LibreDVT 0.4 test-ID settings (issue #112).** `test_ids` sets the prefix
+  (default `TEST-`), the number range and the UID arc of the identifiers
+  LibreDVT makes up. Numbers are never used twice; a used-up range fails the
+  step with nothing sent. The Patient ID of a made-up order was
+  `LIBREDVT-<random number>`; a new study now also gets an Accession Number
+  and a Study ID. The test marker in Patient's Name is unchanged. DVT-SRS-226
+  to -228 are `Active`.
 - **LibreDVT 0.4 W1 Modality Worklist C-FIND (issue #107).** New `mwl` plan
   step: one query, checks of the final status, return keys (PS3.4 2026e
   Table K.6-1), matching keys, character set and expected items, a limit with

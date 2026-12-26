@@ -27,15 +27,18 @@ func usesWorklist(p *plan.Plan, id string) bool {
 	return false
 }
 
-// syntheticOrder is the order of a step without a worklist item.
-func syntheticOrder(st *sent, fromStore bool) engine.WorkOrder {
-	o := engine.WorkOrder{PatientName: testMarker + "^TEST", PatientID: testMarker + "-" + randomDigits(60), Modality: "OT"}
+// syntheticOrder is the order of a step without a worklist item. A new study
+// also gets the test ID as its Accession Number and Study ID; a stored study
+// has its own, so there they stay empty (DVT-SRS-227).
+func (rn *Runner) syntheticOrder(st *sent, fromStore bool) (engine.WorkOrder, error) {
+	id, err := rn.TestIDs.next(rn.DataDir)
+	o := engine.WorkOrder{PatientName: testMarker + "^TEST", PatientID: id, Modality: "OT"}
 	if fromStore && len(st.list) > 0 {
 		o.StudyInstanceUID = st.list[0].Study
 	} else {
-		o.StudyInstanceUID = newUID()
+		o.StudyInstanceUID, o.AccessionNumber, o.StudyID = rn.TestIDs.newUID(), id, id
 	}
-	return o
+	return o, err
 }
 
 // pickOrder selects the one item a step may use (DVT-SRS-194), or says why
@@ -61,8 +64,11 @@ func pickOrder(items []engine.WorkOrder, sel *plan.MwlExpectedItem) (engine.Work
 
 // mppsRequest builds the step's request, or says why nothing may be sent.
 func (rn *Runner) mppsRequest(ps plan.Step, t *store.Target, st *sent) (engine.MppsRequest, string) {
+	if err := rn.TestIDs.Check(); err != nil {
+		return engine.MppsRequest{}, err.Error()
+	}
 	now := time.Now()
-	q := engine.MppsRequest{Phase: ps.Phase, UID: newUID(), PPSID: "DVT" + randomDigits(40), StationAET: t.CallingAET}
+	q := engine.MppsRequest{Phase: ps.Phase, UID: rn.TestIDs.newUID(), PPSID: "DVT" + randomDigits(40), StationAET: t.CallingAET}
 	if ps.Phase == engine.MppsFinish {
 		o := st.open[ps.Start]
 		if o == nil {
@@ -76,9 +82,13 @@ func (rn *Runner) mppsRequest(ps plan.Step, t *store.Target, st *sent) (engine.M
 			return q, why
 		}
 	} else {
-		q.Order = syntheticOrder(st, ps.FromStore)
+		var err error
+		if q.Order, err = rn.syntheticOrder(st, ps.FromStore); err != nil {
+			return q, err.Error()
+		}
+		q.TestID = q.Order.PatientID
 	}
-	q.WrongUID, q.SeriesUID = newUID(), newUID()
+	q.WrongUID, q.SeriesUID = rn.TestIDs.newUID(), rn.TestIDs.newUID()
 	q.Date, q.Time = now.Format("20060102"), now.Format("150405")
 	q.Final, q.Refusals = strings.ToUpper(ps.Final), *ps.Refusals
 	if ps.Phase != engine.MppsStart && ps.FromStore {
@@ -103,7 +113,7 @@ func (rn *Runner) mpps(ctx context.Context, p *plan.Plan, ps plan.Step, t *store
 		ev.Problemf(result.ProblemConfig, "nothing was sent: %s", why)
 		return
 	}
-	ev.MPPS = &result.MPPS{SOPInstanceUID: q.UID}
+	ev.MPPS = &result.MPPS{SOPInstanceUID: q.UID, TestID: q.TestID}
 	if q.Phase != engine.MppsStart {
 		ev.MPPS.Final = q.Final
 		ev.MPPS.References = len(q.Files)
@@ -252,7 +262,7 @@ func answerComment(m engine.MppsMessage) string {
 // add a warning, never turn a failure into a pass.
 func (rn *Runner) closeOpen(ctx context.Context, p *plan.Plan, t *store.Target, q engine.MppsRequest, uids []string, ev *result.Evidence) {
 	now := time.Now()
-	q.Phase, q.Cleanup, q.Files, q.SeriesUID = engine.MppsCleanup, uids, nil, newUID()
+	q.Phase, q.Cleanup, q.Files, q.SeriesUID = engine.MppsCleanup, uids, nil, rn.TestIDs.newUID()
 	q.Date, q.Time = now.Format("20060102"), now.Format("150405")
 	ctx = context.WithoutCancel(ctx) // the worker has its own time limit
 	res, _, err := rn.Engines.MPPS(ctx, rn.peer(p, t), q)

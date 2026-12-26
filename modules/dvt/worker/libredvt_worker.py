@@ -1903,7 +1903,7 @@ def mpps_create(req, status="IN PROGRESS"):
         PerformedProcedureStepStatus=status, PerformedProcedureStepDescription="",
         PerformedProcedureTypeDescription="", ProcedureCodeSequence=_codes(o["requested_procedure_codes"]),
         PerformedProcedureStepEndDate="", PerformedProcedureStepEndTime="",
-        Modality=o["modality"], StudyID="", PerformedProtocolCodeSequence=Sequence([]),
+        Modality=o["modality"], StudyID=o["study_id"], PerformedProtocolCodeSequence=Sequence([]),
         PerformedSeriesSequence=Sequence([]))
     if o["requested_procedure_codes"]:  # Type 3
         ds.ScheduledStepAttributesSequence[0].RequestedProcedureCodeSequence = _codes(o["requested_procedure_codes"])

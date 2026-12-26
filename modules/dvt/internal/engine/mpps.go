@@ -61,6 +61,7 @@ type WorkOrder struct {
 	PatientSex                    string     `json:"patient_sex"`
 	StudyInstanceUID              string     `json:"study_instance_uid"`
 	AccessionNumber               string     `json:"accession_number"`
+	StudyID                       string     `json:"study_id"` // only of a study LibreDVT makes up
 	RequestedProcedureID          string     `json:"requested_procedure_id"`
 	RequestedProcedureDescription string     `json:"requested_procedure_description"`
 	SPSID                         string     `json:"sps_id"`
@@ -95,6 +96,7 @@ type MppsRequest struct {
 	Order      WorkOrder  `json:"order"`
 	Files      []MppsFile `json:"files"`
 	Cleanup    []string   `json:"cleanup"`
+	TestID     string     `json:"-"` // of a made-up order, for the evidence (DVT-SRS-227)
 }
 
 // MppsResult is the worker's record. Sent names the case of each request, in

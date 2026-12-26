@@ -26,6 +26,7 @@
 | 1.11 | 2026-12-23 | Entries 58–62 record Patrick Mulcahy's approval of the v0.4 workflow design inputs and resolve the five open W0 defaults (issue #102, PR #106) | Hermes (Claude), on Patrick Mulcahy's instruction quoted above |
 | 1.12 | 2026-12-24 | Entries 63–65 added: the return keys of the IHE RAD-5 profile (DVT-SRS-207, issue #107) | Hermes (Claude), on Patrick Mulcahy's decision of 2026-12-24 |
 | 1.13 | 2026-12-25 | Entry 66 added: release of the fix for the undetected client-certificate rejection (issue #104) | Hermes (Claude), on Patrick Mulcahy's decision of 2026-12-25 |
+| 1.14 | 2026-12-26 | Entries 67–69 added: wording for the run-time arc approved; settings for the test-ID range and letters in test IDs | Claude, on Patrick Mulcahy's decisions of 2026-12-26 |
 
 ## Rules
 
@@ -331,3 +332,13 @@ Source: Patrick Mulcahy in the Hermes desktop chat on 2026-12-25 at about 09:23 
 | # | Decision | Status | Where applied |
 |---|---|---|---|
 | 66 | The fix for issue #104 (`tls_pq` can pass although the server rejects the client certificate, with changing verdicts) is released with 0.4.0; there is no 0.3.1 for it. How the rejection is judged (failure or warning) is still to be decided | Final | issue #104, 0.4.0 |
+
+## Test IDs (2026-12-26, issue #112)
+
+Source: Patrick Mulcahy in a voice call on 2026-12-26 at about 09:47 EST, verbatim: "I do approve the test ID change, but make sure that there's a configuration that allows the user to set the pool range. Also allow the inclusion of alphanumeric values so that it's easy to differentiate from their production numbers." Then: "That'll work. Implement that, please."
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 67 | LibreDVT's run-time UID arc (entry 58) is the one exception to the rule that shipped code holds no test-data UID. He heard a summary of the wording, not the exact text | Final | DCM-SRS-100, QMS-REG-001 §6 |
+| 68 | The user of an installation can set the range that LibreDVT's test IDs come from. Read as: a first and last number for test IDs, and an arc for UIDs. The wider wording of QMS-REG-001 §1 and §6 and of DCM-SRS-100 that the arc needs waits for his approval | Final; wording DRAFT | DVT-SRS-226 to -228, `plan-schema.md` §7 |
+| 69 | Test IDs may hold letters, so that they are easy to tell from production numbers. DICOM allows no letters in a UID, so this applies to Patient ID, Accession Number and Study ID. LibreDVT requires at least one letter | Final | DVT-SRS-226 |

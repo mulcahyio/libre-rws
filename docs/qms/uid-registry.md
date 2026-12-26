@@ -18,7 +18,9 @@ Systems (contact Patrick Mulcahy, patrick@libresystems.org). Checked in
 `1.3.6.1.4.1` is the IANA "private enterprises" arc (iso.org.dod.internet.private.enterprise).
 
 Every UID that Libre Systems software creates or uses to identify itself
-must sit under this root and follow this registry. UIDs that belong to
+must sit under this root and follow this registry. The one exception is an
+installation of LibreDVT that is set to make its synthetic test data under
+another arc (§6). UIDs that belong to
 others (DICOM's `1.2.840.10008`, a modality's UIDs, test data from other
 projects) are never changed.
 
@@ -126,6 +128,13 @@ The one other exception is LibreDVT's run-time arc below: LibreDVT is a test
 tool and makes synthetic data while it runs. The test allows that one constant
 in one LibreDVT file and nothing else.
 
+That arc is LibreDVT's default. The user of an installation may set another
+one (`test_ids.uid_arc`, DVT-SRS-228), so that a site can keep test data
+under an arc of its own. LibreDVT refuses an arc of the DICOM standard and
+every other arc under `1.3.6.1.4.1.67686`. The user is responsible for the
+right to use the arc; this registry allocates nothing in it. No such arc is
+written in shipped code.
+
 Sub-arcs (by product number; approved 2026-12-01, decision 3):
 
 | Arc | Use |
@@ -174,5 +183,6 @@ Third-party test data (pydicom samples, gonetdicom fixtures under
 |---|---|---|---|
 | 2026-11-18 | Registry written from the approved root and layout | Patrick Mulcahy (root, layout) | issue #30 |
 | 2026-12-23 | LibreDVT run-time UID sub-arc `.9.3.1000` allocated for workflow test data (decision 58) | Patrick Mulcahy | issue #102, decision log |
-| 2026-12-25 | §6: exception for LibreDVT's run-time arc written out, as decision 58 implies; no new allocation | DRAFT, waits for Patrick Mulcahy | issue #112 |
+| 2026-12-25 | §6: exception for LibreDVT's run-time arc written out, as decision 58 implies; no new allocation | Patrick Mulcahy, 2026-12-26 (decision 67; he heard a summary of the wording) | issue #112 |
+| 2026-12-26 | §1, §6: an installation of LibreDVT may set another arc for its synthetic data; no new allocation | DRAFT, waits for Patrick Mulcahy | issue #112, decisions 68 and 69 |
 | 2026-12-01 | LibreDVT arc and test sub-arcs approved; development builds send `<NAME>_DEV` (§2 amendment, §4 rule 3); generator `<site>` rule marked interim pending evaluation (§5) | Patrick Mulcahy (decisions 1–4 of DVT-MSR-2026-11-adhoc-1026) | issue #44, [decision log](../dhf/libredvt/decision-log.md) |
