@@ -173,6 +173,9 @@ func junitWorklist(w *result.Worklist) []junitProperty {
 func junitMPPS(m *result.MPPS) []junitProperty {
 	ps := []junitProperty{{"workflow.statement", result.WorkflowStatement}, {"mpps.statement", result.MPPSStatement},
 		{"mpps.sop_instance_uid", m.SOPInstanceUID}, {"mpps.final", m.Final}, {"mpps.references", fmt.Sprint(m.References)}}
+	if m.TestID != "" {
+		ps = append(ps, junitProperty{"mpps.test_id", m.TestID})
+	}
 	for _, r := range m.Refusals {
 		ps = append(ps, junitProperty{"mpps.refusal." + r.Case, fmt.Sprintf("%s, expected %s, credited %s", r.Status, r.ExpectedStatus, yesno(r.Credited))})
 	}

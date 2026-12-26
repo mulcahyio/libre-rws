@@ -39,21 +39,22 @@ var version = "dev"
 
 // Config is LibreDVT's configuration (YAML file and LIBRE_DVT_* variables).
 type Config struct {
-	Listen            string        `yaml:"listen" env:"LIBRE_DVT_LISTEN"`
-	DataDir           string        `yaml:"data_dir" env:"LIBRE_DVT_DATA"`
-	PlansDir          string        `yaml:"plans_dir" env:"LIBRE_DVT_PLANS"`
-	AdminPassword     string        `yaml:"-" env:"LIBRE_DVT_ADMIN_PASSWORD"`
-	AdminPasswordFile string        `yaml:"admin_password_file" env:"LIBRE_DVT_ADMIN_PASSWORD_FILE"`
-	SessionIdle       time.Duration `yaml:"session_idle" env:"LIBRE_DVT_SESSION_IDLE"`
-	SecureCookies     bool          `yaml:"secure_cookies" env:"LIBRE_DVT_SECURE_COOKIES"`
-	TLSCert           string        `yaml:"tls_cert" env:"LIBRE_DVT_TLS_CERT"`
-	TLSKey            string        `yaml:"tls_key" env:"LIBRE_DVT_TLS_KEY"`
-	SCPAETitle        string        `yaml:"scp_ae_title" env:"LIBRE_DVT_SCP_AE"`
-	SCPPort           int           `yaml:"scp_port" env:"LIBRE_DVT_SCP_PORT"`
-	SCPTLSCert        string        `yaml:"scp_tls_cert" env:"LIBRE_DVT_SCP_TLS_CERT"` // Storage SCP certificate for TLS moves (DVT-SRS-108)
-	SCPTLSKey         string        `yaml:"scp_tls_key" env:"LIBRE_DVT_SCP_TLS_KEY"`   // its private key (path; secret)
-	SecretsDir        string        `yaml:"secrets_dir" env:"LIBRE_DVT_SECRETS_DIR"`   // web-managed targets may only reference files here
-	Engines           EngineConfig  `yaml:"engines"`
+	Listen            string         `yaml:"listen" env:"LIBRE_DVT_LISTEN"`
+	DataDir           string         `yaml:"data_dir" env:"LIBRE_DVT_DATA"`
+	PlansDir          string         `yaml:"plans_dir" env:"LIBRE_DVT_PLANS"`
+	AdminPassword     string         `yaml:"-" env:"LIBRE_DVT_ADMIN_PASSWORD"`
+	AdminPasswordFile string         `yaml:"admin_password_file" env:"LIBRE_DVT_ADMIN_PASSWORD_FILE"`
+	SessionIdle       time.Duration  `yaml:"session_idle" env:"LIBRE_DVT_SESSION_IDLE"`
+	SecureCookies     bool           `yaml:"secure_cookies" env:"LIBRE_DVT_SECURE_COOKIES"`
+	TLSCert           string         `yaml:"tls_cert" env:"LIBRE_DVT_TLS_CERT"`
+	TLSKey            string         `yaml:"tls_key" env:"LIBRE_DVT_TLS_KEY"`
+	SCPAETitle        string         `yaml:"scp_ae_title" env:"LIBRE_DVT_SCP_AE"`
+	SCPPort           int            `yaml:"scp_port" env:"LIBRE_DVT_SCP_PORT"`
+	SCPTLSCert        string         `yaml:"scp_tls_cert" env:"LIBRE_DVT_SCP_TLS_CERT"` // Storage SCP certificate for TLS moves (DVT-SRS-108)
+	SCPTLSKey         string         `yaml:"scp_tls_key" env:"LIBRE_DVT_SCP_TLS_KEY"`   // its private key (path; secret)
+	SecretsDir        string         `yaml:"secrets_dir" env:"LIBRE_DVT_SECRETS_DIR"`   // web-managed targets may only reference files here
+	TestIDs           runner.TestIDs `yaml:"test_ids"`                                  // identifiers of synthetic data (DVT-SRS-226)
+	Engines           EngineConfig   `yaml:"engines"`
 }
 
 // EngineConfig locates the engines.
@@ -76,6 +77,7 @@ func defaults() Config {
 		SCPAETitle:  "LIBREDVT",
 		SCPPort:     11115,
 		SecretsDir:  "/run/secrets",
+		TestIDs:     runner.DefaultTestIDs(),
 		Engines: EngineConfig{
 			Dciodvfy: "dciodvfy", Dcentvfy: "dcentvfy", Python: "python3",
 			Worker:       "/opt/libredvt/worker/libredvt_worker.py",
@@ -102,7 +104,8 @@ func (c Config) scp() engine.SCP {
 // DVT-SRS-146). Only the web UI confines referenced files to secrets_dir
 // (plan-schema.md §1); the command line passes "".
 func (c Config) runner(workDir, secretsDir string) *runner.Runner {
-	return &runner.Runner{Engines: c.engines(), SCP: c.scp(), WorkDir: workDir, Version: version, SecretsDir: secretsDir}
+	return &runner.Runner{Engines: c.engines(), SCP: c.scp(), WorkDir: workDir, Version: version, SecretsDir: secretsDir,
+		TestIDs: c.TestIDs, DataDir: c.DataDir}
 }
 
 func main() {
@@ -145,7 +148,7 @@ func loadConfig(fs *flag.FlagSet, args []string) (Config, error) {
 	if err := config.Load(*cfgPath, &cfg); err != nil {
 		return cfg, err
 	}
-	return cfg, nil
+	return cfg, cfg.TestIDs.Check()
 }
 
 func serve(args []string) int {

@@ -54,6 +54,8 @@ type Runner struct {
 	// SecretsDir, when set (web UI), is the only directory a target's
 	// certificate, key and token files may lie in (plan-schema.md §1).
 	SecretsDir string
+	TestIDs    TestIDs // where the identifiers of synthetic data come from (DVT-SRS-226)
+	DataDir    string  // keeps the record of the test IDs given out (DVT-SRS-227)
 }
 
 // sent tracks what earlier store and stow steps sent successfully.

@@ -387,7 +387,7 @@ func TestMppsUnfinishedStart(t *testing.T) {
 		cancel()
 		return simulate(q, goodSCP), nil
 	}}
-	rn := &Runner{Engines: f, WorkDir: t.TempDir(), Version: "test"}
+	rn := &Runner{Engines: f, WorkDir: t.TempDir(), Version: "test", TestIDs: DefaultTestIDs(), DataDir: t.TempDir()}
 	r = rn.Run(ctx, "id", setup(t, mppsSrc(startFinish)), lab(), nil)
 	if strings.Join(phases, ",") != "start,cleanup" || r.Verdict != result.Fail || r.Steps[2].Status != result.StepNotRun || len(r.Steps[0].Evidence.MPPS.LeftOpen) != 0 {
 		t.Errorf("cancelled: %v %s %+v", phases, r.Verdict, r.Steps)
@@ -418,7 +418,7 @@ func TestMppsSyntheticValues(t *testing.T) {
 	for i := 0; i < 2; i++ {
 		_, qs := runMpps(t, mppsSrc(oneMPPS, "id: n, type: mpps"), goodSCP, nil)
 		for _, q := range qs {
-			if !hasMarker(q.Order.PatientName) || !strings.HasPrefix(q.Order.PatientID, "LIBREDVT-") || len(q.PPSID) > 16 {
+			if !hasMarker(q.Order.PatientName) || !strings.HasPrefix(q.Order.PatientID, "TEST-") || len(q.PPSID) > 16 {
 				t.Errorf("%+v", q)
 			}
 			for _, u := range []string{q.UID, q.WrongUID, q.SeriesUID, q.Order.StudyInstanceUID} {
@@ -433,7 +433,7 @@ func TestMppsSyntheticValues(t *testing.T) {
 		t.Errorf("%d UIDs", len(seen))
 	}
 	for i := 0; i < 5000; i++ {
-		if u := newUID(); seen[u] || !plan.ValidUID(u) || len(u) > 64 {
+		if u := DefaultTestIDs().newUID(); seen[u] || !plan.ValidUID(u) || len(u) > 64 {
 			t.Fatal(u)
 		} else {
 			seen[u] = true

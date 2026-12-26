@@ -61,6 +61,6 @@ is not used on patient data, for diagnosis, or to operate a clinical system.
 | UN-11 | Do not overload or change a client's system while I audit it | T4 | DVT-SRS-134, -151, -154, -155, -191, -205 |
 | UN-12 | Tell me which key-exchange and certificate algorithms a system really uses, whether it negotiates post-quantum key exchange and refuses classical-only connections, without claiming more than was observed | T1, T4 | DVT-SRS-160, -161, -165, -166, -167, -168, -169, -170, -185, -186, -187, -188, -189 |
 | UN-13 | Tell me whether a worklist server gives a modality the right patients, complete, and nobody else's | T1, T3, T4 | DVT-SRS-200, -201, -202, -203, -204, -205, -206, -207, -270 |
-| UN-14 | Tell me whether a system records the start and end of an examination correctly and refuses changes it must not accept | T1, T3, T4 | DVT-SRS-220, -221, -222, -223, -224, -225 |
+| UN-14 | Tell me whether a system records the start and end of an examination correctly and refuses changes it must not accept | T1, T3, T4 | DVT-SRS-220, -221, -222, -223, -224, -225, -226, -227, -228 |
 | UN-15 | Before I delete images from a modality, tell me whether the archive's storage commitment can be believed | T1, T3, T4 | DVT-SRS-240, -241, -242, -243, -244, -245, -246, -247 |
 | UN-16 | Let me test a modality without a PACS/RIS, and a PACS/RIS without a modality | T1, T2, T3 | DVT-SRS-194, -260, -263, -264, -265, -266, -267, -268, -269, -270 |

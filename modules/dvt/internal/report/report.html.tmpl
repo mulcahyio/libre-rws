@@ -235,6 +235,7 @@
   <p class="muted">{{workflow}} {{mppsStatement}}</p>
   <dl class="meta">
     <dt>SOP Instance UID</dt><dd class="mono wrap">{{.SOPInstanceUID}}</dd>
+    {{with .TestID}}<dt>Test ID</dt><dd class="mono">{{.}}</dd>{{end}}
     {{with .Final}}<dt>Final status</dt><dd>{{.}}</dd>{{end}}
     <dt>Instances referenced</dt><dd>{{.References}}</dd>
     {{range .LeftOpen}}<dt>May still be open</dt><dd class="mono wrap">{{.}}</dd>{{end}}

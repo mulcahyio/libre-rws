@@ -259,7 +259,7 @@ func lab() *store.Target {
 
 func run(t *testing.T, f *fake, p *plan.Plan, tg *store.Target) *result.Run {
 	t.Helper()
-	rn := &Runner{Engines: f, SCP: engine.SCP{AETitle: "LIBREDVT", Port: 11115}, WorkDir: t.TempDir(), Version: "test"}
+	rn := &Runner{Engines: f, SCP: engine.SCP{AETitle: "LIBREDVT", Port: 11115}, WorkDir: t.TempDir(), Version: "test", TestIDs: DefaultTestIDs(), DataDir: t.TempDir()}
 	return rn.Run(context.Background(), "id", p, tg, nil)
 }
 

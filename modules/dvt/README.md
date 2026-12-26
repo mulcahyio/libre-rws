@@ -394,6 +394,36 @@ file. Unknown fields or step types reject the whole plan before anything runs.
 | `LIBRE_DVT_SECRETS_DIR` | `/run/secrets` | web UI runs: certificate, key and token files a target references must lie here |
 | `LIBRE_DVT_SCP_TLS_CERT`, `LIBRE_DVT_SCP_TLS_KEY` | | v0.2: certificate and key of the built-in Storage SCP for a `move` to a TLS target |
 
+### Test IDs
+
+A step that makes up its own patient and order (`mpps` without
+`from_worklist`) numbers them, so you can tell them from your production
+records:
+
+| Variable | Setting in the file | Default | Meaning |
+|---|---|---|---|
+| `LIBRE_DVT_TEST_ID_PREFIX` | `test_ids.prefix` | `TEST-` | start of Patient ID, Accession Number and Study ID; letters, digits, `-`, `_`, at least one letter |
+| `LIBRE_DVT_TEST_ID_FIRST`, `LIBRE_DVT_TEST_ID_LAST` | `test_ids.first`, `test_ids.last` | `1`, `99999999` | range of the numbers |
+| `LIBRE_DVT_TEST_UID_ARC` | `test_ids.uid_arc` | Libre Systems' arc for synthetic data | start of every UID LibreDVT makes; use only an arc your organisation owns |
+
+```yaml
+test_ids:
+  prefix: QA-
+  first: 5000
+  last: 5999       # QA-5000 to QA-5999
+```
+
+- Prefix and number together hold at most 16 characters (a DICOM limit), and
+  a UID can hold no letters. LibreDVT does not start with settings that break
+  a rule.
+- A number is never used twice. When the range is used up, the step fails and
+  sends nothing: set a wider range or another prefix.
+- The used numbers are in `test-ids.json` in the data directory. Keep that
+  directory on a volume; with `docker run --rm` and no named volume, every run
+  starts again at the first number.
+- When the step belongs to a study the plan stored, only the Patient ID is
+  made up: that study has its own Accession Number and Study ID.
+
 ## Development
 
 ```sh

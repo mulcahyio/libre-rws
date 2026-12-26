@@ -252,7 +252,8 @@ Only optional fields are added; the schema stays `libredvt.evidence/1`.
   `items` = list of {`index`, `attributes` = list of {`name`, `present`, `empty`,
   `matched`, `value`}}}. With `masked: true` no `value` field may exist, and
   Go refuses the evidence when one does (DVT-SRS-192).
-- `mpps` = {`sop_instance_uid`, `final`, `references` (count), `refusals` =
+- `mpps` = {`sop_instance_uid`, `test_id` (only of an order LibreDVT made
+  up, DVT-SRS-227), `final`, `references` (count), `refusals` =
   list of {`case`, `expected_status`, `status`, `credited`}, `left_open`
   (list of UIDs)}. The clean-up of DVT-SRS-225 is the assertion
   `mpps.cleanup`; its messages follow the step's own in `exchanges`.

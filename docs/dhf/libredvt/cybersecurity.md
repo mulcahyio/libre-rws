@@ -496,6 +496,7 @@ flowchart LR
 | A device under test sends real patient studies | Objects without the test marker are refused before anything is written; only the SOP Instance UID is recorded (DVT-SRS-265). The data still reaches the worker's memory |
 | Patient data from a production worklist in reports | Narrow query without patient keys (DVT-SRS-191); the worker drops the values, and Go refuses a result that holds one (DVT-SRS-192) |
 | An `mpps` step changes a real order | Lab targets only (DVT-SRS-190); order data only from a worklist item with the test marker (DVT-SRS-194); an instance that would stay IN PROGRESS is set to DISCONTINUED (DVT-SRS-225). Patient and order values reach the worker on standard input, not on the command line |
+| Synthetic identifiers collide with production ones | Test IDs always hold a letter and are never given out twice; the UID arc is checked at start (DVT-SRS-226 to -228). LibreDVT cannot know a site's own number ranges: choosing a free prefix and arc is up to the user |
 | The commitment report is used to reach other hosts from LibreDVT | The host is always the target's; only the port comes from the plan (DVT-SRS-266) |
 | A forged commitment report makes a bad archive look good | Report accepted only for the step's random Transaction UID, from the target's AE title, over TLS when the target has it (DVT-SRS-242, -244). Without TLS a host on the same network could still forge one; the report shows whether TLS was used |
 

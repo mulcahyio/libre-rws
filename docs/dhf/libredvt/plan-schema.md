@@ -464,3 +464,22 @@ steps:
     type: commit
     wait: 5m
 ```
+
+## 7. LibreDVT settings for v0.4: test IDs (DRAFT)
+
+Added 2026-12-26 by Claude (decision-log entries 68 and 69; DVT-SRS-226 to
+-228). They belong to the LibreDVT configuration, not to targets or plans:
+
+| Setting | Environment | Default | Rule |
+|---|---|---|---|
+| `test_ids.prefix` | `LIBRE_DVT_TEST_ID_PREFIX` | `TEST-` | letters, digits, `-`, `_`; at least one letter |
+| `test_ids.first` | `LIBRE_DVT_TEST_ID_FIRST` | `1` | at least 1 |
+| `test_ids.last` | `LIBRE_DVT_TEST_ID_LAST` | `99999999` | not below `first`; prefix and digits together at most 16 characters |
+| `test_ids.uid_arc` | `LIBRE_DVT_TEST_UID_ARC` | the arc of QMS-REG-001 §6 | digits and periods, at most 43 characters; not DICOM's, and no other arc of Libre Systems |
+
+Letters cannot be used in a UID (PS3.5 §9.1), so the prefix applies to
+Patient ID, Accession Number and Study ID only.
+
+The numbers given out are kept in `test-ids.json` in the data directory, by
+prefix. A changed range goes round the numbers already used. Without a
+lasting data directory the numbers start again at `first`.
