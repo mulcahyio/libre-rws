@@ -12,6 +12,7 @@ import (
 	"encoding/pem"
 	"errors"
 	"fmt"
+	"os"
 	"regexp"
 	"strconv"
 	"strings"
@@ -135,7 +136,12 @@ type PQProbeResult struct {
 	Stderr         string    `json:"stderr"`
 	Truncated      bool      `json:"truncated"`
 	ClientCertSent bool      `json:"client_cert_sent"`
-	Argv           []string  `json:"argv"`
+	// What ended the connection after the handshake (DVT-SRS-171):
+	// "target", "probe" (LibreDVT closed it) or empty when it never got there.
+	EndedBy  string   `json:"ended_by"`
+	WaitedMS int64    `json:"waited_ms"` // how long the probe waited for the target's answer to the client certificate
+	Ticket   bool     `json:"ticket"`    // the target sent a TLS 1.3 session ticket after the handshake
+	Argv     []string `json:"argv"`
 }
 
 // PQTarget is the TLS endpoint a probe connects to.
@@ -153,6 +159,11 @@ func (t PQTarget) timeout() time.Duration {
 	return t.Timeout
 }
 
+// ClientAuthWait is how long a probe keeps a TLS 1.3 connection open for the
+// target's answer when the target asked for a client certificate and has
+// neither rejected the client nor sent a session ticket (DVT-SRS-171).
+const ClientAuthWait = 5 * time.Second
+
 // PQProbe makes one probe handshake with the given offer. The worker gets
 // file paths, never key material (DVT-SRS-153), and sends nothing after the
 // handshake (DVT-SRS-165).
@@ -164,7 +175,8 @@ func (c Config) PQProbe(ctx context.Context, t PQTarget, offer string) (PQProbeR
 	}
 	args := []string{"pq-probe", "--host", t.Host, "--port", strconv.Itoa(t.Port),
 		"--timeout", strconv.FormatFloat(t.timeout().Seconds(), 'f', -1, 64),
-		"--offer", offer, "--groups", groups}
+		"--offer", offer, "--groups", groups,
+		"--client-auth-wait", strconv.FormatFloat(ClientAuthWait.Seconds(), 'f', -1, 64)}
 	ciphers := OfferCiphersuites[offer]
 	if ciphers != "" {
 		args = append(args, "--ciphersuites", ciphers)
@@ -181,7 +193,7 @@ func (c Config) PQProbe(ctx context.Context, t PQTarget, offer string) (PQProbeR
 	if tl.ClientCert != "" {
 		args = append(args, "--client-cert", tl.ClientCert, "--client-key", tl.ClientKey)
 	}
-	raw, err := c.workerCallStrict(ctx, t.timeout()+15*time.Second, &r, args...)
+	raw, err := c.workerCallStrict(ctx, 2*t.timeout()+ClientAuthWait+15*time.Second, &r, args...)
 	if err != nil {
 		return r, raw, err
 	}
@@ -257,6 +269,60 @@ type PQObservation struct {
 	Alert       int    // TLS alert number received, 0 = none
 	PeerSigType string
 	Chain       []*x509.Certificate
+	// ClientAuth is the target's answer to the client certificate, or to its
+	// absence; empty when the target asked for none or the probe never got
+	// that far (DVT-SRS-171).
+	ClientAuth       string
+	ClientAuthDetail string
+}
+
+// Answers of a target that asked for a client certificate (DVT-SRS-171).
+const (
+	ClientAuthAccepted    = result.ClientAuthAccepted
+	ClientAuthNotRejected = result.ClientAuthNotRejected
+	ClientAuthRejected    = result.ClientAuthRejected
+)
+
+// alertNames are the TLS alerts a server answers a client certificate with
+// (RFC 8446 §6.2, RFC 5246 §7.2.2). In TLS 1.2 a missing certificate gets
+// handshake_failure.
+var alertNames = map[int]string{
+	40: "handshake_failure", 41: "no_certificate", 42: "bad_certificate", 43: "unsupported_certificate", 44: "certificate_revoked",
+	45: "certificate_expired", 46: "certificate_unknown", 47: "illegal_parameter", 48: "unknown_ca", 49: "access_denied",
+	51: "decrypt_error", 80: "internal_error", 116: "certificate_required",
+}
+
+// clientCertAlerts are the ones that reject the client during a TLS 1.2
+// handshake; another alert there stays an unexplained problem.
+var clientCertAlerts = map[int]bool{40: true, 41: true, 42: true, 43: true, 44: true, 45: true, 46: true, 48: true, 49: true, 116: true}
+
+func alertText(n int) string {
+	if s := alertNames[n]; s != "" {
+		return fmt.Sprintf("TLS alert %d, %s", n, s)
+	}
+	return fmt.Sprintf("TLS alert %d", n)
+}
+
+// tls13ClientAuth reads the target's answer to the client certificate after
+// a completed TLS 1.3 handshake. A client finishes that handshake before the
+// server has checked its certificate, so the handshake alone proves nothing
+// (issue #104). An end of the connection by the target without a sign of
+// acceptance counts as a rejection; a result that shows no wait is an engine
+// error.
+func (o *PQObservation) tls13ClientAuth(r PQProbeResult) error {
+	switch {
+	case o.Alert != 0:
+		o.ClientAuth, o.ClientAuthDetail = ClientAuthRejected, "the target ended the connection after the handshake ("+alertText(o.Alert)+")"
+	case r.Ticket:
+		o.ClientAuth, o.ClientAuthDetail = ClientAuthAccepted, "the target sent a session ticket"
+	case r.EndedBy == "target":
+		o.ClientAuth, o.ClientAuthDetail = ClientAuthRejected, "the target closed the connection after the handshake without a TLS alert"
+	case r.EndedBy == "probe" && *r.Exit == 0 && r.WaitedMS >= ClientAuthWait.Milliseconds():
+		o.ClientAuth, o.ClientAuthDetail = ClientAuthNotRejected, fmt.Sprintf("no rejection within %g s, and no confirmation", ClientAuthWait.Seconds())
+	default:
+		return fmt.Errorf("the target asked for a client certificate, but the probe did not wait for its answer (ended by %q after %d ms, exit status %d)", r.EndedBy, r.WaitedMS, *r.Exit)
+	}
+	return nil
 }
 
 // errFormat makes every unrecognised output an engine error (DVT-SRS-166).
@@ -291,11 +357,13 @@ func ParseSClient(r PQProbeResult) (PQObservation, error) {
 	}
 	seen := map[string]string{}
 	var tempGroup string
-	noPeerCert, connected := false, false
+	noPeerCert, connected, certAsked := false, false, false
 	for _, line := range strings.Split(r.Stdout, "\n") {
 		switch {
 		case strings.HasPrefix(line, "CONNECTED("):
 			connected = true
+		case strings.HasPrefix(line, "Requested Signature Algorithms:"):
+			certAsked = true // the target sent a CertificateRequest
 		case line == "no peer certificate available":
 			noPeerCert = true
 		case strings.HasPrefix(line, "Negotiated"):
@@ -376,8 +444,11 @@ func ParseSClient(r PQProbeResult) (PQObservation, error) {
 	verify, hasVerify := seen["verify"]
 	_, hasSession := seen["session"]
 	noSession := o.Cipher == "(NONE)"
+	// A TLS 1.3 handshake that completed for the client, whatever the target
+	// did after it checked the client certificate (DVT-SRS-171).
+	answered := certAsked && o.Version == "TLSv1.3" && connected && hasSession && !noSession && verify == "0 ok" && !noPeerCert && len(chain) > 0
 
-	if *r.Exit == 0 {
+	if *r.Exit == 0 || answered {
 		switch {
 		case !connected || !hasSession || noSession:
 			return o, errFormat("exit 0 without an established session")
@@ -387,7 +458,7 @@ func ParseSClient(r PQProbeResult) (PQObservation, error) {
 			return o, errFormat("exit 0 with verification result %q", verify)
 		case noPeerCert || len(chain) == 0:
 			return o, errFormat("exit 0 without the target's certificate")
-		case o.Alert != 0:
+		case o.Alert != 0 && !answered:
 			return o, errFormat("exit 0 with TLS alert %d", o.Alert)
 		case hasNeg && tempGroup != "":
 			return o, errFormat("both a negotiated group (%s) and a temporary key (%s)", neg, tempGroup)
@@ -401,6 +472,7 @@ func ParseSClient(r PQProbeResult) (PQObservation, error) {
 			// TLS 1.2 static RSA key transport: no ephemeral key at all
 			// (testdata/sclient/classical-rsa-key-transport-tls12).
 			o.Group, o.GroupClass, o.GroupSource, o.Outcome = "RSA", ClassClassical, "cipher suite (RSA key transport, no ephemeral key)", ProbeCompleted
+			o.tls12ClientAuth(certAsked)
 			return o, nil
 		case tempGroup != "":
 			o.Group, o.GroupSource = tempGroup, "Peer Temp Key"
@@ -408,6 +480,7 @@ func ParseSClient(r PQProbeResult) (PQObservation, error) {
 				if o.Version != "TLSv1.3" {
 					o.GroupClass = ClassClassical // TLS 1.2 finite-field DH: classical, group not named
 					o.Outcome = ProbeCompleted
+					o.tls12ClientAuth(certAsked)
 					return o, nil
 				}
 				o.Group = "ffdhe" + strings.TrimPrefix(tempGroup, "DH-")
@@ -420,6 +493,10 @@ func ParseSClient(r PQProbeResult) (PQObservation, error) {
 			return o, errFormat("group %q is not in LibreDVT's group table", o.Group)
 		}
 		o.GroupClass, o.Outcome = c, ProbeCompleted
+		if answered {
+			return o, o.tls13ClientAuth(r)
+		}
+		o.tls12ClientAuth(certAsked)
 		return o, nil
 	}
 
@@ -438,6 +515,14 @@ func ParseSClient(r PQProbeResult) (PQObservation, error) {
 		// protocol_version; for any other offer alert 70 stays a problem
 		// (DVT-SRS-189; testdata/sclient/tls12-refused-tls13-only).
 		o.Outcome, o.Detail = ProbeRefused, "the target refused TLS 1.2 (TLS alert 70, protocol_version)"
+	case certAsked && o.Version == "TLSv1.2" && len(chain) > 0 && !noPeerCert && (clientCertAlerts[o.Alert] || o.Alert == 0):
+		// TLS 1.2: the target checks the client certificate before it
+		// finishes the handshake, so a rejection ends the handshake.
+		o.Outcome, o.ProblemKind, o.Detail = ProbeProblem, result.ProblemTLS, "the target ended the handshake after it asked for a client certificate ("+alertText(o.Alert)+")"
+		if o.Alert == 0 {
+			o.ProblemKind, o.Detail = result.ProblemConnectionClosed, "the target closed the connection during the handshake, after it asked for a client certificate"
+		}
+		o.ClientAuth, o.ClientAuthDetail = ClientAuthRejected, o.Detail
 	case o.Alert != 0:
 		o.Outcome, o.ProblemKind, o.Detail = ProbeProblem, result.ProblemTLS, fmt.Sprintf("the target sent TLS alert %d", o.Alert)
 	case connected && noSession:
@@ -446,6 +531,14 @@ func ParseSClient(r PQProbeResult) (PQObservation, error) {
 		return o, errFormat("exit status %d with no recognised failure", *r.Exit)
 	}
 	return o, nil
+}
+
+// tls12ClientAuth: a completed TLS 1.2 handshake holds the target's Finished,
+// which it sends only after it accepted the client certificate or its absence.
+func (o *PQObservation) tls12ClientAuth(asked bool) {
+	if asked && o.Version == "TLSv1.2" {
+		o.ClientAuth, o.ClientAuthDetail = ClientAuthAccepted, "the target completed the TLS 1.2 handshake"
+	}
 }
 
 func tempKeyGroup(line string) (string, error) {
@@ -495,6 +588,25 @@ func pemChain(out string) ([]*x509.Certificate, error) {
 			return nil, errFormat("certificate %d: %v", len(chain), err)
 		}
 		chain = append(chain, c)
+	}
+}
+
+// ClientCertificate reads the first certificate of a target's client
+// certificate file, for the report (DVT-SRS-172). Only CERTIFICATE blocks
+// are decoded further: a private key in the same file is skipped.
+func ClientCertificate(path string) (*x509.Certificate, error) {
+	b, err := os.ReadFile(path) // #nosec G304 -- path from the target registry, checked by the store
+	if err != nil {
+		return nil, err
+	}
+	for {
+		var bl *pem.Block
+		if bl, b = pem.Decode(b); bl == nil {
+			return nil, errors.New("no certificate in the client certificate file")
+		}
+		if bl.Type == "CERTIFICATE" {
+			return x509.ParseCertificate(bl.Bytes)
+		}
 	}
 }
 

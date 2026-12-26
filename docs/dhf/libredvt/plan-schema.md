@@ -192,6 +192,15 @@ version (`tls_pq.classical_tls13_accepted`,
 `pqc-readiness-audit-dimse.yaml` and `pqc-readiness-audit-dicomweb.yaml`
 use `pq-preferred` with `no-flagged` (DVT-SRS-185).
 
+When the target asks for a client certificate and rejects the configured
+one, or its absence, the step fails at every level
+(`tls_pq.client_certificate`, DVT-SRS-171); the negotiated groups are still
+reported. On TLS 1.3 the rejection arrives after the handshake, so the probe
+then keeps the connection open, without sending anything, until the target
+answers or 5 seconds have passed. A target that sends no session ticket
+therefore makes each completed TLS 1.3 probe 5 seconds longer; the report says
+`not rejected`, not `accepted`, because such a target never confirms.
+
 ```yaml
   - id: pq-audit
     type: tls_pq

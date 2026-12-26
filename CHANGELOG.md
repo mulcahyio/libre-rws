@@ -28,6 +28,15 @@ LibreDCM's behaviour unless stated.
   worklist item with the test marker, and one clean-up attempt when an
   instance would stay IN PROGRESS. DVT-SRS-220 to -225 are `Active`
   (`docs/dhf/libredvt/evidence/v0.4-mpps/`).
+- **LibreDVT: `tls_pq` fails when the server rejects the client certificate
+  (issue #104).** In 0.3.0 such a step could pass, and with no certificate
+  configured it passed or failed by timing: a TLS 1.3 server answers only
+  after the client's handshake, and the probe had already closed. The probe
+  now waits for that answer, up to 5 seconds, and only when the server asks
+  for a certificate. Reports show the answer and the subject and algorithms of
+  the configured client certificate. Until 0.4.0 is released, add an `echo`
+  step and a `tls_reject` step with `mode: no_client_cert`. DVT-SRS-171 and
+  -172, decision-log entry 71 (`docs/dhf/libredvt/evidence/v0.4-tls-client-auth/`).
 - **LibreDVT 0.4 test-ID settings (issue #112).** `test_ids` sets the prefix
   (default `TEST-`), the number range and the UID arc of the identifiers
   LibreDVT makes up. Numbers are never used twice; a used-up range fails the

@@ -178,6 +178,15 @@ var Funcs = template.FuncMap{
 	"revcert":        RevocationCertLine,
 	"revfetch":       RevocationFetchLine,
 	"probeStatement": func() string { return result.ProbeStatement },
+	"clientauth":     ClientAuthLine,
+	"probeClientCert": func(e *result.Evidence) *result.CertAlgInfo { // the same for every probe of a step
+		for _, x := range e.Exchanges {
+			if x.Probe != nil && x.Probe.ClientCertificate != nil {
+				return x.Probe.ClientCertificate
+			}
+		}
+		return nil
+	},
 	"probes": func(e *result.Evidence) bool {
 		for _, x := range e.Exchanges {
 			if x.Probe != nil {

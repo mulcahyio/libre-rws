@@ -27,6 +27,7 @@
 | 1.12 | 2026-12-24 | Entries 63–65 added: the return keys of the IHE RAD-5 profile (DVT-SRS-207, issue #107) | Hermes (Claude), on Patrick Mulcahy's decision of 2026-12-24 |
 | 1.13 | 2026-12-25 | Entry 66 added: release of the fix for the undetected client-certificate rejection (issue #104) | Hermes (Claude), on Patrick Mulcahy's decision of 2026-12-25 |
 | 1.14 | 2026-12-26 | Entries 67–70 added: wording for the run-time arc approved; settings for the test-ID range and letters in test IDs; wording for a user-set arc approved | Claude, on Patrick Mulcahy's decisions of 2026-12-26 |
+| 1.15 | 2026-12-26 | Entry 71 added: a client certificate the server rejects fails the `tls_pq` step (issue #104) | Claude, on Patrick Mulcahy's decision of 2026-12-26 |
 
 ## Rules
 
@@ -343,3 +344,11 @@ Source: Patrick Mulcahy in a voice call on 2026-12-26 at about 09:47 EST, verbat
 | 68 | The user of an installation can set the range that LibreDVT's test IDs come from. Read as: a first and last number for test IDs, and an arc for UIDs. The wider wording that the arc needs is entry 70 | Final | DVT-SRS-226 to -228, `plan-schema.md` §7 |
 | 69 | Test IDs may hold letters, so that they are easy to tell from production numbers. DICOM allows no letters in a UID, so this applies to Patient ID, Accession Number and Study ID. LibreDVT requires at least one letter | Final | DVT-SRS-226 |
 | 70 | The wording that lets the user of an installation set another UID arc for synthetic data is approved as written: DCM-SRS-100 and QMS-REG-001 §1 and §6. Source: Patrick Mulcahy, 2026-12-26 16:16 EST, verbatim: "I approve the wording", after the exact text was shown to him | Final | DCM-SRS-100, QMS-REG-001 §1, §6 |
+
+## A rejected client certificate fails `tls_pq` (2026-12-26, issue #104)
+
+Source: Patrick Mulcahy on 2026-12-26 (passed on at 22:03 UTC), answering "Should a rejected client certificate fail the test, or only give a warning?", verbatim: "Make it fail".
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 71 | A `tls_pq` step fails when the target rejects the client certificate; this settles the open point of entry 66. Applied in the same way when the target requires a certificate and none is configured, and when it closes the connection without a TLS alert before any sign of acceptance | Final | DVT-SRS-171 |

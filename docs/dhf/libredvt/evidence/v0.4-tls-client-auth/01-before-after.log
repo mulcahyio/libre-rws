@@ -1,0 +1,10 @@
+== 0.3.0 worker (master 742ddf2)
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026) | worker: 0.3.0
+trusted          {'exit 0, no alert': 50}
+untrusted        {'exit 0, no alert': 50}
+none configured  {'exit 1, alert 116': 28, 'exit 0, no alert': 22}
+== fixed worker
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026) | worker: fixed
+trusted          {'exit 0, no alert, ticket True, ended by probe': 50}
+untrusted        {'exit 1, alert 48, ticket False, ended by target': 50}
+none configured  {'exit 1, alert 116, ticket False, ended by target': 50}

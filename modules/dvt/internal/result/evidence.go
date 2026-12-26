@@ -121,7 +121,19 @@ type ProbeInfo struct {
 	Authentication      string        `json:"authentication,omitempty"`        // post-quantum, classical or empty = not determined (DVT-SRS-188)
 	Certificates        []CertAlgInfo `json:"certificates,omitempty"`
 	ClientCertSent      bool          `json:"client_cert_sent"`
+	ClientCertificate   *CertAlgInfo  `json:"client_certificate,omitempty"` // the configured client certificate (DVT-SRS-172)
+	// The target's answer when it asked for a client certificate: accepted,
+	// not rejected or rejected; empty when it asked for none (DVT-SRS-171).
+	ClientAuth       string `json:"client_auth,omitempty"`
+	ClientAuthDetail string `json:"client_auth_detail,omitempty"`
 }
+
+// Values of ProbeInfo.ClientAuth.
+const (
+	ClientAuthAccepted    = "accepted"
+	ClientAuthNotRejected = "not rejected"
+	ClientAuthRejected    = "rejected"
+)
 
 // CertAlgInfo is the key and signature algorithm of one presented
 // certificate (DVT-SRS-167).
