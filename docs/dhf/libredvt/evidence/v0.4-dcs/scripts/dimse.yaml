@@ -1,0 +1,14 @@
+name: dcs-dimse
+target: peer
+steps:
+  - {id: echo, type: echo}
+  - {id: reject, type: reject, called_aet: WRONG-AE}
+  - id: associate
+    type: associate
+    contexts:
+      - {abstract_syntax: 1.2.840.10008.1.1, transfer_syntaxes: [1.2.840.10008.1.2], expect: accepted}
+  - {id: worklist, type: mwl, station_aet: LIBREDVT, start_date: "20260101", min_items: 1}
+  - {id: store, type: store, files: [/out/fix/*.dcm]}
+  - {id: find, type: find, from_store: true}
+  - {id: move, type: move, from_store: true, compare_pixels: true}
+  - {id: mpps, type: mpps}
