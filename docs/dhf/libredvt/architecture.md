@@ -427,6 +427,16 @@ ephemeral key) is recorded as key exchange `RSA`, class `classical`.
   on TLS 1.2 would have passed `pq-required`. Classical acceptance is reported as a
   warning naming the TLS version (decision 43, DVT-SRS-189). The PQC
   readiness audit plans are plan files only: no new step type.
+- *Added on 2026-12-27:* the `classical` offer has a key share for X25519
+  only. A server that refuses instead of asking for another key share hides
+  that it accepts other groups, and a server may accept a classical group the
+  offer does not name (X448). So before a refusal earns a pass
+  (`pq-required`, `cnsa`), a sixth probe, `classical-keys`, offers every
+  classical TLS 1.3 group, with four key shares (OpenSSL's limit), and a
+  seventh repeats a post-quantum offer, to show that the target still answers
+  (DVT-SRS-174). This confirmation is also why alert 10, which Java sends for
+  "no common group", can count as a refusal of the classical offers
+  (DVT-SRS-173).
 - *Added in issue #104:* a TLS 1.3 client completes its handshake before the
   server has checked the client certificate. The 0.3 probe closed the
   connection at once (`s_client -no-interactive`), so a rejection was seen or

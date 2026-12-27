@@ -68,3 +68,15 @@ the connection.
 OpenSSL 3.5.9 through the worker's `pq-probe` command against dcm4che 5.35.1
 `storescp` on Java 21 (Corretto 21.0.12.1), `pq` offer. Java knows none of the
 groups and answers with alert 10 and nothing else.
+
+The next seven (DVT-SRS-173, -174) were recorded on 2026-12-27 with OpenSSL
+3.5.9 through the worker's `pq-probe` command. `faulty.py` is in
+`docs/dhf/libredvt/evidence/v0.4-pq-refusal-confirm/scripts/`.
+
+| Case | Server | Offer |
+|---|---|---|
+| `classical-refused-java-alert10`, `keys-refused-java-alert10` | dcm4che 5.35.1 `storescp` on Java 27 (Corretto 27.0.1.1), post-quantum groups only | classical, classical-keys |
+| `keys-refused-alert40` | `s_server -groups X25519MLKEM768 -tls1_3` | classical-keys |
+| `classical-refused-faulty-alert40`, `keys-accepted-faulty-p256` | `faulty.py 40` | classical, classical-keys: P-256 accepted |
+| `classical-refused-alert71` | `faulty.py 71` | classical |
+| `keys-accepted-x448` | `s_server -groups X25519MLKEM768:X448 -tls1_3` | classical-keys |

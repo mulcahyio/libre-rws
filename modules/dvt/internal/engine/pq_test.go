@@ -182,7 +182,7 @@ func TestGroupClassTable(t *testing.T) {
 	}
 	// Every group an offer sends is in the table, and the offers hold only
 	// the groups their definition names (SRS §12).
-	want := map[string]string{OfferClassical: ClassClassical, OfferPQ: ClassPQHybrid}
+	want := map[string]string{OfferClassical: ClassClassical, OfferClassicalKeys: ClassClassical, OfferPQ: ClassPQHybrid}
 	for off, spec := range OfferGroups {
 		for _, g := range strings.FieldsFunc(spec, func(r rune) bool { return r == ':' || r == '/' }) {
 			c, ok := GroupClass(strings.TrimPrefix(g, "*"))
@@ -215,7 +215,7 @@ func TestCheckOpenSSL(t *testing.T) {
 		"openssl-tool":       "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
 		"openssl-tls-groups": groups,
 	}
-	if err := CheckOpenSSL(good, Offers...); err != nil {
+	if err := CheckOpenSSL(good, append([]string{OfferClassicalKeys}, Offers...)...); err != nil {
 		t.Fatalf("0.3 image versions refused: %v", err)
 	}
 	with := func(k, v string) map[string]string {
@@ -552,7 +552,8 @@ func TestParseSClientJavaRefusal(t *testing.T) {
 	const name = "pq-refused-java-alert10"
 	for offer, want := range map[string]string{
 		OfferPQ: ProbeRefused, OfferCNSA: ProbeRefused,
-		OfferDefault: ProbeProblem, OfferClassical: ProbeProblem, OfferTLS12: ProbeProblem, "": ProbeProblem,
+		OfferDefault: ProbeRefused, OfferClassical: ProbeRefused, OfferClassicalKeys: ProbeRefused,
+		OfferTLS12: ProbeProblem, // Java answers that one with alert 40 or 70
 	} {
 		r := fixture(t, name)
 		r.Offer, r.TLSMax = offer, OfferMaxVersion[offer]
@@ -593,6 +594,46 @@ func TestParseSClientJavaRefusal(t *testing.T) {
 		}
 		if o, err := ParseSClient(r); err == nil && o.Outcome != ProbeProblem {
 			t.Errorf("%s: counted as %s", label, o.Outcome)
+		}
+	}
+}
+
+// Recorded answers to the `classical` and `classical-keys` offers: refusals of
+// a real Java 27 server (alert 10) and of made-up servers (40, 71), and the
+// two sessions that show a refusal of `classical` was no refusal of classical
+// key exchange.
+//
+// Verifies: DVT-SRS-166, DVT-SRS-173, DVT-SRS-174
+func TestParseSClientClassicalRefusal(t *testing.T) {
+	for name, want := range map[string]struct {
+		offer, outcome, group string
+		alert                 int
+	}{
+		"classical-refused-java-alert10":   {OfferClassical, ProbeRefused, "", 10},
+		"keys-refused-java-alert10":        {OfferClassicalKeys, ProbeRefused, "", 10},
+		"classical-refused-faulty-alert40": {OfferClassical, ProbeRefused, "", 40},
+		"keys-refused-alert40":             {OfferClassicalKeys, ProbeRefused, "", 40},
+		"classical-refused-alert71":        {OfferClassical, ProbeRefused, "", 71},
+		"keys-accepted-faulty-p256":        {OfferClassicalKeys, ProbeCompleted, "secp256r1", 0},
+		"keys-accepted-x448":               {OfferClassicalKeys, ProbeCompleted, "x448", 0},
+	} {
+		r := fixture(t, name)
+		r.Offer = want.offer
+		o, err := ParseSClient(r)
+		if err != nil || o.Outcome != want.outcome || o.Alert != want.alert || o.Group != want.group {
+			t.Errorf("%s: %+v, %v", name, o, err)
+		}
+	}
+	// The key shares are the point of `classical-keys`: without them it is
+	// the `classical` offer again.
+	for _, g := range []string{"x25519", "secp256r1", "secp384r1", "secp521r1"} {
+		if !strings.Contains(OfferGroups[OfferClassicalKeys], "*"+g+":") {
+			t.Errorf("classical-keys sends no key share for %s", g)
+		}
+	}
+	for _, g := range []string{"x448", "ffdhe2048", "ffdhe3072", "ffdhe4096", "ffdhe6144", "ffdhe8192"} {
+		if !strings.Contains(OfferGroups[OfferClassicalKeys]+":", ":"+g+":") {
+			t.Errorf("classical-keys does not list %s", g)
 		}
 	}
 }

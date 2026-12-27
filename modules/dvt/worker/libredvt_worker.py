@@ -3350,7 +3350,7 @@ def main(argv=None):
     pq.add_argument("--host", required=True)
     pq.add_argument("--port", type=int, required=True)
     pq.add_argument("--timeout", type=float, default=30)
-    pq.add_argument("--offer", choices=["default", "classical", "pq", "cnsa", "tls12"], required=True)
+    pq.add_argument("--offer", choices=["default", "classical", "pq", "cnsa", "tls12", "classical-keys"], required=True)
     pq.add_argument("--groups", required=True)
     pq.add_argument("--client-auth-wait", type=float, required=True)
     pq.add_argument("--ciphersuites")
