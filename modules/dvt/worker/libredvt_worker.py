@@ -3141,8 +3141,10 @@ def cmd_revocation_probe(args):
         is_ip = bool(ipaddress.ip_address(name))
     except ValueError:
         is_ip = False
+    # -no_rx_cert_comp: Java 27 compresses its certificates for a client that
+    # allows it (RFC 8879); -msg then shows no Certificate message.
     argv = [OPENSSL_BIN, "s_client", "-connect", f"{args.host}:{args.port}",
-            "-no-interactive", "-no_ticket", "-status", "-msg", "-verify_return_error",
+            "-no-interactive", "-no_ticket", "-no_rx_cert_comp", "-status", "-msg", "-verify_return_error",
             "-min_protocol", "TLSv1.3" if args.tls_min == "1.3" else "TLSv1.2"]
     if is_ip:
         argv += ["-verify_ip", name, "-noservername"]
