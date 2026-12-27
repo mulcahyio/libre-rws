@@ -60,7 +60,7 @@ as verification records, so it is validated as a high-risk tool
 >
 > Repeat a 0.3.0 `pq-required` result with 0.4 before you rely on it.
 >
-> Development builds (version `dev`, `ci`, a local build) identify on the
+> Development builds (version `dev`, `ci`, `0.4.0-dev`, a local build) identify on the
 > DICOM network as `1.3.6.1.4.1.67686.1.3.1.0.0` / `LIBREDVT_DEV`; released
 > builds send `LIBREDVT_<major>_<minor>` (e.g. `LIBREDVT_0_2`).
 
@@ -453,7 +453,7 @@ steps:
 | `reject` | `calling_aet` and/or `called_aet` | the association is rejected |
 | `store` | `files` | every file gets status Success (target must be `lab`) |
 | `find` | `studies` or `from_store` | every study is returned with a final Success |
-| `move` | `files`, or `studies` + `files`, or `from_store`; `compare_pixels` | final Success, exactly the expected instances received, pixel data and transfer syntax unchanged (target must be `lab`) |
+| `move` | `files`, or `studies` + `files`, or `from_store`; `compare_pixels` | final Success, exactly the expected instances received, pixel data and transfer syntax unchanged (target must be `lab`). Fails when the target calls LibreDVT's Storage SCP by another AE title than `LIBRE_DVT_SCP_AE` (v0.4) |
 
 File patterns are relative to the plan file and must each match at least one
 file. Unknown fields or step types reject the whole plan before anything runs.

@@ -139,6 +139,39 @@ func TestNetworkPositiveControls(t *testing.T) {
 	}
 }
 
+// The built-in Storage SCP rejects a wrong called or calling AE title, and the
+// step fails and names both titles, also when the target then retries.
+//
+// Verifies: DVT-SRS-030
+func TestStorageSCPRejectsWrongAETitles(t *testing.T) {
+	realEngines(t)
+	for mode, want := range map[string]struct {
+		text     string
+		received bool
+	}{
+		"wrong-called":  {`calling AE "FAKEPACS", called AE "NOT-LIBREDVT"; expected calling AE "FAKEPACS", called AE "LIBREDVT"`, false},
+		"retry-called":  {`calling AE "FAKEPACS", called AE "NOT-LIBREDVT"; expected calling AE "FAKEPACS", called AE "LIBREDVT"`, true},
+		"wrong-calling": {`calling AE "NOT-FAKEPACS", called AE "LIBREDVT"; expected calling AE "FAKEPACS", called AE "LIBREDVT"`, false},
+	} {
+		t.Run(mode, func(t *testing.T) {
+			scp := freePort(t)
+			r := runAgainst(t, mode, store.Lab, startFake(t, mode, scp), scp)
+			var msg string
+			for _, s := range r.Steps {
+				if s.ID == "move" {
+					msg = strings.Join(s.Messages, "\n")
+				}
+			}
+			if status(r, "store") != result.StepPassed || status(r, "move") != result.StepFailed || !strings.Contains(msg, want.text) {
+				t.Errorf("store %s, move %s: %s", status(r, "store"), status(r, "move"), msg)
+			}
+			if all := !strings.Contains(msg, "not received"); all != want.received {
+				t.Errorf("all instances received: %v, want %v: %s", all, want.received, msg)
+			}
+		})
+	}
+}
+
 // Verifies: DVT-SRS-028, DVT-SRS-029
 func TestNetworkTargetDownAndProductionGuard(t *testing.T) {
 	realEngines(t)

@@ -169,6 +169,16 @@ type MoveResult struct {
 	// SCPConnections lists every TLS connection to the built-in Storage SCP
 	// during a TLS move (DVT-SRS-108); nil for a move without TLS.
 	SCPConnections []SCPConnection `json:"scp_connections"`
+	// SCPRejections lists the associations the Storage SCP rejected because of
+	// an AE title (DVT-SRS-030), at most 20.
+	SCPRejections []SCPRejection `json:"scp_rejections"`
+}
+
+// SCPRejection is one association the built-in Storage SCP rejected.
+type SCPRejection struct {
+	Peer       string `json:"peer"`
+	CallingAET string `json:"calling_aet"`
+	CalledAET  string `json:"called_aet"`
 }
 
 // SCPConnection is one incoming TLS connection to the built-in Storage SCP.

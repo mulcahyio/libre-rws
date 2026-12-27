@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | DHF-DVT-DCS |
-| Status | **DRAFT for approval.** Not yet approved by Patrick Mulcahy. Not a released labeling document |
+| Status | **DRAFT for approval.** Version 0.1 was approved by Patrick Mulcahy on 2026-12-27; version 0.2 is not approved yet. Not a released labeling document |
 | Product | **LibreDVT** (binary `libredvt`), the DICOM validation and test tool of Libre RWS, version **0.4** (development line; no 0.4 release yet) |
 | Manufacturer | Libre Systems (being formed) |
 | Date | 2026-12-27 |
@@ -342,7 +342,8 @@ Section 5.7.
 
 | Version | Date | Product version | Change |
 |---|---|---|---|
-| 0.1 (DRAFT) | 2026-12-27 | LibreDVT 0.4 (development) | First version (issue #120) |
+| 0.1 | 2026-12-27 | LibreDVT 0.4 (development) | First version (issue #120). Wording approved by Patrick Mulcahy on 2026-12-27 |
+| 0.2 (DRAFT) | 2026-12-27 | LibreDVT 0.4 (development) | The Storage SCP checks the Called AE Title; development builds with a version number are told apart from the release (sections 3.3.1, 5.2.5, 7.1, 7.2.2) |
 
 ### 3.2 Audience
 
@@ -366,12 +367,10 @@ should know DICOM networking (PS3.4, PS3.7, PS3.8, PS3.18).
 
 | # | Deviation or limitation | Effect for the peer |
 |---|---|---|
-| 1 | **The Storage SCP does not check the Called AE Title.** It accepts any, and checks only that the Calling AE Title is the target's | A target that sends to the wrong AE title is not noticed at this point |
-| 2 | **The Storage SCP chooses the transfer syntax by its own order** (Table 1-2), not by the proposer's. If one presentation context offers compressed and uncompressed syntaxes, it takes an uncompressed one | The target may decompress. Offer one transfer syntax per presentation context to send an object as stored |
-| 3 | **The Storage SCP does not answer C-ECHO** and ignores a role selection proposal | A connection test from the target fails, even during a `move` step |
-| 4 | **C-FIND and C-MOVE work at STUDY level only**, with one Study Instance UID per request | Other levels and keys of the target are not tested |
-| 5 | **LibreDVT's own connections do not offer SecP384r1MLKEM1024** (section 11.2.5) | It cannot connect to a target that accepts only that group |
-| 6 | A build whose version starts with a number, such as `0.4.0-dev`, identifies itself like the release (`LIBREDVT_0_4`) | The peer cannot tell it from the release |
+| 1 | **The Storage SCP chooses the transfer syntax by its own order** (Table 1-2), not by the proposer's. If one presentation context offers compressed and uncompressed syntaxes, it takes an uncompressed one | The target may decompress. Offer one transfer syntax per presentation context to send an object as stored |
+| 2 | **The Storage SCP does not answer C-ECHO** and ignores a role selection proposal | A connection test from the target fails, even during a `move` step |
+| 3 | **C-FIND and C-MOVE work at STUDY level only**, with one Study Instance UID per request | Other levels and keys of the target are not tested |
+| 4 | **LibreDVT's own connections do not offer SecP384r1MLKEM1024** (section 11.2.5) | It cannot connect to a target that accepts only that group |
 
 #### 3.3.2 Requests that are wrong on purpose
 
@@ -388,7 +387,9 @@ should know DICOM networking (PS3.4, PS3.7, PS3.8, PS3.18).
 The network behaviour in sections 5 and 7 was recorded on 2026-12-27: LibreDVT
 ran every DIMSE step and every DICOMweb request type against a recording peer
 that reads the PDUs with its own parser
-([evidence](evidence/v0.4-dcs/README.md)). Tables 1-1 and 1-2 were printed by
+([evidence](evidence/v0.4-dcs/README.md)). The Called AE Title check
+and the identity of development builds were recorded again after their fix
+([evidence](evidence/v0.4-scp-aet-dev-identity/README.md)). Tables 1-1 and 1-2 were printed by
 the DICOM library in the LibreDVT image. **Not automated yet:** no CI check
 compares this document with the code, unlike LibreDCM's statement. Statements
 about TLS and the limits come from the code and earlier evidence.
@@ -501,7 +502,7 @@ one after the other over one association. A file whose context is not accepted
 is not sent, and counts as failed.
 
 **SCP** (only during `move`). Accepts associations whose Calling AE Title is the
-target's Called AE Title. Every object received is written to a file as
+target's Called AE Title and whose Called AE Title is `scp_ae_title`. Every object received is written to a file as
 received and answered with 0000H. After the step, LibreDVT checks that exactly
 the expected objects arrived and, with `compare_pixels`, that their pixel data
 is unchanged.
@@ -603,8 +604,8 @@ All fields are in the [plan and target schema](plan-schema.md).
 | Name | Value |
 |---|---|
 | Application Context Name | `1.2.840.10008.3.1.1.1` |
-| Implementation Class UID | `1.3.6.1.4.1.67686.1.3.1.<major>.<minor>` (0.4: `1.3.6.1.4.1.67686.1.3.1.0.4`; builds without a version number: `1.3.6.1.4.1.67686.1.3.1.0.0`) |
-| Implementation Version Name | `LIBREDVT_<major>_<minor>` (0.4: `LIBREDVT_0_4`; builds without a version number: `LIBREDVT_DEV`) |
+| Implementation Class UID | `1.3.6.1.4.1.67686.1.3.1.<major>.<minor>` (0.4: `1.3.6.1.4.1.67686.1.3.1.0.4`; development builds: `1.3.6.1.4.1.67686.1.3.1.0.0`) |
+| Implementation Version Name | `LIBREDVT_<major>_<minor>` (0.4: `LIBREDVT_0_4`; development builds, such as `dev` or `0.4.0-dev`: `LIBREDVT_DEV`) |
 | Maximum PDU length received | 16382 bytes; 16384 in the `reject`, `associate` and `tls_reject` steps |
 | Timeout for connection, association, DIMSE response and network | `timeout`, default 30 s |
 | Simultaneous associations as initiator | 1 per run |
@@ -636,7 +637,9 @@ identity is sent. Requests have priority LOW (0002H). LibreDVT does not retry.
 Only during a `move` step, on `scp_port`:
 
 - Calling AE Title not the target's Called AE Title: rejected (result 1, source
-  1, reason 3). The Called AE Title is not checked.
+  1, reason 3).
+- Called AE Title not `scp_ae_title`: rejected (result 1, source 1, reason 7),
+  and the step fails when the caller used the target's AE title.
 - Abstract syntaxes of Table 1-1: accepted. Others, Verification included:
   refused with result 3.
 - Transfer syntax: the first of Table 1-2 that the proposer offers. None:

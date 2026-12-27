@@ -19,11 +19,13 @@ const implementationArc = "1.3.6.1.4.1.67686.1.3.1"
 // release version.
 const devVersionName = "LIBREDVT_DEV"
 
-var dvtVersionRE = regexp.MustCompile(`^v?(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:[.+-].*)?$`)
+// dvtVersionRE matches the version of a release tag: MAJOR.MINOR[.PATCH],
+// with a numbered alpha, beta or rc suffix if any (docs/qms/uid-registry.md §4).
+var dvtVersionRE = regexp.MustCompile(`^v?(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)(?:-(?:alpha|beta|rc)\.(?:0|[1-9][0-9]*))?)?$`)
 
 // Implementation returns the Implementation Class UID and Version Name for a
-// LibreDVT build version. A version that is not MAJOR.MINOR[...] ("dev",
-// "ci", "test", a local build), has a part above 999 (the Version Name must
+// LibreDVT build version. A version that is not that of a release tag ("dev",
+// "ci", "0.4.0-dev", "0.4.0-3-gabc123", a local build), has a part above 999 (the Version Name must
 // fit VR SH, 16 characters) or is 0.0 (never released) is a development
 // build: Class UID …1.3.1.0.0 and Version Name LIBREDVT_DEV, so it can never
 // be mistaken for a release.

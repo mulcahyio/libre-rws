@@ -299,6 +299,30 @@ func scpConnections(s *result.Step, t *store.Target, conns []engine.SCPConnectio
 	}
 }
 
+// scpRejections reports the associations the built-in Storage SCP rejected
+// (DVT-SRS-030). A wrong called AE title from the target fails the step, also
+// when a second try arrives. Another calling AE title may be another system,
+// so it is only reported; what the target did not deliver fails the step.
+func scpRejections(s *result.Step, t *store.Target, scpAET string, rejections []engine.SCPRejection) {
+	n := map[engine.SCPRejection]int{}
+	for _, r := range rejections {
+		n[r]++
+	}
+	for _, r := range rejections {
+		if n[r] == 0 {
+			continue // reported
+		}
+		msg := fmt.Sprintf("Storage SCP: %d association(s) from %s rejected: calling AE %q, called AE %q; expected calling AE %q, called AE %q",
+			n[r], r.Peer, r.CallingAET, r.CalledAET, t.CalledAET, scpAET)
+		n[r] = 0
+		if r.CallingAET == t.CalledAET {
+			s.Failf(msg)
+		} else {
+			s.Messages = append(s.Messages, msg)
+		}
+	}
+}
+
 func (rn *Runner) step(ctx context.Context, p *plan.Plan, ps plan.Step, t *store.Target, st *sent, s *result.Step, secrets *redact.Set) {
 	s.Status = result.StepPassed // each branch must fail it explicitly
 	if plan.StepProtocol(ps.Type) != plan.ProtocolNone && !rn.preflight(ps, t, s, secrets) {
@@ -551,6 +575,7 @@ func (rn *Runner) move(ctx context.Context, p *plan.Plan, ps plan.Step, t *store
 		return
 	}
 	scpConnections(s, t, res.SCPConnections)
+	scpRejections(s, t, rn.SCP.AETitle, res.SCPRejections)
 	if !res.Associated {
 		s.Failf("association not established: " + res.Error)
 		return

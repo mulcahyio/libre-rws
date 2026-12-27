@@ -1,0 +1,11 @@
+LibreDVT 0.4.0-dev-8a025e6
+== libredcm
+target: libredcm (127.0.0.1:21010, called AE LIBREDCM, calling AE LIBREDVT, class lab)
+passed   store                    store     3 of 3 files stored with status 0x0000
+passed   move                     move      3 of 3 expected instances received; note: fix/CT_small.dcm re-encoded from 1.2.840.10008.1.2.1 to 1.2.840.10008.1.2 (uncompressed; pixel data identical); note: fix/MR_small.dcm re-encoded from 1.2.840.10008.1.2.1 to 1.2.840.10008.1.2 (uncompressed; pixel d
+verdict: pass (move-regression)
+== orthanc (Orthanc version: 1.13.1)
+target: orthanc (127.0.0.1:21020, called AE ORTHANC, calling AE LIBREDVT, class lab)
+passed   store                    store     3 of 3 files stored with status 0x0000
+passed   move                     move      3 of 3 expected instances received; pixel data identical for 3 of 3 sent files
+verdict: pass (move-regression)

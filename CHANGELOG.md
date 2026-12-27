@@ -14,6 +14,12 @@ QMS and retrospective design-file work for LibreDCM (Kanban board
 LibreDCM's behaviour unless stated.
 
 ### Added
+- **LibreDVT: two fixes found while writing its conformance statement.** The
+  built-in Storage SCP now rejects associations with a wrong Called AE Title
+  during a `move` step, and the step fails when the target uses one
+  (DVT-SRS-030). Development builds with a version number, such as `0.4.0-dev`,
+  now identify themselves as `LIBREDVT_DEV`, not as the release
+  (DVT-SRS-158). Both faults are in 0.3.0 too.
 - **LibreDVT 0.4 design inputs for the workflow services (issue #102,
   Draft).** Requirements DVT-SRS-190 to -270 (Modality Worklist, MPPS,
   Storage Commitment, modality and PACS/RIS emulators), user needs UN-13 to

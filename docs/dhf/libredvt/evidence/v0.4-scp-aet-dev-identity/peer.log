@@ -1,0 +1,122 @@
+ready
+DVT> A-ASSOCIATE-RQ called=PEER calling=LIBREDVT | max PDU 16382; class UID 1.3.6.1.4.1.67686.1.3.1.0.0; version LIBREDVT_DEV | 1 context(s): 1 1.2.840.10008.1.1 [1.2.840.10008.1.2 1.2.840.10008.1.2.1 1.2.840.10008.1.2.1.99 1.2.840.10008.1.2.2]
+   < A-ASSOCIATE-AC called=PEER calling=LIBREDVT | max PDU 16382; class UID 1.2.826.0.1.3680043.9.3811.3.0.4; version PYNETDICOM_304 | 1 context(s): 1 result=0 1.2.840.10008.1.2
+DVT> C-ECHO-RQ
+   < C-ECHO-RSP status=0000
+DVT> A-RELEASE-RQ
+   < A-RELEASE-RP
+DVT> A-ASSOCIATE-RQ called=WRONG-AE calling=LIBREDVT | max PDU 16384; class UID 1.3.6.1.4.1.67686.1.3.1.0.0; version LIBREDVT_DEV | 1 context(s): 1 1.2.840.10008.1.1 [1.2.840.10008.1.2 1.2.840.10008.1.2.1 1.2.840.10008.1.2.1.99 1.2.840.10008.1.2.2]
+   < A-ASSOCIATE-RJ result=1 source=1 reason=7
+DVT> A-ASSOCIATE-RQ called=PEER calling=LIBREDVT | max PDU 16384; class UID 1.3.6.1.4.1.67686.1.3.1.0.0; version LIBREDVT_DEV | 1 context(s): 1 1.2.840.10008.1.1 [1.2.840.10008.1.2]
+   < A-ASSOCIATE-AC called=PEER calling=LIBREDVT | max PDU 16382; class UID 1.2.826.0.1.3680043.9.3811.3.0.4; version PYNETDICOM_304 | 1 context(s): 1 result=0 1.2.840.10008.1.2
+DVT> A-RELEASE-RQ
+   < A-RELEASE-RP
+DVT> A-ASSOCIATE-RQ called=PEER calling=LIBREDVT | max PDU 16382; class UID 1.3.6.1.4.1.67686.1.3.1.0.0; version LIBREDVT_DEV | 1 context(s): 1 1.2.840.10008.5.1.4.31 [1.2.840.10008.1.2 1.2.840.10008.1.2.1]
+   < A-ASSOCIATE-AC called=PEER calling=LIBREDVT | max PDU 16382; class UID 1.2.826.0.1.3680043.9.3811.3.0.4; version PYNETDICOM_304 | 1 context(s): 1 result=0 1.2.840.10008.1.2
+DVT> C-FIND-RQ priority=2
+  identifier: AccessionNumber, ReferringPhysicianName, ReferencedStudySequence, ReferencedPatientSequence, PatientName, PatientID, PatientBirthDate, PatientSex, PatientWeight, MedicalAlerts, Allergies, PregnancyStatus, StudyInstanceUID, RequestingPhysician, RequestedProcedureDescription, RequestedProcedureCodeSequence, AdmissionID, SpecialNeeds, CurrentPatientLocation, PatientState, ScheduledProcedureStepSequence, RequestedProcedureID, RequestedProcedurePriority, PatientTransportArrangements, ConfidentialityConstraintOnPatientDataDescription
+  step keys: Modality, ScheduledStationAETitle=LIBREDVT, ScheduledProcedureStepStartDate=20260101, ScheduledProcedureStepStartTime, ScheduledPerformingPhysicianName, ScheduledProcedureStepDescription, ScheduledProtocolCodeSequence, ScheduledProcedureStepID, ScheduledStationName, ScheduledProcedureStepLocation
+   < C-FIND-RSP status=FF00
+   < C-FIND-RSP status=0000
+DVT> A-RELEASE-RQ
+   < A-RELEASE-RP
+DVT> A-ASSOCIATE-RQ called=PEER calling=LIBREDVT | max PDU 16382; class UID 1.3.6.1.4.1.67686.1.3.1.0.0; version LIBREDVT_DEV | 3 context(s): 1 1.2.840.10008.5.1.4.1.1.2 [1.2.840.10008.1.2.1]; 3 1.2.840.10008.5.1.4.1.1.4 [1.2.840.10008.1.2.1]; 5 1.2.840.10008.5.1.4.1.1.7 [1.2.840.10008.1.2.4.91]
+   < A-ASSOCIATE-AC called=PEER calling=LIBREDVT | max PDU 16382; class UID 1.2.826.0.1.3680043.9.3811.3.0.4; version PYNETDICOM_304 | 3 context(s): 1 result=0 1.2.840.10008.1.2.1; 3 result=0 1.2.840.10008.1.2.1; 5 result=0 1.2.840.10008.1.2.4.91
+DVT> C-STORE-RQ priority=2
+   < C-STORE-RSP status=0000
+DVT> C-STORE-RQ priority=2
+   < C-STORE-RSP status=0000
+DVT> C-STORE-RQ priority=2
+   < C-STORE-RSP status=0000
+DVT> A-RELEASE-RQ
+   < A-RELEASE-RP
+DVT> A-ASSOCIATE-RQ called=PEER calling=LIBREDVT | max PDU 16382; class UID 1.3.6.1.4.1.67686.1.3.1.0.0; version LIBREDVT_DEV | 1 context(s): 1 1.2.840.10008.5.1.4.1.2.2.1 [1.2.840.10008.1.2 1.2.840.10008.1.2.1 1.2.840.10008.1.2.1.99 1.2.840.10008.1.2.2]
+   < A-ASSOCIATE-AC called=PEER calling=LIBREDVT | max PDU 16382; class UID 1.2.826.0.1.3680043.9.3811.3.0.4; version PYNETDICOM_304 | 1 context(s): 1 result=0 1.2.840.10008.1.2
+DVT> C-FIND-RQ priority=2
+  identifier: QueryRetrieveLevel=STUDY, StudyInstanceUID=1.3.6.1.4.1.5962.1.2.1.20040119072730.12322
+   < C-FIND-RSP status=FF00
+   < C-FIND-RSP status=0000
+DVT> C-FIND-RQ priority=2
+  identifier: QueryRetrieveLevel=STUDY, StudyInstanceUID=1.3.6.1.4.1.5962.1.2.4.20040826185059.5457
+   < C-FIND-RSP status=FF00
+   < C-FIND-RSP status=0000
+DVT> C-FIND-RQ priority=2
+  identifier: QueryRetrieveLevel=STUDY, StudyInstanceUID=1.3.6.1.4.1.5962.1.2.8.20040826185059.5457
+   < C-FIND-RSP status=FF00
+   < C-FIND-RSP status=0000
+DVT> A-RELEASE-RQ
+   < A-RELEASE-RP
+DVT> A-ASSOCIATE-RQ called=PEER calling=LIBREDVT | max PDU 16382; class UID 1.3.6.1.4.1.67686.1.3.1.0.0; version LIBREDVT_DEV | 1 context(s): 1 1.2.840.10008.5.1.4.1.2.2.2 [1.2.840.10008.1.2 1.2.840.10008.1.2.1 1.2.840.10008.1.2.1.99 1.2.840.10008.1.2.2]
+   < A-ASSOCIATE-AC called=PEER calling=LIBREDVT | max PDU 16382; class UID 1.2.826.0.1.3680043.9.3811.3.0.4; version PYNETDICOM_304 | 1 context(s): 1 result=0 1.2.840.10008.1.2
+DVT> C-MOVE-RQ priority=2 destination=LIBREDVT
+  identifier: QueryRetrieveLevel=STUDY, StudyInstanceUID=1.3.6.1.4.1.5962.1.2.1.20040119072730.12322
+  probe: calling AE title is not the target's
+   >SCP A-ASSOCIATE-RQ called=LIBREDVT calling=OTHER | max PDU 16382; class UID 1.2.826.0.1.3680043.9.3811.3.0.4; version PYNETDICOM_304 | 1 context(s): 1 1.2.840.10008.5.1.4.1.1.2 [1.2.840.10008.1.2.2 1.2.840.10008.1.2.4.90 1.2.840.10008.1.2]
+SCP<DVT A-ASSOCIATE-RJ result=1 source=1 reason=3
+  probe: called AE title is not LibreDVT's
+   >SCP A-ASSOCIATE-RQ called=WRONG calling=PEER | max PDU 16382; class UID 1.2.826.0.1.3680043.9.3811.3.0.4; version PYNETDICOM_304 | 1 context(s): 1 1.2.840.10008.5.1.4.1.1.2 [1.2.840.10008.1.2.2 1.2.840.10008.1.2.4.90 1.2.840.10008.1.2]
+SCP<DVT A-ASSOCIATE-RJ result=1 source=1 reason=7
+  probe: Verification, CT with three syntaxes, CT with an unknown syntax, unknown class, role selection
+   >SCP A-ASSOCIATE-RQ called=LIBREDVT calling=PEER | max PDU 16382; class UID 1.2.826.0.1.3680043.9.3811.3.0.4; version PYNETDICOM_304; role 1.2.840.10008.5.1.4.1.1.2 scu=1 scp=1 | 4 context(s): 1 1.2.840.10008.1.1 [1.2.840.10008.1.2 1.2.840.10008.1.2.1 1.2.840.10008.1.2.1.99 1.2.840.10008.1.2.2]; 3 1.2.840.10008.5.1.4.1.1.2 [1.2.840.10008.1.2.2 1.2.840.10008.1.2.4.90 1.2.840.10008.1.2]; 5 1.2.840.10008.5.1.4.1.1.2 [1.2.3.4]; 7 1.2.3.4.5 [1.2.840.10008.1.2 1.2.840.10008.1.2.1 1.2.840.10008.1.2.1.99 1.2.840.10008.1.2.2]
+SCP<DVT A-ASSOCIATE-AC called=LIBREDVT calling=PEER | max PDU 16382; class UID 1.3.6.1.4.1.67686.1.3.1.0.0; version LIBREDVT_DEV | 4 context(s): 3 result=0 1.2.840.10008.1.2; 1 result=3 1.2.840.10008.1.2; 5 result=4 1.2.3.4; 7 result=3 1.2.840.10008.1.2
+   >SCP A-RELEASE-RQ
+SCP<DVT A-RELEASE-RP
+  probe: all Storage classes, part 1
+   >SCP A-ASSOCIATE-RQ called=LIBREDVT calling=PEER | max PDU 16382; class UID 1.2.826.0.1.3680043.9.3811.3.0.4; version PYNETDICOM_304 | 120 context(s): 1 1.2.840.10008.5.1.4.1.1.1 [1.2.840.10008.1.2]; 3 1.2.840.10008.5.1.4.1.1.1.1 [1.2.840.10008.1.2]; 5 1.2.840.10008.5.1.4.1.1.1.1.1 [1.2.840.10008.1.2]; 7 1.2.840.10008.5.1.4.1.1.1.2 [1.2.840.10008.1.2]; 9 1.2.840.10008.5.1.4.1.1.1.2.1 [1.2.840.10008.1.2]; 11 1.2.840.10008.5.1.4.1.1.1.3 [1.2.840.10008.1.2] ...
+SCP<DVT A-ASSOCIATE-AC called=LIBREDVT calling=PEER | max PDU 16382; class UID 1.3.6.1.4.1.67686.1.3.1.0.0; version LIBREDVT_DEV | 120 context(s): 1 result=0 1.2.840.10008.1.2; 3 result=0 1.2.840.10008.1.2; 5 result=0 1.2.840.10008.1.2; 7 result=0 1.2.840.10008.1.2; 9 result=0 1.2.840.10008.1.2; 11 result=0 1.2.840.10008.1.2 ...
+   >SCP A-RELEASE-RQ
+SCP<DVT A-RELEASE-RP
+  probe: all Storage classes, part 2
+   >SCP A-ASSOCIATE-RQ called=LIBREDVT calling=PEER | max PDU 16382; class UID 1.2.826.0.1.3680043.9.3811.3.0.4; version PYNETDICOM_304 | 50 context(s): 1 1.2.840.10008.5.1.4.1.1.78.5 [1.2.840.10008.1.2]; 3 1.2.840.10008.5.1.4.1.1.78.6 [1.2.840.10008.1.2]; 5 1.2.840.10008.5.1.4.1.1.78.7 [1.2.840.10008.1.2]; 7 1.2.840.10008.5.1.4.1.1.78.8 [1.2.840.10008.1.2]; 9 1.2.840.10008.5.1.4.1.1.79.1 [1.2.840.10008.1.2]; 11 1.2.840.10008.5.1.4.1.1.80.1 [1.2.840.10008.1.2] ...
+SCP<DVT A-ASSOCIATE-AC called=LIBREDVT calling=PEER | max PDU 16382; class UID 1.3.6.1.4.1.67686.1.3.1.0.0; version LIBREDVT_DEV | 50 context(s): 1 result=0 1.2.840.10008.1.2; 3 result=0 1.2.840.10008.1.2; 5 result=0 1.2.840.10008.1.2; 7 result=0 1.2.840.10008.1.2; 9 result=0 1.2.840.10008.1.2; 11 result=0 1.2.840.10008.1.2 ...
+   >SCP A-RELEASE-RQ
+SCP<DVT A-RELEASE-RP
+   >SCP A-ASSOCIATE-RQ called=LIBREDVT calling=PEER | max PDU 16382; class UID 1.2.826.0.1.3680043.9.3811.3.0.4; version PYNETDICOM_304 | 1 context(s): 1 1.2.840.10008.5.1.4.1.1.2 [1.2.840.10008.1.2.1]
+SCP<DVT A-ASSOCIATE-AC called=LIBREDVT calling=PEER | max PDU 16382; class UID 1.3.6.1.4.1.67686.1.3.1.0.0; version LIBREDVT_DEV | 1 context(s): 1 result=0 1.2.840.10008.1.2.1
+   >SCP C-STORE-RQ priority=2
+SCP<DVT C-STORE-RSP status=0000
+   < C-MOVE-RSP status=FF00
+   >SCP A-RELEASE-RQ
+SCP<DVT A-RELEASE-RP
+   < C-MOVE-RSP status=0000
+DVT> C-MOVE-RQ priority=2 destination=LIBREDVT
+  identifier: QueryRetrieveLevel=STUDY, StudyInstanceUID=1.3.6.1.4.1.5962.1.2.4.20040826185059.5457
+   >SCP A-ASSOCIATE-RQ called=LIBREDVT calling=PEER | max PDU 16382; class UID 1.2.826.0.1.3680043.9.3811.3.0.4; version PYNETDICOM_304 | 1 context(s): 1 1.2.840.10008.5.1.4.1.1.4 [1.2.840.10008.1.2.1]
+SCP<DVT A-ASSOCIATE-AC called=LIBREDVT calling=PEER | max PDU 16382; class UID 1.3.6.1.4.1.67686.1.3.1.0.0; version LIBREDVT_DEV | 1 context(s): 1 result=0 1.2.840.10008.1.2.1
+   >SCP C-STORE-RQ priority=2
+SCP<DVT C-STORE-RSP status=0000
+   < C-MOVE-RSP status=FF00
+   >SCP A-RELEASE-RQ
+SCP<DVT A-RELEASE-RP
+   < C-MOVE-RSP status=0000
+DVT> C-MOVE-RQ priority=2 destination=LIBREDVT
+  identifier: QueryRetrieveLevel=STUDY, StudyInstanceUID=1.3.6.1.4.1.5962.1.2.8.20040826185059.5457
+   >SCP A-ASSOCIATE-RQ called=LIBREDVT calling=PEER | max PDU 16382; class UID 1.2.826.0.1.3680043.9.3811.3.0.4; version PYNETDICOM_304 | 1 context(s): 1 1.2.840.10008.5.1.4.1.1.7 [1.2.840.10008.1.2.4.91]
+SCP<DVT A-ASSOCIATE-AC called=LIBREDVT calling=PEER | max PDU 16382; class UID 1.3.6.1.4.1.67686.1.3.1.0.0; version LIBREDVT_DEV | 1 context(s): 1 result=0 1.2.840.10008.1.2.4.91
+   >SCP C-STORE-RQ priority=2
+SCP<DVT C-STORE-RSP status=0000
+   < C-MOVE-RSP status=FF00
+   >SCP A-RELEASE-RQ
+SCP<DVT A-RELEASE-RP
+   < C-MOVE-RSP status=0000
+DVT> A-RELEASE-RQ
+   < A-RELEASE-RP
+DVT> A-ASSOCIATE-RQ called=PEER calling=LIBREDVT | max PDU 16382; class UID 1.3.6.1.4.1.67686.1.3.1.0.0; version LIBREDVT_DEV | 1 context(s): 1 1.2.840.10008.3.1.2.3.3 [1.2.840.10008.1.2 1.2.840.10008.1.2.1]
+   < A-ASSOCIATE-AC called=PEER calling=LIBREDVT | max PDU 16382; class UID 1.2.826.0.1.3680043.9.3811.3.0.4; version PYNETDICOM_304 | 1 context(s): 1 result=0 1.2.840.10008.1.2
+DVT> N-CREATE-RQ
+  N-CREATE attributes: Modality, ProcedureCodeSequence(), ReferencedPatientSequence(), PatientName, PatientID, PatientBirthDate, PatientSex, StudyID, PerformedStationAETitle, PerformedStationName, PerformedLocation, PerformedProcedureStepStartDate, PerformedProcedureStepStartTime, PerformedProcedureStepEndDate, PerformedProcedureStepEndTime, PerformedProcedureStepStatus, PerformedProcedureStepID, PerformedProcedureStepDescription, PerformedProcedureTypeDescription, PerformedProtocolCodeSequence(), ScheduledStepAttributesSequence(AccessionNumber, ReferencedStudySequence(), StudyInstanceUID, RequestedProcedureDescription, ScheduledProcedureStepDescription, ScheduledProtocolCodeSequence(), ScheduledProcedureStepID, RequestedProcedureID), PerformedSeriesSequence()
+   < N-CREATE-RSP status=0000
+DVT> N-CREATE-RQ
+  N-CREATE attributes: Modality, ProcedureCodeSequence(), ReferencedPatientSequence(), PatientName, PatientID, PatientBirthDate, PatientSex, StudyID, PerformedStationAETitle, PerformedStationName, PerformedLocation, PerformedProcedureStepStartDate, PerformedProcedureStepStartTime, PerformedProcedureStepEndDate, PerformedProcedureStepEndTime, PerformedProcedureStepStatus, PerformedProcedureStepID, PerformedProcedureStepDescription, PerformedProcedureTypeDescription, PerformedProtocolCodeSequence(), ScheduledStepAttributesSequence(AccessionNumber, ReferencedStudySequence(), StudyInstanceUID, RequestedProcedureDescription, ScheduledProcedureStepDescription, ScheduledProtocolCodeSequence(), ScheduledProcedureStepID, RequestedProcedureID), PerformedSeriesSequence()
+   < N-CREATE-RSP status=0111
+DVT> N-CREATE-RQ
+  N-CREATE attributes: Modality, ProcedureCodeSequence(), ReferencedPatientSequence(), PatientName, PatientID, PatientBirthDate, PatientSex, StudyID, PerformedStationAETitle, PerformedStationName, PerformedLocation, PerformedProcedureStepStartDate, PerformedProcedureStepStartTime, PerformedProcedureStepEndDate, PerformedProcedureStepEndTime, PerformedProcedureStepStatus, PerformedProcedureStepID, PerformedProcedureStepDescription, PerformedProcedureTypeDescription, PerformedProtocolCodeSequence(), ScheduledStepAttributesSequence(AccessionNumber, ReferencedStudySequence(), StudyInstanceUID, RequestedProcedureDescription, ScheduledProcedureStepDescription, ScheduledProtocolCodeSequence(), ScheduledProcedureStepID, RequestedProcedureID), PerformedSeriesSequence()
+   < N-CREATE-RSP status=0106
+DVT> N-SET-RQ
+  N-SET attributes: PerformedProcedureStepEndDate, PerformedProcedureStepEndTime, PerformedProcedureStepStatus, PerformedSeriesSequence(RetrieveAETitle, SeriesDescription, PerformingPhysicianName, OperatorsName, ReferencedImageSequence(ReferencedSOPClassUID, ReferencedSOPInstanceUID), ProtocolName, SeriesInstanceUID, ReferencedNonImageCompositeSOPInstanceSequence(); RetrieveAETitle, SeriesDescription, PerformingPhysicianName, OperatorsName, ReferencedImageSequence(ReferencedSOPClassUID, ReferencedSOPInstanceUID), ProtocolName, SeriesInstanceUID, ReferencedNonImageCompositeSOPInstanceSequence(); RetrieveAETitle, SeriesDescription, PerformingPhysicianName, OperatorsName, ReferencedImageSequence(ReferencedSOPClassUID, ReferencedSOPInstanceUID), ProtocolName, SeriesInstanceUID, ReferencedNonImageCompositeSOPInstanceSequence())
+   < N-SET-RSP status=0000
+DVT> N-SET-RQ
+  N-SET attributes: PerformedProcedureStepEndDate, PerformedProcedureStepEndTime, PerformedProcedureStepStatus, PerformedSeriesSequence(RetrieveAETitle, SeriesDescription, PerformingPhysicianName, OperatorsName, ReferencedImageSequence(ReferencedSOPClassUID, ReferencedSOPInstanceUID), ProtocolName, SeriesInstanceUID, ReferencedNonImageCompositeSOPInstanceSequence(); RetrieveAETitle, SeriesDescription, PerformingPhysicianName, OperatorsName, ReferencedImageSequence(ReferencedSOPClassUID, ReferencedSOPInstanceUID), ProtocolName, SeriesInstanceUID, ReferencedNonImageCompositeSOPInstanceSequence(); RetrieveAETitle, SeriesDescription, PerformingPhysicianName, OperatorsName, ReferencedImageSequence(ReferencedSOPClassUID, ReferencedSOPInstanceUID), ProtocolName, SeriesInstanceUID, ReferencedNonImageCompositeSOPInstanceSequence())
+   < N-SET-RSP status=0110
+DVT> A-RELEASE-RQ
+   < A-RELEASE-RP
