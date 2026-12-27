@@ -69,8 +69,8 @@ Rules:
    (DVT-SRS-158), because it must not share code with LibreDCM.
 2. A patch release keeps the UID of its minor version. A new minor or major
    version gets a new UID automatically.
-3. A build without a release version (`dev`, `ci`, `test`, a local build,
-   or a version 0.0.x) sends the Implementation Class UID of version `0.0`
+3. A build without a release version (`dev`, `ci`, `test`, `0.4.0-dev`, a
+   version with a commit after it, a local build, or a version 0.0.x) sends the Implementation Class UID of version `0.0`
    (`…1.1.1.0.0`) and the Implementation Version Name `<NAME>_DEV`
    (`LIBREDCM_DEV`). Version 0.0 is never released and `_DEV` is never used
    by a release, so such a build can always be told apart from a release.

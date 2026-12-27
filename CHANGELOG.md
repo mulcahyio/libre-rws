@@ -992,6 +992,13 @@ LibreDCM's behaviour unless stated.
   behaviour change: the example configuration decodes identically with both.
 
 ### Fixed
+- **LibreDCM: development builds with a version number are told apart from
+  releases.** A build such as `0.4.0-dev`, or one with commits after the tag,
+  identified itself as `LIBREDCM_0_4` in associations and in the File Meta of
+  the files it writes. It now sends `LIBREDCM_DEV` and the Class UID of version
+  0.0, as `dev` builds already did. Releases and tagged pre-releases
+  (`-alpha.N`, `-beta.N`, `-rc.N`) are unchanged (DCM-SRS-102). The shared
+  package `platform/dicomuid` changes; LibreDVT has its own copy of the rule.
 - **LibreDCM: after rejecting an association, wait for the requestor to
   close the connection (issue #62, ANOM-015).** LibreDCM closed the connection
   straight after the A-ASSOCIATE-RJ; PS3.8 has the acceptor wait for the
