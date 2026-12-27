@@ -547,3 +547,27 @@ func TestTLSPQConfirmsClassicalRefusal(t *testing.T) {
 		}
 	}
 }
+
+// A confirmation without a result never counts, even if the step's own
+// problem handling were to miss it.
+//
+// Verifies: DVT-SRS-174
+func TestClassicalRefusedNeedsConfirmation(t *testing.T) {
+	pr := func(outcome string) *probe { return &probe{obs: engine.PQObservation{Outcome: outcome}} }
+	probes := map[string]*probe{
+		engine.OfferClassical: pr(engine.ProbeRefused), engine.OfferPQ: pr(engine.ProbeCompleted),
+		engine.OfferClassicalKeys: pr(engine.ProbeRefused), controlProbe: pr(engine.ProbeCompleted),
+	}
+	if ok, why := classicalRefused(probes); !ok {
+		t.Fatalf("confirmed refusal not counted: %s", why)
+	}
+	for _, key := range []string{engine.OfferClassicalKeys, controlProbe} {
+		for label, p := range map[string]*probe{"missing": nil, "problem": pr(engine.ProbeProblem)} {
+			m := maps.Clone(probes)
+			m[key] = p
+			if ok, why := classicalRefused(m); ok {
+				t.Errorf("%s probe %s: refusal counted (%s)", key, label, why)
+			}
+		}
+	}
+}
