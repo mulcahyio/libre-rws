@@ -32,6 +32,7 @@
 | 1.17 | 2026-12-27 | Entry 73 added: DVT-SRS-174 (new), -173 and -168 (changed) approved | Claude, on Patrick Mulcahy's approval of 2026-12-27 |
 | 1.18 | 2026-12-27 | Entries 74 to 76 added: DVT-SRS-030 and -158, the check of the conformance statement (DVT-SRS-159), and the same fix in LibreDCM | Claude, on Patrick Mulcahy's approval of 2026-12-27 |
 | 1.19 | 2026-12-27 | Entry 77 added: DCM-SRS-102 (changed) approved | Claude, on Patrick Mulcahy's approval of 2026-12-27 |
+| 1.20 | 2026-12-27 | Entry 78 added: conformance statement 0.1 to 0.3 approved | Claude, on Patrick Mulcahy's approval of 2026-12-27 |
 
 ## Rules
 
@@ -390,3 +391,11 @@ Source: Patrick Mulcahy on 2026-12-27 (18:06 UTC), verbatim: "Approve and merge 
 | # | Decision | Status | Where applied |
 |---|---|---|---|
 | 77 | The wording of PR #124 is approved: the changed DCM-SRS-102 (only the version of a release tag, tagged pre-releases included, counts as a release build), the examples in QMS-REG-001 §4 rule 3, and `0.4.0-dev` in LibreDCM's conformance statement | Final | DCM-SRS-102, `docs/qms/uid-registry.md`, `platform/dicomuid` |
+
+## LibreDVT's DICOM Conformance Statement (2026-12-27, PRs #122, #123 and #125)
+
+Source: Patrick Mulcahy on 2026-12-27, in another Claude chat. Version 0.1: a written approval of the wording and of merging #122 (17:31 UTC, worded by Claude, sent with his confirmation). Versions 0.2 and 0.3: verbatim "Approve and merge #125" (18:07 UTC), copied to this session by the server; that session reports that it had asked him about both versions and the merge.
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 78 | The wording of versions 0.1, 0.2 and 0.3 of LibreDVT's DICOM Conformance Statement (DHF-DVT-DCS) is approved. Preferring uncompressed transfer syntaxes stays a documented limitation | Final | `dicom-conformance-statement.md` |

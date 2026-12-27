@@ -1,6 +1,6 @@
 # Evidence: conformance statement checked against the code
 
-**DRAFT for approval.** Recorded 2026-12-27 by Claude for DVT-SRS-159.
+Approved 2026-12-27 (decision-log entry 78). Recorded 2026-12-27 by Claude for DVT-SRS-159.
 
 The Go test `TestConformanceStatementMatchesCode`
 (`modules/dvt/cmd/libredvt/conformance_engines_test.go`) runs in the LibreDVT

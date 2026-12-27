@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | DHF-DVT-DCS |
-| Status | **DRAFT for approval.** Version 0.1 was approved by Patrick Mulcahy on 2026-12-27; versions 0.2 and 0.3 are not approved yet. Not a released labeling document |
+| Status | Versions 0.1 to 0.3 approved by Patrick Mulcahy on 2026-12-27 ([decision log](decision-log.md), entry 78). Not a released labeling document |
 | Product | **LibreDVT** (binary `libredvt`), the DICOM validation and test tool of Libre RWS, version **0.4** (development line; no 0.4 release yet) |
 | Manufacturer | Libre Systems (being formed) |
 | Date | 2026-12-27 |
@@ -344,7 +344,7 @@ Section 5.7.
 |---|---|---|---|
 | 0.1 | 2026-12-27 | LibreDVT 0.4 (development) | First version (issue #120). Wording approved by Patrick Mulcahy on 2026-12-27 |
 | 0.2 | 2026-12-27 | LibreDVT 0.4 (development) | The Storage SCP checks the Called AE Title; development builds with a version number are told apart from the release (sections 3.3.1, 5.2.5, 7.1, 7.2.2) |
-| 0.3 (DRAFT) | 2026-12-27 | LibreDVT 0.4 (development) | Checked against the code on every change (section 3.3.3). Attributes in Tables 5-2, 12-1 and 12-2 are written with their full names. No change to what LibreDVT does |
+| 0.3 | 2026-12-27 | LibreDVT 0.4 (development) | Checked against the code on every change (section 3.3.3). Attributes in Tables 5-2, 12-1 and 12-2 are written with their full names. No change to what LibreDVT does |
 
 ### 3.2 Audience
 
