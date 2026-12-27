@@ -14,6 +14,11 @@ QMS and retrospective design-file work for LibreDCM (Kanban board
 LibreDCM's behaviour unless stated.
 
 ### Added
+- **LibreDVT: its DICOM Conformance Statement is checked against the code on
+  every change.** CI fails when the SOP Classes, transfer syntaxes, worklist
+  keys, MPPS attributes, association parameters or settings differ, or when a
+  section of the PS3.2 Annex N template is missing (DVT-SRS-159,
+  `docs/dhf/libredvt/evidence/v0.4-dcs-check/`). No change to LibreDVT itself.
 - **LibreDVT: two fixes found while writing its conformance statement.** The
   built-in Storage SCP now rejects associations with a wrong Called AE Title
   during a `move` step, and the step fails when the target uses one

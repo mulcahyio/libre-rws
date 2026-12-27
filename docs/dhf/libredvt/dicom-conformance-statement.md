@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | DHF-DVT-DCS |
-| Status | **DRAFT for approval.** Version 0.1 was approved by Patrick Mulcahy on 2026-12-27; version 0.2 is not approved yet. Not a released labeling document |
+| Status | **DRAFT for approval.** Version 0.1 was approved by Patrick Mulcahy on 2026-12-27; versions 0.2 and 0.3 are not approved yet. Not a released labeling document |
 | Product | **LibreDVT** (binary `libredvt`), the DICOM validation and test tool of Libre RWS, version **0.4** (development line; no 0.4 release yet) |
 | Manufacturer | Libre Systems (being formed) |
 | Date | 2026-12-27 |
@@ -343,7 +343,8 @@ Section 5.7.
 | Version | Date | Product version | Change |
 |---|---|---|---|
 | 0.1 | 2026-12-27 | LibreDVT 0.4 (development) | First version (issue #120). Wording approved by Patrick Mulcahy on 2026-12-27 |
-| 0.2 (DRAFT) | 2026-12-27 | LibreDVT 0.4 (development) | The Storage SCP checks the Called AE Title; development builds with a version number are told apart from the release (sections 3.3.1, 5.2.5, 7.1, 7.2.2) |
+| 0.2 | 2026-12-27 | LibreDVT 0.4 (development) | The Storage SCP checks the Called AE Title; development builds with a version number are told apart from the release (sections 3.3.1, 5.2.5, 7.1, 7.2.2) |
+| 0.3 (DRAFT) | 2026-12-27 | LibreDVT 0.4 (development) | Checked against the code on every change (section 3.3.3). Attributes in Tables 5-2, 12-1 and 12-2 are written with their full names. No change to what LibreDVT does |
 
 ### 3.2 Audience
 
@@ -389,10 +390,14 @@ ran every DIMSE step and every DICOMweb request type against a recording peer
 that reads the PDUs with its own parser
 ([evidence](evidence/v0.4-dcs/README.md)). The Called AE Title check
 and the identity of development builds were recorded again after their fix
-([evidence](evidence/v0.4-scp-aet-dev-identity/README.md)). Tables 1-1 and 1-2 were printed by
-the DICOM library in the LibreDVT image. **Not automated yet:** no CI check
-compares this document with the code, unlike LibreDCM's statement. Statements
-about TLS and the limits come from the code and earlier evidence.
+([evidence](evidence/v0.4-scp-aet-dev-identity/README.md)).
+
+On every change, the CI test `TestConformanceStatementMatchesCode` runs
+LibreDVT's own code and fails when Tables 1-1, 1-2, 5-1, 5-2, 6-1, 6-2, 7-1,
+7-2, 12-1 or 12-2, or the SOP Classes in Table 1-3, differ from it, or when a
+section of the PS3.2 Annex N template is missing (DVT-SRS-159). The other text
+is not checked this way; statements about TLS and the limits come from the
+code and earlier evidence.
 
 ### 3.4 Terms and Definitions
 
@@ -468,7 +473,7 @@ proposed: Implicit and Explicit VR Little Endian.
 | Level | Attributes |
 |---|---|
 | Item | Patient's Name, Patient ID, Patient's Birth Date, Patient's Sex, Patient's Weight, Confidentiality Constraint on Patient Data Description, Patient State, Pregnancy Status, Medical Alerts, Allergies, Special Needs, Accession Number, Requesting Physician, Referring Physician's Name, Admission ID, Current Patient Location, Referenced Patient Sequence, Referenced Study Sequence, Study Instance UID, Requested Procedure ID, Requested Procedure Description, Requested Procedure Code Sequence, Requested Procedure Priority, Patient Transport Arrangements |
-| Scheduled Procedure Step Sequence | Scheduled Station AE Title, SPS Start Date, SPS Start Time, Modality, Scheduled Performing Physician's Name, SPS Description, Scheduled Protocol Code Sequence, Scheduled Station Name, SPS Location, SPS ID |
+| Scheduled Procedure Step Sequence | Scheduled Station AE Title, Scheduled Procedure Step Start Date, Scheduled Procedure Step Start Time, Modality, Scheduled Performing Physician's Name, Scheduled Procedure Step Description, Scheduled Protocol Code Sequence, Scheduled Station Name, Scheduled Procedure Step Location, Scheduled Procedure Step ID |
 | Only with `profile: ihe-rad-5` | Reason for Requested Procedure Code Sequence, and Code Meaning in the code sequences |
 
 - Against a `production` target the step needs a station AE title and a date
@@ -746,24 +751,24 @@ discovery functions of its own.
 
 | Attribute | Value |
 |---|---|
-| Scheduled Step Attributes Sequence (one item): Study Instance UID, Referenced Study Sequence, Accession Number, Requested Procedure ID and Description, SPS ID and Description, Scheduled Protocol Code Sequence | From the worklist item (`from_worklist`). Without one: the Study Instance UID of the stored study, or a new one with a test ID as Accession Number; the rest empty |
+| Scheduled Step Attributes Sequence (one item): Study Instance UID, Referenced Study Sequence, Accession Number, Requested Procedure ID, Requested Procedure Description, Scheduled Procedure Step ID, Scheduled Procedure Step Description, Scheduled Protocol Code Sequence | From the worklist item (`from_worklist`). Without one: the Study Instance UID of the stored study, or a new one with a test ID as Accession Number; the rest empty |
 | > Requested Procedure Code Sequence | Only when the worklist item has one |
 | Patient's Name, Patient ID, Patient's Birth Date, Patient's Sex, Referenced Patient Sequence | From the worklist item. Without one: `LIBREDVT^TEST`, and a test ID (prefix and number) as Patient ID; the rest empty |
 | Procedure Code Sequence | The Requested Procedure Code Sequence of the order; else empty |
 | Performed Procedure Step ID | Made by LibreDVT |
 | Performed Station AE Title | Calling AE Title |
-| Performed Procedure Step Start Date and Time | Time of the run |
+| Performed Procedure Step Start Date, Performed Procedure Step Start Time | Time of the run |
 | Performed Procedure Step Status | `IN PROGRESS` |
 | Modality | From the worklist item; else `OT` |
 | Study ID | A test ID for a new study made without a worklist item; else empty |
-| Performed Station Name, Performed Location, Performed Procedure Step Description, Performed Procedure Type Description, Performed Procedure Step End Date and Time, Performed Protocol Code Sequence, Performed Series Sequence | Empty |
+| Performed Station Name, Performed Location, Performed Procedure Step Description, Performed Procedure Type Description, Performed Procedure Step End Date, Performed Procedure Step End Time, Performed Protocol Code Sequence, Performed Series Sequence | Empty |
 
 **Table 12-2. MPPS N-SET**
 
 | Attribute | Value |
 |---|---|
 | Performed Procedure Step Status | `COMPLETED` or `DISCONTINUED` |
-| Performed Procedure Step End Date and Time | Time of the run |
+| Performed Procedure Step End Date, Performed Procedure Step End Time | Time of the run |
 | Performed Series Sequence: Series Instance UID | One item per stored series; one made-up series when nothing was stored |
 | > Protocol Name | `LIBREDVT TEST` |
 | > Referenced Image Sequence, Referenced Non-Image Composite SOP Instance Sequence | The objects the target accepted earlier in the plan |
