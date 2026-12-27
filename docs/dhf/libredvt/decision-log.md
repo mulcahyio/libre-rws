@@ -28,6 +28,7 @@
 | 1.13 | 2026-12-25 | Entry 66 added: release of the fix for the undetected client-certificate rejection (issue #104) | Hermes (Claude), on Patrick Mulcahy's decision of 2026-12-25 |
 | 1.14 | 2026-12-26 | Entries 67–70 added: wording for the run-time arc approved; settings for the test-ID range and letters in test IDs; wording for a user-set arc approved | Claude, on Patrick Mulcahy's decisions of 2026-12-26 |
 | 1.15 | 2026-12-26 | Entry 71 added: a client certificate the server rejects fails the `tls_pq` step (issue #104) | Claude, on Patrick Mulcahy's decision of 2026-12-26 |
+| 1.16 | 2026-12-27 | Entry 72 added: DVT-SRS-173 approved | Claude, on Patrick Mulcahy's approval of 2026-12-27 |
 
 ## Rules
 
@@ -352,3 +353,11 @@ Source: Patrick Mulcahy on 2026-12-26 (passed on at 22:03 UTC), answering "Shoul
 | # | Decision | Status | Where applied |
 |---|---|---|---|
 | 71 | A `tls_pq` step fails when the target rejects the client certificate; this settles the open point of entry 66. Applied in the same way when the target requires a certificate and none is configured, and when it closes the connection without a TLS alert before any sign of acceptance | Final | DVT-SRS-171 |
+
+## Java servers refuse post-quantum offers with alert 10 (2026-12-27, PR #117)
+
+Source: Patrick Mulcahy on 2026-12-27 (passed on at 01:20 UTC), answering "Do you approve DVT-SRS-173 and merging #117?", verbatim: "Yes, I approve".
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 72 | DVT-SRS-173 is approved: TLS alert 10 counts as a refusal of the `pq` and `cnsa` offers only. A Java server that accepts only post-quantum groups may therefore fail `pq-required` and `cnsa` wrongly; this limit was stated with the question | Final | DVT-SRS-173, `evidence/v0.4-tls-client-auth-thirdparty/` |
