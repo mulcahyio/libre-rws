@@ -364,6 +364,7 @@ Details: section 5.7.
 |---|---|---|---|
 | 0.1 (DRAFT) | 2026-11-18 | LibreDCM 0.2 (development) | First version (issue #32), written after the Libre Systems UID root (issue #30) gave LibreDCM its own Implementation Class UID |
 | 0.2 (DRAFT) | 2026-12-18 | LibreDCM 0.2 (development) | Section 11.2.5: certificate key types of `-gen-cert` (issue #56) and the TLS policy levels with the key-exchange groups offered per level (issue #81), added with those changes; group choice checked against Go 1.27 (issue #89) |
+| 0.3 (DRAFT) | 2026-12-27 | LibreDCM 0.2 (development) | Section 11.2.5: the cipher offer a requestor needs at `cnsa` corrected, and how a refused requestor sees it; the refusal of classical groups checked again with LibreDVT 0.4 (PR #119). LibreDCM itself did not change |
 
 ### 3.2 Audience
 
@@ -1444,7 +1445,7 @@ TLS policy levels (`tls_policy`, default `pq-preferred`; issue #81):
 | `compatible` | X25519MLKEM768, SecP384r1MLKEM1024, secp384r1, x25519, secp256r1, secp521r1 | 1.2, 1.3 | Sites with requestors that offer only x25519 or secp256r1 |
 | `pq-preferred` | X25519MLKEM768, SecP384r1MLKEM1024, secp384r1 | 1.2, 1.3 | Default. Classical secp384r1 is accepted and logged as a fallback |
 | `pq-required` | X25519MLKEM768, SecP384r1MLKEM1024 | 1.3 | Requestors with post-quantum TLS. Not PS3.15 B.12/B.13 conformant, because those profiles require TLS 1.2 support |
-| `cnsa` | SecP384r1MLKEM1024, with the cipher `TLS_AES_256_GCM_SHA384` | 1.3 | CNSA 2.0 sites; the requestor must offer that cipher |
+| `cnsa` | SecP384r1MLKEM1024, with the cipher `TLS_AES_256_GCM_SHA384` | 1.3 | CNSA 2.0 sites; the requestor must offer that cipher and must not offer `TLS_AES_128_GCM_SHA256` (see below) |
 
 - **Which group is chosen.** Among the groups a level accepts and the
   requestor offers, Go's TLS library (Go 1.27, unchanged from 1.26) picks
@@ -1454,6 +1455,19 @@ TLS policy levels (`tls_policy`, default `pq-preferred`; issue #81):
   limits the groups; it does not reorder them. At `compatible`, DCMTK
   3.6.7 on OpenSSL 3.0 therefore gets secp256r1, and at `pq-preferred`
   secp384r1 (evidence `pqc-l2-tls-policy/interop.log`).
+- **Cipher offer at `cnsa`.** Go's TLS library picks the TLS 1.3 cipher
+  itself and prefers AES-128, even when the requestor lists AES-256 first.
+  LibreDCM then refuses the connection. So a requestor with OpenSSL's default
+  cipher list is refused; one that offers only `TLS_AES_256_GCM_SHA384`
+  connects (evidence `pqc-l2-tls-policy/libredvt-0.4.log`).
+- **What a refused requestor sees.** No common key-exchange group: TLS alert
+  40 (handshake_failure). TLS 1.2 at `pq-required` or `cnsa`: alert 70
+  (protocol_version). The wrong cipher at `cnsa`: alert 42 (bad_certificate),
+  although the certificate is not the cause; LibreDCM's log gives the reason.
+- **Classical groups.** At `pq-required`, LibreDCM also refused an offer of
+  every classical TLS 1.3 group of RFC 8446, including x448 and the ffdhe
+  groups, with key shares for x25519, secp256r1, secp384r1 and secp521r1
+  (same evidence).
 - **Per-AE levels.** `tls_policy_by_ae` gives single calling AE titles a
   level of their own, stricter or looser than `tls_policy` (for example
   `compatible` for one old modality that offers only x25519). The handshake

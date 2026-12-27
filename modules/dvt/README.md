@@ -44,6 +44,22 @@ as verification records, so it is validated as a high-risk tool
 > passes. State this in the scope of every audit made with 0.2. LibreDVT
 > 0.3 checks revocation (see *Association and TLS tests*).
 >
+> **Known defects of LibreDVT 0.3.0, fixed for 0.4:**
+>
+> - `tls_pq` at `pq-required` can pass although the server still accepts
+>   classical key exchange (x448 or a finite-field group; with a faulty
+>   server, also P-256).
+> - `tls_pq` can pass although the server rejects LibreDVT's client
+>   certificate. Until 0.4, add an `echo` step to the plan.
+> - `tls_pq` fails wrongly for Java servers: at every level on Java without
+>   post-quantum groups (such as Java 21), and at `pq-required` and `cnsa` on
+>   a Java server that accepts post-quantum groups only.
+> - Every step that uses TLS fails against a Java 27 server with "no
+>   Certificate message". `revocation: off` on the target avoids it, but then
+>   revocation is not checked.
+>
+> Repeat a 0.3.0 `pq-required` result with 0.4 before you rely on it.
+>
 > Development builds (version `dev`, `ci`, a local build) identify on the
 > DICOM network as `1.3.6.1.4.1.67686.1.3.1.0.0` / `LIBREDVT_DEV`; released
 > builds send `LIBREDVT_<major>_<minor>` (e.g. `LIBREDVT_0_2`).
@@ -139,6 +155,7 @@ steps:
 | Step | Passes when |
 |---|---|
 | `associate` | every context is accepted or rejected as expected (and with the expected transfer syntax and roles, when given), the named negotiated values match, and the association is released. With `expect: {association: rejected, reject: {result, source, reason}}` it passes only on exactly that A-ASSOCIATE-RJ. An abort, a closed connection, a PDU LibreDVT cannot parse or silence fails the step. A failed release is a warning. The report records max PDU, Implementation Class UID and Version Name, roles and the asynchronous operations reply |
+| `tls_pq` (v0.3) | the target's key exchange and certificates meet the chosen `level`; see *Post-quantum key exchange* below |
 | `tls_reject` | the target clearly refuses: clear text to the TLS port (`plaintext`), a TLS 1.0 or 1.1 handshake (`tls_version`), or a TLS client without a certificate (`no_client_cert`). A timeout or connection error is not a refusal and fails. Probes send no client certificate, key or token |
 
 With a `tls` block, every step to the target (including v0.1 `echo`,
@@ -173,6 +190,9 @@ revocation source" and nothing else changes. `revocation: off` turns the
 check off. Lookups carry no credentials, follow no redirects and are each
 listed in the report (decisions 33–36).
 
+The check asks the server for an uncompressed certificate, so it also works
+with Java 27 servers, which compress it for clients that allow it (v0.4).
+
 ```yaml
 targets:
   - name: old-modality-gateway
@@ -184,6 +204,64 @@ targets:
     tls: {ca_file: /pki/lab-ca.pem, legacy_ciphers: allow, old_version_probes: refused,
           revocation: require, crl_files: [/pki/lab-inter.crl]}
 ```
+
+### Post-quantum key exchange: `tls_pq` (v0.3, changed in v0.4, DRAFT)
+
+```yaml
+steps:
+  - {id: use, type: echo}
+  - {id: pq,  type: tls_pq, level: pq-required, certificates: no-flagged}
+```
+
+The step makes separate TLS handshakes ("probes") to see what the target
+negotiates. It sends no DICOM message, HTTP request or token.
+
+| `level` | Passes when |
+|---|---|
+| `compatible` | the default offer connects |
+| `pq-preferred` | the default offer negotiates a post-quantum group; classical connections the target still accepts are warnings |
+| `pq-required` | as `pq-preferred`, and the target refuses classical key exchange and TLS 1.2 |
+| `cnsa` | the target negotiates SecP384r1MLKEM1024 or MLKEM1024 with `TLS_AES_256_GCM_SHA384`, and refuses classical key exchange and TLS 1.2 |
+
+`certificates` is `any` (default), `no-flagged` or `cnsa`
+([plan schema](../../docs/dhf/libredvt/plan-schema.md)).
+
+**Confirmed refusals (v0.4).** At `pq-required` and `cnsa`, LibreDVT does not
+trust one refusal. It offers classical key exchange a second time, with every
+classical TLS 1.3 group of RFC 8446, and then checks that a post-quantum
+connection still works. The report shows these as the `classical-keys` probe
+and a second `pq` or `cnsa` probe, so expect seven probes instead of five. The
+message "refused, but the classical-keys offer was accepted" names the
+classical group that the target still accepts.
+
+**Refusal alerts (v0.4).** The report shows the TLS alert of each refusal. 40
+and 71 are the ones the TLS standard names, 70 means the target does not speak
+TLS 1.2, and Java servers send 10. Any other alert, a timeout or a closed
+connection is a problem and fails the step.
+
+**Client certificates (v0.4).** The step also fails when the target rejects
+the configured client certificate, or asks for one and none is configured
+(`tls_pq.client_certificate`). LibreDVT waits up to 5 seconds per probe for
+that answer, only when the target asks for a certificate.
+
+**Java servers.** To accept only post-quantum groups, Java 25 (tested:
+25.0.5) and 27 need
+`-Djdk.tls.namedGroups=X25519MLKEM768,SecP256r1MLKEM768,SecP384r1MLKEM1024`.
+Java 21 has no post-quantum groups. Tested with dcm4che 5.35.1 and
+dcm4chee-arc-light 5.36.0.
+
+**Limits.** State these in the scope of an audit:
+
+- Not detected: classical groups outside RFC 8446 (such as brainpool), a
+  server that needs a key share for x448 or a finite-field group, and a group
+  accepted on TLS 1.2 only that LibreDVT does not offer there.
+- LibreDVT's own DICOM and DICOMweb connections do not offer
+  SecP384r1MLKEM1024. Against a target that accepts only that group, `echo`
+  and the other steps cannot connect, even when `cnsa` passes.
+- `cnsa` fails with alert 42 on a target that accepts the CNSA group but
+  refuses AES-128 only after the handshake, as LibreDCM does at
+  `tls_policy: cnsa`.
+- Commercial PACS and hardware devices have not been tested.
 
 ### DICOMweb tests (v0.2, DRAFT)
 
