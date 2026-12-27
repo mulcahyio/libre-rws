@@ -1,0 +1,20 @@
+LibreDCM: 0.0.0-e4046ca, Go go1.27.5; LibreDVT: LibreDVT 0.4.0-dev-3cb112d; 2026-12-27T15:44:18Z
+tls_policy compatible, level pq-preferred: pass with warnings; echo passed; default completed X25519MLKEM768, classical completed x25519, pq completed X25519MLKEM768, cnsa completed SecP384r1MLKEM1024, tls12 completed x25519 
+tls_policy compatible, level pq-required: fail; echo passed; default completed X25519MLKEM768, classical completed x25519, pq completed X25519MLKEM768, cnsa completed SecP384r1MLKEM1024, tls12 completed x25519 
+tls_policy compatible, level cnsa: fail; echo passed; default completed X25519MLKEM768, classical completed x25519, pq completed X25519MLKEM768, cnsa completed SecP384r1MLKEM1024, tls12 completed x25519 
+tls_policy pq-preferred, level pq-preferred: pass with warnings; echo passed; default completed X25519MLKEM768, classical completed secp384r1, pq completed X25519MLKEM768, cnsa completed SecP384r1MLKEM1024, tls12 completed secp384r1 
+tls_policy pq-preferred, level pq-required: fail; echo passed; default completed X25519MLKEM768, classical completed secp384r1, pq completed X25519MLKEM768, cnsa completed SecP384r1MLKEM1024, tls12 completed secp384r1 
+tls_policy pq-preferred, level cnsa: fail; echo passed; default completed X25519MLKEM768, classical completed secp384r1, pq completed X25519MLKEM768, cnsa completed SecP384r1MLKEM1024, tls12 completed secp384r1 
+tls_policy pq-required, level pq-preferred: pass; echo passed; default completed X25519MLKEM768, classical refused (alert 40), pq completed X25519MLKEM768, cnsa completed SecP384r1MLKEM1024, tls12 refused (alert 70) 
+tls_policy pq-required, level pq-required: pass; echo passed; default completed X25519MLKEM768, classical refused (alert 40), pq completed X25519MLKEM768, cnsa completed SecP384r1MLKEM1024, tls12 refused (alert 70), classical-keys refused (alert 40), pq completed X25519MLKEM768 
+tls_policy pq-required, level cnsa: pass; echo passed; default completed X25519MLKEM768, classical refused (alert 40), pq completed X25519MLKEM768, cnsa completed SecP384r1MLKEM1024, tls12 refused (alert 70), classical-keys refused (alert 40), pq completed X25519MLKEM768 
+tls_policy cnsa, level pq-preferred: fail; echo failed; default refused (alert 40), classical refused (alert 40), pq problem (alert 42), cnsa completed SecP384r1MLKEM1024, tls12 refused (alert 70) ['probe pq: the target sent TLS alert 42']
+tls_policy cnsa, level pq-required: fail; echo failed; default refused (alert 40), classical refused (alert 40), pq problem (alert 42), cnsa completed SecP384r1MLKEM1024, tls12 refused (alert 70) ['probe pq: the target sent TLS alert 42']
+tls_policy cnsa, level cnsa: fail; echo failed; default refused (alert 40), classical refused (alert 40), pq problem (alert 42), cnsa completed SecP384r1MLKEM1024, tls12 refused (alert 70) ['probe pq: the target sent TLS alert 42']
+
+LibreDCM at tls_policy cnsa, openssl s_client 3.5.9 -groups SecP384r1MLKEM1024, by TLS 1.3 cipher offer:
+  OpenSSL default (AES-256, CHACHA20, AES-128)   refused, alert 42 (LibreDCM chose AES-128)
+  AES-256 only                                   accepted, TLS_AES_256_GCM_SHA384
+  AES-256, AES-128                               refused, alert 42 (LibreDCM chose AES-128)
+  AES-256, CHACHA20                              accepted, TLS_AES_256_GCM_SHA384
+LibreDCM log: "TLS policy cnsa needs TLS_AES_256_GCM_SHA384, negotiated TLS_AES_128_GCM_SHA256"
