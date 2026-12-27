@@ -12,6 +12,7 @@ import (
 	"bufio"
 	"context"
 	"crypto/tls"
+	"encoding/binary"
 	"fmt"
 	"io"
 	"net"
@@ -26,6 +27,7 @@ import (
 
 	"github.com/mulcahyio/libre-rws/modules/dvt/internal/engine"
 	"github.com/mulcahyio/libre-rws/modules/dvt/internal/fakepeer"
+	"github.com/mulcahyio/libre-rws/modules/dvt/internal/plan"
 	"github.com/mulcahyio/libre-rws/modules/dvt/internal/result"
 	"github.com/mulcahyio/libre-rws/modules/dvt/internal/store"
 )
@@ -348,7 +350,8 @@ var reServerHelloGroup = regexp.MustCompile(`(?m)^\s+NamedGroup: .*\((\d+)\)$`)
 
 // codePoints are the TLS group code points (IANA) s_server -trace prints.
 var codePoints = map[string]string{"514": "MLKEM1024", "4588": "X25519MLKEM768", "4587": "SecP256r1MLKEM768", "4589": "SecP384r1MLKEM1024",
-	"29": "x25519", "23": "secp256r1", "24": "secp384r1", "25": "secp521r1", "30": "x448", "256": "ffdhe2048", "257": "ffdhe3072"}
+	"29": "x25519", "23": "secp256r1", "24": "secp384r1", "25": "secp521r1", "30": "x448", "256": "ffdhe2048", "257": "ffdhe3072",
+	"26": "brainpoolP256r1", "31": "brainpoolP256r1", "32": "brainpoolP384r1", "33": "brainpoolP512r1"}
 
 // groups returns the group of the last ServerHello of every connection
 // the server finished, in order.
@@ -398,14 +401,22 @@ func TestPQProbeOpenSSLPeers(t *testing.T) {
 		{"default 3.5", nil, "pq-required", false, "default=completed:X25519MLKEM768 classical=completed:x25519 pq=completed:X25519MLKEM768 cnsa=refused: tls12=completed:x25519"},
 		{"default 3.5", nil, "pq-preferred", true, ""},
 		{"hybrid-only", []string{"-groups", "X25519MLKEM768:SecP384r1MLKEM1024"}, "pq-required", true,
-			"default=completed:X25519MLKEM768 classical=refused: pq=completed:X25519MLKEM768 cnsa=completed:SecP384r1MLKEM1024 tls12=refused: classical-keys=refused: pq=completed:X25519MLKEM768"},
+			"default=completed:X25519MLKEM768 classical=refused: pq=completed:X25519MLKEM768 cnsa=completed:SecP384r1MLKEM1024 tls12=refused: classical-keys=refused: classical-keys-2=refused: classical-keys-3=refused: classical-keys-4=refused: pq=completed:X25519MLKEM768"},
 		// accepts a classical group that the classical offer does not name
 		{"hybrid and x448", []string{"-groups", "X25519MLKEM768:SecP384r1MLKEM1024:X448"}, "pq-required", false,
-			"default=completed:X25519MLKEM768 classical=refused: pq=completed:X25519MLKEM768 cnsa=completed:SecP384r1MLKEM1024 tls12=refused: classical-keys=completed:x448 pq=completed:X25519MLKEM768"},
+			"default=completed:X25519MLKEM768 classical=refused: pq=completed:X25519MLKEM768 cnsa=completed:SecP384r1MLKEM1024 tls12=completed:x448 classical-keys=completed:x448 pq=completed:X25519MLKEM768"},
 		{"hybrid and x448", []string{"-groups", "X25519MLKEM768:SecP384r1MLKEM1024:X448"}, "cnsa", false, ""},
 		{"hybrid and ffdhe3072", []string{"-groups", "X25519MLKEM768:SecP384r1MLKEM1024:ffdhe3072"}, "pq-required", false, ""},
+		// brainpool, outside RFC 8446 (RFC 8734), on TLS 1.3 only
+		{"hybrid and brainpoolP256r1", []string{"-tls1_3", "-groups", "X25519MLKEM768:SecP384r1MLKEM1024:brainpoolP256r1tls13"}, "pq-required", false,
+			"default=completed:X25519MLKEM768 classical=refused: pq=completed:X25519MLKEM768 cnsa=completed:SecP384r1MLKEM1024 tls12=refused: classical-keys=refused: classical-keys-2=refused: classical-keys-3=completed:brainpoolP256r1 pq=completed:X25519MLKEM768"},
+		{"hybrid and brainpoolP384r1", []string{"-tls1_3", "-groups", "X25519MLKEM768:SecP384r1MLKEM1024:brainpoolP384r1tls13"}, "cnsa", false, ""},
+		{"hybrid and brainpoolP512r1", []string{"-tls1_3", "-groups", "X25519MLKEM768:SecP384r1MLKEM1024:brainpoolP512r1tls13"}, "pq-required", false, ""},
+		// brainpool on TLS 1.2 only
+		{"hybrid, brainpoolP256r1 on TLS 1.2", []string{"-groups", "X25519MLKEM768:SecP384r1MLKEM1024:brainpoolP256r1"}, "pq-required", false,
+			"default=completed:X25519MLKEM768 classical=refused: pq=completed:X25519MLKEM768 cnsa=completed:SecP384r1MLKEM1024 tls12=completed:brainpoolP256r1 classical-keys=refused: classical-keys-2=refused: classical-keys-3=refused: classical-keys-4=refused: pq=completed:X25519MLKEM768"},
 		{"cnsa", []string{"-groups", "SecP384r1MLKEM1024"}, "cnsa", true,
-			"default=refused: classical=refused: pq=completed:SecP384r1MLKEM1024 cnsa=completed:SecP384r1MLKEM1024 tls12=refused: classical-keys=refused: pq=completed:SecP384r1MLKEM1024"},
+			"default=refused: classical=refused: pq=completed:SecP384r1MLKEM1024 cnsa=completed:SecP384r1MLKEM1024 tls12=refused: classical-keys=refused: classical-keys-2=refused: classical-keys-3=refused: classical-keys-4=refused: pq=completed:SecP384r1MLKEM1024"},
 		{"refuses everything", []string{"-groups", "ffdhe8192"}, "pq-required", false,
 			"default=refused: classical=refused: pq=refused: cnsa=refused: tls12=refused:"},
 	} {
@@ -439,6 +450,112 @@ func TestPQProbeOpenSSLPeers(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+// Every curve of the `tls12` offer is recognised in a real session.
+//
+// Verifies: DVT-SRS-166, DVT-SRS-189
+func TestPQProbeTLS12Curves(t *testing.T) {
+	k := newPQPKI(t)
+	for _, g := range strings.Split(engine.OfferGroups[engine.OfferTLS12], ":") {
+		s := startSServer(t, k.leafs["p384"], "-tls1_2", "-groups", g)
+		tg := &store.Target{Name: "t", Class: store.Lab, Host: "127.0.0.1", Port: s.port, CalledAET: "SSERVER", CallingAET: "LIBREDVT", TLS: k.target(s.port, false)}
+		if err := tg.Normalize(); err != nil {
+			t.Fatal(err)
+		}
+		if got := probeOutcomes(runPQReal(t, plan.LevelCompatible, "", tg).Steps[0]); !strings.HasSuffix(got, " tls12=completed:"+g) {
+			t.Errorf("%s: %s", g, got)
+		}
+	}
+}
+
+// keyShareGroups are the groups a TLS 1.3 ClientHello record sends a key
+// share for.
+func keyShareGroups(h []byte) map[uint16]bool {
+	u16 := func(p int) int { return int(binary.BigEndian.Uint16(h[p:])) }
+	p := 5 + 4 + 2 + 32
+	p += 1 + int(h[p])
+	p += 2 + u16(p)
+	p += 1 + int(h[p])
+	out := map[uint16]bool{}
+	for p += 2; p+4 <= len(h); p += 4 + u16(p+2) {
+		if u16(p) != 51 {
+			continue
+		}
+		for q := p + 6; q < p+4+u16(p+2); q += 4 + u16(q+2) {
+			out[uint16(u16(q))] = true
+		}
+	}
+	return out
+}
+
+// keyShareFront is a made-up faulty server: it answers a ClientHello without
+// a key share for the hybrid or the classical group with alert 40, where a
+// correct server asks for one, and passes every other on to port.
+func keyShareFront(t *testing.T, port int, group uint16) int {
+	ln, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = ln.Close() })
+	go func() {
+		for {
+			c, err := ln.Accept()
+			if err != nil {
+				return
+			}
+			go func() {
+				defer c.Close()
+				h := make([]byte, 5)
+				if _, err := io.ReadFull(c, h); err != nil {
+					return
+				}
+				h = append(h, make([]byte, binary.BigEndian.Uint16(h[3:]))...)
+				if _, err := io.ReadFull(c, h[5:]); err != nil {
+					return
+				}
+				if g := keyShareGroups(h); !g[0x11EC] && !g[group] {
+					_, _ = c.Write([]byte{21, 3, 3, 0, 2, 2, 40})
+					return
+				}
+				u, err := net.Dial("tcp", "127.0.0.1:"+strconv.Itoa(port))
+				if err != nil {
+					return
+				}
+				defer u.Close()
+				_, _ = u.Write(h)
+				go func() { _, _ = io.Copy(u, c); _ = u.(*net.TCPConn).CloseWrite() }()
+				_, _ = io.Copy(c, u)
+			}()
+		}
+	}()
+	return ln.Addr().(*net.TCPAddr).Port
+}
+
+// A server that accepts a classical group only when the client starts with
+// its key share fails, whichever group it is.
+//
+// Verifies: DVT-SRS-174
+func TestPQProbeNeedsKeyShare(t *testing.T) {
+	k := newPQPKI(t)
+	for name, group := range map[string]uint16{"secp256r1": 23, "secp384r1": 24, "secp521r1": 25, "x448": 30,
+		"ffdhe2048": 256, "ffdhe3072": 257, "ffdhe4096": 258, "ffdhe6144": 259, "ffdhe8192": 260,
+		"brainpoolP256r1": 31, "brainpoolP384r1": 32, "brainpoolP512r1": 33} {
+		arg := name
+		if strings.HasPrefix(name, "brainpool") {
+			arg += "tls13"
+		}
+		s := startSServer(t, k.leafs["p384"], "-tls1_3", "-groups", "X25519MLKEM768:"+arg)
+		port := keyShareFront(t, s.port, group)
+		tg := &store.Target{Name: "t", Class: store.Lab, Host: "127.0.0.1", Port: port, CalledAET: "FAULTY", CallingAET: "LIBREDVT", TLS: k.target(port, false)}
+		if err := tg.Normalize(); err != nil {
+			t.Fatal(err)
+		}
+		st := runPQReal(t, plan.LevelPQRequired, "", tg).Steps[0]
+		if got := probeOutcomes(st); st.Verdict.Passed() || !strings.Contains(got, "=completed:"+name+" pq=completed:X25519MLKEM768") || !strings.Contains(strings.Join(failedAssertions(st), "\n"), "offer was accepted: TLSv1.3, group "+name) {
+			t.Errorf("%s: %s, %s, %v", name, st.Verdict, got, failedAssertions(st))
+		}
 	}
 }
 

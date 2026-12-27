@@ -96,6 +96,7 @@ def cmd_versions(args):
     doc["openssl-library"] = ssl.OPENSSL_VERSION
     doc["openssl-tool"] = _openssl_tool("version")
     doc["openssl-tls-groups"] = _openssl_tool("list", "-tls-groups")
+    doc["openssl-tls12-groups"] = _openssl_tool("list", "-tls-groups", "-tls1_2")
     out(doc)
 
 
@@ -2929,7 +2930,7 @@ def cmd_stow(args):
 # what it printed; Go parses the output with exact formats and decides
 # (architecture §8.2, §8.3).
 
-PQ_GROUPS_RE = re.compile(r"^[A-Za-z0-9*:/-]{1,256}$")
+PQ_GROUPS_RE = re.compile(r"^[A-Za-z0-9*:/-]{1,512}$")
 PQ_CIPHERS_RE = re.compile(r"^TLS_[A-Z0-9_]{1,60}(?::TLS_[A-Z0-9_]{1,60}){0,7}$")
 PQ_MAX_STDOUT = 256 << 10
 PQ_MAX_STDERR = 16 << 10
@@ -3364,7 +3365,7 @@ def main(argv=None):
     pq.add_argument("--host", required=True)
     pq.add_argument("--port", type=int, required=True)
     pq.add_argument("--timeout", type=float, default=30)
-    pq.add_argument("--offer", choices=["default", "classical", "pq", "cnsa", "tls12", "classical-keys"], required=True)
+    pq.add_argument("--offer", choices=["default", "classical", "pq", "cnsa", "tls12", "classical-keys", "classical-keys-2", "classical-keys-3", "classical-keys-4"], required=True)
     pq.add_argument("--groups", required=True)
     pq.add_argument("--client-auth-wait", type=float, required=True)
     pq.add_argument("--ciphersuites")

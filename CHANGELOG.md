@@ -66,6 +66,9 @@ LibreDCM's behaviour unless stated.
   only post-quantum groups no longer fail these levels wrongly. A refused
   `classical` offer is now confirmed by up to two more short connections
   (DVT-SRS-173, -174; `docs/dhf/libredvt/evidence/v0.4-pq-refusal-confirm/`).
+  A later change also finds brainpool groups, servers that need a key share for
+  X448 or a finite-field group, and other curves on TLS 1.2, with up to three
+  connections more (`docs/dhf/libredvt/evidence/v0.4-pq-classical-groups/`).
 - **LibreDVT: TLS steps work against Java 27 servers.** Java 27 sends its
   certificate compressed (RFC 8879), which the revocation check could not read,
   so every TLS step failed with an engine error unless the target set

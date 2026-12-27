@@ -12,9 +12,10 @@ modality and PACS/RIS emulators and certificate management: 0.5.
 
 ## Decide first
 
-- [ ] **P** Fix the remaining false pass of `tls_pq` before the release
-  candidate, or release with it as a stated limit (see *Open anomalies*). A fix
-  changes the code, so it comes before the validation below.
+- [x] **P** The remaining false pass of `tls_pq` is fixed before the release
+  candidate (Patrick Mulcahy, 2026-12-27). Built
+  ([evidence](../dhf/libredvt/evidence/v0.4-pq-classical-groups/README.md));
+  its wording and merge wait for approval.
 
 ## Before tagging
 
@@ -86,14 +87,7 @@ the effect on a test result.
 
 | Issue | What | In 0.3.0 | Effect | Proposal |
 |---|---|---|---|---|
-| [#120](https://github.com/mulcahyio/libre-rws/issues/120) | `tls_pq` can pass at `pq-required` and `cnsa` although the server accepts classical key exchange: brainpool groups, a server that needs a key share for X448 or a finite-field group, or a group on TLS 1.2 only that LibreDVT does not offer | yes, and more cases | **False pass** (DVT-HAZ-011) | Fix before the release candidate |
+| [#120](https://github.com/mulcahyio/libre-rws/issues/120) | `tls_pq` can pass at `pq-required` and `cnsa` although the server accepts classical key exchange: brainpool groups, a server that needs a key share for X448 or a finite-field group, or a group on TLS 1.2 only that LibreDVT does not offer | yes, and more cases | **False pass** (DVT-HAZ-011) | Fixed, see *Decide first*. What OpenSSL 3.5 cannot offer stays a stated limit |
 | #120 | LibreDVT cannot connect to a target that accepts only SecP384r1MLKEM1024 | yes | Fails, never passes | Release with it; documented |
 | #120 | `cnsa` fails wrongly against LibreDCM at `tls_policy: cnsa` | yes | Wrong failure | Release with it; documented |
 | [#103](https://github.com/mulcahyio/libre-rws/issues/103) | A client key in OpenSSL's default ML-DSA format is refused with a misleading message | yes | Fails before connecting | Release with it; name it in the release notes |
-
-Size of the #120 fix, tried on OpenSSL 3.5.9 with test servers on 2026-12-27:
-a longer group list in the `tls12` offer finds brainpool and X448 on TLS 1.2,
-and an offer with brainpool and X448 key shares finds both on TLS 1.3. OpenSSL
-sends at most four key shares at once, so TLS 1.3 needs two or three more
-probes at these two levels. No new library. It changes DVT-SRS-174 and -189 and
-needs their tests, mutants and the real-server runs again.

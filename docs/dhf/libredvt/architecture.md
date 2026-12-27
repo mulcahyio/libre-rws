@@ -431,9 +431,9 @@ ephemeral key) is recorded as key exchange `RSA`, class `classical`.
   only. A server that refuses instead of asking for another key share hides
   that it accepts other groups, and a server may accept a classical group the
   offer does not name (X448). So before a refusal earns a pass
-  (`pq-required`, `cnsa`), a sixth probe, `classical-keys`, offers every
-  classical TLS 1.3 group, with four key shares (OpenSSL's limit), and a
-  seventh repeats a post-quantum offer, to show that the target still answers
+  (`pq-required`, `cnsa`), four `classical-keys` probes offer every
+  classical TLS 1.3 group OpenSSL 3.5 has, each with its key share (at most
+  four per handshake, OpenSSL's limit), and a last one repeats a post-quantum offer, to show that the target still answers
   (DVT-SRS-174). This confirmation is also why alert 10, which Java sends for
   "no common group", can count as a refusal of the classical offers
   (DVT-SRS-173).

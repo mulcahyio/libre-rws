@@ -38,14 +38,23 @@ const (
 	OfferPQ        = "pq"
 	OfferCNSA      = "cnsa"
 	OfferTLS12     = "tls12"
-	// OfferClassicalKeys confirms a refused `classical` offer (DVT-SRS-174).
-	// It is made only then, so it is not in Offers.
-	OfferClassicalKeys = "classical-keys"
+	// The classical-keys offers confirm a refused `classical` offer
+	// (DVT-SRS-174). They are made only then, so they are not in Offers.
+	OfferClassicalKeys  = "classical-keys"
+	OfferClassicalKeys2 = "classical-keys-2"
+	OfferClassicalKeys3 = "classical-keys-3"
+	OfferClassicalKeys4 = "classical-keys-4"
 )
 
 // Offers lists the offers in the order a tls_pq step probes them. `tls12`
 // is last so the first four probes keep their 0.3-design order.
 var Offers = []string{OfferDefault, OfferClassical, OfferPQ, OfferCNSA, OfferTLS12}
+
+// ConfirmOffers are the offers that must all be refused before a refused
+// `classical` offer counts, in the order they are made. Together they send a
+// key share for every classical TLS 1.3 group OpenSSL 3.5 knows: a server may
+// refuse a group it accepts when the key share is missing (DVT-SRS-174).
+var ConfirmOffers = []string{OfferClassicalKeys, OfferClassicalKeys2, OfferClassicalKeys3, OfferClassicalKeys4}
 
 // OfferGroups is the -groups argument of each offer. `default` is OpenSSL
 // 3.5's built-in default list written out (hybrid first, key shares for
@@ -58,17 +67,24 @@ var OfferGroups = map[string]string{
 	OfferClassical: "x25519:secp256r1:secp384r1:secp521r1",
 	OfferPQ:        "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024",
 	OfferCNSA:      "SecP384r1MLKEM1024:MLKEM1024",
-	OfferTLS12:     "x25519:secp256r1:secp384r1:secp521r1",
+	// Every curve OpenSSL 3.5 offers on TLS 1.2 at its default security level
+	// (224 bits and more). The finite-field groups are left out: a server
+	// uses any DH parameters for a client that names none (RFC 7919).
+	OfferTLS12: "x25519:secp256r1:secp384r1:secp521r1:x448:brainpoolP256r1:brainpoolP384r1:brainpoolP512r1:secp256k1:secp224r1:secp224k1:sect233k1:sect233r1:sect239k1:sect283k1:sect283r1:sect409k1:sect409r1:sect571k1:sect571r1",
 	// Every classical TLS 1.3 group of RFC 8446. `*` sends a key share:
 	// OpenSSL 3.5 sends at most four, so x448 and the ffdhe groups are only
-	// listed. `classical` sends one for x25519 alone, and a server that
-	// refuses instead of asking for another key share hides that it accepts
-	// the other groups (DVT-SRS-174).
-	OfferClassicalKeys: "*x25519:*secp256r1:*secp384r1:*secp521r1:x448:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+	// listed here and get their key shares in the next offers. `classical`
+	// sends one for x25519 alone, and a server that refuses instead of asking
+	// for another key share hides that it accepts the other groups
+	// (DVT-SRS-174).
+	OfferClassicalKeys:  "*x25519:*secp256r1:*secp384r1:*secp521r1:x448:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+	OfferClassicalKeys2: "*x448:*ffdhe2048:*ffdhe3072:*ffdhe4096",
+	OfferClassicalKeys3: "*ffdhe6144:*ffdhe8192:*brainpoolP256r1tls13:*brainpoolP384r1tls13",
+	OfferClassicalKeys4: "*brainpoolP512r1tls13",
 }
 
 // OfferMaxVersion is the highest TLS version an offer allows; offers not
-// listed allow TLS 1.3. The `tls12` offer is the classical groups on
+// listed allow TLS 1.3. The `tls12` offer is classical groups on
 // TLS 1.2 only: a server that supports TLS 1.3 answers the `classical`
 // probe on TLS 1.3, so only this probe shows whether it still accepts
 // TLS 1.2, which cannot carry ML-KEM and which DICOM PS3.15 B.12/B.13
@@ -122,6 +138,26 @@ var groupClass = map[string]string{
 	"ffdhe4096":          ClassClassical,
 	"ffdhe6144":          ClassClassical,
 	"ffdhe8192":          ClassClassical,
+	// `-groups` names brainpool on TLS 1.3 with the suffix; the key line of a
+	// session has none.
+	"brainpoolP256r1tls13": ClassClassical,
+	"brainpoolP384r1tls13": ClassClassical,
+	"brainpoolP512r1tls13": ClassClassical,
+	"brainpoolP256r1":      ClassClassical,
+	"brainpoolP384r1":      ClassClassical,
+	"brainpoolP512r1":      ClassClassical,
+	"secp224k1":            ClassClassical,
+	"secp224r1":            ClassClassical,
+	"secp256k1":            ClassClassical,
+	"sect233k1":            ClassClassical,
+	"sect233r1":            ClassClassical,
+	"sect239k1":            ClassClassical,
+	"sect283k1":            ClassClassical,
+	"sect283r1":            ClassClassical,
+	"sect409k1":            ClassClassical,
+	"sect409r1":            ClassClassical,
+	"sect571k1":            ClassClassical,
+	"sect571r1":            ClassClassical,
 }
 
 // GroupClass returns the class of a group name from the exact table.
@@ -257,6 +293,22 @@ var tempKeys = map[string]struct {
 	"prime256v1": {"secp256r1", 256},
 	"secp384r1":  {"secp384r1", 384},
 	"secp521r1":  {"secp521r1", 521},
+	// Recorded from OpenSSL 3.5.9; some print the size of the group order.
+	"brainpoolP256r1": {"brainpoolP256r1", 256},
+	"brainpoolP384r1": {"brainpoolP384r1", 384},
+	"brainpoolP512r1": {"brainpoolP512r1", 512},
+	"secp224k1":       {"secp224k1", 225},
+	"secp224r1":       {"secp224r1", 224},
+	"secp256k1":       {"secp256k1", 256},
+	"sect233k1":       {"sect233k1", 232},
+	"sect233r1":       {"sect233r1", 233},
+	"sect239k1":       {"sect239k1", 238},
+	"sect283k1":       {"sect283k1", 281},
+	"sect283r1":       {"sect283r1", 282},
+	"sect409k1":       {"sect409k1", 407},
+	"sect409r1":       {"sect409r1", 409},
+	"sect571k1":       {"sect571k1", 570},
+	"sect571r1":       {"sect571r1", 570},
 }
 
 // alertRecordBytes is the size of one unencrypted TLS alert record: a target
@@ -902,9 +954,12 @@ func CheckOpenSSL(v map[string]string, offers ...string) error {
 	if major < 3 || (major == 3 && minor < 5) {
 		return fmt.Errorf("OpenSSL %s is older than 3.5: no post-quantum key exchange", toolV)
 	}
-	have := map[string]bool{}
-	for _, g := range strings.Split(v["openssl-tls-groups"], ":") {
-		have[g] = true
+	have := map[string]map[string]bool{}
+	for maxV, key := range map[string]string{"": "openssl-tls-groups", "1.2": "openssl-tls12-groups"} {
+		have[maxV] = map[string]bool{}
+		for _, g := range strings.Split(v[key], ":") {
+			have[maxV][g] = true
+		}
 	}
 	for _, off := range offers {
 		spec, ok := OfferGroups[off]
@@ -913,7 +968,7 @@ func CheckOpenSSL(v map[string]string, offers ...string) error {
 		}
 		for _, g := range strings.FieldsFunc(spec, func(r rune) bool { return r == ':' || r == '/' }) {
 			g = strings.TrimPrefix(g, "*")
-			if !have[g] {
+			if !have[OfferMaxVersion[off]][g] {
 				return fmt.Errorf("OpenSSL %s does not support group %s (offer %s)", toolV, g, off)
 			}
 		}

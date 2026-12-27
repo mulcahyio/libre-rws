@@ -5,9 +5,11 @@ import (
 	"encoding/json"
 	"encoding/pem"
 	"errors"
+	"fmt"
 	"maps"
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -21,9 +23,10 @@ import (
 
 // goodOpenSSL is what the 0.3 image's self-check records.
 var goodOpenSSL = map[string]string{
-	"openssl-library":    "OpenSSL 3.5.10 1 Dec 2026",
-	"openssl-tool":       "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
-	"openssl-tls-groups": "secp256r1:secp384r1:secp521r1:x25519:x448:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192:MLKEM512:MLKEM768:MLKEM1024:SecP256r1MLKEM768:X25519MLKEM768:SecP384r1MLKEM1024",
+	"openssl-library":      "OpenSSL 3.5.10 1 Dec 2026",
+	"openssl-tool":         "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+	"openssl-tls-groups":   "secp256r1:secp384r1:secp521r1:x25519:x448:brainpoolP256r1tls13:brainpoolP384r1tls13:brainpoolP512r1tls13:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192:MLKEM512:MLKEM768:MLKEM1024:SecP256r1MLKEM768:X25519MLKEM768:SecP384r1MLKEM1024",
+	"openssl-tls12-groups": "sect163k1:sect233k1:sect233r1:sect239k1:sect283k1:sect283r1:sect409k1:sect409r1:sect571k1:sect571r1:secp224k1:secp224r1:secp256k1:secp256r1:secp384r1:secp521r1:brainpoolP256r1:brainpoolP384r1:brainpoolP512r1:x25519:x448",
 }
 
 // sclient loads a recorded real s_client run (engine/testdata/sclient).
@@ -86,15 +89,18 @@ var (
 	legacy12 = server{"default": "classical-x25519-tls12", "classical": "classical-x25519-tls12", "pq": "refused-alert40", "cnsa": "refused-alert40", "tls12": "classical-x25519-tls12"}
 )
 
-// A server without an answer to `classical-keys` answers it like `classical`.
+// A server without an answer to a classical-keys offer answers it like the
+// one before, the first like `classical`.
 // "control" is its answer to the second `pq` or `cnsa` probe, the same as to
 // the first when absent.
 func (sv server) fake(t *testing.T, der []byte) *fake {
 	asked := map[string]bool{}
 	return &fake{versions: goodOpenSSL, pqFn: func(pt engine.PQTarget, offer string) (engine.PQProbeResult, error) {
 		name := sv[offer]
-		if name == "" && offer == engine.OfferClassicalKeys {
-			name = sv[engine.OfferClassical]
+		for i := slices.Index(engine.ConfirmOffers, offer); name == "" && i >= 0; i-- {
+			if name = sv[engine.OfferClassical]; i > 0 {
+				name = sv[engine.ConfirmOffers[i-1]]
+			}
 		}
 		if asked[offer] && sv[controlProbe] != "" {
 			name = sv[controlProbe]
@@ -190,7 +196,7 @@ func TestTLSPQLevels(t *testing.T) {
 		}
 		want := 5
 		if tc.level[:2] != "co" && tc.level != "pq-preferred" && tc.sv["classical"] == "refused-alert40" && tc.sv["pq"] != "refused-alert40" {
-			want = 7 // the refusal is confirmed (DVT-SRS-174)
+			want = 6 + len(engine.ConfirmOffers) // the refusal is confirmed (DVT-SRS-174)
 		}
 		if len(s.Evidence.Exchanges) != want {
 			t.Errorf("%s: %d probe exchanges, want %d", tc.name, len(s.Evidence.Exchanges), want)
@@ -247,7 +253,7 @@ func TestTLSPQClassicalFindings(t *testing.T) {
 		if strings.Join(got, "\n") != strings.Join(tc.want, "\n") {
 			t.Errorf("%s: findings\n%v\nwant\n%v", tc.name, got, tc.want)
 		}
-		if m := strings.Join(s.Messages, "\n"); !strings.Contains(m, "probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only)") {
+		if m := strings.Join(s.Messages, "\n"); !strings.Contains(m, "probe tls12 (offered "+engine.OfferGroups[engine.OfferTLS12]+" on TLS 1.2 only)") {
 			t.Errorf("%s: messages lack the tls12 offer:\n%s", tc.name, m)
 		}
 	}
@@ -304,8 +310,8 @@ func TestTLSPQCNSACipherAndGroup(t *testing.T) {
 // Verifies: DVT-SRS-160
 func TestTLSPQOpenSSLEngineError(t *testing.T) {
 	for name, v := range map[string]map[string]string{
-		"OpenSSL 3.0.22":  {"openssl-library": "OpenSSL 3.0.22 1 Jul 2026", "openssl-tool": "OpenSSL 3.0.22 1 Jul 2026 (Library: OpenSSL 3.0.22 1 Jul 2026)", "openssl-tls-groups": goodOpenSSL["openssl-tls-groups"]},
-		"versions differ": {"openssl-library": "OpenSSL 3.5.9 1 Oct 2026", "openssl-tool": goodOpenSSL["openssl-tool"], "openssl-tls-groups": goodOpenSSL["openssl-tls-groups"]},
+		"OpenSSL 3.0.22":  {"openssl-library": "OpenSSL 3.0.22 1 Jul 2026", "openssl-tool": "OpenSSL 3.0.22 1 Jul 2026 (Library: OpenSSL 3.0.22 1 Jul 2026)", "openssl-tls-groups": goodOpenSSL["openssl-tls-groups"], "openssl-tls12-groups": goodOpenSSL["openssl-tls12-groups"]},
+		"versions differ": {"openssl-library": "OpenSSL 3.5.9 1 Oct 2026", "openssl-tool": goodOpenSSL["openssl-tool"], "openssl-tls-groups": goodOpenSSL["openssl-tls-groups"], "openssl-tls12-groups": goodOpenSSL["openssl-tls12-groups"]},
 	} {
 		f := hybridOnly.fake(t, nil)
 		f.versions = v
@@ -495,33 +501,42 @@ func TestTLSPQJavaRefusal(t *testing.T) {
 	}
 }
 
-// A refused `classical` offer counts only when `classical-keys` is refused
-// too and the target completes a post-quantum probe after it. The answers are
-// recorded ones; "problem" cases must never pass either.
+// A refused `classical` offer counts only when every classical-keys offer is
+// refused too and the target completes a post-quantum probe after them. The
+// answers are recorded ones; "problem" cases must never pass either.
 //
 // Verifies: DVT-SRS-174
 func TestTLSPQConfirmsClassicalRefusal(t *testing.T) {
 	const id = "tls_pq.classical_refused: "
-	for _, tc := range []struct {
+	type tcase struct {
 		name          string
-		keys, control string
+		at            int    // the confirmation offer that gets the answer
+		keys, control string // answers to it and to the control probe
 		why           string // empty: passes
-	}{
-		{"refused twice, still alive", "keys-refused-java-alert10", "", ""},
-		{"refused twice with alert 40", "keys-refused-alert40", "", ""},
-		{"accepts P-256 when it gets a key share", "keys-accepted-faulty-p256", "", id + "refused, but the classical-keys offer was accepted: TLSv1.3, group secp256r1 (classical)"},
-		{"accepts x448", "keys-accepted-x448", "", id + "refused, but the classical-keys offer was accepted: TLSv1.3, group x448 (classical)"},
-		{"dead after the refusal", "keys-refused-alert40", "refused-alert40", id + "refused, not credited: no pq or cnsa probe completed after it"},
-		{"nothing listening for the confirmation", "connect-refused", "", "probe classical-keys: connection failed"},
-		{"nothing listening for the control probe", "keys-refused-alert40", "connect-refused", "probe pq: connection failed"},
-	} {
+	}
+	last := len(engine.ConfirmOffers) - 1
+	cases := []tcase{
+		{"refused every time, still alive", 0, "keys-refused-java-alert10", "", ""},
+		{"refused every time with alert 40", 0, "keys-refused-alert40", "", ""},
+		{"accepts P-256 when it gets a key share", 0, "keys-accepted-faulty-p256", "", "TLSv1.3, group secp256r1 (classical)"},
+		{"dead after the refusals", last, "keys-refused-alert40", "refused-alert40", id + "refused, not credited: no pq or cnsa probe completed after it"},
+		{"nothing listening for the control probe", last, "keys-refused-alert40", "connect-refused", "probe pq: connection failed"},
+	}
+	for i, off := range engine.ConfirmOffers {
+		cases = append(cases,
+			tcase{"accepts x448", i, "keys-accepted-x448", "", id + "refused, but the " + off + " offer was accepted: TLSv1.3, group x448 (classical)"},
+			tcase{"nothing listening", i, "connect-refused", "", "probe " + off + ": connection failed"})
+	}
+	for _, tc := range cases {
 		for _, level := range []string{plan.LevelPQRequired, plan.LevelCNSA} {
+			name := fmt.Sprintf("%s, %s at %s", tc.name, engine.ConfirmOffers[tc.at], level)
 			sv := maps.Clone(javaPQ)
-			sv[engine.OfferClassicalKeys], sv[controlProbe] = tc.keys, tc.control
+			sv[engine.OfferClassicalKeys] = "keys-refused-alert40"
+			sv[engine.ConfirmOffers[tc.at]], sv[controlProbe] = tc.keys, tc.control
 			s := runPQ(t, sv.fake(t, nil), level, "").Steps[0]
 			got := strings.Join(failedAssertions(s), "\n")
 			if s.Verdict.Passed() != (tc.why == "") || !strings.Contains(got, tc.why) {
-				t.Errorf("%s at %s: %s, %q; want %q", tc.name, level, s.Verdict, got, tc.why)
+				t.Errorf("%s: %s, %q; want %q", name, s.Verdict, got, tc.why)
 			}
 			var offers []string
 			for _, x := range s.Evidence.Exchanges {
@@ -529,14 +544,23 @@ func TestTLSPQConfirmsClassicalRefusal(t *testing.T) {
 					offers = append(offers, x.Probe.Offer)
 				}
 			}
-			if want := "default classical pq cnsa tls12 classical-keys pq"; strings.Join(offers, " ") != want {
-				t.Errorf("%s at %s: probes %v, want %s", tc.name, level, offers, want)
+			// The first confirmation that is not refused is the last one made.
+			made := engine.ConfirmOffers
+			if !strings.HasPrefix(tc.keys, "keys-refused") {
+				made = made[:tc.at+1]
+			}
+			want := append(append(slices.Clone(engine.Offers), made...), engine.OfferPQ)
+			if !slices.Equal(offers, want) {
+				t.Errorf("%s: probes %v, want %v", name, offers, want)
 			}
 			if err := s.Evidence.Check(); err != nil {
-				t.Errorf("%s at %s: evidence: %v", tc.name, level, err)
+				t.Errorf("%s: evidence: %v", name, err)
 			}
-			if raw, ok := s.Details.(map[string]any); !ok || raw[controlProbe] == nil || raw[engine.OfferClassicalKeys] == nil {
-				t.Errorf("%s at %s: raw output of the two probes is missing", tc.name, level)
+			raw, _ := s.Details.(map[string]any)
+			for _, key := range append(slices.Clone(made), controlProbe) {
+				if raw[key] == nil {
+					t.Errorf("%s: raw output of %s is missing", name, key)
+				}
 			}
 		}
 	}
@@ -556,12 +580,15 @@ func TestClassicalRefusedNeedsConfirmation(t *testing.T) {
 	pr := func(outcome string) *probe { return &probe{obs: engine.PQObservation{Outcome: outcome}} }
 	probes := map[string]*probe{
 		engine.OfferClassical: pr(engine.ProbeRefused), engine.OfferPQ: pr(engine.ProbeCompleted),
-		engine.OfferClassicalKeys: pr(engine.ProbeRefused), controlProbe: pr(engine.ProbeCompleted),
+		controlProbe: pr(engine.ProbeCompleted),
+	}
+	for _, off := range engine.ConfirmOffers {
+		probes[off] = pr(engine.ProbeRefused)
 	}
 	if ok, why := classicalRefused(probes); !ok {
 		t.Fatalf("confirmed refusal not counted: %s", why)
 	}
-	for _, key := range []string{engine.OfferClassicalKeys, controlProbe} {
+	for _, key := range append(slices.Clone(engine.ConfirmOffers), controlProbe) {
 		for label, p := range map[string]*probe{"missing": nil, "problem": pr(engine.ProbeProblem)} {
 			m := maps.Clone(probes)
 			m[key] = p
