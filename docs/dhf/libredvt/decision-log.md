@@ -34,6 +34,7 @@
 | 1.19 | 2026-12-27 | Entry 77 added: DCM-SRS-102 (changed) approved | Claude, on Patrick Mulcahy's approval of 2026-12-27 |
 | 1.20 | 2026-12-27 | Entry 78 added: conformance statement 0.1 to 0.3 approved | Claude, on Patrick Mulcahy's approval of 2026-12-27 |
 | 1.21 | 2026-12-27 | Entry 79 added: 0.4 is split; Storage Commitment, the emulators and certificate management move to 0.5. Entries 29, 40, 41 and 49 marked where it changes them | Claude, on Patrick Mulcahy's decision of 2026-12-27 |
+| 1.22 | 2026-12-27 | Entry 80 added: wording of the split approved | Claude, on Patrick Mulcahy's approval of 2026-12-27 |
 
 ## Rules
 
@@ -408,3 +409,9 @@ Source: Patrick Mulcahy on 2026-12-27 (23:25 UTC), verbatim: "In order to mitiga
 | # | Decision | Status | Where applied |
 |---|---|---|---|
 | 79 | LibreDVT 0.4.0 is what is on `master`: the `mwl` and `mpps` steps, the test IDs, the corrected post-quantum and client-certificate checks, and the conformance statement. Storage Commitment, the modality and PACS/RIS emulators, and certificate management (entries 40 and 41, the test-PKI generator included) move to 0.5, in the order of entry 49. Replaces "one 0.4.0 release" in entry 49. It approves no wording, tag or release | Final | `v0.4-plan.md`, SRS §18–§22, `dicom-conformance-statement.md` |
+
+Source of entry 80: Patrick Mulcahy on 2026-12-27 (23:32 UTC), in the Claude session that wrote PR #126, verbatim: "Yes, I approve the wording and the merge".
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 80 | The wording of PR #126 is approved: DVT-SRS-190 and -193 to -198 (now for `mwl` and `mpps`, `Active`), DVT-SRS-199 (new, Draft, for 0.5) and version 0.4 of the conformance statement | Final | SRS §18, `dicom-conformance-statement.md` |

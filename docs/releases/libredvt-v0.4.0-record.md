@@ -18,7 +18,8 @@ modality and PACS/RIS emulators and certificate management: 0.5.
 
 ## Before tagging
 
-- [ ] **P** Wording of the scope split approved and its pull request merged
+- [x] **P** Wording of the scope split and its merge approved (2026-12-27,
+  decision-log entry 80, PR #126)
 - [ ] SRS, architecture, risk file, cybersecurity file and SOUP list current.
   Left: the v0.4 residual-risk statement (`risk-management.md`), written with
   the validation results
@@ -62,7 +63,7 @@ modality and PACS/RIS emulators and certificate management: 0.5.
 
 - [ ] **P** Design review with a reviewer independent of the work; minutes
 - [ ] Release notes, CHANGELOG section 0.4.0, security notes. The conformance
-  statement is version 0.4 (draft, waits for approval)
+  statement is version 0.4 (approved, entry 80)
 - [ ] `libredvt version` shows 0.4.0; associations show `LIBREDVT_0_4`
 - [ ] `SHA256SUMS` over every asset, source archive included
 - [ ] **P** Tag `libredvt-v0.4.0` and `SHA256SUMS` signed

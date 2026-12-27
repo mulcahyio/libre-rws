@@ -113,7 +113,7 @@ production values, which does not apply because the step never runs outside
 the lab class. DVT-SRS-220…225 are `Active`. DVT-SRS-190, -193 and -194 are
 verified for `mpps` and stay `Draft` until the later steps they cover exist.
 
-Status 2026-12-27 (decision-log entry 79, DRAFT for approval): 0.4.0 has
+Status 2026-12-27 (decision-log entry 79): 0.4.0 has
 `mwl` and `mpps` only. DVT-SRS-190 and -193 to -198 now cover these two and are
 `Active`. DVT-HAZ-014 and -018 come with Storage Commitment and the emulators,
 so they do not arise in 0.4.0; their controls stay `Draft` for 0.5, with

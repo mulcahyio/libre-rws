@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | DHF-DVT-DCS |
-| Status | Versions 0.1 to 0.3 approved by Patrick Mulcahy on 2026-12-27 ([decision log](decision-log.md), entry 78). **Version 0.4 is a draft and waits for approval.** Not a released labeling document |
+| Status | Versions 0.1 to 0.4 approved by Patrick Mulcahy on 2026-12-27 ([decision log](decision-log.md), entries 78 and 80). Not a released labeling document |
 | Product | **LibreDVT** (binary `libredvt`), the DICOM validation and test tool of Libre RWS, version **0.4** (release 0.4.0) |
 | Manufacturer | Libre Systems (being formed) |
 | Date | 2026-12-27 |

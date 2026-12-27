@@ -314,7 +314,7 @@ and the emulators (§22) move to 0.5, and certificate management with them.
 DVT-SRS-190 and -193 to -198 were written for all workflow steps. They now
 cover only what 0.4 has, `mwl` and `mpps`, and are `Active`; the evidence is in
 `evidence/v0.4-mwl/` and `evidence/v0.4-mpps/`. The part for the 0.5 steps is
-DVT-SRS-199. **This new wording waits for approval.**
+DVT-SRS-199. Approved on 2026-12-27 (decision-log entry 80).
 
 Terms used below:
 
