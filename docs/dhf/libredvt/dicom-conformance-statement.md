@@ -387,7 +387,9 @@ should know DICOM networking (PS3.4, PS3.7, PS3.8, PS3.18).
 The network behaviour in sections 5 and 7 was recorded on 2026-12-27: LibreDVT
 ran every DIMSE step and every DICOMweb request type against a recording peer
 that reads the PDUs with its own parser
-([evidence](evidence/v0.4-dcs/README.md)). Tables 1-1 and 1-2 were printed by
+([evidence](evidence/v0.4-dcs/README.md)). The Called AE Title check
+and the identity of development builds were recorded again after their fix
+([evidence](evidence/v0.4-scp-aet-dev-identity/README.md)). Tables 1-1 and 1-2 were printed by
 the DICOM library in the LibreDVT image. **Not automated yet:** no CI check
 compares this document with the code, unlike LibreDCM's statement. Statements
 about TLS and the limits come from the code and earlier evidence.
