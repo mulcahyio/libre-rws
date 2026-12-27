@@ -22,7 +22,17 @@ func TestImplementationLayout(t *testing.T) {
 	}{
 		{LibreDCM, "0.2.0", "1.3.6.1.4.1.67686.1.1.1.0.2", "LIBREDCM_0_2"},
 		{LibreDCM, "v0.2.0-beta.1", "1.3.6.1.4.1.67686.1.1.1.0.2", "LIBREDCM_0_2"},
-		{LibreDCM, "0.2.0-beta.1-12-gabc1234", "1.3.6.1.4.1.67686.1.1.1.0.2", "LIBREDCM_0_2"},
+		{LibreDCM, "0.4.0-rc.1", "1.3.6.1.4.1.67686.1.1.1.0.4", "LIBREDCM_0_4"},
+		{LibreDCM, "0.4.0-alpha.2", "1.3.6.1.4.1.67686.1.1.1.0.4", "LIBREDCM_0_4"},
+		{LibreDCM, "0.2.0-beta.1-12-gabc1234", "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"},
+		{LibreDCM, "0.4.0-dev", "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"},
+		{LibreDCM, "0.4.0-dev-3cb112d", "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"},
+		{LibreDCM, "1.12.3-4-gabc", "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"},
+		{LibreDCM, "0.4.0+local", "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"},
+		{LibreDCM, "0.4.0-dirty", "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"},
+		{LibreDCM, "0.4-dev", "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"},
+		{LibreDCM, "0.4.0-rc", "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"},
+		{LibreDCM, "0.4.0\n", "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"},
 		{LibreDCM, "1.10", "1.3.6.1.4.1.67686.1.1.1.1.10", "LIBREDCM_1_10"},
 		{LibreDCM, "999.999.0", "1.3.6.1.4.1.67686.1.1.1.999.999", "LIBREDCM_999_999"},
 		{LibreDCM, "dev", "1.3.6.1.4.1.67686.1.1.1.0.0", "LIBREDCM_DEV"},
@@ -71,7 +81,8 @@ func TestImplementationLayout(t *testing.T) {
 func TestDevelopmentAndReleaseNamesNeverMix(t *testing.T) {
 	releasedRE := regexp.MustCompile(`^LIBRE(DCM|WT|DVT|KEY)_(0|[1-9][0-9]{0,2})_(0|[1-9][0-9]{0,2})$`)
 	versions := []string{"dev", "ci", "local", "", "test", "0.0", "0.0.0", "0.0.9-beta.1", "1000.0.0", "x1.2",
-		"0.1", "0.2.0", "v0.2.0-beta.1", "0.2.0-beta.1-12-gabc1234", "1.0", "3.14.15", "999.999"}
+		"0.2.0-beta.1-12-gabc1234", "0.4.0-dev", "0.4.0+local",
+		"0.1", "0.2.0", "v0.2.0-beta.1", "1.0", "3.14.15", "999.999"}
 	for _, p := range []Product{LibreDCM, LibreWT, LibreDVT, LibreKey} {
 		for _, v := range versions {
 			uid, name := Implementation(p, v)
@@ -86,7 +97,8 @@ func TestDevelopmentAndReleaseNamesNeverMix(t *testing.T) {
 			}
 		}
 	}
-	for v, want := range map[string]bool{"dev": false, "": false, "0.0.1": false, "0.1.0": true, "v1.0.0-rc.1": true, "1000.1": false} {
+	for v, want := range map[string]bool{"dev": false, "": false, "0.0.1": false, "0.1.0": true, "v1.0.0-rc.1": true, "1000.1": false,
+		"0.4.0-dev": false, "0.4.0-4-gabc123": false, "0.4.0+local": false} {
 		if got := Released(v); got != want {
 			t.Errorf("Released(%q) = %v, want %v", v, got, want)
 		}

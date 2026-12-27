@@ -1003,7 +1003,7 @@ send and C-ECHO.
 
 The Implementation Class UID and Version Name follow the Libre Systems UID
 registry and change with each minor version. A development build (no
-release version: `dev`, `ci`, a local build) sends
+release version: `dev`, `ci`, `0.4.0-dev`, a local build) sends
 `1.3.6.1.4.1.67686.1.1.1.0.0` / `LIBREDCM_DEV`, so it can never be taken for
 a release (DCM-SRS-102; Patrick Mulcahy's decision 2 of 2026-12-01,
 [decision log](../libredvt/decision-log.md)). Until that change, development
