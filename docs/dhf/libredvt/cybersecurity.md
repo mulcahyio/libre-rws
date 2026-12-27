@@ -445,7 +445,14 @@ as `cbom-libredvt.cdx.json`. LibreDVT's flagged uses are all deliberate in a
 tester, and the inventory gives the reason for each:
 
 - probe offers with classical groups (a tester must offer what peers accept
-  in order to see it);
+  in order to see it). Since 2026-12-27 the `tls12` and `classical-keys`
+  probes also offer X448, finite-field, brainpool, secp256k1, secp224 and
+  binary curves (asset A24). Risk: such a group could be weak or its code
+  less used. Accepted: only `openssl s_client` offers them, in a
+  probe that sends no DICOM or HTTP data and closes after the handshake; the
+  server certificate is verified as in every probe; groups below OpenSSL's
+  default security level stay off. LibreDVT's own connections do not use
+  these offers;
 - tables that recognise P-256, Ed25519, SHA-1 and MD5 so that they can be
   flagged; nothing is signed or hashed with them;
 - test-peer certificates used as positive controls;
