@@ -9,6 +9,9 @@ chosen, so LibreDVT's tests can prove that every kind of failure is detected:
   drop-one      C-MOVE sends all but one instance and still reports success
   alter-pixels  C-MOVE flips one byte of pixel data in every instance
   accept-any    accepts associations for any called AE title
+  wrong-called  C-MOVE calls the destination by another AE title
+  retry-called  as wrong-called, then sends everything to the right AE title
+  wrong-calling C-MOVE calls the destination from another AE title
 
   python fake_scp.py --port 11199 --ae FAKEPACS --mode ok --dest LIBREDVT=127.0.0.1:11115
 """
@@ -77,6 +80,21 @@ def main():
             items = [d for d in store.values() if str(d.StudyInstanceUID) == uid]
         if a.mode == "drop-one" and items:
             items = items[1:]
+        if a.mode in ("wrong-called", "retry-called"):
+            probe = AE(ae_title=a.ae).associate(host, port, contexts=[build_context(Verification)], ae_title="NOT-LIBREDVT")
+            if probe.is_established:
+                probe.release()
+        if a.mode in ("wrong-called", "wrong-calling"):
+            other = AE(ae_title="NOT-FAKEPACS" if a.mode == "wrong-calling" else a.ae)
+            called = event.move_destination if a.mode == "wrong-calling" else "NOT-LIBREDVT"
+            sub = other.associate(host, port, ae_title=called,
+                                  contexts=[build_context(d.SOPClassUID, [d.file_meta.TransferSyntaxUID]) for d in items])
+            if sub.is_established:
+                for d in items:
+                    sub.send_c_store(d)
+                sub.release()
+            yield None, None  # destination unknown: the sub-operations never ran
+            return
         yield host, port, {"contexts": [build_context(d.SOPClassUID, [d.file_meta.TransferSyntaxUID]) for d in items] or None}
         yield len(items)
         for d in items:

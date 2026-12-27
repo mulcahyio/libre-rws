@@ -2043,6 +2043,9 @@ def _mpps_messages(req, series, send):
 
 # ---------------------------------------------------------------- move
 
+MAX_SCP_REJECTIONS = 20  # rejected associations kept as evidence
+
+
 def cmd_move(args):
     from pydicom.dataset import Dataset
     from pydicom.filewriter import write_file_meta_info
@@ -2078,8 +2081,18 @@ def cmd_move(args):
     _identify(scp, args)
     for cx in AllStoragePresentationContexts:
         scp.add_supported_context(cx.abstract_syntax, ALL_TRANSFER_SYNTAXES)
-    # Only the target may store to the built-in SCP during this step.
+    # Only the target may store to the built-in SCP during this step, and only
+    # to the AE title it was told as Move Destination (DVT-SRS-030).
     scp.require_calling_aet = [args.called_aet]
+    scp.require_called_aet = True
+    rejections = []
+
+    def on_rejected(event):
+        rq = event.assoc.requestor.primitive
+        with lock:
+            if len(rejections) < MAX_SCP_REJECTIONS:
+                rejections.append({"peer": str(event.assoc.requestor.address or ""),
+                                   "calling_aet": rq.calling_ae_title, "called_aet": rq.called_ae_title})
     # With a TLS target the SCP listens with TLS too, never in clear text
     # (DVT-SRS-108).
     scp_log, scp_ctx = [], None
@@ -2095,7 +2108,7 @@ def cmd_move(args):
                  "scp_connections": []})
             return
     server = scp.start_server(("0.0.0.0", args.scp_port), block=False, ssl_context=scp_ctx,
-                              evt_handlers=[(evt.EVT_C_STORE, on_store)])
+                              evt_handlers=[(evt.EVT_C_STORE, on_store), (evt.EVT_REJECTED, on_rejected)])
     try:
         ae = _ae(args)
         ae.add_requested_context(StudyRootQueryRetrieveInformationModelMove)
@@ -2130,7 +2143,8 @@ def cmd_move(args):
     with lock:
         rec = list(received)
         conns = list(scp_log)
-    doc = {"associated": True, "moves": moves, "received": rec}
+        refused = list(rejections)
+    doc = {"associated": True, "moves": moves, "received": rec, "scp_rejections": refused}
     if scp_ctx is not None:
         doc["scp_connections"] = conns
     out(doc)
