@@ -131,7 +131,7 @@ def one(build, server, cert, i):
     pq, use = doc["steps"][0], doc["steps"][1]
     ev = pq.get("evidence") or {}
     probes = {x["probe"]["offer"]: x["probe"] for x in ev.get("exchanges") or [] if x.get("probe")}
-    return {"pq": pq["verdict"], "use": use["verdict"],
+    return {"pq": pq["verdict"], "use": use.get("verdict") or use["status"],
             "answers": {o: p["outcome"] + (":" + p["client_auth"] if p.get("client_auth") else "") for o, p in probes.items()},
             "alerts": {o: p.get("alert", 0) for o, p in probes.items() if p.get("client_auth") == "rejected"},
             "groups": {o: p["group"] for o, p in probes.items() if p.get("group") and p.get("version") == "TLSv1.3"},
@@ -159,7 +159,7 @@ def log(server):
     return (r.stdout + "\n" + r.stderr).splitlines()
 
 
-passed = lambda v: v in ("pass", "pass with warnings", "pass_with_warnings")
+passed = lambda v: v in ("pass", "pass with warnings", "passed")
 fails = collections.defaultdict(list)
 
 

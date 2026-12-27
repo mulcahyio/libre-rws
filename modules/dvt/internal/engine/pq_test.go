@@ -539,3 +539,60 @@ func TestParseSClientTLS12Offer(t *testing.T) {
 		t.Error("alert 70 with a temporary key counted as a refusal")
 	}
 }
+
+// A Java 21 server (dcm4che) that knows none of the offered groups answers
+// the ClientHello with unexpected_message (10) where RFC 8446 asks for
+// handshake_failure (40). That refuses a post-quantum-only offer. For any
+// other offer, or once the target has sent more than the alert, it stays a
+// problem: a refused classical or tls12 offer can earn a pass, so it must
+// never rest on this alert.
+//
+// Verifies: DVT-SRS-173
+func TestParseSClientJavaRefusal(t *testing.T) {
+	const name = "pq-refused-java-alert10"
+	for offer, want := range map[string]string{
+		OfferPQ: ProbeRefused, OfferCNSA: ProbeRefused,
+		OfferDefault: ProbeProblem, OfferClassical: ProbeProblem, OfferTLS12: ProbeProblem, "": ProbeProblem,
+	} {
+		r := fixture(t, name)
+		r.Offer, r.TLSMax = offer, OfferMaxVersion[offer]
+		o, err := ParseSClient(r)
+		if err != nil || o.Outcome != want || o.Alert != 10 || o.Group != "" {
+			t.Errorf("offer %q: %+v, %v; want %s", offer, o, err, want)
+		}
+	}
+	const read = "SSL handshake has read 7 bytes"
+	for label, edit := range map[string]func(r *PQProbeResult){
+		"more than the alert was read": func(r *PQProbeResult) {
+			r.Stdout = strings.Replace(r.Stdout, read, "SSL handshake has read 106 bytes", 1)
+		},
+		"no byte count": func(r *PQProbeResult) { r.Stdout = strings.Replace(r.Stdout, read, "", 1) },
+		"another alert": func(r *PQProbeResult) {
+			r.Stderr = strings.Replace(r.Stderr, "SSL alert number 10", "SSL alert number 80", 1)
+		},
+		"a group line": func(r *PQProbeResult) {
+			r.Stdout = strings.Replace(r.Stdout, "group: <NULL>", "group: X25519MLKEM768", 1)
+		},
+		"a temporary key": func(r *PQProbeResult) {
+			r.Stdout = strings.Replace(r.Stdout, "Protocol: TLSv1.3", "Peer Temp Key: X25519, 253 bits\nProtocol: TLSv1.3", 1)
+		},
+		"a session": func(r *PQProbeResult) {
+			r.Stdout = strings.Replace(r.Stdout, "New, (NONE), Cipher is (NONE)", "New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384", 1)
+		},
+		"a certificate": func(r *PQProbeResult) {
+			r.Stdout = strings.Replace(r.Stdout, "no peer certificate available", "", 1)
+		},
+		"not connected": func(r *PQProbeResult) { r.Stdout = strings.Replace(r.Stdout, "CONNECTED(", "x(", 1) },
+	} {
+		r := fixture(t, name)
+		r.Offer = OfferPQ
+		before := r.Stdout + r.Stderr
+		edit(&r)
+		if r.Stdout+r.Stderr == before {
+			t.Fatalf("%s: the edit changed nothing", label)
+		}
+		if o, err := ParseSClient(r); err == nil && o.Outcome != ProbeProblem {
+			t.Errorf("%s: counted as %s", label, o.Outcome)
+		}
+	}
+}

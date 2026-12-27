@@ -72,6 +72,10 @@ var (
 	untrusted     = server{"default": "verify-failed-group-shown", "classical": "verify-failed-group-shown", "pq": "verify-failed-group-shown", "cnsa": "verify-failed-group-shown", "tls12": "verify-failed-group-shown"}
 	// hybrid on TLS 1.3, but still RSA key transport on TLS 1.2
 	hybridRSA12 = server{"default": "hybrid-default", "classical": "refused-alert40", "pq": "hybrid-pq-offer", "cnsa": "cnsa-with-tickets", "tls12": "classical-rsa-key-transport-tls12"}
+	// Java 21 (dcm4che): no post-quantum group, refusals with alert 10
+	java21 = server{"default": "classical-x25519-tls13", "classical": "classical-x25519-tls13", "pq": "pq-refused-java-alert10", "cnsa": "pq-refused-java-alert10", "tls12": "classical-x25519-tls12"}
+	// made up: alert 10 to the classical offers of a post-quantum server
+	alert10Classical = server{"default": "hybrid-default", "classical": "pq-refused-java-alert10", "pq": "hybrid-pq-offer", "cnsa": "cnsa-with-tickets", "tls12": "pq-refused-java-alert10"}
 	// TLS 1.2 only, classical (an OpenSSL 3.0 / legacy device)
 	legacy12 = server{"default": "classical-x25519-tls12", "classical": "classical-x25519-tls12", "pq": "refused-alert40", "cnsa": "refused-alert40", "tls12": "classical-x25519-tls12"}
 )
@@ -429,6 +433,35 @@ func TestTLSPQUnrecognisedNeverPasses(t *testing.T) {
 		assertCertificates(ev, plan.CertsNoFlagged, map[string]*probe{"default": pr})
 		if result.DecideStep(ev).Passed() {
 			t.Errorf("cert %s / signature %s passed no-flagged", tc.cert, tc.sig)
+		}
+	}
+}
+
+// A Java 21 server's alert 10 is a refusal of the post-quantum-only offers:
+// a classical server passes `compatible` and fails the other levels on the
+// level's own assertion. Alert 10 to a classical offer is never credited.
+//
+// Verifies: DVT-SRS-173, DVT-SRS-168
+func TestTLSPQJavaRefusal(t *testing.T) {
+	for _, tc := range []struct {
+		sv     server
+		level  string
+		pass   bool
+		want   string
+		noProb bool
+	}{
+		{java21, plan.LevelCompatible, true, "", true},
+		{java21, plan.LevelPQPreferred, false, "tls_pq.default_pq", true},
+		{java21, plan.LevelPQRequired, false, "tls_pq.classical_refused", true},
+		{java21, plan.LevelCNSA, false, "tls_pq.cnsa_group", true},
+		{alert10Classical, plan.LevelPQRequired, false, "tls_pq.classical_refused", false},
+		{alert10Classical, plan.LevelCNSA, false, "tls_pq.tls12_refused", false},
+	} {
+		s := runPQ(t, tc.sv.fake(t, nil), tc.level, "").Steps[0]
+		got := failedAssertions(s)
+		all := strings.Join(got, "\n")
+		if passed := s.Status == result.StepPassed; passed != tc.pass || !strings.Contains(all, tc.want) || strings.Contains(all, "problem ") == tc.noProb {
+			t.Errorf("%s: status %s, %v", tc.level, s.Status, got)
 		}
 	}
 }

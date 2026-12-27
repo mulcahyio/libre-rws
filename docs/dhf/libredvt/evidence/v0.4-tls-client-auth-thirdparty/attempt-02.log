@@ -1,0 +1,27 @@
+commit 3932f077e7f76d9687c0a9a79afc6ac3fe019349 2026-12-27T00:16:50+00:00
+under test: LibreDVT 0.4.0-dev-d9550ee | before the fix: LibreDVT 0.4.0-dev-742ddf2
+Traceback (most recent call last):
+  File "/home/user/libre-rws/docs/dhf/libredvt/evidence/v0.4-tls-client-auth-thirdparty/scripts/cross-check.py", line 245, in <module>
+    for r in ex.map(series, REQUIRE + OPEN):
+             ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 625, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 318, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 460, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/concurrent/futures/_base.py", line 402, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/home/user/libre-rws/docs/dhf/libredvt/evidence/v0.4-tls-client-auth-thirdparty/scripts/cross-check.py", line 150, in series
+    rs = [one(build, server, cert, i) for i in range(1, RUNS + 1)]
+          ~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/libre-rws/docs/dhf/libredvt/evidence/v0.4-tls-client-auth-thirdparty/scripts/cross-check.py", line 134, in one
+    return {"pq": pq["verdict"], "use": use["verdict"],
+                                        ~~~^^^^^^^^^^^
+KeyError: 'verdict'
+exit 1
