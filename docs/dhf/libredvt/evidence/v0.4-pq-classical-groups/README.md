@@ -37,7 +37,7 @@ fail only because the number of probes and the TLS 1.2 result changed.
 |---|---|
 | Engine tests, OpenSSL 3.5.9 | `after.log` |
 | Mutants of the offers, tables and conditions | `mutation.log`: 25 of 25 killed |
-| Java servers, a faulty server, X448 and brainpool servers (`scripts/check.py`) | Running; the log is added when it ends |
+| Java servers, a faulty server, X448 and brainpool servers (`scripts/check.py`) | `thirdparty.log`: 22 servers, 156 runs, D1 to D6 met; dcm4che `storescp` on Java 21, 25, 27, 28 early access, dcm4chee-arc-light on 21, 25, 27; commit `c33bfc2` |
 | Same curve list in OpenSSL 3.5.10 (Debian trixie, as in the release image) | checked with `openssl list -tls-groups` |
 
 ## Limits
