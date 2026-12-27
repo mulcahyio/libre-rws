@@ -250,7 +250,8 @@ Terms used below:
 DVT-SRS-171 and -172 were added on 2026-12-26 for issue #104 (decision-log
 entries 66 and 71) and built in the same change; they belong to release 0.4.
 DVT-SRS-173 was added on 2026-12-27 after the test against third-party servers
-(`evidence/v0.4-tls-client-auth-thirdparty/`) and awaits approval.
+(`evidence/v0.4-tls-client-auth-thirdparty/`) and approved the
+same day (decision-log entry 72).
 
 ## 15. Per-target TLS settings (decisions 13–15)
 
