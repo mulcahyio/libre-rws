@@ -232,6 +232,7 @@ var (
 	reProtocol = regexp.MustCompile(`^Protocol: (TLSv1\.[0-3]|TLSv1|SSLv3)$`)
 	reVerify   = regexp.MustCompile(`^Verify return code: ([0-9]+) \((.*)\)$`)
 	reSigType  = regexp.MustCompile(`^Peer signature type: ([A-Za-z0-9_]+)$`)
+	reRead     = regexp.MustCompile(`^SSL handshake has read ([0-9]+) bytes and written [0-9]+ bytes$`)
 	reAlert    = regexp.MustCompile(`:SSL alert number ([0-9]+)$`)
 	reErrno    = regexp.MustCompile(`^connect:errno=([0-9]+)$`)
 )
@@ -249,10 +250,14 @@ var tempKeys = map[string]struct {
 	"secp521r1":  {"secp521r1", 521},
 }
 
+// alertRecordBytes is the size of one unencrypted TLS alert record: a target
+// that sent exactly this much sent no other handshake message.
+const alertRecordBytes = "7"
+
 // Probe outcomes.
 const (
 	ProbeCompleted = "completed"
-	ProbeRefused   = "refused" // the target answered the offer with handshake_failure (alert 40), or the tls12 offer with protocol_version (alert 70)
+	ProbeRefused   = "refused" // the target answered the offer with handshake_failure (alert 40), the tls12 offer with protocol_version (alert 70), or a post-quantum-only offer with unexpected_message (alert 10)
 	ProbeProblem   = "problem" // anything else: no key-exchange fact can be taken from it
 )
 
@@ -364,6 +369,14 @@ func ParseSClient(r PQProbeResult) (PQObservation, error) {
 			connected = true
 		case strings.HasPrefix(line, "Requested Signature Algorithms:"):
 			certAsked = true // the target sent a CertificateRequest
+		case strings.HasPrefix(line, "SSL handshake has read"):
+			m := reRead.FindStringSubmatch(line)
+			if m == nil {
+				return o, errFormat("%q", line)
+			}
+			if err := single(seen, "bytes read", m[1]); err != nil {
+				return o, err
+			}
 		case line == "no peer certificate available":
 			noPeerCert = true
 		case strings.HasPrefix(line, "Negotiated"):
@@ -515,6 +528,15 @@ func ParseSClient(r PQProbeResult) (PQObservation, error) {
 		// protocol_version; for any other offer alert 70 stays a problem
 		// (DVT-SRS-189; testdata/sclient/tls12-refused-tls13-only).
 		o.Outcome, o.Detail = ProbeRefused, "the target refused TLS 1.2 (TLS alert 70, protocol_version)"
+	case o.Alert == 10 && (r.Offer == OfferPQ || r.Offer == OfferCNSA) && seen["bytes read"] == alertRecordBytes &&
+		connected && noPeerCert && noSession && (!hasNeg || neg == "<NULL>") && tempGroup == "":
+		// Java (JSSE) answers a ClientHello without a group it knows with
+		// unexpected_message, where RFC 8446 asks for handshake_failure. Only
+		// for the post-quantum-only offers, whose refusal never earns a pass,
+		// and only when the alert is all the target sent; for the other
+		// offers alert 10 stays a problem (DVT-SRS-173;
+		// testdata/sclient/pq-refused-java-alert10).
+		o.Outcome, o.Detail = ProbeRefused, "the target refused the offer (TLS alert 10, unexpected_message)"
 	case certAsked && o.Version == "TLSv1.2" && len(chain) > 0 && !noPeerCert && (clientCertAlerts[o.Alert] || o.Alert == 0):
 		// TLS 1.2: the target checks the client certificate before it
 		// finishes the handshake, so a rejection ends the handshake.

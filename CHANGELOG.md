@@ -37,6 +37,12 @@ LibreDCM's behaviour unless stated.
   the configured client certificate. Until 0.4.0 is released, add an `echo`
   step and a `tls_reject` step with `mode: no_client_cert`. DVT-SRS-171 and
   -172, decision-log entry 71 (`docs/dhf/libredvt/evidence/v0.4-tls-client-auth/`).
+- **LibreDVT: `tls_pq` works against Java servers without post-quantum
+  groups.** Java 21 (dcm4che) refuses a post-quantum-only offer with TLS alert
+  10 instead of 40, and the step failed on a "problem" at every level. Alert 10
+  now counts as a refusal of the `pq` and `cnsa` offers only (DVT-SRS-173).
+  Found by the test of the client-certificate check against DCMTK, Orthanc and
+  dcm4che (`docs/dhf/libredvt/evidence/v0.4-tls-client-auth-thirdparty/`).
 - **LibreDVT 0.4 test-ID settings (issue #112).** `test_ids` sets the prefix
   (default `TEST-`), the number range and the UID arc of the identifiers
   LibreDVT makes up. Numbers are never used twice; a used-up range fails the

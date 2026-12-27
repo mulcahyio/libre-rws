@@ -63,3 +63,8 @@ against s_server peers that require a client certificate from TEST CA A
 certificate, on TLS 1.3 and with the `tls12` offer, and trusted with
 `-num_tickets 0`. Their `.end` file holds the worker's facts about the end of
 the connection.
+
+`pq-refused-java-alert10` (DVT-SRS-173) was recorded on 2026-12-27 with
+OpenSSL 3.5.9 through the worker's `pq-probe` command against dcm4che 5.35.1
+`storescp` on Java 21 (Corretto 21.0.12.1), `pq` offer. Java knows none of the
+groups and answers with alert 10 and nothing else.
