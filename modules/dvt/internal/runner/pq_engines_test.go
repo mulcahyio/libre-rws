@@ -385,7 +385,7 @@ var reServerKeyExchangeCurve = regexp.MustCompile(`(?m)^\s+named_curve: .*\((\d+
 // OpenSSL 3.5 s_server peers: default, hybrid-only, SecP384r1MLKEM1024
 // only, and one that refuses every offer.
 //
-// Verifies: DVT-SRS-165, DVT-SRS-168, DVT-SRS-189
+// Verifies: DVT-SRS-165, DVT-SRS-168, DVT-SRS-174, DVT-SRS-189
 func TestPQProbeOpenSSLPeers(t *testing.T) {
 	k := newPQPKI(t)
 	for _, tc := range []struct {
@@ -398,9 +398,14 @@ func TestPQProbeOpenSSLPeers(t *testing.T) {
 		{"default 3.5", nil, "pq-required", false, "default=completed:X25519MLKEM768 classical=completed:x25519 pq=completed:X25519MLKEM768 cnsa=refused: tls12=completed:x25519"},
 		{"default 3.5", nil, "pq-preferred", true, ""},
 		{"hybrid-only", []string{"-groups", "X25519MLKEM768:SecP384r1MLKEM1024"}, "pq-required", true,
-			"default=completed:X25519MLKEM768 classical=refused: pq=completed:X25519MLKEM768 cnsa=completed:SecP384r1MLKEM1024 tls12=refused:"},
+			"default=completed:X25519MLKEM768 classical=refused: pq=completed:X25519MLKEM768 cnsa=completed:SecP384r1MLKEM1024 tls12=refused: classical-keys=refused: pq=completed:X25519MLKEM768"},
+		// accepts a classical group that the classical offer does not name
+		{"hybrid and x448", []string{"-groups", "X25519MLKEM768:SecP384r1MLKEM1024:X448"}, "pq-required", false,
+			"default=completed:X25519MLKEM768 classical=refused: pq=completed:X25519MLKEM768 cnsa=completed:SecP384r1MLKEM1024 tls12=refused: classical-keys=completed:x448 pq=completed:X25519MLKEM768"},
+		{"hybrid and x448", []string{"-groups", "X25519MLKEM768:SecP384r1MLKEM1024:X448"}, "cnsa", false, ""},
+		{"hybrid and ffdhe3072", []string{"-groups", "X25519MLKEM768:SecP384r1MLKEM1024:ffdhe3072"}, "pq-required", false, ""},
 		{"cnsa", []string{"-groups", "SecP384r1MLKEM1024"}, "cnsa", true,
-			"default=refused: classical=refused: pq=completed:SecP384r1MLKEM1024 cnsa=completed:SecP384r1MLKEM1024 tls12=refused:"},
+			"default=refused: classical=refused: pq=completed:SecP384r1MLKEM1024 cnsa=completed:SecP384r1MLKEM1024 tls12=refused: classical-keys=refused: pq=completed:SecP384r1MLKEM1024"},
 		{"refuses everything", []string{"-groups", "ffdhe8192"}, "pq-required", false,
 			"default=refused: classical=refused: pq=refused: cnsa=refused: tls12=refused:"},
 	} {

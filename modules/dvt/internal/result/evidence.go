@@ -378,7 +378,7 @@ func (e *Evidence) Check() error {
 			add("exchange %d: direction %q", i+1, x.Direction)
 		}
 		if pr := x.Probe; pr != nil {
-			if !oneOf(pr.Offer, "default", "classical", "pq", "cnsa", "tls12") || !oneOf(pr.Outcome, "completed", "refused", "problem") {
+			if !oneOf(pr.Offer, "default", "classical", "pq", "cnsa", "tls12", "classical-keys") || !oneOf(pr.Outcome, "completed", "refused", "problem") {
 				add("exchange %d: probe offer %q, outcome %q", i+1, pr.Offer, pr.Outcome)
 			}
 			if pr.Outcome == "completed" && (pr.Group == "" || !oneOf(pr.GroupClass, "pq-hybrid", "pq", "classical")) {

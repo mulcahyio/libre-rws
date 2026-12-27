@@ -1,0 +1,44 @@
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:CN=peer.test
+   i:CN=peer.test
+   a:PKEY: EC, (secp384r1); sigalg: ecdsa-with-SHA384
+   v:NotBefore: Dec 27 04:44:11 2026 GMT; NotAfter: Dec 24 04:44:11 2036 GMT
+-----BEGIN CERTIFICATE-----
+MIIB0TCCAVagAwIBAgIUd75p5DKArkhQQu+K9PgU7QLMCdowCgYIKoZIzj0EAwMw
+FDESMBAGA1UEAwwJcGVlci50ZXN0MB4XDTI2MTIyNzA0NDQxMVoXDTM2MTIyNDA0
+NDQxMVowFDESMBAGA1UEAwwJcGVlci50ZXN0MHYwEAYHKoZIzj0CAQYFK4EEACID
+YgAEHX9AFxqeSJmRiALIH2KcSFENY+i69xoTsEgzGPvcvryiTNvsYozCkYXdw2jM
+99G0PgV+xRYI8hA7w4RPRu4hlPbJf79kOZrDAcHQWq1R7k1eAOhz+mBbYTRrYDHB
+MZkPo2kwZzAdBgNVHQ4EFgQUTzFWehvMrwCK3lTo6M/NwxObOFUwHwYDVR0jBBgw
+FoAUTzFWehvMrwCK3lTo6M/NwxObOFUwDwYDVR0TAQH/BAUwAwEB/zAUBgNVHREE
+DTALgglwZWVyLnRlc3QwCgYIKoZIzj0EAwMDaQAwZgIxAMRCE5Tk5d3v8vPhC8Mt
+5liX5TVNXhaKzU9FfmJrmvkJtNoMQxbEz8dfR5oAnc5b3gIxAOT7YgdBiP5uugyN
+hqSO2Jdqkiw1jBD4dviOsUSxXYjCssbbsZzQeFqZ7K0q9v3xrQ==
+-----END CERTIFICATE-----
+---
+Server certificate
+subject=CN=peer.test
+issuer=CN=peer.test
+---
+No client certificate CA names sent
+Peer signing digest: SHA384
+Peer signature type: ecdsa_secp384r1_sha384
+Peer Temp Key: X448, 448 bits
+---
+SSL handshake has read 1000 bytes and written 1073 bytes
+Verification: OK
+Verified peername: peer.test
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Server public key is 384 bit
+This TLS version forbids renegotiation.
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+Early data was not sent
+Verify return code: 0 (ok)
+---
+---

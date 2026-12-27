@@ -49,3 +49,9 @@ Plan, attempts and logs:
 - DVT-SRS-171: `tls_pq` against DCMTK 3.7.0, Orthanc 26.11.1 (DICOM TLS and DICOMweb) and dcm4che 5.35.1 (Java 21), all requiring a client certificate: passed 40 of 40 with a trusted certificate, failed 120 of 120 with an untrusted, expired or no certificate; each verdict agrees with `echoscu` or `curl` and with the server's log (2026-12-27)
 - DVT-SRS-172: the JSON, HTML and JUnit files of those runs name the configured certificate, name none when none is configured, and hold no private-key line (2026-12-27)
 - DVT-SRS-173: the same dcm4che server refuses the `pq` and `cnsa` offers with alert 10; recorded as refused, and the step passes at `compatible` with a trusted certificate (2026-12-27)
+
+Runs below were done on 2026-12-27 by Claude, LibreDVT built from `3cb112d`.
+Plan, attempts and logs:
+`docs/dhf/libredvt/evidence/v0.4-pq-refusal-confirm/`. DRAFT for approval.
+
+- DVT-SRS-173, DVT-SRS-174: `tls_pq` against dcm4che 5.35.1 `storescp` and dcm4chee-arc-light 5.36.0 on Java 21, 25 and 27 (`storescp` also on 28 early access), with default, post-quantum-only and CNSA-only groups: 340 of 340 verdicts as expected; three faulty servers and one that accepts X448 failed `pq-required` and `cnsa` in 40 of 40 runs (2026-12-27)

@@ -1,0 +1,25 @@
+alert 10: any alert: killed
+alert 10: rule removed: killed
+alert 10: tls12 too: killed
+alert 10: any byte count: killed
+alert 10: connection not needed: killed
+alert 10: certificate allowed: killed
+alert 10: session allowed: killed
+alert 10: group line allowed: killed
+alert 10: temporary key allowed: killed
+alert 71 not a refusal: killed
+alert 40 not a refusal: killed
+no key share for P-256: killed
+x448 not listed: killed
+ffdhe8192 not listed: killed
+not confirmed at pq-required: killed
+not confirmed at cnsa: killed
+confirmed at every level: killed
+no control probe: killed
+control probe before classical-keys: killed
+accepted classical-keys ignored: killed
+unconfirmed refusal counts: killed
+control result ignored: killed
+refusal without any pq probe counts: killed
+accepted classical counts: killed
+24 of 24 killed

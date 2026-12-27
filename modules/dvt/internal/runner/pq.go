@@ -7,6 +7,7 @@ import (
 	"encoding/hex"
 	"fmt"
 	"net/url"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -174,7 +175,7 @@ func offered(p *result.ProbeInfo) string {
 // level and certificate assertions, decided here from the parsed probes.
 func (rn *Runner) tlsPQ(ctx context.Context, p *plan.Plan, ps plan.Step, t *store.Target, st *sent, s *result.Step) {
 	ev := result.NewEvidence(t.Info())
-	if err := engine.CheckOpenSSL(st.versions, engine.Offers...); err != nil {
+	if err := engine.CheckOpenSSL(st.versions, append(slices.Clone(engine.Offers), engine.OfferClassicalKeys)...); err != nil {
 		ev.Problemf(result.ProblemEngine, "engine error: %v (DVT-SRS-160)", err)
 		s.ApplyEvidence(ev)
 		return
@@ -197,20 +198,30 @@ func (rn *Runner) tlsPQ(ctx context.Context, p *plan.Plan, ps plan.Step, t *stor
 	}
 	probes := map[string]*probe{}
 	raws := map[string]any{}
-	for _, off := range engine.Offers {
+	// key is the offer, except for the control probe, which repeats one.
+	run := func(key, off string) {
 		pr, x, raw, err := rn.runProbe(ctx, pt, client, off)
-		raws[off] = rawJSON(raw)
+		raws[key] = rawJSON(raw)
 		x.Seq = len(ev.Exchanges) + 1
 		ev.Exchanges = append(ev.Exchanges, x)
 		if err != nil {
 			ev.Problemf(result.ProblemEngine, "engine error: probe %s: %v", off, err)
-			continue
+			return
 		}
-		probes[off] = pr
+		probes[key] = pr
 		s.Messages = append(s.Messages, probeText(pr.info, x.Started))
 		if pr.obs.Outcome == engine.ProbeProblem && pr.obs.ClientAuth != engine.ClientAuthRejected { // a rejection is asserted below
 			ev.Problemf(pr.obs.ProblemKind, "probe %s: %s", off, pr.obs.Detail)
 		}
+	}
+	for _, off := range engine.Offers {
+		run(off, off)
+	}
+	if off := controlOffer(probes); off != "" && len(ev.Errors) == 0 && refusedProbe(probes[engine.OfferClassical]) &&
+		(ps.Level == plan.LevelPQRequired || ps.Level == plan.LevelCNSA) {
+		// The refusal is about to earn a pass: confirm it (DVT-SRS-174).
+		run(engine.OfferClassicalKeys, engine.OfferClassicalKeys)
+		run(controlProbe, off)
 	}
 	s.Details = raws
 	assertClientAuth(ev, probes)
@@ -226,7 +237,7 @@ func (rn *Runner) tlsPQ(ctx context.Context, p *plan.Plan, ps plan.Step, t *stor
 // separate from the key-exchange assertions: the group was negotiated all the
 // same. It runs even when another probe had a problem.
 func assertClientAuth(ev *result.Evidence, probes map[string]*probe) {
-	for _, off := range engine.Offers {
+	for _, off := range append(slices.Clone(engine.Offers), engine.OfferClassicalKeys, controlProbe) {
 		p := probes[off]
 		if p == nil || p.obs.ClientAuth == "" {
 			continue
@@ -241,6 +252,42 @@ func assertClientAuth(ev *result.Evidence, probes map[string]*probe) {
 }
 
 func completed(p *probe) bool { return p != nil && p.obs.Outcome == engine.ProbeCompleted }
+
+func refusedProbe(p *probe) bool { return p != nil && p.obs.Outcome == engine.ProbeRefused }
+
+// controlProbe is the key of the probe made after `classical-keys`: the `pq`
+// or `cnsa` offer once more, to show that the target still answers.
+const controlProbe = "control"
+
+// controlOffer is the offer of the control probe, empty when neither
+// completed: then no refusal is credited anyway.
+func controlOffer(probes map[string]*probe) string {
+	for _, off := range []string{engine.OfferPQ, engine.OfferCNSA} {
+		if completed(probes[off]) {
+			return off
+		}
+	}
+	return ""
+}
+
+// classicalRefused reports whether the refused `classical` offer counts
+// (DVT-SRS-168, -174), and what was seen.
+func classicalRefused(probes map[string]*probe) (bool, string) {
+	cl, keys := probes[engine.OfferClassical], probes[engine.OfferClassicalKeys]
+	switch {
+	case !refusedProbe(cl):
+		return false, groupText(cl)
+	case controlOffer(probes) == "":
+		return false, "refused, not credited: no pq or cnsa probe to this target completed"
+	case completed(keys):
+		return false, "refused, but the classical-keys offer was accepted: " + versionGroupText(keys)
+	case !refusedProbe(keys):
+		return false, "refused, not confirmed: classical-keys offer: " + groupText(keys)
+	case !completed(probes[controlProbe]):
+		return false, "refused, not credited: no pq or cnsa probe completed after it"
+	}
+	return true, "refused, confirmed by the classical-keys offer"
+}
 
 func groupText(p *probe) string {
 	switch {
@@ -257,7 +304,7 @@ func groupText(p *probe) string {
 // same step completed, so a target that refuses every handshake cannot
 // pass (DVT-HAZ-011).
 func assertLevel(ev *result.Evidence, level string, probes map[string]*probe) {
-	def, cl := probes[engine.OfferDefault], probes[engine.OfferClassical]
+	def := probes[engine.OfferDefault]
 	switch level {
 	case plan.LevelCompatible:
 		ev.AssertIf("tls_pq.default_completed", "default offer", "completed", groupText(def), completed(def), "")
@@ -285,17 +332,12 @@ func assertLevel(ev *result.Evidence, level string, probes map[string]*probe) {
 		ev.Problemf(result.ProblemEngine, "engine error: unknown tls_pq level %q", level)
 		return
 	}
-	credit := completed(probes[engine.OfferPQ]) || completed(probes[engine.OfferCNSA])
-	refused := cl != nil && cl.obs.Outcome == engine.ProbeRefused
-	actual := groupText(cl)
-	if refused && !credit {
-		actual = "refused, not credited: no pq or cnsa probe to this target completed"
-	}
-	ev.AssertIf("tls_pq.classical_refused", "classical offer", "refused, after a completed pq or cnsa probe", actual, refused && credit, "")
+	ok, actual := classicalRefused(probes)
+	ev.AssertIf("tls_pq.classical_refused", "classical offer", "refused, with and without key shares, between completed pq or cnsa probes", actual, ok, "")
 	// TLS 1.2 cannot carry ML-KEM: a level that requires post-quantum key
 	// exchange must see TLS 1.2 refused too (DVT-SRS-189).
 	t12 := probes[engine.OfferTLS12]
-	refused = t12 != nil && t12.obs.Outcome == engine.ProbeRefused
+	credit, refused := controlOffer(probes) != "", refusedProbe(t12)
 	actual = versionGroupText(t12)
 	if refused && !credit {
 		actual = "refused, not credited: no pq or cnsa probe to this target completed"

@@ -38,6 +38,9 @@ const (
 	OfferPQ        = "pq"
 	OfferCNSA      = "cnsa"
 	OfferTLS12     = "tls12"
+	// OfferClassicalKeys confirms a refused `classical` offer (DVT-SRS-174).
+	// It is made only then, so it is not in Offers.
+	OfferClassicalKeys = "classical-keys"
 )
 
 // Offers lists the offers in the order a tls_pq step probes them. `tls12`
@@ -56,6 +59,12 @@ var OfferGroups = map[string]string{
 	OfferPQ:        "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024",
 	OfferCNSA:      "SecP384r1MLKEM1024:MLKEM1024",
 	OfferTLS12:     "x25519:secp256r1:secp384r1:secp521r1",
+	// Every classical TLS 1.3 group of RFC 8446. `*` sends a key share:
+	// OpenSSL 3.5 sends at most four, so x448 and the ffdhe groups are only
+	// listed. `classical` sends one for x25519 alone, and a server that
+	// refuses instead of asking for another key share hides that it accepts
+	// the other groups (DVT-SRS-174).
+	OfferClassicalKeys: "*x25519:*secp256r1:*secp384r1:*secp521r1:x448:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
 }
 
 // OfferMaxVersion is the highest TLS version an offer allows; offers not
@@ -292,9 +301,9 @@ const (
 // (RFC 8446 §6.2, RFC 5246 §7.2.2). In TLS 1.2 a missing certificate gets
 // handshake_failure.
 var alertNames = map[int]string{
-	40: "handshake_failure", 41: "no_certificate", 42: "bad_certificate", 43: "unsupported_certificate", 44: "certificate_revoked",
+	10: "unexpected_message", 40: "handshake_failure", 41: "no_certificate", 42: "bad_certificate", 43: "unsupported_certificate", 44: "certificate_revoked",
 	45: "certificate_expired", 46: "certificate_unknown", 47: "illegal_parameter", 48: "unknown_ca", 49: "access_denied",
-	51: "decrypt_error", 80: "internal_error", 116: "certificate_required",
+	51: "decrypt_error", 71: "insufficient_security", 80: "internal_error", 116: "certificate_required",
 }
 
 // clientCertAlerts are the ones that reject the client during a TLS 1.2
@@ -521,22 +530,24 @@ func ParseSClient(r PQProbeResult) (PQObservation, error) {
 		// Certificate or host-name verification failed. A group line may
 		// still be printed; it is never used (testdata/sclient/hostname-mismatch).
 		o.Outcome, o.ProblemKind, o.Detail = ProbeProblem, result.ProblemTLS, "certificate verification failed: "+verify
-	case o.Alert == 40 && connected && noPeerCert && noSession && (!hasNeg || neg == "<NULL>") && tempGroup == "":
-		o.Outcome, o.Detail = ProbeRefused, "the target refused the offer (TLS alert 40, handshake_failure)"
+	case (o.Alert == 40 || o.Alert == 71) && connected && noPeerCert && noSession && (!hasNeg || neg == "<NULL>") && tempGroup == "":
+		// RFC 9846 section 4.1.1 allows either alert when nothing offered is
+		// acceptable.
+		o.Outcome, o.Detail = ProbeRefused, "the target refused the offer ("+alertText(o.Alert)+")"
 	case o.Alert == 70 && r.TLSMax == "1.2" && connected && noPeerCert && noSession && !hasNeg && tempGroup == "":
 		// A TLS 1.3-only server refuses the TLS 1.2-only offer with
 		// protocol_version; for any other offer alert 70 stays a problem
 		// (DVT-SRS-189; testdata/sclient/tls12-refused-tls13-only).
 		o.Outcome, o.Detail = ProbeRefused, "the target refused TLS 1.2 (TLS alert 70, protocol_version)"
-	case o.Alert == 10 && (r.Offer == OfferPQ || r.Offer == OfferCNSA) && seen["bytes read"] == alertRecordBytes &&
+	case o.Alert == 10 && r.TLSMax == "" && seen["bytes read"] == alertRecordBytes &&
 		connected && noPeerCert && noSession && (!hasNeg || neg == "<NULL>") && tempGroup == "":
-		// Java (JSSE) answers a ClientHello without a group it knows with
-		// unexpected_message, where RFC 8446 asks for handshake_failure. Only
-		// for the post-quantum-only offers, whose refusal never earns a pass,
-		// and only when the alert is all the target sent; for the other
-		// offers alert 10 stays a problem (DVT-SRS-173;
-		// testdata/sclient/pq-refused-java-alert10).
-		o.Outcome, o.Detail = ProbeRefused, "the target refused the offer (TLS alert 10, unexpected_message)"
+		// Java (JSSE) answers a TLS 1.3 ClientHello without a group it knows
+		// with unexpected_message, where the RFC asks for handshake_failure.
+		// It counts only when the alert is all the target sent. On TLS 1.2
+		// Java answers with 40 or 70, so there alert 10 stays a problem. A
+		// refusal earns a pass only after its confirmation (DVT-SRS-173,
+		// -174; testdata/sclient/pq-refused-java-alert10).
+		o.Outcome, o.Detail = ProbeRefused, "the target refused the offer ("+alertText(o.Alert)+")"
 	case certAsked && o.Version == "TLSv1.2" && len(chain) > 0 && !noPeerCert && (clientCertAlerts[o.Alert] || o.Alert == 0):
 		// TLS 1.2: the target checks the client certificate before it
 		// finishes the handshake, so a rejection ends the handshake.

@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"encoding/pem"
 	"errors"
+	"maps"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -74,15 +75,32 @@ var (
 	hybridRSA12 = server{"default": "hybrid-default", "classical": "refused-alert40", "pq": "hybrid-pq-offer", "cnsa": "cnsa-with-tickets", "tls12": "classical-rsa-key-transport-tls12"}
 	// Java 21 (dcm4che): no post-quantum group, refusals with alert 10
 	java21 = server{"default": "classical-x25519-tls13", "classical": "classical-x25519-tls13", "pq": "pq-refused-java-alert10", "cnsa": "pq-refused-java-alert10", "tls12": "classical-x25519-tls12"}
+	// Java 27 with post-quantum groups only (dcm4che): refusals with alert 10,
+	// TLS 1.2 with alert 70
+	javaPQ = server{"default": "hybrid-default", "classical": "classical-refused-java-alert10", "pq": "hybrid-pq-offer", "cnsa": "cnsa-with-tickets", "tls12": "tls12-refused-tls13-only", "classical-keys": "keys-refused-java-alert10"}
+	// Java 27 with SecP384r1MLKEM1024 only: refuses `default` too
+	javaCNSA = server{"default": "pq-refused-java-alert10", "classical": "classical-refused-java-alert10", "pq": "cnsa-with-tickets", "cnsa": "cnsa-with-tickets", "tls12": "tls12-refused-tls13-only", "classical-keys": "keys-refused-java-alert10"}
 	// made up: alert 10 to the classical offers of a post-quantum server
 	alert10Classical = server{"default": "hybrid-default", "classical": "pq-refused-java-alert10", "pq": "hybrid-pq-offer", "cnsa": "cnsa-with-tickets", "tls12": "pq-refused-java-alert10"}
 	// TLS 1.2 only, classical (an OpenSSL 3.0 / legacy device)
 	legacy12 = server{"default": "classical-x25519-tls12", "classical": "classical-x25519-tls12", "pq": "refused-alert40", "cnsa": "refused-alert40", "tls12": "classical-x25519-tls12"}
 )
 
+// A server without an answer to `classical-keys` answers it like `classical`.
+// "control" is its answer to the second `pq` or `cnsa` probe, the same as to
+// the first when absent.
 func (sv server) fake(t *testing.T, der []byte) *fake {
+	asked := map[string]bool{}
 	return &fake{versions: goodOpenSSL, pqFn: func(pt engine.PQTarget, offer string) (engine.PQProbeResult, error) {
-		r := sclient(t, sv[offer])
+		name := sv[offer]
+		if name == "" && offer == engine.OfferClassicalKeys {
+			name = sv[engine.OfferClassical]
+		}
+		if asked[offer] && sv[controlProbe] != "" {
+			name = sv[controlProbe]
+		}
+		asked[offer] = true
+		r := sclient(t, name)
 		if der != nil {
 			r = withCert(r, der)
 		}
@@ -134,7 +152,7 @@ func failedAssertions(s result.Step) []string {
 // The level rule of DVT-SRS-168 against the positive and negative controls
 // its acceptance criteria name.
 //
-// Verifies: DVT-SRS-168, DVT-SRS-189
+// Verifies: DVT-SRS-168, DVT-SRS-174, DVT-SRS-189
 func TestTLSPQLevels(t *testing.T) {
 	for _, tc := range []struct {
 		name  string
@@ -170,8 +188,12 @@ func TestTLSPQLevels(t *testing.T) {
 		if tc.why != "" && !strings.Contains(strings.Join(failedAssertions(s), "\n"), tc.why) {
 			t.Errorf("%s: want %q in %v", tc.name, tc.why, failedAssertions(s))
 		}
-		if len(s.Evidence.Exchanges) != 5 {
-			t.Errorf("%s: %d probe exchanges, want 5", tc.name, len(s.Evidence.Exchanges))
+		want := 5
+		if tc.level[:2] != "co" && tc.level != "pq-preferred" && tc.sv["classical"] == "refused-alert40" && tc.sv["pq"] != "refused-alert40" {
+			want = 7 // the refusal is confirmed (DVT-SRS-174)
+		}
+		if len(s.Evidence.Exchanges) != want {
+			t.Errorf("%s: %d probe exchanges, want %d", tc.name, len(s.Evidence.Exchanges), want)
 		}
 		if err := s.Evidence.Check(); err != nil {
 			t.Errorf("%s: evidence: %v", tc.name, err)
@@ -454,7 +476,14 @@ func TestTLSPQJavaRefusal(t *testing.T) {
 		{java21, plan.LevelPQPreferred, false, "tls_pq.default_pq", true},
 		{java21, plan.LevelPQRequired, false, "tls_pq.classical_refused", true},
 		{java21, plan.LevelCNSA, false, "tls_pq.cnsa_group", true},
-		{alert10Classical, plan.LevelPQRequired, false, "probe classical: the target sent TLS alert 10", false},
+		{javaPQ, plan.LevelCompatible, true, "", true},
+		{javaPQ, plan.LevelPQPreferred, true, "", true},
+		{javaPQ, plan.LevelPQRequired, true, "", true},
+		{javaPQ, plan.LevelCNSA, true, "", true},
+		{javaCNSA, plan.LevelCompatible, false, "tls_pq.default_completed: refused", true},
+		{javaCNSA, plan.LevelPQRequired, false, "tls_pq.default_pq: refused", true},
+		{javaCNSA, plan.LevelCNSA, true, "", true},
+		{alert10Classical, plan.LevelPQRequired, false, "probe tls12: the target sent TLS alert 10", false},
 		{alert10Classical, plan.LevelCNSA, false, "probe tls12: the target sent TLS alert 10", false},
 	} {
 		s := runPQ(t, tc.sv.fake(t, nil), tc.level, "").Steps[0]
@@ -462,6 +491,83 @@ func TestTLSPQJavaRefusal(t *testing.T) {
 		all := strings.Join(got, "\n")
 		if passed := s.Status == result.StepPassed; passed != tc.pass || !strings.Contains(all, tc.want) || strings.Contains(all, "problem ") == tc.noProb {
 			t.Errorf("%s: status %s, %v", tc.level, s.Status, got)
+		}
+	}
+}
+
+// A refused `classical` offer counts only when `classical-keys` is refused
+// too and the target completes a post-quantum probe after it. The answers are
+// recorded ones; "problem" cases must never pass either.
+//
+// Verifies: DVT-SRS-174
+func TestTLSPQConfirmsClassicalRefusal(t *testing.T) {
+	const id = "tls_pq.classical_refused: "
+	for _, tc := range []struct {
+		name          string
+		keys, control string
+		why           string // empty: passes
+	}{
+		{"refused twice, still alive", "keys-refused-java-alert10", "", ""},
+		{"refused twice with alert 40", "keys-refused-alert40", "", ""},
+		{"accepts P-256 when it gets a key share", "keys-accepted-faulty-p256", "", id + "refused, but the classical-keys offer was accepted: TLSv1.3, group secp256r1 (classical)"},
+		{"accepts x448", "keys-accepted-x448", "", id + "refused, but the classical-keys offer was accepted: TLSv1.3, group x448 (classical)"},
+		{"dead after the refusal", "keys-refused-alert40", "refused-alert40", id + "refused, not credited: no pq or cnsa probe completed after it"},
+		{"nothing listening for the confirmation", "connect-refused", "", "probe classical-keys: connection failed"},
+		{"nothing listening for the control probe", "keys-refused-alert40", "connect-refused", "probe pq: connection failed"},
+	} {
+		for _, level := range []string{plan.LevelPQRequired, plan.LevelCNSA} {
+			sv := maps.Clone(javaPQ)
+			sv[engine.OfferClassicalKeys], sv[controlProbe] = tc.keys, tc.control
+			s := runPQ(t, sv.fake(t, nil), level, "").Steps[0]
+			got := strings.Join(failedAssertions(s), "\n")
+			if s.Verdict.Passed() != (tc.why == "") || !strings.Contains(got, tc.why) {
+				t.Errorf("%s at %s: %s, %q; want %q", tc.name, level, s.Verdict, got, tc.why)
+			}
+			var offers []string
+			for _, x := range s.Evidence.Exchanges {
+				if x.Probe != nil {
+					offers = append(offers, x.Probe.Offer)
+				}
+			}
+			if want := "default classical pq cnsa tls12 classical-keys pq"; strings.Join(offers, " ") != want {
+				t.Errorf("%s at %s: probes %v, want %s", tc.name, level, offers, want)
+			}
+			if err := s.Evidence.Check(); err != nil {
+				t.Errorf("%s at %s: evidence: %v", tc.name, level, err)
+			}
+			if raw, ok := s.Details.(map[string]any); !ok || raw[controlProbe] == nil || raw[engine.OfferClassicalKeys] == nil {
+				t.Errorf("%s at %s: raw output of the two probes is missing", tc.name, level)
+			}
+		}
+	}
+	// At the other levels a refusal earns nothing, so nothing is confirmed.
+	for _, level := range []string{plan.LevelCompatible, plan.LevelPQPreferred} {
+		if n := len(runPQ(t, javaPQ.fake(t, nil), level, "").Steps[0].Evidence.Exchanges); n != 5 {
+			t.Errorf("%s: %d probes, want 5", level, n)
+		}
+	}
+}
+
+// A confirmation without a result never counts, even if the step's own
+// problem handling were to miss it.
+//
+// Verifies: DVT-SRS-174
+func TestClassicalRefusedNeedsConfirmation(t *testing.T) {
+	pr := func(outcome string) *probe { return &probe{obs: engine.PQObservation{Outcome: outcome}} }
+	probes := map[string]*probe{
+		engine.OfferClassical: pr(engine.ProbeRefused), engine.OfferPQ: pr(engine.ProbeCompleted),
+		engine.OfferClassicalKeys: pr(engine.ProbeRefused), controlProbe: pr(engine.ProbeCompleted),
+	}
+	if ok, why := classicalRefused(probes); !ok {
+		t.Fatalf("confirmed refusal not counted: %s", why)
+	}
+	for _, key := range []string{engine.OfferClassicalKeys, controlProbe} {
+		for label, p := range map[string]*probe{"missing": nil, "problem": pr(engine.ProbeProblem)} {
+			m := maps.Clone(probes)
+			m[key] = p
+			if ok, why := classicalRefused(m); ok {
+				t.Errorf("%s probe %s: refusal counted (%s)", key, label, why)
+			}
 		}
 	}
 }

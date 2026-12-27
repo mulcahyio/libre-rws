@@ -43,6 +43,17 @@ LibreDCM's behaviour unless stated.
   now counts as a refusal of the `pq` and `cnsa` offers only (DVT-SRS-173).
   Found by the test of the client-certificate check against DCMTK, Orthanc and
   dcm4che (`docs/dhf/libredvt/evidence/v0.4-tls-client-auth-thirdparty/`).
+- **LibreDVT: `tls_pq` confirms that a server refuses classical key exchange.**
+  Two false passes at `pq-required` and `cnsa` are fixed, both also in 0.3.0:
+  a server that accepts X448 or a finite-field group, and a faulty server that
+  accepts P-256 only when the client starts with it. Java servers that accept
+  only post-quantum groups no longer fail these levels wrongly. A refused
+  `classical` offer is now confirmed by up to two more short connections
+  (DVT-SRS-173, -174; `docs/dhf/libredvt/evidence/v0.4-pq-refusal-confirm/`).
+- **LibreDVT: TLS steps work against Java 27 servers.** Java 27 sends its
+  certificate compressed (RFC 8879), which the revocation check could not read,
+  so every TLS step failed with an engine error unless the target set
+  `revocation: off`. LibreDVT no longer offers compression in that check.
 - **LibreDVT 0.4 test-ID settings (issue #112).** `test_ids` sets the prefix
   (default `TEST-`), the number range and the UID arc of the identifiers
   LibreDVT makes up. Numbers are never used twice; a used-up range fails the

@@ -265,6 +265,8 @@ func TestRealRevocation(t *testing.T) {
 		{"good, stapled", p.good, []string{"-status_file", staple(p.goodCert, ocsp.Good)}, "", "", nil, "no_source", true, nil, "stapled_ocsp:good"},
 		{"revoked, stapled", p.revoked, []string{"-status_file", staple(p.revokedCert, ocsp.Revoked)}, "", "", nil, "revoked", true, nil, "stapled_ocsp:revoked"},
 		{"revoked, TLS 1.2 stapled", p.revoked, []string{"-tls1_2", "-status_file", staple(p.revokedCert, ocsp.Revoked)}, "", "", nil, "revoked", true, nil, "stapled_ocsp:revoked"},
+		// compresses its certificates for a client that allows it (RFC 8879), like Java 27
+		{"revoked, stapled, compressing server", p.revoked, []string{"-cert_comp", "-status_file", staple(p.revokedCert, ocsp.Revoked)}, "", "", nil, "revoked", true, nil, "stapled_ocsp:revoked"},
 		{"good, no source", p.good, nil, "", "", nil, "no_source", false, nil, ""},
 		{"revoked, CRL file", p.revoked, nil, "", "", []string{crlFile}, "revoked", false, nil, "crl_file:revoked"},
 		{"good, CRL file", p.good, nil, "", "", []string{crlFile}, "no_source", false, nil, "crl_file:good"},
