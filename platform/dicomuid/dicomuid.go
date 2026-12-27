@@ -62,12 +62,16 @@ func (p Product) Valid() bool { return p.name() != "" }
 // allows for the longest name (LIBREDCM_999_999).
 const maxVersionPart = 999
 
-var versionRE = regexp.MustCompile(`^v?(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:[.+-].*)?$`)
+// versionRE is the version of a release tag: MAJOR.MINOR[.PATCH], with
+// -alpha.N, -beta.N or -rc.N after the patch number for a tagged pre-release.
+// Anything else, such as "0.4.0-dev" or a version with commits after the tag
+// ("0.4.0-4-gabc123"), is not a release.
+var versionRE = regexp.MustCompile(`^v?(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:\.(?:0|[1-9][0-9]*)(?:-(?:alpha|beta|rc)\.(?:0|[1-9][0-9]*))?)?$`)
 
-// ParseVersion returns the major and minor numbers of a build version such
-// as "0.2.0", "v0.2.0-beta.1" or "0.2.0-beta.1-12-gabc123". A version that
-// is not of that form ("dev", "ci", "") or that has a part above 999 gives
-// 0.0, ok=false: such builds are not released (see Released, Implementation).
+// ParseVersion returns the major and minor numbers of the version of a release
+// tag, such as "0.2.0" or "v0.2.0-beta.1". A version that is not of that form
+// ("dev", "ci", "", "0.4.0-dev", "0.2.0-beta.1-12-gabc123") or that has a
+// major or minor number above 999 gives 0.0, ok=false: such builds are not released (see Released, Implementation).
 func ParseVersion(version string) (major, minor int, ok bool) {
 	m := versionRE.FindStringSubmatch(version)
 	if m == nil {
@@ -88,7 +92,7 @@ const devSuffix = "_DEV"
 
 // Released reports whether version is a release version that identifies as
 // <major>.<minor>: it parses (ParseVersion) and is not 0.0, which is never
-// released. Builds such as "dev", "ci", "" or "0.0.1" are not released.
+// released. Builds such as "dev", "0.4.0-dev", "" or "0.0.1" are not released.
 func Released(version string) bool {
 	major, minor, ok := ParseVersion(version)
 	return ok && (major != 0 || minor != 0)
