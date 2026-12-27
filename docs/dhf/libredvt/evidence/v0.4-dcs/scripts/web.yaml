@@ -1,0 +1,7 @@
+name: dcs-web
+target: web
+steps:
+  - {id: qido, type: qido, level: studies, query: {PatientID: TEST-1}, expect_none: true}
+  - {id: stow, type: stow, files: [/out/fix/*.dcm]}
+  - {id: wado, type: wado, level: study, study: 1.2.3, files: [/out/fix/*.dcm]}
+  - {id: meta, type: wado, level: study, study: 1.2.3, metadata: true, files: [/out/fix/*.dcm]}
