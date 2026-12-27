@@ -1,6 +1,6 @@
 # Evidence: called AE title of the Storage SCP, identity of development builds
 
-**DRAFT for approval.** Recorded 2026-12-27 by Claude for DVT-SRS-030 (new)
+Requirements approved 2026-12-27 (decision-log entry 74). Recorded 2026-12-27 by Claude for DVT-SRS-030 (new)
 and DVT-SRS-158 (changed). LibreDVT was built from `8a025e6`.
 
 | File | What it shows |

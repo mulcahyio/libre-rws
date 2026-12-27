@@ -30,6 +30,7 @@
 | 1.15 | 2026-12-26 | Entry 71 added: a client certificate the server rejects fails the `tls_pq` step (issue #104) | Claude, on Patrick Mulcahy's decision of 2026-12-26 |
 | 1.16 | 2026-12-27 | Entry 72 added: DVT-SRS-173 approved | Claude, on Patrick Mulcahy's approval of 2026-12-27 |
 | 1.17 | 2026-12-27 | Entry 73 added: DVT-SRS-174 (new), -173 and -168 (changed) approved | Claude, on Patrick Mulcahy's approval of 2026-12-27 |
+| 1.18 | 2026-12-27 | Entries 74 to 76 added: DVT-SRS-030 and -158, the check of the conformance statement (DVT-SRS-159), and the same fix in LibreDCM | Claude, on Patrick Mulcahy's approval of 2026-12-27 |
 
 ## Rules
 
@@ -370,3 +371,13 @@ Source: Patrick Mulcahy on 2026-12-27 (passed on at 15:42 UTC), answering "Do yo
 | # | Decision | Status | Where applied |
 |---|---|---|---|
 | 73 | DVT-SRS-174 is approved, with the changes to DVT-SRS-173 and -168: a refused `classical` offer counts at `pq-required` and `cnsa` only when a second, broader offer is refused too and a post-quantum probe completes after it; TLS alerts 10 and 71 count as refusals. The limits in `evidence/v0.4-pq-refusal-confirm/README.md` were stated with the question and are left to a later round | Final | DVT-SRS-168, -173, -174, `evidence/v0.4-pq-refusal-confirm/` |
+
+## Called AE title, development builds, check of the conformance statement (2026-12-27, PR #123)
+
+Source: Patrick Mulcahy on 2026-12-27 (17:43 UTC), verbatim: "Items 1 to 3 = Approve", in another Claude chat that listed these three items. He then released a written version of the approval to this session (17:44 UTC, worded by Claude, sent with his confirmation). It names each requirement and the exact text of DVT-SRS-158.
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 74 | DVT-SRS-030 (new) and the changed DVT-SRS-158 are approved as written: the Storage SCP rejects a wrong Called AE Title and the step fails when the target used it; only the version of a release tag, tagged pre-releases included, counts as a release build | Final | DVT-SRS-030, DVT-SRS-158, `evidence/v0.4-scp-aet-dev-identity/` |
+| 75 | The wording of DVT-SRS-159 is approved: LibreDVT's DICOM Conformance Statement is checked against the code on every change. Built in a PR of its own; its merge is a separate decision | Final | DVT-SRS-159 |
+| 76 | LibreDCM gets the same definition of a release build, in a PR of its own; its merge is a separate decision | Final | LibreDCM, `platform/dicomuid` |
