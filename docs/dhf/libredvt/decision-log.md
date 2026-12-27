@@ -29,6 +29,7 @@
 | 1.14 | 2026-12-26 | Entries 67–70 added: wording for the run-time arc approved; settings for the test-ID range and letters in test IDs; wording for a user-set arc approved | Claude, on Patrick Mulcahy's decisions of 2026-12-26 |
 | 1.15 | 2026-12-26 | Entry 71 added: a client certificate the server rejects fails the `tls_pq` step (issue #104) | Claude, on Patrick Mulcahy's decision of 2026-12-26 |
 | 1.16 | 2026-12-27 | Entry 72 added: DVT-SRS-173 approved | Claude, on Patrick Mulcahy's approval of 2026-12-27 |
+| 1.17 | 2026-12-27 | Entry 73 added: DVT-SRS-174 (new), -173 and -168 (changed) approved | Claude, on Patrick Mulcahy's approval of 2026-12-27 |
 
 ## Rules
 
@@ -361,3 +362,11 @@ Source: Patrick Mulcahy on 2026-12-27 (passed on at 01:20 UTC), answering "Do yo
 | # | Decision | Status | Where applied |
 |---|---|---|---|
 | 72 | DVT-SRS-173 is approved: TLS alert 10 counts as a refusal of the `pq` and `cnsa` offers only. A Java server that accepts only post-quantum groups may therefore fail `pq-required` and `cnsa` wrongly; this limit was stated with the question | Final | DVT-SRS-173, `evidence/v0.4-tls-client-auth-thirdparty/` |
+
+## A refused classical offer is confirmed before it counts (2026-12-27, PR #119)
+
+Source: Patrick Mulcahy on 2026-12-27 (passed on at 15:42 UTC), answering "Do you approve the changes to DVT-SRS-168, 173 and 174, and merging #119?", verbatim: "I approve the 0.4 fixes. Ensure that the DICOM conformance statement and the user manual is updated accordingly. Ensure a card is created for what’s left so we can address in a future round."
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 73 | DVT-SRS-174 is approved, with the changes to DVT-SRS-173 and -168: a refused `classical` offer counts at `pq-required` and `cnsa` only when a second, broader offer is refused too and a post-quantum probe completes after it; TLS alerts 10 and 71 count as refusals. The limits in `evidence/v0.4-pq-refusal-confirm/README.md` were stated with the question and are left to a later round | Final | DVT-SRS-168, -173, -174, `evidence/v0.4-pq-refusal-confirm/` |
