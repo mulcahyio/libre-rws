@@ -239,7 +239,7 @@ command output from 2026-11-10 unless stated.
 
 (added 2026-12-23 by Hermes/Claude for issue #102, card W0, approved in chat on 2026-12-23, wet signature pending)
 
-- **Intended use:** independent peers for LibreDVT 0.4: `mppsscp` (MPPS),
+- **Intended use:** independent peers for LibreDVT: `mppsscp` (MPPS, 0.4) and, for 0.5,
   `dcmqrscp` (Storage Commitment, the only peer here that can report on the
   same association), and `mppsscu`, `modality` and `findscu` as clients of
   the emulator. Neither DCMTK nor Orthanc has an MPPS SCP. Not part of any

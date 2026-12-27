@@ -544,7 +544,8 @@ probe result (DVT-SRS-165).
 Written 2026-12-23 by Hermes/Claude (issue #102, card W0) after the design
 spike in `evidence/v0.4-design/`. Requirements: `SRS.md` §18–§22; schema:
 `plan-schema.md` §6. `mwl` and `mpps` are built so far (cards W1 and W2,
-`evidence/v0.4-mwl/`, `evidence/v0.4-mpps/`).
+`evidence/v0.4-mwl/`, `evidence/v0.4-mpps/`). `commit` and
+`emulate` move to 0.5 (decision-log entry 79).
 
 ### 9.1 Where the work happens
 

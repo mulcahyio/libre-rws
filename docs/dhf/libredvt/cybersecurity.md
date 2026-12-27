@@ -456,7 +456,10 @@ tester, and the inventory gives the reason for each:
 
 Added 2026-12-23 by Hermes/Claude (issue #102, card W0). Only the `mwl`
 and `mpps` parts are built so far (cards W1 and W2, `evidence/v0.4-mwl/`,
-`evidence/v0.4-mpps/`).
+`evidence/v0.4-mpps/`). The other parts
+move to 0.5 (decision-log entry 79). In 0.4
+the Storage SCP during a `move` step is still the only listener, so of the
+changes below only item 3 applies.
 
 ### What changes
 
