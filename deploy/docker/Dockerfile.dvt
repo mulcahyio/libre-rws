@@ -67,6 +67,8 @@ COPY third_party/ third_party/
 COPY platform/ platform/
 COPY modules/ modules/
 COPY deploy/ deploy/
+# Compared with the code by TestConformanceStatementMatchesCode (DVT-SRS-159).
+COPY docs/dhf/libredvt/dicom-conformance-statement.md docs/dhf/libredvt/
 # The runner package alone takes 6 to 10 minutes; Go stops a package after 10 by default.
 RUN go test -count=1 -v -timeout 20m -tags engines ./modules/dvt/...
 

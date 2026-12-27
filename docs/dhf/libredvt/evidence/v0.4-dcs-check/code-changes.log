@@ -1,0 +1,14 @@
+unchanged code: ok  	github.com/mulcahyio/libre-rws/modules/dvt/cmd/libredvt	0.322s
+SCP accepts one transfer syntax only: found: conformance_engines_test.go:565: Table 1-2: in the statement but not in the code: Explicit VR Little Endian | `1.2.840.10008.1.2.1`
+SCP accepts C-ECHO: found: conformance_engines_test.go:565: Table 1-2: the Storage SCP accepts other transfer syntaxes for 1.2.840.10008.5.1.4.1.1.1
+SCP does not check the called AE title: found: conformance_engines_test.go:565: section 7.2.2: the Storage SCP does not check both AE titles
+worklist query offers one transfer syntax: found: conformance_engines_test.go:565: Table 7-2: mwl: "Modality Worklist - FIND | Implicit VR Little Endian, Explicit VR Little Endian", code proposes "Modality Worklist - FIND | Implicit VR Little Endian"
+worklist return key dropped: found: conformance_engines_test.go:565: Table 5-2, item: in the statement but not in the code: Pregnancy Status
+MPPS attribute dropped: found: conformance_engines_test.go:565: Table 12-1: in the statement but not in the code: Performed Station Name
+MPPS protocol name changed: found: conformance_engines_test.go:565: Table 12-2: Performed Series Sequence > Protocol Name: `LIBREDVT TEST`, code sends "TEST"
+proposed maximum PDU changed: found: conformance_engines_test.go:565: Table 7-1: Maximum PDU length received: "16382 bytes; 16384 in the `reject`, `associate` and `tls_reject` steps", code gives "16382 bytes; 32768 in the `reject`, `asso
+step timeout not used: found: conformance_engines_test.go:565: Table 7-1: move does not use the timeout of the plan
+Patient Root instead of Study Root: found: conformance_engines_test.go:565: Table 1-3: 1.2.840.10008.5.1.4.1.2.2.1: step `find` does not use it
+default SCP port changed: found: conformance_engines_test.go:565: Table 6-1: scp_port: default "11115", code "11112"
+new setting: found: conformance_engines_test.go:565: setting new_thing: must be either in Table 6-1 or in dcsOtherSettings
+name of development builds changed: found: conformance_engines_test.go:565: Table 7-1: Implementation Version Name: "`LIBREDVT_<major>_<minor>` (0.4: `LIBREDVT_0_4`; development builds, such as `dev` or `0.4.0-dev`: `LIBREDVT_DEV`)", code give
