@@ -73,7 +73,7 @@ def make_pki():
 def start_servers():
     for n in ("dcmtk", "dcmtk-open"):
         start(n, DCMTK, "storescp", "-d", "+tls", f"/pki/{n}.key", f"/pki/{n}.crt", "+cf", "/pki/ca-a.crt", "-rc" if n == "dcmtk" else "-ic", "--ignore", "-aet", "SERVER", "11112")
-    conf = {"Name": "xc", "DicomAet": "SERVER", "DicomPort": 4242, "DicomAlwaysAllowEcho": True, "DicomTlsEnabled": True, "DicomTlsCertificate": "/pki/orthanc.crt",
+    conf = {"Name": "xc", "DicomAet": "SERVER", "DicomPort": 4242, "DicomAlwaysAllowEcho": True, "AuthenticationEnabled": False, "DicomTlsEnabled": True, "DicomTlsCertificate": "/pki/orthanc.crt",
             "DicomTlsPrivateKey": "/pki/orthanc.key", "DicomTlsTrustedCertificates": "/pki/ca-a.crt", "DicomTlsRemoteCertificateRequired": True}
     web = {"Name": "xc-web", "RemoteAccessAllowed": True, "AuthenticationEnabled": False, "SslEnabled": True, "SslCertificate": "/pki/orthanc-web.pem", "SslVerifyPeers": True,
            "SslTrustedClientCertificates": "/pki/ca-a.crt", "SslMinimumProtocolVersion": 4, "DicomWeb": {"Enable": True, "Ssl": True}}

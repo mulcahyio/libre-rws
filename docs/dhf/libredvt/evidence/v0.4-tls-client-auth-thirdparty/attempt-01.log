@@ -1,0 +1,6 @@
+commit 989752f9e7aed8dca360b50dd9516cacc69198e6 2026-12-27T00:15:12+00:00
+under test: LibreDVT 0.4.0-dev-d9550ee | before the fix: LibreDVT 0.4.0-dev-742ddf2
+orthanc did not start: Generating random hostid in /etc/hostid: e5e85f72
+ERROR: ********** HTTP authentication is enabled and Remote Access is allowed, but no user is declared.  Starting with Orthanc 1.13.0, you must at least explicitly declare one user in the configuration option "RegisteredUsers". As an alternative, you may define the -e ORTHANC_PASSWORD=change-me environment variable to define an 'orthanc' user with the given password. Or you may also use -e ORTHANC__AUTHENTICATION_ENABLED=false to allow access to Orthanc without any authentication.  This is *not* recommended.
+
+exit 1
