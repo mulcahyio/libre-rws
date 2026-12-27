@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | Document | DHF-DVT-DCS |
-| Status | Versions 0.1 to 0.3 approved by Patrick Mulcahy on 2026-12-27 ([decision log](decision-log.md), entry 78). Not a released labeling document |
-| Product | **LibreDVT** (binary `libredvt`), the DICOM validation and test tool of Libre RWS, version **0.4** (development line; no 0.4 release yet) |
+| Status | Versions 0.1 to 0.4 approved by Patrick Mulcahy on 2026-12-27 ([decision log](decision-log.md), entries 78 and 80). Not a released labeling document |
+| Product | **LibreDVT** (binary `libredvt`), the DICOM validation and test tool of Libre RWS, version **0.4** (release 0.4.0) |
 | Manufacturer | Libre Systems (being formed) |
 | Date | 2026-12-27 |
 | Standard | DICOM PS3.2 2026d, Annex N (normative template), and the other parts of DICOM 2026d |
@@ -293,7 +293,7 @@ the object to compare it with the one sent; it does not interpret it.
 
 Not supported: Patient Root, C-GET, Storage Commitment, Instance Availability
 Notification, Unified Procedure Step, Print, and the MPPS Retrieve and
-Notification SOP Classes. Storage Commitment is planned but not built.
+Notification SOP Classes. Storage Commitment is planned for LibreDVT 0.5.
 
 ### 1.3 DICOM Web Services
 
@@ -345,6 +345,7 @@ Section 5.7.
 | 0.1 | 2026-12-27 | LibreDVT 0.4 (development) | First version (issue #120). Wording approved by Patrick Mulcahy on 2026-12-27 |
 | 0.2 | 2026-12-27 | LibreDVT 0.4 (development) | The Storage SCP checks the Called AE Title; development builds with a version number are told apart from the release (sections 3.3.1, 5.2.5, 7.1, 7.2.2) |
 | 0.3 | 2026-12-27 | LibreDVT 0.4 (development) | Checked against the code on every change (section 3.3.3). Attributes in Tables 5-2, 12-1 and 12-2 are written with their full names. No change to what LibreDVT does |
+| 0.4 | 2026-12-27 | LibreDVT 0.4.0 | Scope of release 0.4.0 (decision log, entry 79): Storage Commitment and the emulators are planned for 0.5 (sections 1.2, 3.3, 5.2.6). No change to what LibreDVT does |
 
 ### 3.2 Audience
 
@@ -354,12 +355,15 @@ should know DICOM networking (PS3.4, PS3.7, PS3.8, PS3.18).
 
 ### 3.3 Remarks
 
-- This statement is a **draft** for a version that is not released. The
-  `mwl` and `mpps` steps are not in LibreDVT 0.3.0. The TLS checks also
+- This statement describes LibreDVT 0.4.0. That version is released only when
+  the signed tag `libredvt-v0.4.0` exists. The `mwl` and `mpps` steps are not
+  in LibreDVT 0.3.0. The TLS checks also
   differ (see the [manual](../../../modules/dvt/README.md)).
 - It describes what LibreDVT does on the network. It says nothing about the
   systems LibreDVT tests, and a passed test is not proof that a target
   conforms to DICOM.
+- LibreDVT 0.4 does not act as a PACS, RIS or modality emulator. That is
+  planned for 0.5, like Storage Commitment.
 - LibreDVT makes **no IHE claims**. The `ihe-rad-5` profile of the `mwl` step
   checks the return keys of a *target* against IHE RAD-5; it does not make
   LibreDVT an IHE actor.
@@ -514,7 +518,7 @@ is unchanged.
 
 #### 5.2.6 Storage Commitment Service - N/A
 
-N/A. Planned; not built.
+N/A. Planned for LibreDVT 0.5.
 
 #### 5.2.7 Query/Retrieve Service Class (SCU)
 

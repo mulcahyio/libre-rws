@@ -33,6 +33,8 @@
 | 1.18 | 2026-12-27 | Entries 74 to 76 added: DVT-SRS-030 and -158, the check of the conformance statement (DVT-SRS-159), and the same fix in LibreDCM | Claude, on Patrick Mulcahy's approval of 2026-12-27 |
 | 1.19 | 2026-12-27 | Entry 77 added: DCM-SRS-102 (changed) approved | Claude, on Patrick Mulcahy's approval of 2026-12-27 |
 | 1.20 | 2026-12-27 | Entry 78 added: conformance statement 0.1 to 0.3 approved | Claude, on Patrick Mulcahy's approval of 2026-12-27 |
+| 1.21 | 2026-12-27 | Entry 79 added: 0.4 is split; Storage Commitment, the emulators and certificate management move to 0.5. Entries 29, 40, 41 and 49 marked where it changes them | Claude, on Patrick Mulcahy's decision of 2026-12-27 |
+| 1.22 | 2026-12-27 | Entry 80 added: wording of the split approved | Claude, on Patrick Mulcahy's approval of 2026-12-27 |
 
 ## Rules
 
@@ -140,7 +142,7 @@ issue [#48](https://github.com/mulcahyio/libre-rws/issues/48).
 | # | Decision | Status | Where applied |
 |---|---|---|---|
 | 28 | LibreDVT 0.3 headline is post-quantum readiness: worker on OpenSSL 3.5+, negotiated-group and certificate-algorithm evidence, classical-fallback finding, bundled PQC readiness audit plan, P-384 test PKI, decisions 13–16 as per-connection settings, CRL/OCSP revocation checking | Final | `v0.3-plan.md` D1 |
-| 29 | Storage Commitment, MPPS, MWL and emulators move from 0.3 to 0.4 (Kanban board `libredvt-v04`) | Final | `v0.3-plan.md` D2 |
+| 29 | Storage Commitment, MPPS, MWL and emulators move from 0.3 to 0.4 (Kanban board `libredvt-v04`) | Final; superseded in part by entry 79 (Storage Commitment and emulators: 0.5) | `v0.3-plan.md` D2 |
 
 Effect on the evaluation cards above: items 13–16 and the CRL/OCSP card are
 now evaluated and built inside the 0.3 work (board `libre-pqc`, card L4d
@@ -227,8 +229,8 @@ to the 0.4 plan 3. Lab-only test-PKI generator to be included in 0.4".
 | # | Decision | Status | Where applied |
 |---|---|---|---|
 | 39 | Release-signing keys (hybrid `ssh-mldsa44-ed25519` and RSA-3072, PQC plan LS-Q-06) stay outside LibreDVT: made and held by Patrick (card L7a), never generated, stored or used by LibreDVT, so the tool never vouches for its own releases | Final | PQC cards L7a/L7b; issue #69 (out of scope) |
-| 40 | LibreDVT 0.4 adds certificate management for its own TLS identities and trust material: key pair + CSR generation (key never leaves LibreDVT; P-384 default, RSA-3072 for older devices), import of CA certificates, CRLs and signed certificates, and guarded private-key import (HTTPS or loopback only, stored owner-only, never shown again, logged; file references stay). Private-key import changes DVT-SRS-141 and needs a written risk assessment | Final (scope); design in 0.4 | issue #69; future `v0.4-plan.md` |
-| 41 | LibreDVT 0.4 includes a lab-only test-PKI generator (test CA and leaf certificates), clearly marked TEST, low priority | Final (scope) | issue #69 |
+| 40 | LibreDVT 0.4 adds certificate management for its own TLS identities and trust material: key pair + CSR generation (key never leaves LibreDVT; P-384 default, RSA-3072 for older devices), import of CA certificates, CRLs and signed certificates, and guarded private-key import (HTTPS or loopback only, stored owner-only, never shown again, logged; file references stay). Private-key import changes DVT-SRS-141 and needs a written risk assessment | Final (scope); design in 0.4; release superseded by entry 79 (0.5) | issue #69; future `v0.4-plan.md` |
+| 41 | LibreDVT 0.4 includes a lab-only test-PKI generator (test CA and leaf certificates), clearly marked TEST, low priority | Final (scope); release superseded by entry 79 (0.5) | issue #69 |
 
 ## Decisions of 2026-12-14 (post-quantum gap analysis)
 
@@ -299,7 +301,7 @@ The scope itself was not changed.
 
 | # | Decision | Status | Where applied |
 |---|---|---|---|
-| 49 | Order: Modality Worklist, MPPS, Storage Commitment, emulators, then certificate management, the test-PKI generator last; one 0.4.0 release. If certificate management would delay the release by more than about two weeks after the workflow cards are done, it moves to 0.5 with a new entry | Final | `v0.4-plan.md` work breakdown |
+| 49 | Order: Modality Worklist, MPPS, Storage Commitment, emulators, then certificate management, the test-PKI generator last; one 0.4.0 release. If certificate management would delay the release by more than about two weeks after the workflow cards are done, it moves to 0.5 with a new entry | Final; superseded in part by entry 79 (no single 0.4.0 release; the order of the rest stays) | `v0.4-plan.md` work breakdown |
 | 50 | Write guard: `mpps`, `commit` and every emulator plan that stores run only against `lab` targets (as DVT-SRS-028, -134); `mwl` is read only and may run against `production` targets, one query at a time with a result-count limit (as DVT-SRS-154, -155) | Final | design inputs (card W0) |
 | 51 | Synthetic data only: everything LibreDVT creates or serves (MPPS instances, emulator images, worklist items) uses test patient values and UIDs under the LibreDVT test arc `1.3.6.1.4.1.67686.9.3` (QMS-REG-001); the PACS/RIS emulator refuses a worklist file without the test marker | Final | design inputs (card W0) |
 | 52 | Storage Commitment: report on the same association and on a new association are both supported; default wait 60 s, settable per step up to 30 min; no report within the wait fails the step. The new-association mode reuses the Storage SCP listener and its TLS rules (DVT-SRS-108) | Final | design inputs (card W0) |
@@ -399,3 +401,17 @@ Source: Patrick Mulcahy on 2026-12-27, in another Claude chat. Version 0.1: a wr
 | # | Decision | Status | Where applied |
 |---|---|---|---|
 | 78 | The wording of versions 0.1, 0.2 and 0.3 of LibreDVT's DICOM Conformance Statement (DHF-DVT-DCS) is approved. Preferring uncompressed transfer syntaxes stays a documented limitation | Final | `dicom-conformance-statement.md` |
+
+## LibreDVT 0.4 is split (2026-12-27)
+
+Source: Patrick Mulcahy on 2026-12-27 (23:25 UTC), verbatim: "In order to mitigate the possible inaccurate pass on post-quantum and client certificate checks lets split it and push storage commitment, modality and PACS/RIS emulators, and certificate management to 0.5. Ensure that the 0.4 conformance statement is up to date.", in another Claude chat, copied to this session by the server. It answered a proposal to release what is merged as 0.4.0, because LibreDVT 0.3.0 can wrongly pass a server on these two checks.
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 79 | LibreDVT 0.4.0 is what is on `master`: the `mwl` and `mpps` steps, the test IDs, the corrected post-quantum and client-certificate checks, and the conformance statement. Storage Commitment, the modality and PACS/RIS emulators, and certificate management (entries 40 and 41, the test-PKI generator included) move to 0.5, in the order of entry 49. Replaces "one 0.4.0 release" in entry 49. It approves no wording, tag or release | Final | `v0.4-plan.md`, SRS §18–§22, `dicom-conformance-statement.md` |
+
+Source of entry 80: Patrick Mulcahy on 2026-12-27 (23:32 UTC), in the Claude session that wrote PR #126, verbatim: "Yes, I approve the wording and the merge".
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 80 | The wording of PR #126 is approved: DVT-SRS-190 and -193 to -198 (now for `mwl` and `mpps`, `Active`), DVT-SRS-199 (new, Draft, for 0.5) and version 0.4 of the conformance statement | Final | SRS §18, `dicom-conformance-statement.md` |

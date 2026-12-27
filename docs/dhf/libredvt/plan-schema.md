@@ -348,7 +348,8 @@ details the tables above leave open. **DRAFT for approval.**
 Written 2026-12-23 by Hermes/Claude (issue #102, card W0). The `mwl`
 step is built and verified (card W1, issue #107, `evidence/v0.4-mwl/` and
 `evidence/v0.4-mwl-rad5/`), and so is `mpps` (card W2, issue #112,
-`evidence/v0.4-mpps/`). The other workflow steps are not implemented.
+`evidence/v0.4-mpps/`). §6.3 to §6.6 are not implemented; they move to 0.5
+(decision-log entry 79).
 Requirements: `SRS.md` §18–§22. All new steps are for `dimse` targets. The
 rules of §1 apply.
 
@@ -408,7 +409,7 @@ the same `start`. `from_worklist` uses only a worklist step that passed.
 Without it the step belongs to the study of the first stored instance, or to a
 new one. `timeout` applies to each message.
 
-### 6.3 `commit`
+### 6.3 `commit` (0.5)
 
 | Field | Type | Rule |
 |---|---|---|
@@ -421,13 +422,13 @@ report comes to LibreDVT's calling AE title for this target, on the Storage
 SCP port. The target must have that AE title, LibreDVT's address and the
 port in its own configuration.
 
-### 6.4 `store` with `synthetic`
+### 6.4 `store` with `synthetic` (0.5)
 
 `synthetic` replaces `files`: {`count` 1–20 (default 2), `from_worklist`
 (step id), `item` (as in §6.2), `modality` (required without
 `from_worklist`)}.
 
-### 6.5 `emulator` (plan block) and `emulator_check`
+### 6.5 `emulator` (plan block) and `emulator_check` (0.5)
 
 | `emulator` field | Type | Rule |
 |---|---|---|
@@ -449,7 +450,7 @@ port in its own configuration.
 
 The step ends when every expected event has happened or `wait` is over.
 
-### 6.6 Example: modality emulation
+### 6.6 Example: modality emulation (0.5)
 
 ```yaml
 name: Scheduled workflow against a lab PACS/RIS

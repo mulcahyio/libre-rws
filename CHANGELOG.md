@@ -14,6 +14,11 @@ QMS and retrospective design-file work for LibreDCM (Kanban board
 LibreDCM's behaviour unless stated.
 
 ### Added
+- **LibreDVT 0.4 is split.** 0.4.0 has the `mwl` and `mpps` steps and the
+  corrected post-quantum and client-certificate checks. Storage Commitment, the
+  modality and PACS/RIS emulators and certificate management move to 0.5
+  (decision-log entry 79). DVT-SRS-190 and -193 to -198 now cover `mwl` and
+  `mpps` and are `Active`; DVT-SRS-199 (new, Draft) keeps the rest for 0.5.
 - **LibreDVT: its DICOM Conformance Statement is checked against the code on
   every change.** CI fails when the SOP Classes, transfer syntaxes, worklist
   keys, MPPS attributes, association parameters or settings differ, or when a
