@@ -67,7 +67,7 @@ connection: `echo` for DIMSE, `qido` for DICOMweb.
 | C6 | The group each TLS 1.3 offer negotiates is the same in all four cases of a server |
 | C7 | JSON, HTML and JUnit name the configured certificate's subject, and nothing for `none`; no line of a private key is in any output file |
 | C8 | The comparison build passes `tls_pq` in at least one run where it should fail. Otherwise this test could not have found the defect |
-| C9 | The server's log shows it rejected the client in C2 cases (at least one certificate error per case) |
+| C9 | The server's log shows it rejected the client in C2 cases (at least one certificate error per case) and shows none in the `trusted` case. `orthanc-web` logs no TLS error at any log level (found in attempt 3), so for that server only: its log shows no HTTP request served in a C2 case and at least one per run in the `trusted` case |
 
 The test passes when C1 to C9 all hold in one attempt.
 

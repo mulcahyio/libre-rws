@@ -454,8 +454,8 @@ func TestTLSPQJavaRefusal(t *testing.T) {
 		{java21, plan.LevelPQPreferred, false, "tls_pq.default_pq", true},
 		{java21, plan.LevelPQRequired, false, "tls_pq.classical_refused", true},
 		{java21, plan.LevelCNSA, false, "tls_pq.cnsa_group", true},
-		{alert10Classical, plan.LevelPQRequired, false, "tls_pq.classical_refused", false},
-		{alert10Classical, plan.LevelCNSA, false, "tls_pq.tls12_refused", false},
+		{alert10Classical, plan.LevelPQRequired, false, "probe classical: the target sent TLS alert 10", false},
+		{alert10Classical, plan.LevelCNSA, false, "probe tls12: the target sent TLS alert 10", false},
 	} {
 		s := runPQ(t, tc.sv.fake(t, nil), tc.level, "").Steps[0]
 		got := failedAssertions(s)

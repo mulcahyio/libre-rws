@@ -149,8 +149,10 @@ def series(server):
         seen = len(log(server))
         rs = [one(build, server, cert, i) for i in range(1, RUNS + 1)]
         time.sleep(1)
-        hits = [l for l in log(server)[seen:] if REJECT_LOG.search(l)]
-        res[build, server, cert] = {"runs": rs, "log": hits, "ref": reference(server, cert) if build == "new" else None}
+        new = log(server)[seen:]
+        hits = [l for l in new if REJECT_LOG.search(l)]
+        served = sum("(http) GET /dicom-web/studies" in l and "elapsed" in l for l in new)
+        res[build, server, cert] = {"runs": rs, "log": hits, "served": served, "ref": reference(server, cert) if build == "new" else None}
     return res
 
 
@@ -194,8 +196,11 @@ def judge(res):
             fails["C4"].append(f"{k}: {collections.Counter(json.dumps(x['answers'], sort_keys=True) for x in rs)}")
         if r["ref"][0] != good:
             fails["C5"].append(f"{k}: reference client {'succeeded' if r['ref'][0] else 'failed'}: {r['ref'][1][:300]}")
-        if not good and not r["log"]:
-            fails["C9"].append(f"{k}: no rejection in the server's log")
+        if server == "orthanc-web":  # logs no TLS error at any level
+            if (r["served"] < RUNS) if good else r["served"]:
+                fails["C9"].append(f"{k}: the server's log shows {r['served']} request(s) served")
+        elif bool(r["log"]) == good:
+            fails["C9"].append(f"{k}: {len(r['log'])} rejection(s) in the server's log")
         for f in glob.glob(f"{out}/new/{server}-{cert}/*"):
             t = open(f).read()
             if (f"CN=TEST {cert}" in t) != (cert != "none"):
@@ -221,6 +226,8 @@ def report(res):
             print(f"  {n:2} x {a}")
         if r["ref"]:
             print(f"  reference client: {'success' if r['ref'][0] else 'refused'}  {r['ref'][1][:200]}")
+        if server == "orthanc-web":
+            print(f"  server log: {r['served']} request(s) served")
         if r["log"]:
             print(f"  server log, {len(r['log'])} line(s), first: {r['log'][0].strip()[:220]}")
 
