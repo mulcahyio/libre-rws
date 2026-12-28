@@ -414,7 +414,7 @@ New engine and step, against the v0.3 threats above (DVT-HAZ-011):
 | Wrong protocol version from the `New,` line (it names the cipher's version: `SSLv3`, `TLSv1.0`), found when the identity probe met DCMTK's AES-profile peer | Version read from the `Protocol:` line only; static-RSA TLS 1.2 recorded as `RSA` (classical, no ephemeral key) | fixtures `classical-x25519-tls12-cbc`, `classical-rsa-key-transport-tls12`; engine-error variants for a missing or contradicting `Protocol:` line |
 | A group printed although verification failed (found in the recorded output: `s_client` prints the group and a session line after a host-name mismatch) | Verification result checked first; such a probe is a TLS problem, its group is never used | fixtures `hostname-mismatch`, `verify-failed-group-shown`; mutants M06, M07 |
 | A probe refused for another reason counted as "classical refused" | Only TLS alerts 40, 71 and, when it is all the target sent, 10 refuse a classical TLS 1.3 offer (DVT-SRS-173), and the refusal is confirmed before it counts (DVT-SRS-174); any other alert, close or timeout is a problem; a refusal counts only after a completed `pq`/`cnsa` probe in the same step | `TestTLSPQLevels` (server that refuses everything), `TestPQProbeOpenSSLPeers/refuses_everything`; mutants M08, M17 |
-| A `pq-required` or `cnsa` pass for a server that accepts a classical TLS 1.3 group which the `classical` offer does not name (X448, ffdhe) or sends no key share for, when the server refuses instead of asking for one (found 2026-12-27) | The refusal is confirmed by the `classical-keys` probe (every classical TLS 1.3 group of RFC 8446, four with key shares) and a completed post-quantum probe after it (DVT-SRS-174). Left over: groups outside RFC 8446 (brainpool), a server that needs a key share for X448 or ffdhe, and a group accepted on TLS 1.2 only that the `tls12` offer does not name | `TestTLSPQConfirmsClassicalRefusal`, `TestParseSClientClassicalRefusal`, `TestPQProbeOpenSSLPeers` (hybrid and X448, hybrid and ffdhe3072); `evidence/v0.4-pq-refusal-confirm/` |
+| A `pq-required` or `cnsa` pass for a server that accepts a classical TLS 1.3 group which the `classical` offer does not name (X448, ffdhe) or sends no key share for, when the server refuses instead of asking for one (found 2026-12-27) | The refusal is confirmed by four `classical-keys` probes (a key share for every classical TLS 1.3 group OpenSSL 3.5 has, brainpool included) and a completed post-quantum probe after them (DVT-SRS-174); `tls12` names every curve of 224 bits or more (DVT-SRS-189). Left over: what OpenSSL 3.5 cannot offer (for example the SM2 and GOST groups, or a server that accepts only curves, keys or ciphers below OpenSSL's default security level) | `TestTLSPQConfirmsClassicalRefusal`, `TestParseSClientClassicalRefusal`, `TestPQProbeOpenSSLPeers` (hybrid and X448, hybrid and ffdhe3072); `TestPQProbeNeedsKeyShare`, `TestPQProbeTLS12Curves`; `evidence/v0.4-pq-refusal-confirm/`, `evidence/v0.4-pq-classical-groups/` |
 | Default offer changing with an OpenSSL update | `default` written out (OpenSSL 3.5's list), not taken from the build; OpenSSL ≥ 3.5, library = tool, every offered group supported, else engine error | `TestCheckOpenSSL`, `TestTLSPQOpenSSLEngineError`; mutants M10–M12, M22 |
 | Probe results presented as properties of the data connections; "quantum-safe" wording | Statement in every report format, per-probe offer/group/time; template and source scan for the forbidden phrases | `TestReportsShowProbes`, `TestNoQuantumSafeWording`; mutants M26–M28 |
 | Session secrets in the evidence | Worker drops the session block, tickets and resumption secrets; Go discards any output that still holds one | `TestPQProbeWorkerContract`; mutant M16 |
@@ -445,7 +445,14 @@ as `cbom-libredvt.cdx.json`. LibreDVT's flagged uses are all deliberate in a
 tester, and the inventory gives the reason for each:
 
 - probe offers with classical groups (a tester must offer what peers accept
-  in order to see it);
+  in order to see it). Since 2026-12-27 the `tls12` and `classical-keys`
+  probes also offer X448, finite-field, brainpool, secp256k1, secp224 and
+  binary curves (asset A24). Risk: such a group could be weak or its code
+  less used. Accepted: only `openssl s_client` offers them, in a
+  probe that sends no DICOM or HTTP data and closes after the handshake; the
+  server certificate is verified as in every probe; groups below OpenSSL's
+  default security level stay off. LibreDVT's own connections do not use
+  these offers;
 - tables that recognise P-256, Ed25519, SHA-1 and MD5 so that they can be
   flagged; nothing is signed or hashed with them;
 - test-peer certificates used as positive controls;

@@ -113,7 +113,8 @@ func TestParseSClientEngineErrors(t *testing.T) {
 		"group and temp key":        add("Peer Temp Key: X25519, 253 bits"),
 		"OpenSSL 3.0 temp key line": edit("Negotiated TLS1.3 group: X25519MLKEM768", "Server Temp Key: X25519, 253 bits"),
 		"temp key with wrong bits":  edit("Negotiated TLS1.3 group: X25519MLKEM768", "Peer Temp Key: X25519, 256 bits"),
-		"temp key unknown curve":    edit("Negotiated TLS1.3 group: X25519MLKEM768", "Peer Temp Key: ECDH, brainpoolP256r1, 256 bits"),
+		"temp key unknown curve":    edit("Negotiated TLS1.3 group: X25519MLKEM768", "Peer Temp Key: ECDH, secp192r1, 192 bits"),
+		"temp key wrong curve bits": edit("Negotiated TLS1.3 group: X25519MLKEM768", "Peer Temp Key: ECDH, sect283k1, 283 bits"),
 		"NULL group with exit 0":    edit("group: X25519MLKEM768", "group: <NULL>"),
 		"contradicting session":     add("New, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384"),
 		"session line format":       edit("New, TLSv1.3, Cipher is", "New, TLSv1.3, cipher is"),
@@ -182,7 +183,7 @@ func TestGroupClassTable(t *testing.T) {
 	}
 	// Every group an offer sends is in the table, and the offers hold only
 	// the groups their definition names (SRS §12).
-	want := map[string]string{OfferClassical: ClassClassical, OfferClassicalKeys: ClassClassical, OfferPQ: ClassPQHybrid}
+	want := map[string]string{OfferClassical: ClassClassical, OfferClassicalKeys: ClassClassical, OfferClassicalKeys2: ClassClassical, OfferClassicalKeys3: ClassClassical, OfferClassicalKeys4: ClassClassical, OfferTLS12: ClassClassical, OfferPQ: ClassPQHybrid}
 	for off, spec := range OfferGroups {
 		for _, g := range strings.FieldsFunc(spec, func(r rune) bool { return r == ':' || r == '/' }) {
 			c, ok := GroupClass(strings.TrimPrefix(g, "*"))
@@ -210,12 +211,14 @@ func TestGroupClassTable(t *testing.T) {
 // Verifies: DVT-SRS-160
 func TestCheckOpenSSL(t *testing.T) {
 	groups := "secp256r1:secp384r1:secp521r1:x25519:x448:brainpoolP256r1tls13:brainpoolP384r1tls13:brainpoolP512r1tls13:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192:MLKEM512:MLKEM768:MLKEM1024:SecP256r1MLKEM768:X25519MLKEM768:SecP384r1MLKEM1024"
+	groups12 := "sect163k1:sect233k1:sect233r1:sect239k1:sect283k1:sect283r1:sect409k1:sect409r1:sect571k1:sect571r1:secp224k1:secp224r1:secp256k1:secp256r1:secp384r1:secp521r1:brainpoolP256r1:brainpoolP384r1:brainpoolP512r1:x25519:x448"
 	good := map[string]string{
-		"openssl-library":    "OpenSSL 3.5.10 1 Dec 2026",
-		"openssl-tool":       "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
-		"openssl-tls-groups": groups,
+		"openssl-library":      "OpenSSL 3.5.10 1 Dec 2026",
+		"openssl-tool":         "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+		"openssl-tls-groups":   groups,
+		"openssl-tls12-groups": groups12,
 	}
-	if err := CheckOpenSSL(good, append([]string{OfferClassicalKeys}, Offers...)...); err != nil {
+	if err := CheckOpenSSL(good, append(ConfirmOffers, Offers...)...); err != nil {
 		t.Fatalf("0.3 image versions refused: %v", err)
 	}
 	with := func(k, v string) map[string]string {
@@ -227,11 +230,13 @@ func TestCheckOpenSSL(t *testing.T) {
 		return m
 	}
 	for name, v := range map[string]map[string]string{
-		"OpenSSL 3.0.22 (0.2.0 image)": {"openssl-library": "OpenSSL 3.0.22 1 Jul 2026", "openssl-tool": "OpenSSL 3.0.22 1 Jul 2026 (Library: OpenSSL 3.0.22 1 Jul 2026)", "openssl-tls-groups": groups},
+		"OpenSSL 3.0.22 (0.2.0 image)": {"openssl-library": "OpenSSL 3.0.22 1 Jul 2026", "openssl-tool": "OpenSSL 3.0.22 1 Jul 2026 (Library: OpenSSL 3.0.22 1 Jul 2026)", "openssl-tls-groups": groups, "openssl-tls12-groups": groups12},
 		"library differs from tool":    with("openssl-library", "OpenSSL 3.5.9 1 Oct 2026"),
 		"tool's library differs":       with("openssl-tool", "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.9 1 Oct 2026)"),
 		"tool unavailable":             with("openssl-tool", "unavailable: FileNotFoundError"),
 		"group missing":                with("openssl-tls-groups", strings.Replace(groups, ":SecP384r1MLKEM1024", "", 1)),
+		"TLS 1.2 curve missing":        with("openssl-tls12-groups", strings.Replace(groups12, ":brainpoolP384r1", "", 1)),
+		"TLS 1.2 list missing":         with("openssl-tls12-groups", ""),
 		"groups unavailable":           with("openssl-tls-groups", "unavailable: exit 1"),
 		"no versions":                  {},
 	} {
@@ -482,13 +487,13 @@ func TestPQProbeWorkerContract(t *testing.T) {
 	// (DVT-SRS-189); no other offer may come back limited.
 	t12 := strings.NewReplacer(`"offer":"pq"`, `"offer":"tls12"`,
 		`"groups":"X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024"`,
-		`"groups":"x25519:secp256r1:secp384r1:secp521r1","tls_max":"1.2"`).Replace(good)
+		`"groups":"`+OfferGroups[OfferTLS12]+`","tls_max":"1.2"`).Replace(good)
 	c, dir = jsonWorker(t, t12)
 	if _, _, err := c.PQProbe(context.Background(), target, OfferTLS12); err != nil {
 		t.Fatalf("good tls12 output refused: %v", err)
 	}
 	argv, _ = os.ReadFile(filepath.Join(dir, "argv"))
-	if !strings.Contains(string(argv), "--groups\nx25519:secp256r1:secp384r1:secp521r1\n--client-auth-wait\n5\n--tls-max\n1.2\n") {
+	if !strings.Contains(string(argv), "--groups\n"+OfferGroups[OfferTLS12]+"\n--client-auth-wait\n5\n--tls-max\n1.2\n") {
 		t.Errorf("tls12 argv lacks --tls-max 1.2:\n%s", argv)
 	}
 	c, _ = jsonWorker(t, strings.Replace(t12, `"tls_max":"1.2"`, `"tls_max":""`, 1))
@@ -624,16 +629,33 @@ func TestParseSClientClassicalRefusal(t *testing.T) {
 			t.Errorf("%s: %+v, %v", name, o, err)
 		}
 	}
-	// The key shares are the point of `classical-keys`: without them it is
-	// the `classical` offer again.
-	for _, g := range []string{"x25519", "secp256r1", "secp384r1", "secp521r1"} {
-		if !strings.Contains(OfferGroups[OfferClassicalKeys], "*"+g+":") {
-			t.Errorf("classical-keys sends no key share for %s", g)
+	// The key shares are the point of the classical-keys offers: together
+	// they send one for every classical TLS 1.3 group OpenSSL 3.5 knows, at
+	// most four each (OpenSSL's limit).
+	sent := map[string]bool{}
+	for _, off := range ConfirmOffers {
+		n := 0
+		for _, g := range strings.Split(OfferGroups[off], ":") {
+			if name, ok := strings.CutPrefix(g, "*"); ok {
+				sent[name] = true
+				n++
+			}
+		}
+		if n < 1 || n > 4 {
+			t.Errorf("%s sends %d key shares", off, n)
 		}
 	}
-	for _, g := range []string{"x448", "ffdhe2048", "ffdhe3072", "ffdhe4096", "ffdhe6144", "ffdhe8192"} {
-		if !strings.Contains(OfferGroups[OfferClassicalKeys]+":", ":"+g+":") {
-			t.Errorf("classical-keys does not list %s", g)
+	for _, g := range []string{"x25519", "secp256r1", "secp384r1", "secp521r1", "x448", "ffdhe2048", "ffdhe3072", "ffdhe4096", "ffdhe6144", "ffdhe8192",
+		"brainpoolP256r1tls13", "brainpoolP384r1tls13", "brainpoolP512r1tls13"} {
+		if !sent[g] {
+			t.Errorf("no classical-keys offer sends a key share for %s", g)
+		}
+	}
+	// `tls12` names every curve of 224 bits or more.
+	for _, g := range []string{"x25519", "secp256r1", "secp384r1", "secp521r1", "x448", "brainpoolP256r1", "brainpoolP384r1", "brainpoolP512r1", "secp256k1", "secp224r1", "secp224k1",
+		"sect233k1", "sect233r1", "sect239k1", "sect283k1", "sect283r1", "sect409k1", "sect409r1", "sect571k1", "sect571r1"} {
+		if !strings.Contains(":"+OfferGroups[OfferTLS12]+":", ":"+g+":") {
+			t.Errorf("tls12 does not name %s", g)
 		}
 	}
 }

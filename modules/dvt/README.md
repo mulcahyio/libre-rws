@@ -227,11 +227,12 @@ negotiates. It sends no DICOM message, HTTP request or token.
 ([plan schema](../../docs/dhf/libredvt/plan-schema.md)).
 
 **Confirmed refusals (v0.4).** At `pq-required` and `cnsa`, LibreDVT does not
-trust one refusal. It offers classical key exchange a second time, with every
-classical TLS 1.3 group of RFC 8446, and then checks that a post-quantum
-connection still works. The report shows these as the `classical-keys` probe
-and a second `pq` or `cnsa` probe, so expect seven probes instead of five. The
-message "refused, but the classical-keys offer was accepted" names the
+trust one refusal. It offers classical key exchange four more times, with a key
+share for every classical TLS 1.3 group OpenSSL 3.5 has (brainpool included),
+and then checks that a post-quantum connection still works. The report shows
+these as the `classical-keys` probes and a second `pq` or `cnsa` probe, so
+expect ten probes instead of five. It stops early when the target accepts one:
+the message "refused, but the classical-keys-3 offer was accepted" names the
 classical group that the target still accepts.
 
 **Refusal alerts (v0.4).** The report shows the TLS alert of each refusal. 40
@@ -252,9 +253,9 @@ dcm4chee-arc-light 5.36.0.
 
 **Limits.** State these in the scope of an audit:
 
-- Not detected: classical groups outside RFC 8446 (such as brainpool), a
-  server that needs a key share for x448 or a finite-field group, and a group
-  accepted on TLS 1.2 only that LibreDVT does not offer there.
+- Not detected: classical key exchange that OpenSSL 3.5 cannot offer, for
+  example the Chinese SM2 and Russian GOST groups, or a server that accepts
+  only curves, keys or ciphers below OpenSSL's default security level.
 - LibreDVT's own DICOM and DICOMweb connections do not offer
   SecP384r1MLKEM1024. Against a target that accepts only that group, `echo`
   and the other steps cannot connect, even when `cnsa` passes.

@@ -181,12 +181,13 @@ must have TLS (a `tls` block or an `https` base URL). The step fails with
 an engine error when the OpenSSL check of DVT-SRS-160 fails. What each
 level requires is in DVT-SRS-168; a refused `classical` probe counts only
 after a completed `pq` or `cnsa` probe in the same step. At `pq-required`
-and `cnsa` two more probes confirm it: `classical-keys` must be refused too,
-and a repeated `pq` or `cnsa` probe must complete after it (DVT-SRS-174). The `cnsa` probe
+and `cnsa` up to five more probes confirm it: `classical-keys` and
+`classical-keys-2` to `-4` must be refused too, and a repeated `pq` or `cnsa`
+probe must complete after them (DVT-SRS-174). The `cnsa` probe
 offers SecP384r1MLKEM1024 and MLKEM1024 with the TLS 1.3 suite
 TLS_AES_256_GCM_SHA384 only, and the `cnsa` level checks the negotiated
-group and cipher separately (DVT-SRS-186). The `tls12` probe offers the
-classical groups on TLS 1.2 only. At `compatible` and `pq-preferred` a
+group and cipher separately (DVT-SRS-186). The `tls12` probe offers
+classical curves on TLS 1.2 only. At `compatible` and `pq-preferred` a
 classical handshake the target accepted is a warning that names the TLS
 version (`tls_pq.classical_tls13_accepted`,
 `tls_pq.classical_tls12_accepted`); at `pq-required` and `cnsa` the

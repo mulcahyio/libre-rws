@@ -35,6 +35,7 @@
 | 1.20 | 2026-12-27 | Entry 78 added: conformance statement 0.1 to 0.3 approved | Claude, on Patrick Mulcahy's approval of 2026-12-27 |
 | 1.21 | 2026-12-27 | Entry 79 added: 0.4 is split; Storage Commitment, the emulators and certificate management move to 0.5. Entries 29, 40, 41 and 49 marked where it changes them | Claude, on Patrick Mulcahy's decision of 2026-12-27 |
 | 1.22 | 2026-12-27 | Entry 80 added: wording of the split approved | Claude, on Patrick Mulcahy's approval of 2026-12-27 |
+| 1.23 | 2026-12-28 | Entry 81 added: wording of the wider classical offers approved | Claude, on Patrick Mulcahy's approval of 2026-12-28 |
 
 ## Rules
 
@@ -415,3 +416,11 @@ Source of entry 80: Patrick Mulcahy on 2026-12-27 (23:32 UTC), in the Claude ses
 | # | Decision | Status | Where applied |
 |---|---|---|---|
 | 80 | The wording of PR #126 is approved: DVT-SRS-190 and -193 to -198 (now for `mwl` and `mpps`, `Active`), DVT-SRS-199 (new, Draft, for 0.5) and version 0.4 of the conformance statement | Final | SRS §18, `dicom-conformance-statement.md` |
+
+## Wider classical offers of `tls_pq` (2026-12-28)
+
+Source: Patrick Mulcahy on 2026-12-28, in the Claude session that wrote PR #127, verbatim: "I approve". It answered: "Do you approve this wording, including the conformance statement and crypto inventory entries, and merging PR #127 into `master` once its checks pass?"
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 81 | The wording of PR #127 is approved: DVT-SRS-174 and -189 with their offer definitions, version 0.5 of the conformance statement, and asset A24 with the flagged use of secp256k1 in the cryptography inventory (probe offers only). It approves no tag or release | Final | SRS §14, `dicom-conformance-statement.md`, `cybersecurity.md`, `docs/qms/cryptography-inventory.md` |

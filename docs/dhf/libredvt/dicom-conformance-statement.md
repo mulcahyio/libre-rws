@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | DHF-DVT-DCS |
-| Status | Versions 0.1 to 0.4 approved by Patrick Mulcahy on 2026-12-27 ([decision log](decision-log.md), entries 78 and 80). Not a released labeling document |
+| Status | Versions 0.1 to 0.4 approved by Patrick Mulcahy on 2026-12-27 and version 0.5 on 2026-12-28 ([decision log](decision-log.md), entries 78, 80 and 81). Not a released labeling document |
 | Product | **LibreDVT** (binary `libredvt`), the DICOM validation and test tool of Libre RWS, version **0.4** (release 0.4.0) |
 | Manufacturer | Libre Systems (being formed) |
 | Date | 2026-12-27 |
@@ -346,6 +346,7 @@ Section 5.7.
 | 0.2 | 2026-12-27 | LibreDVT 0.4 (development) | The Storage SCP checks the Called AE Title; development builds with a version number are told apart from the release (sections 3.3.1, 5.2.5, 7.1, 7.2.2) |
 | 0.3 | 2026-12-27 | LibreDVT 0.4 (development) | Checked against the code on every change (section 3.3.3). Attributes in Tables 5-2, 12-1 and 12-2 are written with their full names. No change to what LibreDVT does |
 | 0.4 | 2026-12-27 | LibreDVT 0.4.0 | Scope of release 0.4.0 (decision log, entry 79): Storage Commitment and the emulators are planned for 0.5 (sections 1.2, 3.3, 5.2.6). No change to what LibreDVT does |
+| 0.5 | 2026-12-27 | LibreDVT 0.4.0 | `tls_pq` makes up to ten TLS handshakes, before seven (section 3.3.2) |
 
 ### 3.2 Audience
 
@@ -385,7 +386,7 @@ should know DICOM networking (PS3.4, PS3.7, PS3.8, PS3.18).
 | `associate` | Whatever contexts, roles and asynchronous operations window the plan lists | As the plan states |
 | `mpps` | N-CREATE with an existing UID; N-CREATE that is not IN PROGRESS; N-SET after the final state. `refusals: false` turns this off | 0111H; 0106H; 0110H with Error ID A710H |
 | `tls_reject` | A clear-text A-ASSOCIATE-RQ or HTTP request to a TLS port, a TLS 1.0 or 1.1 handshake, or TLS without a client certificate | Refused |
-| `tls_pq` | Up to seven TLS handshakes with chosen key-exchange groups; no DICOM message or HTTP request | Depends on the level |
+| `tls_pq` | Up to ten TLS handshakes with chosen key-exchange groups; no DICOM message or HTTP request | Depends on the level |
 
 #### 3.3.3 Verification of this statement
 

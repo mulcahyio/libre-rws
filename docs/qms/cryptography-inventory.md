@@ -68,6 +68,7 @@ and L5).
 | A21 | libredcm, librekey | Composite ML-DSA-65 + ECDSA P-384 (SHA-512) | algorithm | signature | keygen, sign, verify | 3 | approved | LibreKey licence v2 signatures, standard build: both halves must verify (`id-MLDSA65-ECDSA-P384-SHA512`, draft-ietf-lamps-pq-composite-sigs-19; Go 1.27 `crypto/mldsa`; issue #84, DCM-SRS-109) |
 | A22 | libredcm, librekey | Composite ML-DSA-87 + ECDSA P-384 (SHA-512) | algorithm | signature | keygen, sign, verify | 5 | approved | LibreKey licence v2 signatures, CNSA build (`id-MLDSA87-ECDSA-P384-SHA512`) |
 | A23 | libredcm, librekey | SHA-512 | algorithm | hash | digest | 0 | approved | Pre-hash of LibreKey licence v2 composite signatures (A21, A22) |
+| A24 | libredvt | ECDH and DHE with other classical groups (probe offers) | algorithm | key-agree | keygen, keyderive | 0 | flagged-accepted | LibreDVT `tls12` and `classical-keys` probe offers only, to find out whether a target accepts them: X448, ffdhe2048 to ffdhe8192, brainpool P256r1/P384r1/P512r1, secp256k1, secp224r1/k1 and the binary curves sect233 to sect571. Never used for DICOM or HTTP data |
 
 **NIST QL** is the NIST post-quantum security category (FIPS 203/204/205):
 
@@ -92,7 +93,7 @@ and L5).
 | `modules/dvt/internal/runner` | crypto/rand, crypto/sha256, crypto/tls, crypto/x509 | A10, A17, A19 |
 | `modules/dvt/internal/store` | crypto/rand, crypto/tls, crypto/x509 | A10, A19 |
 | `modules/dvt/internal/web` | crypto/rand, crypto/subtle | A19, A20 |
-| `modules/dvt/worker` | hashlib, openssl-cli, ssl | A01, A02, A03, A04, A05, A17 |
+| `modules/dvt/worker` | hashlib, openssl-cli, ssl | A01, A02, A03, A04, A05, A17, A24 |
 | `modules/wt/cmd/librewt` | crypto/tls | A01, A02, A03, A04, A05, A06, A07 |
 | `modules/wt/internal/accounts` | crypto/rand, crypto/subtle, golang.org/x/crypto/argon2 | A18, A19, A20 |
 | `modules/wt/internal/dcmclient` | crypto/rand, crypto/tls, crypto/x509 | A01, A02, A03, A10, A19 |
@@ -116,6 +117,7 @@ and L5).
 | `modules/dvt/internal/engine/pq.go` | P-256 | A07 | `default`, `classical` and `tls12` probe offers: a tester must offer what peers accept in order to see it (DVT-SRS-165, -189). Also the group and signature-scheme tables that classify P-256 as flagged |
 | `modules/dvt/internal/engine/pq.go` | SHA-1 | A14 | Recognises SHA-1 certificate signatures in order to flag them (DVT-SRS-167) |
 | `modules/dvt/internal/engine/pq.go` | X25519 | A06 | Probe offers and group tables, as for P-256 |
+| `modules/dvt/internal/engine/pq.go` | secp256k1 | A24 | `tls12` probe offer and group tables: a server that accepts only this curve on TLS 1.2 passed `pq-required` unseen before (DVT-SRS-189, DVT-HAZ-011). The probe sends no DICOM or HTTP data |
 | `modules/dvt/internal/fakepeer/certs.go` | Ed25519 | A11 | Test-peer certificate that the `no-flagged` check must fail (positive control); compiled only into tests |
 | `modules/dvt/internal/fakepeer/certs.go` | P-256 | A12 | Test-peer certificate, positive control as above |
 | `modules/dvt/internal/fakepeer/certs.go` | RSA<3072 | A13 | Test-peer RSA-2048 certificate, positive control as above |
