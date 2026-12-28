@@ -52,9 +52,9 @@ step "SBOM"
 $GO $IMG go run github.com/CycloneDX/cyclonedx-gomod/cmd/cyclonedx-gomod@v1.12.0 mod -licenses -json -output docs/dhf/libredcm/generated/sbom.cdx.json . > "$OUT/sbom.log" 2>&1 && res "PASS ($(python3 -c "import json;print(len(json.load(open('docs/dhf/libredcm/generated/sbom.cdx.json'))['components']))") components)" || res FAIL
 
 step "image build (source build)"
-docker build -q -f deploy/docker/Dockerfile.dicom --build-arg VERSION=$VER --build-arg BUILD_DATE=$DATE -t libre/dcm:$VER . > "$OUT/build.log" 2>&1 && res "PASS image id $(docker inspect -f '{{.Id}}' libre/dcm:$VER)" || res FAIL
+docker build --progress plain -f deploy/docker/Dockerfile.dicom --build-arg VERSION=$VER --build-arg BUILD_DATE=$DATE -t libre/dcm:$VER . > "$OUT/build.log" 2>&1 && res "PASS image id $(docker inspect -f '{{.Id}}' libre/dcm:$VER)" || res FAIL
 step "image build (official build)"
-docker build -q -f deploy/docker/Dockerfile.dicom --build-arg VERSION=$VER --build-arg BUILD_DATE=$DATE --build-arg BUILD_TAGS=official -t libre/dcm:$VER-official . > "$OUT/build-official.log" 2>&1 && res "PASS image id $(docker inspect -f '{{.Id}}' libre/dcm:$VER-official)" || res FAIL
+docker build --progress plain -f deploy/docker/Dockerfile.dicom --build-arg VERSION=$VER --build-arg BUILD_DATE=$DATE --build-arg BUILD_TAGS=official -t libre/dcm:$VER-official . > "$OUT/build-official.log" 2>&1 && res "PASS image id $(docker inspect -f '{{.Id}}' libre/dcm:$VER-official)" || res FAIL
 
 step "LibreDVT engine positive controls (tool validation, SOP-DEV-QMS-0011)"
 # --no-cache-filter: the tests must really run for the record, not come from the build cache.
@@ -62,7 +62,8 @@ docker build --progress plain --no-cache-filter test -f deploy/docker/Dockerfile
 n=$(grep -cE '^#[0-9]+ [0-9.]+ ok ' "$OUT/libredvt-engine-tests.log")
 [ $rc -eq 0 ] && [ "$n" -gt 0 ] && res "PASS ($n packages ok)" || res "FAIL (exit $rc, $n packages ok)"
 step "LibreDVT image build"
-docker build -q -f deploy/docker/Dockerfile.dvt --build-arg VERSION=$VER -t libre/dvt:$VER . > "$OUT/build-libredvt.log" 2>&1 && res "PASS image id $(docker inspect -f '{{.Id}}' libre/dvt:$VER)" || res FAIL
+# Never -q: this build runs the engine tests, and -q hides which test failed (LibreDVT 0.4.0-rc.3, F1).
+docker build --progress plain -f deploy/docker/Dockerfile.dvt --build-arg VERSION=$VER -t libre/dvt:$VER . > "$OUT/build-libredvt.log" 2>&1 && res "PASS image id $(docker inspect -f '{{.Id}}' libre/dvt:$VER)" || res FAIL
 
 # ---- system tests on a Docker network ----
 NET=rel-net; docker network rm $NET >/dev/null 2>&1; docker network create $NET >/dev/null
@@ -106,4 +107,9 @@ docker kill -s HUP rel-off >/dev/null; sleep 2; docker logs rel-off > "$OUT/offi
 res "configuration reloaded lines after ack: $(grep -c 'configuration reloaded' "$OUT/official.log")"
 docker run --rm --network $NET curlimages/curl:latest -s http://rel-off:8081/version > "$OUT/version-official-acked.json" 2>&1; res "/version after ack: $(cat "$OUT/version-official-acked.json")"
 docker rm -f rel-off >/dev/null; docker network rm $NET >/dev/null
+step "Images saved (docs/qms/release-checklist.md)"
+for i in libre/dcm:$VER libre/dcm:$VER-official libre/dvt:$VER; do
+  f="$OUT/images/$(echo "$i" | tr '/:' '--').docker.tar.gz"; mkdir -p "$OUT/images"
+  (set -o pipefail; docker save "$i" | gzip > "$f") && res "PASS $i $(sha256sum "$f" | cut -d' ' -f1)" || res "FAIL $i"
+done
 step "done"

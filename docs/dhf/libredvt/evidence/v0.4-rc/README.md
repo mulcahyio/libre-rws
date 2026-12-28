@@ -153,3 +153,16 @@ Changes after rc.1; the results above are those of rc.1 and stay as they are.
   installed.
 - The image differs from rc.1, so a release needs an rc.2 with the image checks
   repeated.
+
+## Correction (2026-12-28)
+
+Written by Claude at Patrick Mulcahy's request, after an internal check of the
+evidence. The text above is unchanged.
+
+"The released image was not kept" (*What was tested*) is wrong. The released
+`libre/dvt:0.3.0` was still on the build computer. Its image ID,
+`sha256:11a7e808aa2f92c4a1530a9cb60c8a074a1bf66b2f1c73c7ff27af9f0ed17e59`, is
+the one in the signed 0.3.0 release record. It is now saved outside Docker (see the
+[records index](../../../../qms/records-index.md)). The GitHub runners had no access to
+it, so the comparisons of rc.1 to rc.3 used the rebuilt image. The comparisons in
+`v0.4-mwl`, `v0.4-mwl-rad5` and `v0.4-mpps` used the released one.

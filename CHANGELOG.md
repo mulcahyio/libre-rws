@@ -14,6 +14,11 @@ QMS and retrospective design-file work for LibreDCM (Kanban board
 LibreDCM's behaviour unless stated.
 
 ### Added
+- **QMS: evidence can't get lost unnoticed.** `release-verify.sh` no longer builds in
+  quiet mode, which hid the name of a failed test in LibreDVT 0.4.0-rc.3, and saves
+  the images it built. A test refuses quiet builds in scripts and workflows. The
+  release checklist asks for full build logs, saved images, CI results and the
+  offline mirror.
 - **LibreDVT: a fast rejection is shown as a rejection.** When a server rejected or
   aborted an association at once, a step could report "association aborted" or "no
   response" instead (race in pynetdicom 3.0.4). The step failed either way.
