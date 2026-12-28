@@ -27,6 +27,8 @@ Repeat a saved `tls_pq` run before relying on an old result.
 - A Java server that accepts only post-quantum connections can now pass.
 - The certificates of Java 27 servers are read.
 - The built-in Storage SCP accepts only its own Called AE Title.
+- A server that rejects an association at once is now always shown as rejecting it
+  (after rc.2).
 
 ## Known limits
 

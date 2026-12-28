@@ -965,7 +965,31 @@ def _describe(err):
 
 
 def _associate(ae, a, contexts=None, handlers=()):
-    """Request an association; with --tls over the one TLS context factory
+    """Request an association and keep the target's refusal as it was received.
+
+    pynetdicom 3.0.4 can lose an answer that comes at once: when the network
+    thread has read an A-ASSOCIATE-RJ or A-ABORT and closed the socket before
+    the requesting thread checks the connection, the library takes this for a
+    failed connection and reports "aborted" (ACSE._negotiate_as_requestor)."""
+    from pynetdicom import evt
+    from pynetdicom.pdu import A_ABORT_RQ, A_ASSOCIATE_RJ
+
+    refusals = []
+
+    def on_pdu(event):
+        if isinstance(event.pdu, (A_ASSOCIATE_RJ, A_ABORT_RQ)):
+            refusals.append(event.pdu)
+
+    assoc = _request_association(ae, a, contexts, [(evt.EVT_PDU_RECV, on_pdu), *handlers])
+    if refusals and not assoc.is_established:
+        assoc.libredvt_refusal = refusals[0].to_primitive()
+        if isinstance(refusals[0], A_ASSOCIATE_RJ):
+            assoc.is_rejected, assoc.is_aborted = True, False
+    return assoc
+
+
+def _request_association(ae, a, contexts, handlers):
+    """The request itself; with --tls over the one TLS context factory
     (DVT-SRS-100..104). TLS facts and errors go into the command's output
     (DVT-SRS-107)."""
     if not getattr(a, "tls", False):
@@ -1770,7 +1794,7 @@ def _workflow_release(assoc, info, xs):
 
 
 def _workflow_not_associated(assoc, answers, info, x, xs, name):
-    a = answers[0] if answers else None
+    a = answers[0] if answers else getattr(assoc, "libredvt_refusal", None)
     result = getattr(a, "result", None)
     if assoc.is_rejected and result:
         info["result"] = "rejected"

@@ -412,8 +412,8 @@ Terms used below:
 
 ## 23. Known risks
 
-Added 2026-12-28 from decision-log entry 85. DRAFT, waiting for approval of the
-wording; `Active` so that the tests are traced.
+Added 2026-12-28 from decision-log entry 85; wording approved the same day (entry
+86).
 
 | ID | Requirement | Status | Tool hazard | Acceptance criteria |
 |---|---|---|---|---|

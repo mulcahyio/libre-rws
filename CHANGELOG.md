@@ -14,6 +14,9 @@ QMS and retrospective design-file work for LibreDCM (Kanban board
 LibreDCM's behaviour unless stated.
 
 ### Added
+- **LibreDVT: a fast rejection is shown as a rejection.** When a server rejected or
+  aborted an association at once, a step could report "association aborted" or "no
+  response" instead (race in pynetdicom 3.0.4). The step failed either way.
 - **LibreDVT: known risks.** `modules/dvt/KNOWN-RISKS.md` lists the known risks of
   the version with level and possible mitigation. It is in the image, opens from
   every page and with `libredvt risks`, and a warning is shown after login
