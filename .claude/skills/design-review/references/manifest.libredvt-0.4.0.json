@@ -1,0 +1,143 @@
+{
+ "title": "Design review of LibreDVT 0.4.0 (DR-1, DR-2 and DR-3 combined)",
+ "review_types": [
+  "DR-1",
+  "DR-2",
+  "DR-3"
+ ],
+ "design": "LibreDVT 0.4.0, release candidate 0.4.0-rc.3 (code 79c4526)",
+ "module": "LibreDVT",
+ "procedure": "SOP-DEV-QMS-0002 section 6; the three reviews are combined as it allows for a small release",
+ "people": [
+  {
+   "name": "Patrick Mulcahy",
+   "role": "Module lead and QA approver",
+   "independent": false,
+   "note": "Responsible for the work under review"
+  }
+ ],
+ "independence_note": "The role is vacant (decision D5). SOP-DEV-QMS-0002 section 6 requires the independent review to be done later, before the QMS baseline is declared and before any submission.",
+ "coordinator_note": "Claude also wrote much of the code, tests and documents under review.",
+ "items": [
+  {
+   "path": "docs/dhf/libredvt/intended-use.md",
+   "covers": [
+    "intended_use"
+   ]
+  },
+  {
+   "path": "docs/dhf/libredvt/v0.4-plan.md",
+   "covers": []
+  },
+  {
+   "path": "docs/dhf/libredvt/SRS.md",
+   "covers": [
+    "requirements"
+   ]
+  },
+  {
+   "path": "docs/dhf/libredvt/architecture.md",
+   "covers": [
+    "architecture"
+   ]
+  },
+  {
+   "path": "docs/dhf/libredvt/risk-management.md",
+   "covers": [
+    "risk_analysis",
+    "risk_file",
+    "risk_report"
+   ]
+  },
+  {
+   "path": "docs/dhf/libredvt/cybersecurity.md",
+   "covers": [
+    "cybersecurity",
+    "vulnerabilities"
+   ]
+  },
+  {
+   "path": "docs/dhf/libredvt/decision-log.md",
+   "covers": []
+  },
+  {
+   "path": "docs/releases/libredvt-v0.4.0-record.md",
+   "covers": [
+    "release_record",
+    "anomalies"
+   ]
+  },
+  {
+   "path": "docs/dhf/libredvt/evidence/v0.4-rc3/README.md",
+   "covers": [
+    "system_test",
+    "test_results"
+   ]
+  },
+  {
+   "path": "docs/dhf/libredvt/evidence/v0.4-rc3/02-trace-evidence.md",
+   "covers": [
+    "trace",
+    "test_results"
+   ]
+  },
+  {
+   "path": "docs/dhf/libredvt/evidence/v0.4-rc3/03a-failed-build.log",
+   "covers": [
+    "test_results"
+   ]
+  },
+  {
+   "path": "docs/dhf/libredvt/evidence/v0.4-rc3/03-repeat.log",
+   "covers": [
+    "test_results"
+   ]
+  },
+  {
+   "path": "docs/dhf/libredvt/evidence/v0.4-rc3/system/summary.txt",
+   "covers": [
+    "system_test"
+   ]
+  },
+  {
+   "path": "docs/dhf/libredvt/evidence/v0.4-rc2/README.md",
+   "covers": [
+    "system_test"
+   ]
+  },
+  {
+   "path": "docs/dhf/libredvt/evidence/v0.4-rc/README.md",
+   "covers": [
+    "system_test",
+    "vulnerabilities"
+   ]
+  },
+  {
+   "path": "modules/dvt/KNOWN-RISKS.md",
+   "covers": [
+    "labeling"
+   ]
+  },
+  {
+   "path": "modules/dvt/README.md",
+   "covers": [
+    "labeling"
+   ]
+  },
+  {
+   "path": "docs/dhf/libredvt/dicom-conformance-statement.md",
+   "covers": [
+    "labeling"
+   ]
+  },
+  {
+   "path": "docs/releases/libredvt-v0.4.0-rc.3.md",
+   "covers": [
+    "labeling"
+   ]
+  }
+ ],
+ "not_supplied": {
+  "sbom": "Made for rc.3 (docs/dhf/libredvt/evidence/v0.4-rc3/system/libredvt-0.4.0-rc.3-image-sbom.cdx.json, 208 kB, machine-readable). The vulnerability assessment made from the image is supplied."
+ }
+}

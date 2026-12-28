@@ -31,14 +31,23 @@ Find out which design, which stage (`DR-1`, `DR-2`, `DR-3`, or several for a sma
 
 ### 2. Check access to the three models
 
-Copy `references/panel.example.json` and run `models CONFIG`. It lists what each service offers. Pick each vendor's most capable general model from that list, not from memory, because names change. Tell the user which three you picked.
+The panel uses the sign-ins that Hermes already has on the user's computer, the same way as the user's critical-review skill, so nobody has to enter a key:
 
-- Blocked host or missing key: in a cloud session use `update_environment` for hosts and `request_credential` for keys (`api.openai.com` and `api.x.ai`: Authorization, Bearer; `generativelanguage.googleapis.com`: header `x-goog-api-key`, no prefix). Never ask for a key in the chat or write one to a file. On the user's own computer the script reads `OPENAI_API_KEY`, `XAI_API_KEY` and `GEMINI_API_KEY`.
-- With one OpenRouter key, `"api": "openrouter"` works for all three. The record then shows that route.
+| Reviewer | Connection |
+|---|---|
+| ChatGPT | `"api": "hermes", "provider": "openai-codex"`: the ChatGPT sign-in in Hermes |
+| Grok | `"api": "hermes", "provider": "xai-oauth"`: the SuperGrok or X Premium+ sign-in in Hermes |
+| Gemini | `"api": "gemini"`: `GEMINI_API_KEY`, else the Gemini key in Hermes's store (`~/.hermes/auth.json`) |
+
+These sign-ins exist only on that computer, so run the review there. Never copy a sign-in or key to another machine, print it or write it to a file, and don't open `auth.json` yourself; the script reads what it needs. If a sign-in is missing, the user adds it in their own terminal: `hermes auth add xai-oauth` or `hermes auth add openai-codex`.
+
+Copy `references/panel.example.json`, fill in the models and run `models CONFIG`. For Gemini it lists what the service offers; for the Hermes seats it asks a one-word question. Pick each vendor's most capable general model that the account offers (`hermes model` shows them), not one from memory, because names change. Tell the user which three you picked.
+
+Without Hermes, `"api"` can also be `openai`, `xai` or `openrouter` with a key in `OPENAI_API_KEY`, `XAI_API_KEY` or `OPENROUTER_API_KEY`. In a cloud session use `request_credential` instead. Never ask for a key in the chat.
 
 ### 3. Build the packet
 
-Write a manifest like `references/manifest.example.json`, then:
+Write a manifest like `references/manifest.example.json` (`manifest.libredvt-0.4.0.json` is a complete one), then:
 
 `design_review.py packet DIR --repo REPO --commit REV --manifest FILE`
 

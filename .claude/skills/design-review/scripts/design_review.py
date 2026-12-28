@@ -23,8 +23,10 @@ import json
 import os
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -37,7 +39,7 @@ SECRET = re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----\s+[A-Za-z0-9+/]{40}|\bg
                     r"|\bxai-[A-Za-z0-9]{30}|\bAIza[A-Za-z0-9_-]{30}|\bAKIA[A-Z0-9]{16}\b")
 MAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}")
 BASE = {"openai": "https://api.openai.com/v1", "xai": "https://api.x.ai/v1",
-        "gemini": "https://generativelanguage.googleapis.com/v1beta", "openrouter": "https://openrouter.ai/api/v1"}
+        "gemini": "https://generativelanguage.googleapis.com/v1beta/openai", "openrouter": "https://openrouter.ai/api/v1"}
 KEYENV = {"openai": "OPENAI_API_KEY", "xai": "XAI_API_KEY", "gemini": "GEMINI_API_KEY", "openrouter": "OPENROUTER_API_KEY"}
 
 
@@ -70,19 +72,54 @@ def config(path):
     if len(c) != 3 or len({r["name"] for r in c}) != 3 or len({r["vendor"] for r in c}) != 3:
         die("the panel needs three reviewers with different names and vendors")
     for r in c:
-        if r.get("api") not in BASE:
+        if r.get("api") == "hermes":
+            if not r.get("provider"):
+                die(f"{r['name']}: a hermes reviewer needs a provider, such as openai-codex or xai-oauth")
+        elif r.get("api") not in BASE:
             die(f"unknown api {r.get('api')!r} for {r['name']}")
-        if re.search(r"claude|anthropic", (r["vendor"] + r.get("model", "")).lower()):
+        if re.search(r"claude|anthropic", (r["vendor"] + r.get("model", "") + r.get("provider", "")).lower()):
             die("Claude is the coordinator and cannot be a reviewer")
     return c
 
 
+def stored_key(api):
+    """The key from the environment, else for Gemini the one Hermes has stored on this computer. Never printed or saved."""
+    if os.environ.get(KEYENV[api]):
+        return os.environ[KEYENV[api]]
+    pool = pathlib.Path.home() / ".hermes" / "auth.json"
+    if api == "gemini" and pool.exists():
+        e = load(pool).get("credential_pool", {}).get("gemini") or {}
+        e = e[0] if isinstance(e, list) else e
+        key = e.get("access_token") or e.get("api_key") or e.get("key")
+        if key:
+            return key
+    return "set-by-proxy"  # a managed cloud session puts the stored key in on the way out
+
+
+def hermes(r, prompt):
+    """One question through the sign-in Hermes has stored. No tools; without the user's settings, so no other model can step in."""
+    if not shutil.which("hermes"):
+        raise RuntimeError("Hermes is not installed here. Its sign-ins exist only on the computer where it runs.")
+    with tempfile.TemporaryDirectory() as t:
+        q = pathlib.Path(t) / "prompt.md"
+        q.write_text(prompt, encoding="utf-8")
+        try:
+            p = subprocess.run(["hermes", "chat", "--query-file", str(q), "--oneshot", "-Q", "--ignore-user-config", "--ignore-rules",
+                                "--provider", r["provider"], "-m", r["model"], "-t", ""], capture_output=True, text=True, timeout=1800, cwd=t)
+        except subprocess.TimeoutExpired:
+            raise RuntimeError("no answer from Hermes in 30 minutes") from None
+    sid = re.search(r"^session_id:\s*(\S+)", p.stdout + "\n" + p.stderr, re.M)
+    text = re.sub(r"^session_id:.*\n?", "", p.stdout, flags=re.M)
+    if p.returncode or not text.strip():
+        raise RuntimeError(f"Hermes ended with {p.returncode}: {(p.stderr or p.stdout)[-600:]}")
+    return text, None, sid[1] if sid else None, None, {"stdout": p.stdout, "stderr": p.stderr}
+
+
 def http(r, path, body=None):
     api = r["api"]
-    # A managed session replaces this placeholder with the stored key on the way out.
-    key = os.environ.get(KEYENV[api]) or "set-by-proxy"
+    key = stored_key(api)
     head = {"Content-Type": "application/json", "User-Agent": "design-review"}
-    head.update({"x-goog-api-key": key} if api == "gemini" else {"Authorization": "Bearer " + key})
+    head["Authorization"] = "Bearer " + key
     req = urllib.request.Request(r.get("base_url", BASE[api]) + path, headers=head,
                                  data=json.dumps(body).encode() if body is not None else None)
     for attempt in range(4):
@@ -101,13 +138,8 @@ def http(r, path, body=None):
 
 def ask(r, system, prompt):
     """One request without history or tools: (text, model that answered, id, usage, raw)."""
-    if r["api"] == "gemini":
-        d = http(r, f"/models/{r['model']}:generateContent", {
-            "systemInstruction": {"parts": [{"text": system}]}, "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-            "generationConfig": {"responseMimeType": "application/json"}})
-        parts = (d.get("candidates") or [{}])[0].get("content", {}).get("parts", [])
-        text = "".join(p.get("text", "") for p in parts if not p.get("thought"))
-        return text, d.get("modelVersion"), d.get("responseId"), d.get("usageMetadata"), d
+    if r["api"] == "hermes":
+        return hermes(r, system + "\n\n" + prompt)
     if r["api"] == "openai":
         d = http(r, "/responses", {"model": r["model"], "instructions": system, "input": prompt, "store": False})
         text = "".join(c.get("text", "") for o in d.get("output", []) if o.get("type") == "message" for c in o.get("content", []))
@@ -146,7 +178,7 @@ def panel(d, cfg, folder, system, prompt, check):
                 problem = f"{type(e).__name__}: {e}"
                 extra = f"\n\nYour last answer could not be read ({problem}). Give the whole answer again as one JSON object in the stated form."
                 continue
-            save(done, {"reviewer": r["name"], "vendor": r["vendor"], "api": r["api"], "model_requested": r["model"], "model_answered": model,
+            save(done, {"reviewer": r["name"], "vendor": r["vendor"], "api": r["api"] + (f" ({r['provider']} sign-in)" if r["api"] == "hermes" else ""), "model_requested": r["model"], "model_answered": model,
                         "response_id": rid, "time": now(), "usage": usage, "attempts": attempt, "prompt_sha256": sha(system + prompt),
                         "answer": answer})
             return r["name"], None
@@ -472,7 +504,7 @@ def cmd_record(a):
     head("2. Participants")
     rows = [[p["name"], p["role"], p.get("note", "")] for p in m["people"]]
     rows += [[f"Reviewer {k}: {r['vendor']} {r['model_answered'] or r['model_requested']}", "AI reviewer (advisory)",
-              f"API: {r['api']}; asked for {r['model_requested']}; answer {r['response_id']}"] for k, r in sorted(r1.items())]
+              f"Through: {r['api']}; asked for {r['model_requested']}; answer {r['response_id']}" + ("" if r["model_answered"] else "; the service did not report which model answered")] for k, r in sorted(r1.items())]
     rows.append(["Claude (Anthropic)", "Coordinator", "No opinion, vote or finding of its own. " + m.get("coordinator_note", "")])
     table(["Who", "Role", "Note"], rows)
     if not any(p.get("independent") for p in m["people"]):
@@ -549,8 +581,12 @@ def cmd_record(a):
 def cmd_models(a):
     for r in config(a.config):
         try:
-            l = http(r, "/models" + ("?pageSize=1000" if r["api"] == "gemini" else ""))
-            names = [x["name"].removeprefix("models/") for x in l["models"]] if r["api"] == "gemini" else [x["id"] for x in l["data"]]
+            if r["api"] == "hermes":
+                text = ask(r, "Answer with the single word READY.", "Are you there?")[0]
+                print(f"{r['name']}: {r['model']} answers through Hermes: {text.strip()[:60]}")
+                continue
+            l = http(r, "/models")
+            names = [x["id"].removeprefix("models/") for x in l["data"]]
             print(f"{r['name']}: asked for {r['model']!r}, {'available' if r['model'] in names else 'NOT in the list'}\n  " + " ".join(sorted(names)))
         except RuntimeError as e:
             print(f"{r['name']}: {e}")

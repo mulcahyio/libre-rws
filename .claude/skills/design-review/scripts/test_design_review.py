@@ -1,6 +1,7 @@
 """Tests with a local stand-in for the three services. Run: python3 test_design_review.py"""
 import http.server
 import json
+import os
 import pathlib
 import re
 import subprocess
@@ -28,9 +29,7 @@ class Fake(http.server.BaseHTTPRequestHandler):
             self.send_response(401)
             self.end_headers()
             return self.wfile.write(b'{"error":"no key"}')
-        if who == "gemini":
-            system, prompt = body["systemInstruction"]["parts"][0]["text"], body["contents"][0]["parts"][0]["text"]
-        elif who == "openai":
+        if who == "openai":
             system, prompt = body["instructions"], body["input"]
         else:
             system, prompt = body["messages"][0]["content"], body["messages"][1]["content"]
@@ -51,7 +50,7 @@ class Fake(http.server.BaseHTTPRequestHandler):
         else:
             out = {"accurate": True, "corrections": []}
         t = "```json\n" + json.dumps(out) + "\n```"
-        reply = {"gemini": {"candidates": [{"content": {"parts": [{"text": "hidden", "thought": True}, {"text": t}]}}], "modelVersion": "g-1", "responseId": "r1"},
+        reply = {"gemini": {"id": "r1", "model": "g-1", "choices": [{"message": {"content": t}}]},
                  "openai": {"id": "r2", "model": "o-1", "output": [{"type": "reasoning"}, {"type": "message", "content": [{"type": "output_text", "text": t}]}]},
                  "xai": {"id": "r3", "model": "x-1", "choices": [{"message": {"content": t}}]}}[who]
         self.send_response(200)
@@ -69,6 +68,7 @@ class Review(unittest.TestCase):
         threading.Thread(target=self.srv.serve_forever, daemon=True).start()
         self.addCleanup(self.srv.server_close)
         self.addCleanup(self.srv.shutdown)
+        self.env = {**os.environ, "HOME": str(self.t)}
         self.cfg = {"reviewers": [{"name": n, "vendor": "Test " + n, "api": n, "model": "m", "base_url": f"http://127.0.0.1:{self.srv.server_port}/{n}"}
                                   for n in ("gemini", "openai", "xai")]}
         repo = self.t / "repo"
@@ -88,7 +88,7 @@ class Review(unittest.TestCase):
         (self.t / "man.json").write_text(json.dumps(self.man))
         args = [str(self.t / "cfg.json") if x == "CFG" else x for x in a]
         args.insert(1, str(self.t / "d"))
-        p = subprocess.run([sys.executable, TOOL, *args], capture_output=True, text=True)
+        p = subprocess.run([sys.executable, TOOL, *args], capture_output=True, text=True, env=self.env)
         self.assertEqual(p.returncode == 0, ok, p.stdout + p.stderr)
         return p.stdout + p.stderr
 
@@ -125,8 +125,7 @@ class Review(unittest.TestCase):
         prompts = [json.dumps(b) for _, _, _, b in Fake.seen[3:6]]
         self.assertTrue(all("Reviewer A" in p and "Test gemini" not in p for p in prompts))
         heads = {w: {k.lower(): v for k, v in h.items()} for w, _, h, _ in Fake.seen}
-        self.assertIn("x-goog-api-key", heads["gemini"])
-        self.assertTrue(heads["xai"]["authorization"].startswith("Bearer "))
+        self.assertTrue(all(h["authorization"].startswith("Bearer ") for h in heads.values()))
 
     def test_disagreement_is_kept_and_rounds_end(self):
         Fake.mode = {"xai": "stubborn"}
@@ -179,6 +178,41 @@ class Review(unittest.TestCase):
         self.cfg["reviewers"][0]["model"] = "anthropic/claude-x"
         self.packet()
         self.assertIn("cannot be a reviewer", self.run_tool("review", "CFG", ok=False))
+
+    def hermes(self, script):
+        b = self.t / "bin"
+        b.mkdir()
+        (b / "hermes").write_text(f"#!{sys.executable}\n" + script)
+        (b / "hermes").chmod(0o755)
+        self.env["PATH"] = f"{b}:{self.env['PATH']}"
+        self.cfg["reviewers"][1] = {"name": "chatgpt", "vendor": "Test ChatGPT", "api": "hermes", "provider": "openai-codex", "model": "m"}
+
+    def test_hermes_sign_ins(self):
+        # The stand-in passes the question on to the fake service, as Hermes does.
+        self.hermes(f"""import json, sys, urllib.request
+a = sys.argv
+assert "--ignore-user-config" in a and a[a.index("--provider") + 1] == "openai-codex" and a[a.index("-t") + 1] == ""
+q = open(a[a.index("--query-file") + 1]).read()
+body = json.dumps({{"messages": [{{"content": q}}, {{"content": q}}]}}).encode()
+r = json.load(urllib.request.urlopen(urllib.request.Request("http://127.0.0.1:{self.srv.server_port}/xai/x", data=body)))
+print("session_id: s-1")
+print(r["choices"][0]["message"]["content"])
+""")
+        (self.t / ".hermes").mkdir()
+        (self.t / ".hermes" / "auth.json").write_text('{"credential_pool": {"gemini": [{"access_token": "stored-test-key"}]}}')
+        self.env.pop("GEMINI_API_KEY", None)
+        self.to_votes()
+        self.run_tool("vote", "CFG")
+        md, _ = self.finish()
+        self.assertIn("hermes (openai-codex sign-in)", md)
+        self.assertIn("answer s-1", md)
+        self.assertEqual({h["Authorization"] for w, _, h, _ in Fake.seen if w == "gemini"}, {"Bearer stored-test-key"})
+        self.assertFalse([p for p in (self.t / "d").rglob("*") if p.is_file() and "stored-test-key" in p.read_text()])
+
+    def test_hermes_not_signed_in_stops(self):
+        self.hermes("import sys; sys.exit('not signed in')")
+        self.packet()
+        self.assertIn("not signed in", self.run_tool("review", "CFG", ok=False))
 
     def test_changed_summary_needs_a_new_check(self):
         self.to_votes()
