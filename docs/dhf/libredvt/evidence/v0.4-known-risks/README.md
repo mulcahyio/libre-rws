@@ -1,6 +1,6 @@
 # Evidence: known-risks document and warning (0.4.0)
 
-**DRAFT, waiting for approval.** Written 2026-12-28 by Claude. Source:
+**Approved 2026-12-28** (PR #131, decision-log entry 86). Written 2026-12-28 by Claude. Source:
 decision-log entry 85. Requirements DVT-SRS-280 to -283, hazard DVT-HAZ-020.
 
 | Check | Result | File |

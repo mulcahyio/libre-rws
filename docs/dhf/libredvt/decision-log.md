@@ -452,4 +452,13 @@ Source: Patrick Mulcahy on 2026-12-28 (15:50 UTC), verbatim, in another Claude c
 
 Confirmed by Patrick Mulcahy on 2026-12-28 (15:52 UTC, same chat, "Yes, all three"): Accept is remembered until the next LibreDVT version, Close hides the warning until the next login, Read Risk Document opens the file and keeps the warning open; the title is "Known Risks"; each risk gets an ID.
 
-Still proposals: the file lies next to LibreDVT's `README.md`; Accept counts for one browser, for at most one year, and also ends when the document changes; the risk levels and texts in the document.
+Approved with entry 86: the file lies next to LibreDVT's `README.md`; Accept counts for one browser, for at most one year, and also ends when the document changes; the risk levels and texts in the document.
+
+## Known-risks document approved; fast refusals (2026-12-28)
+
+Source: Patrick Mulcahy on 2026-12-28 in this session, verbatim: "Decisions: 1. I approve PR #131 and merging it into master. 2. I approve the "association aborted" fault fix."
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 86 | PR #131 is approved and merged, with the wording of DVT-SRS-280 to -283, the document and its risk levels | Final | `SRS.md` §23, `modules/dvt/KNOWN-RISKS.md` |
+| 87 | The fault that shows a server's fast rejection as "association aborted" is fixed before rc.3. The merge of the fix is not approved yet | Final | `evidence/v0.4-fast-refusal/` |

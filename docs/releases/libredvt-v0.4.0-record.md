@@ -32,7 +32,8 @@ modality and PACS/RIS emulators and certificate management: 0.5.
 - [x] rc.2 built and its image checks repeated, 2026-12-28: all passed
   ([evidence](../dhf/libredvt/evidence/v0.4-rc2/README.md))
 - [ ] rc.3 built and tested: LibreDVT's web interface and the image changed after rc.2
-- [ ] Known-risks document reviewed for 0.4.0; **P** approves its text and levels
+- [x] **P** Known-risks document for 0.4.0, its text and levels approved
+  2026-12-28 (decision-log entry 86)
 - [x] **P** Known vulnerabilities of the image accepted 2026-12-28 (decision-log
   entry 84); assessment in `cybersecurity.md`
   ([evidence](../dhf/libredvt/evidence/v0.4-rc/README.md), F2)
@@ -97,4 +98,5 @@ the effect on a test result.
 | #120 | LibreDVT cannot connect to a target that accepts only SecP384r1MLKEM1024 | yes | Fails, never passes | Release with it; documented |
 | #120 | `cnsa` fails wrongly against LibreDCM at `tls_policy: cnsa` | yes | Wrong failure | Release with it; documented |
 | rc.1, F1 | No test notices when X448 or ffdhe8192 is missing from the first `classical-keys` offer | no | None expected; later offers cover both groups | Fixed: the test compares the whole list |
+| PR #131, CI | A server that rejects or aborts an association at once can be shown as "association aborted" or "no response" (race in pynetdicom 3.0.4) | very likely, same library version | Wrong reason; the step fails either way | Fixed ([evidence](../dhf/libredvt/evidence/v0.4-fast-refusal/README.md)) |
 | [#103](https://github.com/mulcahyio/libre-rws/issues/103) | A client key in OpenSSL's default ML-DSA format is refused with a misleading message | yes | Fails before connecting | Release with it; name it in the release notes |
