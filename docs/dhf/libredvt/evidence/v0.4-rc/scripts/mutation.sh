@@ -8,7 +8,17 @@ G=$1 IMG=$2; mkdir -p "$3"; O=$(cd "$3" && pwd); E=docs/dhf/libredvt/evidence; T
 export TMPDIR=$T
 sed "s#^OUT=.*#OUT=$O/v02#" $E/v0.3-trixie/scripts/mutation-all.sh > "$T/v02.sh"
 case $G in
-v02) bash "$T/v02.sh" "$IMG" ;;
+v02)
+  # The v0.2 scripts run the engine tests as this user on a named cache volume,
+  # which Docker creates for root on a new machine (first run: cards 3 and 4 stopped there).
+  docker run --rm -v rws-gocache:/cache --entrypoint chmod "$IMG" 777 /cache
+  bash "$T/v02.sh" "$IMG"
+  # M15 again: MPPS joined the list of lab-only steps, so its old text no longer matches.
+  sed -e 's/case Store, Move, Qido, Wado, Stow:/case Store, Move, Qido, Wado, Stow, MPPS:/' -e 's/case Store, Move, Qido, Wado:/case Store, Move, Qido, Wado, MPPS:/' \
+    $E/v0.2-foundation/scripts/mutation-check.sh > "$T/m15.sh"
+  git worktree add -q --detach "$T/m15" HEAD
+  (cd "$T/m15" && DVT_WORK="$T/m15w" bash "$T/m15.sh") > "$O/v02/card2-m15-reaimed.log" 2>&1
+  grep '^M15' "$O/v02/card2-m15-reaimed.log"; git worktree remove --force "$T/m15" ;;
 v03) # part 2 of the 0.3 script, then the mutants it had re-aimed
   sed -e "s#^OUT=.*#OUT=$O/v03#" -e '/^echo "== part 1/,/^bash .*rc-mutation-v02/d' $E/v0.3-rc/scripts/mutation-all.sh > "$T/v03.sh"
   bash "$T/v03.sh" "$IMG"
