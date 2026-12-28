@@ -1,0 +1,78 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from storescp.Dockerfile
+#1 transferring dockerfile: 376B done
+#1 WARN: InvalidDefaultArgInFrom: Default value for ARG ${JDK} results in empty or invalid base image name (line 4)
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/dcm4che/dcm4che-tools:5.35.1@sha256:b5a622b6e2050ca24c38788b5defa71347bfc9f76e3aa467266d4d8cc9bbd6ce
+#2 DONE 0.0s
+
+#3 [auth] library/openjdk:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/openjdk:28-ea
+#4 DONE 0.5s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 2B done
+#5 DONE 0.0s
+
+#6 [stage-1 1/2] FROM docker.io/dcm4che/dcm4che-tools:5.35.1@sha256:b5a622b6e2050ca24c38788b5defa71347bfc9f76e3aa467266d4d8cc9bbd6ce
+#6 resolve docker.io/dcm4che/dcm4che-tools:5.35.1@sha256:b5a622b6e2050ca24c38788b5defa71347bfc9f76e3aa467266d4d8cc9bbd6ce 0.0s done
+#6 DONE 0.0s
+
+#7 [jdk 1/2] FROM docker.io/library/openjdk:28-ea@sha256:9615f200d24e380211e9cde2ac35fb430925bc56188f5aab65310b0a1371a969
+#7 resolve docker.io/library/openjdk:28-ea@sha256:9615f200d24e380211e9cde2ac35fb430925bc56188f5aab65310b0a1371a969 0.0s done
+#7 sha256:010d016d91d4479efef72b49d9349b8b57e8a01fe25980a2d9547a9d6df51784 0B / 244.68MB 0.2s
+#7 sha256:4892c4078c30089d697f0858834058107b6c89f83b382bb446d8d470864c94c3 0B / 39.73MB 0.2s
+#7 sha256:372db0471bf554637392ee972efdc5d9087eb8b08b8ef768f8db20199496fde3 16.78MB / 37.67MB 0.2s
+#7 sha256:372db0471bf554637392ee972efdc5d9087eb8b08b8ef768f8db20199496fde3 37.67MB / 37.67MB 0.4s done
+#7 sha256:010d016d91d4479efef72b49d9349b8b57e8a01fe25980a2d9547a9d6df51784 36.70MB / 244.68MB 0.6s
+#7 sha256:4892c4078c30089d697f0858834058107b6c89f83b382bb446d8d470864c94c3 15.73MB / 39.73MB 0.5s
+#7 extracting sha256:372db0471bf554637392ee972efdc5d9087eb8b08b8ef768f8db20199496fde3
+#7 sha256:010d016d91d4479efef72b49d9349b8b57e8a01fe25980a2d9547a9d6df51784 50.33MB / 244.68MB 0.8s
+#7 sha256:4892c4078c30089d697f0858834058107b6c89f83b382bb446d8d470864c94c3 33.55MB / 39.73MB 0.6s
+#7 sha256:4892c4078c30089d697f0858834058107b6c89f83b382bb446d8d470864c94c3 39.73MB / 39.73MB 0.9s done
+#7 sha256:010d016d91d4479efef72b49d9349b8b57e8a01fe25980a2d9547a9d6df51784 67.11MB / 244.68MB 1.1s
+#7 extracting sha256:372db0471bf554637392ee972efdc5d9087eb8b08b8ef768f8db20199496fde3 0.7s done
+#7 sha256:010d016d91d4479efef72b49d9349b8b57e8a01fe25980a2d9547a9d6df51784 83.89MB / 244.68MB 1.2s
+#7 extracting sha256:4892c4078c30089d697f0858834058107b6c89f83b382bb446d8d470864c94c3
+#7 sha256:010d016d91d4479efef72b49d9349b8b57e8a01fe25980a2d9547a9d6df51784 100.66MB / 244.68MB 1.4s
+#7 sha256:010d016d91d4479efef72b49d9349b8b57e8a01fe25980a2d9547a9d6df51784 117.44MB / 244.68MB 1.5s
+#7 sha256:010d016d91d4479efef72b49d9349b8b57e8a01fe25980a2d9547a9d6df51784 131.07MB / 244.68MB 1.7s
+#7 sha256:010d016d91d4479efef72b49d9349b8b57e8a01fe25980a2d9547a9d6df51784 154.14MB / 244.68MB 2.0s
+#7 extracting sha256:4892c4078c30089d697f0858834058107b6c89f83b382bb446d8d470864c94c3 0.7s done
+#7 sha256:010d016d91d4479efef72b49d9349b8b57e8a01fe25980a2d9547a9d6df51784 169.87MB / 244.68MB 2.1s
+#7 sha256:010d016d91d4479efef72b49d9349b8b57e8a01fe25980a2d9547a9d6df51784 187.70MB / 244.68MB 2.3s
+#7 sha256:010d016d91d4479efef72b49d9349b8b57e8a01fe25980a2d9547a9d6df51784 201.33MB / 244.68MB 2.4s
+#7 sha256:010d016d91d4479efef72b49d9349b8b57e8a01fe25980a2d9547a9d6df51784 218.10MB / 244.68MB 2.6s
+#7 sha256:010d016d91d4479efef72b49d9349b8b57e8a01fe25980a2d9547a9d6df51784 233.83MB / 244.68MB 2.7s
+#7 sha256:010d016d91d4479efef72b49d9349b8b57e8a01fe25980a2d9547a9d6df51784 244.68MB / 244.68MB 4.2s done
+#7 extracting sha256:010d016d91d4479efef72b49d9349b8b57e8a01fe25980a2d9547a9d6df51784
+#7 extracting sha256:010d016d91d4479efef72b49d9349b8b57e8a01fe25980a2d9547a9d6df51784 2.1s done
+#7 DONE 6.3s
+
+#8 [jdk 2/2] RUN mv "/usr/java/openjdk-28" /jdk
+#8 DONE 8.5s
+
+#6 [stage-1 1/2] FROM docker.io/dcm4che/dcm4che-tools:5.35.1@sha256:b5a622b6e2050ca24c38788b5defa71347bfc9f76e3aa467266d4d8cc9bbd6ce
+#6 CACHED
+
+#9 [stage-1 2/2] COPY --from=jdk /jdk /opt/jdk
+#9 DONE 2.8s
+
+#10 exporting to image
+#10 exporting layers
+#10 exporting layers 15.3s done
+#10 exporting manifest sha256:a3bf86f6c33ee839a0a48c6b19969c2d0068cbbdc0414e43dd1e9a8f15cd587c done
+#10 exporting config sha256:03f964b9bc1a191f96dd5b9007eea7d442667cd8fb77f085742af97999d0867b done
+#10 exporting attestation manifest sha256:2cbc14d4b9f00b5e7b71809ffa39ae6e4feea5fb5782b697c61a2867e125091c done
+#10 exporting manifest list sha256:4f5536468e883dd960f9e70db760d1387ce1ed1fd957c98434ab49d09b1077b4 done
+#10 naming to docker.io/library/xc-storescp:28 done
+#10 unpacking to docker.io/library/xc-storescp:28
+#10 unpacking to docker.io/library/xc-storescp:28 2.2s done
+#10 DONE 17.5s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - InvalidDefaultArgInFrom: Default value for ARG ${JDK} results in empty or invalid base image name (line 4)

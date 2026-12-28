@@ -1,0 +1,6 @@
+targets:
+  - {name: wl-lab, class: lab, protocol: dimse, host: wl, port: 11112, called_aet: WLM, calling_aet: DVTMOD}
+  - {name: wl-prod, class: production, protocol: dimse, host: wl, port: 11112, called_aet: WLM, calling_aet: DVTMOD}
+  - {name: wl0-lab, class: lab, protocol: dimse, host: wl0, port: 11112, called_aet: WLM, calling_aet: DVTMOD}
+  - {name: ort-lab, class: lab, protocol: dimse, host: ort, port: 4242, called_aet: ORTHANC, calling_aet: DVTMOD}
+  - {name: ort-prod, class: production, protocol: dimse, host: ort, port: 4242, called_aet: ORTHANC, calling_aet: DVTMOD}

@@ -1,0 +1,5 @@
+name: wl-none-minimum
+target: wl-lab
+timeout: 10s
+steps:
+  - {id: q, type: mwl, station_aet: NOBODY, start_date: 20261223, min_items: 1}

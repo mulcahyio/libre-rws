@@ -1,0 +1,566 @@
+Generating random hostid in /etc/hostid: 1764778c
+
+Startup command: exec "Orthanc --verbose /tmp/orthanc.json"
+W1228 05:12:06.247114             MAIN main.cpp:2545] Orthanc version: 1.13.1
+W1228 05:12:06.247194             MAIN main.cpp:2550] This binary includes the following patch to a third-party library: civetweb-1.16.patch
+I1228 05:12:06.247200             MAIN main.cpp:2582] Architecture: 64-bit, little endian
+W1228 05:12:06.248416             MAIN OrthancConfiguration.cpp:79] Reading the configuration file: /tmp/orthanc.json
+W1228 05:12:06.248590             MAIN OrthancConfiguration.cpp:791] The paths in the Orthanc configuration will be interpreted relative to folder: /tmp
+I1228 05:12:06.248709             MAIN Toolbox.cpp:1917] Using locale: "en_US.UTF-8" for case-insensitive comparison of strings
+I1228 05:12:06.249272             MAIN Toolbox.cpp:2248] OpenSSL version: OpenSSL 3.5.9 29 Sep 2026
+I1228 05:12:06.249982             MAIN FromDcmtkBridge.cpp:1193] (dicom) Using DCMTK version: 371
+I1228 05:12:06.250041             MAIN FromDcmtkBridge.cpp:1201] (dicom) Loading the embedded dictionaries
+I1228 05:12:06.257288             MAIN FromDcmtkBridge.cpp:1213] (dicom) Loading the embedded dictionary of private tags
+I1228 05:12:06.264316             MAIN FromDcmtkBridge.cpp:3473] (dicom) Registering JPEG Lossless codecs in DCMTK
+I1228 05:12:06.264356             MAIN FromDcmtkBridge.cpp:3481] (dicom) Registering JPEG codecs in DCMTK
+I1228 05:12:06.264376             MAIN FromDcmtkBridge.cpp:3488] (dicom) Registering RLE codecs in DCMTK
+I1228 05:12:06.264386             MAIN OrthancFramework.cpp:98] (dicom) Your version of DCMTK (371) matches or exceeds the recommended version for this version of Orthanc (371)
+I1228 05:12:06.264399             MAIN Enumerations.cpp:2458] Default encoding for DICOM was changed to: Latin1
+I1228 05:12:06.272355             MAIN OrthancInitialization.cpp:391] Calling mallopt(M_ARENA_MAX, 5)
+W1228 05:12:06.272508             MAIN main.cpp:1037] Loading plugin(s) from: "/run/orthanc/plugins"
+W1228 05:12:06.272533             MAIN PluginsManager.cpp:259] Inexistent path to plugins: /run/orthanc/plugins
+W1228 05:12:06.272539             MAIN main.cpp:1037] Loading plugin(s) from: "/usr/share/orthanc/plugins"
+I1228 05:12:06.272558             MAIN PluginsManager.cpp:306] (plugins) Scanning folder /usr/share/orthanc/plugins for plugins
+I1228 05:12:06.272632             MAIN PluginsManager.cpp:329] (plugins) Found a shared library: "/usr/share/orthanc/plugins/libOrthancExplorer2.so"
+W1228 05:12:06.279737             MAIN PluginsManager.cpp:287] Registering plugin 'orthanc-explorer-2' (version 1.15.1)
+W1228 05:12:06.280163             MAIN PluginsManager.cpp:159] Root URI to the Orthanc-Explorer 2 application: /ui/
+I1228 05:12:06.280177             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /ui/app/customizable/custom.css
+I1228 05:12:06.280195             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /ui/app/assets/(.*)
+I1228 05:12:06.280207             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /ui/app/index.html
+I1228 05:12:06.280217             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /ui/app/token-landing.html
+I1228 05:12:06.280226             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /ui/app/retrieve-and-view.html
+I1228 05:12:06.280237             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /ui/app/inbox.html
+I1228 05:12:06.280244             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /ui/app/favicon.ico
+I1228 05:12:06.280250             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /ui/app/(.*)
+I1228 05:12:06.280257             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /ui/app
+I1228 05:12:06.280263             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /ui/api/configuration
+I1228 05:12:06.280270             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /ui/api/pre-login-configuration
+I1228 05:12:06.280279             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /
+I1228 05:12:06.280288             MAIN OrthancPlugins.cpp:3089] (plugins) Plugin has registered an OnChange callback
+I1228 05:12:06.280362             MAIN PluginsManager.cpp:329] (plugins) Found a shared library: "/usr/share/orthanc/plugins/libOrthancDicomWeb.so"
+W1228 05:12:06.280896             MAIN PluginsManager.cpp:287] Registering plugin 'dicom-web' (version 1.24)
+W1228 05:12:06.280924             MAIN dicom-web:/Plugin.cpp:619] Performance warning in DICOMweb: The plugin was compiled against Orthanc SDK <= 1.5.6. STOW and WADO chunked transfers will be entirely stored in RAM.
+I1228 05:12:06.281037             MAIN dicom-web:/Configuration.cpp:336] The DICOMweb plugin reads the DICOMweb servers from the configuration file
+W1228 05:12:06.281048             MAIN dicom-web:/Plugin.cpp:641] URI to the DICOMweb REST API: /dicom-web/
+I1228 05:12:06.281053             MAIN OrthancPlugins.cpp:3062] (plugins) Plugin has registered a REST callback for chunked streams on: /dicom-web/studies
+I1228 05:12:06.281062             MAIN OrthancPlugins.cpp:3062] (plugins) Plugin has registered a REST callback for chunked streams on: /dicom-web/studies/([^/]*)
+I1228 05:12:06.281071             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/instances
+I1228 05:12:06.281078             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/series
+I1228 05:12:06.281085             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/instances
+I1228 05:12:06.281093             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/metadata
+I1228 05:12:06.281101             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/series
+I1228 05:12:06.281108             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/series/([^/]*)
+I1228 05:12:06.281118             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/series/([^/]*)/instances
+I1228 05:12:06.281127             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/series/([^/]*)/instances/([^/]*)
+I1228 05:12:06.281137             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/series/([^/]*)/instances/([^/]*)/bulk/(.*)
+I1228 05:12:06.281148             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/series/([^/]*)/instances/([^/]*)/metadata
+I1228 05:12:06.281160             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/series/([^/]*)/metadata
+I1228 05:12:06.281169             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/series/([^/]*)/instances/([^/]*)/frames
+I1228 05:12:06.281180             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/series/([^/]*)/instances/([^/]*)/frames/([^/]*)
+I1228 05:12:06.281191             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/servers
+I1228 05:12:06.281199             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/servers/([^/]*)
+I1228 05:12:06.281206             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/servers/([^/]*)/retrieve
+I1228 05:12:06.281214             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/servers/([^/]*)/wado
+I1228 05:12:06.281222             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/servers/([^/]*)/stow
+I1228 05:12:06.281231             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/servers/([^/]*)/get
+I1228 05:12:06.281238             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/servers/([^/]*)/qido
+I1228 05:12:06.281246             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/servers/([^/]*)/delete
+I1228 05:12:06.281254             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/app/libs/(.*)
+I1228 05:12:06.281260             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/info
+I1228 05:12:06.281267             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/rendered
+I1228 05:12:06.281275             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/series/([^/]*)/rendered
+I1228 05:12:06.281284             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/series/([^/]*)/instances/([^/]*)/rendered
+I1228 05:12:06.281295             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/series/([^/]*)/instances/([^/]*)/frames/([^/]*)/rendered
+I1228 05:12:06.281308             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/thumbnail
+I1228 05:12:06.281316             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/series/([^/]*)/thumbnail
+I1228 05:12:06.281333             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/series/([^/]*)/instances/([^/]*)/thumbnail
+I1228 05:12:06.281345             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/series/([^/]*)/instances/([^/]*)/frames/([^/]*)/thumbnail
+I1228 05:12:06.281358             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /studies/([^/]*)/update-dicomweb-cache
+I1228 05:12:06.281366             MAIN OrthancPlugins.cpp:3089] (plugins) Plugin has registered an OnChange callback
+I1228 05:12:06.281370             MAIN OrthancPlugins.cpp:3326] (plugins) Plugin has registered a callback to refresh its metrics
+I1228 05:12:06.281380             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/app/client/(.*)
+W1228 05:12:06.281492             MAIN dicom-web:/Plugin.cpp:754] DICOMweb public root: /dicom-web/
+W1228 05:12:06.281551             MAIN dicom-web:/Plugin.cpp:756] The DICOMweb plugin will use 1 threads to load DICOM files for WADO-RS queries
+W1228 05:12:06.281587             MAIN dicom-web:/Plugin.cpp:770] URI to the WADO-URI API: /wado
+I1228 05:12:06.281616             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /wado
+I1228 05:12:06.281661             MAIN PluginsManager.cpp:329] (plugins) Found a shared library: "/usr/share/orthanc/plugins/libOrthancGdcm.so"
+W1228 05:12:06.292707             MAIN PluginsManager.cpp:287] Registering plugin 'gdcm' (version 1.8)
+I1228 05:12:06.292939             MAIN PluginsManager.cpp:163] (plugins) Initializing the decoder/transcoder of medical images using GDCM
+W1228 05:12:06.293070             MAIN PluginsManager.cpp:159] Gdcm.RestrictTransferSyntaxes configuration is set and not empty, Orthanc will use GDCM to transcode SOME transfer syntaxes:
+W1228 05:12:06.293102             MAIN PluginsManager.cpp:159] Orthanc will use GDCM to decode transfer syntax: 1.2.840.10008.1.2.4.90
+W1228 05:12:06.293127             MAIN PluginsManager.cpp:159] Orthanc will use GDCM to decode transfer syntax: 1.2.840.10008.1.2.4.91
+W1228 05:12:06.293155             MAIN PluginsManager.cpp:159] Orthanc will use GDCM to decode transfer syntax: 1.2.840.10008.1.2.4.92
+W1228 05:12:06.293192             MAIN PluginsManager.cpp:159] Orthanc will use GDCM to decode transfer syntax: 1.2.840.10008.1.2.4.93
+W1228 05:12:06.293228             MAIN PluginsManager.cpp:159] Throttling GDCM to 4 concurrent thread(s)
+W1228 05:12:06.293252             MAIN PluginsManager.cpp:159] Version of GDCM: 3.0.24
+I1228 05:12:06.293275             MAIN OrthancPlugins.cpp:3228] (plugins) Plugin has registered a callback to decode DICOM images (1 decoder(s) now active)
+I1228 05:12:06.293307             MAIN OrthancPlugins.cpp:3241] (plugins) Plugin has registered a callback to transcode DICOM images (1 transcoder(s) now active)
+W1228 05:12:06.293351             MAIN OrthancInitialization.cpp:442] SQLite index directory: /var/lib/orthanc/db
+W1228 05:12:06.293807             MAIN OrthancInitialization.cpp:529] Storage directory: /var/lib/orthanc/db
+I1228 05:12:06.296683             MAIN SQLiteDatabaseWrapper.cpp:2805] Creating the database
+I1228 05:12:06.300271             MAIN SQLiteDatabaseWrapper.cpp:2827] Version of the Orthanc database: 6
+W1228 05:12:06.300481             MAIN HttpClient.cpp:1210] HTTPS will use the CA certificates from this file: "/etc/ssl/certs/ca-certificates.crt"
+I1228 05:12:06.300497             MAIN HttpClient.cpp:517] (http) Setting the default timeout for HTTP client connections: 60 seconds
+I1228 05:12:06.300505             MAIN HttpClient.cpp:501] (http) Setting the default proxy for HTTP client connections: 
+I1228 05:12:06.300516             MAIN DicomAssociationParameters.cpp:398] (dicom) Default timeout for DICOM connections if Orthanc acts as SCU (client): 10 seconds (0 = no timeout)
+I1228 05:12:06.300582             MAIN DcmtkTranscoder.cpp:80] Default quality for lossy transcoding using DCMTK is set to: 90
+I1228 05:12:06.300819             MAIN LuaJobManager.cpp:69] (lua) Lua: DICOM associations will be closed after 5 seconds of inactivity
+I1228 05:12:06.300934         DB-FLUSH ServerIndex.cpp:289] Starting the database flushing thread (sleep = 10 seconds)
+I1228 05:12:06.301170     UNSTABLE-MON ServerIndex.cpp:475] Starting the monitor for stable resources (stable age = 60)
+I1228 05:12:06.301198             MAIN LuaScripting.cpp:998] Initializing Lua for the event handler
+W1228 05:12:06.301312             MAIN LuaContext.cpp:95] Lua says: Lua toolbox installed
+I1228 05:12:06.301323             MAIN LuaJobManager.cpp:69] (lua) Lua: DICOM associations will be closed after 5 seconds of inactivity
+I1228 05:12:06.301394             MAIN LuaScripting.cpp:998] Initializing Lua for the event handler
+W1228 05:12:06.301509             MAIN LuaContext.cpp:95] Lua says: Lua toolbox installed
+I1228 05:12:06.301818             MAIN ServerContext.cpp:637] Automated transcoding of incoming DICOM instances is disabled
+I1228 05:12:06.301908             MAIN ServerContext.cpp:644] (dicom) Deidentification of log contents (notably for DIMSE queries) is enabled
+I1228 05:12:06.302002             MAIN ServerContext.cpp:648] (dicom) Version of DICOM standard used for deidentification is 2023b
+I1228 05:12:06.302223             MAIN ServerContext.cpp:667] (dicom) Preferred transfer syntax for Orthanc C-STORE SCU: 1.2.840.10008.1.2.1
+I1228 05:12:06.302688             MAIN ServerContext.cpp:711] Starting memory trimming thread at 30 seconds interval
+W1228 05:12:06.302907             MAIN ServerContext.cpp:526] Performance option "MaximumStorageCacheSize" is not defined in your configuration, setting it to 128MB. Depending on the available memory on the system, you may want to adapt this value.
+W1228 05:12:06.302920             MAIN ServerContext.cpp:757] Performance option "StorageLoaderThreadsCount" is not defined in your configuration, setting it to 4, based on the "ConcurrentJobs" option clamped to the range [4,50]
+I1228 05:12:06.302929             MAIN ServerContext.cpp:769] Performance option "TranscoderThreadsCount" is set to 4
+I1228 05:12:06.302934             MAIN ServerContext.cpp:772] Performance option "DicomParserThreadsCount" is set to 2
+W1228 05:12:06.302940             MAIN ServerContext.cpp:526] Performance option "StorageMemoryCapacity" is not defined in your configuration, setting it to 512MB. Depending on the available memory on the system, you may want to adapt this value.
+W1228 05:12:06.302945             MAIN ServerContext.cpp:526] Performance option "DicomParserMemoryCapacity" is not defined in your configuration, setting it to 256MB. Depending on the available memory on the system, you may want to adapt this value.
+W1228 05:12:06.302950             MAIN ServerContext.cpp:526] Performance option "DicomParserCacheSize" is not defined in your configuration, setting it to 256MB. Depending on the available memory on the system, you may want to adapt this value.
+W1228 05:12:06.302955             MAIN ServerContext.cpp:526] Performance option "TranscoderMemoryCapacity" is not defined in your configuration, setting it to 256MB. Depending on the available memory on the system, you may want to adapt this value.
+W1228 05:12:06.302960             MAIN ServerContext.cpp:526] Performance option "TranscoderCacheSize" is not defined in your configuration, setting it to 256MB. Depending on the available memory on the system, you may want to adapt this value.
+W1228 05:12:06.302966             MAIN ServerContext.cpp:526] Performance option "SequentialDicomReaderWindowCapacity" is not defined in your configuration, setting it to 128MB. Depending on the available memory on the system, you may want to adapt this value.
+W1228 05:12:06.302970             MAIN ServerContext.cpp:783] Performance option "SequentialDicomReaderThreadsCount" is not defined in your configuration, setting it to the same value as "StorageLoaderThreadsCount": 4
+W1228 05:12:06.302975             MAIN ServerContext.cpp:806] Performance option "SequentialDicomReaderWindowSize" is not defined in your configuration, setting it to 4
+W1228 05:12:06.303661             MAIN ServerContext.cpp:1003] Patient level is enabled
+W1228 05:12:06.303740             MAIN ServerContext.cpp:994] Disk compression is disabled
+I1228 05:12:06.303747             MAIN ServerContext.cpp:1919] Storing MD5 for attachments: yes
+W1228 05:12:06.303754             MAIN ServerIndex.cpp:402] No limit on the number of stored patients
+W1228 05:12:06.303868             MAIN ServerIndex.cpp:422] No limit on the size of the storage area
+I1228 05:12:06.304225             MAIN ServerContext.cpp:469] The last execution of Orthanc has archived no job
+W1228 05:12:06.304320             MAIN JobsEngine.cpp:280] The jobs engine has started with 2 threads
+I1228 05:12:06.304357             MAIN DicomServer.cpp:142] (dicom) Setting timeout for DICOM connections if Orthanc acts as SCP (server): 30 seconds (0 = no timeout)
+I1228 05:12:06.304559    JOBS-WORKER-0 JobsEngine.cpp:131] (jobs) Worker thread 0 has started
+I1228 05:12:06.304676    JOBS-WORKER-1 JobsEngine.cpp:131] (jobs) Worker thread 1 has started
+I1228 05:12:06.304856             MAIN DicomServer.cpp:430] (dicom) Orthanc SCP will *not* use DICOM TLS
+I1228 05:12:06.304938             MAIN DicomServer.cpp:438] (dicom) The embedded DICOM server will use 4 threads
+W1228 05:12:06.305190             MAIN main.cpp:1531] DICOM server listening with AET ORTHANC on port: 4242
+I1228 05:12:06.305235             MAIN HttpServer.cpp:1784] (http) This Orthanc server uses CivetWeb as its embedded HTTP server
+I1228 05:12:06.305246             MAIN HttpServer.cpp:2364] (http) The embedded HTTP server will use 50 threads
+I1228 05:12:06.305253             MAIN HttpServer.cpp:2200] (http) HTTP keep alive is enabled
+I1228 05:12:06.305258             MAIN HttpServer.cpp:2214] (http) HTTP keep alive Timeout is now 1 seconds
+W1228 05:12:06.305263             MAIN HttpServer.cpp:2283] HTTP compression is disabled
+I1228 05:12:06.305268             MAIN HttpServer.cpp:2377] (http) TCP_NODELAY for the HTTP sockets is set to true
+I1228 05:12:06.305273             MAIN HttpServer.cpp:2397] (http) Request timeout in the HTTP server is set to 30 seconds
+W1228 05:12:06.305278             MAIN main.cpp:1207] Limiting the maximum body size in HTTP requests to 8192MB
+W1228 05:12:06.305283             MAIN main.cpp:1219] Limiting on the maximum file size uncompressed from ZIP/gzip archives to 4096MB
+W1228 05:12:06.306475             MAIN main.cpp:1239] ====> Remote access is enabled while user authentication is explicitly disabled, your setup is POSSIBLY INSECURE <====
+I1228 05:12:06.306498             MAIN HttpServer.cpp:2162] (http) Minimal accepted version of SSL/TLS protocol: TLS1.2
+I1228 05:12:06.306504             MAIN main.cpp:1320] (http) No configuration option "SslCiphersAccepted", will accept the FIPS 140-2 ciphers
+I1228 05:12:06.306511             MAIN HttpServer.cpp:2188] (http) List of accepted SSL ciphers: ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-ECDSA-AES256-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-SHA384:ECDHE-RSA-AES128-SHA256:ECDHE-RSA-AES128-SHA:ECDHE-RSA-AES256-SHA:DHE-RSA-AES256-SHA:DHE-RSA-AES128-SHA:AES256-SHA:AES128-SHA
+I1228 05:12:06.306518             MAIN main.cpp:1356] Version of Lua: Lua 5.4
+W1228 05:12:06.306524             MAIN main.cpp:1367] Remote LUA script execution is disabled
+W1228 05:12:06.306530             MAIN main.cpp:1379] REST API cannot write to the file system because the "RestApiWriteToFileSystemEnabled" configuration is set to false.  The URI /instances/../export is disabled.  This is the most secure configuration.
+I1228 05:12:06.306574             MAIN HttpServer.cpp:2444] (http) Branching WebDAV bucket at: /webdav
+I1228 05:12:06.306582             MAIN HttpServer.cpp:1840] (http) Starting embedded Web server using Civetweb
+I1228 05:12:06.306908     DICOM-SERVER DicomServer.cpp:67] (dicom) DICOM server started
+I1228 05:12:06.313136             MAIN OrthancWebDav.cpp:1701] Starting the WebDAV upload thread
+W1228 05:12:06.313194             MAIN HttpServer.cpp:2028] HTTP server listening on port: 8042s (HTTPS encryption is enabled, remote access is allowed)
+W1228 05:12:06.313203             MAIN main.cpp:1049] Orthanc has started
+I1228 05:12:06.313220             MAIN OrthancPlugins.cpp:3594] (plugins) Plugin making REST GET call on URI /plugins (built-in API)
+I1228 05:12:06.314572             MAIN OrthancPlugins.cpp:3594] (plugins) Plugin making REST GET call on URI /plugins/dicom-web (built-in API)
+I1228 05:12:06.314648             MAIN OrthancPlugins.cpp:3594] (plugins) Plugin making REST GET call on URI /plugins/gdcm (built-in API)
+I1228 05:12:06.314722             MAIN OrthancPlugins.cpp:3594] (plugins) Plugin making REST GET call on URI /plugins/orthanc-explorer-2 (built-in API)
+I1228 05:12:06.314845             MAIN OrthancPlugins.cpp:3594] (plugins) Plugin making REST GET call on URI /system (built-in API)
+I1228 05:12:06.315187             MAIN dicom-web:/Plugin.cpp:494] Orthanc supports ExtendedFind.
+I1228 05:12:06.315257             MAIN LuaScripting.cpp:1108] Starting the Lua engine
+I1228 05:12:15.523428           HTTP-0 ElapsedTimer.cpp:102] (http) GET /dicom-web/studies
+I1228 05:12:15.523756           HTTP-0 OrthancPlugins.cpp:2780] (plugins) Delegating HTTP request to plugin for URI: /dicom-web/studies
+I1228 05:12:15.524196           HTTP-0 dicom-web:/QidoRs.cpp:215] Arguments of QIDO-RS request: [PatientID=NOBODY-LIBREDVT]
+I1228 05:12:15.524419           HTTP-0 dicom-web:/QidoRs.cpp:407] Body of the call from QIDO-RS to /tools/find: {
+	"Expand" : true,
+	"Full" : true,
+	"Level" : "Study",
+	"Limit" : 0,
+	"Query" : 
+	{
+		"0010,0020" : "NOBODY-LIBREDVT"
+	},
+	"RequestedTags" : 
+	[
+		"0008,0020",
+		"0008,0030",
+		"0008,0050",
+		"0008,0056",
+		"0008,0061",
+		"0008,0090",
+		"0008,0201",
+		"0010,0010",
+		"0010,0020",
+		"0010,0030",
+		"0010,0040",
+		"0020,000d",
+		"0020,0010",
+		"0020,1206",
+		"0020,1208"
+	],
+	"Since" : 0
+}
+
+I1228 05:12:15.524638           HTTP-0 OrthancPlugins.cpp:4485] (plugins) Plugin making REST POST call to URI /tools/find (after plugins)
+I1228 05:12:15.525832           HTTP-0 ResourceFinder.cpp:1073] Number of candidate resources after fast DB filtering on main DICOM tags: 0
+I1228 05:12:15.526011           HTTP-0 ElapsedTimer.cpp:107] (http) GET /dicom-web/studies (elapsed: 2591 us)
+I1228 05:12:24.529557           HTTP-1 ElapsedTimer.cpp:102] (http) GET /dicom-web/studies
+I1228 05:12:24.529640           HTTP-1 OrthancPlugins.cpp:2780] (plugins) Delegating HTTP request to plugin for URI: /dicom-web/studies
+I1228 05:12:24.529942           HTTP-1 dicom-web:/QidoRs.cpp:215] Arguments of QIDO-RS request: [PatientID=NOBODY-LIBREDVT]
+I1228 05:12:24.530008           HTTP-1 dicom-web:/QidoRs.cpp:407] Body of the call from QIDO-RS to /tools/find: {
+	"Expand" : true,
+	"Full" : true,
+	"Level" : "Study",
+	"Limit" : 0,
+	"Query" : 
+	{
+		"0010,0020" : "NOBODY-LIBREDVT"
+	},
+	"RequestedTags" : 
+	[
+		"0008,0020",
+		"0008,0030",
+		"0008,0050",
+		"0008,0056",
+		"0008,0061",
+		"0008,0090",
+		"0008,0201",
+		"0010,0010",
+		"0010,0020",
+		"0010,0030",
+		"0010,0040",
+		"0020,000d",
+		"0020,0010",
+		"0020,1206",
+		"0020,1208"
+	],
+	"Since" : 0
+}
+
+I1228 05:12:24.530033           HTTP-1 OrthancPlugins.cpp:4485] (plugins) Plugin making REST POST call to URI /tools/find (after plugins)
+I1228 05:12:24.530703           HTTP-1 ResourceFinder.cpp:1073] Number of candidate resources after fast DB filtering on main DICOM tags: 0
+I1228 05:12:24.530934           HTTP-1 ElapsedTimer.cpp:107] (http) GET /dicom-web/studies (elapsed: 1453 us)
+I1228 05:12:33.242558           HTTP-2 ElapsedTimer.cpp:102] (http) GET /dicom-web/studies
+I1228 05:12:33.242638           HTTP-2 OrthancPlugins.cpp:2780] (plugins) Delegating HTTP request to plugin for URI: /dicom-web/studies
+I1228 05:12:33.243083           HTTP-2 dicom-web:/QidoRs.cpp:215] Arguments of QIDO-RS request: [PatientID=NOBODY-LIBREDVT]
+I1228 05:12:33.243148           HTTP-2 dicom-web:/QidoRs.cpp:407] Body of the call from QIDO-RS to /tools/find: {
+	"Expand" : true,
+	"Full" : true,
+	"Level" : "Study",
+	"Limit" : 0,
+	"Query" : 
+	{
+		"0010,0020" : "NOBODY-LIBREDVT"
+	},
+	"RequestedTags" : 
+	[
+		"0008,0020",
+		"0008,0030",
+		"0008,0050",
+		"0008,0056",
+		"0008,0061",
+		"0008,0090",
+		"0008,0201",
+		"0010,0010",
+		"0010,0020",
+		"0010,0030",
+		"0010,0040",
+		"0020,000d",
+		"0020,0010",
+		"0020,1206",
+		"0020,1208"
+	],
+	"Since" : 0
+}
+
+I1228 05:12:33.243173           HTTP-2 OrthancPlugins.cpp:4485] (plugins) Plugin making REST POST call to URI /tools/find (after plugins)
+I1228 05:12:33.243630           HTTP-2 ResourceFinder.cpp:1073] Number of candidate resources after fast DB filtering on main DICOM tags: 0
+I1228 05:12:33.243791           HTTP-2 ElapsedTimer.cpp:107] (http) GET /dicom-web/studies (elapsed: 1240 us)
+I1228 05:12:42.308316           HTTP-3 ElapsedTimer.cpp:102] (http) GET /dicom-web/studies
+I1228 05:12:42.308597           HTTP-3 OrthancPlugins.cpp:2780] (plugins) Delegating HTTP request to plugin for URI: /dicom-web/studies
+I1228 05:12:42.308941           HTTP-3 dicom-web:/QidoRs.cpp:215] Arguments of QIDO-RS request: [PatientID=NOBODY-LIBREDVT]
+I1228 05:12:42.309016           HTTP-3 dicom-web:/QidoRs.cpp:407] Body of the call from QIDO-RS to /tools/find: {
+	"Expand" : true,
+	"Full" : true,
+	"Level" : "Study",
+	"Limit" : 0,
+	"Query" : 
+	{
+		"0010,0020" : "NOBODY-LIBREDVT"
+	},
+	"RequestedTags" : 
+	[
+		"0008,0020",
+		"0008,0030",
+		"0008,0050",
+		"0008,0056",
+		"0008,0061",
+		"0008,0090",
+		"0008,0201",
+		"0010,0010",
+		"0010,0020",
+		"0010,0030",
+		"0010,0040",
+		"0020,000d",
+		"0020,0010",
+		"0020,1206",
+		"0020,1208"
+	],
+	"Since" : 0
+}
+
+I1228 05:12:42.309046           HTTP-3 OrthancPlugins.cpp:4485] (plugins) Plugin making REST POST call to URI /tools/find (after plugins)
+I1228 05:12:42.309410           HTTP-3 ResourceFinder.cpp:1073] Number of candidate resources after fast DB filtering on main DICOM tags: 0
+I1228 05:12:42.309586           HTTP-3 ElapsedTimer.cpp:107] (http) GET /dicom-web/studies (elapsed: 1278 us)
+I1228 05:12:51.304843           HTTP-4 ElapsedTimer.cpp:102] (http) GET /dicom-web/studies
+I1228 05:12:51.305116           HTTP-4 OrthancPlugins.cpp:2780] (plugins) Delegating HTTP request to plugin for URI: /dicom-web/studies
+I1228 05:12:51.305718           HTTP-4 dicom-web:/QidoRs.cpp:215] Arguments of QIDO-RS request: [PatientID=NOBODY-LIBREDVT]
+I1228 05:12:51.305909           HTTP-4 dicom-web:/QidoRs.cpp:407] Body of the call from QIDO-RS to /tools/find: {
+	"Expand" : true,
+	"Full" : true,
+	"Level" : "Study",
+	"Limit" : 0,
+	"Query" : 
+	{
+		"0010,0020" : "NOBODY-LIBREDVT"
+	},
+	"RequestedTags" : 
+	[
+		"0008,0020",
+		"0008,0030",
+		"0008,0050",
+		"0008,0056",
+		"0008,0061",
+		"0008,0090",
+		"0008,0201",
+		"0010,0010",
+		"0010,0020",
+		"0010,0030",
+		"0010,0040",
+		"0020,000d",
+		"0020,0010",
+		"0020,1206",
+		"0020,1208"
+	],
+	"Since" : 0
+}
+
+I1228 05:12:51.306070           HTTP-4 OrthancPlugins.cpp:4485] (plugins) Plugin making REST POST call to URI /tools/find (after plugins)
+I1228 05:12:51.306579           HTTP-4 ResourceFinder.cpp:1073] Number of candidate resources after fast DB filtering on main DICOM tags: 0
+I1228 05:12:51.306817           HTTP-4 ElapsedTimer.cpp:107] (http) GET /dicom-web/studies (elapsed: 2313 us)
+I1228 05:12:59.985574           HTTP-5 ElapsedTimer.cpp:102] (http) GET /dicom-web/studies
+I1228 05:12:59.985760           HTTP-5 OrthancPlugins.cpp:2780] (plugins) Delegating HTTP request to plugin for URI: /dicom-web/studies
+I1228 05:12:59.986141           HTTP-5 dicom-web:/QidoRs.cpp:215] Arguments of QIDO-RS request: [PatientID=NOBODY-LIBREDVT]
+I1228 05:12:59.986286           HTTP-5 dicom-web:/QidoRs.cpp:407] Body of the call from QIDO-RS to /tools/find: {
+	"Expand" : true,
+	"Full" : true,
+	"Level" : "Study",
+	"Limit" : 0,
+	"Query" : 
+	{
+		"0010,0020" : "NOBODY-LIBREDVT"
+	},
+	"RequestedTags" : 
+	[
+		"0008,0020",
+		"0008,0030",
+		"0008,0050",
+		"0008,0056",
+		"0008,0061",
+		"0008,0090",
+		"0008,0201",
+		"0010,0010",
+		"0010,0020",
+		"0010,0030",
+		"0010,0040",
+		"0020,000d",
+		"0020,0010",
+		"0020,1206",
+		"0020,1208"
+	],
+	"Since" : 0
+}
+
+I1228 05:12:59.986374           HTTP-5 OrthancPlugins.cpp:4485] (plugins) Plugin making REST POST call to URI /tools/find (after plugins)
+I1228 05:12:59.986942           HTTP-5 ResourceFinder.cpp:1073] Number of candidate resources after fast DB filtering on main DICOM tags: 0
+I1228 05:12:59.987107           HTTP-5 ElapsedTimer.cpp:107] (http) GET /dicom-web/studies (elapsed: 1540 us)
+I1228 05:13:09.125553           HTTP-6 ElapsedTimer.cpp:102] (http) GET /dicom-web/studies
+I1228 05:13:09.125633           HTTP-6 OrthancPlugins.cpp:2780] (plugins) Delegating HTTP request to plugin for URI: /dicom-web/studies
+I1228 05:13:09.125977           HTTP-6 dicom-web:/QidoRs.cpp:215] Arguments of QIDO-RS request: [PatientID=NOBODY-LIBREDVT]
+I1228 05:13:09.126045           HTTP-6 dicom-web:/QidoRs.cpp:407] Body of the call from QIDO-RS to /tools/find: {
+	"Expand" : true,
+	"Full" : true,
+	"Level" : "Study",
+	"Limit" : 0,
+	"Query" : 
+	{
+		"0010,0020" : "NOBODY-LIBREDVT"
+	},
+	"RequestedTags" : 
+	[
+		"0008,0020",
+		"0008,0030",
+		"0008,0050",
+		"0008,0056",
+		"0008,0061",
+		"0008,0090",
+		"0008,0201",
+		"0010,0010",
+		"0010,0020",
+		"0010,0030",
+		"0010,0040",
+		"0020,000d",
+		"0020,0010",
+		"0020,1206",
+		"0020,1208"
+	],
+	"Since" : 0
+}
+
+I1228 05:13:09.126072           HTTP-6 OrthancPlugins.cpp:4485] (plugins) Plugin making REST POST call to URI /tools/find (after plugins)
+I1228 05:13:09.126478           HTTP-6 ResourceFinder.cpp:1073] Number of candidate resources after fast DB filtering on main DICOM tags: 0
+I1228 05:13:09.126644           HTTP-6 ElapsedTimer.cpp:107] (http) GET /dicom-web/studies (elapsed: 1097 us)
+I1228 05:13:18.016573           HTTP-7 ElapsedTimer.cpp:102] (http) GET /dicom-web/studies
+I1228 05:13:18.016778           HTTP-7 OrthancPlugins.cpp:2780] (plugins) Delegating HTTP request to plugin for URI: /dicom-web/studies
+I1228 05:13:18.017142           HTTP-7 dicom-web:/QidoRs.cpp:215] Arguments of QIDO-RS request: [PatientID=NOBODY-LIBREDVT]
+I1228 05:13:18.017211           HTTP-7 dicom-web:/QidoRs.cpp:407] Body of the call from QIDO-RS to /tools/find: {
+	"Expand" : true,
+	"Full" : true,
+	"Level" : "Study",
+	"Limit" : 0,
+	"Query" : 
+	{
+		"0010,0020" : "NOBODY-LIBREDVT"
+	},
+	"RequestedTags" : 
+	[
+		"0008,0020",
+		"0008,0030",
+		"0008,0050",
+		"0008,0056",
+		"0008,0061",
+		"0008,0090",
+		"0008,0201",
+		"0010,0010",
+		"0010,0020",
+		"0010,0030",
+		"0010,0040",
+		"0020,000d",
+		"0020,0010",
+		"0020,1206",
+		"0020,1208"
+	],
+	"Since" : 0
+}
+
+I1228 05:13:18.017238           HTTP-7 OrthancPlugins.cpp:4485] (plugins) Plugin making REST POST call to URI /tools/find (after plugins)
+I1228 05:13:18.017660           HTTP-7 ResourceFinder.cpp:1073] Number of candidate resources after fast DB filtering on main DICOM tags: 0
+I1228 05:13:18.017824           HTTP-7 ElapsedTimer.cpp:107] (http) GET /dicom-web/studies (elapsed: 1259 us)
+I1228 05:13:26.774713           HTTP-8 ElapsedTimer.cpp:102] (http) GET /dicom-web/studies
+I1228 05:13:26.774793           HTTP-8 OrthancPlugins.cpp:2780] (plugins) Delegating HTTP request to plugin for URI: /dicom-web/studies
+I1228 05:13:26.775083           HTTP-8 dicom-web:/QidoRs.cpp:215] Arguments of QIDO-RS request: [PatientID=NOBODY-LIBREDVT]
+I1228 05:13:26.775147           HTTP-8 dicom-web:/QidoRs.cpp:407] Body of the call from QIDO-RS to /tools/find: {
+	"Expand" : true,
+	"Full" : true,
+	"Level" : "Study",
+	"Limit" : 0,
+	"Query" : 
+	{
+		"0010,0020" : "NOBODY-LIBREDVT"
+	},
+	"RequestedTags" : 
+	[
+		"0008,0020",
+		"0008,0030",
+		"0008,0050",
+		"0008,0056",
+		"0008,0061",
+		"0008,0090",
+		"0008,0201",
+		"0010,0010",
+		"0010,0020",
+		"0010,0030",
+		"0010,0040",
+		"0020,000d",
+		"0020,0010",
+		"0020,1206",
+		"0020,1208"
+	],
+	"Since" : 0
+}
+
+I1228 05:13:26.775173           HTTP-8 OrthancPlugins.cpp:4485] (plugins) Plugin making REST POST call to URI /tools/find (after plugins)
+I1228 05:13:26.775578           HTTP-8 ResourceFinder.cpp:1073] Number of candidate resources after fast DB filtering on main DICOM tags: 0
+I1228 05:13:26.775738           HTTP-8 ElapsedTimer.cpp:107] (http) GET /dicom-web/studies (elapsed: 1032 us)
+I1228 05:13:36.037555           HTTP-9 ElapsedTimer.cpp:102] (http) GET /dicom-web/studies
+I1228 05:13:36.037636           HTTP-9 OrthancPlugins.cpp:2780] (plugins) Delegating HTTP request to plugin for URI: /dicom-web/studies
+I1228 05:13:36.037932           HTTP-9 dicom-web:/QidoRs.cpp:215] Arguments of QIDO-RS request: [PatientID=NOBODY-LIBREDVT]
+I1228 05:13:36.037998           HTTP-9 dicom-web:/QidoRs.cpp:407] Body of the call from QIDO-RS to /tools/find: {
+	"Expand" : true,
+	"Full" : true,
+	"Level" : "Study",
+	"Limit" : 0,
+	"Query" : 
+	{
+		"0010,0020" : "NOBODY-LIBREDVT"
+	},
+	"RequestedTags" : 
+	[
+		"0008,0020",
+		"0008,0030",
+		"0008,0050",
+		"0008,0056",
+		"0008,0061",
+		"0008,0090",
+		"0008,0201",
+		"0010,0010",
+		"0010,0020",
+		"0010,0030",
+		"0010,0040",
+		"0020,000d",
+		"0020,0010",
+		"0020,1206",
+		"0020,1208"
+	],
+	"Since" : 0
+}
+
+I1228 05:13:36.038022           HTTP-9 OrthancPlugins.cpp:4485] (plugins) Plugin making REST POST call to URI /tools/find (after plugins)
+I1228 05:13:36.038342           HTTP-9 ResourceFinder.cpp:1073] Number of candidate resources after fast DB filtering on main DICOM tags: 0
+I1228 05:13:36.038506           HTTP-9 ElapsedTimer.cpp:107] (http) GET /dicom-web/studies (elapsed: 964 us)
+I1228 05:13:38.778907          HTTP-10 ElapsedTimer.cpp:102] (http) GET /dicom-web/studies
+I1228 05:13:38.779073          HTTP-10 OrthancPlugins.cpp:2780] (plugins) Delegating HTTP request to plugin for URI: /dicom-web/studies
+I1228 05:13:38.779143          HTTP-10 dicom-web:/QidoRs.cpp:215] Arguments of QIDO-RS request:
+I1228 05:13:38.779228          HTTP-10 dicom-web:/QidoRs.cpp:407] Body of the call from QIDO-RS to /tools/find: {
+	"Expand" : true,
+	"Full" : true,
+	"Level" : "Study",
+	"Limit" : 0,
+	"Query" : {},
+	"RequestedTags" : 
+	[
+		"0008,0020",
+		"0008,0030",
+		"0008,0050",
+		"0008,0056",
+		"0008,0061",
+		"0008,0090",
+		"0008,0201",
+		"0010,0010",
+		"0010,0020",
+		"0010,0030",
+		"0010,0040",
+		"0020,000d",
+		"0020,0010",
+		"0020,1206",
+		"0020,1208"
+	],
+	"Since" : 0
+}
+
+I1228 05:13:38.779284          HTTP-10 OrthancPlugins.cpp:4485] (plugins) Plugin making REST POST call to URI /tools/find (after plugins)
+I1228 05:13:38.780325          HTTP-10 ResourceFinder.cpp:1073] Number of candidate resources after fast DB filtering on main DICOM tags: 0
+I1228 05:13:38.782506          HTTP-10 ElapsedTimer.cpp:107] (http) GET /dicom-web/studies (elapsed: 3625 us)

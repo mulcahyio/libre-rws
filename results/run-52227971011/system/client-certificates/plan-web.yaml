@@ -1,0 +1,6 @@
+name: client certificate, DICOMweb
+target: x
+timeout: 15s
+steps:
+  - {id: pq, type: tls_pq, level: compatible}
+  - {id: use, type: qido, level: studies, query: {PatientID: NOBODY-LIBREDVT}, expect_none: true}

@@ -1,0 +1,926 @@
+05:25:52.943 INFO  - Start TCP Listener on 0.0.0.0/0.0.0.0:11112
+05:26:25.310 INFO  - Accept connection SSLSocket[hostname=172.18.0.2, port=51586, Session(1798435552970|SSL_NULL_WITH_NULL_NULL)]
+05:26:25.316 DEBUG - /172.18.0.11:11112<-/172.18.0.2:51586(1): enter state: Sta2 - Transport connection open
+05:26:25.338 INFO  - /172.18.0.11:11112<-/172.18.0.2:51586(1): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+05:26:25.338 INFO  - /172.18.0.11:11112<-/172.18.0.2:51586(1): close SSLSocket[hostname=172.18.0.2, port=51586, Session(1798435552970|SSL_NULL_WITH_NULL_NULL)]
+05:26:25.338 DEBUG - /172.18.0.11:11112<-/172.18.0.2:51586(1): enter state: Sta1 - Idle
+05:26:25.397 INFO  - Accept connection SSLSocket[hostname=172.18.0.2, port=51602, Session(1798435585317|SSL_NULL_WITH_NULL_NULL)]
+05:26:25.397 DEBUG - /172.18.0.11:11112<-/172.18.0.2:51602(2): enter state: Sta2 - Transport connection open
+05:26:25.399 INFO  - /172.18.0.11:11112<-/172.18.0.2:51602(2): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+05:26:25.399 INFO  - /172.18.0.11:11112<-/172.18.0.2:51602(2): close SSLSocket[hostname=172.18.0.2, port=51602, Session(1798435585317|SSL_NULL_WITH_NULL_NULL)]
+05:26:25.399 DEBUG - /172.18.0.11:11112<-/172.18.0.2:51602(2): enter state: Sta1 - Idle
+05:26:25.453 INFO  - Accept connection SSLSocket[hostname=172.18.0.2, port=51604, Session(1798435585397|SSL_NULL_WITH_NULL_NULL)]
+05:26:25.454 DEBUG - /172.18.0.11:11112<-/172.18.0.2:51604(3): enter state: Sta2 - Transport connection open
+05:26:25.455 INFO  - /172.18.0.11:11112<-/172.18.0.2:51604(3): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+05:26:25.456 INFO  - /172.18.0.11:11112<-/172.18.0.2:51604(3): close SSLSocket[hostname=172.18.0.2, port=51604, Session(1798435585397|SSL_NULL_WITH_NULL_NULL)]
+05:26:25.456 DEBUG - /172.18.0.11:11112<-/172.18.0.2:51604(3): enter state: Sta1 - Idle
+05:26:25.512 INFO  - Accept connection SSLSocket[hostname=172.18.0.2, port=51614, Session(1798435585454|SSL_NULL_WITH_NULL_NULL)]
+05:26:25.513 DEBUG - /172.18.0.11:11112<-/172.18.0.2:51614(4): enter state: Sta2 - Transport connection open
+05:26:25.515 INFO  - /172.18.0.11:11112<-/172.18.0.2:51614(4): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+05:26:25.515 INFO  - /172.18.0.11:11112<-/172.18.0.2:51614(4): close SSLSocket[hostname=172.18.0.2, port=51614, Session(1798435585454|SSL_NULL_WITH_NULL_NULL)]
+05:26:25.516 DEBUG - /172.18.0.11:11112<-/172.18.0.2:51614(4): enter state: Sta1 - Idle
+05:26:25.572 INFO  - Accept connection SSLSocket[hostname=172.18.0.2, port=51628, Session(1798435585513|SSL_NULL_WITH_NULL_NULL)]
+05:26:25.572 DEBUG - /172.18.0.11:11112<-/172.18.0.2:51628(5): enter state: Sta2 - Transport connection open
+05:26:25.574 INFO  - /172.18.0.11:11112<-/172.18.0.2:51628(5): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+05:26:25.574 INFO  - /172.18.0.11:11112<-/172.18.0.2:51628(5): close SSLSocket[hostname=172.18.0.2, port=51628, Session(1798435585513|SSL_NULL_WITH_NULL_NULL)]
+05:26:25.574 DEBUG - /172.18.0.11:11112<-/172.18.0.2:51628(5): enter state: Sta1 - Idle
+05:26:25.629 INFO  - Accept connection SSLSocket[hostname=172.18.0.2, port=51640, Session(1798435585573|SSL_NULL_WITH_NULL_NULL)]
+05:26:25.629 DEBUG - /172.18.0.11:11112<-/172.18.0.2:51640(6): enter state: Sta2 - Transport connection open
+05:26:25.631 INFO  - /172.18.0.11:11112<-/172.18.0.2:51640(6): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+05:26:25.631 INFO  - /172.18.0.11:11112<-/172.18.0.2:51640(6): close SSLSocket[hostname=172.18.0.2, port=51640, Session(1798435585573|SSL_NULL_WITH_NULL_NULL)]
+05:26:25.631 DEBUG - /172.18.0.11:11112<-/172.18.0.2:51640(6): enter state: Sta1 - Idle
+05:26:25.687 INFO  - Accept connection SSLSocket[hostname=172.18.0.2, port=51654, Session(1798435585629|SSL_NULL_WITH_NULL_NULL)]
+05:26:25.688 DEBUG - /172.18.0.11:11112<-/172.18.0.2:51654(7): enter state: Sta2 - Transport connection open
+05:26:25.689 INFO  - /172.18.0.11:11112<-/172.18.0.2:51654(7): i/o exception: javax.net.ssl.SSLHandshakeException: (protocol_version) Client requested protocol TLSv1.2 is not enabled or supported in server context in State: Sta2 - Transport connection open
+05:26:25.689 INFO  - /172.18.0.11:11112<-/172.18.0.2:51654(7): close SSLSocket[hostname=172.18.0.2, port=51654, Session(1798435585629|SSL_NULL_WITH_NULL_NULL)]
+05:26:25.689 DEBUG - /172.18.0.11:11112<-/172.18.0.2:51654(7): enter state: Sta1 - Idle
+05:26:25.753 INFO  - Accept connection SSLSocket[hostname=172.18.0.2, port=51668, Session(1798435585688|SSL_NULL_WITH_NULL_NULL)]
+05:26:25.753 DEBUG - /172.18.0.11:11112<-/172.18.0.2:51668(8): enter state: Sta2 - Transport connection open
+05:26:25.755 INFO  - /172.18.0.11:11112<-/172.18.0.2:51668(8): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+05:26:25.755 INFO  - /172.18.0.11:11112<-/172.18.0.2:51668(8): close SSLSocket[hostname=172.18.0.2, port=51668, Session(1798435585688|SSL_NULL_WITH_NULL_NULL)]
+05:26:25.755 DEBUG - /172.18.0.11:11112<-/172.18.0.2:51668(8): enter state: Sta1 - Idle
+05:26:27.143 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=34629, Session(1798435585753|SSL_NULL_WITH_NULL_NULL)]
+05:26:27.143 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34629(9): enter state: Sta2 - Transport connection open
+05:26:27.219 INFO  - DCM4CHEE<-LIBREDVT(9) >> A-ASSOCIATE-RQ
+05:26:27.219 DEBUG - A-ASSOCIATE-RQ[
+  calledAET: DCM4CHEE
+  callingAET: LIBREDVT
+  applicationContext: 1.2.840.10008.3.1.1.1 - DICOM Application Context Name
+  implClassUID: 1.3.6.1.4.1.67686.1.3.1.0.4
+  implVersionName: LIBREDVT_0_4
+  maxPDULength: 16382
+  maxOpsInvoked/maxOpsPerformed: 1/1
+  PresentationContext[id: 1
+    as: 1.2.840.10008.1.1 - Verification SOP Class
+    ts: 1.2.840.10008.1.2 - Implicit VR Little Endian
+    ts: 1.2.840.10008.1.2.1 - Explicit VR Little Endian
+    ts: 1.2.840.10008.1.2.1.99 - Deflated Explicit VR Little Endian
+    ts: 1.2.840.10008.1.2.2 - Explicit VR Big Endian (Retired)
+  ]
+]
+05:26:27.220 DEBUG - DCM4CHEE<-LIBREDVT(9): enter state: Sta3 - Awaiting local A-ASSOCIATE response primitive
+05:26:27.221 INFO  - DCM4CHEE<-LIBREDVT(9) << A-ASSOCIATE-AC
+05:26:27.221 DEBUG - A-ASSOCIATE-AC[
+  calledAET: DCM4CHEE
+  callingAET: LIBREDVT
+  applicationContext: 1.2.840.10008.3.1.1.1 - DICOM Application Context Name
+  implClassUID: 1.2.40.0.13.1.3
+  implVersionName: dcm4che-5.35.1
+  maxPDULength: 16378
+  maxOpsInvoked/maxOpsPerformed: 1/1
+  PresentationContext[id: 1
+    result: 0 - acceptance
+    ts: 1.2.840.10008.1.2 - Implicit VR Little Endian
+  ]
+]
+05:26:27.221 DEBUG - DCM4CHEE<-LIBREDVT(9): enter state: Sta6 - Association established and ready for data transfer
+05:26:27.249 INFO  - DCM4CHEE<-LIBREDVT(9) >> 1:C-ECHO-RQ[pcid=1
+  cuid=1.2.840.10008.1.1 - Verification SOP Class
+  tsuid=1.2.840.10008.1.2 - Implicit VR Little Endian]
+05:26:27.249 DEBUG - DCM4CHEE<-LIBREDVT(9) >> 1:C-ECHO-RQ Command:
+(0000,0002) UI [1.2.840.10008.1.1] AffectedSOPClassUID
+(0000,0100) US [48] CommandField
+(0000,0110) US [1] MessageID
+(0000,0800) US [257] CommandDataSetType
+
+05:26:27.261 INFO  - DCM4CHEE<-LIBREDVT(9) << 1:C-ECHO-RSP[pcid=1, status=0H
+  cuid=1.2.840.10008.1.1 - Verification SOP Class
+  tsuid=1.2.840.10008.1.2 - Implicit VR Little Endian]
+05:26:27.261 DEBUG - DCM4CHEE<-LIBREDVT(9) << 1:C-ECHO-RSP Command:
+(0000,0002) UI [1.2.840.10008.1.1] AffectedSOPClassUID
+(0000,0100) US [32816] CommandField
+(0000,0120) US [1] MessageIDBeingRespondedTo
+(0000,0800) US [257] CommandDataSetType
+(0000,0900) US [0] Status
+
+05:26:27.265 INFO  - DCM4CHEE<-LIBREDVT(9) >> A-RELEASE-RQ
+05:26:27.265 DEBUG - DCM4CHEE<-LIBREDVT(9): enter state: Sta8 - Awaiting local A-RELEASE response primitive
+05:26:27.265 INFO  - DCM4CHEE<-LIBREDVT(9) << A-RELEASE-RP
+05:26:27.265 DEBUG - DCM4CHEE<-LIBREDVT(9): start A-ABORT timeout of 1000ms
+05:26:27.265 DEBUG - DCM4CHEE<-LIBREDVT(9): stop A-ABORT timeout
+05:26:27.265 DEBUG - DCM4CHEE<-LIBREDVT(9): enter state: Sta13 - Awaiting Transport Connection Close Indication
+05:26:27.266 DEBUG - DCM4CHEE<-LIBREDVT(9): closing SSLSocket[hostname=172.18.0.3, port=34629, Session(1798435587146|TLS_AES_256_GCM_SHA384)] in 50 ms
+05:26:27.317 INFO  - DCM4CHEE<-LIBREDVT(9): close SSLSocket[hostname=172.18.0.3, port=34629, Session(1798435587146|TLS_AES_256_GCM_SHA384)]
+05:26:27.318 DEBUG - DCM4CHEE<-LIBREDVT(9): enter state: Sta1 - Idle
+05:26:27.615 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=34134, Session(1798435587143|SSL_NULL_WITH_NULL_NULL)]
+05:26:27.615 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34134(10): enter state: Sta2 - Transport connection open
+05:26:27.635 INFO  - /172.18.0.11:11112<-/172.18.0.3:34134(10): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:27.636 INFO  - /172.18.0.11:11112<-/172.18.0.3:34134(10): close SSLSocket[hostname=172.18.0.3, port=34134, Session(1798435587616|TLS_AES_256_GCM_SHA384)]
+05:26:27.636 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34134(10): enter state: Sta1 - Idle
+05:26:27.957 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=34140, Session(1798435587615|SSL_NULL_WITH_NULL_NULL)]
+05:26:27.958 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34140(11): enter state: Sta2 - Transport connection open
+05:26:27.959 INFO  - /172.18.0.11:11112<-/172.18.0.3:34140(11): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+05:26:27.959 INFO  - /172.18.0.11:11112<-/172.18.0.3:34140(11): close SSLSocket[hostname=172.18.0.3, port=34140, Session(1798435587615|SSL_NULL_WITH_NULL_NULL)]
+05:26:27.960 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34140(11): enter state: Sta1 - Idle
+05:26:28.277 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=34146, Session(1798435587958|SSL_NULL_WITH_NULL_NULL)]
+05:26:28.277 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34146(12): enter state: Sta2 - Transport connection open
+05:26:28.292 INFO  - /172.18.0.11:11112<-/172.18.0.3:34146(12): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:28.292 INFO  - /172.18.0.11:11112<-/172.18.0.3:34146(12): close SSLSocket[hostname=172.18.0.3, port=34146, Session(1798435588278|TLS_AES_256_GCM_SHA384)]
+05:26:28.292 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34146(12): enter state: Sta1 - Idle
+05:26:28.614 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=34152, Session(1798435588277|SSL_NULL_WITH_NULL_NULL)]
+05:26:28.615 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34152(13): enter state: Sta2 - Transport connection open
+05:26:28.636 INFO  - /172.18.0.11:11112<-/172.18.0.3:34152(13): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:28.637 INFO  - /172.18.0.11:11112<-/172.18.0.3:34152(13): close SSLSocket[hostname=172.18.0.3, port=34152, Session(1798435588616|TLS_AES_256_GCM_SHA384)]
+05:26:28.637 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34152(13): enter state: Sta1 - Idle
+05:26:28.962 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=34162, Session(1798435588615|SSL_NULL_WITH_NULL_NULL)]
+05:26:28.962 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34162(14): enter state: Sta2 - Transport connection open
+05:26:28.963 INFO  - /172.18.0.11:11112<-/172.18.0.3:34162(14): i/o exception: javax.net.ssl.SSLHandshakeException: (protocol_version) Client requested protocol TLSv1.2 is not enabled or supported in server context in State: Sta2 - Transport connection open
+05:26:28.963 INFO  - /172.18.0.11:11112<-/172.18.0.3:34162(14): close SSLSocket[hostname=172.18.0.3, port=34162, Session(1798435588615|SSL_NULL_WITH_NULL_NULL)]
+05:26:28.963 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34162(14): enter state: Sta1 - Idle
+05:26:29.280 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=34174, Session(1798435588963|SSL_NULL_WITH_NULL_NULL)]
+05:26:29.280 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34174(15): enter state: Sta2 - Transport connection open
+05:26:29.292 INFO  - /172.18.0.11:11112<-/172.18.0.3:34174(15): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:29.292 INFO  - /172.18.0.11:11112<-/172.18.0.3:34174(15): close SSLSocket[hostname=172.18.0.3, port=34174, Session(1798435589282|TLS_AES_256_GCM_SHA384)]
+05:26:29.293 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34174(15): enter state: Sta1 - Idle
+05:26:29.617 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=34180, Session(1798435589281|SSL_NULL_WITH_NULL_NULL)]
+05:26:29.617 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34180(16): enter state: Sta2 - Transport connection open
+05:26:29.629 INFO  - /172.18.0.11:11112<-/172.18.0.3:34180(16): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:29.629 INFO  - /172.18.0.11:11112<-/172.18.0.3:34180(16): close SSLSocket[hostname=172.18.0.3, port=34180, Session(1798435589618|TLS_AES_256_GCM_SHA384)]
+05:26:29.630 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34180(16): enter state: Sta1 - Idle
+05:26:31.050 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=34303, Session(1798435589617|SSL_NULL_WITH_NULL_NULL)]
+05:26:31.051 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34303(17): enter state: Sta2 - Transport connection open
+05:26:31.065 INFO  - DCM4CHEE<-LIBREDVT(17) >> A-ASSOCIATE-RQ
+05:26:31.065 DEBUG - A-ASSOCIATE-RQ[
+  calledAET: DCM4CHEE
+  callingAET: LIBREDVT
+  applicationContext: 1.2.840.10008.3.1.1.1 - DICOM Application Context Name
+  implClassUID: 1.3.6.1.4.1.67686.1.3.1.0.4
+  implVersionName: LIBREDVT_0_4
+  maxPDULength: 16382
+  maxOpsInvoked/maxOpsPerformed: 1/1
+  PresentationContext[id: 1
+    as: 1.2.840.10008.1.1 - Verification SOP Class
+    ts: 1.2.840.10008.1.2 - Implicit VR Little Endian
+    ts: 1.2.840.10008.1.2.1 - Explicit VR Little Endian
+    ts: 1.2.840.10008.1.2.1.99 - Deflated Explicit VR Little Endian
+    ts: 1.2.840.10008.1.2.2 - Explicit VR Big Endian (Retired)
+  ]
+]
+05:26:31.066 DEBUG - DCM4CHEE<-LIBREDVT(17): enter state: Sta3 - Awaiting local A-ASSOCIATE response primitive
+05:26:31.066 INFO  - DCM4CHEE<-LIBREDVT(17) << A-ASSOCIATE-AC
+05:26:31.066 DEBUG - A-ASSOCIATE-AC[
+  calledAET: DCM4CHEE
+  callingAET: LIBREDVT
+  applicationContext: 1.2.840.10008.3.1.1.1 - DICOM Application Context Name
+  implClassUID: 1.2.40.0.13.1.3
+  implVersionName: dcm4che-5.35.1
+  maxPDULength: 16378
+  maxOpsInvoked/maxOpsPerformed: 1/1
+  PresentationContext[id: 1
+    result: 0 - acceptance
+    ts: 1.2.840.10008.1.2 - Implicit VR Little Endian
+  ]
+]
+05:26:31.066 DEBUG - DCM4CHEE<-LIBREDVT(17): enter state: Sta6 - Association established and ready for data transfer
+05:26:31.069 INFO  - DCM4CHEE<-LIBREDVT(17) >> 1:C-ECHO-RQ[pcid=1
+  cuid=1.2.840.10008.1.1 - Verification SOP Class
+  tsuid=1.2.840.10008.1.2 - Implicit VR Little Endian]
+05:26:31.069 DEBUG - DCM4CHEE<-LIBREDVT(17) >> 1:C-ECHO-RQ Command:
+(0000,0002) UI [1.2.840.10008.1.1] AffectedSOPClassUID
+(0000,0100) US [48] CommandField
+(0000,0110) US [1] MessageID
+(0000,0800) US [257] CommandDataSetType
+
+05:26:31.069 INFO  - DCM4CHEE<-LIBREDVT(17) << 1:C-ECHO-RSP[pcid=1, status=0H
+  cuid=1.2.840.10008.1.1 - Verification SOP Class
+  tsuid=1.2.840.10008.1.2 - Implicit VR Little Endian]
+05:26:31.069 DEBUG - DCM4CHEE<-LIBREDVT(17) << 1:C-ECHO-RSP Command:
+(0000,0002) UI [1.2.840.10008.1.1] AffectedSOPClassUID
+(0000,0100) US [32816] CommandField
+(0000,0120) US [1] MessageIDBeingRespondedTo
+(0000,0800) US [257] CommandDataSetType
+(0000,0900) US [0] Status
+
+05:26:31.072 INFO  - DCM4CHEE<-LIBREDVT(17) >> A-RELEASE-RQ
+05:26:31.072 DEBUG - DCM4CHEE<-LIBREDVT(17): enter state: Sta8 - Awaiting local A-RELEASE response primitive
+05:26:31.072 INFO  - DCM4CHEE<-LIBREDVT(17) << A-RELEASE-RP
+05:26:31.072 DEBUG - DCM4CHEE<-LIBREDVT(17): start A-ABORT timeout of 1000ms
+05:26:31.072 DEBUG - DCM4CHEE<-LIBREDVT(17): stop A-ABORT timeout
+05:26:31.072 DEBUG - DCM4CHEE<-LIBREDVT(17): enter state: Sta13 - Awaiting Transport Connection Close Indication
+05:26:31.072 DEBUG - DCM4CHEE<-LIBREDVT(17): closing SSLSocket[hostname=172.18.0.3, port=34303, Session(1798435591052|TLS_AES_256_GCM_SHA384)] in 50 ms
+05:26:31.122 INFO  - DCM4CHEE<-LIBREDVT(17): close SSLSocket[hostname=172.18.0.3, port=34303, Session(1798435591052|TLS_AES_256_GCM_SHA384)]
+05:26:31.123 DEBUG - DCM4CHEE<-LIBREDVT(17): enter state: Sta1 - Idle
+05:26:31.423 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=34190, Session(1798435591051|SSL_NULL_WITH_NULL_NULL)]
+05:26:31.423 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34190(18): enter state: Sta2 - Transport connection open
+05:26:31.432 INFO  - /172.18.0.11:11112<-/172.18.0.3:34190(18): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:31.433 INFO  - /172.18.0.11:11112<-/172.18.0.3:34190(18): close SSLSocket[hostname=172.18.0.3, port=34190, Session(1798435591424|TLS_AES_256_GCM_SHA384)]
+05:26:31.433 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34190(18): enter state: Sta1 - Idle
+05:26:31.753 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=34200, Session(1798435591423|SSL_NULL_WITH_NULL_NULL)]
+05:26:31.753 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34200(19): enter state: Sta2 - Transport connection open
+05:26:31.755 INFO  - /172.18.0.11:11112<-/172.18.0.3:34200(19): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+05:26:31.755 INFO  - /172.18.0.11:11112<-/172.18.0.3:34200(19): close SSLSocket[hostname=172.18.0.3, port=34200, Session(1798435591423|SSL_NULL_WITH_NULL_NULL)]
+05:26:31.755 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34200(19): enter state: Sta1 - Idle
+05:26:32.074 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=34202, Session(1798435591754|SSL_NULL_WITH_NULL_NULL)]
+05:26:32.074 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34202(20): enter state: Sta2 - Transport connection open
+05:26:32.084 INFO  - /172.18.0.11:11112<-/172.18.0.3:34202(20): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:32.085 INFO  - /172.18.0.11:11112<-/172.18.0.3:34202(20): close SSLSocket[hostname=172.18.0.3, port=34202, Session(1798435592075|TLS_AES_256_GCM_SHA384)]
+05:26:32.085 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34202(20): enter state: Sta1 - Idle
+05:26:32.403 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=34210, Session(1798435592074|SSL_NULL_WITH_NULL_NULL)]
+05:26:32.404 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34210(21): enter state: Sta2 - Transport connection open
+05:26:32.416 INFO  - /172.18.0.11:11112<-/172.18.0.3:34210(21): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:32.416 INFO  - /172.18.0.11:11112<-/172.18.0.3:34210(21): close SSLSocket[hostname=172.18.0.3, port=34210, Session(1798435592405|TLS_AES_256_GCM_SHA384)]
+05:26:32.417 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34210(21): enter state: Sta1 - Idle
+05:26:32.746 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=34216, Session(1798435592404|SSL_NULL_WITH_NULL_NULL)]
+05:26:32.746 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34216(22): enter state: Sta2 - Transport connection open
+05:26:32.747 INFO  - /172.18.0.11:11112<-/172.18.0.3:34216(22): i/o exception: javax.net.ssl.SSLHandshakeException: (protocol_version) Client requested protocol TLSv1.2 is not enabled or supported in server context in State: Sta2 - Transport connection open
+05:26:32.747 INFO  - /172.18.0.11:11112<-/172.18.0.3:34216(22): close SSLSocket[hostname=172.18.0.3, port=34216, Session(1798435592404|SSL_NULL_WITH_NULL_NULL)]
+05:26:32.747 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34216(22): enter state: Sta1 - Idle
+05:26:33.067 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=34230, Session(1798435592747|SSL_NULL_WITH_NULL_NULL)]
+05:26:33.067 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34230(23): enter state: Sta2 - Transport connection open
+05:26:33.077 INFO  - /172.18.0.11:11112<-/172.18.0.3:34230(23): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:33.077 INFO  - /172.18.0.11:11112<-/172.18.0.3:34230(23): close SSLSocket[hostname=172.18.0.3, port=34230, Session(1798435593068|TLS_AES_256_GCM_SHA384)]
+05:26:33.078 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34230(23): enter state: Sta1 - Idle
+05:26:33.402 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=34242, Session(1798435593067|SSL_NULL_WITH_NULL_NULL)]
+05:26:33.402 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34242(24): enter state: Sta2 - Transport connection open
+05:26:33.410 INFO  - /172.18.0.11:11112<-/172.18.0.3:34242(24): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:33.410 INFO  - /172.18.0.11:11112<-/172.18.0.3:34242(24): close SSLSocket[hostname=172.18.0.3, port=34242, Session(1798435593403|TLS_AES_256_GCM_SHA384)]
+05:26:33.411 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34242(24): enter state: Sta1 - Idle
+05:26:34.826 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=46587, Session(1798435593402|SSL_NULL_WITH_NULL_NULL)]
+05:26:34.826 DEBUG - /172.18.0.11:11112<-/172.18.0.3:46587(25): enter state: Sta2 - Transport connection open
+05:26:34.840 INFO  - DCM4CHEE<-LIBREDVT(25) >> A-ASSOCIATE-RQ
+05:26:34.840 DEBUG - A-ASSOCIATE-RQ[
+  calledAET: DCM4CHEE
+  callingAET: LIBREDVT
+  applicationContext: 1.2.840.10008.3.1.1.1 - DICOM Application Context Name
+  implClassUID: 1.3.6.1.4.1.67686.1.3.1.0.4
+  implVersionName: LIBREDVT_0_4
+  maxPDULength: 16382
+  maxOpsInvoked/maxOpsPerformed: 1/1
+  PresentationContext[id: 1
+    as: 1.2.840.10008.1.1 - Verification SOP Class
+    ts: 1.2.840.10008.1.2 - Implicit VR Little Endian
+    ts: 1.2.840.10008.1.2.1 - Explicit VR Little Endian
+    ts: 1.2.840.10008.1.2.1.99 - Deflated Explicit VR Little Endian
+    ts: 1.2.840.10008.1.2.2 - Explicit VR Big Endian (Retired)
+  ]
+]
+05:26:34.840 DEBUG - DCM4CHEE<-LIBREDVT(25): enter state: Sta3 - Awaiting local A-ASSOCIATE response primitive
+05:26:34.840 INFO  - DCM4CHEE<-LIBREDVT(25) << A-ASSOCIATE-AC
+05:26:34.840 DEBUG - A-ASSOCIATE-AC[
+  calledAET: DCM4CHEE
+  callingAET: LIBREDVT
+  applicationContext: 1.2.840.10008.3.1.1.1 - DICOM Application Context Name
+  implClassUID: 1.2.40.0.13.1.3
+  implVersionName: dcm4che-5.35.1
+  maxPDULength: 16378
+  maxOpsInvoked/maxOpsPerformed: 1/1
+  PresentationContext[id: 1
+    result: 0 - acceptance
+    ts: 1.2.840.10008.1.2 - Implicit VR Little Endian
+  ]
+]
+05:26:34.840 DEBUG - DCM4CHEE<-LIBREDVT(25): enter state: Sta6 - Association established and ready for data transfer
+05:26:34.843 INFO  - DCM4CHEE<-LIBREDVT(25) >> 1:C-ECHO-RQ[pcid=1
+  cuid=1.2.840.10008.1.1 - Verification SOP Class
+  tsuid=1.2.840.10008.1.2 - Implicit VR Little Endian]
+05:26:34.844 DEBUG - DCM4CHEE<-LIBREDVT(25) >> 1:C-ECHO-RQ Command:
+(0000,0002) UI [1.2.840.10008.1.1] AffectedSOPClassUID
+(0000,0100) US [48] CommandField
+(0000,0110) US [1] MessageID
+(0000,0800) US [257] CommandDataSetType
+
+05:26:34.844 INFO  - DCM4CHEE<-LIBREDVT(25) << 1:C-ECHO-RSP[pcid=1, status=0H
+  cuid=1.2.840.10008.1.1 - Verification SOP Class
+  tsuid=1.2.840.10008.1.2 - Implicit VR Little Endian]
+05:26:34.844 DEBUG - DCM4CHEE<-LIBREDVT(25) << 1:C-ECHO-RSP Command:
+(0000,0002) UI [1.2.840.10008.1.1] AffectedSOPClassUID
+(0000,0100) US [32816] CommandField
+(0000,0120) US [1] MessageIDBeingRespondedTo
+(0000,0800) US [257] CommandDataSetType
+(0000,0900) US [0] Status
+
+05:26:34.846 INFO  - DCM4CHEE<-LIBREDVT(25) >> A-RELEASE-RQ
+05:26:34.846 DEBUG - DCM4CHEE<-LIBREDVT(25): enter state: Sta8 - Awaiting local A-RELEASE response primitive
+05:26:34.846 INFO  - DCM4CHEE<-LIBREDVT(25) << A-RELEASE-RP
+05:26:34.846 DEBUG - DCM4CHEE<-LIBREDVT(25): start A-ABORT timeout of 1000ms
+05:26:34.846 DEBUG - DCM4CHEE<-LIBREDVT(25): stop A-ABORT timeout
+05:26:34.846 DEBUG - DCM4CHEE<-LIBREDVT(25): enter state: Sta13 - Awaiting Transport Connection Close Indication
+05:26:34.847 DEBUG - DCM4CHEE<-LIBREDVT(25): closing SSLSocket[hostname=172.18.0.3, port=46587, Session(1798435594827|TLS_AES_256_GCM_SHA384)] in 50 ms
+05:26:34.897 INFO  - DCM4CHEE<-LIBREDVT(25): close SSLSocket[hostname=172.18.0.3, port=46587, Session(1798435594827|TLS_AES_256_GCM_SHA384)]
+05:26:34.898 DEBUG - DCM4CHEE<-LIBREDVT(25): enter state: Sta1 - Idle
+05:26:35.192 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=34248, Session(1798435594826|SSL_NULL_WITH_NULL_NULL)]
+05:26:35.192 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34248(26): enter state: Sta2 - Transport connection open
+05:26:35.201 INFO  - /172.18.0.11:11112<-/172.18.0.3:34248(26): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:35.201 INFO  - /172.18.0.11:11112<-/172.18.0.3:34248(26): close SSLSocket[hostname=172.18.0.3, port=34248, Session(1798435595193|TLS_AES_256_GCM_SHA384)]
+05:26:35.202 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34248(26): enter state: Sta1 - Idle
+05:26:35.519 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=34254, Session(1798435595193|SSL_NULL_WITH_NULL_NULL)]
+05:26:35.520 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34254(27): enter state: Sta2 - Transport connection open
+05:26:35.521 INFO  - /172.18.0.11:11112<-/172.18.0.3:34254(27): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+05:26:35.521 INFO  - /172.18.0.11:11112<-/172.18.0.3:34254(27): close SSLSocket[hostname=172.18.0.3, port=34254, Session(1798435595193|SSL_NULL_WITH_NULL_NULL)]
+05:26:35.521 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34254(27): enter state: Sta1 - Idle
+05:26:35.840 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=34270, Session(1798435595520|SSL_NULL_WITH_NULL_NULL)]
+05:26:35.840 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34270(28): enter state: Sta2 - Transport connection open
+05:26:35.848 INFO  - /172.18.0.11:11112<-/172.18.0.3:34270(28): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:35.848 INFO  - /172.18.0.11:11112<-/172.18.0.3:34270(28): close SSLSocket[hostname=172.18.0.3, port=34270, Session(1798435595841|TLS_AES_256_GCM_SHA384)]
+05:26:35.848 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34270(28): enter state: Sta1 - Idle
+05:26:36.169 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=34286, Session(1798435595840|SSL_NULL_WITH_NULL_NULL)]
+05:26:36.170 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34286(29): enter state: Sta2 - Transport connection open
+05:26:36.182 INFO  - /172.18.0.11:11112<-/172.18.0.3:34286(29): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:36.182 INFO  - /172.18.0.11:11112<-/172.18.0.3:34286(29): close SSLSocket[hostname=172.18.0.3, port=34286, Session(1798435596171|TLS_AES_256_GCM_SHA384)]
+05:26:36.183 DEBUG - /172.18.0.11:11112<-/172.18.0.3:34286(29): enter state: Sta1 - Idle
+05:26:36.509 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=56872, Session(1798435596170|SSL_NULL_WITH_NULL_NULL)]
+05:26:36.509 DEBUG - /172.18.0.11:11112<-/172.18.0.3:56872(30): enter state: Sta2 - Transport connection open
+05:26:36.510 INFO  - /172.18.0.11:11112<-/172.18.0.3:56872(30): i/o exception: javax.net.ssl.SSLHandshakeException: (protocol_version) Client requested protocol TLSv1.2 is not enabled or supported in server context in State: Sta2 - Transport connection open
+05:26:36.510 INFO  - /172.18.0.11:11112<-/172.18.0.3:56872(30): close SSLSocket[hostname=172.18.0.3, port=56872, Session(1798435596170|SSL_NULL_WITH_NULL_NULL)]
+05:26:36.510 DEBUG - /172.18.0.11:11112<-/172.18.0.3:56872(30): enter state: Sta1 - Idle
+05:26:36.838 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=56876, Session(1798435596509|SSL_NULL_WITH_NULL_NULL)]
+05:26:36.838 DEBUG - /172.18.0.11:11112<-/172.18.0.3:56876(31): enter state: Sta2 - Transport connection open
+05:26:36.846 INFO  - /172.18.0.11:11112<-/172.18.0.3:56876(31): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:36.846 INFO  - /172.18.0.11:11112<-/172.18.0.3:56876(31): close SSLSocket[hostname=172.18.0.3, port=56876, Session(1798435596839|TLS_AES_256_GCM_SHA384)]
+05:26:36.846 DEBUG - /172.18.0.11:11112<-/172.18.0.3:56876(31): enter state: Sta1 - Idle
+05:26:37.168 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=56892, Session(1798435596838|SSL_NULL_WITH_NULL_NULL)]
+05:26:37.169 DEBUG - /172.18.0.11:11112<-/172.18.0.3:56892(32): enter state: Sta2 - Transport connection open
+05:26:37.177 INFO  - /172.18.0.11:11112<-/172.18.0.3:56892(32): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:37.177 INFO  - /172.18.0.11:11112<-/172.18.0.3:56892(32): close SSLSocket[hostname=172.18.0.3, port=56892, Session(1798435597169|TLS_AES_256_GCM_SHA384)]
+05:26:37.177 DEBUG - /172.18.0.11:11112<-/172.18.0.3:56892(32): enter state: Sta1 - Idle
+05:26:38.593 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=45289, Session(1798435597169|SSL_NULL_WITH_NULL_NULL)]
+05:26:38.593 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45289(33): enter state: Sta2 - Transport connection open
+05:26:38.605 INFO  - DCM4CHEE<-LIBREDVT(33) >> A-ASSOCIATE-RQ
+05:26:38.606 DEBUG - A-ASSOCIATE-RQ[
+  calledAET: DCM4CHEE
+  callingAET: LIBREDVT
+  applicationContext: 1.2.840.10008.3.1.1.1 - DICOM Application Context Name
+  implClassUID: 1.3.6.1.4.1.67686.1.3.1.0.4
+  implVersionName: LIBREDVT_0_4
+  maxPDULength: 16382
+  maxOpsInvoked/maxOpsPerformed: 1/1
+  PresentationContext[id: 1
+    as: 1.2.840.10008.1.1 - Verification SOP Class
+    ts: 1.2.840.10008.1.2 - Implicit VR Little Endian
+    ts: 1.2.840.10008.1.2.1 - Explicit VR Little Endian
+    ts: 1.2.840.10008.1.2.1.99 - Deflated Explicit VR Little Endian
+    ts: 1.2.840.10008.1.2.2 - Explicit VR Big Endian (Retired)
+  ]
+]
+05:26:38.606 DEBUG - DCM4CHEE<-LIBREDVT(33): enter state: Sta3 - Awaiting local A-ASSOCIATE response primitive
+05:26:38.606 INFO  - DCM4CHEE<-LIBREDVT(33) << A-ASSOCIATE-AC
+05:26:38.606 DEBUG - A-ASSOCIATE-AC[
+  calledAET: DCM4CHEE
+  callingAET: LIBREDVT
+  applicationContext: 1.2.840.10008.3.1.1.1 - DICOM Application Context Name
+  implClassUID: 1.2.40.0.13.1.3
+  implVersionName: dcm4che-5.35.1
+  maxPDULength: 16378
+  maxOpsInvoked/maxOpsPerformed: 1/1
+  PresentationContext[id: 1
+    result: 0 - acceptance
+    ts: 1.2.840.10008.1.2 - Implicit VR Little Endian
+  ]
+]
+05:26:38.606 DEBUG - DCM4CHEE<-LIBREDVT(33): enter state: Sta6 - Association established and ready for data transfer
+05:26:38.609 INFO  - DCM4CHEE<-LIBREDVT(33) >> 1:C-ECHO-RQ[pcid=1
+  cuid=1.2.840.10008.1.1 - Verification SOP Class
+  tsuid=1.2.840.10008.1.2 - Implicit VR Little Endian]
+05:26:38.609 DEBUG - DCM4CHEE<-LIBREDVT(33) >> 1:C-ECHO-RQ Command:
+(0000,0002) UI [1.2.840.10008.1.1] AffectedSOPClassUID
+(0000,0100) US [48] CommandField
+(0000,0110) US [1] MessageID
+(0000,0800) US [257] CommandDataSetType
+
+05:26:38.609 INFO  - DCM4CHEE<-LIBREDVT(33) << 1:C-ECHO-RSP[pcid=1, status=0H
+  cuid=1.2.840.10008.1.1 - Verification SOP Class
+  tsuid=1.2.840.10008.1.2 - Implicit VR Little Endian]
+05:26:38.609 DEBUG - DCM4CHEE<-LIBREDVT(33) << 1:C-ECHO-RSP Command:
+(0000,0002) UI [1.2.840.10008.1.1] AffectedSOPClassUID
+(0000,0100) US [32816] CommandField
+(0000,0120) US [1] MessageIDBeingRespondedTo
+(0000,0800) US [257] CommandDataSetType
+(0000,0900) US [0] Status
+
+05:26:38.612 INFO  - DCM4CHEE<-LIBREDVT(33) >> A-RELEASE-RQ
+05:26:38.612 DEBUG - DCM4CHEE<-LIBREDVT(33): enter state: Sta8 - Awaiting local A-RELEASE response primitive
+05:26:38.612 INFO  - DCM4CHEE<-LIBREDVT(33) << A-RELEASE-RP
+05:26:38.612 DEBUG - DCM4CHEE<-LIBREDVT(33): start A-ABORT timeout of 1000ms
+05:26:38.612 DEBUG - DCM4CHEE<-LIBREDVT(33): stop A-ABORT timeout
+05:26:38.612 DEBUG - DCM4CHEE<-LIBREDVT(33): enter state: Sta13 - Awaiting Transport Connection Close Indication
+05:26:38.612 DEBUG - DCM4CHEE<-LIBREDVT(33): closing SSLSocket[hostname=172.18.0.3, port=45289, Session(1798435598593|TLS_AES_256_GCM_SHA384)] in 50 ms
+05:26:38.662 INFO  - DCM4CHEE<-LIBREDVT(33): close SSLSocket[hostname=172.18.0.3, port=45289, Session(1798435598593|TLS_AES_256_GCM_SHA384)]
+05:26:38.663 DEBUG - DCM4CHEE<-LIBREDVT(33): enter state: Sta1 - Idle
+05:26:38.959 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=56908, Session(1798435598593|SSL_NULL_WITH_NULL_NULL)]
+05:26:38.959 DEBUG - /172.18.0.11:11112<-/172.18.0.3:56908(34): enter state: Sta2 - Transport connection open
+05:26:38.967 INFO  - /172.18.0.11:11112<-/172.18.0.3:56908(34): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:38.968 INFO  - /172.18.0.11:11112<-/172.18.0.3:56908(34): close SSLSocket[hostname=172.18.0.3, port=56908, Session(1798435598960|TLS_AES_256_GCM_SHA384)]
+05:26:38.968 DEBUG - /172.18.0.11:11112<-/172.18.0.3:56908(34): enter state: Sta1 - Idle
+05:26:39.287 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=56924, Session(1798435598959|SSL_NULL_WITH_NULL_NULL)]
+05:26:39.287 DEBUG - /172.18.0.11:11112<-/172.18.0.3:56924(35): enter state: Sta2 - Transport connection open
+05:26:39.288 INFO  - /172.18.0.11:11112<-/172.18.0.3:56924(35): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+05:26:39.289 INFO  - /172.18.0.11:11112<-/172.18.0.3:56924(35): close SSLSocket[hostname=172.18.0.3, port=56924, Session(1798435598959|SSL_NULL_WITH_NULL_NULL)]
+05:26:39.289 DEBUG - /172.18.0.11:11112<-/172.18.0.3:56924(35): enter state: Sta1 - Idle
+05:26:39.611 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=56932, Session(1798435599288|SSL_NULL_WITH_NULL_NULL)]
+05:26:39.611 DEBUG - /172.18.0.11:11112<-/172.18.0.3:56932(36): enter state: Sta2 - Transport connection open
+05:26:39.620 INFO  - /172.18.0.11:11112<-/172.18.0.3:56932(36): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:39.620 INFO  - /172.18.0.11:11112<-/172.18.0.3:56932(36): close SSLSocket[hostname=172.18.0.3, port=56932, Session(1798435599612|TLS_AES_256_GCM_SHA384)]
+05:26:39.620 DEBUG - /172.18.0.11:11112<-/172.18.0.3:56932(36): enter state: Sta1 - Idle
+05:26:39.938 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=56944, Session(1798435599612|SSL_NULL_WITH_NULL_NULL)]
+05:26:39.939 DEBUG - /172.18.0.11:11112<-/172.18.0.3:56944(37): enter state: Sta2 - Transport connection open
+05:26:39.950 INFO  - /172.18.0.11:11112<-/172.18.0.3:56944(37): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:39.950 INFO  - /172.18.0.11:11112<-/172.18.0.3:56944(37): close SSLSocket[hostname=172.18.0.3, port=56944, Session(1798435599940|TLS_AES_256_GCM_SHA384)]
+05:26:39.950 DEBUG - /172.18.0.11:11112<-/172.18.0.3:56944(37): enter state: Sta1 - Idle
+05:26:40.269 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=56956, Session(1798435599939|SSL_NULL_WITH_NULL_NULL)]
+05:26:40.269 DEBUG - /172.18.0.11:11112<-/172.18.0.3:56956(38): enter state: Sta2 - Transport connection open
+05:26:40.270 INFO  - /172.18.0.11:11112<-/172.18.0.3:56956(38): i/o exception: javax.net.ssl.SSLHandshakeException: (protocol_version) Client requested protocol TLSv1.2 is not enabled or supported in server context in State: Sta2 - Transport connection open
+05:26:40.271 INFO  - /172.18.0.11:11112<-/172.18.0.3:56956(38): close SSLSocket[hostname=172.18.0.3, port=56956, Session(1798435599939|SSL_NULL_WITH_NULL_NULL)]
+05:26:40.271 DEBUG - /172.18.0.11:11112<-/172.18.0.3:56956(38): enter state: Sta1 - Idle
+05:26:40.588 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=56964, Session(1798435600270|SSL_NULL_WITH_NULL_NULL)]
+05:26:40.588 DEBUG - /172.18.0.11:11112<-/172.18.0.3:56964(39): enter state: Sta2 - Transport connection open
+05:26:40.597 INFO  - /172.18.0.11:11112<-/172.18.0.3:56964(39): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:40.597 INFO  - /172.18.0.11:11112<-/172.18.0.3:56964(39): close SSLSocket[hostname=172.18.0.3, port=56964, Session(1798435600589|TLS_AES_256_GCM_SHA384)]
+05:26:40.597 DEBUG - /172.18.0.11:11112<-/172.18.0.3:56964(39): enter state: Sta1 - Idle
+05:26:40.920 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=56976, Session(1798435600588|SSL_NULL_WITH_NULL_NULL)]
+05:26:40.920 DEBUG - /172.18.0.11:11112<-/172.18.0.3:56976(40): enter state: Sta2 - Transport connection open
+05:26:40.927 INFO  - /172.18.0.11:11112<-/172.18.0.3:56976(40): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:40.927 INFO  - /172.18.0.11:11112<-/172.18.0.3:56976(40): close SSLSocket[hostname=172.18.0.3, port=56976, Session(1798435600921|TLS_AES_256_GCM_SHA384)]
+05:26:40.927 DEBUG - /172.18.0.11:11112<-/172.18.0.3:56976(40): enter state: Sta1 - Idle
+05:26:42.347 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=37135, Session(1798435600920|SSL_NULL_WITH_NULL_NULL)]
+05:26:42.347 DEBUG - /172.18.0.11:11112<-/172.18.0.3:37135(41): enter state: Sta2 - Transport connection open
+05:26:42.362 INFO  - DCM4CHEE<-LIBREDVT(41) >> A-ASSOCIATE-RQ
+05:26:42.362 DEBUG - A-ASSOCIATE-RQ[
+  calledAET: DCM4CHEE
+  callingAET: LIBREDVT
+  applicationContext: 1.2.840.10008.3.1.1.1 - DICOM Application Context Name
+  implClassUID: 1.3.6.1.4.1.67686.1.3.1.0.4
+  implVersionName: LIBREDVT_0_4
+  maxPDULength: 16382
+  maxOpsInvoked/maxOpsPerformed: 1/1
+  PresentationContext[id: 1
+    as: 1.2.840.10008.1.1 - Verification SOP Class
+    ts: 1.2.840.10008.1.2 - Implicit VR Little Endian
+    ts: 1.2.840.10008.1.2.1 - Explicit VR Little Endian
+    ts: 1.2.840.10008.1.2.1.99 - Deflated Explicit VR Little Endian
+    ts: 1.2.840.10008.1.2.2 - Explicit VR Big Endian (Retired)
+  ]
+]
+05:26:42.362 DEBUG - DCM4CHEE<-LIBREDVT(41): enter state: Sta3 - Awaiting local A-ASSOCIATE response primitive
+05:26:42.362 INFO  - DCM4CHEE<-LIBREDVT(41) << A-ASSOCIATE-AC
+05:26:42.362 DEBUG - A-ASSOCIATE-AC[
+  calledAET: DCM4CHEE
+  callingAET: LIBREDVT
+  applicationContext: 1.2.840.10008.3.1.1.1 - DICOM Application Context Name
+  implClassUID: 1.2.40.0.13.1.3
+  implVersionName: dcm4che-5.35.1
+  maxPDULength: 16378
+  maxOpsInvoked/maxOpsPerformed: 1/1
+  PresentationContext[id: 1
+    result: 0 - acceptance
+    ts: 1.2.840.10008.1.2 - Implicit VR Little Endian
+  ]
+]
+05:26:42.362 DEBUG - DCM4CHEE<-LIBREDVT(41): enter state: Sta6 - Association established and ready for data transfer
+05:26:42.366 INFO  - DCM4CHEE<-LIBREDVT(41) >> 1:C-ECHO-RQ[pcid=1
+  cuid=1.2.840.10008.1.1 - Verification SOP Class
+  tsuid=1.2.840.10008.1.2 - Implicit VR Little Endian]
+05:26:42.366 DEBUG - DCM4CHEE<-LIBREDVT(41) >> 1:C-ECHO-RQ Command:
+(0000,0002) UI [1.2.840.10008.1.1] AffectedSOPClassUID
+(0000,0100) US [48] CommandField
+(0000,0110) US [1] MessageID
+(0000,0800) US [257] CommandDataSetType
+
+05:26:42.366 INFO  - DCM4CHEE<-LIBREDVT(41) << 1:C-ECHO-RSP[pcid=1, status=0H
+  cuid=1.2.840.10008.1.1 - Verification SOP Class
+  tsuid=1.2.840.10008.1.2 - Implicit VR Little Endian]
+05:26:42.366 DEBUG - DCM4CHEE<-LIBREDVT(41) << 1:C-ECHO-RSP Command:
+(0000,0002) UI [1.2.840.10008.1.1] AffectedSOPClassUID
+(0000,0100) US [32816] CommandField
+(0000,0120) US [1] MessageIDBeingRespondedTo
+(0000,0800) US [257] CommandDataSetType
+(0000,0900) US [0] Status
+
+05:26:42.369 INFO  - DCM4CHEE<-LIBREDVT(41) >> A-RELEASE-RQ
+05:26:42.369 DEBUG - DCM4CHEE<-LIBREDVT(41): enter state: Sta8 - Awaiting local A-RELEASE response primitive
+05:26:42.369 INFO  - DCM4CHEE<-LIBREDVT(41) << A-RELEASE-RP
+05:26:42.369 DEBUG - DCM4CHEE<-LIBREDVT(41): start A-ABORT timeout of 1000ms
+05:26:42.369 DEBUG - DCM4CHEE<-LIBREDVT(41): stop A-ABORT timeout
+05:26:42.369 DEBUG - DCM4CHEE<-LIBREDVT(41): enter state: Sta13 - Awaiting Transport Connection Close Indication
+05:26:42.369 DEBUG - DCM4CHEE<-LIBREDVT(41): closing SSLSocket[hostname=172.18.0.3, port=37135, Session(1798435602348|TLS_AES_256_GCM_SHA384)] in 50 ms
+05:26:42.419 INFO  - DCM4CHEE<-LIBREDVT(41): close SSLSocket[hostname=172.18.0.3, port=37135, Session(1798435602348|TLS_AES_256_GCM_SHA384)]
+05:26:42.420 DEBUG - DCM4CHEE<-LIBREDVT(41): enter state: Sta1 - Idle
+05:26:42.719 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=56984, Session(1798435602347|SSL_NULL_WITH_NULL_NULL)]
+05:26:42.720 DEBUG - /172.18.0.11:11112<-/172.18.0.3:56984(42): enter state: Sta2 - Transport connection open
+05:26:42.728 INFO  - /172.18.0.11:11112<-/172.18.0.3:56984(42): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:42.728 INFO  - /172.18.0.11:11112<-/172.18.0.3:56984(42): close SSLSocket[hostname=172.18.0.3, port=56984, Session(1798435602720|TLS_AES_256_GCM_SHA384)]
+05:26:42.729 DEBUG - /172.18.0.11:11112<-/172.18.0.3:56984(42): enter state: Sta1 - Idle
+05:26:43.046 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=56994, Session(1798435602720|SSL_NULL_WITH_NULL_NULL)]
+05:26:43.047 DEBUG - /172.18.0.11:11112<-/172.18.0.3:56994(43): enter state: Sta2 - Transport connection open
+05:26:43.048 INFO  - /172.18.0.11:11112<-/172.18.0.3:56994(43): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+05:26:43.048 INFO  - /172.18.0.11:11112<-/172.18.0.3:56994(43): close SSLSocket[hostname=172.18.0.3, port=56994, Session(1798435602720|SSL_NULL_WITH_NULL_NULL)]
+05:26:43.048 DEBUG - /172.18.0.11:11112<-/172.18.0.3:56994(43): enter state: Sta1 - Idle
+05:26:43.367 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=57008, Session(1798435603047|SSL_NULL_WITH_NULL_NULL)]
+05:26:43.367 DEBUG - /172.18.0.11:11112<-/172.18.0.3:57008(44): enter state: Sta2 - Transport connection open
+05:26:43.374 INFO  - /172.18.0.11:11112<-/172.18.0.3:57008(44): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:43.374 INFO  - /172.18.0.11:11112<-/172.18.0.3:57008(44): close SSLSocket[hostname=172.18.0.3, port=57008, Session(1798435603368|TLS_AES_256_GCM_SHA384)]
+05:26:43.374 DEBUG - /172.18.0.11:11112<-/172.18.0.3:57008(44): enter state: Sta1 - Idle
+05:26:43.694 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=57024, Session(1798435603367|SSL_NULL_WITH_NULL_NULL)]
+05:26:43.695 DEBUG - /172.18.0.11:11112<-/172.18.0.3:57024(45): enter state: Sta2 - Transport connection open
+05:26:43.707 INFO  - /172.18.0.11:11112<-/172.18.0.3:57024(45): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:43.707 INFO  - /172.18.0.11:11112<-/172.18.0.3:57024(45): close SSLSocket[hostname=172.18.0.3, port=57024, Session(1798435603695|TLS_AES_256_GCM_SHA384)]
+05:26:43.707 DEBUG - /172.18.0.11:11112<-/172.18.0.3:57024(45): enter state: Sta1 - Idle
+05:26:44.027 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=57036, Session(1798435603695|SSL_NULL_WITH_NULL_NULL)]
+05:26:44.027 DEBUG - /172.18.0.11:11112<-/172.18.0.3:57036(46): enter state: Sta2 - Transport connection open
+05:26:44.028 INFO  - /172.18.0.11:11112<-/172.18.0.3:57036(46): i/o exception: javax.net.ssl.SSLHandshakeException: (protocol_version) Client requested protocol TLSv1.2 is not enabled or supported in server context in State: Sta2 - Transport connection open
+05:26:44.028 INFO  - /172.18.0.11:11112<-/172.18.0.3:57036(46): close SSLSocket[hostname=172.18.0.3, port=57036, Session(1798435603695|SSL_NULL_WITH_NULL_NULL)]
+05:26:44.028 DEBUG - /172.18.0.11:11112<-/172.18.0.3:57036(46): enter state: Sta1 - Idle
+05:26:44.347 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=57050, Session(1798435604027|SSL_NULL_WITH_NULL_NULL)]
+05:26:44.348 DEBUG - /172.18.0.11:11112<-/172.18.0.3:57050(47): enter state: Sta2 - Transport connection open
+05:26:44.349 INFO  - /172.18.0.11:11112<-/172.18.0.3:57050(47): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+05:26:44.349 INFO  - /172.18.0.11:11112<-/172.18.0.3:57050(47): close SSLSocket[hostname=172.18.0.3, port=57050, Session(1798435604027|SSL_NULL_WITH_NULL_NULL)]
+05:26:44.349 DEBUG - /172.18.0.11:11112<-/172.18.0.3:57050(47): enter state: Sta1 - Idle
+05:26:44.669 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=57062, Session(1798435604348|SSL_NULL_WITH_NULL_NULL)]
+05:26:44.669 DEBUG - /172.18.0.11:11112<-/172.18.0.3:57062(48): enter state: Sta2 - Transport connection open
+05:26:44.673 INFO  - /172.18.0.11:11112<-/172.18.0.3:57062(48): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+05:26:44.673 INFO  - /172.18.0.11:11112<-/172.18.0.3:57062(48): close SSLSocket[hostname=172.18.0.3, port=57062, Session(1798435604348|SSL_NULL_WITH_NULL_NULL)]
+05:26:44.673 DEBUG - /172.18.0.11:11112<-/172.18.0.3:57062(48): enter state: Sta1 - Idle
+05:26:44.988 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=57070, Session(1798435604669|SSL_NULL_WITH_NULL_NULL)]
+05:26:44.988 DEBUG - /172.18.0.11:11112<-/172.18.0.3:57070(49): enter state: Sta2 - Transport connection open
+05:26:45.002 INFO  - /172.18.0.11:11112<-/172.18.0.3:57070(49): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+05:26:45.002 INFO  - /172.18.0.11:11112<-/172.18.0.3:57070(49): close SSLSocket[hostname=172.18.0.3, port=57070, Session(1798435604669|SSL_NULL_WITH_NULL_NULL)]
+05:26:45.002 DEBUG - /172.18.0.11:11112<-/172.18.0.3:57070(49): enter state: Sta1 - Idle
+05:26:45.320 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=57078, Session(1798435604989|SSL_NULL_WITH_NULL_NULL)]
+05:26:45.320 DEBUG - /172.18.0.11:11112<-/172.18.0.3:57078(50): enter state: Sta2 - Transport connection open
+05:26:45.322 INFO  - /172.18.0.11:11112<-/172.18.0.3:57078(50): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) Unexpected key_share extension in HelloRetryRequest in State: Sta2 - Transport connection open
+05:26:45.322 INFO  - /172.18.0.11:11112<-/172.18.0.3:57078(50): close SSLSocket[hostname=172.18.0.3, port=57078, Session(1798435604989|SSL_NULL_WITH_NULL_NULL)]
+05:26:45.322 DEBUG - /172.18.0.11:11112<-/172.18.0.3:57078(50): enter state: Sta1 - Idle
+05:26:45.647 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=57086, Session(1798435605320|SSL_NULL_WITH_NULL_NULL)]
+05:26:45.648 DEBUG - /172.18.0.11:11112<-/172.18.0.3:57086(51): enter state: Sta2 - Transport connection open
+05:26:45.656 INFO  - /172.18.0.11:11112<-/172.18.0.3:57086(51): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:45.656 INFO  - /172.18.0.11:11112<-/172.18.0.3:57086(51): close SSLSocket[hostname=172.18.0.3, port=57086, Session(1798435605649|TLS_AES_256_GCM_SHA384)]
+05:26:45.656 DEBUG - /172.18.0.11:11112<-/172.18.0.3:57086(51): enter state: Sta1 - Idle
+05:26:46.007 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=57102, Session(1798435605648|SSL_NULL_WITH_NULL_NULL)]
+05:26:46.007 DEBUG - /172.18.0.11:11112<-/172.18.0.3:57102(52): enter state: Sta2 - Transport connection open
+05:26:46.015 INFO  - /172.18.0.11:11112<-/172.18.0.3:57102(52): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:46.015 INFO  - /172.18.0.11:11112<-/172.18.0.3:57102(52): close SSLSocket[hostname=172.18.0.3, port=57102, Session(1798435606008|TLS_AES_256_GCM_SHA384)]
+05:26:46.015 DEBUG - /172.18.0.11:11112<-/172.18.0.3:57102(52): enter state: Sta1 - Idle
+05:26:46.335 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=57112, Session(1798435606007|SSL_NULL_WITH_NULL_NULL)]
+05:26:46.336 DEBUG - /172.18.0.11:11112<-/172.18.0.3:57112(53): enter state: Sta2 - Transport connection open
+05:26:46.343 INFO  - /172.18.0.11:11112<-/172.18.0.3:57112(53): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:46.343 INFO  - /172.18.0.11:11112<-/172.18.0.3:57112(53): close SSLSocket[hostname=172.18.0.3, port=57112, Session(1798435606337|TLS_AES_256_GCM_SHA384)]
+05:26:46.344 DEBUG - /172.18.0.11:11112<-/172.18.0.3:57112(53): enter state: Sta1 - Idle
+05:26:47.763 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=44757, Session(1798435606336|SSL_NULL_WITH_NULL_NULL)]
+05:26:47.763 DEBUG - /172.18.0.11:11112<-/172.18.0.3:44757(54): enter state: Sta2 - Transport connection open
+05:26:47.777 INFO  - DCM4CHEE<-LIBREDVT(54) >> A-ASSOCIATE-RQ
+05:26:47.777 DEBUG - A-ASSOCIATE-RQ[
+  calledAET: DCM4CHEE
+  callingAET: LIBREDVT
+  applicationContext: 1.2.840.10008.3.1.1.1 - DICOM Application Context Name
+  implClassUID: 1.3.6.1.4.1.67686.1.3.1.0.4
+  implVersionName: LIBREDVT_0_4
+  maxPDULength: 16382
+  maxOpsInvoked/maxOpsPerformed: 1/1
+  PresentationContext[id: 1
+    as: 1.2.840.10008.1.1 - Verification SOP Class
+    ts: 1.2.840.10008.1.2 - Implicit VR Little Endian
+    ts: 1.2.840.10008.1.2.1 - Explicit VR Little Endian
+    ts: 1.2.840.10008.1.2.1.99 - Deflated Explicit VR Little Endian
+    ts: 1.2.840.10008.1.2.2 - Explicit VR Big Endian (Retired)
+  ]
+]
+05:26:47.777 DEBUG - DCM4CHEE<-LIBREDVT(54): enter state: Sta3 - Awaiting local A-ASSOCIATE response primitive
+05:26:47.778 INFO  - DCM4CHEE<-LIBREDVT(54) << A-ASSOCIATE-AC
+05:26:47.778 DEBUG - A-ASSOCIATE-AC[
+  calledAET: DCM4CHEE
+  callingAET: LIBREDVT
+  applicationContext: 1.2.840.10008.3.1.1.1 - DICOM Application Context Name
+  implClassUID: 1.2.40.0.13.1.3
+  implVersionName: dcm4che-5.35.1
+  maxPDULength: 16378
+  maxOpsInvoked/maxOpsPerformed: 1/1
+  PresentationContext[id: 1
+    result: 0 - acceptance
+    ts: 1.2.840.10008.1.2 - Implicit VR Little Endian
+  ]
+]
+05:26:47.778 DEBUG - DCM4CHEE<-LIBREDVT(54): enter state: Sta6 - Association established and ready for data transfer
+05:26:47.781 INFO  - DCM4CHEE<-LIBREDVT(54) >> 1:C-ECHO-RQ[pcid=1
+  cuid=1.2.840.10008.1.1 - Verification SOP Class
+  tsuid=1.2.840.10008.1.2 - Implicit VR Little Endian]
+05:26:47.781 DEBUG - DCM4CHEE<-LIBREDVT(54) >> 1:C-ECHO-RQ Command:
+(0000,0002) UI [1.2.840.10008.1.1] AffectedSOPClassUID
+(0000,0100) US [48] CommandField
+(0000,0110) US [1] MessageID
+(0000,0800) US [257] CommandDataSetType
+
+05:26:47.781 INFO  - DCM4CHEE<-LIBREDVT(54) << 1:C-ECHO-RSP[pcid=1, status=0H
+  cuid=1.2.840.10008.1.1 - Verification SOP Class
+  tsuid=1.2.840.10008.1.2 - Implicit VR Little Endian]
+05:26:47.781 DEBUG - DCM4CHEE<-LIBREDVT(54) << 1:C-ECHO-RSP Command:
+(0000,0002) UI [1.2.840.10008.1.1] AffectedSOPClassUID
+(0000,0100) US [32816] CommandField
+(0000,0120) US [1] MessageIDBeingRespondedTo
+(0000,0800) US [257] CommandDataSetType
+(0000,0900) US [0] Status
+
+05:26:47.784 INFO  - DCM4CHEE<-LIBREDVT(54) >> A-RELEASE-RQ
+05:26:47.784 DEBUG - DCM4CHEE<-LIBREDVT(54): enter state: Sta8 - Awaiting local A-RELEASE response primitive
+05:26:47.784 INFO  - DCM4CHEE<-LIBREDVT(54) << A-RELEASE-RP
+05:26:47.784 DEBUG - DCM4CHEE<-LIBREDVT(54): start A-ABORT timeout of 1000ms
+05:26:47.784 DEBUG - DCM4CHEE<-LIBREDVT(54): stop A-ABORT timeout
+05:26:47.784 DEBUG - DCM4CHEE<-LIBREDVT(54): enter state: Sta13 - Awaiting Transport Connection Close Indication
+05:26:47.784 DEBUG - DCM4CHEE<-LIBREDVT(54): closing SSLSocket[hostname=172.18.0.3, port=44757, Session(1798435607764|TLS_AES_256_GCM_SHA384)] in 50 ms
+05:26:47.834 INFO  - DCM4CHEE<-LIBREDVT(54): close SSLSocket[hostname=172.18.0.3, port=44757, Session(1798435607764|TLS_AES_256_GCM_SHA384)]
+05:26:47.835 DEBUG - DCM4CHEE<-LIBREDVT(54): enter state: Sta1 - Idle
+05:26:48.130 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=45624, Session(1798435607764|SSL_NULL_WITH_NULL_NULL)]
+05:26:48.131 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45624(55): enter state: Sta2 - Transport connection open
+05:26:48.137 INFO  - /172.18.0.11:11112<-/172.18.0.3:45624(55): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:48.137 INFO  - /172.18.0.11:11112<-/172.18.0.3:45624(55): close SSLSocket[hostname=172.18.0.3, port=45624, Session(1798435608131|TLS_AES_256_GCM_SHA384)]
+05:26:48.137 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45624(55): enter state: Sta1 - Idle
+05:26:48.456 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=45628, Session(1798435608131|SSL_NULL_WITH_NULL_NULL)]
+05:26:48.456 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45628(56): enter state: Sta2 - Transport connection open
+05:26:48.457 INFO  - /172.18.0.11:11112<-/172.18.0.3:45628(56): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+05:26:48.457 INFO  - /172.18.0.11:11112<-/172.18.0.3:45628(56): close SSLSocket[hostname=172.18.0.3, port=45628, Session(1798435608131|SSL_NULL_WITH_NULL_NULL)]
+05:26:48.457 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45628(56): enter state: Sta1 - Idle
+05:26:48.776 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=45640, Session(1798435608456|SSL_NULL_WITH_NULL_NULL)]
+05:26:48.776 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45640(57): enter state: Sta2 - Transport connection open
+05:26:48.782 INFO  - /172.18.0.11:11112<-/172.18.0.3:45640(57): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:48.783 INFO  - /172.18.0.11:11112<-/172.18.0.3:45640(57): close SSLSocket[hostname=172.18.0.3, port=45640, Session(1798435608777|TLS_AES_256_GCM_SHA384)]
+05:26:48.783 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45640(57): enter state: Sta1 - Idle
+05:26:49.103 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=45650, Session(1798435608776|SSL_NULL_WITH_NULL_NULL)]
+05:26:49.104 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45650(58): enter state: Sta2 - Transport connection open
+05:26:49.115 INFO  - /172.18.0.11:11112<-/172.18.0.3:45650(58): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:49.115 INFO  - /172.18.0.11:11112<-/172.18.0.3:45650(58): close SSLSocket[hostname=172.18.0.3, port=45650, Session(1798435609105|TLS_AES_256_GCM_SHA384)]
+05:26:49.115 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45650(58): enter state: Sta1 - Idle
+05:26:49.439 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=45654, Session(1798435609104|SSL_NULL_WITH_NULL_NULL)]
+05:26:49.442 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45654(59): enter state: Sta2 - Transport connection open
+05:26:49.442 INFO  - /172.18.0.11:11112<-/172.18.0.3:45654(59): i/o exception: javax.net.ssl.SSLHandshakeException: (protocol_version) Client requested protocol TLSv1.2 is not enabled or supported in server context in State: Sta2 - Transport connection open
+05:26:49.442 INFO  - /172.18.0.11:11112<-/172.18.0.3:45654(59): close SSLSocket[hostname=172.18.0.3, port=45654, Session(1798435609104|SSL_NULL_WITH_NULL_NULL)]
+05:26:49.443 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45654(59): enter state: Sta1 - Idle
+05:26:49.758 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=45668, Session(1798435609442|SSL_NULL_WITH_NULL_NULL)]
+05:26:49.758 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45668(60): enter state: Sta2 - Transport connection open
+05:26:49.760 INFO  - /172.18.0.11:11112<-/172.18.0.3:45668(60): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+05:26:49.760 INFO  - /172.18.0.11:11112<-/172.18.0.3:45668(60): close SSLSocket[hostname=172.18.0.3, port=45668, Session(1798435609442|SSL_NULL_WITH_NULL_NULL)]
+05:26:49.760 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45668(60): enter state: Sta1 - Idle
+05:26:50.085 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=45672, Session(1798435609759|SSL_NULL_WITH_NULL_NULL)]
+05:26:50.085 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45672(61): enter state: Sta2 - Transport connection open
+05:26:50.090 INFO  - /172.18.0.11:11112<-/172.18.0.3:45672(61): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+05:26:50.090 INFO  - /172.18.0.11:11112<-/172.18.0.3:45672(61): close SSLSocket[hostname=172.18.0.3, port=45672, Session(1798435609759|SSL_NULL_WITH_NULL_NULL)]
+05:26:50.090 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45672(61): enter state: Sta1 - Idle
+05:26:50.404 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=45684, Session(1798435610086|SSL_NULL_WITH_NULL_NULL)]
+05:26:50.404 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45684(62): enter state: Sta2 - Transport connection open
+05:26:50.417 INFO  - /172.18.0.11:11112<-/172.18.0.3:45684(62): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+05:26:50.417 INFO  - /172.18.0.11:11112<-/172.18.0.3:45684(62): close SSLSocket[hostname=172.18.0.3, port=45684, Session(1798435610086|SSL_NULL_WITH_NULL_NULL)]
+05:26:50.417 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45684(62): enter state: Sta1 - Idle
+05:26:50.735 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=45686, Session(1798435610404|SSL_NULL_WITH_NULL_NULL)]
+05:26:50.735 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45686(63): enter state: Sta2 - Transport connection open
+05:26:50.737 INFO  - /172.18.0.11:11112<-/172.18.0.3:45686(63): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) Unexpected key_share extension in HelloRetryRequest in State: Sta2 - Transport connection open
+05:26:50.737 INFO  - /172.18.0.11:11112<-/172.18.0.3:45686(63): close SSLSocket[hostname=172.18.0.3, port=45686, Session(1798435610404|SSL_NULL_WITH_NULL_NULL)]
+05:26:50.737 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45686(63): enter state: Sta1 - Idle
+05:26:51.061 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=45696, Session(1798435610736|SSL_NULL_WITH_NULL_NULL)]
+05:26:51.061 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45696(64): enter state: Sta2 - Transport connection open
+05:26:51.067 INFO  - /172.18.0.11:11112<-/172.18.0.3:45696(64): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:51.067 INFO  - /172.18.0.11:11112<-/172.18.0.3:45696(64): close SSLSocket[hostname=172.18.0.3, port=45696, Session(1798435611061|TLS_AES_256_GCM_SHA384)]
+05:26:51.068 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45696(64): enter state: Sta1 - Idle
+05:26:51.386 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=45706, Session(1798435611061|SSL_NULL_WITH_NULL_NULL)]
+05:26:51.386 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45706(65): enter state: Sta2 - Transport connection open
+05:26:51.392 INFO  - /172.18.0.11:11112<-/172.18.0.3:45706(65): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:51.392 INFO  - /172.18.0.11:11112<-/172.18.0.3:45706(65): close SSLSocket[hostname=172.18.0.3, port=45706, Session(1798435611387|TLS_AES_256_GCM_SHA384)]
+05:26:51.392 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45706(65): enter state: Sta1 - Idle
+05:26:51.713 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=45714, Session(1798435611386|SSL_NULL_WITH_NULL_NULL)]
+05:26:51.713 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45714(66): enter state: Sta2 - Transport connection open
+05:26:51.719 INFO  - /172.18.0.11:11112<-/172.18.0.3:45714(66): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:51.719 INFO  - /172.18.0.11:11112<-/172.18.0.3:45714(66): close SSLSocket[hostname=172.18.0.3, port=45714, Session(1798435611714|TLS_AES_256_GCM_SHA384)]
+05:26:51.720 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45714(66): enter state: Sta1 - Idle
+05:26:53.131 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=36161, Session(1798435611713|SSL_NULL_WITH_NULL_NULL)]
+05:26:53.131 DEBUG - /172.18.0.11:11112<-/172.18.0.3:36161(67): enter state: Sta2 - Transport connection open
+05:26:53.143 INFO  - DCM4CHEE<-LIBREDVT(67) >> A-ASSOCIATE-RQ
+05:26:53.143 DEBUG - A-ASSOCIATE-RQ[
+  calledAET: DCM4CHEE
+  callingAET: LIBREDVT
+  applicationContext: 1.2.840.10008.3.1.1.1 - DICOM Application Context Name
+  implClassUID: 1.3.6.1.4.1.67686.1.3.1.0.4
+  implVersionName: LIBREDVT_0_4
+  maxPDULength: 16382
+  maxOpsInvoked/maxOpsPerformed: 1/1
+  PresentationContext[id: 1
+    as: 1.2.840.10008.1.1 - Verification SOP Class
+    ts: 1.2.840.10008.1.2 - Implicit VR Little Endian
+    ts: 1.2.840.10008.1.2.1 - Explicit VR Little Endian
+    ts: 1.2.840.10008.1.2.1.99 - Deflated Explicit VR Little Endian
+    ts: 1.2.840.10008.1.2.2 - Explicit VR Big Endian (Retired)
+  ]
+]
+05:26:53.143 DEBUG - DCM4CHEE<-LIBREDVT(67): enter state: Sta3 - Awaiting local A-ASSOCIATE response primitive
+05:26:53.143 INFO  - DCM4CHEE<-LIBREDVT(67) << A-ASSOCIATE-AC
+05:26:53.143 DEBUG - A-ASSOCIATE-AC[
+  calledAET: DCM4CHEE
+  callingAET: LIBREDVT
+  applicationContext: 1.2.840.10008.3.1.1.1 - DICOM Application Context Name
+  implClassUID: 1.2.40.0.13.1.3
+  implVersionName: dcm4che-5.35.1
+  maxPDULength: 16378
+  maxOpsInvoked/maxOpsPerformed: 1/1
+  PresentationContext[id: 1
+    result: 0 - acceptance
+    ts: 1.2.840.10008.1.2 - Implicit VR Little Endian
+  ]
+]
+05:26:53.143 DEBUG - DCM4CHEE<-LIBREDVT(67): enter state: Sta6 - Association established and ready for data transfer
+05:26:53.146 INFO  - DCM4CHEE<-LIBREDVT(67) >> 1:C-ECHO-RQ[pcid=1
+  cuid=1.2.840.10008.1.1 - Verification SOP Class
+  tsuid=1.2.840.10008.1.2 - Implicit VR Little Endian]
+05:26:53.146 DEBUG - DCM4CHEE<-LIBREDVT(67) >> 1:C-ECHO-RQ Command:
+(0000,0002) UI [1.2.840.10008.1.1] AffectedSOPClassUID
+(0000,0100) US [48] CommandField
+(0000,0110) US [1] MessageID
+(0000,0800) US [257] CommandDataSetType
+
+05:26:53.146 INFO  - DCM4CHEE<-LIBREDVT(67) << 1:C-ECHO-RSP[pcid=1, status=0H
+  cuid=1.2.840.10008.1.1 - Verification SOP Class
+  tsuid=1.2.840.10008.1.2 - Implicit VR Little Endian]
+05:26:53.146 DEBUG - DCM4CHEE<-LIBREDVT(67) << 1:C-ECHO-RSP Command:
+(0000,0002) UI [1.2.840.10008.1.1] AffectedSOPClassUID
+(0000,0100) US [32816] CommandField
+(0000,0120) US [1] MessageIDBeingRespondedTo
+(0000,0800) US [257] CommandDataSetType
+(0000,0900) US [0] Status
+
+05:26:53.149 INFO  - DCM4CHEE<-LIBREDVT(67) >> A-RELEASE-RQ
+05:26:53.149 DEBUG - DCM4CHEE<-LIBREDVT(67): enter state: Sta8 - Awaiting local A-RELEASE response primitive
+05:26:53.149 INFO  - DCM4CHEE<-LIBREDVT(67) << A-RELEASE-RP
+05:26:53.149 DEBUG - DCM4CHEE<-LIBREDVT(67): start A-ABORT timeout of 1000ms
+05:26:53.149 DEBUG - DCM4CHEE<-LIBREDVT(67): stop A-ABORT timeout
+05:26:53.149 DEBUG - DCM4CHEE<-LIBREDVT(67): enter state: Sta13 - Awaiting Transport Connection Close Indication
+05:26:53.149 DEBUG - DCM4CHEE<-LIBREDVT(67): closing SSLSocket[hostname=172.18.0.3, port=36161, Session(1798435613132|TLS_AES_256_GCM_SHA384)] in 50 ms
+05:26:53.199 INFO  - DCM4CHEE<-LIBREDVT(67): close SSLSocket[hostname=172.18.0.3, port=36161, Session(1798435613132|TLS_AES_256_GCM_SHA384)]
+05:26:53.200 DEBUG - DCM4CHEE<-LIBREDVT(67): enter state: Sta1 - Idle
+05:26:53.501 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=45730, Session(1798435613132|SSL_NULL_WITH_NULL_NULL)]
+05:26:53.501 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45730(68): enter state: Sta2 - Transport connection open
+05:26:53.509 INFO  - /172.18.0.11:11112<-/172.18.0.3:45730(68): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:53.509 INFO  - /172.18.0.11:11112<-/172.18.0.3:45730(68): close SSLSocket[hostname=172.18.0.3, port=45730, Session(1798435613502|TLS_AES_256_GCM_SHA384)]
+05:26:53.510 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45730(68): enter state: Sta1 - Idle
+05:26:53.837 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=45740, Session(1798435613501|SSL_NULL_WITH_NULL_NULL)]
+05:26:53.838 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45740(69): enter state: Sta2 - Transport connection open
+05:26:53.839 INFO  - /172.18.0.11:11112<-/172.18.0.3:45740(69): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+05:26:53.839 INFO  - /172.18.0.11:11112<-/172.18.0.3:45740(69): close SSLSocket[hostname=172.18.0.3, port=45740, Session(1798435613501|SSL_NULL_WITH_NULL_NULL)]
+05:26:53.839 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45740(69): enter state: Sta1 - Idle
+05:26:54.214 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=45756, Session(1798435613838|SSL_NULL_WITH_NULL_NULL)]
+05:26:54.214 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45756(70): enter state: Sta2 - Transport connection open
+05:26:54.226 INFO  - /172.18.0.11:11112<-/172.18.0.3:45756(70): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:54.227 INFO  - /172.18.0.11:11112<-/172.18.0.3:45756(70): close SSLSocket[hostname=172.18.0.3, port=45756, Session(1798435614215|TLS_AES_256_GCM_SHA384)]
+05:26:54.227 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45756(70): enter state: Sta1 - Idle
+05:26:54.569 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=45764, Session(1798435614214|SSL_NULL_WITH_NULL_NULL)]
+05:26:54.569 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45764(71): enter state: Sta2 - Transport connection open
+05:26:54.579 INFO  - /172.18.0.11:11112<-/172.18.0.3:45764(71): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:54.579 INFO  - /172.18.0.11:11112<-/172.18.0.3:45764(71): close SSLSocket[hostname=172.18.0.3, port=45764, Session(1798435614570|TLS_AES_256_GCM_SHA384)]
+05:26:54.579 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45764(71): enter state: Sta1 - Idle
+05:26:54.905 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=45770, Session(1798435614569|SSL_NULL_WITH_NULL_NULL)]
+05:26:54.906 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45770(72): enter state: Sta2 - Transport connection open
+05:26:54.906 INFO  - /172.18.0.11:11112<-/172.18.0.3:45770(72): i/o exception: javax.net.ssl.SSLHandshakeException: (protocol_version) Client requested protocol TLSv1.2 is not enabled or supported in server context in State: Sta2 - Transport connection open
+05:26:54.906 INFO  - /172.18.0.11:11112<-/172.18.0.3:45770(72): close SSLSocket[hostname=172.18.0.3, port=45770, Session(1798435614569|SSL_NULL_WITH_NULL_NULL)]
+05:26:54.906 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45770(72): enter state: Sta1 - Idle
+05:26:55.223 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=45780, Session(1798435614906|SSL_NULL_WITH_NULL_NULL)]
+05:26:55.223 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45780(73): enter state: Sta2 - Transport connection open
+05:26:55.224 INFO  - /172.18.0.11:11112<-/172.18.0.3:45780(73): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+05:26:55.224 INFO  - /172.18.0.11:11112<-/172.18.0.3:45780(73): close SSLSocket[hostname=172.18.0.3, port=45780, Session(1798435614906|SSL_NULL_WITH_NULL_NULL)]
+05:26:55.224 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45780(73): enter state: Sta1 - Idle
+05:26:55.541 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=45788, Session(1798435615223|SSL_NULL_WITH_NULL_NULL)]
+05:26:55.541 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45788(74): enter state: Sta2 - Transport connection open
+05:26:55.545 INFO  - /172.18.0.11:11112<-/172.18.0.3:45788(74): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+05:26:55.545 INFO  - /172.18.0.11:11112<-/172.18.0.3:45788(74): close SSLSocket[hostname=172.18.0.3, port=45788, Session(1798435615223|SSL_NULL_WITH_NULL_NULL)]
+05:26:55.545 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45788(74): enter state: Sta1 - Idle
+05:26:55.860 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=45802, Session(1798435615542|SSL_NULL_WITH_NULL_NULL)]
+05:26:55.860 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45802(75): enter state: Sta2 - Transport connection open
+05:26:55.874 INFO  - /172.18.0.11:11112<-/172.18.0.3:45802(75): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+05:26:55.874 INFO  - /172.18.0.11:11112<-/172.18.0.3:45802(75): close SSLSocket[hostname=172.18.0.3, port=45802, Session(1798435615542|SSL_NULL_WITH_NULL_NULL)]
+05:26:55.874 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45802(75): enter state: Sta1 - Idle
+05:26:56.191 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=45814, Session(1798435615861|SSL_NULL_WITH_NULL_NULL)]
+05:26:56.191 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45814(76): enter state: Sta2 - Transport connection open
+05:26:56.193 INFO  - /172.18.0.11:11112<-/172.18.0.3:45814(76): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) Unexpected key_share extension in HelloRetryRequest in State: Sta2 - Transport connection open
+05:26:56.193 INFO  - /172.18.0.11:11112<-/172.18.0.3:45814(76): close SSLSocket[hostname=172.18.0.3, port=45814, Session(1798435615861|SSL_NULL_WITH_NULL_NULL)]
+05:26:56.193 DEBUG - /172.18.0.11:11112<-/172.18.0.3:45814(76): enter state: Sta1 - Idle
+05:26:56.514 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41432, Session(1798435616191|SSL_NULL_WITH_NULL_NULL)]
+05:26:56.514 DEBUG - /172.18.0.11:11112<-/172.18.0.3:41432(77): enter state: Sta2 - Transport connection open
+05:26:56.521 INFO  - /172.18.0.11:11112<-/172.18.0.3:41432(77): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:56.521 INFO  - /172.18.0.11:11112<-/172.18.0.3:41432(77): close SSLSocket[hostname=172.18.0.3, port=41432, Session(1798435616515|TLS_AES_256_GCM_SHA384)]
+05:26:56.521 DEBUG - /172.18.0.11:11112<-/172.18.0.3:41432(77): enter state: Sta1 - Idle
+05:26:56.838 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41446, Session(1798435616515|SSL_NULL_WITH_NULL_NULL)]
+05:26:56.839 DEBUG - /172.18.0.11:11112<-/172.18.0.3:41446(78): enter state: Sta2 - Transport connection open
+05:26:56.846 INFO  - /172.18.0.11:11112<-/172.18.0.3:41446(78): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:56.846 INFO  - /172.18.0.11:11112<-/172.18.0.3:41446(78): close SSLSocket[hostname=172.18.0.3, port=41446, Session(1798435616839|TLS_AES_256_GCM_SHA384)]
+05:26:56.846 DEBUG - /172.18.0.11:11112<-/172.18.0.3:41446(78): enter state: Sta1 - Idle
+05:26:57.165 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41458, Session(1798435616839|SSL_NULL_WITH_NULL_NULL)]
+05:26:57.165 DEBUG - /172.18.0.11:11112<-/172.18.0.3:41458(79): enter state: Sta2 - Transport connection open
+05:26:57.171 INFO  - /172.18.0.11:11112<-/172.18.0.3:41458(79): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:57.171 INFO  - /172.18.0.11:11112<-/172.18.0.3:41458(79): close SSLSocket[hostname=172.18.0.3, port=41458, Session(1798435617166|TLS_AES_256_GCM_SHA384)]
+05:26:57.172 DEBUG - /172.18.0.11:11112<-/172.18.0.3:41458(79): enter state: Sta1 - Idle
+05:26:58.579 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41941, Session(1798435617166|SSL_NULL_WITH_NULL_NULL)]
+05:26:58.579 DEBUG - /172.18.0.11:11112<-/172.18.0.3:41941(80): enter state: Sta2 - Transport connection open
+05:26:58.593 INFO  - DCM4CHEE<-LIBREDVT(80) >> A-ASSOCIATE-RQ
+05:26:58.593 DEBUG - A-ASSOCIATE-RQ[
+  calledAET: DCM4CHEE
+  callingAET: LIBREDVT
+  applicationContext: 1.2.840.10008.3.1.1.1 - DICOM Application Context Name
+  implClassUID: 1.3.6.1.4.1.67686.1.3.1.0.4
+  implVersionName: LIBREDVT_0_4
+  maxPDULength: 16382
+  maxOpsInvoked/maxOpsPerformed: 1/1
+  PresentationContext[id: 1
+    as: 1.2.840.10008.1.1 - Verification SOP Class
+    ts: 1.2.840.10008.1.2 - Implicit VR Little Endian
+    ts: 1.2.840.10008.1.2.1 - Explicit VR Little Endian
+    ts: 1.2.840.10008.1.2.1.99 - Deflated Explicit VR Little Endian
+    ts: 1.2.840.10008.1.2.2 - Explicit VR Big Endian (Retired)
+  ]
+]
+05:26:58.593 DEBUG - DCM4CHEE<-LIBREDVT(80): enter state: Sta3 - Awaiting local A-ASSOCIATE response primitive
+05:26:58.593 INFO  - DCM4CHEE<-LIBREDVT(80) << A-ASSOCIATE-AC
+05:26:58.593 DEBUG - A-ASSOCIATE-AC[
+  calledAET: DCM4CHEE
+  callingAET: LIBREDVT
+  applicationContext: 1.2.840.10008.3.1.1.1 - DICOM Application Context Name
+  implClassUID: 1.2.40.0.13.1.3
+  implVersionName: dcm4che-5.35.1
+  maxPDULength: 16378
+  maxOpsInvoked/maxOpsPerformed: 1/1
+  PresentationContext[id: 1
+    result: 0 - acceptance
+    ts: 1.2.840.10008.1.2 - Implicit VR Little Endian
+  ]
+]
+05:26:58.593 DEBUG - DCM4CHEE<-LIBREDVT(80): enter state: Sta6 - Association established and ready for data transfer
+05:26:58.596 INFO  - DCM4CHEE<-LIBREDVT(80) >> 1:C-ECHO-RQ[pcid=1
+  cuid=1.2.840.10008.1.1 - Verification SOP Class
+  tsuid=1.2.840.10008.1.2 - Implicit VR Little Endian]
+05:26:58.597 DEBUG - DCM4CHEE<-LIBREDVT(80) >> 1:C-ECHO-RQ Command:
+(0000,0002) UI [1.2.840.10008.1.1] AffectedSOPClassUID
+(0000,0100) US [48] CommandField
+(0000,0110) US [1] MessageID
+(0000,0800) US [257] CommandDataSetType
+
+05:26:58.597 INFO  - DCM4CHEE<-LIBREDVT(80) << 1:C-ECHO-RSP[pcid=1, status=0H
+  cuid=1.2.840.10008.1.1 - Verification SOP Class
+  tsuid=1.2.840.10008.1.2 - Implicit VR Little Endian]
+05:26:58.597 DEBUG - DCM4CHEE<-LIBREDVT(80) << 1:C-ECHO-RSP Command:
+(0000,0002) UI [1.2.840.10008.1.1] AffectedSOPClassUID
+(0000,0100) US [32816] CommandField
+(0000,0120) US [1] MessageIDBeingRespondedTo
+(0000,0800) US [257] CommandDataSetType
+(0000,0900) US [0] Status
+
+05:26:58.599 INFO  - DCM4CHEE<-LIBREDVT(80) >> A-RELEASE-RQ
+05:26:58.599 DEBUG - DCM4CHEE<-LIBREDVT(80): enter state: Sta8 - Awaiting local A-RELEASE response primitive
+05:26:58.599 INFO  - DCM4CHEE<-LIBREDVT(80) << A-RELEASE-RP
+05:26:58.599 DEBUG - DCM4CHEE<-LIBREDVT(80): start A-ABORT timeout of 1000ms
+05:26:58.599 DEBUG - DCM4CHEE<-LIBREDVT(80): stop A-ABORT timeout
+05:26:58.599 DEBUG - DCM4CHEE<-LIBREDVT(80): enter state: Sta13 - Awaiting Transport Connection Close Indication
+05:26:58.599 DEBUG - DCM4CHEE<-LIBREDVT(80): closing SSLSocket[hostname=172.18.0.3, port=41941, Session(1798435618580|TLS_AES_256_GCM_SHA384)] in 50 ms
+05:26:58.649 INFO  - DCM4CHEE<-LIBREDVT(80): close SSLSocket[hostname=172.18.0.3, port=41941, Session(1798435618580|TLS_AES_256_GCM_SHA384)]
+05:26:58.650 DEBUG - DCM4CHEE<-LIBREDVT(80): enter state: Sta1 - Idle
+05:26:58.946 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41464, Session(1798435618579|SSL_NULL_WITH_NULL_NULL)]
+05:26:58.946 DEBUG - /172.18.0.11:11112<-/172.18.0.3:41464(81): enter state: Sta2 - Transport connection open
+05:26:58.953 INFO  - /172.18.0.11:11112<-/172.18.0.3:41464(81): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:58.953 INFO  - /172.18.0.11:11112<-/172.18.0.3:41464(81): close SSLSocket[hostname=172.18.0.3, port=41464, Session(1798435618947|TLS_AES_256_GCM_SHA384)]
+05:26:58.953 DEBUG - /172.18.0.11:11112<-/172.18.0.3:41464(81): enter state: Sta1 - Idle
+05:26:59.269 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41476, Session(1798435618946|SSL_NULL_WITH_NULL_NULL)]
+05:26:59.270 DEBUG - /172.18.0.11:11112<-/172.18.0.3:41476(82): enter state: Sta2 - Transport connection open
+05:26:59.271 INFO  - /172.18.0.11:11112<-/172.18.0.3:41476(82): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+05:26:59.271 INFO  - /172.18.0.11:11112<-/172.18.0.3:41476(82): close SSLSocket[hostname=172.18.0.3, port=41476, Session(1798435618946|SSL_NULL_WITH_NULL_NULL)]
+05:26:59.271 DEBUG - /172.18.0.11:11112<-/172.18.0.3:41476(82): enter state: Sta1 - Idle
+05:26:59.592 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41478, Session(1798435619270|SSL_NULL_WITH_NULL_NULL)]
+05:26:59.592 DEBUG - /172.18.0.11:11112<-/172.18.0.3:41478(83): enter state: Sta2 - Transport connection open
+05:26:59.599 INFO  - /172.18.0.11:11112<-/172.18.0.3:41478(83): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:59.599 INFO  - /172.18.0.11:11112<-/172.18.0.3:41478(83): close SSLSocket[hostname=172.18.0.3, port=41478, Session(1798435619593|TLS_AES_256_GCM_SHA384)]
+05:26:59.600 DEBUG - /172.18.0.11:11112<-/172.18.0.3:41478(83): enter state: Sta1 - Idle
+05:26:59.919 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41480, Session(1798435619592|SSL_NULL_WITH_NULL_NULL)]
+05:26:59.919 DEBUG - /172.18.0.11:11112<-/172.18.0.3:41480(84): enter state: Sta2 - Transport connection open
+05:26:59.928 INFO  - /172.18.0.11:11112<-/172.18.0.3:41480(84): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:26:59.929 INFO  - /172.18.0.11:11112<-/172.18.0.3:41480(84): close SSLSocket[hostname=172.18.0.3, port=41480, Session(1798435619920|TLS_AES_256_GCM_SHA384)]
+05:26:59.929 DEBUG - /172.18.0.11:11112<-/172.18.0.3:41480(84): enter state: Sta1 - Idle
+05:27:00.247 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41484, Session(1798435619919|SSL_NULL_WITH_NULL_NULL)]
+05:27:00.247 DEBUG - /172.18.0.11:11112<-/172.18.0.3:41484(85): enter state: Sta2 - Transport connection open
+05:27:00.248 INFO  - /172.18.0.11:11112<-/172.18.0.3:41484(85): i/o exception: javax.net.ssl.SSLHandshakeException: (protocol_version) Client requested protocol TLSv1.2 is not enabled or supported in server context in State: Sta2 - Transport connection open
+05:27:00.248 INFO  - /172.18.0.11:11112<-/172.18.0.3:41484(85): close SSLSocket[hostname=172.18.0.3, port=41484, Session(1798435619919|SSL_NULL_WITH_NULL_NULL)]
+05:27:00.248 DEBUG - /172.18.0.11:11112<-/172.18.0.3:41484(85): enter state: Sta1 - Idle
+05:27:00.565 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41500, Session(1798435620247|SSL_NULL_WITH_NULL_NULL)]
+05:27:00.565 DEBUG - /172.18.0.11:11112<-/172.18.0.3:41500(86): enter state: Sta2 - Transport connection open
+05:27:00.566 INFO  - /172.18.0.11:11112<-/172.18.0.3:41500(86): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+05:27:00.566 INFO  - /172.18.0.11:11112<-/172.18.0.3:41500(86): close SSLSocket[hostname=172.18.0.3, port=41500, Session(1798435620247|SSL_NULL_WITH_NULL_NULL)]
+05:27:00.566 DEBUG - /172.18.0.11:11112<-/172.18.0.3:41500(86): enter state: Sta1 - Idle
+05:27:00.882 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41502, Session(1798435620565|SSL_NULL_WITH_NULL_NULL)]
+05:27:00.882 DEBUG - /172.18.0.11:11112<-/172.18.0.3:41502(87): enter state: Sta2 - Transport connection open
+05:27:00.886 INFO  - /172.18.0.11:11112<-/172.18.0.3:41502(87): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+05:27:00.886 INFO  - /172.18.0.11:11112<-/172.18.0.3:41502(87): close SSLSocket[hostname=172.18.0.3, port=41502, Session(1798435620565|SSL_NULL_WITH_NULL_NULL)]
+05:27:00.886 DEBUG - /172.18.0.11:11112<-/172.18.0.3:41502(87): enter state: Sta1 - Idle
+05:27:01.198 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41504, Session(1798435620882|SSL_NULL_WITH_NULL_NULL)]
+05:27:01.198 DEBUG - /172.18.0.11:11112<-/172.18.0.3:41504(88): enter state: Sta2 - Transport connection open
+05:27:01.212 INFO  - /172.18.0.11:11112<-/172.18.0.3:41504(88): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+05:27:01.212 INFO  - /172.18.0.11:11112<-/172.18.0.3:41504(88): close SSLSocket[hostname=172.18.0.3, port=41504, Session(1798435620882|SSL_NULL_WITH_NULL_NULL)]
+05:27:01.212 DEBUG - /172.18.0.11:11112<-/172.18.0.3:41504(88): enter state: Sta1 - Idle
+05:27:01.543 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41514, Session(1798435621198|SSL_NULL_WITH_NULL_NULL)]
+05:27:01.544 DEBUG - /172.18.0.11:11112<-/172.18.0.3:41514(89): enter state: Sta2 - Transport connection open
+05:27:01.546 INFO  - /172.18.0.11:11112<-/172.18.0.3:41514(89): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) Unexpected key_share extension in HelloRetryRequest in State: Sta2 - Transport connection open
+05:27:01.546 INFO  - /172.18.0.11:11112<-/172.18.0.3:41514(89): close SSLSocket[hostname=172.18.0.3, port=41514, Session(1798435621198|SSL_NULL_WITH_NULL_NULL)]
+05:27:01.546 DEBUG - /172.18.0.11:11112<-/172.18.0.3:41514(89): enter state: Sta1 - Idle
+05:27:01.865 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41516, Session(1798435621544|SSL_NULL_WITH_NULL_NULL)]
+05:27:01.865 DEBUG - /172.18.0.11:11112<-/172.18.0.3:41516(90): enter state: Sta2 - Transport connection open
+05:27:01.872 INFO  - /172.18.0.11:11112<-/172.18.0.3:41516(90): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:27:01.872 INFO  - /172.18.0.11:11112<-/172.18.0.3:41516(90): close SSLSocket[hostname=172.18.0.3, port=41516, Session(1798435621866|TLS_AES_256_GCM_SHA384)]
+05:27:01.872 DEBUG - /172.18.0.11:11112<-/172.18.0.3:41516(90): enter state: Sta1 - Idle
+05:27:02.191 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41530, Session(1798435621865|SSL_NULL_WITH_NULL_NULL)]
+05:27:02.191 DEBUG - /172.18.0.11:11112<-/172.18.0.3:41530(91): enter state: Sta2 - Transport connection open
+05:27:02.198 INFO  - /172.18.0.11:11112<-/172.18.0.3:41530(91): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:27:02.198 INFO  - /172.18.0.11:11112<-/172.18.0.3:41530(91): close SSLSocket[hostname=172.18.0.3, port=41530, Session(1798435622192|TLS_AES_256_GCM_SHA384)]
+05:27:02.199 DEBUG - /172.18.0.11:11112<-/172.18.0.3:41530(91): enter state: Sta1 - Idle
+05:27:02.518 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41532, Session(1798435622192|SSL_NULL_WITH_NULL_NULL)]
+05:27:02.518 DEBUG - /172.18.0.11:11112<-/172.18.0.3:41532(92): enter state: Sta2 - Transport connection open
+05:27:02.525 INFO  - /172.18.0.11:11112<-/172.18.0.3:41532(92): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+05:27:02.525 INFO  - /172.18.0.11:11112<-/172.18.0.3:41532(92): close SSLSocket[hostname=172.18.0.3, port=41532, Session(1798435622519|TLS_AES_256_GCM_SHA384)]
+05:27:02.525 DEBUG - /172.18.0.11:11112<-/172.18.0.3:41532(92): enter state: Sta1 - Idle
+NOTE: Picked up JDK_JAVA_OPTIONS: -Djdk.tls.namedGroups=X25519MLKEM768,SecP256r1MLKEM768,SecP384r1MLKEM1024

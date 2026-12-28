@@ -1,0 +1,397 @@
+{
+  "id": "20261228-051226-c225712c",
+  "plan": "client certificate, DIMSE",
+  "plan_sha256": "bebc06f91df6c3841dfe501b85ab4b4de8207d21f29437238e7e256645f355a1",
+  "target": "dcmtk-open-untrusted",
+  "target_desc": "dcmtk-open-untrusted (dcmtk-open.test:11112, called AE SERVER, calling AE LIBREDVT, TLS 1.2+, class lab)",
+  "target_info": {
+    "name": "dcmtk-open-untrusted",
+    "class": "lab",
+    "protocol": "dimse",
+    "endpoint": "dcmtk-open.test:11112"
+  },
+  "started": "2026-12-28T05:12:26.727685933Z",
+  "finished": "2026-12-28T05:12:35.985268662Z",
+  "steps": [
+    {
+      "id": "pq",
+      "type": "tls_pq",
+      "status": "passed",
+      "messages": [
+        "Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps.",
+        "client certificate offered: CN=TEST untrusted,O=LibreDVT TEST, key EC P-384, signature ECDSA-SHA384",
+        "probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-28T05:12:29Z: TLSv1.3, group secp256r1 (classical), cipher TLS_AES_256_GCM_SHA384",
+        "probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-28T05:12:30Z: TLSv1.3, group secp256r1 (classical), cipher TLS_AES_256_GCM_SHA384",
+        "probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-28T05:12:31Z: refused by the target (TLS alert 40)",
+        "probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-28T05:12:31Z: refused by the target (TLS alert 40)",
+        "probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1:x448:brainpoolP256r1:brainpoolP384r1:brainpoolP512r1:secp256k1:secp224r1:secp224k1:sect233k1:sect233r1:sect239k1:sect283k1:sect283r1:sect409k1:sect409r1:sect571k1:sect571r1 on TLS 1.2 only) at 2026-12-28T05:12:32Z: TLSv1.2, group secp256r1 (classical), cipher ECDHE-ECDSA-AES256-GCM-SHA384",
+        "warn tls_pq.classical_tls13_accepted classical offer: expected refused, got TLSv1.3, group secp256r1 (classical) classical key exchange accepted on TLS 1.3: the target could refuse classical groups on TLS 1.3 and still meet DICOM PS3.15 B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035)",
+        "warn tls_pq.classical_tls12_accepted tls12 offer: expected refused, got TLSv1.2, group secp256r1 (classical) classical key exchange accepted on TLS 1.2, which cannot carry ML-KEM; DICOM PS3.15 B.12/B.13 servers must support TLS 1.2, so removing it (TLS 1.3 only, or a gateway for TLS 1.2 clients) takes the link outside B.12/B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035)",
+        "3 assertion(s) checked; verdict pass with warnings"
+      ],
+      "started": "2026-12-28T05:12:28.734349466Z",
+      "duration": 4157407042,
+      "details": {
+        "classical": "{\"argv\": [\"s_client\", \"-connect\", \"dcmtk-open.test:11112\", \"-nocommands\", \"-no_ticket\", \"-showcerts\", \"-verify_return_error\", \"-min_protocol\", \"TLSv1.2\", \"-groups\", \"x25519:secp256r1:secp384r1:secp521r1\", \"-servername\", \"dcmtk-open.test\", \"-verify_hostname\", \"dcmtk-open.test\", \"-CAfile\", \"/pki/ca-a.crt\", \"-cert\", \"/pki/untrusted.crt\", \"-key\", \"/pki/untrusted.key\"], \"ciphersuites\": \"\", \"client_cert_sent\": true, \"duration_ms\": 43, \"ended_by\": \"probe\", \"endpoint\": \"dcmtk-open.test:11112\", \"exit\": 0, \"groups\": \"x25519:secp256r1:secp384r1:secp521r1\", \"offer\": \"classical\", \"started\": \"2026-12-28T05:12:30.240Z\", \"stderr\": \"Connecting to 172.18.0.3\\ndepth=1 O=LibreDVT TEST, CN=TEST CA A\\nverify return:1\\ndepth=0 O=LibreDVT TEST, CN=TEST dcmtk-open\\nverify return:1\\nDONE\\n\", \"stdout\": \"CONNECTED(00000003)\\n---\\nCertificate chain\\n 0 s:O=LibreDVT TEST, CN=TEST dcmtk-open\\n   i:O=LibreDVT TEST, CN=TEST CA A\\n   a:PKEY: EC, (secp384r1); sigalg: ecdsa-with-SHA384\\n   v:NotBefore: Dec 27 05:12:04 2026 GMT; NotAfter: Jan  2 05:12:04 2027 GMT\\n-----BEGIN CERTIFICATE-----\\nMIICKzCCAbCgAwIBAgIUI+gf7o0aVNern8P822hJ8E6C6GYwCgYIKoZIzj0EAwMw\\nLDEWMBQGA1UECgwNTGlicmVEVlQgVEVTVDESMBAGA1UEAwwJVEVTVCBDQSBBMB4X\\nDTI2MTIyNzA1MTIwNFoXDTI3MDEwMjA1MTIwNFowMjEWMBQGA1UECgwNTGlicmVE\\nVlQgVEVTVDEYMBYGA1UEAwwPVEVTVCBkY210ay1vcGVuMHYwEAYHKoZIzj0CAQYF\\nK4EEACIDYgAEMThS+W75v5TxXbqBNrox/v0YgIpOeV6qiC6d2tTBT+cMhjJ3vqUE\\nRlQUk+dytrNGiQIeQI+IlWoNvTdwD6XCjeQHmOshqhWvMK1tZ/Sx8PhAzS99kMI5\\nKQmS7QsoqrVNo4GMMIGJMBoGA1UdEQQTMBGCD2RjbXRrLW9wZW4udGVzdDATBgNV\\nHSUEDDAKBggrBgEFBQcDATAJBgNVHRMEAjAAMAsGA1UdDwQEAwIHgDAdBgNVHQ4E\\nFgQUwLgVu9qp2C/B3W3XZQN5Jw2kl7swHwYDVR0jBBgwFoAUTGFm7ot2kEXFhjRs\\nzv9iKHxVOyMwCgYIKoZIzj0EAwMDaQAwZgIxAMND1tTMqVG9rAOJPPLPg/b2xpuY\\ndFj+8Jq3rTtiLp1W6xIaYG492u4fatfJpvXiowIxALFdbba5+5htDVH3OOALLSej\\nBtUbJ8E8bHq2CsweAXjE0LQDO4Nmw3CQTBNOO0uz/A==\\n-----END CERTIFICATE-----\\n 1 s:O=LibreDVT TEST, CN=TEST CA A\\n   i:O=LibreDVT TEST, CN=TEST CA A\\n   a:PKEY: EC, (secp384r1); sigalg: ecdsa-with-SHA384\\n   v:NotBefore: Dec 28 05:12:04 2026 GMT; NotAfter: Jan 27 05:12:04 2027 GMT\\n-----BEGIN CERTIFICATE-----\\nMIIB+zCCAYCgAwIBAgIUbPJlkYtIsxjmhOsFGVLEzErXWBswCgYIKoZIzj0EAwMw\\nLDEWMBQGA1UECgwNTGlicmVEVlQgVEVTVDESMBAGA1UEAwwJVEVTVCBDQSBBMB4X\\nDTI2MTIyODA1MTIwNFoXDTI3MDEyNzA1MTIwNFowLDEWMBQGA1UECgwNTGlicmVE\\nVlQgVEVTVDESMBAGA1UEAwwJVEVTVCBDQSBBMHYwEAYHKoZIzj0CAQYFK4EEACID\\nYgAELqXmPkOhudfVLXHqJKE23vDk4PnIXenWxfjqU3pwzof93InZWrEdaUALSUoG\\nZX4TIjIXHz2W1/0vAEibzackl0gTPD3jJmvB0DKCdTsnzDsSEn8B/2SylKs4Eiak\\nMSX0o2MwYTAdBgNVHQ4EFgQUTGFm7ot2kEXFhjRszv9iKHxVOyMwHwYDVR0jBBgw\\nFoAUTGFm7ot2kEXFhjRszv9iKHxVOyMwDwYDVR0TAQH/BAUwAwEB/zAOBgNVHQ8B\\nAf8EBAMCAQYwCgYIKoZIzj0EAwMDaQAwZgIxAK3nh32QibsXTUJNFAwr45eDRkSg\\nTH4GJpYRJAlHl53nmMvzjqXBRAGTJ86d5Uz+8wIxAMKBfIUOPbnDw4NRTZKZuelD\\niHFFeN75u0uOPA5gLpy+B6C4wwwQ2Ib3813GIkqtaQ==\\n-----END CERTIFICATE-----\\n---\\nServer certificate\\nsubject=O=LibreDVT TEST, CN=TEST dcmtk-open\\nissuer=O=LibreDVT TEST, CN=TEST CA A\\n---\\nNo client certificate CA names sent\\nPeer signing digest: SHA384\\nPeer signature type: ecdsa_secp384r1_sha384\\nPeer Temp Key: ECDH, prime256v1, 256 bits\\n---\\nSSL handshake has read 1609 bytes and written 763 bytes\\nVerification: OK\\nVerified peername: dcmtk-open.test\\n---\\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\\nProtocol: TLSv1.3\\nServer public key is 384 bit\\nThis TLS version forbids renegotiation.\\nCompression: NONE\\nExpansion: NONE\\nNo ALPN negotiated\\nEarly data was not sent\\nVerify return code: 0 (ok)\\n---\\n---\\n\", \"ticket\": true, \"timed_out\": false, \"tls_max\": \"\", \"truncated\": false, \"waited_ms\": 0}\n",
+        "cnsa": "{\"argv\": [\"s_client\", \"-connect\", \"dcmtk-open.test:11112\", \"-nocommands\", \"-no_ticket\", \"-showcerts\", \"-verify_return_error\", \"-min_protocol\", \"TLSv1.2\", \"-groups\", \"SecP384r1MLKEM1024:MLKEM1024\", \"-ciphersuites\", \"TLS_AES_256_GCM_SHA384\", \"-servername\", \"dcmtk-open.test\", \"-verify_hostname\", \"dcmtk-open.test\", \"-CAfile\", \"/pki/ca-a.crt\", \"-cert\", \"/pki/untrusted.crt\", \"-key\", \"/pki/untrusted.key\"], \"ciphersuites\": \"TLS_AES_256_GCM_SHA384\", \"client_cert_sent\": true, \"duration_ms\": 43, \"ended_by\": \"probe\", \"endpoint\": \"dcmtk-open.test:11112\", \"exit\": 1, \"groups\": \"SecP384r1MLKEM1024:MLKEM1024\", \"offer\": \"cnsa\", \"started\": \"2026-12-28T05:12:31.922Z\", \"stderr\": \"Connecting to 172.18.0.3\\n8057A5B7197F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40\\n\", \"stdout\": \"CONNECTED(00000003)\\n---\\nno peer certificate available\\n---\\nNo client certificate CA names sent\\nNegotiated TLS1.3 group: \u003cNULL\u003e\\n---\\nSSL handshake has read 7 bytes and written 1942 bytes\\nVerification: OK\\n---\\nNew, (NONE), Cipher is (NONE)\\nProtocol: TLSv1.3\\nThis TLS version forbids renegotiation.\\nCompression: NONE\\nExpansion: NONE\\nNo ALPN negotiated\\nEarly data was not sent\\nVerify return code: 0 (ok)\\n---\\n\", \"ticket\": false, \"timed_out\": false, \"tls_max\": \"\", \"truncated\": false, \"waited_ms\": 0}\n",
+        "default": "{\"argv\": [\"s_client\", \"-connect\", \"dcmtk-open.test:11112\", \"-nocommands\", \"-no_ticket\", \"-showcerts\", \"-verify_return_error\", \"-min_protocol\", \"TLSv1.2\", \"-groups\", \"*X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072\", \"-servername\", \"dcmtk-open.test\", \"-verify_hostname\", \"dcmtk-open.test\", \"-CAfile\", \"/pki/ca-a.crt\", \"-cert\", \"/pki/untrusted.crt\", \"-key\", \"/pki/untrusted.key\"], \"ciphersuites\": \"\", \"client_cert_sent\": true, \"duration_ms\": 49, \"ended_by\": \"probe\", \"endpoint\": \"dcmtk-open.test:11112\", \"exit\": 0, \"groups\": \"*X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072\", \"offer\": \"default\", \"started\": \"2026-12-28T05:12:29.433Z\", \"stderr\": \"Connecting to 172.18.0.3\\ndepth=1 O=LibreDVT TEST, CN=TEST CA A\\nverify return:1\\ndepth=0 O=LibreDVT TEST, CN=TEST dcmtk-open\\nverify return:1\\nDONE\\n\", \"stdout\": \"CONNECTED(00000003)\\n---\\nCertificate chain\\n 0 s:O=LibreDVT TEST, CN=TEST dcmtk-open\\n   i:O=LibreDVT TEST, CN=TEST CA A\\n   a:PKEY: EC, (secp384r1); sigalg: ecdsa-with-SHA384\\n   v:NotBefore: Dec 27 05:12:04 2026 GMT; NotAfter: Jan  2 05:12:04 2027 GMT\\n-----BEGIN CERTIFICATE-----\\nMIICKzCCAbCgAwIBAgIUI+gf7o0aVNern8P822hJ8E6C6GYwCgYIKoZIzj0EAwMw\\nLDEWMBQGA1UECgwNTGlicmVEVlQgVEVTVDESMBAGA1UEAwwJVEVTVCBDQSBBMB4X\\nDTI2MTIyNzA1MTIwNFoXDTI3MDEwMjA1MTIwNFowMjEWMBQGA1UECgwNTGlicmVE\\nVlQgVEVTVDEYMBYGA1UEAwwPVEVTVCBkY210ay1vcGVuMHYwEAYHKoZIzj0CAQYF\\nK4EEACIDYgAEMThS+W75v5TxXbqBNrox/v0YgIpOeV6qiC6d2tTBT+cMhjJ3vqUE\\nRlQUk+dytrNGiQIeQI+IlWoNvTdwD6XCjeQHmOshqhWvMK1tZ/Sx8PhAzS99kMI5\\nKQmS7QsoqrVNo4GMMIGJMBoGA1UdEQQTMBGCD2RjbXRrLW9wZW4udGVzdDATBgNV\\nHSUEDDAKBggrBgEFBQcDATAJBgNVHRMEAjAAMAsGA1UdDwQEAwIHgDAdBgNVHQ4E\\nFgQUwLgVu9qp2C/B3W3XZQN5Jw2kl7swHwYDVR0jBBgwFoAUTGFm7ot2kEXFhjRs\\nzv9iKHxVOyMwCgYIKoZIzj0EAwMDaQAwZgIxAMND1tTMqVG9rAOJPPLPg/b2xpuY\\ndFj+8Jq3rTtiLp1W6xIaYG492u4fatfJpvXiowIxALFdbba5+5htDVH3OOALLSej\\nBtUbJ8E8bHq2CsweAXjE0LQDO4Nmw3CQTBNOO0uz/A==\\n-----END CERTIFICATE-----\\n 1 s:O=LibreDVT TEST, CN=TEST CA A\\n   i:O=LibreDVT TEST, CN=TEST CA A\\n   a:PKEY: EC, (secp384r1); sigalg: ecdsa-with-SHA384\\n   v:NotBefore: Dec 28 05:12:04 2026 GMT; NotAfter: Jan 27 05:12:04 2027 GMT\\n-----BEGIN CERTIFICATE-----\\nMIIB+zCCAYCgAwIBAgIUbPJlkYtIsxjmhOsFGVLEzErXWBswCgYIKoZIzj0EAwMw\\nLDEWMBQGA1UECgwNTGlicmVEVlQgVEVTVDESMBAGA1UEAwwJVEVTVCBDQSBBMB4X\\nDTI2MTIyODA1MTIwNFoXDTI3MDEyNzA1MTIwNFowLDEWMBQGA1UECgwNTGlicmVE\\nVlQgVEVTVDESMBAGA1UEAwwJVEVTVCBDQSBBMHYwEAYHKoZIzj0CAQYFK4EEACID\\nYgAELqXmPkOhudfVLXHqJKE23vDk4PnIXenWxfjqU3pwzof93InZWrEdaUALSUoG\\nZX4TIjIXHz2W1/0vAEibzackl0gTPD3jJmvB0DKCdTsnzDsSEn8B/2SylKs4Eiak\\nMSX0o2MwYTAdBgNVHQ4EFgQUTGFm7ot2kEXFhjRszv9iKHxVOyMwHwYDVR0jBBgw\\nFoAUTGFm7ot2kEXFhjRszv9iKHxVOyMwDwYDVR0TAQH/BAUwAwEB/zAOBgNVHQ8B\\nAf8EBAMCAQYwCgYIKoZIzj0EAwMDaQAwZgIxAK3nh32QibsXTUJNFAwr45eDRkSg\\nTH4GJpYRJAlHl53nmMvzjqXBRAGTJ86d5Uz+8wIxAMKBfIUOPbnDw4NRTZKZuelD\\niHFFeN75u0uOPA5gLpy+B6C4wwwQ2Ib3813GIkqtaQ==\\n-----END CERTIFICATE-----\\n---\\nServer certificate\\nsubject=O=LibreDVT TEST, CN=TEST dcmtk-open\\nissuer=O=LibreDVT TEST, CN=TEST CA A\\n---\\nNo client certificate CA names sent\\nPeer signing digest: SHA384\\nPeer signature type: ecdsa_secp384r1_sha384\\nPeer Temp Key: ECDH, prime256v1, 256 bits\\n---\\nSSL handshake has read 1607 bytes and written 1999 bytes\\nVerification: OK\\nVerified peername: dcmtk-open.test\\n---\\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\\nProtocol: TLSv1.3\\nServer public key is 384 bit\\nThis TLS version forbids renegotiation.\\nCompression: NONE\\nExpansion: NONE\\nNo ALPN negotiated\\nEarly data was not sent\\nVerify return code: 0 (ok)\\n---\\n---\\n\", \"ticket\": true, \"timed_out\": false, \"tls_max\": \"\", \"truncated\": false, \"waited_ms\": 0}\n",
+        "pq": "{\"argv\": [\"s_client\", \"-connect\", \"dcmtk-open.test:11112\", \"-nocommands\", \"-no_ticket\", \"-showcerts\", \"-verify_return_error\", \"-min_protocol\", \"TLSv1.2\", \"-groups\", \"X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024\", \"-servername\", \"dcmtk-open.test\", \"-verify_hostname\", \"dcmtk-open.test\", \"-CAfile\", \"/pki/ca-a.crt\", \"-cert\", \"/pki/untrusted.crt\", \"-key\", \"/pki/untrusted.key\"], \"ciphersuites\": \"\", \"client_cert_sent\": true, \"duration_ms\": 62, \"ended_by\": \"target\", \"endpoint\": \"dcmtk-open.test:11112\", \"exit\": 1, \"groups\": \"X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024\", \"offer\": \"pq\", \"started\": \"2026-12-28T05:12:31.106Z\", \"stderr\": \"Connecting to 172.18.0.3\\n80B7616D8F7F0000:error:0A000410:SSL routines:ssl3_read_bytes:ssl/tls alert handshake failure:../ssl/record/rec_layer_s3.c:918:SSL alert number 40\\n\", \"stdout\": \"CONNECTED(00000003)\\n---\\nno peer certificate available\\n---\\nNo client certificate CA names sent\\nNegotiated TLS1.3 group: \u003cNULL\u003e\\n---\\nSSL handshake has read 7 bytes and written 1499 bytes\\nVerification: OK\\n---\\nNew, (NONE), Cipher is (NONE)\\nProtocol: TLSv1.3\\nThis TLS version forbids renegotiation.\\nCompression: NONE\\nExpansion: NONE\\nNo ALPN negotiated\\nEarly data was not sent\\nVerify return code: 0 (ok)\\n---\\n\", \"ticket\": false, \"timed_out\": false, \"tls_max\": \"\", \"truncated\": false, \"waited_ms\": 0}\n",
+        "tls12": "{\"argv\": [\"s_client\", \"-connect\", \"dcmtk-open.test:11112\", \"-nocommands\", \"-no_ticket\", \"-showcerts\", \"-verify_return_error\", \"-min_protocol\", \"TLSv1.2\", \"-groups\", \"x25519:secp256r1:secp384r1:secp521r1:x448:brainpoolP256r1:brainpoolP384r1:brainpoolP512r1:secp256k1:secp224r1:secp224k1:sect233k1:sect233r1:sect239k1:sect283k1:sect283r1:sect409k1:sect409r1:sect571k1:sect571r1\", \"-max_protocol\", \"TLSv1.2\", \"-servername\", \"dcmtk-open.test\", \"-verify_hostname\", \"dcmtk-open.test\", \"-CAfile\", \"/pki/ca-a.crt\", \"-cert\", \"/pki/untrusted.crt\", \"-key\", \"/pki/untrusted.key\"], \"ciphersuites\": \"\", \"client_cert_sent\": true, \"duration_ms\": 59, \"ended_by\": \"probe\", \"endpoint\": \"dcmtk-open.test:11112\", \"exit\": 0, \"groups\": \"x25519:secp256r1:secp384r1:secp521r1:x448:brainpoolP256r1:brainpoolP384r1:brainpoolP512r1:secp256k1:secp224r1:secp224k1:sect233k1:sect233r1:sect239k1:sect283k1:sect283r1:sect409k1:sect409r1:sect571k1:sect571r1\", \"offer\": \"tls12\", \"started\": \"2026-12-28T05:12:32.789Z\", \"stderr\": \"Connecting to 172.18.0.3\\ndepth=1 O=LibreDVT TEST, CN=TEST CA A\\nverify return:1\\ndepth=0 O=LibreDVT TEST, CN=TEST dcmtk-open\\nverify return:1\\nDONE\\n\", \"stdout\": \"CONNECTED(00000003)\\n---\\nCertificate chain\\n 0 s:O=LibreDVT TEST, CN=TEST dcmtk-open\\n   i:O=LibreDVT TEST, CN=TEST CA A\\n   a:PKEY: EC, (secp384r1); sigalg: ecdsa-with-SHA384\\n   v:NotBefore: Dec 27 05:12:04 2026 GMT; NotAfter: Jan  2 05:12:04 2027 GMT\\n-----BEGIN CERTIFICATE-----\\nMIICKzCCAbCgAwIBAgIUI+gf7o0aVNern8P822hJ8E6C6GYwCgYIKoZIzj0EAwMw\\nLDEWMBQGA1UECgwNTGlicmVEVlQgVEVTVDESMBAGA1UEAwwJVEVTVCBDQSBBMB4X\\nDTI2MTIyNzA1MTIwNFoXDTI3MDEwMjA1MTIwNFowMjEWMBQGA1UECgwNTGlicmVE\\nVlQgVEVTVDEYMBYGA1UEAwwPVEVTVCBkY210ay1vcGVuMHYwEAYHKoZIzj0CAQYF\\nK4EEACIDYgAEMThS+W75v5TxXbqBNrox/v0YgIpOeV6qiC6d2tTBT+cMhjJ3vqUE\\nRlQUk+dytrNGiQIeQI+IlWoNvTdwD6XCjeQHmOshqhWvMK1tZ/Sx8PhAzS99kMI5\\nKQmS7QsoqrVNo4GMMIGJMBoGA1UdEQQTMBGCD2RjbXRrLW9wZW4udGVzdDATBgNV\\nHSUEDDAKBggrBgEFBQcDATAJBgNVHRMEAjAAMAsGA1UdDwQEAwIHgDAdBgNVHQ4E\\nFgQUwLgVu9qp2C/B3W3XZQN5Jw2kl7swHwYDVR0jBBgwFoAUTGFm7ot2kEXFhjRs\\nzv9iKHxVOyMwCgYIKoZIzj0EAwMDaQAwZgIxAMND1tTMqVG9rAOJPPLPg/b2xpuY\\ndFj+8Jq3rTtiLp1W6xIaYG492u4fatfJpvXiowIxALFdbba5+5htDVH3OOALLSej\\nBtUbJ8E8bHq2CsweAXjE0LQDO4Nmw3CQTBNOO0uz/A==\\n-----END CERTIFICATE-----\\n 1 s:O=LibreDVT TEST, CN=TEST CA A\\n   i:O=LibreDVT TEST, CN=TEST CA A\\n   a:PKEY: EC, (secp384r1); sigalg: ecdsa-with-SHA384\\n   v:NotBefore: Dec 28 05:12:04 2026 GMT; NotAfter: Jan 27 05:12:04 2027 GMT\\n-----BEGIN CERTIFICATE-----\\nMIIB+zCCAYCgAwIBAgIUbPJlkYtIsxjmhOsFGVLEzErXWBswCgYIKoZIzj0EAwMw\\nLDEWMBQGA1UECgwNTGlicmVEVlQgVEVTVDESMBAGA1UEAwwJVEVTVCBDQSBBMB4X\\nDTI2MTIyODA1MTIwNFoXDTI3MDEyNzA1MTIwNFowLDEWMBQGA1UECgwNTGlicmVE\\nVlQgVEVTVDESMBAGA1UEAwwJVEVTVCBDQSBBMHYwEAYHKoZIzj0CAQYFK4EEACID\\nYgAELqXmPkOhudfVLXHqJKE23vDk4PnIXenWxfjqU3pwzof93InZWrEdaUALSUoG\\nZX4TIjIXHz2W1/0vAEibzackl0gTPD3jJmvB0DKCdTsnzDsSEn8B/2SylKs4Eiak\\nMSX0o2MwYTAdBgNVHQ4EFgQUTGFm7ot2kEXFhjRszv9iKHxVOyMwHwYDVR0jBBgw\\nFoAUTGFm7ot2kEXFhjRszv9iKHxVOyMwDwYDVR0TAQH/BAUwAwEB/zAOBgNVHQ8B\\nAf8EBAMCAQYwCgYIKoZIzj0EAwMDaQAwZgIxAK3nh32QibsXTUJNFAwr45eDRkSg\\nTH4GJpYRJAlHl53nmMvzjqXBRAGTJ86d5Uz+8wIxAMKBfIUOPbnDw4NRTZKZuelD\\niHFFeN75u0uOPA5gLpy+B6C4wwwQ2Ib3813GIkqtaQ==\\n-----END CERTIFICATE-----\\n---\\nServer certificate\\nsubject=O=LibreDVT TEST, CN=TEST dcmtk-open\\nissuer=O=LibreDVT TEST, CN=TEST CA A\\n---\\nNo client certificate CA names sent\\nPeer signing digest: SHA256\\nPeer signature type: ecdsa_secp256r1_sha256\\nPeer Temp Key: ECDH, prime256v1, 256 bits\\n---\\nSSL handshake has read 1404 bytes and written 367 bytes\\nVerification: OK\\nVerified peername: dcmtk-open.test\\n---\\nNew, TLSv1.2, Cipher is ECDHE-ECDSA-AES256-GCM-SHA384\\nProtocol: TLSv1.2\\nServer public key is 384 bit\\nSecure Renegotiation IS supported\\nCompression: NONE\\nExpansion: NONE\\nNo ALPN negotiated\\nVerify return code: 0 (ok)\\n---\\n\", \"ticket\": false, \"timed_out\": false, \"tls_max\": \"1.2\", \"truncated\": false, \"waited_ms\": 0}\n"
+      },
+      "verdict": "pass with warnings",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "dcmtk-open-untrusted",
+          "class": "lab",
+          "protocol": "dimse",
+          "endpoint": "dcmtk-open.test:11112"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "tls",
+            "operation": "TLS-PROBE",
+            "endpoint": "dcmtk-open.test:11112",
+            "started": "2026-12-28T05:12:29.433Z",
+            "duration_ms": 49,
+            "outcome": "completed",
+            "probe": {
+              "offer": "default",
+              "groups": "*X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072",
+              "outcome": "completed",
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "group": "secp256r1",
+              "group_class": "classical",
+              "group_source": "Peer Temp Key",
+              "signature_type": "ecdsa_secp384r1_sha384",
+              "signature_type_status": "ok",
+              "signature_type_class": "classical",
+              "authentication": "classical",
+              "certificates": [
+                {
+                  "subject": "CN=TEST dcmtk-open,O=LibreDVT TEST",
+                  "key": "EC P-384",
+                  "signature": "ECDSA-SHA384",
+                  "status": "ok",
+                  "cnsa": true,
+                  "auth_class": "classical",
+                  "sha256": "ddd56b420efe897b946146c139317083dbe1f75ed298ff50afd494bec81f5d60"
+                },
+                {
+                  "subject": "CN=TEST CA A,O=LibreDVT TEST",
+                  "key": "EC P-384",
+                  "signature": "ECDSA-SHA384",
+                  "status": "ok",
+                  "cnsa": true,
+                  "auth_class": "classical",
+                  "sha256": "22f83bd3ef8c47424fb5844ab8a993e3892f20bb2c2809fb5355824be9f0492e"
+                }
+              ],
+              "client_cert_sent": true,
+              "client_certificate": {
+                "subject": "CN=TEST untrusted,O=LibreDVT TEST",
+                "key": "EC P-384",
+                "signature": "ECDSA-SHA384",
+                "status": "ok",
+                "cnsa": true,
+                "auth_class": "classical",
+                "sha256": "82e5dd7ee888f8ef4e0930cb7fe0cdead013b53faa9d87d9fa735cf2e85cba61"
+              }
+            }
+          },
+          {
+            "seq": 2,
+            "protocol": "tls",
+            "operation": "TLS-PROBE",
+            "endpoint": "dcmtk-open.test:11112",
+            "started": "2026-12-28T05:12:30.24Z",
+            "duration_ms": 43,
+            "outcome": "completed",
+            "probe": {
+              "offer": "classical",
+              "groups": "x25519:secp256r1:secp384r1:secp521r1",
+              "outcome": "completed",
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "group": "secp256r1",
+              "group_class": "classical",
+              "group_source": "Peer Temp Key",
+              "signature_type": "ecdsa_secp384r1_sha384",
+              "signature_type_status": "ok",
+              "signature_type_class": "classical",
+              "authentication": "classical",
+              "certificates": [
+                {
+                  "subject": "CN=TEST dcmtk-open,O=LibreDVT TEST",
+                  "key": "EC P-384",
+                  "signature": "ECDSA-SHA384",
+                  "status": "ok",
+                  "cnsa": true,
+                  "auth_class": "classical",
+                  "sha256": "ddd56b420efe897b946146c139317083dbe1f75ed298ff50afd494bec81f5d60"
+                },
+                {
+                  "subject": "CN=TEST CA A,O=LibreDVT TEST",
+                  "key": "EC P-384",
+                  "signature": "ECDSA-SHA384",
+                  "status": "ok",
+                  "cnsa": true,
+                  "auth_class": "classical",
+                  "sha256": "22f83bd3ef8c47424fb5844ab8a993e3892f20bb2c2809fb5355824be9f0492e"
+                }
+              ],
+              "client_cert_sent": true,
+              "client_certificate": {
+                "subject": "CN=TEST untrusted,O=LibreDVT TEST",
+                "key": "EC P-384",
+                "signature": "ECDSA-SHA384",
+                "status": "ok",
+                "cnsa": true,
+                "auth_class": "classical",
+                "sha256": "82e5dd7ee888f8ef4e0930cb7fe0cdead013b53faa9d87d9fa735cf2e85cba61"
+              }
+            }
+          },
+          {
+            "seq": 3,
+            "protocol": "tls",
+            "operation": "TLS-PROBE",
+            "endpoint": "dcmtk-open.test:11112",
+            "started": "2026-12-28T05:12:31.106Z",
+            "duration_ms": 62,
+            "outcome": "refused",
+            "probe": {
+              "offer": "pq",
+              "groups": "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024",
+              "outcome": "refused",
+              "detail": "the target refused the offer (TLS alert 40, handshake_failure)",
+              "alert": 40,
+              "client_cert_sent": true,
+              "client_certificate": {
+                "subject": "CN=TEST untrusted,O=LibreDVT TEST",
+                "key": "EC P-384",
+                "signature": "ECDSA-SHA384",
+                "status": "ok",
+                "cnsa": true,
+                "auth_class": "classical",
+                "sha256": "82e5dd7ee888f8ef4e0930cb7fe0cdead013b53faa9d87d9fa735cf2e85cba61"
+              }
+            }
+          },
+          {
+            "seq": 4,
+            "protocol": "tls",
+            "operation": "TLS-PROBE",
+            "endpoint": "dcmtk-open.test:11112",
+            "started": "2026-12-28T05:12:31.922Z",
+            "duration_ms": 43,
+            "outcome": "refused",
+            "probe": {
+              "offer": "cnsa",
+              "groups": "SecP384r1MLKEM1024:MLKEM1024",
+              "ciphersuites": "TLS_AES_256_GCM_SHA384",
+              "outcome": "refused",
+              "detail": "the target refused the offer (TLS alert 40, handshake_failure)",
+              "alert": 40,
+              "client_cert_sent": true,
+              "client_certificate": {
+                "subject": "CN=TEST untrusted,O=LibreDVT TEST",
+                "key": "EC P-384",
+                "signature": "ECDSA-SHA384",
+                "status": "ok",
+                "cnsa": true,
+                "auth_class": "classical",
+                "sha256": "82e5dd7ee888f8ef4e0930cb7fe0cdead013b53faa9d87d9fa735cf2e85cba61"
+              }
+            }
+          },
+          {
+            "seq": 5,
+            "protocol": "tls",
+            "operation": "TLS-PROBE",
+            "endpoint": "dcmtk-open.test:11112",
+            "started": "2026-12-28T05:12:32.789Z",
+            "duration_ms": 59,
+            "outcome": "completed",
+            "probe": {
+              "offer": "tls12",
+              "groups": "x25519:secp256r1:secp384r1:secp521r1:x448:brainpoolP256r1:brainpoolP384r1:brainpoolP512r1:secp256k1:secp224r1:secp224k1:sect233k1:sect233r1:sect239k1:sect283k1:sect283r1:sect409k1:sect409r1:sect571k1:sect571r1",
+              "tls_max": "1.2",
+              "outcome": "completed",
+              "version": "TLSv1.2",
+              "cipher": "ECDHE-ECDSA-AES256-GCM-SHA384",
+              "group": "secp256r1",
+              "group_class": "classical",
+              "group_source": "Peer Temp Key",
+              "signature_type": "ecdsa_secp256r1_sha256",
+              "signature_type_status": "ok",
+              "signature_type_class": "classical",
+              "authentication": "classical",
+              "certificates": [
+                {
+                  "subject": "CN=TEST dcmtk-open,O=LibreDVT TEST",
+                  "key": "EC P-384",
+                  "signature": "ECDSA-SHA384",
+                  "status": "ok",
+                  "cnsa": true,
+                  "auth_class": "classical",
+                  "sha256": "ddd56b420efe897b946146c139317083dbe1f75ed298ff50afd494bec81f5d60"
+                },
+                {
+                  "subject": "CN=TEST CA A,O=LibreDVT TEST",
+                  "key": "EC P-384",
+                  "signature": "ECDSA-SHA384",
+                  "status": "ok",
+                  "cnsa": true,
+                  "auth_class": "classical",
+                  "sha256": "22f83bd3ef8c47424fb5844ab8a993e3892f20bb2c2809fb5355824be9f0492e"
+                }
+              ],
+              "client_cert_sent": true,
+              "client_certificate": {
+                "subject": "CN=TEST untrusted,O=LibreDVT TEST",
+                "key": "EC P-384",
+                "signature": "ECDSA-SHA384",
+                "status": "ok",
+                "cnsa": true,
+                "auth_class": "classical",
+                "sha256": "82e5dd7ee888f8ef4e0930cb7fe0cdead013b53faa9d87d9fa735cf2e85cba61"
+              }
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "id": "tls_pq.default_completed",
+            "subject": "default offer",
+            "expected": "completed",
+            "actual": "secp256r1 (classical)",
+            "outcome": "pass"
+          },
+          {
+            "id": "tls_pq.classical_tls13_accepted",
+            "subject": "classical offer",
+            "expected": "refused",
+            "actual": "TLSv1.3, group secp256r1 (classical)",
+            "outcome": "warn",
+            "message": "classical key exchange accepted on TLS 1.3: the target could refuse classical groups on TLS 1.3 and still meet DICOM PS3.15 B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035)"
+          },
+          {
+            "id": "tls_pq.classical_tls12_accepted",
+            "subject": "tls12 offer",
+            "expected": "refused",
+            "actual": "TLSv1.2, group secp256r1 (classical)",
+            "outcome": "warn",
+            "message": "classical key exchange accepted on TLS 1.2, which cannot carry ML-KEM; DICOM PS3.15 B.12/B.13 servers must support TLS 1.2, so removing it (TLS 1.3 only, or a gateway for TLS 1.2 clients) takes the link outside B.12/B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035)"
+          }
+        ],
+        "redactions": 0
+      }
+    },
+    {
+      "id": "use",
+      "type": "echo",
+      "status": "passed",
+      "messages": [
+        "TLS: TLSv1.3 TLS_AES_256_GCM_SHA384, certificate verified; peer subject \"O=LibreDVT TEST,CN=TEST dcmtk-open\", issuer \"O=LibreDVT TEST,CN=TEST CA A\", SAN DNS [dcmtk-open.test], SAN IP [], valid 2026-12-27T05:12:04.000Z to 2027-01-02T05:12:04.000Z, SHA-256 ddd56b420efe897b946146c139317083dbe1f75ed298ff50afd494bec81f5d60; client certificate offered: true",
+        "C-ECHO status 0x0000 (Success)"
+      ],
+      "started": "2026-12-28T05:12:32.899357324Z",
+      "duration": 1724379016,
+      "details": "{\"associated\": true, \"status\": 0, \"tls\": {\"cipher\": \"TLS_AES_256_GCM_SHA384\", \"client_cert_sent\": true, \"peer\": {\"issuer\": \"O=LibreDVT TEST,CN=TEST CA A\", \"not_after\": \"2027-01-02T05:12:04.000Z\", \"not_before\": \"2026-12-27T05:12:04.000Z\", \"san_dns\": [\"dcmtk-open.test\"], \"san_ip\": [], \"sha256\": \"ddd56b420efe897b946146c139317083dbe1f75ed298ff50afd494bec81f5d60\", \"subject\": \"O=LibreDVT TEST,CN=TEST dcmtk-open\"}, \"verified\": true, \"version\": \"TLSv1.3\"}}\n"
+    }
+  ],
+  "versions": {
+    "dicom-validator": "0.9.0",
+    "dicom3tools": "1.00.snapshot.20260927113651",
+    "libredvt": "0.4.0-rc.1",
+    "openssl-library": "OpenSSL 3.5.10 1 Dec 2026",
+    "openssl-tls-groups": "secp256r1:secp384r1:secp521r1:x25519:x448:brainpoolP256r1tls13:brainpoolP384r1tls13:brainpoolP512r1tls13:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192:MLKEM512:MLKEM768:MLKEM1024:SecP256r1MLKEM768:X25519MLKEM768:SecP384r1MLKEM1024",
+    "openssl-tls12-groups": "sect163k1:sect163r1:sect163r2:sect193r1:sect193r2:sect233k1:sect233r1:sect239k1:sect283k1:sect283r1:sect409k1:sect409r1:sect571k1:sect571r1:secp160k1:secp160r1:secp160r2:secp192k1:secp192r1:secp224k1:secp224r1:secp256k1:secp256r1:secp384r1:secp521r1:brainpoolP256r1:brainpoolP384r1:brainpoolP512r1:x25519:x448",
+    "openssl-tool": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+    "pydicom": "3.0.2",
+    "pynetdicom": "3.0.4",
+    "python": "3.12.16",
+    "standard-edition": "2026d",
+    "worker": "0.2.0"
+  },
+  "verdict": "pass with warnings",
+  "identity_probe": {
+    "endpoint": "dcmtk-open.test:11112",
+    "started": "2026-12-28T05:12:35.913Z",
+    "probe": {
+      "offer": "default",
+      "groups": "*X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072",
+      "outcome": "completed",
+      "version": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "group": "secp256r1",
+      "group_class": "classical",
+      "group_source": "Peer Temp Key",
+      "signature_type": "ecdsa_secp384r1_sha384",
+      "signature_type_status": "ok",
+      "signature_type_class": "classical",
+      "authentication": "classical",
+      "certificates": [
+        {
+          "subject": "CN=TEST dcmtk-open,O=LibreDVT TEST",
+          "key": "EC P-384",
+          "signature": "ECDSA-SHA384",
+          "status": "ok",
+          "cnsa": true,
+          "auth_class": "classical",
+          "sha256": "ddd56b420efe897b946146c139317083dbe1f75ed298ff50afd494bec81f5d60"
+        },
+        {
+          "subject": "CN=TEST CA A,O=LibreDVT TEST",
+          "key": "EC P-384",
+          "signature": "ECDSA-SHA384",
+          "status": "ok",
+          "cnsa": true,
+          "auth_class": "classical",
+          "sha256": "22f83bd3ef8c47424fb5844ab8a993e3892f20bb2c2809fb5355824be9f0492e"
+        }
+      ],
+      "client_cert_sent": true,
+      "client_certificate": {
+        "subject": "CN=TEST untrusted,O=LibreDVT TEST",
+        "key": "EC P-384",
+        "signature": "ECDSA-SHA384",
+        "status": "ok",
+        "cnsa": true,
+        "auth_class": "classical",
+        "sha256": "82e5dd7ee888f8ef4e0930cb7fe0cdead013b53faa9d87d9fa735cf2e85cba61"
+      }
+    }
+  },
+  "tls_settings": {
+    "min_version": "1.2",
+    "legacy_ciphers": "refuse",
+    "old_version_probes": "allowed",
+    "move_client_cert": "required",
+    "client_cert": true,
+    "trust": "configured CA file",
+    "revocation": "check",
+    "revocation_lookups": "off",
+    "crl_files": 0
+  },
+  "revocation": {
+    "endpoint": "dcmtk-open.test:11112",
+    "started": "2026-12-28T05:12:34.623847974Z",
+    "policy": "check",
+    "lookups": false,
+    "status": "no_source",
+    "leaf_sha256": "ddd56b420efe897b946146c139317083dbe1f75ed298ff50afd494bec81f5d60",
+    "probed": true,
+    "stapled": false,
+    "certificates": [
+      {
+        "subject": "CN=TEST dcmtk-open,O=LibreDVT TEST",
+        "sha256": "ddd56b420efe897b946146c139317083dbe1f75ed298ff50afd494bec81f5d60",
+        "status": "no_source"
+      }
+    ]
+  }
+}

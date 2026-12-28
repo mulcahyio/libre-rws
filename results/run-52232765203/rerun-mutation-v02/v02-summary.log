@@ -1,0 +1,14 @@
+mutation re-run, head 24b8794c00122ced9bcd3d561cff60c222a89378, image libre/dvt-test:0.4-rc sha256:87673701412cad79396316e3babf1217d4144a23684228ad338325c6f93b90c8, 2026-12-28T05:53:13Z
+== card 2 (foundation)
+card 2 exit 0 :: modules restored: clean
+== card 3 (association, TLS)
+card 3 exit 2 ::       go: downloading golang.org/x/crypto v0.60.0
+== card 4 (DICOMweb)
+card 4 exit 0 ::    KILLED       P10 refusal probe sends an Authorization header
+== card 5 (UI, CLI, reports, bundled plans)
+card 5 exit 1 :: 19 of 21 mutants killed, 0 survived, 2 invalid; module tree clean
+== card 6 (printable report)
+card 6 :: card 6: 4 of 4 killed
+worktree clean after all mutants
+done 2026-12-28T06:11:16Z
+M15-stow-not-lab-only: killed (exit 1) :: --- FAIL: TestDICOMwebDataStepsLabOnly (0.00s)

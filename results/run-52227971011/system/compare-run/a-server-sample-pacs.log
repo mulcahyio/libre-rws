@@ -1,0 +1,20 @@
+time=2026-12-28T05:07:07.814Z level=INFO msg="LibreDCM starting" module=LibreDCM node=dc28672a15ad version=dvt-0.4-rc storage=fs index=sqlite events=log
+time=2026-12-28T05:07:07.814Z level=INFO msg="admin endpoint listening" module=LibreDCM node=dc28672a15ad addr=:8081
+time=2026-12-28T05:07:07.815Z level=INFO msg="component starting" module=LibreDCM node=dc28672a15ad component=config-reload
+time=2026-12-28T05:07:07.815Z level=INFO msg="component starting" module=LibreDCM node=dc28672a15ad component=event-outbox
+time=2026-12-28T05:07:07.815Z level=INFO msg="component starting" module=LibreDCM node=dc28672a15ad component=dimse-gateway
+time=2026-12-28T05:07:07.815Z level=INFO msg="DICOM listener started" module=LibreDCM node=dc28672a15ad component=dimse addr=[::]:11112 ae_title=LABPACS tls=true tls_policy=pq-preferred tls_policy_by_ae=[] tls_handshake_policy=pq-preferred
+time=2026-12-28T05:07:50.660Z level=INFO msg="scp accepted connection" module=LibreDCM node=dc28672a15ad component=dimse remote=172.18.0.10:50948
+time=2026-12-28T05:07:50.663Z level=INFO msg="DICOM TLS connection" module=LibreDCM node=dc28672a15ad component=dimse remote=172.18.0.10:50948 tls_policy=pq-preferred tls_group=X25519MLKEM768 tls_class=hybrid tls_version=TLSv1.3 tls_cipher=TLS_AES_128_GCM_SHA256
+time=2026-12-28T05:07:51.209Z level=INFO msg="scp accepted connection" module=LibreDCM node=dc28672a15ad component=dimse remote=172.18.0.10:41581
+time=2026-12-28T05:07:51.211Z level=INFO msg="DICOM TLS connection" module=LibreDCM node=dc28672a15ad component=dimse remote=172.18.0.10:41581 tls_policy=pq-preferred tls_group=X25519MLKEM768 tls_class=hybrid tls_version=TLSv1.3 tls_cipher=TLS_AES_128_GCM_SHA256
+time=2026-12-28T05:07:51.587Z level=INFO msg="scp accepted connection" module=LibreDCM node=dc28672a15ad component=dimse remote=172.18.0.10:50956
+time=2026-12-28T05:07:51.587Z level=WARN msg="DICOM TLS handshake refused or failed" module=LibreDCM node=dc28672a15ad component=dimse remote=172.18.0.10:50956 tls_policy=pq-preferred err="tls: first record does not look like a TLS handshake"
+time=2026-12-28T05:07:51.889Z level=INFO msg="scp accepted connection" module=LibreDCM node=dc28672a15ad component=dimse remote=172.18.0.10:50958
+time=2026-12-28T05:07:51.889Z level=WARN msg="DICOM TLS handshake refused or failed" module=LibreDCM node=dc28672a15ad component=dimse remote=172.18.0.10:50958 tls_policy=pq-preferred err="tls: client offered only unsupported versions: [301]"
+time=2026-12-28T05:07:52.189Z level=INFO msg="scp accepted connection" module=LibreDCM node=dc28672a15ad component=dimse remote=172.18.0.10:50962
+time=2026-12-28T05:07:52.189Z level=WARN msg="DICOM TLS handshake refused or failed" module=LibreDCM node=dc28672a15ad component=dimse remote=172.18.0.10:50962 tls_policy=pq-preferred err="tls: client offered only unsupported versions: [302 301]"
+time=2026-12-28T05:07:52.495Z level=INFO msg="scp accepted connection" module=LibreDCM node=dc28672a15ad component=dimse remote=172.18.0.10:50968
+time=2026-12-28T05:07:52.499Z level=INFO msg="DICOM TLS connection" module=LibreDCM node=dc28672a15ad component=dimse remote=172.18.0.10:50968 tls_policy=pq-preferred tls_group=X25519MLKEM768 tls_class=hybrid tls_version=TLSv1.3 tls_cipher=TLS_AES_128_GCM_SHA256
+time=2026-12-28T05:07:52.807Z level=INFO msg="scp accepted connection" module=LibreDCM node=dc28672a15ad component=dimse remote=172.18.0.10:50974
+time=2026-12-28T05:07:52.810Z level=INFO msg="DICOM TLS connection" module=LibreDCM node=dc28672a15ad component=dimse remote=172.18.0.10:50974 tls_policy=pq-preferred tls_group=X25519MLKEM768 tls_class=hybrid tls_version=TLSv1.3 tls_cipher=TLS_AES_128_GCM_SHA256
