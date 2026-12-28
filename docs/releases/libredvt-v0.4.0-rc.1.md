@@ -34,6 +34,6 @@ Repeat a saved `tls_pq` run before relying on an old result.
 - `cnsa` fails wrongly against LibreDCM at `tls_policy: cnsa`.
 - A client key in OpenSSL's default ML-DSA format is refused with a misleading
   message ([#103](https://github.com/mulcahyio/libre-rws/issues/103)).
-- The base image has known vulnerabilities without a fix in Debian (evidence,
-  F2).
+- The base image has known vulnerabilities without a fix in Debian; the assessment
+  is in [`cybersecurity.md`](../dhf/libredvt/cybersecurity.md).
 - Storage Commitment, emulators and certificate management: planned for 0.5.

@@ -424,3 +424,11 @@ Source: Patrick Mulcahy on 2026-12-28, in the Claude session that wrote PR #127,
 | # | Decision | Status | Where applied |
 |---|---|---|---|
 | 81 | The wording of PR #127 is approved: DVT-SRS-174 and -189 with their offer definitions, version 0.5 of the conformance statement, and asset A24 with the flagged use of secp256k1 in the cryptography inventory (probe offers only). It approves no tag or release | Final | SRS §14, `dicom-conformance-statement.md`, `cybersecurity.md`, `docs/qms/cryptography-inventory.md` |
+
+## Validation of LibreDVT 0.4.0-rc.1 (2026-12-28)
+
+Source: Patrick Mulcahy on 2026-12-28 (13:56 UTC), verbatim: "Merge #128 and do fixes", in another Claude chat, copied to this session by the server. That session reports that its question was whether he approves and merges PR #128, and that it said the merge approves the wording of the residual-risk statement.
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 82 | PR #128 (validation evidence of 0.4.0-rc.1, tool-validation entry, residual-risk statement, release notes) is merged, and the findings F1 and F2 are to be fixed in a separate pull request. It accepts no remaining risk of the known vulnerabilities and approves no tag or release; the signatures are outstanding | Final | `evidence/v0.4-rc/`, `risk-management.md` §7 |

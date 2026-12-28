@@ -522,6 +522,21 @@ flowchart LR
   worklist query on a production network carries patient data in the clear,
   as the modality's own query does.
 
+### Vulnerability intake: findings of 0.4.0-rc.1 (2026-12-28, DRAFT for approval)
+
+Found by the full Trivy report of the release candidate
+([evidence](evidence/v0.4-rc/README.md), F2). 0.3.0 has the same packages.
+
+| Item | Detail |
+|---|---|
+| CVE-2026-146838 (HIGH), glibc | Heap overflow in `wcrtomb` and `wcsrtombs`, which convert wide characters to the process's character set, when that set is CP1255 (Hebrew, Yiddish). No fix in Debian 13 yet |
+| Assessment | **Not reachable in the image as shipped.** A program must first load a CP1255 locale. The image has only `C`, `C.UTF-8` and `POSIX`; the Hebrew and Yiddish locales cannot be loaded, and the files needed to make one are not there ([check](evidence/v0.4-rc/findings/locale-check.log)). The locale comes from the environment (`LANG=C.UTF-8`), never from a DICOM object or a network peer; LibreDVT does not set another one, and `dciodvfy` does not import `setlocale` or these functions. Only someone who can already change the image or its environment could change this |
+| Related set | CP1258 (Vietnamese) is named by some sources too; its locale cannot be loaded either |
+| Other glibc flaws | CVE-2026-115819, -121757, -121758, -124024, -84243 (MEDIUM), CVE-2026-100290, -126765 (LOW): fixed in Debian 2.41-12+deb13u6 (DSA-6693-1). `libc6` and `libc-bin` are upgraded to it |
+| `pip` 25.0.1 | CVE-2025-8869, CVE-2026-13346, -3219, -6357, -8643 (MEDIUM), CVE-2026-1703 (LOW). LibreDVT never runs `pip`; it is removed from the image after the engines are installed, with the copy in `ensurepip` |
+| sqlite, util-linux, ncurses, dpkg, perl, acl, systemd (HIGH, no fix) | The worker and its libraries do not load sqlite (checked in a running worker). LibreDVT starts only the worker, the DICOM validators and `openssl`, as uid 10001 |
+| Follow-up | Upgrade glibc again when Debian fixes CVE-2026-146838; re-check the list at each release. Do not add locales to the image before that |
+
 ## Static analysis (2026-11-10)
 
 gosec v2.30.0 on `modules/dvt`: 26 findings, triaged to 0 open. Fixed: file

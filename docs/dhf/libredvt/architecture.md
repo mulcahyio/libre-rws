@@ -103,10 +103,10 @@ SHA-256 goes into every report.
 ## 5. Deployment
 
 - Image `libre/dvt`, built by `deploy/docker/Dockerfile.dvt`: Go build stage
-  (pinned `golang` image), runtime on a pinned `python:3.12-slim-bookworm`
+  (pinned `golang` image), runtime on a pinned `python:3.12-slim-trixie`
   with every Python package pinned, indirect ones included, installed with
   `pip install --no-deps` and checked with `pip check`
-  (`modules/dvt/worker/requirements.txt`). The
+  (`modules/dvt/worker/requirements.txt`); `pip` itself is then removed. The
   DICOM standard edition for `dicom-validator` is downloaded at build time
   and stored in the image (DVT-SRS-064). Runs as uid 10001 (DVT-SRS-065).
 - A `test` build target runs the engine integration tests

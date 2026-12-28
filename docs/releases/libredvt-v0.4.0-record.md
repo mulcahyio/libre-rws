@@ -29,7 +29,10 @@ modality and PACS/RIS emulators and certificate management: 0.5.
   requirements verified, every requirement traced to a user need
 - [ ] `govulncheck ./...`: early, CI run 52151984049: no vulnerabilities found
 - [ ] SBOM of the release build: made for rc.1 (evidence, `system/`), to be made again
-- [ ] **P** Known vulnerabilities of the image decided
+- [ ] rc.2 built and its image checks repeated: the image changed after rc.1 (`pip`
+  removed, glibc upgraded)
+- [ ] **P** Known vulnerabilities of the image accepted; assessment in
+  `cybersecurity.md`
   ([evidence](../dhf/libredvt/evidence/v0.4-rc/README.md), F2)
 - [ ] CBOM: early, 0 problems; attach `cbom-libredvt.cdx.json`
 - [ ] Open anomalies reviewed, each with a safety assessment (table below;
@@ -91,5 +94,5 @@ the effect on a test result.
 | [#120](https://github.com/mulcahyio/libre-rws/issues/120) | `tls_pq` can pass at `pq-required` and `cnsa` although the server accepts classical key exchange: brainpool groups, a server that needs a key share for X448 or a finite-field group, or a group on TLS 1.2 only that LibreDVT does not offer | yes, and more cases | **False pass** (DVT-HAZ-011) | Fixed, see *Decide first*. What OpenSSL 3.5 cannot offer stays a stated limit |
 | #120 | LibreDVT cannot connect to a target that accepts only SecP384r1MLKEM1024 | yes | Fails, never passes | Release with it; documented |
 | #120 | `cnsa` fails wrongly against LibreDCM at `tls_policy: cnsa` | yes | Wrong failure | Release with it; documented |
-| rc.1, F1 | No test notices when X448 or ffdhe8192 is missing from the first `classical-keys` offer | no | None expected; later offers cover both groups | Add a test; **P** decides whether before the release |
+| rc.1, F1 | No test notices when X448 or ffdhe8192 is missing from the first `classical-keys` offer | no | None expected; later offers cover both groups | Fixed: the test compares the whole list |
 | [#103](https://github.com/mulcahyio/libre-rws/issues/103) | A client key in OpenSSL's default ML-DSA format is refused with a misleading message | yes | Fails before connecting | Release with it; name it in the release notes |
