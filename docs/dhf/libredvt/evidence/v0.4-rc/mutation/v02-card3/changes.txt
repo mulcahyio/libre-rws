@@ -1,0 +1,8 @@
+140c140
+<            IMAGE, "go", "test", "-count=1", "-timeout", "300s", "-tags", "engines", "-run", run,
+---
+>            IMAGE, "go", "test", "-count=1", "-timeout", "1200s", "-tags", "engines", "-run", run,
+142c142
+<     return sh(cmd, timeout=600)
+---
+>     return sh(cmd, timeout=1500)

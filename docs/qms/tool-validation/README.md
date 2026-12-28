@@ -35,6 +35,7 @@ command output from 2026-11-10 unless stated.
 | LibreDVT | 0.1.0-dev (branch `feat/libredvt-v0.1`; engines pinned in `modules/dvt/worker/requirements.txt`) | High | Scripted positive controls with the real engines (CI job `libredvt`), failure injection, mutation check, end-to-end comparison with DCMTK | Fit for v0.1 use, pending review |
 | LibreDVT 0.2 | 0.2.0-rc.1 (branch `feat/libredvt-0.2-rc`, image `libre/dvt:0.2.0-rc.1`; engines unchanged) | High | Positive and negative controls with the real engines, failure injection, mutation re-run of every v0.2 card on one commit, requirement-by-requirement test evidence, independent cross-checks against DCMTK 3.6.7, Orthanc + DICOMweb and LibreDCM | Fit for v0.2 use. **Approved by Patrick Mulcahy, 2026-12-01** (decision 24, [decision log](../../dhf/libredvt/decision-log.md)); re-validated 2026-12-01 after the base-image security fix (issue #42): unchanged; re-validated 2026-12-01 after the development-build name change (issue #44): release builds unchanged |
 | LibreDVT 0.3 | 0.3.0-rc.1 (`master` `09dd808`, image `libre/dvt:0.3.0-rc.1`; worker on Debian trixie, OpenSSL 3.5.10) | High | Real-engine tests (178 passed), mutation re-run of every v0.2 and v0.3 card (265 of 265 applicable killed), wire cross-check with tshark against DCMTK 3.6.9 / OpenSSL 3.5, DCMTK 3.6.7 and Orthanc (18 of 18 probes agree), comparison with 0.2.0 (0 differences), secret check | Fit for v0.3 use. **Approved by Patrick Mulcahy, 2026-12-18 in chat, wet-signed 2026-12-19** (decision 47, REC-0005, issue #91) |
+| LibreDVT 0.4 | 0.4.0-rc.1 (`master` `aafd738`) | High | Real-engine tests (240 passed), fault injection (487 of 489 caught), wire checks of `tls_pq`, `mwl` and `mpps`, 476 TLS runs against DCMTK, dcm4che, dcm4chee and Orthanc, comparison with 0.3.0 (0 differences), secret check | **DRAFT**: proposed as fit for v0.4 use; not approved |
 | DCMTK 3.6.9 (Debian trixie), tcpdump 4.99.6, Wireshark TShark 4.6.9 | as stated (`v0.3-rc/scripts/dcmtk-trixie.Dockerfile`; `nicolaka/netshoot` digest-pinned) | Medium | Independent references for the LibreDVT 0.3 cross-check: a TLS stack and a TLS decoder that share no code with LibreDVT's OpenSSL; tamper control caught | Fit for the cross-check |
 | Chromium headless (PDF printing) | 155.0.8059.84 (Arch Linux package) | Low (documentation only) | PDF of the sample audit checked by eye against the HTML | Fit for printing reports |
 | Libre WT system test (`scripts/e2e/wt-system-test.sh`, `.py`, `wt_make_data.py`, `wt_compare.py`) | repo version (card WT-0.2/9) | High | Positive control of the comparison, failure injection (no console; already-used console), tightened vacuous checks, independence from the product code, failures on real discrepancies during development | Fit for Libre WT 0.2 verification, pending review |
@@ -818,3 +819,20 @@ and verified by the controls that apply to every change. In this session the
 controls caught AI-introduced problems before commit (e.g. fuzz oracles that
 were too strict, a too-broad first version of the Part 10 guard that would
 have refused over-long UIDs from real modalities).
+
+## LibreDVT 0.4 release candidate (2026-12-28)
+
+**DRAFT, waiting for approval.** Written by Claude; evidence in
+[`v0.4-rc`](../../dhf/libredvt/evidence/v0.4-rc/README.md).
+
+- **Intended use:** as for v0.3, plus Modality Worklist queries (`mwl`) and
+  Modality Performed Procedure Step (`mpps`) against lab systems.
+- **Risk: high.** As for v0.3, plus DVT-HAZ-015, -016, -017 and -019.
+- **Configuration:** `master` `aafd738`, image `libre/dvt:0.4.0-rc.1`, unmodified
+  `Dockerfile.dvt`; the same 98 packages as 0.3.0.
+- **Results:** 240 engine tests passed; 144 of 144 active requirements verified;
+  487 of 489 injected faults caught; all system checks passed; no difference from
+  0.3.0 in 12 plan runs.
+- **Open:** a gap in the tests (F1) and the known vulnerabilities of the base image
+  (F2), both in the evidence. Independent review and signature.
+- **Conclusion (proposal):** fit for v0.4 use once F2 is decided.

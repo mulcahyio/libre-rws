@@ -303,3 +303,25 @@ decoder. The remaining risks depend on the documented scope of every report
 (what the target did with LibreDVT's offers in that run, nothing more; no
 "quantum-safe" claim), on the operator's revocation setting and sources,
 and on the operator rules of §5.
+
+## 7. v0.4 residual risk (DRAFT, waiting for approval)
+
+Statement for LibreDVT 0.4.0-rc.1, written 2026-12-28 by Claude. Evidence:
+`evidence/v0.4-rc/README.md`. Scope: decision-log entry 79; DVT-HAZ-014 and -018
+do not arise in 0.4.0.
+
+| Hazard | Controls verified | What remains | Residual risk |
+|---|---|---|---|
+| DVT-HAZ-011 false post-quantum claim | As in §6. A refused classical offer counts only when four more offers, with a key share for every classical TLS 1.3 group OpenSSL 3.5 knows, are refused too and a post-quantum probe succeeds afterwards; a rejected client certificate fails the step. 156 runs against Java, DCMTK and faulty test servers and 320 with client certificates: all criteria met; 18 of 18 probes agree with the wire | A server that accepts only a group OpenSSL 3.5 cannot offer is not found. Two faults in the first of the four offers are not caught by a test; the later offers cover the same groups. Wrong failures remain: a server that accepts only SecP384r1MLKEM1024, and LibreDCM at `tls_policy: cnsa` (issue #120) | Acceptable; the limits are in the user manual and the conformance statement |
+| DVT-HAZ-015 wrong worklist result | Every returned item checked against the keys; DCMTK and Orthanc, wire check with 0 differences; every worklist fault caught | Only the required matching keys are used; a result shows the items the target returned in that run. RAD-5 is the only IHE profile checked | Acceptable |
+| DVT-HAZ-016 false pass on MPPS | Refusals, duplicates and changes after the final state tested; servers that accept everything fail; wire and stored files agree | The stored content is not read back, so a server that answers Success and loses the data is not found; the report says so | Acceptable |
+| DVT-HAZ-017 test data in a clinical system | `mpps` only against `lab` targets; test IDs always hold a letter; UIDs under a test arc | Depends on the operator classifying the target correctly | Acceptable with the operating rules of §5 |
+| DVT-HAZ-019 patient data in the records | Values of a production worklist are dropped in the worker; found in 0 files, control in the lab class found | Attribute names and counts are kept | Acceptable |
+| DVT-HAZ-013 changed verdicts | 12 plan runs against 0.3.0 rebuilt from its tag: 0 differences. The changes made on purpose are listed in the evidence | The comparison covers the bundled plans, not every user plan | Acceptable; the release notes list the changes |
+| DVT-HAZ-006, -007 | As in §6; 0 leaks, planted keys caught | As in §6 | Acceptable |
+| DVT-HAZ-001…005, -008…-010, -012 | Unchanged controls; tests pass, all their faults caught | As in §3, §5 and §6 | Acceptable |
+
+**Not covered by this statement:** the known vulnerabilities of the base image
+(evidence, F2). One of them, in glibc, needs an assessment before the release.
+
+**Overall (proposal):** acceptable for the intended use, once F2 is decided.

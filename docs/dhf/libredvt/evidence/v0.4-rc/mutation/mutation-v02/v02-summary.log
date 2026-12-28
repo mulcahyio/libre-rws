@@ -1,0 +1,13 @@
+mutation re-run, head fe38270d40df9b690fad3aa2d5bef1eb76c9d2c3, image libre/dvt-test:0.4-rc sha256:bb7aeb8df25ea20a6101903be32773046760a85c73cdfdcce5bc262ab2d047f9, 2026-12-28T05:12:07Z
+== card 2 (foundation)
+card 2 exit 0 :: modules restored: clean
+== card 3 (association, TLS)
+card 3 exit 2 :: failed to initialize build cache at /cache/build: mkdir /cache/build: permission denied
+== card 4 (DICOMweb)
+card 4 exit 2 :: failed to initialize build cache at /cache/build: mkdir /cache/build: permission denied
+== card 5 (UI, CLI, reports, bundled plans)
+card 5 exit 1 :: 19 of 21 mutants killed, 0 survived, 2 invalid; module tree clean
+== card 6 (printable report)
+card 6 :: card 6: 4 of 4 killed
+worktree clean after all mutants
+done 2026-12-28T05:16:15Z
