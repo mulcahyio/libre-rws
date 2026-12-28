@@ -651,6 +651,12 @@ func TestParseSClientClassicalRefusal(t *testing.T) {
 			t.Errorf("no classical-keys offer sends a key share for %s", g)
 		}
 	}
+	// The first one lists every classical group of RFC 8446, also those that
+	// get their key share only in a later offer: a server can then still ask
+	// for it (HelloRetryRequest).
+	if got, want := strings.ReplaceAll(OfferGroups[OfferClassicalKeys], "*", ""), "x25519:secp256r1:secp384r1:secp521r1:x448:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192"; got != want {
+		t.Errorf("classical-keys lists %s, want %s", got, want)
+	}
 	// `tls12` names every curve of 224 bits or more.
 	for _, g := range []string{"x25519", "secp256r1", "secp384r1", "secp521r1", "x448", "brainpoolP256r1", "brainpoolP384r1", "brainpoolP512r1", "secp256k1", "secp224r1", "secp224k1",
 		"sect233k1", "sect233r1", "sect239k1", "sect283k1", "sect283r1", "sect409k1", "sect409r1", "sect571k1", "sect571r1"} {

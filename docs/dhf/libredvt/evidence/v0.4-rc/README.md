@@ -1,6 +1,6 @@
 # Evidence: LibreDVT 0.4.0 release candidate 1
 
-**DRAFT, waiting for approval.** Written 2026-12-28 by Claude. Nothing is tagged
+**Merged 2026-12-28 (PR #128, decision-log entry 82).** Written 2026-12-28 by Claude. Nothing is tagged
 or released, and no product code was changed. Build and validation were
 requested by Patrick Mulcahy on 2026-12-28 ("Build and test rc.1").
 
@@ -140,3 +140,16 @@ would need the image checks again.
   GitHub.
 - The first run could not save its results: GitHub refuses a branch with a
   workflow file from that token. They were saved from the run's artifacts.
+
+## Follow-up of the findings (2026-12-28)
+
+Changes after rc.1; the results above are those of rc.1 and stay as they are.
+
+- **F1:** `TestParseSClientClassicalRefusal` now compares the whole group list of the
+  first `classical-keys` offer. It fails when X448 or ffdhe8192 is taken out.
+- **F2:** the glibc flaw CVE-2026-146838 cannot be reached in the image as shipped
+  (`findings/`, `../../cybersecurity.md`). `pip` is removed. Correction: F2 did not
+  say that seven MEDIUM and LOW glibc flaws already have a fix in Debian; it is now
+  installed.
+- The image differs from rc.1, so a release needs an rc.2 with the image checks
+  repeated.

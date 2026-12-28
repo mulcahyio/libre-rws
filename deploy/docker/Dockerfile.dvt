@@ -35,7 +35,8 @@ ARG DICOM_EDITION
 # Debian version, so the tool and the library cannot differ; the build fails
 # if that version is not available. libzstd1 is pinned to its Debian
 # security fix (CVE-2026-124851, not yet in the base digest on 2026-12-12);
-# login.defs and passwd to the shadow fix (CVE-2026-150246, 2026-12-17).
+# login.defs and passwd to the shadow fix (CVE-2026-150246, 2026-12-17);
+# libc6 and libc-bin to DSA-6693-1 (2026-12-28).
 # The bookworm package pins of issues #42
 # and #51 are gone with the bookworm base.
 RUN apt-get update \
@@ -44,10 +45,15 @@ RUN apt-get update \
       openssl-provider-legacy=3.5.10-1~deb13u1 \
       libzstd1=1.5.7+dfsg-1+deb13u1 \
       login.defs=1:4.17.5-0+deb13u1 passwd=1:4.17.5-0+deb13u1 \
+      libc6=2.41-12+deb13u6 libc-bin=2.41-12+deb13u6 \
  && rm -rf /var/lib/apt/lists/*
 ENV PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 COPY modules/dvt/worker/requirements.txt /opt/libredvt/worker/requirements.txt
-RUN pip install --no-deps -r /opt/libredvt/worker/requirements.txt && pip check
+# pip is needed only here: it is removed, with the copy in ensurepip, because
+# LibreDVT never runs it and it has known vulnerabilities (cybersecurity.md).
+RUN pip install --no-deps -r /opt/libredvt/worker/requirements.txt && pip check \
+ && pip uninstall -y pip && rm -rf /usr/local/lib/python3.12/ensurepip \
+ && ! python -c "import pip" 2>/dev/null
 # Build the DICOM standard into the image so LibreDVT needs no internet at
 # runtime (DVT-SRS-064); keep only the parsed JSON.
 COPY modules/dvt/worker/build_assets.py /opt/libredvt/worker/build_assets.py
