@@ -450,4 +450,6 @@ Source: Patrick Mulcahy on 2026-12-28 (15:50 UTC), verbatim, in another Claude c
 | 84 | PR #130 is merged and the remaining risk of 0.4 is accepted, the 16 known vulnerabilities rated HIGH included. No tag, release or signature | Final | `risk-management.md` §7, `evidence/v0.4-rc2/` |
 | 85 | Every release has a known-risks document, in the repository and in the image, and a warning after login with Accept, Read Risk Document and Close | Final | DVT-SRS-280 to -283, `modules/dvt/KNOWN-RISKS.md`, release checklist |
 
-Assumptions of entry 85, open until Patrick Mulcahy confirms them: the missing word is "ID"; the title is "Known Risks"; the file lies next to LibreDVT's `README.md`; what Accept and Close do (DVT-SRS-282); the risk levels in the document.
+Confirmed by Patrick Mulcahy on 2026-12-28 (15:52 UTC, same chat, "Yes, all three"): Accept is remembered until the next LibreDVT version, Close hides the warning until the next login, Read Risk Document opens the file and keeps the warning open; the title is "Known Risks"; each risk gets an ID.
+
+Still proposals: the file lies next to LibreDVT's `README.md`; Accept counts for one browser, for at most one year, and also ends when the document changes; the risk levels and texts in the document.
