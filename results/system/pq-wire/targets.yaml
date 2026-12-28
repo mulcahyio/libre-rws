@@ -1,0 +1,8 @@
+targets:
+  - {name: dcmtk35, class: lab, protocol: dimse, host: dcmtk35.lab.example, port: 11112, called_aet: STORESCP, calling_aet: LIBREDVT, tls: {ca_file: /pki/ca.crt}}
+  - {name: dcmtk30, class: lab, protocol: dimse, host: dcmtk30.lab.example, port: 11112, called_aet: STORESCP, calling_aet: LIBREDVT, tls: {ca_file: /pki/ca.crt}}
+  - name: orthanc
+    class: lab
+    protocol: dicomweb
+    base_url: https://orthanc.lab.example:8042/dicom-web
+    tls: {ca_file: /pki/ca.crt}

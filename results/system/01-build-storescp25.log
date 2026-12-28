@@ -1,0 +1,54 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from storescp.Dockerfile
+#1 transferring dockerfile: 376B done
+#1 WARN: InvalidDefaultArgInFrom: Default value for ARG ${JDK} results in empty or invalid base image name (line 4)
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/dcm4che/dcm4che-tools:5.35.1@sha256:b5a622b6e2050ca24c38788b5defa71347bfc9f76e3aa467266d4d8cc9bbd6ce
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/amazoncorretto:25
+#3 DONE 0.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [stage-1 1/2] FROM docker.io/dcm4che/dcm4che-tools:5.35.1@sha256:b5a622b6e2050ca24c38788b5defa71347bfc9f76e3aa467266d4d8cc9bbd6ce
+#5 resolve docker.io/dcm4che/dcm4che-tools:5.35.1@sha256:b5a622b6e2050ca24c38788b5defa71347bfc9f76e3aa467266d4d8cc9bbd6ce done
+#5 DONE 0.0s
+
+#6 [jdk 1/2] FROM docker.io/library/amazoncorretto:25@sha256:6b8f2610069582f5557c131bb2bfd43054340ebdba96057fab5fbd07b20e6bcc
+#6 resolve docker.io/library/amazoncorretto:25@sha256:6b8f2610069582f5557c131bb2bfd43054340ebdba96057fab5fbd07b20e6bcc done
+#6 sha256:aae8c12e1210459e8b37297d885009c028da05ebe33b75062e49a61f2f986af9 44.04MB / 189.65MB 0.2s
+#6 sha256:aae8c12e1210459e8b37297d885009c028da05ebe33b75062e49a61f2f986af9 116.39MB / 189.65MB 0.3s
+#6 sha256:aae8c12e1210459e8b37297d885009c028da05ebe33b75062e49a61f2f986af9 189.65MB / 189.65MB 0.5s
+#6 sha256:aae8c12e1210459e8b37297d885009c028da05ebe33b75062e49a61f2f986af9 189.65MB / 189.65MB 1.3s done
+#6 extracting sha256:aae8c12e1210459e8b37297d885009c028da05ebe33b75062e49a61f2f986af9
+#6 extracting sha256:aae8c12e1210459e8b37297d885009c028da05ebe33b75062e49a61f2f986af9 1.1s done
+#6 DONE 2.5s
+
+#7 [jdk 2/2] RUN mv "/usr/lib/jvm/java-25-amazon-corretto" /jdk
+#7 DONE 3.5s
+
+#5 [stage-1 1/2] FROM docker.io/dcm4che/dcm4che-tools:5.35.1@sha256:b5a622b6e2050ca24c38788b5defa71347bfc9f76e3aa467266d4d8cc9bbd6ce
+#5 CACHED
+
+#8 [stage-1 2/2] COPY --from=jdk /jdk /opt/jdk
+#8 DONE 1.8s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 7.2s done
+#9 exporting manifest sha256:e4bd9a8082d3c8c64ea5061beaf5d37df64b9a70aebe507274f71d9170280ef7 done
+#9 exporting config sha256:114c1b011990d28aa0093d0e0d19336406f6f5692f8529dd0430db8a6b264b7e done
+#9 exporting attestation manifest sha256:dc0eba535dc2273203bfa8594b3e8eda1bb0650644f1bf3c03e84cebbf1e392d done
+#9 exporting manifest list sha256:21516760e2e29e95d3db7d19911162ea74d47ab77750cc7373eaa774a15bffd0 done
+#9 naming to docker.io/library/xc-storescp:25 done
+#9 unpacking to docker.io/library/xc-storescp:25
+#9 unpacking to docker.io/library/xc-storescp:25 0.9s done
+#9 DONE 8.1s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - InvalidDefaultArgInFrom: Default value for ARG ${JDK} results in empty or invalid base image name (line 4)

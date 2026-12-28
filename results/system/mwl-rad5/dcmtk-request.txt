@@ -1,0 +1,61 @@
+I: Find SCP Request Identifiers:
+I: 
+I: # Dicom-Data-Set
+I: # Used TransferSyntax: Little Endian Explicit
+I: (0008,0050) SH (no value available)                     #   0, 0 AccessionNumber
+I: (0008,0090) PN (no value available)                     #   0, 0 ReferringPhysicianName
+I: (0008,1110) SQ (Sequence with explicit length #=1)      #  24, 1 ReferencedStudySequence
+I:   (fffe,e000) na (Item with explicit length #=2)          #  16, 1 Item
+I:     (0008,1150) UI (no value available)                     #   0, 0 ReferencedSOPClassUID
+I:     (0008,1155) UI (no value available)                     #   0, 0 ReferencedSOPInstanceUID
+I:   (fffe,e00d) na (ItemDelimitationItem for re-encoding)   #   0, 0 ItemDelimitationItem
+I: (fffe,e0dd) na (SequenceDelimitationItem for re-encod.) #   0, 0 SequenceDelimitationItem
+I: (0008,1120) SQ (Sequence with explicit length #=1)      #  24, 1 ReferencedPatientSequence
+I:   (fffe,e000) na (Item with explicit length #=2)          #  16, 1 Item
+I:     (0008,1150) UI (no value available)                     #   0, 0 ReferencedSOPClassUID
+I:     (0008,1155) UI (no value available)                     #   0, 0 ReferencedSOPInstanceUID
+I:   (fffe,e00d) na (ItemDelimitationItem for re-encoding)   #   0, 0 ItemDelimitationItem
+I: (fffe,e0dd) na (SequenceDelimitationItem for re-encod.) #   0, 0 SequenceDelimitationItem
+I: (0010,0010) PN (no value available)                     #   0, 0 PatientName
+I: (0010,0020) LO (no value available)                     #   0, 0 PatientID
+I: (0010,0030) DA (no value available)                     #   0, 0 PatientBirthDate
+I: (0010,0040) CS (no value available)                     #   0, 0 PatientSex
+I: (0010,1030) DS (no value available)                     #   0, 0 PatientWeight
+I: (0010,2000) LO (no value available)                     #   0, 0 MedicalAlerts
+I: (0010,2110) LO (no value available)                     #   0, 0 Allergies
+I: (0010,21c0) US (no value available)                     #   0, 0 PregnancyStatus
+I: (0020,000d) UI (no value available)                     #   0, 0 StudyInstanceUID
+I: (0032,1032) PN (no value available)                     #   0, 0 RequestingPhysician
+I: (0032,1060) LO (no value available)                     #   0, 0 RequestedProcedureDescription
+I: (0032,1064) SQ (Sequence with explicit length #=1)      #  32, 1 RequestedProcedureCodeSequence
+I:   (fffe,e000) na (Item with explicit length #=3)          #  24, 1 Item
+I:     (0008,0100) SH (no value available)                     #   0, 0 CodeValue
+I:     (0008,0102) SH (no value available)                     #   0, 0 CodingSchemeDesignator
+I:     (0008,0104) LO (no value available)                     #   0, 0 CodeMeaning
+I:   (fffe,e00d) na (ItemDelimitationItem for re-encoding)   #   0, 0 ItemDelimitationItem
+I: (fffe,e0dd) na (SequenceDelimitationItem for re-encod.) #   0, 0 SequenceDelimitationItem
+I: (0038,0010) LO (no value available)                     #   0, 0 AdmissionID
+I: (0038,0050) LO (no value available)                     #   0, 0 SpecialNeeds
+I: (0038,0300) LO (no value available)                     #   0, 0 CurrentPatientLocation
+I: (0038,0500) LO (no value available)                     #   0, 0 PatientState
+I: (0040,0100) SQ (Sequence with explicit length #=1)      # 138, 1 ScheduledProcedureStepSequence
+I:   (fffe,e000) na (Item with explicit length #=10)         # 130, 1 Item
+I:     (0008,0060) CS (no value available)                     #   0, 0 Modality
+I:     (0040,0001) AE [RAD5OK]                                 #   6, 1 ScheduledStationAETitle
+I:     (0040,0002) DA [20261223]                               #   8, 1 ScheduledProcedureStepStartDate
+I:     (0040,0003) TM (no value available)                     #   0, 0 ScheduledProcedureStepStartTime
+I:     (0040,0006) PN (no value available)                     #   0, 0 ScheduledPerformingPhysicianName
+I:     (0040,0007) LO (no value available)                     #   0, 0 ScheduledProcedureStepDescription
+I:     (0040,0008) SQ (Sequence with explicit length #=1)      #  32, 1 ScheduledProtocolCodeSequence
+I:       (fffe,e000) na (Item with explicit length #=3)          #  24, 1 Item
+I:         (0008,0100) SH (no value available)                     #   0, 0 CodeValue
+I:         (0008,0102) SH (no value available)                     #   0, 0 CodingSchemeDesignator
+I:         (0008,0104) LO (no value available)                     #   0, 0 CodeMeaning
+I:       (fffe,e00d) na (ItemDelimitationItem for re-encoding)   #   0, 0 ItemDelimitationItem
+I:     (fffe,e0dd) na (SequenceDelimitationItem for re-encod.) #   0, 0 SequenceDelimitationItem
+I:     (0040,0009) SH (no value available)                     #   0, 0 ScheduledProcedureStepID
+I:     (0040,0010) SH (no value available)                     #   0, 0 ScheduledStationName
+I:     (0040,0011) SH (no value available)                     #   0, 0 ScheduledProcedureStepLocation
+I:   (fffe,e00d) na (ItemDelimitationItem for re-encoding)   #   0, 0 ItemDelimitationItem
+I: (fffe,e0dd) na (SequenceDelimitationItem for re-encod.) #   0, 0 SequenceDelimitationItem
+I: (0040,1001) SH (no value available)                     #   0, 0 RequestedProcedureID

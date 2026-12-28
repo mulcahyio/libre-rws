@@ -1,0 +1,46 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from dcm4chee.Dockerfile
+#1 transferring dockerfile: 366B done
+#1 WARN: InvalidDefaultArgInFrom: Default value for ARG ${JDK} results in empty or invalid base image name (line 4)
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/amazoncorretto:27
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/dcm4che/dcm4chee-arc-psql:5.36.0
+#3 DONE 0.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [stage-1 1/2] FROM docker.io/dcm4che/dcm4chee-arc-psql:5.36.0@sha256:1021cf98440c72defdaf9dffde5a4e3a9a27ae58bab88fa7778b349daf494029
+#5 resolve docker.io/dcm4che/dcm4chee-arc-psql:5.36.0@sha256:1021cf98440c72defdaf9dffde5a4e3a9a27ae58bab88fa7778b349daf494029
+#5 resolve docker.io/dcm4che/dcm4chee-arc-psql:5.36.0@sha256:1021cf98440c72defdaf9dffde5a4e3a9a27ae58bab88fa7778b349daf494029 done
+#5 CACHED
+
+#6 [jdk 1/2] FROM docker.io/library/amazoncorretto:27@sha256:eee9412d02d0755db3fb2593067106f77a0a8430054ac962161c8f0a364d58c5
+#6 resolve docker.io/library/amazoncorretto:27@sha256:eee9412d02d0755db3fb2593067106f77a0a8430054ac962161c8f0a364d58c5 done
+#6 DONE 0.0s
+
+#7 [jdk 2/2] RUN mv "/usr/lib/jvm/java-27-amazon-corretto" /jdk
+#7 CACHED
+
+#8 [stage-1 2/2] COPY --from=jdk /jdk /opt/jdk
+#8 DONE 3.5s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 7.3s done
+#9 exporting manifest sha256:7b1c798e9781f1c92c47e548db93eec65a1a11f426ed67968f2bcc897d203a6e done
+#9 exporting config sha256:0795fa85252dbc99584eee9059f74cf61793f8f8ba28ddac2a02ed70a3c784e8 done
+#9 exporting attestation manifest sha256:85c99cead578d718b44403882d5aeb864d46b238ead1ebb1aaa7c57fcc5e0252 done
+#9 exporting manifest list sha256:4274eb27ebbf1a7d10d637598d1998553ac08e931dbe9ff8bde003268c866c31 done
+#9 naming to docker.io/library/xc-arc:27 done
+#9 unpacking to docker.io/library/xc-arc:27
+#9 unpacking to docker.io/library/xc-arc:27 0.9s done
+#9 DONE 8.3s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - InvalidDefaultArgInFrom: Default value for ARG ${JDK} results in empty or invalid base image name (line 4)

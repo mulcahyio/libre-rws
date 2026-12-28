@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="LibreDVT" tests="2" failures="2" time="3.721">
+  <testsuite name="client certificate, DICOMweb" tests="2" failures="2" timestamp="2026-12-28T14:34:41Z" time="3.721">
+    <properties>
+      <property name="run_id" value="20261228-143441-37267f1a"></property>
+      <property name="plan_sha256" value="497617a2e4e8b5993806859e9cbb721ef3964e3ef2f990cebcec3fa8bc8e8f86"></property>
+      <property name="target" value="orthanc-web-expired (dicomweb https://orthanc-web.test:8042/dicom-web, auth none, class lab)"></property>
+      <property name="verdict" value="fail"></property>
+      <property name="target.name" value="orthanc-web-expired"></property>
+      <property name="target.protocol" value="dicomweb"></property>
+      <property name="target.endpoint" value="https://orthanc-web.test:8042/dicom-web"></property>
+      <property name="target.class" value="lab"></property>
+      <property name="identity.tls_versions" value="TLSv1.3"></property>
+      <property name="identity.cipher_suites" value="TLS_AES_256_GCM_SHA384"></property>
+      <property name="identity.cert.1.subject" value="O=LibreDVT TEST,CN=TEST orthanc-web"></property>
+      <property name="identity.cert.1.issuer" value="O=LibreDVT TEST,CN=TEST CA A"></property>
+      <property name="identity.cert.1.san_dns" value="orthanc-web.test"></property>
+      <property name="identity.cert.1.san_ip" value=""></property>
+      <property name="identity.cert.1.not_before" value="2026-12-27T14:32:27.000Z"></property>
+      <property name="identity.cert.1.not_after" value="2027-01-02T14:32:27.000Z"></property>
+      <property name="identity.cert.1.sha256" value="fba57680d5dff8c3c1f8610cf9e3197676bd1ccc53ed6fdd0c6b8fa9e86817aa"></property>
+      <property name="identity.cert.1.verified" value="yes"></property>
+      <property name="identity.cert.1.at_run" value="valid at the start of the run, 4 day(s) left"></property>
+      <property name="identity.key_exchange" value="TLSv1.3, group X25519MLKEM768 (pq-hybrid), by a probe with the default offer at 2026-12-28T14:34:45Z; authentication: classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+      <property name="identity.key_exchange.statement" value="Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps."></property>
+      <property name="identity.key_exchange.offer" value="default"></property>
+      <property name="identity.key_exchange.offered_groups" value="*X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072"></property>
+      <property name="identity.key_exchange.outcome" value="completed"></property>
+      <property name="identity.key_exchange.version" value="TLSv1.3"></property>
+      <property name="identity.key_exchange.group" value="X25519MLKEM768"></property>
+      <property name="identity.key_exchange.group_class" value="pq-hybrid"></property>
+      <property name="identity.key_exchange.group_source" value="Negotiated TLS1.3 group"></property>
+      <property name="identity.key_exchange.cipher" value="TLS_AES_256_GCM_SHA384"></property>
+      <property name="identity.key_exchange.authentication" value="classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+      <property name="identity.key_exchange.alert" value="45"></property>
+      <property name="identity.key_exchange.client_auth" value="client certificate rejected (the target ended the connection after the handshake (TLS alert 45, certificate_expired))"></property>
+      <property name="identity.key_exchange.client_certificate" value="CN=TEST expired,O=LibreDVT TEST: key EC P-384, signature ECDSA-SHA384, ok; classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+      <property name="identity.key_exchange.signature_type" value="ecdsa_secp384r1_sha384 (ok); classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+      <property name="identity.key_exchange.certificate.0" value="CN=TEST orthanc-web,O=LibreDVT TEST: key EC P-384, signature ECDSA-SHA384, ok; classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+      <property name="identity.key_exchange.certificate.1" value="CN=TEST CA A,O=LibreDVT TEST: key EC P-384, signature ECDSA-SHA384, ok; classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+      <property name="tls_settings" value="TLS 1.2 or later; legacy cipher suites: refuse; old-version probes: allowed; client certificate: yes; trust: configured CA file; revocation: check (lookups off, 0 CRL file(s))"></property>
+      <property name="tls.handshake_failures" value="0"></property>
+      <property name="revocation" value="could not be determined (policy check, OCSP response stapled: no): revocation probe handshake failed: openssl exit 1"></property>
+      <property name="revocation.status" value="undetermined"></property>
+      <property name="version.dicom-validator" value="0.9.0"></property>
+      <property name="version.dicom3tools" value="1.00.snapshot.20260927113651"></property>
+      <property name="version.libredvt" value="0.4.0-rc.2"></property>
+      <property name="version.openssl-library" value="OpenSSL 3.5.10 1 Dec 2026"></property>
+      <property name="version.openssl-tls-groups" value="secp256r1:secp384r1:secp521r1:x25519:x448:brainpoolP256r1tls13:brainpoolP384r1tls13:brainpoolP512r1tls13:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192:MLKEM512:MLKEM768:MLKEM1024:SecP256r1MLKEM768:X25519MLKEM768:SecP384r1MLKEM1024"></property>
+      <property name="version.openssl-tls12-groups" value="sect163k1:sect163r1:sect163r2:sect193r1:sect193r2:sect233k1:sect233r1:sect239k1:sect283k1:sect283r1:sect409k1:sect409r1:sect571k1:sect571r1:secp160k1:secp160r1:secp160r2:secp192k1:secp192r1:secp224k1:secp224r1:secp256k1:secp256r1:secp384r1:secp521r1:brainpoolP256r1:brainpoolP384r1:brainpoolP512r1:x25519:x448"></property>
+      <property name="version.openssl-tool" value="OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)"></property>
+      <property name="version.pydicom" value="3.0.2"></property>
+      <property name="version.pynetdicom" value="3.0.4"></property>
+      <property name="version.python" value="3.12.16"></property>
+      <property name="version.standard-edition" value="2026d"></property>
+      <property name="version.worker" value="0.2.0"></property>
+    </properties>
+    <testcase name="pq" classname="libredvt.tls_pq" time="1.672">
+      <properties>
+        <property name="verdict" value="fail"></property>
+        <property name="assertions" value="1 passed, 1 warned, 4 failed"></property>
+        <property name="target.protocol" value="dicomweb"></property>
+        <property name="target.endpoint" value="https://orthanc-web.test:8042/dicom-web"></property>
+        <property name="exchange.1" value="tls TLS-PROBE orthanc-web.test:8042: completed (offer default: TLSv1.3, group X25519MLKEM768 (pq-hybrid); client certificate rejected (the target ended the connection after the handshake (TLS alert 45, certificate_expired)))"></property>
+        <property name="exchange.1.probe.offer" value="default"></property>
+        <property name="exchange.1.probe.offered_groups" value="*X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072"></property>
+        <property name="exchange.1.probe.outcome" value="completed"></property>
+        <property name="exchange.1.probe.version" value="TLSv1.3"></property>
+        <property name="exchange.1.probe.group" value="X25519MLKEM768"></property>
+        <property name="exchange.1.probe.group_class" value="pq-hybrid"></property>
+        <property name="exchange.1.probe.group_source" value="Negotiated TLS1.3 group"></property>
+        <property name="exchange.1.probe.cipher" value="TLS_AES_256_GCM_SHA384"></property>
+        <property name="exchange.1.probe.authentication" value="classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+        <property name="exchange.1.probe.alert" value="45"></property>
+        <property name="exchange.1.probe.client_auth" value="client certificate rejected (the target ended the connection after the handshake (TLS alert 45, certificate_expired))"></property>
+        <property name="exchange.1.probe.client_certificate" value="CN=TEST expired,O=LibreDVT TEST: key EC P-384, signature ECDSA-SHA384, ok; classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+        <property name="exchange.1.probe.signature_type" value="ecdsa_secp384r1_sha384 (ok); classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+        <property name="exchange.1.probe.certificate.0" value="CN=TEST orthanc-web,O=LibreDVT TEST: key EC P-384, signature ECDSA-SHA384, ok; classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+        <property name="exchange.1.probe.certificate.1" value="CN=TEST CA A,O=LibreDVT TEST: key EC P-384, signature ECDSA-SHA384, ok; classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+        <property name="exchange.2" value="tls TLS-PROBE orthanc-web.test:8042: completed (offer classical: TLSv1.3, group x25519 (classical); client certificate rejected (the target ended the connection after the handshake (TLS alert 45, certificate_expired)))"></property>
+        <property name="exchange.2.probe.offer" value="classical"></property>
+        <property name="exchange.2.probe.offered_groups" value="x25519:secp256r1:secp384r1:secp521r1"></property>
+        <property name="exchange.2.probe.outcome" value="completed"></property>
+        <property name="exchange.2.probe.version" value="TLSv1.3"></property>
+        <property name="exchange.2.probe.group" value="x25519"></property>
+        <property name="exchange.2.probe.group_class" value="classical"></property>
+        <property name="exchange.2.probe.group_source" value="Peer Temp Key"></property>
+        <property name="exchange.2.probe.cipher" value="TLS_AES_256_GCM_SHA384"></property>
+        <property name="exchange.2.probe.authentication" value="classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+        <property name="exchange.2.probe.alert" value="45"></property>
+        <property name="exchange.2.probe.client_auth" value="client certificate rejected (the target ended the connection after the handshake (TLS alert 45, certificate_expired))"></property>
+        <property name="exchange.2.probe.client_certificate" value="CN=TEST expired,O=LibreDVT TEST: key EC P-384, signature ECDSA-SHA384, ok; classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+        <property name="exchange.2.probe.signature_type" value="ecdsa_secp384r1_sha384 (ok); classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+        <property name="exchange.2.probe.certificate.0" value="CN=TEST orthanc-web,O=LibreDVT TEST: key EC P-384, signature ECDSA-SHA384, ok; classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+        <property name="exchange.2.probe.certificate.1" value="CN=TEST CA A,O=LibreDVT TEST: key EC P-384, signature ECDSA-SHA384, ok; classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+        <property name="exchange.3" value="tls TLS-PROBE orthanc-web.test:8042: completed (offer pq: TLSv1.3, group X25519MLKEM768 (pq-hybrid); client certificate rejected (the target ended the connection after the handshake (TLS alert 45, certificate_expired)))"></property>
+        <property name="exchange.3.probe.offer" value="pq"></property>
+        <property name="exchange.3.probe.offered_groups" value="X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024"></property>
+        <property name="exchange.3.probe.outcome" value="completed"></property>
+        <property name="exchange.3.probe.version" value="TLSv1.3"></property>
+        <property name="exchange.3.probe.group" value="X25519MLKEM768"></property>
+        <property name="exchange.3.probe.group_class" value="pq-hybrid"></property>
+        <property name="exchange.3.probe.group_source" value="Negotiated TLS1.3 group"></property>
+        <property name="exchange.3.probe.cipher" value="TLS_AES_256_GCM_SHA384"></property>
+        <property name="exchange.3.probe.authentication" value="classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+        <property name="exchange.3.probe.alert" value="45"></property>
+        <property name="exchange.3.probe.client_auth" value="client certificate rejected (the target ended the connection after the handshake (TLS alert 45, certificate_expired))"></property>
+        <property name="exchange.3.probe.client_certificate" value="CN=TEST expired,O=LibreDVT TEST: key EC P-384, signature ECDSA-SHA384, ok; classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+        <property name="exchange.3.probe.signature_type" value="ecdsa_secp384r1_sha384 (ok); classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+        <property name="exchange.3.probe.certificate.0" value="CN=TEST orthanc-web,O=LibreDVT TEST: key EC P-384, signature ECDSA-SHA384, ok; classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+        <property name="exchange.3.probe.certificate.1" value="CN=TEST CA A,O=LibreDVT TEST: key EC P-384, signature ECDSA-SHA384, ok; classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+        <property name="exchange.4" value="tls TLS-PROBE orthanc-web.test:8042: refused (offer cnsa: refused (TLS alert 40))"></property>
+        <property name="exchange.4.probe.offer" value="cnsa"></property>
+        <property name="exchange.4.probe.offered_groups" value="SecP384r1MLKEM1024:MLKEM1024"></property>
+        <property name="exchange.4.probe.outcome" value="refused"></property>
+        <property name="exchange.4.probe.offered_ciphersuites" value="TLS_AES_256_GCM_SHA384"></property>
+        <property name="exchange.4.probe.alert" value="40"></property>
+        <property name="exchange.4.probe.client_certificate" value="CN=TEST expired,O=LibreDVT TEST: key EC P-384, signature ECDSA-SHA384, ok; classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+        <property name="exchange.5" value="tls TLS-PROBE orthanc-web.test:8042: error (offer tls12: client certificate rejected (the target ended the handshake after it asked for a client certificate (TLS alert 45, certificate_expired)) tls error: the target ended the handshake after it asked for a client certificate (TLS alert 45, certificate_expired))"></property>
+        <property name="exchange.5.probe.offer" value="tls12"></property>
+        <property name="exchange.5.probe.offered_groups" value="x25519:secp256r1:secp384r1:secp521r1:x448:brainpoolP256r1:brainpoolP384r1:brainpoolP512r1:secp256k1:secp224r1:secp224k1:sect233k1:sect233r1:sect239k1:sect283k1:sect283r1:sect409k1:sect409r1:sect571k1:sect571r1"></property>
+        <property name="exchange.5.probe.outcome" value="problem"></property>
+        <property name="exchange.5.probe.alert" value="45"></property>
+        <property name="exchange.5.probe.client_auth" value="client certificate rejected (the target ended the handshake after it asked for a client certificate (TLS alert 45, certificate_expired))"></property>
+        <property name="exchange.5.probe.client_certificate" value="CN=TEST expired,O=LibreDVT TEST: key EC P-384, signature ECDSA-SHA384, ok; classical (quantum-vulnerable; NIST IR 8547: deprecated after 2030, disallowed after 2035)"></property>
+      </properties>
+      <failure message="Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps." type="failed">Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps.&#xA;client certificate offered: CN=TEST expired,O=LibreDVT TEST, key EC P-384, signature ECDSA-SHA384&#xA;probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-28T14:34:42Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384; the client certificate: rejected, the target ended the connection after the handshake (TLS alert 45, certificate_expired)&#xA;probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-28T14:34:43Z: TLSv1.3, group x25519 (classical), cipher TLS_AES_256_GCM_SHA384; the client certificate: rejected, the target ended the connection after the handshake (TLS alert 45, certificate_expired)&#xA;probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-28T14:34:43Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384; the client certificate: rejected, the target ended the connection after the handshake (TLS alert 45, certificate_expired)&#xA;probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-28T14:34:43Z: refused by the target (TLS alert 40)&#xA;probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1:x448:brainpoolP256r1:brainpoolP384r1:brainpoolP512r1:secp256k1:secp224r1:secp224k1:sect233k1:sect233r1:sect239k1:sect283k1:sect283r1:sect409k1:sect409r1:sect571k1:sect571r1 on TLS 1.2 only) at 2026-12-28T14:34:44Z: no result: the target ended the handshake after it asked for a client certificate (TLS alert 45, certificate_expired)&#xA;fail tls_pq.client_certificate default offer: expected not rejected by the target, got rejected: the target ended the connection after the handshake (TLS alert 45, certificate_expired) &#xA;fail tls_pq.client_certificate classical offer: expected not rejected by the target, got rejected: the target ended the connection after the handshake (TLS alert 45, certificate_expired) &#xA;fail tls_pq.client_certificate pq offer: expected not rejected by the target, got rejected: the target ended the connection after the handshake (TLS alert 45, certificate_expired) &#xA;fail tls_pq.client_certificate tls12 offer: expected not rejected by the target, got rejected: the target ended the handshake after it asked for a client certificate (TLS alert 45, certificate_expired) &#xA;warn tls_pq.classical_tls13_accepted classical offer: expected refused, got TLSv1.3, group x25519 (classical) classical key exchange accepted on TLS 1.3: the target could refuse classical groups on TLS 1.3 and still meet DICOM PS3.15 B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035)</failure>
+      <system-out>Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps.&#xA;client certificate offered: CN=TEST expired,O=LibreDVT TEST, key EC P-384, signature ECDSA-SHA384&#xA;probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-28T14:34:42Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384; the client certificate: rejected, the target ended the connection after the handshake (TLS alert 45, certificate_expired)&#xA;probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-28T14:34:43Z: TLSv1.3, group x25519 (classical), cipher TLS_AES_256_GCM_SHA384; the client certificate: rejected, the target ended the connection after the handshake (TLS alert 45, certificate_expired)&#xA;probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-28T14:34:43Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384; the client certificate: rejected, the target ended the connection after the handshake (TLS alert 45, certificate_expired)&#xA;probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-28T14:34:43Z: refused by the target (TLS alert 40)&#xA;probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1:x448:brainpoolP256r1:brainpoolP384r1:brainpoolP512r1:secp256k1:secp224r1:secp224k1:sect233k1:sect233r1:sect239k1:sect283k1:sect283r1:sect409k1:sect409r1:sect571k1:sect571r1 on TLS 1.2 only) at 2026-12-28T14:34:44Z: no result: the target ended the handshake after it asked for a client certificate (TLS alert 45, certificate_expired)&#xA;fail tls_pq.client_certificate default offer: expected not rejected by the target, got rejected: the target ended the connection after the handshake (TLS alert 45, certificate_expired) &#xA;fail tls_pq.client_certificate classical offer: expected not rejected by the target, got rejected: the target ended the connection after the handshake (TLS alert 45, certificate_expired) &#xA;fail tls_pq.client_certificate pq offer: expected not rejected by the target, got rejected: the target ended the connection after the handshake (TLS alert 45, certificate_expired) &#xA;fail tls_pq.client_certificate tls12 offer: expected not rejected by the target, got rejected: the target ended the handshake after it asked for a client certificate (TLS alert 45, certificate_expired) &#xA;warn tls_pq.classical_tls13_accepted classical offer: expected refused, got TLSv1.3, group x25519 (classical) classical key exchange accepted on TLS 1.3: the target could refuse classical groups on TLS 1.3 and still meet DICOM PS3.15 B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035)&#xA;assertions:&#xA;  fail tls_pq.client_certificate default offer: expected not rejected by the target, got rejected: the target ended the connection after the handshake (TLS alert 45, certificate_expired)&#xA;  fail tls_pq.client_certificate classical offer: expected not rejected by the target, got rejected: the target ended the connection after the handshake (TLS alert 45, certificate_expired)&#xA;  fail tls_pq.client_certificate pq offer: expected not rejected by the target, got rejected: the target ended the connection after the handshake (TLS alert 45, certificate_expired)&#xA;  fail tls_pq.client_certificate tls12 offer: expected not rejected by the target, got rejected: the target ended the handshake after it asked for a client certificate (TLS alert 45, certificate_expired)&#xA;  pass tls_pq.default_completed default offer: expected completed, got X25519MLKEM768 (pq-hybrid)&#xA;  warn tls_pq.classical_tls13_accepted classical offer: expected refused, got TLSv1.3, group x25519 (classical) (classical key exchange accepted on TLS 1.3: the target could refuse classical groups on TLS 1.3 and still meet DICOM PS3.15 B.13; quantum-vulnerable (NIST IR 8547: deprecated after 2030, disallowed after 2035))</system-out>
+    </testcase>
+    <testcase name="use" classname="libredvt.qido" time="0.498">
+      <properties>
+        <property name="verdict" value="fail"></property>
+        <property name="assertions" value="0 passed, 1 warned, 0 failed"></property>
+        <property name="target.protocol" value="dicomweb"></property>
+        <property name="target.endpoint" value="https://orthanc-web.test:8042/dicom-web"></property>
+        <property name="exchange.1" value="http GET https://orthanc-web.test:8042/dicom-web/studies?PatientID=NOBODY-LIBREDVT: error (TLSv1.3 connection_closed error: the connection was reset (BrokenPipeError))"></property>
+        <property name="exchange.1.tls.version" value="TLSv1.3"></property>
+        <property name="exchange.1.tls.cipher" value="TLS_AES_256_GCM_SHA384"></property>
+        <property name="exchange.1.tls.verified" value="yes"></property>
+        <property name="exchange.1.tls.client_cert_sent" value="yes"></property>
+        <property name="exchange.1.tls.peer_subject" value="O=LibreDVT TEST,CN=TEST orthanc-web"></property>
+        <property name="exchange.1.tls.peer_issuer" value="O=LibreDVT TEST,CN=TEST CA A"></property>
+        <property name="exchange.1.tls.peer_not_after" value="2027-01-02T14:32:27.000Z"></property>
+        <property name="exchange.1.tls.peer_sha256" value="fba57680d5dff8c3c1f8610cf9e3197676bd1ccc53ed6fdd0c6b8fa9e86817aa"></property>
+        <property name="problem.1" value="connection_closed: GET https://orthanc-web.test:8042/dicom-web/studies?PatientID=NOBODY-LIBREDVT: the connection was reset (BrokenPipeError)"></property>
+      </properties>
+      <failure message="connection_closed error: GET https://orthanc-web.test:8042/dicom-web/studies?PatientID=NOBODY-LIBREDVT: the connection was reset (BrokenPipeError)" type="failed">connection_closed error: GET https://orthanc-web.test:8042/dicom-web/studies?PatientID=NOBODY-LIBREDVT: the connection was reset (BrokenPipeError)&#xA;1 search request(s), 0 object(s) returned at level studies&#xA;TLS: TLSv1.3 TLS_AES_256_GCM_SHA384, certificate verified; peer subject &#34;O=LibreDVT TEST,CN=TEST orthanc-web&#34;, issuer &#34;O=LibreDVT TEST,CN=TEST CA A&#34;, SAN DNS [orthanc-web.test], SAN IP [], valid 2026-12-27T14:32:27.000Z to 2027-01-02T14:32:27.000Z, SHA-256 fba57680d5dff8c3c1f8610cf9e3197676bd1ccc53ed6fdd0c6b8fa9e86817aa; client certificate offered: true&#xA;warn tls.revocation https://orthanc-web.test:8042/dicom-web: expected not revoked, got undetermined status could not be determined: revocation probe handshake failed: openssl exit 1</failure>
+      <system-out>connection_closed error: GET https://orthanc-web.test:8042/dicom-web/studies?PatientID=NOBODY-LIBREDVT: the connection was reset (BrokenPipeError)&#xA;1 search request(s), 0 object(s) returned at level studies&#xA;TLS: TLSv1.3 TLS_AES_256_GCM_SHA384, certificate verified; peer subject &#34;O=LibreDVT TEST,CN=TEST orthanc-web&#34;, issuer &#34;O=LibreDVT TEST,CN=TEST CA A&#34;, SAN DNS [orthanc-web.test], SAN IP [], valid 2026-12-27T14:32:27.000Z to 2027-01-02T14:32:27.000Z, SHA-256 fba57680d5dff8c3c1f8610cf9e3197676bd1ccc53ed6fdd0c6b8fa9e86817aa; client certificate offered: true&#xA;warn tls.revocation https://orthanc-web.test:8042/dicom-web: expected not revoked, got undetermined status could not be determined: revocation probe handshake failed: openssl exit 1&#xA;assertions:&#xA;  warn tls.revocation https://orthanc-web.test:8042/dicom-web: expected not revoked, got undetermined (status could not be determined: revocation probe handshake failed: openssl exit 1)</system-out>
+    </testcase>
+  </testsuite>
+</testsuites>

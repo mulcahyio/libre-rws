@@ -1,0 +1,51 @@
+Generating random hostid in /etc/hostid: 460fcd7c
+Startup command: exec "Orthanc /tmp/orthanc.json"
+W1228 14:30:59.412358             MAIN main.cpp:2545] Orthanc version: 1.13.1
+W1228 14:30:59.412444             MAIN main.cpp:2550] This binary includes the following patch to a third-party library: civetweb-1.16.patch
+W1228 14:30:59.413018             MAIN OrthancConfiguration.cpp:79] Reading the configuration file: /tmp/orthanc.json
+W1228 14:30:59.413124             MAIN OrthancConfiguration.cpp:791] The paths in the Orthanc configuration will be interpreted relative to folder: /tmp
+W1228 14:30:59.424964             MAIN main.cpp:1037] Loading plugin(s) from: "/run/orthanc/plugins"
+W1228 14:30:59.424994             MAIN PluginsManager.cpp:259] Inexistent path to plugins: /run/orthanc/plugins
+W1228 14:30:59.425000             MAIN main.cpp:1037] Loading plugin(s) from: "/usr/share/orthanc/plugins"
+W1228 14:30:59.429232             MAIN PluginsManager.cpp:287] Registering plugin 'orthanc-explorer-2' (version 1.15.1)
+W1228 14:30:59.429461             MAIN PluginsManager.cpp:159] Root URI to the Orthanc-Explorer 2 application: /ui/
+W1228 14:30:59.430373             MAIN PluginsManager.cpp:287] Registering plugin 'orthanc-worklists' (version 1.0.0)
+W1228 14:30:59.434475             MAIN orthanc-worklists:/Plugin.cpp:839] Worklists plugin is initializing
+W1228 14:30:59.434552             MAIN orthanc-worklists:/Plugin.cpp:861] The database of worklists will be read from folder: /wl
+W1228 14:30:59.440371             MAIN PluginsManager.cpp:287] Registering plugin 'gdcm' (version 1.8)
+W1228 14:30:59.440481             MAIN PluginsManager.cpp:159] Gdcm.RestrictTransferSyntaxes configuration is set and not empty, Orthanc will use GDCM to transcode SOME transfer syntaxes:
+W1228 14:30:59.440489             MAIN PluginsManager.cpp:159] Orthanc will use GDCM to decode transfer syntax: 1.2.840.10008.1.2.4.90
+W1228 14:30:59.440493             MAIN PluginsManager.cpp:159] Orthanc will use GDCM to decode transfer syntax: 1.2.840.10008.1.2.4.91
+W1228 14:30:59.440497             MAIN PluginsManager.cpp:159] Orthanc will use GDCM to decode transfer syntax: 1.2.840.10008.1.2.4.92
+W1228 14:30:59.440502             MAIN PluginsManager.cpp:159] Orthanc will use GDCM to decode transfer syntax: 1.2.840.10008.1.2.4.93
+W1228 14:30:59.440509             MAIN PluginsManager.cpp:159] Throttling GDCM to 4 concurrent thread(s)
+W1228 14:30:59.440519             MAIN PluginsManager.cpp:159] Version of GDCM: 3.0.24
+W1228 14:30:59.440544             MAIN OrthancInitialization.cpp:442] SQLite index directory: /var/lib/orthanc/db
+W1228 14:30:59.440956             MAIN OrthancInitialization.cpp:529] Storage directory: /var/lib/orthanc/db
+W1228 14:30:59.443899             MAIN HttpClient.cpp:1210] HTTPS will use the CA certificates from this file: "/etc/ssl/certs/ca-certificates.crt"
+W1228 14:30:59.444313             MAIN LuaContext.cpp:95] Lua says: Lua toolbox installed
+W1228 14:30:59.444424             MAIN LuaContext.cpp:95] Lua says: Lua toolbox installed
+W1228 14:30:59.444727             MAIN ServerContext.cpp:526] Performance option "MaximumStorageCacheSize" is not defined in your configuration, setting it to 128MB. Depending on the available memory on the system, you may want to adapt this value.
+W1228 14:30:59.444740             MAIN ServerContext.cpp:757] Performance option "StorageLoaderThreadsCount" is not defined in your configuration, setting it to 4, based on the "ConcurrentJobs" option clamped to the range [4,50]
+W1228 14:30:59.444748             MAIN ServerContext.cpp:526] Performance option "StorageMemoryCapacity" is not defined in your configuration, setting it to 512MB. Depending on the available memory on the system, you may want to adapt this value.
+W1228 14:30:59.444753             MAIN ServerContext.cpp:526] Performance option "DicomParserMemoryCapacity" is not defined in your configuration, setting it to 256MB. Depending on the available memory on the system, you may want to adapt this value.
+W1228 14:30:59.444758             MAIN ServerContext.cpp:526] Performance option "DicomParserCacheSize" is not defined in your configuration, setting it to 256MB. Depending on the available memory on the system, you may want to adapt this value.
+W1228 14:30:59.444762             MAIN ServerContext.cpp:526] Performance option "TranscoderMemoryCapacity" is not defined in your configuration, setting it to 256MB. Depending on the available memory on the system, you may want to adapt this value.
+W1228 14:30:59.444767             MAIN ServerContext.cpp:526] Performance option "TranscoderCacheSize" is not defined in your configuration, setting it to 256MB. Depending on the available memory on the system, you may want to adapt this value.
+W1228 14:30:59.444773             MAIN ServerContext.cpp:526] Performance option "SequentialDicomReaderWindowCapacity" is not defined in your configuration, setting it to 128MB. Depending on the available memory on the system, you may want to adapt this value.
+W1228 14:30:59.444777             MAIN ServerContext.cpp:783] Performance option "SequentialDicomReaderThreadsCount" is not defined in your configuration, setting it to the same value as "StorageLoaderThreadsCount": 4
+W1228 14:30:59.444782             MAIN ServerContext.cpp:806] Performance option "SequentialDicomReaderWindowSize" is not defined in your configuration, setting it to 4
+W1228 14:30:59.445121             MAIN ServerContext.cpp:1003] Patient level is enabled
+W1228 14:30:59.445131             MAIN ServerContext.cpp:994] Disk compression is disabled
+W1228 14:30:59.445138             MAIN ServerIndex.cpp:402] No limit on the number of stored patients
+W1228 14:30:59.445141             MAIN ServerIndex.cpp:422] No limit on the size of the storage area
+W1228 14:30:59.445381             MAIN JobsEngine.cpp:280] The jobs engine has started with 2 threads
+W1228 14:30:59.445627             MAIN main.cpp:1531] DICOM server listening with AET ORTHANC on port: 4242
+W1228 14:30:59.445654             MAIN HttpServer.cpp:2283] HTTP compression is disabled
+W1228 14:30:59.445664             MAIN main.cpp:1207] Limiting the maximum body size in HTTP requests to 8192MB
+W1228 14:30:59.445670             MAIN main.cpp:1219] Limiting on the maximum file size uncompressed from ZIP/gzip archives to 4096MB
+W1228 14:30:59.445677             MAIN main.cpp:1239] ====> Remote access is enabled while user authentication is explicitly disabled, your setup is POSSIBLY INSECURE <====
+W1228 14:30:59.445687             MAIN main.cpp:1367] Remote LUA script execution is disabled
+W1228 14:30:59.445693             MAIN main.cpp:1379] REST API cannot write to the file system because the "RestApiWriteToFileSystemEnabled" configuration is set to false.  The URI /instances/../export is disabled.  This is the most secure configuration.
+W1228 14:30:59.446738             MAIN HttpServer.cpp:2028] HTTP server listening on port: 8042 (HTTPS encryption is disabled, remote access is allowed)
+W1228 14:30:59.446749             MAIN main.cpp:1049] Orthanc has started
