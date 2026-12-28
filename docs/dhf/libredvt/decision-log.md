@@ -38,6 +38,7 @@
 | 1.23 | 2026-12-28 | Entry 81 added: wording of the wider classical offers approved | Claude, on Patrick Mulcahy's approval of 2026-12-28 |
 | 1.24 | 2026-12-28 | Catch-up row: entries 82 to 90 (validation of rc.1 to rc.3, risk acceptance, known-risks document, fast-refusal fix, F1) were added in PRs #129 to #133 without a version row | Claude |
 | 1.25 | 2026-12-28 | Entry 91 added: design reviews done with AI are internal checks. Entries 92 and 93 added afterwards for two earlier decisions that had no entry | Claude, on Patrick Mulcahy's request of 2026-12-28 |
+| 1.26 | 2026-12-28 | Entries 94 to 97 added afterwards for four decisions of 2026-12-27 that had no entry | Claude, on Patrick Mulcahy's request of 2026-12-28 |
 
 ## Rules
 
@@ -502,3 +503,20 @@ Source of entry 93: Patrick Mulcahy on 2026-12-28 (04:51 UTC), verbatim: "Build 
 |---|---|---|---|
 | 92 | The fix for the remaining `tls_pq` false pass is prepared for 0.4.0. Its wording and merge: entry 81 | Final | PR #127 |
 | 93 | rc.1 is built and validated. No tag or release | Final | `evidence/v0.4-rc/` |
+
+## Four decisions of 2026-12-27, recorded afterwards (2026-12-28)
+
+These decisions had no entry of their own. They were carried out at the time. Approvals that only merge a pull request are not repeated here: the pull request, which names his approval, and its merge are the record (SOP-DEV-QMS-0001 §5.3).
+
+Source of entry 94: Patrick Mulcahy on 2026-12-27 (00:10 UTC), in another Claude chat, copied to this session by the server, verbatim: "Develop a test plan for the identified gap that remains: tls_pq hasn't been tested against a third-party DICOM server that requires client certificates. One the test plan is complete, run the test accordingly and notify me when complete. If the test fails, document and implement the fix accordingly. Do not stop until Everything runs without issues, errors, or failures with a max cycle of 10 attempts to prevent a failure loop."
+
+Source of entry 95: Patrick Mulcahy on 2026-12-27 (04:30 UTC), in another Claude chat, copied to this session by the server together with the question, verbatim: "Yes, start 1 to 3." The rest of his message is about a computer for the tests. The question was: "Should I have steps 1 to 3 started, with the same limit of 10 attempts?"
+
+Source of entries 96 and 97: Patrick Mulcahy on 2026-12-27 (17:08 UTC), in another Claude chat, copied to this session by the server, verbatim: "Yes to all three". The three questions were not copied with it. He then released a written version to this session (17:10 UTC, worded by Claude, sent with his confirmation), which these two entries follow. The third question was about a task card and needs no entry.
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 94 | `tls_pq` is tested against third-party DICOM servers that require a client certificate: first a test plan, then the test; faults are documented and fixed; at most 10 attempts. Approval of the resulting requirement: entry 72 | Final | `evidence/v0.4-tls-client-auth-thirdparty/`, PR #117 |
+| 95 | The wrong failure of Java servers that accept only post-quantum connections is handled in three steps: reproduce it on real DICOM servers, build a second check of a refused offer as a draft, and repeat all tests; at most 10 attempts. Approval of the result: entry 73 | Final | `evidence/v0.4-pq-refusal-confirm/`, PR #119 |
+| 96 | The wording of PR #121 is approved: the `tls_pq` section and the known 0.3.0 defects in the LibreDVT manual, and the corrected `cnsa` entry in LibreDCM's conformance statement (§11.2.5) | Final | `modules/dvt/README.md`, LibreDCM's `dicom-conformance-statement.md` |
+| 97 | LibreDVT gets its own DICOM Conformance Statement, in a pull request of its own. This approved no wording; for that see entry 78 | Final | `dicom-conformance-statement.md`, PR #122 |
