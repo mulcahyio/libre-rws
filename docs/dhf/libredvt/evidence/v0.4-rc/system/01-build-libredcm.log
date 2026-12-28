@@ -1,0 +1,82 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.dicom
+#1 transferring dockerfile: 3.58kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.1s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f
+#4 DONE 0.0s
+
+#5 [internal] load metadata for gcr.io/distroless/base-debian12:nonroot@sha256:7f0c72cd138b442ae0deeb69c08b1acf5525439ba251a49ad93c320a061567e5
+#5 DONE 0.6s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 96B done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 DONE 0.0s
+
+#8 [build 1/9] FROM docker.io/library/golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f
+#8 resolve docker.io/library/golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f 0.0s done
+#8 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 42.74kB 0.0s done
+#7 DONE 0.0s
+
+#9 [build 3/9] COPY go.mod go.sum ./
+#9 CACHED
+
+#10 [build 2/9] WORKDIR /src
+#10 CACHED
+
+#11 [build 4/9] COPY third_party/ third_party/
+#11 CACHED
+
+#12 [stage-1 1/4] FROM gcr.io/distroless/base-debian12:nonroot@sha256:7f0c72cd138b442ae0deeb69c08b1acf5525439ba251a49ad93c320a061567e5
+#12 resolve gcr.io/distroless/base-debian12:nonroot@sha256:7f0c72cd138b442ae0deeb69c08b1acf5525439ba251a49ad93c320a061567e5 0.0s done
+#12 DONE 0.2s
+
+#13 [build 5/9] RUN --mount=type=cache,target=/go/pkg/mod go mod download
+#13 DONE 6.2s
+
+#14 [build 6/9] COPY platform/ platform/
+#14 DONE 0.0s
+
+#15 [build 7/9] COPY modules/ modules/
+#15 DONE 0.1s
+
+#16 [build 8/9] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build     go build -tags "" -ldflags "-s -w -X github.com/mulcahyio/libre-rws/modules/dicom/internal/buildinfo.Version=dvt-0.4-rc -X github.com/mulcahyio/libre-rws/modules/dicom/internal/buildinfo.BuildDate=" -o /out/LibreDCM ./modules/dicom/cmd/libredcm
+#16 DONE 37.4s
+
+#17 [build 9/9] RUN mkdir -p /out/var/lib/libredcm/blobs /out/etc/libredcm
+#17 DONE 0.1s
+
+#18 [stage-1 2/4] COPY --from=build /out/LibreDCM /LibreDCM
+#18 DONE 0.2s
+
+#19 [stage-1 3/4] COPY --from=build --chown=65532:65532 /out/var/lib/libredcm /var/lib/libredcm
+#19 DONE 0.0s
+
+#20 [stage-1 4/4] COPY --from=build --chown=65532:65532 /out/etc/libredcm /etc/libredcm
+#20 DONE 0.0s
+
+#21 exporting to image
+#21 exporting layers
+#21 exporting layers 1.1s done
+#21 exporting manifest sha256:1184b442502e5c0f44496920aa961c67f0baf98d615f244cea884a9be10e24dc done
+#21 exporting config sha256:b54cfb9e93733920fdfb80be0265fa66775dc38859bab3d7fca216529761f78b done
+#21 exporting attestation manifest sha256:935797b74dbd850904a3d4757adc2cc7ea82ffaedf331fcbc00149ce9a0b8f35 done
+#21 exporting manifest list sha256:ba6b2f767d4705a87b20c3d27b081ed5148e3cbac3b2974de9d218c4b6ffdbfd done
+#21 naming to docker.io/libre/dcm:dvt-0.4-rc done
+#21 unpacking to docker.io/libre/dcm:dvt-0.4-rc
+#21 unpacking to docker.io/libre/dcm:dvt-0.4-rc 0.2s done
+#21 DONE 1.4s

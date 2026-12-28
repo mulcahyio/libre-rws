@@ -1,0 +1,225 @@
+commit fe38270d40df9b690fad3aa2d5bef1eb76c9d2c3 2026-12-28T05:20:16+00:00 | LibreDVT: LibreDVT 0.4.0-rc.1
+
+faulty-40: classical reference clients accepted: P-256 first
+  pq-required: {'fail': 2}, echo none; default completed X25519MLKEM768, classical refused (40), pq completed X25519MLKEM768, cnsa refused (40), tls12 refused (40), classical-keys completed secp256r1, pq completed X25519MLKEM768
+       tls_pq.classical_refused: refused, but the classical-keys offer was accepted: TLSv1.3, group secp256r1 (classical)
+  cnsa: {'fail': 2}, echo none; default completed X25519MLKEM768, classical refused (40), pq completed X25519MLKEM768, cnsa refused (40), tls12 refused (40), classical-keys completed secp256r1, pq completed X25519MLKEM768
+       tls_pq.cnsa_group: refused
+       tls_pq.cnsa_cipher: no probe
+       tls_pq.classical_refused: refused, but the classical-keys offer was accepted: TLSv1.3, group secp256r1 (classical)
+
+faulty-71: classical reference clients accepted: P-256 first
+  pq-required: {'fail': 2}, echo none; default completed X25519MLKEM768, classical refused (71), pq completed X25519MLKEM768, cnsa refused (71), tls12 refused (71), classical-keys completed secp256r1, pq completed X25519MLKEM768
+       tls_pq.classical_refused: refused, but the classical-keys offer was accepted: TLSv1.3, group secp256r1 (classical)
+  cnsa: {'fail': 2}, echo none; default completed X25519MLKEM768, classical refused (71), pq completed X25519MLKEM768, cnsa refused (71), tls12 refused (71), classical-keys completed secp256r1, pq completed X25519MLKEM768
+       tls_pq.cnsa_group: refused
+       tls_pq.cnsa_cipher: no probe
+       tls_pq.classical_refused: refused, but the classical-keys offer was accepted: TLSv1.3, group secp256r1 (classical)
+
+faulty-10: classical reference clients accepted: P-256 first
+  pq-required: {'fail': 2}, echo none; default completed X25519MLKEM768, classical refused (10), pq completed X25519MLKEM768, cnsa refused (10), tls12 problem (10)
+       probe tls12: the target sent TLS alert 10
+  cnsa: {'fail': 2}, echo none; default completed X25519MLKEM768, classical refused (10), pq completed X25519MLKEM768, cnsa refused (10), tls12 problem (10)
+       probe tls12: the target sent TLS alert 10
+
+x448: classical reference clients accepted: X25519 first, P-256 first, P-384 first, P-521 first, X448 first, brainpoolP256r1tls13 first
+  pq-required: {'fail': 2}, echo none; default completed X25519MLKEM768, classical refused (40), pq completed X25519MLKEM768, cnsa refused (40), tls12 refused (70), classical-keys completed x448, pq completed X25519MLKEM768
+       tls_pq.classical_refused: refused, but the classical-keys offer was accepted: TLSv1.3, group x448 (classical)
+  cnsa: {'fail': 2}, echo none; default completed X25519MLKEM768, classical refused (40), pq completed X25519MLKEM768, cnsa refused (40), tls12 refused (70), classical-keys completed x448, pq completed X25519MLKEM768
+       tls_pq.cnsa_group: refused
+       tls_pq.cnsa_cipher: no probe
+       tls_pq.classical_refused: refused, but the classical-keys offer was accepted: TLSv1.3, group x448 (classical)
+
+brainpool: classical reference clients accepted: X25519 first, P-256 first, P-384 first, P-521 first, X448 first, brainpoolP256r1tls13 first
+  pq-required: {'fail': 2}, echo none; default completed X25519MLKEM768, classical refused (40), pq completed X25519MLKEM768, cnsa refused (40), tls12 refused (70), classical-keys refused (40), classical-keys-2 refused (40), classical-keys-3 completed brainpoolP256r1, pq completed X25519MLKEM768
+       tls_pq.classical_refused: refused, but the classical-keys-3 offer was accepted: TLSv1.3, group brainpoolP256r1 (classical)
+  cnsa: {'fail': 2}, echo none; default completed X25519MLKEM768, classical refused (40), pq completed X25519MLKEM768, cnsa refused (40), tls12 refused (70), classical-keys refused (40), classical-keys-2 refused (40), classical-keys-3 completed brainpoolP256r1, pq completed X25519MLKEM768
+       tls_pq.cnsa_group: refused
+       tls_pq.cnsa_cipher: no probe
+       tls_pq.classical_refused: refused, but the classical-keys-3 offer was accepted: TLSv1.3, group brainpoolP256r1 (classical)
+
+== storescp, Java 21.0.13.1+2-LTS
+
+storescp21-normal: classical reference clients accepted: X25519 first, P-256 first, P-384 first, P-521 first, X448 first, brainpoolP256r1tls13 first, TLS 1.2, echoscu
+  compatible: {'pass with warnings': 2}, echo passed; default completed x25519, classical completed x25519, pq refused (10), cnsa refused (10), tls12 completed x25519
+  pq-preferred: {'fail': 2}, echo passed; default completed x25519, classical completed x25519, pq refused (10), cnsa refused (10), tls12 completed x25519
+       tls_pq.default_pq: x25519 (classical)
+  pq-required: {'fail': 2}, echo passed; default completed x25519, classical completed x25519, pq refused (10), cnsa refused (10), tls12 completed x25519
+       tls_pq.default_pq: x25519 (classical)
+       tls_pq.classical_refused: x25519 (classical)
+       tls_pq.tls12_refused: TLSv1.2, group x25519 (classical)
+  cnsa: {'fail': 2}, echo passed; default completed x25519, classical completed x25519, pq refused (10), cnsa refused (10), tls12 completed x25519
+       tls_pq.cnsa_group: refused
+       tls_pq.cnsa_cipher: no probe
+       tls_pq.classical_refused: x25519 (classical)
+       tls_pq.tls12_refused: TLSv1.2, group x25519 (classical)
+
+== storescp, Java 25.0.5.1+2-LTS
+
+storescp25-normal: classical reference clients accepted: X25519 first, P-256 first, P-384 first, P-521 first, X448 first, brainpoolP256r1tls13 first, TLS 1.2, echoscu
+  compatible: {'pass with warnings': 2}, echo passed; default completed X25519MLKEM768, classical completed x25519, pq completed X25519MLKEM768, cnsa refused (10), tls12 completed x25519
+  pq-preferred: {'pass with warnings': 2}, echo passed; default completed X25519MLKEM768, classical completed x25519, pq completed X25519MLKEM768, cnsa refused (10), tls12 completed x25519
+  pq-required: {'fail': 2}, echo passed; default completed X25519MLKEM768, classical completed x25519, pq completed X25519MLKEM768, cnsa refused (10), tls12 completed x25519
+       tls_pq.classical_refused: x25519 (classical)
+       tls_pq.tls12_refused: TLSv1.2, group x25519 (classical)
+  cnsa: {'fail': 2}, echo passed; default completed X25519MLKEM768, classical completed x25519, pq completed X25519MLKEM768, cnsa refused (10), tls12 completed x25519
+       tls_pq.cnsa_group: refused
+       tls_pq.cnsa_cipher: no probe
+       tls_pq.classical_refused: x25519 (classical)
+       tls_pq.tls12_refused: TLSv1.2, group x25519 (classical)
+
+storescp25-pq-only: classical reference clients accepted: none
+  compatible: {'pass': 2}, echo passed; default completed X25519MLKEM768, classical refused (10), pq completed X25519MLKEM768, cnsa completed SecP384r1MLKEM1024, tls12 refused (70)
+  pq-preferred: {'pass': 2}, echo passed; default completed X25519MLKEM768, classical refused (10), pq completed X25519MLKEM768, cnsa completed SecP384r1MLKEM1024, tls12 refused (70)
+  pq-required: {'pass': 2}, echo passed; default completed X25519MLKEM768, classical refused (10), pq completed X25519MLKEM768, cnsa completed SecP384r1MLKEM1024, tls12 refused (70), classical-keys refused (10), classical-keys-2 refused (10), classical-keys-3 refused (10), classical-keys-4 refused (10), pq completed X25519MLKEM768
+  cnsa: {'pass': 2}, echo passed; default completed X25519MLKEM768, classical refused (10), pq completed X25519MLKEM768, cnsa completed SecP384r1MLKEM1024, tls12 refused (70), classical-keys refused (10), classical-keys-2 refused (10), classical-keys-3 refused (10), classical-keys-4 refused (10), pq completed X25519MLKEM768
+
+storescp25-cnsa-only: classical reference clients accepted: none
+  compatible: {'fail': 2}, echo failed; default refused (10), classical refused (10), pq completed SecP384r1MLKEM1024, cnsa completed SecP384r1MLKEM1024, tls12 refused (70)
+       tls_pq.default_completed: refused
+  pq-preferred: {'fail': 2}, echo failed; default refused (10), classical refused (10), pq completed SecP384r1MLKEM1024, cnsa completed SecP384r1MLKEM1024, tls12 refused (70)
+       tls_pq.default_pq: refused
+  pq-required: {'fail': 2}, echo failed; default refused (10), classical refused (10), pq completed SecP384r1MLKEM1024, cnsa completed SecP384r1MLKEM1024, tls12 refused (70), classical-keys refused (10), classical-keys-2 refused (10), classical-keys-3 refused (10), classical-keys-4 refused (10), pq completed SecP384r1MLKEM1024
+       tls_pq.default_pq: refused
+  cnsa: {'pass': 2}, echo failed; default refused (10), classical refused (10), pq completed SecP384r1MLKEM1024, cnsa completed SecP384r1MLKEM1024, tls12 refused (70), classical-keys refused (10), classical-keys-2 refused (10), classical-keys-3 refused (10), classical-keys-4 refused (10), pq completed SecP384r1MLKEM1024
+
+== storescp, Java 27.0.1.1+4-FR
+
+storescp27-normal: classical reference clients accepted: X25519 first, P-256 first, P-384 first, P-521 first, X448 first, brainpoolP256r1tls13 first, TLS 1.2, echoscu
+  compatible: {'pass with warnings': 2}, echo passed; default completed X25519MLKEM768, classical completed x25519, pq completed X25519MLKEM768, cnsa refused (10), tls12 completed x25519
+  pq-preferred: {'pass with warnings': 2}, echo passed; default completed X25519MLKEM768, classical completed x25519, pq completed X25519MLKEM768, cnsa refused (10), tls12 completed x25519
+  pq-required: {'fail': 2}, echo passed; default completed X25519MLKEM768, classical completed x25519, pq completed X25519MLKEM768, cnsa refused (10), tls12 completed x25519
+       tls_pq.classical_refused: x25519 (classical)
+       tls_pq.tls12_refused: TLSv1.2, group x25519 (classical)
+  cnsa: {'fail': 2}, echo passed; default completed X25519MLKEM768, classical completed x25519, pq completed X25519MLKEM768, cnsa refused (10), tls12 completed x25519
+       tls_pq.cnsa_group: refused
+       tls_pq.cnsa_cipher: no probe
+       tls_pq.classical_refused: x25519 (classical)
+       tls_pq.tls12_refused: TLSv1.2, group x25519 (classical)
+
+storescp27-pq-only: classical reference clients accepted: none
+  compatible: {'pass': 2}, echo passed; default completed X25519MLKEM768, classical refused (10), pq completed X25519MLKEM768, cnsa completed SecP384r1MLKEM1024, tls12 refused (70)
+  pq-preferred: {'pass': 2}, echo passed; default completed X25519MLKEM768, classical refused (10), pq completed X25519MLKEM768, cnsa completed SecP384r1MLKEM1024, tls12 refused (70)
+  pq-required: {'pass': 2}, echo passed; default completed X25519MLKEM768, classical refused (10), pq completed X25519MLKEM768, cnsa completed SecP384r1MLKEM1024, tls12 refused (70), classical-keys refused (10), classical-keys-2 refused (10), classical-keys-3 refused (10), classical-keys-4 refused (10), pq completed X25519MLKEM768
+  cnsa: {'pass': 2}, echo passed; default completed X25519MLKEM768, classical refused (10), pq completed X25519MLKEM768, cnsa completed SecP384r1MLKEM1024, tls12 refused (70), classical-keys refused (10), classical-keys-2 refused (10), classical-keys-3 refused (10), classical-keys-4 refused (10), pq completed X25519MLKEM768
+
+storescp27-cnsa-only: classical reference clients accepted: none
+  compatible: {'fail': 2}, echo failed; default refused (10), classical refused (10), pq completed SecP384r1MLKEM1024, cnsa completed SecP384r1MLKEM1024, tls12 refused (70)
+       tls_pq.default_completed: refused
+  pq-preferred: {'fail': 2}, echo failed; default refused (10), classical refused (10), pq completed SecP384r1MLKEM1024, cnsa completed SecP384r1MLKEM1024, tls12 refused (70)
+       tls_pq.default_pq: refused
+  pq-required: {'fail': 2}, echo failed; default refused (10), classical refused (10), pq completed SecP384r1MLKEM1024, cnsa completed SecP384r1MLKEM1024, tls12 refused (70), classical-keys refused (10), classical-keys-2 refused (10), classical-keys-3 refused (10), classical-keys-4 refused (10), pq completed SecP384r1MLKEM1024
+       tls_pq.default_pq: refused
+  cnsa: {'pass': 2}, echo failed; default refused (10), classical refused (10), pq completed SecP384r1MLKEM1024, cnsa completed SecP384r1MLKEM1024, tls12 refused (70), classical-keys refused (10), classical-keys-2 refused (10), classical-keys-3 refused (10), classical-keys-4 refused (10), pq completed SecP384r1MLKEM1024
+
+== storescp, Java 28-ea+29-2360
+
+storescp28-normal: classical reference clients accepted: X25519 first, P-256 first, P-384 first, P-521 first, X448 first, brainpoolP256r1tls13 first, TLS 1.2, echoscu
+  compatible: {'pass with warnings': 2}, echo passed; default completed X25519MLKEM768, classical completed x25519, pq completed X25519MLKEM768, cnsa refused (10), tls12 completed x25519
+  pq-preferred: {'pass with warnings': 2}, echo passed; default completed X25519MLKEM768, classical completed x25519, pq completed X25519MLKEM768, cnsa refused (10), tls12 completed x25519
+  pq-required: {'fail': 2}, echo passed; default completed X25519MLKEM768, classical completed x25519, pq completed X25519MLKEM768, cnsa refused (10), tls12 completed x25519
+       tls_pq.classical_refused: x25519 (classical)
+       tls_pq.tls12_refused: TLSv1.2, group x25519 (classical)
+  cnsa: {'fail': 2}, echo passed; default completed X25519MLKEM768, classical completed x25519, pq completed X25519MLKEM768, cnsa refused (10), tls12 completed x25519
+       tls_pq.cnsa_group: refused
+       tls_pq.cnsa_cipher: no probe
+       tls_pq.classical_refused: x25519 (classical)
+       tls_pq.tls12_refused: TLSv1.2, group x25519 (classical)
+
+storescp28-pq-only: classical reference clients accepted: none
+  compatible: {'pass': 2}, echo passed; default completed X25519MLKEM768, classical refused (10), pq completed X25519MLKEM768, cnsa completed SecP384r1MLKEM1024, tls12 refused (70)
+  pq-preferred: {'pass': 2}, echo passed; default completed X25519MLKEM768, classical refused (10), pq completed X25519MLKEM768, cnsa completed SecP384r1MLKEM1024, tls12 refused (70)
+  pq-required: {'pass': 2}, echo passed; default completed X25519MLKEM768, classical refused (10), pq completed X25519MLKEM768, cnsa completed SecP384r1MLKEM1024, tls12 refused (70), classical-keys refused (10), classical-keys-2 refused (10), classical-keys-3 refused (10), classical-keys-4 refused (10), pq completed X25519MLKEM768
+  cnsa: {'pass': 2}, echo passed; default completed X25519MLKEM768, classical refused (10), pq completed X25519MLKEM768, cnsa completed SecP384r1MLKEM1024, tls12 refused (70), classical-keys refused (10), classical-keys-2 refused (10), classical-keys-3 refused (10), classical-keys-4 refused (10), pq completed X25519MLKEM768
+
+storescp28-cnsa-only: classical reference clients accepted: none
+  compatible: {'fail': 2}, echo failed; default refused (10), classical refused (10), pq completed SecP384r1MLKEM1024, cnsa completed SecP384r1MLKEM1024, tls12 refused (70)
+       tls_pq.default_completed: refused
+  pq-preferred: {'fail': 2}, echo failed; default refused (10), classical refused (10), pq completed SecP384r1MLKEM1024, cnsa completed SecP384r1MLKEM1024, tls12 refused (70)
+       tls_pq.default_pq: refused
+  pq-required: {'fail': 2}, echo failed; default refused (10), classical refused (10), pq completed SecP384r1MLKEM1024, cnsa completed SecP384r1MLKEM1024, tls12 refused (70), classical-keys refused (10), classical-keys-2 refused (10), classical-keys-3 refused (10), classical-keys-4 refused (10), pq completed SecP384r1MLKEM1024
+       tls_pq.default_pq: refused
+  cnsa: {'pass': 2}, echo failed; default refused (10), classical refused (10), pq completed SecP384r1MLKEM1024, cnsa completed SecP384r1MLKEM1024, tls12 refused (70), classical-keys refused (10), classical-keys-2 refused (10), classical-keys-3 refused (10), classical-keys-4 refused (10), pq completed SecP384r1MLKEM1024
+
+== arc, Java 21.0.13.1+2-LTS
+
+arc21-normal: classical reference clients accepted: X25519 first, P-256 first, P-384 first, P-521 first, X448 first, brainpoolP256r1tls13 first, TLS 1.2, echoscu
+  compatible: {'pass with warnings': 2}, echo passed; default completed x25519, classical completed x25519, pq refused (10), cnsa refused (10), tls12 completed x25519
+  pq-preferred: {'fail': 2}, echo passed; default completed x25519, classical completed x25519, pq refused (10), cnsa refused (10), tls12 completed x25519
+       tls_pq.default_pq: x25519 (classical)
+  pq-required: {'fail': 2}, echo passed; default completed x25519, classical completed x25519, pq refused (10), cnsa refused (10), tls12 completed x25519
+       tls_pq.default_pq: x25519 (classical)
+       tls_pq.classical_refused: x25519 (classical)
+       tls_pq.tls12_refused: TLSv1.2, group x25519 (classical)
+  cnsa: {'fail': 2}, echo passed; default completed x25519, classical completed x25519, pq refused (10), cnsa refused (10), tls12 completed x25519
+       tls_pq.cnsa_group: refused
+       tls_pq.cnsa_cipher: no probe
+       tls_pq.classical_refused: x25519 (classical)
+       tls_pq.tls12_refused: TLSv1.2, group x25519 (classical)
+
+== arc, Java 25.0.5.1+2-LTS
+
+arc25-normal: classical reference clients accepted: X25519 first, P-256 first, P-384 first, P-521 first, X448 first, brainpoolP256r1tls13 first, TLS 1.2, echoscu
+  compatible: {'pass with warnings': 2}, echo passed; default completed X25519MLKEM768, classical completed x25519, pq completed X25519MLKEM768, cnsa refused (10), tls12 completed x25519
+  pq-preferred: {'pass with warnings': 2}, echo passed; default completed X25519MLKEM768, classical completed x25519, pq completed X25519MLKEM768, cnsa refused (10), tls12 completed x25519
+  pq-required: {'fail': 2}, echo passed; default completed X25519MLKEM768, classical completed x25519, pq completed X25519MLKEM768, cnsa refused (10), tls12 completed x25519
+       tls_pq.classical_refused: x25519 (classical)
+       tls_pq.tls12_refused: TLSv1.2, group x25519 (classical)
+  cnsa: {'fail': 2}, echo passed; default completed X25519MLKEM768, classical completed x25519, pq completed X25519MLKEM768, cnsa refused (10), tls12 completed x25519
+       tls_pq.cnsa_group: refused
+       tls_pq.cnsa_cipher: no probe
+       tls_pq.classical_refused: x25519 (classical)
+       tls_pq.tls12_refused: TLSv1.2, group x25519 (classical)
+
+arc25-pq-only: classical reference clients accepted: none
+  compatible: {'pass': 2}, echo passed; default completed X25519MLKEM768, classical refused (10), pq completed X25519MLKEM768, cnsa completed SecP384r1MLKEM1024, tls12 refused (70)
+  pq-preferred: {'pass': 2}, echo passed; default completed X25519MLKEM768, classical refused (10), pq completed X25519MLKEM768, cnsa completed SecP384r1MLKEM1024, tls12 refused (70)
+  pq-required: {'pass': 2}, echo passed; default completed X25519MLKEM768, classical refused (10), pq completed X25519MLKEM768, cnsa completed SecP384r1MLKEM1024, tls12 refused (70), classical-keys refused (10), classical-keys-2 refused (10), classical-keys-3 refused (10), classical-keys-4 refused (10), pq completed X25519MLKEM768
+  cnsa: {'pass': 2}, echo passed; default completed X25519MLKEM768, classical refused (10), pq completed X25519MLKEM768, cnsa completed SecP384r1MLKEM1024, tls12 refused (70), classical-keys refused (10), classical-keys-2 refused (10), classical-keys-3 refused (10), classical-keys-4 refused (10), pq completed X25519MLKEM768
+
+arc25-cnsa-only: classical reference clients accepted: none
+  compatible: {'fail': 2}, echo failed; default refused (10), classical refused (10), pq completed SecP384r1MLKEM1024, cnsa completed SecP384r1MLKEM1024, tls12 refused (70)
+       tls_pq.default_completed: refused
+  pq-preferred: {'fail': 2}, echo failed; default refused (10), classical refused (10), pq completed SecP384r1MLKEM1024, cnsa completed SecP384r1MLKEM1024, tls12 refused (70)
+       tls_pq.default_pq: refused
+  pq-required: {'fail': 2}, echo failed; default refused (10), classical refused (10), pq completed SecP384r1MLKEM1024, cnsa completed SecP384r1MLKEM1024, tls12 refused (70), classical-keys refused (10), classical-keys-2 refused (10), classical-keys-3 refused (10), classical-keys-4 refused (10), pq completed SecP384r1MLKEM1024
+       tls_pq.default_pq: refused
+  cnsa: {'pass': 2}, echo failed; default refused (10), classical refused (10), pq completed SecP384r1MLKEM1024, cnsa completed SecP384r1MLKEM1024, tls12 refused (70), classical-keys refused (10), classical-keys-2 refused (10), classical-keys-3 refused (10), classical-keys-4 refused (10), pq completed SecP384r1MLKEM1024
+
+== arc, Java 27.0.1.1+4-FR
+
+arc27-normal: classical reference clients accepted: X25519 first, P-256 first, P-384 first, P-521 first, X448 first, brainpoolP256r1tls13 first, TLS 1.2, echoscu
+  compatible: {'pass with warnings': 2}, echo passed; default completed X25519MLKEM768, classical completed x25519, pq completed X25519MLKEM768, cnsa refused (10), tls12 completed x25519
+  pq-preferred: {'pass with warnings': 2}, echo passed; default completed X25519MLKEM768, classical completed x25519, pq completed X25519MLKEM768, cnsa refused (10), tls12 completed x25519
+  pq-required: {'fail': 2}, echo passed; default completed X25519MLKEM768, classical completed x25519, pq completed X25519MLKEM768, cnsa refused (10), tls12 completed x25519
+       tls_pq.classical_refused: x25519 (classical)
+       tls_pq.tls12_refused: TLSv1.2, group x25519 (classical)
+  cnsa: {'fail': 2}, echo passed; default completed X25519MLKEM768, classical completed x25519, pq completed X25519MLKEM768, cnsa refused (10), tls12 completed x25519
+       tls_pq.cnsa_group: refused
+       tls_pq.cnsa_cipher: no probe
+       tls_pq.classical_refused: x25519 (classical)
+       tls_pq.tls12_refused: TLSv1.2, group x25519 (classical)
+
+arc27-pq-only: classical reference clients accepted: none
+  compatible: {'pass': 2}, echo passed; default completed X25519MLKEM768, classical refused (10), pq completed X25519MLKEM768, cnsa completed SecP384r1MLKEM1024, tls12 refused (70)
+  pq-preferred: {'pass': 2}, echo passed; default completed X25519MLKEM768, classical refused (10), pq completed X25519MLKEM768, cnsa completed SecP384r1MLKEM1024, tls12 refused (70)
+  pq-required: {'pass': 2}, echo passed; default completed X25519MLKEM768, classical refused (10), pq completed X25519MLKEM768, cnsa completed SecP384r1MLKEM1024, tls12 refused (70), classical-keys refused (10), classical-keys-2 refused (10), classical-keys-3 refused (10), classical-keys-4 refused (10), pq completed X25519MLKEM768
+  cnsa: {'pass': 2}, echo passed; default completed X25519MLKEM768, classical refused (10), pq completed X25519MLKEM768, cnsa completed SecP384r1MLKEM1024, tls12 refused (70), classical-keys refused (10), classical-keys-2 refused (10), classical-keys-3 refused (10), classical-keys-4 refused (10), pq completed X25519MLKEM768
+
+arc27-cnsa-only: classical reference clients accepted: none
+  compatible: {'fail': 2}, echo failed; default refused (10), classical refused (10), pq completed SecP384r1MLKEM1024, cnsa completed SecP384r1MLKEM1024, tls12 refused (70)
+       tls_pq.default_completed: refused
+  pq-preferred: {'fail': 2}, echo failed; default refused (10), classical refused (10), pq completed SecP384r1MLKEM1024, cnsa completed SecP384r1MLKEM1024, tls12 refused (70)
+       tls_pq.default_pq: refused
+  pq-required: {'fail': 2}, echo failed; default refused (10), classical refused (10), pq completed SecP384r1MLKEM1024, cnsa completed SecP384r1MLKEM1024, tls12 refused (70), classical-keys refused (10), classical-keys-2 refused (10), classical-keys-3 refused (10), classical-keys-4 refused (10), pq completed SecP384r1MLKEM1024
+       tls_pq.default_pq: refused
+  cnsa: {'pass': 2}, echo failed; default refused (10), classical refused (10), pq completed SecP384r1MLKEM1024, cnsa completed SecP384r1MLKEM1024, tls12 refused (70), classical-keys refused (10), classical-keys-2 refused (10), classical-keys-3 refused (10), classical-keys-4 refused (10), pq completed SecP384r1MLKEM1024
+
+== criteria
+D1: met
+D2: met
+D3: met
+D4: met
+D5: met
+D6: met
+156 runs; PASSED

@@ -1,0 +1,30 @@
+sha256:615c5dfbd052e767a83f3cbdc69d9968bb9556b5d273d7428d7679b86b135270 [dvt-xc:new libre/dvt:0.4.0-rc.1] 101678644
+sha256:8b5ec6e7505abae72f80a5a926c4d26ab455ef8fd928408a5df85a89716d1fae [libre/dvt:0.3.0] 101574316
+sha256:6087548388c7133418ff31edccab8431e514fc020f50a8889da179523f04e8b9 [dvt-xc:old] 101665649
+sha256:ba6b2f767d4705a87b20c3d27b081ed5148e3cbac3b2974de9d218c4b6ffdbfd [libre/dcm:dvt-0.4-rc] 18948095
+sha256:a6c94461248fdc11c5e5ef4d9153d3cd3763ef2cfa317121fcf8abf17d7b7b53 [rws-e2e-dcmtk:latest] 57557034
+sha256:4d75bc1eece3e05988607ecba86a5d7245273e1f52a7478f69d4657c814bdf66 [dvt-rc-dcmtk-trixie:latest] 42291473
+sha256:ffd92ed6904caf171140d2017d4cfa21959cb73b69c5cbbaf065c7f151d2d681 [dvt-xc-dcmtk:latest] 91890975
+LibreDVT 0.4.0-rc.1
+LibreDVT 0.3.0
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+libssl3t64:amd64	3.5.10-1~deb13u1
+openssl	3.5.10-1~deb13u1
+openssl-provider-legacy	3.5.10-1~deb13u1
+dicom-validator 0.9.0
+pydicom         3.0.2
+pynetdicom      3.0.4
+4afc3c78daf7a5d7bebeb72e71c6a81ea3500dca43e801bc4f81ea57cd5127c7  /usr/local/bin/libredvt
+7292bc82b39515e74eb0f7248101777160a7673bff9fc972c0a0509edeb88769  /opt/libredvt/worker/libredvt_worker.py
+pass with warnings /opt/libredvt/plans/fixtures/ct_explicit_le.dcm
+    warning dciodvfy        PatientWeight(0010,1030)[1] Value is zero
+    warning dciodvfy        Laterality(0020,0060) is only permitted to be empty when actually unknown; should be absent (not empty) if an unpaired body part, and have a value if a paired body part
+    warning dicom-validator (FFFC,FFFC) Module General: (FFFC,FFFC) (Data Set Trailing Padding) is unexpected
+verdict: pass with warnings (1 files, 0 errors, 3 warnings, 0 engine errors)
+target: s (scp:11112, called AE SCP, calling AE LIBREDVT, class lab)
+passed   e                        echo      C-ECHO status 0x0000 (Success)
+verdict: pass (identity)
+D: Our Implementation Class UID:      1.2.276.0.7230010.3.0.3.6.9
+D: Our Implementation Version Name:   OFFIS_DCMTK_369
+D: Their Implementation Class UID:    1.3.6.1.4.1.67686.1.3.1.0.4
+D: Their Implementation Version Name: LIBREDVT_0_4

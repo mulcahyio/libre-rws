@@ -2,7 +2,8 @@
 
 **DRAFT, not a release.** Prepared 2026-12-27 by Claude from the
 [release checklist](../qms/release-checklist.md) for the scope of decision-log
-entry 79. Nothing is tagged, built or approved. A tick means done and checked;
+entry 79. Nothing is tagged or approved; rc.1 was built for
+validation only. A tick means done and checked;
 "early" means checked on `master` `8b89ff9` and to be repeated on the release
 commit. **P** marks what only Patrick Mulcahy can do.
 
@@ -22,12 +23,14 @@ modality and PACS/RIS emulators and certificate management: 0.5.
 - [x] **P** Wording of the scope split and its merge approved (2026-12-27,
   decision-log entry 80, PR #126)
 - [ ] SRS, architecture, risk file, cybersecurity file and SOUP list current.
-  Left: the v0.4 residual-risk statement (`risk-management.md`), written with
-  the validation results
+  The v0.4 residual-risk statement (`risk-management.md` §7) is a draft;
+  **P** approves it
 - [ ] `trace.py`, `needs.py`: early, with the split: 144 of 144 active LibreDVT
   requirements verified, every requirement traced to a user need
 - [ ] `govulncheck ./...`: early, CI run 52151984049: no vulnerabilities found
-- [ ] SBOM of the release build
+- [ ] SBOM of the release build: made for rc.1 (evidence, `system/`), to be made again
+- [ ] **P** Known vulnerabilities of the image decided
+  ([evidence](../dhf/libredvt/evidence/v0.4-rc/README.md), F2)
 - [ ] CBOM: early, 0 problems; attach `cbom-libredvt.cdx.json`
 - [ ] Open anomalies reviewed, each with a safety assessment (table below;
   **P** accepts them)
@@ -45,16 +48,13 @@ modality and PACS/RIS emulators and certificate management: 0.5.
 
 ## Verification of the exact build
 
-- [ ] Tool validation (SOP-DEV-QMS-0011, high risk) of image `0.4.0-rc.1`, as
-  for 0.3 ([evidence](../dhf/libredvt/evidence/v0.3-rc/README.md)): engine
-  tests, all mutation scripts, every plan bundled with 0.3.0 against the
-  released 0.3.0, wire cross-checks for `tls_pq`, `mwl` and `mpps`, and the
-  search for secrets. The image itself has not been run against dcm4che,
-  dcm4chee, DCMTK and Orthanc yet (issue #120)
-- [ ] Comparison with 0.3.0: verdicts that differ on purpose (`tls_pq`,
-  Java 27, Called AE Title) listed one by one
-- [ ] LibreDVT conformance plan against LibreDCM, and LibreDVT's engine
-  positive controls
+- [ ] Tool validation (SOP-DEV-QMS-0011, high risk) of image `0.4.0-rc.1`: run
+  2026-12-28, all checks passed, 487 of 489 injected faults caught
+  ([evidence](../dhf/libredvt/evidence/v0.4-rc/README.md)). **P** approves it
+- [x] Comparison with 0.3.0: 0 differences in 12 plan runs; verdicts that differ on
+  purpose are listed in the evidence
+- [x] LibreDVT conformance plan against LibreDCM, and LibreDVT's engine
+  positive controls: pass (rc.1)
 - [ ] Image built from the tag, digest recorded; `make vet test` on the tag
 - [ ] Not applicable, LibreDCM only: PostgreSQL and S3 suites, cluster
   failover, NATS outage, installer upgrade
@@ -63,8 +63,9 @@ modality and PACS/RIS emulators and certificate management: 0.5.
 ## Review and release
 
 - [ ] **P** Design review with a reviewer independent of the work; minutes
-- [ ] Release notes, CHANGELOG section 0.4.0, security notes. The conformance
-  statement is version 0.4 (approved, entry 80)
+- [ ] Release notes, CHANGELOG section 0.4.0, security notes. Notes: draft
+  [`libredvt-v0.4.0-rc.1.md`](libredvt-v0.4.0-rc.1.md). The conformance statement is
+  version 0.5 (approved, entry 81)
 - [ ] `libredvt version` shows 0.4.0; associations show `LIBREDVT_0_4`
 - [ ] `SHA256SUMS` over every asset, source archive included
 - [ ] **P** Tag `libredvt-v0.4.0` and `SHA256SUMS` signed
@@ -90,4 +91,5 @@ the effect on a test result.
 | [#120](https://github.com/mulcahyio/libre-rws/issues/120) | `tls_pq` can pass at `pq-required` and `cnsa` although the server accepts classical key exchange: brainpool groups, a server that needs a key share for X448 or a finite-field group, or a group on TLS 1.2 only that LibreDVT does not offer | yes, and more cases | **False pass** (DVT-HAZ-011) | Fixed, see *Decide first*. What OpenSSL 3.5 cannot offer stays a stated limit |
 | #120 | LibreDVT cannot connect to a target that accepts only SecP384r1MLKEM1024 | yes | Fails, never passes | Release with it; documented |
 | #120 | `cnsa` fails wrongly against LibreDCM at `tls_policy: cnsa` | yes | Wrong failure | Release with it; documented |
+| rc.1, F1 | No test notices when X448 or ffdhe8192 is missing from the first `classical-keys` offer | no | None expected; later offers cover both groups | Add a test; **P** decides whether before the release |
 | [#103](https://github.com/mulcahyio/libre-rws/issues/103) | A client key in OpenSSL's default ML-DSA format is refused with a misleading message | yes | Fails before connecting | Release with it; name it in the release notes |

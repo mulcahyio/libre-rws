@@ -1,0 +1,40 @@
+commit fe38270, 2026-12-28T05:09:13Z
+image libre/dvt:0.4.0-rc.1 sha256:615c5dfbd052e767a83f3cbdc69d9968bb9556b5d273d7428d7679b86b135270
+image rws-e2e-dcmtk sha256:a6c94461248fdc11c5e5ef4d9153d3cd3763ef2cfa317121fcf8abf17d7b7b53
+image dvt-rc-dcmtk-trixie sha256:ec1eccf86a70838e70a14d8d49410ad59f7710b9358941c0ebdade4cb3c8c0a4
+image orthancteam/orthanc:26.11.1@sha256:25738bcd515926ac8d33cacf09729a410a32c0a65d6cb8e61bd86fce81a4cd30 sha256:25738bcd515926ac8d33cacf09729a410a32c0a65d6cb8e61bd86fce81a4cd30
+image nicolaka/netshoot@sha256:7c6d613e96cbd29bc74f2d1d35035eeb2ec5e7b1cfbbc3277bd697bc3db7b40a sha256:7c6d613e96cbd29bc74f2d1d35035eeb2ec5e7b1cfbbc3277bd697bc3db7b40a
+libredvt: LibreDVT 0.4.0-rc.1
+dcmtk35: $dcmtk: storescp v3.6.9 2024-12-11 $, dcmtk	3.6.9-5+deb13u3 libssl3t64:amd64	3.5.9-1~deb13u1
+dcmtk30: $dcmtk: storescp v3.6.7 2022-04-22 $, libssl3:amd64	3.0.22-1~deb12u2
+orthanc: OpenSSL 3.5.9 29 Sep 2026
+capture: tcpdump version 4.99.6 TShark (Wireshark) 4.6.9 (Git commit 2d548b197c75).
+== synthetic PKI (openssl 3.5.5)
+dcmtk35: subject=O=LibreDVT RC cross-check, CN=dcmtk35.lab.example  key Public-Key: (384 bit)
+dcmtk30: subject=O=LibreDVT RC cross-check, CN=dcmtk30.lab.example  key Public-Key: (2048 bit)
+orthanc: subject=O=LibreDVT RC cross-check, CN=orthanc.lab.example  key Public-Key: (384 bit)
+== PQC readiness audit, bundled plans unchanged
+xc-dcmtk35 (target dcmtk35, plan pqc-readiness-audit-dimse.yaml): exit 1 :: verdict: fail (PQC readiness audit (DIMSE))
+xc-dcmtk30 (target dcmtk30, plan pqc-readiness-audit-dimse.yaml): exit 1 :: verdict: fail (PQC readiness audit (DIMSE))
+xc-orthanc (target orthanc, plan pqc-readiness-audit-dicomweb.yaml): exit 0 :: verdict: pass with warnings (PQC readiness audit (DICOMweb))
+== DCMTK echoscu (trixie, OpenSSL 3.5) over TLS to dcmtk35
+echoscu exit 0 :: I: Association Accepted (Max Send PDV: 16372);I: Received Echo Response (Success)
+== decode (tshark) and compare (crosscheck.py)
+dcmtk35: Number of packets: 207, 39 handshake/alert frames
+E1 dcmtk35 crosscheck exit 0 :: probes checked: 6; mismatches: 0
+dcmtk30: Number of packets: 181, 37 handshake/alert frames
+E1 dcmtk30 crosscheck exit 0 :: probes checked: 6; mismatches: 0
+orthanc: Number of packets: 131, 21 handshake/alert frames
+E1 orthanc crosscheck exit 0 :: probes checked: 6; mismatches: 0
+== E5 negative control: one reported group changed
+changed default probe group X25519MLKEM768
+E5 crosscheck on the tampered copy: exit 1 (must be 1) :: 1 mismatch line(s)
+== verdicts
+dcmtk35 fail [('negotiate-verification', 'passed'), ('echo-over-tls', 'passed'), ('plaintext-refused', 'passed'), ('tls10-refused', 'passed'), ('tls11-refused', 'passed'), ('pqc-readiness', 'failed')]
+dcmtk30 fail [('negotiate-verification', 'passed'), ('echo-over-tls', 'passed'), ('plaintext-refused', 'passed'), ('tls10-refused', 'passed'), ('tls11-refused', 'passed'), ('pqc-readiness', 'failed')]
+orthanc pass with warnings [('plaintext-refused', 'passed'), ('tls10-refused', 'passed'), ('tls11-refused', 'passed'), ('pqc-readiness', 'passed')]
+secret check: 24 artefacts, 33 needles (token forms, key lines, EC scalars; 9 public-key-only lines not used), 0 leaks
+== secret-check negative controls (a copy of one artefact with a real private-key line, then with the private scalar)
+key line 2 (holds private-scalar bytes) planted: exit 1 (must be 1) :: 1 leak line(s)
+scalar hex planted: exit 1 (must be 1) :: 1 leak line(s)
+done 2026-12-28T05:09:40Z

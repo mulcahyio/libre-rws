@@ -1,0 +1,35 @@
+# LibreDVT 0.4.0-rc.1 validation: card 3 of the v0.2 mutation group, alone.
+# Its script allows the engine tests 300 s; since 0.4 they need longer (the
+# image build allows 20 minutes, PR #115). Only the two limits are changed.
+name: libredvt-rc-card3
+on:
+  push:
+    branches: ["validate/libredvt-0.4.0-rc.1"]
+    paths: [".github/workflows/libredvt-rc-card3.yml"]
+permissions:
+  contents: read
+jobs:
+  card3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: {go-version: "1.27.5"}
+      - run: |
+          printf '#!/bin/sh\nexec go "$@"\n' | sudo tee /usr/local/bin/rws-go >/dev/null; sudo chmod +x /usr/local/bin/rws-go
+          docker build -q -f deploy/docker/Dockerfile.dvt --target test -t libre/dvt-test:0.4-rc .
+          docker run --rm -v rws-gocache:/cache --entrypoint chmod libre/dvt-test:0.4-rc 777 /cache
+          O=$RUNNER_TEMP/out/results/card3; mkdir -p "$O" "$RUNNER_TEMP/work"
+          F=docs/dhf/libredvt/evidence/v0.2-assoc-tls/scripts/mutation.py
+          sed -e 's/"-timeout", "300s"/"-timeout", "1200s"/' -e 's/timeout=600)/timeout=1500)/' $F > "$RUNNER_TEMP/work/mutation.py"
+          diff $F "$RUNNER_TEMP/work/mutation.py" | tee "$O/changes.txt" || true
+          git worktree add -q --detach "$RUNNER_TEMP/wt" HEAD
+          python3 "$RUNNER_TEMP/work/mutation.py" "$RUNNER_TEMP/wt" libre/dvt-test:0.4-rc "$RUNNER_TEMP/work/mutation.log" > /dev/null 2>&1 || true
+          cp "$RUNNER_TEMP/work/mutation.log" "$O/card3-assoc-tls.log"; tail -30 "$O/card3-assoc-tls.log"
+          cd "$RUNNER_TEMP/out"; git init -q -b "validate-results/libredvt-0.4.0-rc.1-card3"
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add -f results; git commit -qm "Result of card 3 of the LibreDVT 0.4.0-rc.1 validation"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "${{ github.token }}" | base64 -w0)" push "https://github.com/${{ github.repository }}" HEAD
