@@ -522,7 +522,7 @@ flowchart LR
   worklist query on a production network carries patient data in the clear,
   as the modality's own query does.
 
-### Vulnerability intake: findings of 0.4.0-rc.1 (2026-12-28, DRAFT for approval)
+### Vulnerability intake: findings of 0.4.0-rc.1 (2026-12-28)
 
 Found by the full Trivy report of the release candidate
 ([evidence](evidence/v0.4-rc/README.md), F2). 0.3.0 has the same packages.

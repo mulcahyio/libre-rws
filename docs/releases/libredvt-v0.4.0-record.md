@@ -2,8 +2,8 @@
 
 **DRAFT, not a release.** Prepared 2026-12-27 by Claude from the
 [release checklist](../qms/release-checklist.md) for the scope of decision-log
-entry 79. Nothing is tagged or approved; rc.1 was built for
-validation only. A tick means done and checked;
+entry 79. Nothing is tagged or approved; rc.1 and rc.2 were
+built for validation only. A tick means done and checked;
 "early" means checked on `master` `8b89ff9` and to be repeated on the release
 commit. **P** marks what only Patrick Mulcahy can do.
 
@@ -28,9 +28,9 @@ modality and PACS/RIS emulators and certificate management: 0.5.
 - [ ] `trace.py`, `needs.py`: early, with the split: 144 of 144 active LibreDVT
   requirements verified, every requirement traced to a user need
 - [ ] `govulncheck ./...`: early, CI run 52151984049: no vulnerabilities found
-- [ ] SBOM of the release build: made for rc.1 (evidence, `system/`), to be made again
-- [ ] rc.2 built and its image checks repeated: the image changed after rc.1 (`pip`
-  removed, glibc upgraded)
+- [ ] SBOM of the release build: made for rc.2 (evidence, `system/`), to be made again
+- [x] rc.2 built and its image checks repeated, 2026-12-28: all passed
+  ([evidence](../dhf/libredvt/evidence/v0.4-rc2/README.md))
 - [ ] **P** Known vulnerabilities of the image accepted; assessment in
   `cybersecurity.md`
   ([evidence](../dhf/libredvt/evidence/v0.4-rc/README.md), F2)
@@ -51,13 +51,13 @@ modality and PACS/RIS emulators and certificate management: 0.5.
 
 ## Verification of the exact build
 
-- [ ] Tool validation (SOP-DEV-QMS-0011, high risk) of image `0.4.0-rc.1`: run
-  2026-12-28, all checks passed, 487 of 489 injected faults caught
-  ([evidence](../dhf/libredvt/evidence/v0.4-rc/README.md)). **P** approves it
+- [ ] Tool validation (SOP-DEV-QMS-0011, high risk) of image `0.4.0-rc.2`: run
+  2026-12-28, all checks passed, 489 of 489 injected faults caught, 465 of them on rc.1
+  ([evidence](../dhf/libredvt/evidence/v0.4-rc2/README.md)). **P** approves it
 - [x] Comparison with 0.3.0: 0 differences in 12 plan runs; verdicts that differ on
   purpose are listed in the evidence
 - [x] LibreDVT conformance plan against LibreDCM, and LibreDVT's engine
-  positive controls: pass (rc.1)
+  positive controls: pass (rc.2)
 - [ ] Image built from the tag, digest recorded; `make vet test` on the tag
 - [ ] Not applicable, LibreDCM only: PostgreSQL and S3 suites, cluster
   failover, NATS outage, installer upgrade
@@ -67,7 +67,7 @@ modality and PACS/RIS emulators and certificate management: 0.5.
 
 - [ ] **P** Design review with a reviewer independent of the work; minutes
 - [ ] Release notes, CHANGELOG section 0.4.0, security notes. Notes: draft
-  [`libredvt-v0.4.0-rc.1.md`](libredvt-v0.4.0-rc.1.md). The conformance statement is
+  [`libredvt-v0.4.0-rc.2.md`](libredvt-v0.4.0-rc.2.md). The conformance statement is
   version 0.5 (approved, entry 81)
 - [ ] `libredvt version` shows 0.4.0; associations show `LIBREDVT_0_4`
 - [ ] `SHA256SUMS` over every asset, source archive included

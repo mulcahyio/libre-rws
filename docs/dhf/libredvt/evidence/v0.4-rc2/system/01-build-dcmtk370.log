@@ -1,0 +1,145 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from dcmtk.Dockerfile
+#1 transferring dockerfile: 712B done
+#1 DONE 0.0s
+
+#2 [auth] mambaorg/micromamba:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/mambaorg/micromamba@sha256:e1476182cd40eb1f7c0cfae4adec9bfd78f3d7f05c61368306abfdc8939c1198
+#3 DONE 0.4s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [stage-0 1/2] FROM docker.io/mambaorg/micromamba@sha256:e1476182cd40eb1f7c0cfae4adec9bfd78f3d7f05c61368306abfdc8939c1198
+#5 resolve docker.io/mambaorg/micromamba@sha256:e1476182cd40eb1f7c0cfae4adec9bfd78f3d7f05c61368306abfdc8939c1198 done
+#5 sha256:1af2d3ec5be8ad3f73ecad852bd983d88cc307ba20dfd856cc26c97de6c32653 343B / 343B 0.0s done
+#5 sha256:75660c037c00b83b95264570b3c4fcb160542afa199c18c84b38fb0acd3f187e 701B / 701B 0.1s done
+#5 sha256:437742c1134852b7b9f76590e3307dfb6789fee7f654fc38a31936321e5950a9 655B / 655B 0.1s done
+#5 sha256:50de9e183a4c934835b095d2b48c684ddadef12fbc496074f70b15bdd02ac5fb 215B / 215B 0.1s done
+#5 sha256:06a8f0ba0161bafb0013edf671efa6856a8ab916af771f8de373a583f8ee9e18 3.79kB / 3.79kB 0.0s done
+#5 sha256:213d2b8ec0dc40e996e3737da061796e02d9d855d44a8e295b0c7686b1c71338 282B / 282B 0.0s done
+#5 sha256:fad4bded19cded06d6642b36a48eff238ad41e097aae9cb33ccf682a99eb2503 551B / 551B 0.0s done
+#5 sha256:d8c245178895a7fcf83511a7a02b74d9d6018077dcad96db339b43189bb3c30f 128.34kB / 128.34kB 0.0s done
+#5 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 0B / 29.84MB 0.2s
+#5 sha256:9fcb05320f382c053aab34af8e3032f97ac557cd7d073b3529c5aae4a677bdb7 8.05MB / 8.05MB 0.2s done
+#5 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 2.10MB / 29.84MB 0.8s
+#5 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 4.19MB / 29.84MB 1.4s
+#5 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 6.29MB / 29.84MB 2.0s
+#5 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 8.39MB / 29.84MB 2.7s
+#5 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 10.49MB / 29.84MB 3.3s
+#5 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 12.58MB / 29.84MB 4.1s
+#5 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 14.68MB / 29.84MB 4.7s
+#5 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 16.78MB / 29.84MB 5.4s
+#5 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 18.87MB / 29.84MB 6.0s
+#5 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 20.97MB / 29.84MB 6.6s
+#5 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 23.07MB / 29.84MB 7.4s
+#5 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 25.17MB / 29.84MB 8.0s
+#5 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 27.26MB / 29.84MB 8.7s
+#5 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 29.36MB / 29.84MB 9.3s
+#5 sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 29.84MB / 29.84MB 9.6s done
+#5 extracting sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034
+#5 extracting sha256:f2be67225471500c788ce88c597eb5ea8336e912ad1ca4815650e0281afe2034 0.4s done
+#5 DONE 10.1s
+
+#5 [stage-0 1/2] FROM docker.io/mambaorg/micromamba@sha256:e1476182cd40eb1f7c0cfae4adec9bfd78f3d7f05c61368306abfdc8939c1198
+#5 extracting sha256:9fcb05320f382c053aab34af8e3032f97ac557cd7d073b3529c5aae4a677bdb7 0.1s done
+#5 extracting sha256:d8c245178895a7fcf83511a7a02b74d9d6018077dcad96db339b43189bb3c30f done
+#5 extracting sha256:fad4bded19cded06d6642b36a48eff238ad41e097aae9cb33ccf682a99eb2503 done
+#5 extracting sha256:213d2b8ec0dc40e996e3737da061796e02d9d855d44a8e295b0c7686b1c71338 done
+#5 extracting sha256:06a8f0ba0161bafb0013edf671efa6856a8ab916af771f8de373a583f8ee9e18 done
+#5 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 done
+#5 extracting sha256:50de9e183a4c934835b095d2b48c684ddadef12fbc496074f70b15bdd02ac5fb done
+#5 DONE 10.2s
+
+#5 [stage-0 1/2] FROM docker.io/mambaorg/micromamba@sha256:e1476182cd40eb1f7c0cfae4adec9bfd78f3d7f05c61368306abfdc8939c1198
+#5 extracting sha256:75660c037c00b83b95264570b3c4fcb160542afa199c18c84b38fb0acd3f187e done
+#5 extracting sha256:437742c1134852b7b9f76590e3307dfb6789fee7f654fc38a31936321e5950a9 done
+#5 extracting sha256:1af2d3ec5be8ad3f73ecad852bd983d88cc307ba20dfd856cc26c97de6c32653 done
+#5 DONE 10.2s
+
+#6 [stage-0 2/2] RUN --mount=type=secret,id=ca,target=/run/ca.pem,required=false     if [ -s /run/ca.pem ]; then export MAMBA_SSL_VERIFY=/run/ca.pem; fi;     micromamba create -y -q -p /opt/dcmtk --override-channels -c conda-forge dcmtk=3.7.0 openssl=3.5.10 && micromamba clean -aqy
+#6 2.593   Package file                                    Size
+#6 2.593 ────────────────────────────────────────────────────────
+#6 2.593   /opt/conda/pkgs
+#6 2.593 ────────────────────────────────────────────────────────
+#6 2.593 
+#6 2.593   _openmp_mutex-4.5-20_gnu.conda                  29kB
+#6 2.593   ca-certificates-2026.11.20-hbd8a1cb_0.conda    124kB
+#6 2.593   dcmtk-3.7.0-h43deee3_0.conda                    10MB
+#6 2.593   icu-79.1-py314hb486520_0.conda                  15MB
+#6 2.593   lerc-4.3.0-he78707d_0.conda                    270kB
+#6 2.593   libdeflate-1.27-h3e2fecd_0.conda                81kB
+#6 2.593   libgcc-16.2.0-ha9f2e26_10.conda                  1MB
+#6 2.593   libgomp-16.2.0-he0feb66_10.conda               645kB
+#6 2.593   libiconv-1.18-h0cb94f2_3.conda                 789kB
+#6 2.593   libjpeg-turbo-3.2.2-hebe6cf0_2.conda           731kB
+#6 2.593   liblzma-5.8.5-h7cc23a3_0.conda                 116kB
+#6 2.593   libpng-1.6.59-h922cc85_0.conda                 317kB
+#6 2.593   libstdcxx-16.2.0-h934c35e_10.conda               7MB
+#6 2.593   libtiff-4.7.2-h57b6509_4.conda                 460kB
+#6 2.593   libwebp-base-1.6.0-hd42ef1d_1.conda            428kB
+#6 2.593   libxml2-16-2.15.4-h8e18bcb_2.conda             570kB
+#6 2.593   libxml2-2.15.4-he62e462_2.conda                 47kB
+#6 2.593   libzlib-1.3.2-hc0fcb76_4.conda                  64kB
+#6 2.593   openssl-3.5.10-h781a0a9_0.conda                  3MB
+#6 2.593   zstd-1.6.0-h5c3369b_0.conda                    507kB
+#6 2.593 
+#6 2.593   /root/.mamba/pkgs
+#6 2.593 ────────────────────────────────────────────────────────
+#6 2.593 
+#6 2.593 
+#6 2.593   
+#6 2.593 ────────────────────────────────────────────────────────
+#6 2.593 
+#6 2.593   Total size:                                     41MB
+#6 2.631   Package folder                            Size
+#6 2.631 ──────────────────────────────────────────────────
+#6 2.631   /opt/conda/pkgs
+#6 2.631 ──────────────────────────────────────────────────
+#6 2.631 
+#6 2.631   _openmp_mutex-4.5-20_gnu                 115kB
+#6 2.631   ca-certificates-2026.11.20-hbd8a1cb_0    242kB
+#6 2.631   dcmtk-3.7.0-h43deee3_0                    66MB
+#6 2.631   icu-79.1-py314hb486520_0                  49MB
+#6 2.631   lerc-4.3.0-he78707d_0                    927kB
+#6 2.631   libdeflate-1.27-h3e2fecd_0               226kB
+#6 2.631   libgcc-16.2.0-ha9f2e26_10                  4MB
+#6 2.631   libgomp-16.2.0-he0feb66_10                 2MB
+#6 2.631   libiconv-1.18-h0cb94f2_3                   3MB
+#6 2.631   libjpeg-turbo-3.2.2-hebe6cf0_2             4MB
+#6 2.631   liblzma-5.8.5-h7cc23a3_0                 501kB
+#6 2.631   libpng-1.6.59-h922cc85_0                   1MB
+#6 2.631   libstdcxx-16.2.0-h934c35e_10              24MB
+#6 2.631   libtiff-4.7.2-h57b6509_4                   2MB
+#6 2.631   libwebp-base-1.6.0-hd42ef1d_1              2MB
+#6 2.631   libxml2-16-2.15.4-h8e18bcb_2               1MB
+#6 2.631   libxml2-2.15.4-he62e462_2                160kB
+#6 2.631   libzlib-1.3.2-hc0fcb76_4                 144kB
+#6 2.631   openssl-3.5.10-h781a0a9_0                 12MB
+#6 2.631   zstd-1.6.0-h5c3369b_0                      1MB
+#6 2.631 
+#6 2.631   /root/.mamba/pkgs
+#6 2.631 ──────────────────────────────────────────────────
+#6 2.631 
+#6 2.631 
+#6 2.631   
+#6 2.631 ──────────────────────────────────────────────────
+#6 2.631 
+#6 2.631   Total size:                              172MB
+#6 DONE 4.3s
+
+#7 exporting to image
+#7 exporting layers
+#7 exporting layers 3.7s done
+#7 exporting manifest sha256:647b280fb665faa179a94632fa92f0b624ae7afdcea20c9252cc91a6841dfe99 done
+#7 exporting config sha256:0c5f8a80b7e57fb406c79fc6941f424e95072f26623d7fb968e36159f59b1113 done
+#7 exporting attestation manifest sha256:3a2b89edf86b6ad7d00a5c79959b786bf1cef9221f7cfbbc8ea4e00cbf3c0697 done
+#7 exporting manifest list sha256:13287e407588989c7af6d28d7326eb23155b03c45c9a49d880ff77bf389c90dc done
+#7 naming to docker.io/library/dvt-xc-dcmtk:latest done
+#7 unpacking to docker.io/library/dvt-xc-dcmtk:latest
+#7 unpacking to docker.io/library/dvt-xc-dcmtk:latest 0.6s done
+#7 DONE 4.3s

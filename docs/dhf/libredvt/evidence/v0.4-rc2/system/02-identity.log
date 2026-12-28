@@ -1,0 +1,41 @@
+sha256:55e200d7bc10a95635d2eecf27fed0bbd823e155652da8d0fa9b990f17041e0e [dvt-xc:new libre/dvt:0.4.0-rc.2] 108013700
+sha256:30b98ba2579f5d41d5d95a6aaa42d258100f7baa4758f406b581302a3b0eb44f [libre/dvt:0.3.0] 101574147
+sha256:408cac4e3c644f03bcb23021b4686060ffef0a77e8aacda8dcc62301ba73fe97 [dvt-xc:old] 101665476
+sha256:1eff6caacc18f3ceeec840611c7f90c3ca174ca02356446383323479c4fbfbe2 [libre/dcm:dvt-0.4-rc2] 18948107
+sha256:00e3e7f2a5b461977db2810a827ce78c6a93e432d79ffdbef0a49ecd555cd607 [rws-e2e-dcmtk:latest] 57557025
+sha256:a7769c7817addf839cb0da30c39305ca1bb0da0736149bdf8e1f24b730c88ae1 [dvt-rc-dcmtk-trixie:latest] 42291463
+sha256:13287e407588989c7af6d28d7326eb23155b03c45c9a49d880ff77bf389c90dc [dvt-xc-dcmtk:latest] 91890753
+LibreDVT 0.4.0-rc.2
+LibreDVT 0.3.0
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+libssl3t64:amd64	3.5.10-1~deb13u1
+openssl	3.5.10-1~deb13u1
+openssl-provider-legacy	3.5.10-1~deb13u1
+[('dicom-validator', '0.9.0'), ('dicom3tools', '20260927'), ('lxml', '6.1.3'), ('pydicom', '3.0.2'), ('pynetdicom', '3.0.4'), ('pyparsing', '3.3.3')]
+2234cf14b307a3d9a72d20903cd4028f1b42f1f5a8fbe397ab47fe8aa63af2a9  /usr/local/bin/libredvt
+7292bc82b39515e74eb0f7248101777160a7673bff9fc972c0a0509edeb88769  /opt/libredvt/worker/libredvt_worker.py
+libc-bin	2.41-12+deb13u6
+libc6:amd64	2.41-12+deb13u6
+env: {'LANG': 'C.UTF-8'}
+'' -> b'C.UTF-8' MB_CUR_MAX 6
+'C' -> b'C' MB_CUR_MAX 1
+'C.UTF-8' -> b'C.UTF-8' MB_CUR_MAX 6
+'he_IL' -> None MB_CUR_MAX 6
+'he_IL.CP1255' -> None MB_CUR_MAX 6
+'yi_US' -> None MB_CUR_MAX 6
+'yi_US.CP1255' -> None MB_CUR_MAX 6
+'vi_VN.CP1258' -> None MB_CUR_MAX 6
+'he_IL.UTF-8' -> None MB_CUR_MAX 6
+locale files: ['/usr/lib/locale/C.utf8'] charmaps: False gconv: ['/usr/lib/x86_64-linux-gnu/gconv/CP1255.so']
+pass with warnings /opt/libredvt/plans/fixtures/ct_explicit_le.dcm
+    warning dciodvfy        PatientWeight(0010,1030)[1] Value is zero
+    warning dciodvfy        Laterality(0020,0060) is only permitted to be empty when actually unknown; should be absent (not empty) if an unpaired body part, and have a value if a paired body part
+    warning dicom-validator (FFFC,FFFC) Module General: (FFFC,FFFC) (Data Set Trailing Padding) is unexpected
+verdict: pass with warnings (1 files, 0 errors, 3 warnings, 0 engine errors)
+target: s (scp:11112, called AE SCP, calling AE LIBREDVT, class lab)
+passed   e                        echo      C-ECHO status 0x0000 (Success)
+verdict: pass (identity)
+D: Our Implementation Class UID:      1.2.276.0.7230010.3.0.3.6.9
+D: Our Implementation Version Name:   OFFIS_DCMTK_369
+D: Their Implementation Class UID:    1.3.6.1.4.1.67686.1.3.1.0.4
+D: Their Implementation Version Name: LIBREDVT_0_4

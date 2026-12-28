@@ -432,3 +432,11 @@ Source: Patrick Mulcahy on 2026-12-28 (13:56 UTC), verbatim: "Merge #128 and do 
 | # | Decision | Status | Where applied |
 |---|---|---|---|
 | 82 | PR #128 (validation evidence of 0.4.0-rc.1, tool-validation entry, residual-risk statement, release notes) is merged, and the findings F1 and F2 are to be fixed in a separate pull request. It accepts no remaining risk of the known vulnerabilities and approves no tag or release; the signatures are outstanding | Final | `evidence/v0.4-rc/`, `risk-management.md` §7 |
+
+## Fixes after LibreDVT 0.4.0-rc.1 (2026-12-28)
+
+Source: Patrick Mulcahy on 2026-12-28 (14:17 UTC), verbatim: "Merge #129, build rc.2", in another Claude chat, copied to this session by the server.
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 83 | PR #129 is merged: the test for F1, `pip` removed from the image, glibc updated, and the wording of the vulnerability assessment. rc.2 is built from `master` and validated. It accepts no remaining risk of the known vulnerabilities and approves no tag, release or signature | Final | `cybersecurity.md`, `Dockerfile.dvt`, `evidence/v0.4-rc2/` |
