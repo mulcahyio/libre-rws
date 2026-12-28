@@ -1,0 +1,23 @@
+== mutation check 2026-12-28 17:24:23 UTC, head ecc1da12a1997d0e2cbe316d3509260412d6f8d8
+baseline Go unit tests: rc=0
+baseline real-engine tests (TestReal*): rc=1
+io.Copy(...)
+      	/usr/local/go/src/io/io.go:388
+      os.genericWriteTo(0x8ac13f02870?, {0x10c6a78?, 0x8ac14198cf0?})
+      	/usr/local/go/src/os/file.go:295 +0x35
+      os.(*File).WriteTo(0x8ac13f02870, {0x10c6a78, 0x8ac14198cf0})
+      	/usr/local/go/src/os/file.go:273 +0x9c
+      io.copyBuffer({0x10c6a78, 0x8ac14198cf0}, {0x10c6578, 0x8ac13f02870}, {0x0, 0x0, 0x0})
+      	/usr/local/go/src/io/io.go:411 +0x9d
+      io.Copy(...)
+      	/usr/local/go/src/io/io.go:388
+      os/exec.(*Cmd).writerDescriptor.func1()
+      	/usr/local/go/src/os/exec/exec.go:613 +0x34
+      os/exec.(*Cmd).Start.func2(0x8ac13f867e0?)
+      	/usr/local/go/src/os/exec/exec.go:768 +0x2c
+      created by os/exec.(*Cmd).Start in goroutine 3441
+      	/usr/local/go/src/os/exec/exec.go:767 +0x92b
+      FAIL	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	300.009s
+      FAIL
+      go: downloading go.yaml.in/yaml/v3 v3.0.5
+      go: downloading golang.org/x/crypto v0.60.0

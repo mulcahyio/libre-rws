@@ -1,6 +1,6 @@
 # Evidence: fast rejections shown as rejections (0.4.0)
 
-**DRAFT, waiting for approval.** Written 2026-12-28 by Claude. Source:
+**Merge approved 2026-12-28** (PR #132, decision-log entry 88). Written 2026-12-28 by Claude. Source:
 decision-log entry 87.
 
 **Fault.** When a server rejected or aborted an association at once, a step could

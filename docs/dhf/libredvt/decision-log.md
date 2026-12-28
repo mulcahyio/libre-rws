@@ -461,4 +461,21 @@ Source: Patrick Mulcahy on 2026-12-28 in this session, verbatim: "Decisions: 1. 
 | # | Decision | Status | Where applied |
 |---|---|---|---|
 | 86 | PR #131 is approved and merged, with the wording of DVT-SRS-280 to -283, the document and its risk levels | Final | `SRS.md` §23, `modules/dvt/KNOWN-RISKS.md` |
-| 87 | The fault that shows a server's fast rejection as "association aborted" is fixed before rc.3. The merge of the fix is not approved yet | Final | `evidence/v0.4-fast-refusal/` |
+| 87 | The fault that shows a server's fast rejection as "association aborted" is fixed before rc.3 (merge: entry 88) | Final | `evidence/v0.4-fast-refusal/` |
+
+## Fast-refusal fix merged, rc.3 (2026-12-28)
+
+Source: Patrick Mulcahy on 2026-12-28 in this session, verbatim: "I approve merging PR #132 into master. Upon completion, build and test LibreDVT 0.4.0 rc.3".
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 88 | PR #132 is merged, and rc.3 is built from `master` and validated. No tag, release or signature | Final | `evidence/v0.4-fast-refusal/`, `evidence/v0.4-rc3/` |
+
+## rc.3 evidence approved, F1 accepted (2026-12-28)
+
+Source: Patrick Mulcahy on 2026-12-28 in this session, verbatim: "I accept the unexplained engine-test failure as a documented open point for 0.4.0. I also approve PR #133 and merging it into master".
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 89 | Finding F1 of rc.3 (the engine tests failed once in 76 runs, cause not known) is accepted as a documented open point for 0.4.0. Validation runs keep the full test log from now on | Final | `evidence/v0.4-rc3/`, release record |
+| 90 | PR #133 is approved and merged: the rc.3 evidence, the tool-validation entry and the row for DVT-HAZ-020 in the residual-risk statement. No tag, release or signature | Final | `risk-management.md` §7, `docs/qms/tool-validation/README.md` |

@@ -1,0 +1,8 @@
+M08 (v0.3-pq) any TLS alert counted as a refusal: killed :: --- FAIL: TestParseSClientEngineErrors (0.00s), --- FAIL: TestParseSClientTLS12Offer (0.00s), --- FAIL: TestParseSClientJavaRefusal (0.00s)
+M12 (v0.3-pq) missing group accepted: killed :: --- FAIL: TestCheckOpenSSL (0.00s)
+M17 (v0.3-pq) classical refusal credited without a completed pq probe: killed :: --- FAIL: TestTLSPQLevels (0.10s)
+M22 (v0.3-pq) OpenSSL check skipped: killed :: --- FAIL: TestTLSPQOpenSSLEngineError (0.02s)
+M06 (v0.3-tls-settings) tls_reject probe connections checked: killed :: --- FAIL: TestLegacyCipherIgnoresProbes (0.00s), --- FAIL: TestHandshakeFailuresByTargetAndAE (0.00s)
+R02 (v0.3-pq-audit) tls12 refusal credited without a pq probe: killed :: --- FAIL: TestTLSPQLevels (0.10s)
+M30 (v0.4-mpps) few random digits: killed :: --- FAIL: TestMppsSyntheticValues (0.00s)
+total 7: killed 7, survived 0, invalid 0; files restored byte-identical: yes

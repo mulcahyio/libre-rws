@@ -1,0 +1,129 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from dcmtk-trixie.Dockerfile
+#1 transferring dockerfile: 567B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+#2 DONE 0.4s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM docker.io/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+#4 resolve docker.io/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 0.0s done
+#4 DONE 0.0s
+
+#5 [2/2] RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends dcmtk     && rm -rf /var/lib/apt/lists/*
+#5 0.166 Get:1 http://deb.debian.org/debian trixie InRelease [140 kB]
+#5 0.184 Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+#5 0.189 Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+#5 0.203 Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9679 kB]
+#5 0.266 Get:5 http://deb.debian.org/debian trixie-updates/main amd64 Packages [1108 B]
+#5 0.268 Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [324 kB]
+#5 0.932 Fetched 10.2 MB in 1s (13.1 MB/s)
+#5 0.932 Reading package lists...
+#5 1.473 Reading package lists...
+#5 2.010 Building dependency tree...
+#5 2.157 Reading state information...
+#5 2.315 The following additional packages will be installed:
+#5 2.315   adduser dcmtk-data libdcmtk19 libdeflate0 libjbig0 libjpeg62-turbo liblerc4
+#5 2.316   libpng16-16t64 libsharpyuv0 libtiff6 libwebp7 libwrap0 libxml2
+#5 2.317 Suggested packages:
+#5 2.317   liblocale-gettext-perl perl cron quota
+#5 2.409 The following NEW packages will be installed:
+#5 2.410   adduser dcmtk dcmtk-data libdcmtk19 libdeflate0 libjbig0 libjpeg62-turbo
+#5 2.410   liblerc4 libpng16-16t64 libsharpyuv0 libtiff6 libwebp7 libwrap0 libxml2
+#5 2.444 0 upgraded, 14 newly installed, 0 to remove and 7 not upgraded.
+#5 2.444 Need to get 9273 kB of archives.
+#5 2.444 After this operation, 45.5 MB of additional disk space will be used.
+#5 2.444 Get:1 http://deb.debian.org/debian trixie/main amd64 adduser all 3.152 [191 kB]
+#5 2.460 Get:2 http://deb.debian.org/debian trixie/main amd64 dcmtk-data all 3.6.9-5+deb13u3 [297 kB]
+#5 2.465 Get:3 http://deb.debian.org/debian trixie/main amd64 libpng16-16t64 amd64 1.6.48-1+deb13u6 [283 kB]
+#5 2.467 Get:4 http://deb.debian.org/debian trixie/main amd64 libdeflate0 amd64 1.23-2 [47.3 kB]
+#5 2.467 Get:5 http://deb.debian.org/debian trixie/main amd64 libjbig0 amd64 2.1-6.1+b2 [32.1 kB]
+#5 2.468 Get:6 http://deb.debian.org/debian trixie/main amd64 libjpeg62-turbo amd64 1:2.1.5-4 [168 kB]
+#5 2.470 Get:7 http://deb.debian.org/debian trixie/main amd64 liblerc4 amd64 4.0.0+ds-5 [183 kB]
+#5 2.470 Get:8 http://deb.debian.org/debian trixie/main amd64 libsharpyuv0 amd64 1.5.0-0.1 [116 kB]
+#5 2.471 Get:9 http://deb.debian.org/debian trixie/main amd64 libwebp7 amd64 1.5.0-0.1 [318 kB]
+#5 2.473 Get:10 http://deb.debian.org/debian trixie/main amd64 libtiff6 amd64 4.7.0-3+deb13u3 [345 kB]
+#5 2.474 Get:11 http://deb.debian.org/debian trixie/main amd64 libwrap0 amd64 7.6.q-36 [55.3 kB]
+#5 2.475 Get:12 http://deb.debian.org/debian trixie/main amd64 libxml2 amd64 2.12.7+dfsg+really2.9.14-2.1+deb13u3 [700 kB]
+#5 2.484 Get:13 http://deb.debian.org/debian trixie/main amd64 libdcmtk19 amd64 3.6.9-5+deb13u3 [5651 kB]
+#5 2.633 Get:14 http://deb.debian.org/debian trixie/main amd64 dcmtk amd64 3.6.9-5+deb13u3 [887 kB]
+#5 3.312 Fetched 9273 kB in 0s (43.3 MB/s)
+#5 3.324 Selecting previously unselected package adduser.
+#5 3.324 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 4950 files and directories currently installed.)
+#5 3.329 Preparing to unpack .../archives/adduser_3.152_all.deb ...
+#5 3.331 Unpacking adduser (3.152) ...
+#5 3.353 Setting up adduser (3.152) ...
+#5 3.369 Selecting previously unselected package dcmtk-data.
+#5 3.369 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5035 files and directories currently installed.)
+#5 3.375 Preparing to unpack .../00-dcmtk-data_3.6.9-5+deb13u3_all.deb ...
+#5 3.375 Unpacking dcmtk-data (3.6.9-5+deb13u3) ...
+#5 3.422 Selecting previously unselected package libpng16-16t64:amd64.
+#5 3.423 Preparing to unpack .../01-libpng16-16t64_1.6.48-1+deb13u6_amd64.deb ...
+#5 3.424 Unpacking libpng16-16t64:amd64 (1.6.48-1+deb13u6) ...
+#5 3.446 Selecting previously unselected package libdeflate0:amd64.
+#5 3.447 Preparing to unpack .../02-libdeflate0_1.23-2_amd64.deb ...
+#5 3.448 Unpacking libdeflate0:amd64 (1.23-2) ...
+#5 3.462 Selecting previously unselected package libjbig0:amd64.
+#5 3.463 Preparing to unpack .../03-libjbig0_2.1-6.1+b2_amd64.deb ...
+#5 3.463 Unpacking libjbig0:amd64 (2.1-6.1+b2) ...
+#5 3.477 Selecting previously unselected package libjpeg62-turbo:amd64.
+#5 3.478 Preparing to unpack .../04-libjpeg62-turbo_1%3a2.1.5-4_amd64.deb ...
+#5 3.479 Unpacking libjpeg62-turbo:amd64 (1:2.1.5-4) ...
+#5 3.498 Selecting previously unselected package liblerc4:amd64.
+#5 3.499 Preparing to unpack .../05-liblerc4_4.0.0+ds-5_amd64.deb ...
+#5 3.500 Unpacking liblerc4:amd64 (4.0.0+ds-5) ...
+#5 3.519 Selecting previously unselected package libsharpyuv0:amd64.
+#5 3.521 Preparing to unpack .../06-libsharpyuv0_1.5.0-0.1_amd64.deb ...
+#5 3.521 Unpacking libsharpyuv0:amd64 (1.5.0-0.1) ...
+#5 3.536 Selecting previously unselected package libwebp7:amd64.
+#5 3.537 Preparing to unpack .../07-libwebp7_1.5.0-0.1_amd64.deb ...
+#5 3.538 Unpacking libwebp7:amd64 (1.5.0-0.1) ...
+#5 3.560 Selecting previously unselected package libtiff6:amd64.
+#5 3.561 Preparing to unpack .../08-libtiff6_4.7.0-3+deb13u3_amd64.deb ...
+#5 3.562 Unpacking libtiff6:amd64 (4.7.0-3+deb13u3) ...
+#5 3.584 Selecting previously unselected package libwrap0:amd64.
+#5 3.585 Preparing to unpack .../09-libwrap0_7.6.q-36_amd64.deb ...
+#5 3.586 Unpacking libwrap0:amd64 (7.6.q-36) ...
+#5 3.600 Selecting previously unselected package libxml2:amd64.
+#5 3.602 Preparing to unpack .../10-libxml2_2.12.7+dfsg+really2.9.14-2.1+deb13u3_amd64.deb ...
+#5 3.602 Unpacking libxml2:amd64 (2.12.7+dfsg+really2.9.14-2.1+deb13u3) ...
+#5 3.641 Selecting previously unselected package libdcmtk19:amd64.
+#5 3.642 Preparing to unpack .../11-libdcmtk19_3.6.9-5+deb13u3_amd64.deb ...
+#5 3.643 Unpacking libdcmtk19:amd64 (3.6.9-5+deb13u3) ...
+#5 3.903 Selecting previously unselected package dcmtk.
+#5 3.904 Preparing to unpack .../12-dcmtk_3.6.9-5+deb13u3_amd64.deb ...
+#5 3.915 Unpacking dcmtk (3.6.9-5+deb13u3) ...
+#5 3.972 Setting up libsharpyuv0:amd64 (1.5.0-0.1) ...
+#5 3.974 Setting up liblerc4:amd64 (4.0.0+ds-5) ...
+#5 3.976 Setting up libdeflate0:amd64 (1.23-2) ...
+#5 3.978 Setting up libjbig0:amd64 (2.1-6.1+b2) ...
+#5 3.980 Setting up libjpeg62-turbo:amd64 (1:2.1.5-4) ...
+#5 3.982 Setting up libwrap0:amd64 (7.6.q-36) ...
+#5 3.987 Setting up libpng16-16t64:amd64 (1.6.48-1+deb13u6) ...
+#5 3.989 Setting up libwebp7:amd64 (1.5.0-0.1) ...
+#5 3.991 Setting up libtiff6:amd64 (4.7.0-3+deb13u3) ...
+#5 3.993 Setting up libxml2:amd64 (2.12.7+dfsg+really2.9.14-2.1+deb13u3) ...
+#5 3.995 Setting up dcmtk-data (3.6.9-5+deb13u3) ...
+#5 3.997 Setting up libdcmtk19:amd64 (3.6.9-5+deb13u3) ...
+#5 3.999 Setting up dcmtk (3.6.9-5+deb13u3) ...
+#5 4.009 Adding `dcmtk' group to system ...
+#5 4.054 Adding `dcmtk' user to system ...
+#5 4.121 Processing triggers for libc-bin (2.41-12+deb13u5) ...
+#5 DONE 4.2s
+
+#6 exporting to image
+#6 exporting layers
+#6 exporting layers 1.3s done
+#6 exporting manifest sha256:48e4891704d0a9d3269df5724be6f39768f0eec6dea3eccc6459fea0e050bdc1 done
+#6 exporting config sha256:dcdfb41392afc430618cbe340c8bda6fe28d9f828a6314af4a75a910dc8613ea done
+#6 exporting attestation manifest sha256:6fd0725ee12e3f1aa328febbe32c66cce842fc45879cfcfa44a6bc86b2fd94f2 done
+#6 exporting manifest list sha256:a9f20b104f1a95e81d7dfa25eab3b832b234dca09b9509fef49eae5adbb7ac8f done
+#6 naming to docker.io/library/dvt-rc-dcmtk-trixie:latest done
+#6 unpacking to docker.io/library/dvt-rc-dcmtk-trixie:latest
+#6 unpacking to docker.io/library/dvt-rc-dcmtk-trixie:latest 0.2s done
+#6 DONE 1.6s
