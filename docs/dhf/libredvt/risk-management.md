@@ -86,6 +86,8 @@ the certificate-management design inputs (issue #69).
 | DVT-HAZ-018 | **Open listener**: the emulator or the commitment listener accepts data from an unknown system, stays open outside a run, or hangs | Any AE title accepted; no limits; listener left behind after a crash; a malformed request stops the listener thread without an error (seen in the spike with pynetdicom 3.0.4) | Unwanted data stored, disk filled, a run that waits without end or passes although the listener was dead | DVT-SRS-199, -242, -260, -261, -262, -265, -266 (reports only to the target's host); port published on 127.0.0.1 by default (DVT-SRS-063) |
 | DVT-HAZ-019 | **Real patient data in LibreDVT's records** (extends DVT-HAZ-003, -010) | A production worklist returns names, birth dates and orders; a device under test sends a real study to the emulator | Patient data in reports, the results store or a client's audit file; privacy breach | DVT-SRS-191 (narrow query, no patient keys), -192 (values dropped in the worker, checked in Go), -265 (unmarked objects refused and not written) |
 
+| DVT-HAZ-020 | **Known limit not known to the user**: a user relies on a result, or opens LibreDVT to a network, without knowing a risk that is documented elsewhere | Risks spread over several files that are not in the image; the list of another version shipped | A wrong decision from a correct-looking result; exposed data | DVT-SRS-280 to -283. What remains: a user can press *Accept* or *Close* without reading, and the command line shows no warning |
+
 v0.4 assurance activities (added to §4 when the cards are built):
 
 - positive controls from scripted Go peers for every rule above;
@@ -304,9 +306,11 @@ decoder. The remaining risks depend on the documented scope of every report
 "quantum-safe" claim), on the operator's revocation setting and sources,
 and on the operator rules of §5.
 
-## 7. v0.4 residual risk (DRAFT, waiting for approval)
+## 7. v0.4 residual risk (approved 2026-12-28)
 
-Statement for LibreDVT 0.4.0-rc.2, written 2026-12-28 by Claude. Evidence:
+**Approved by Patrick Mulcahy on 2026-12-28**, the known vulnerabilities included
+(decision-log entry 84). Statement for LibreDVT 0.4.0-rc.2, written 2026-12-28 by
+Claude; DVT-HAZ-020 (§2.3) was added afterwards and is not part of it. Evidence:
 `evidence/v0.4-rc2/README.md` and `evidence/v0.4-rc/README.md`. Scope: decision-log entry 79; DVT-HAZ-014 and -018
 do not arise in 0.4.0.
 
@@ -324,6 +328,6 @@ do not arise in 0.4.0.
 **Known vulnerabilities of the base image:** 16 rated HIGH, none with a fix in
 Debian 13. Assessed in `cybersecurity.md` (intake of 2026-12-28): the glibc flaw
 cannot be reached in the image as shipped, and LibreDVT does not run the other
-packages. Proposal: acceptable, with a new check at each release.
+packages. Accepted, with a new check at each release.
 
-**Overall (proposal):** acceptable for the intended use.
+**Overall:** acceptable for the intended use.

@@ -10,6 +10,7 @@ import (
 	"net/http"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 )
 
@@ -20,8 +21,9 @@ const (
 )
 
 type session struct {
-	csrf     string
-	lastSeen time.Time
+	csrf          string
+	lastSeen      time.Time
+	risksAnswered atomic.Bool // popup answered in this session (DVT-SRS-282)
 }
 
 // auth holds sessions and the login rate limiter (DVT-SRS-061, -062).

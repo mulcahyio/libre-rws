@@ -14,6 +14,7 @@ Evidence: [`v0.4-rc2`](../dhf/libredvt/evidence/v0.4-rc2/README.md).
 - **Test IDs:** prefix with letters, number range and UID arc can be set, so test
   data is easy to tell from production data.
 - **DICOM conformance statement** for LibreDVT itself.
+- **Known risks:** a document in the image and a warning after login (after rc.2).
 - **Image:** glibc security update; `pip` removed.
 
 ## Results that change
@@ -28,6 +29,9 @@ Repeat a saved `tls_pq` run before relying on an old result.
 - The built-in Storage SCP accepts only its own Called AE Title.
 
 ## Known limits
+
+The full list with risk levels is in
+[`KNOWN-RISKS.md`](../../modules/dvt/KNOWN-RISKS.md).
 
 - `tls_pq` cannot find a server that accepts only a group OpenSSL 3.5 cannot
   offer.

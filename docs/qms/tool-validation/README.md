@@ -834,6 +834,8 @@ have refused over-long UIDs from real modalities).
 - **Results:** 240 engine tests passed; 144 of 144 active requirements verified;
   489 of 489 injected faults caught (24 on rc.2, 465 on rc.1 with the same product
   code); all system checks passed; no difference from 0.3.0 in 12 plan runs.
-- **Open:** acceptance of the known vulnerabilities of the base image
-  (`cybersecurity.md`). Independent review and signature.
-- **Conclusion (proposal):** fit for v0.4 use once they are accepted.
+- **Known vulnerabilities of the base image:** accepted 2026-12-28 (decision-log
+  entry 84).
+- **Open:** rc.3, because the known-risks document and warning came after rc.2.
+  Independent review and signature.
+- **Conclusion (proposal):** fit for v0.4 use once rc.3 has passed.

@@ -14,6 +14,11 @@ QMS and retrospective design-file work for LibreDCM (Kanban board
 LibreDCM's behaviour unless stated.
 
 ### Added
+- **LibreDVT: known risks.** `modules/dvt/KNOWN-RISKS.md` lists the known risks of
+  the version with level and possible mitigation. It is in the image, opens from
+  every page and with `libredvt risks`, and a warning is shown after login
+  (DVT-SRS-280 to -283). A release image cannot be built with the document of
+  another version.
 - **LibreDVT 0.4 is split.** 0.4.0 has the `mwl` and `mpps` steps and the
   corrected post-quantum and client-certificate checks. Storage Commitment, the
   modality and PACS/RIS emulators and certificate management move to 0.5

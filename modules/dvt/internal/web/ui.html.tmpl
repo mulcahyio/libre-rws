@@ -3,7 +3,7 @@
 {{if .Refresh}}<meta http-equiv="refresh" content="3">{{end}}
 <title>{{.Title}} · LibreDVT</title><link rel="stylesheet" href="/style.css"></head>
 <body>
-<header class="top">
+<header class="top"{{if .Risks}} inert{{end}}>
   <a class="brand" href="/">Libre<span>DVT</span></a>
   {{if .CSRF}}<nav>
     <a href="/" {{if eq .Nav "home"}}class="active"{{end}}>Results</a>
@@ -13,14 +13,23 @@
   </nav>
   <form class="inline" method="post" action="/logout"><input type="hidden" name="csrf" value="{{.CSRF}}"><button class="secondary" type="submit">Log out</button></form>{{end}}
 </header>
-<main>
+<main{{if .Risks}} inert{{end}}>
 <div class="notice"><b>Test data only.</b> Do not upload real patient data. LibreDVT is a test tool; files and reports are stored on this server until you delete them.</div>
 {{if .Flash}}<div class="notice flash">{{.Flash}}</div>{{end}}
 {{end}}
 
 {{define "foot"}}
 </main>
-<footer>LibreDVT {{.Version}} · DICOM Validation &amp; Test · Libre Systems</footer>
+<footer{{if .Risks}} inert{{end}}>LibreDVT {{.Version}} · DICOM Validation &amp; Test · Libre Systems{{if .CSRF}} · <a href="/known-risks">Known risks</a>{{end}}</footer>
+{{if .Risks}}<div class="overlay"><div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="kr-title" aria-describedby="kr-text">
+<h1 id="kr-title">Known Risks</h1>
+<p id="kr-text">LibreDVT {{.Version}} has known risks. They can affect test results, the systems you test and the data on this server. Read the risk document before you rely on a result.</p>
+<form method="post" action="/known-risks">{{template "csrf" .CSRF}}
+<button type="submit" name="answer" value="accept">Accept</button>
+<a class="button" href="/known-risks" target="_blank" rel="noopener" autofocus>Read Risk Document</a>
+<button class="plain" type="submit" name="answer" value="close">Close</button></form>
+<p class="hint"><b>Accept:</b> you know these risks. This message returns in this browser when the version or the document changes. <b>Close:</b> it returns at the next login.</p>
+</div></div>{{end}}
 </body></html>{{end}}
 
 {{define "csrf"}}<input type="hidden" name="csrf" value="{{.}}">{{end}}
@@ -215,4 +224,18 @@
 {{if not $r.Running}}<p><a class="button" href="/runs/{{$r.ID}}/report.html">HTML report</a> <a class="button" href="/runs/{{$r.ID}}/junit.xml">JUnit XML</a> <a class="button" href="/runs/{{$r.ID}}/plan.yaml">Plan</a></p>{{end}}
 {{template "run-body" $r}}
 <form method="post" action="/runs/{{$r.ID}}/delete">{{template "csrf" .CSRF}}<button class="secondary" type="submit">Delete this run</button></form>
+{{template "foot" .}}{{end}}
+
+{{define "spans"}}{{range .}}{{if .URL}}<a href="{{.URL}}" target="_blank" rel="noopener noreferrer">{{.Text}}</a>{{else if .Bold}}<b>{{.Text}}</b>{{else}}{{.Text}}{{end}}{{end}}{{end}}
+
+{{define "known-risks"}}{{template "head" .}}
+<h1>{{.Data.Title}}</h1>
+<p>Applies to: LibreDVT {{.Data.Version}}</p>
+{{range .Data.Blocks}}{{if .Heading}}<h2>{{.Heading}}</h2>
+{{else if .Risks}}<div class="scroll"><table><tr><th>ID</th><th>Risk level</th><th>Description</th><th>Possible future mitigation</th></tr>
+{{range .Risks}}<tr><td class="nowrap">{{.ID}}</td><td><span class="badge {{if eq .Level "High"}}fail{{else if eq .Level "Medium"}}warn{{else}}muted{{end}}">{{.Level}}</span></td><td>{{.Description}}</td><td>{{.Mitigation}}</td></tr>
+{{end}}</table></div>
+{{else if .List}}<ul>{{range .List}}<li>{{template "spans" .}}</li>{{end}}</ul>
+{{else}}<p>{{template "spans" .Paragraph}}</p>
+{{end}}{{end}}
 {{template "foot" .}}{{end}}

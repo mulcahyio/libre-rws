@@ -19,6 +19,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/mulcahyio/libre-rws/modules/dvt"
 	"github.com/mulcahyio/libre-rws/modules/dvt/internal/plan"
 	"github.com/mulcahyio/libre-rws/modules/dvt/internal/redact"
 	"github.com/mulcahyio/libre-rws/modules/dvt/internal/report"
@@ -50,11 +51,13 @@ type Options struct {
 
 // Server is the web UI.
 type Server struct {
-	o    Options
-	auth *auth
-	tmpl *template.Template
-	ctx  context.Context
-	wg   sync.WaitGroup
+	o        Options
+	auth     *auth
+	tmpl     *template.Template
+	ctx      context.Context
+	wg       sync.WaitGroup
+	risks    *dvt.KnownRisks
+	riskMark string
 }
 
 // New builds the server. It refuses an empty password (DVT-SRS-061).
@@ -72,7 +75,12 @@ func New(ctx context.Context, o Options) (*Server, error) {
 	if _, err := t.Parse(uiTmpl); err != nil {
 		return nil, err
 	}
-	return &Server{o: o, auth: newAuth(o.Password, o.SessionIdle, o.SecureCookies), tmpl: t, ctx: ctx}, nil
+	risks, err := dvt.ParseKnownRisks(dvt.KnownRisksText)
+	if err != nil {
+		return nil, err
+	}
+	return &Server{o: o, auth: newAuth(o.Password, o.SessionIdle, o.SecureCookies), tmpl: t, ctx: ctx,
+		risks: risks, riskMark: riskMark(o.Version)}, nil
 }
 
 // Wait blocks until background runs have finished.
@@ -84,7 +92,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) { _, _ = io.WriteString(w, "ok\n") })
 	mux.HandleFunc("GET /style.css", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "text/css; charset=utf-8")
-		_, _ = io.WriteString(w, report.CSS)
+		_, _ = io.WriteString(w, report.CSS+webCSS)
 	})
 	mux.HandleFunc("GET /login", s.loginPage)
 	mux.HandleFunc("POST /login", s.loginPost)
@@ -92,6 +100,8 @@ func (s *Server) Handler() http.Handler {
 	p := http.NewServeMux()
 	p.HandleFunc("POST /logout", s.logout)
 	p.HandleFunc("GET /{$}", s.home)
+	p.HandleFunc("GET /known-risks", s.risksPage)
+	p.HandleFunc("POST /known-risks", s.risksPost)
 	p.HandleFunc("GET /validate", s.validatePage)
 	p.HandleFunc("POST /validate", s.validatePost)
 	p.HandleFunc("GET /validations/{id}", s.validationPage)
@@ -123,11 +133,13 @@ type page struct {
 	Title, Nav, CSRF, Version, Flash string
 	Data                             any
 	Refresh                          bool
+	Risks                            bool // show the known-risks popup
 }
 
 func (s *Server) render(w http.ResponseWriter, r *http.Request, status int, name string, pg page) {
 	pg.CSRF = csrfOf(r)
 	pg.Version = s.o.Version
+	pg.Risks = name != "known-risks" && s.risksPending(r)
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.WriteHeader(status)
 	if err := s.tmpl.ExecuteTemplate(w, name, pg); err != nil {
