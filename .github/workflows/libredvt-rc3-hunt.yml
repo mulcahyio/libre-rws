@@ -1,0 +1,47 @@
+# Validation branch only. Looks for the engine test that failed once in run
+# 52343858255 (its log was not kept): many rounds, half of them on a busy
+# machine. Also the fault group that could not run there, now with its log.
+name: libredvt-rc3-hunt
+on:
+  push:
+    branches: ["validate/libredvt-0.4.0-rc.3"]
+    paths: [".github/workflows/libredvt-rc3-hunt.yml"]
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  hunt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix: {n: [1, 2, 3, 4, 5, 6], load: [0, 3]}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sed '/^RUN go test .*-tags engines/d' deploy/docker/Dockerfile.dvt > df; diff deploy/docker/Dockerfile.dvt df || true
+          docker build -q -f df --target test -t t .
+          for i in $(seq ${{ matrix.load }}); do (while :; do :; done) & done
+          set +e; bad=0; end=$((SECONDS + 4200)); n=0
+          while [ $SECONDS -lt $end ]; do
+            n=$((n + 1)); docker run --rm t go test -count=1 -v -timeout 30m -tags engines ./modules/dvt/... > log 2>&1; rc=$?
+            echo "round $n: exit $rc, $(grep -c -- '--- PASS' log) passed, at $SECONDS s"
+            [ $rc = 0 ] || { bad=1; echo "== FAILED ROUND $n"; grep -n -B25 -A25 -- '--- FAIL\|^panic\|^FAIL' log | cut -c1-1500 | head -300; }
+          done
+          kill $(jobs -p) 2>/dev/null; exit $bad
+  w4:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: {go-version: "1.27.5"}
+      - run: |
+          printf '#!/bin/sh\nexec go "$@"\n' | sudo tee /usr/local/bin/rws-go >/dev/null; sudo chmod +x /usr/local/bin/rws-go
+          docker build -f deploy/docker/Dockerfile.dvt --target test --progress plain -t libre/dvt-devtest:pq . > log 2>&1 || { grep -n -B25 -A25 -- '--- FAIL' log | head -300; exit 1; }
+          F=docs/dhf/libredvt/evidence/v0.3-revocation/scripts/mutation-revocation.py
+          sed -i -e 's/"-no_ticket", "-status", "-msg",/"-no_ticket", "-no_rx_cert_comp", "-status", "-msg",/' -e 's/"-no_ticket", "-msg",/"-no_ticket", "-no_rx_cert_comp", "-msg",/' $F
+          python3 $F . 2>&1 | tee w4.log
+          grep -q '^W4 .*: killed' w4.log
