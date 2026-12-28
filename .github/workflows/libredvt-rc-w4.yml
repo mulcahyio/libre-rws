@@ -1,0 +1,30 @@
+# LibreDVT 0.4.0-rc.1 validation: mutant W4 (v0.3 revocation), aimed at the
+# line as it reads now, and the result files of the finished runs on a branch
+# of their own. The first run could not save them: GitHub refuses a branch
+# with a workflow file from this token, so this branch holds results only.
+name: libredvt-rc-w4
+on:
+  push:
+    branches: ["validate/libredvt-0.4.0-rc.1"]
+    paths: [".github/workflows/libredvt-rc-w4.yml"]
+permissions:
+  contents: read
+jobs:
+  w4:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: {go-version: "1.27.5"}
+      - run: |
+          printf '#!/bin/sh\nexec go "$@"\n' | sudo tee /usr/local/bin/rws-go >/dev/null; sudo chmod +x /usr/local/bin/rws-go
+          docker build -q -f deploy/docker/Dockerfile.dvt --target test -t libre/dvt-devtest:pq .
+          F=docs/dhf/libredvt/evidence/v0.3-revocation/scripts/mutation-revocation.py
+          sed -i -e 's/"-no_ticket", "-status", "-msg",/"-no_ticket", "-no_rx_cert_comp", "-status", "-msg",/' -e 's/"-no_ticket", "-msg",/"-no_ticket", "-no_rx_cert_comp", "-msg",/' $F
+          mkdir out; python3 $F . 2>&1 | tee out/L4e-revoc-w4-reaimed.log
+          cat out/L4e-revoc-w4-reaimed.log | tail -50
+          grep -q '^W4 .*: killed' out/L4e-revoc-w4-reaimed.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: rerun-w4, path: out}

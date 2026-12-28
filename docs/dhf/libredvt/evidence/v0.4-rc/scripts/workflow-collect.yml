@@ -22,7 +22,7 @@ jobs:
           docker build -q -f deploy/docker/Dockerfile.dvt --target test -t libre/dvt-devtest:pq .
           F=docs/dhf/libredvt/evidence/v0.3-revocation/scripts/mutation-revocation.py
           sed -i -e 's/"-no_ticket", "-status", "-msg",/"-no_ticket", "-no_rx_cert_comp", "-status", "-msg",/' -e 's/"-no_ticket", "-msg",/"-no_ticket", "-no_rx_cert_comp", "-msg",/' $F
-          mkdir out; python3 $F 2>&1 | tee out/L4e-revoc-w4-reaimed.log
+          mkdir out; python3 $F . 2>&1 | tee out/L4e-revoc-w4-reaimed.log
           grep -q '^W4 .*: killed' out/L4e-revoc-w4-reaimed.log
       - uses: actions/upload-artifact@v4
         if: always()
