@@ -66,3 +66,4 @@ is not used on patient data, for diagnosis, or to operate a clinical system.
 | UN-14 | Tell me whether a system records the start and end of an examination correctly and refuses changes it must not accept | T1, T3, T4 | DVT-SRS-220, -221, -222, -223, -224, -225, -226, -227, -228 |
 | UN-15 | Before I delete images from a modality, tell me whether the archive's storage commitment can be believed | T1, T3, T4 | DVT-SRS-240, -241, -242, -243, -244, -245, -246, -247 |
 | UN-16 | Let me test a modality without a PACS/RIS, and a PACS/RIS without a modality | T1, T2, T3 | DVT-SRS-194, -260, -263, -264, -265, -266, -267, -268, -269, -270 |
+| UN-17 | Tell me the known risks of this version before I rely on it | T1, T2, T3, T4 | DVT-SRS-280, -281, -282, -283 |

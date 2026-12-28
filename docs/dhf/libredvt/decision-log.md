@@ -440,3 +440,14 @@ Source: Patrick Mulcahy on 2026-12-28 (14:17 UTC), verbatim: "Merge #129, build 
 | # | Decision | Status | Where applied |
 |---|---|---|---|
 | 83 | PR #129 is merged: the test for F1, `pip` removed from the image, glibc updated, and the wording of the vulnerability assessment. rc.2 is built from `master` and validated. It accepts no remaining risk of the known vulnerabilities and approves no tag, release or signature | Final | `cybersecurity.md`, `Dockerfile.dvt`, `evidence/v0.4-rc2/` |
+
+## Risk acceptance and known-risks document (2026-12-28)
+
+Source: Patrick Mulcahy on 2026-12-28 (15:50 UTC), verbatim, in another Claude chat, copied to this session by the server: "Merge #130 and accept the risk. Prior to release, I want to create a document that discloses the known risks with an , risk level, brief description and potential future mitigation action. I want this included in the repo’s readme folder. I want this file to be included in the container image and when a user logs into the LibreDVT interface I want a popup warning “Know Risks” with a link to open the file. The user has the option to “Accept” , “Read Risk Document”, or “Close” I want this to be part of every release moving forward."
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 84 | PR #130 is merged and the remaining risk of 0.4 is accepted, the 16 known vulnerabilities rated HIGH included. No tag, release or signature | Final | `risk-management.md` §7, `evidence/v0.4-rc2/` |
+| 85 | Every release has a known-risks document, in the repository and in the image, and a warning after login with Accept, Read Risk Document and Close | Final | DVT-SRS-280 to -283, `modules/dvt/KNOWN-RISKS.md`, release checklist |
+
+Assumptions of entry 85, open until Patrick Mulcahy confirms them: the missing word is "ID"; the title is "Known Risks"; the file lies next to LibreDVT's `README.md`; what Accept and Close do (DVT-SRS-282); the risk levels in the document.

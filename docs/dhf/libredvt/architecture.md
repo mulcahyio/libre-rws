@@ -54,14 +54,15 @@ Go packages under `modules/dvt/`:
 
 | Package | Responsibility |
 |---|---|
-| `cmd/libredvt` | `serve`, `run`, `validate`, `version` subcommands |
+| `modules/dvt` | The known-risks document, compiled in, and its strict reader (DVT-SRS-280, -283) |
+| `cmd/libredvt` | `serve`, `run`, `validate`, `risks`, `version` subcommands |
 | `internal/result` | Result model (findings, step and run verdicts, versions); verdict rules (DVT-SRS-009, -042) |
 | `internal/engine` | Runs external engines with timeouts; parsers for `dciodvfy`/`dcentvfy` output; client for the Python worker; "engine error" on any failure (DVT-SRS-007) |
 | `internal/plan` | Strict YAML test-plan parsing (DVT-SRS-040) |
 | `internal/runner` | Executes plans and validations; production guard (DVT-SRS-028) |
 | `internal/report` | JUnit XML and self-contained HTML (DVT-SRS-043, -044) |
 | `internal/store` | Targets, uploads and results in the data directory (DVT-SRS-020, -045) |
-| `internal/web` | HTTP handlers, sessions, CSRF, login rate limit, embedded templates and CSS (DVT-SRS-060…-062, -066) |
+| `internal/web` | HTTP handlers, sessions, CSRF, login rate limit, embedded templates and CSS (DVT-SRS-060…-062, -066); known-risks page and warning (DVT-SRS-281, -282) |
 | `internal/redact` | Secret scan and redaction of artefacts before writing (v0.2, DVT-SRS-152) |
 | `internal/fakepeer` | Test only: synthetic PKI and scripted DICOM upper-layer/TLS peer for the association and TLS controls (v0.2) |
 

@@ -61,7 +61,7 @@ and L5).
 | A14 | libredvt | SHA-1 (recognition) | algorithm | hash | other | 0 | flagged-accepted | LibreDVT recognises SHA-1 certificate signatures in order to flag them; it never computes SHA-1 |
 | A15 | libredvt | MD5 (recognition) | algorithm | hash | other | 0 | flagged-accepted | LibreDVT recognises MD5/MD2 certificate signatures in order to flag them; it never computes MD5 |
 | A16 | libredvt | TLS 1.0/1.1 | protocol | other | other | 0 | flagged-accepted | LibreDVT `tls_reject` probes that the target must refuse (the worker allows these versions, at `SECLEVEL=0`, only for that probe) |
-| A17 | libredcm, librewt, libredvt, librekey | SHA-256 | algorithm | hash | digest | 2 | approved | Integrity hashes and fingerprints (files, plans, certificates, configuration, licence key IDs) |
+| A17 | libredcm, librewt, libredvt, librekey | SHA-256 | algorithm | hash | digest | 2 | approved | Integrity hashes and fingerprints (files, plans, certificates, configuration, licence key IDs, known-risks document) |
 | A18 | librewt | Argon2id | algorithm | kdf | keyderive | 0 | approved | Libre WT password hashing |
 | A19 | libredcm, librewt, libredvt, librekey | Operating-system CSPRNG | algorithm | drbg | generate | 0 | approved | Keys, salts, tokens, session IDs, UIDs (`crypto/rand`) |
 | A20 | libredcm, librewt, libredvt | Constant-time comparison | algorithm | other | other | 0 | approved | Token, password-hash and CSRF comparisons (`crypto/subtle`) |
@@ -92,7 +92,7 @@ and L5).
 | `modules/dvt/internal/plan` | crypto/sha256 | A17 |
 | `modules/dvt/internal/runner` | crypto/rand, crypto/sha256, crypto/tls, crypto/x509 | A10, A17, A19 |
 | `modules/dvt/internal/store` | crypto/rand, crypto/tls, crypto/x509 | A10, A19 |
-| `modules/dvt/internal/web` | crypto/rand, crypto/subtle | A19, A20 |
+| `modules/dvt/internal/web` | crypto/rand, crypto/sha256, crypto/subtle | A17, A19, A20 |
 | `modules/dvt/worker` | hashlib, openssl-cli, ssl | A01, A02, A03, A04, A05, A17, A24 |
 | `modules/wt/cmd/librewt` | crypto/tls | A01, A02, A03, A04, A05, A06, A07 |
 | `modules/wt/internal/accounts` | crypto/rand, crypto/subtle, golang.org/x/crypto/argon2 | A18, A19, A20 |

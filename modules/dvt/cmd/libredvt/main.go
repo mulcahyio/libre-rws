@@ -121,6 +121,8 @@ func main() {
 		code = runCmd(os.Args[2:])
 	case "validate":
 		code = validateCmd(os.Args[2:])
+	case "risks":
+		code = risksCmd(os.Args[2:], os.Stdout, os.Stderr)
 	case "version", "-version", "--version":
 		fmt.Println("LibreDVT", version)
 	default:
@@ -135,6 +137,7 @@ func usage() {
   libredvt serve [-config FILE]
   libredvt run [-config FILE] [-targets FILE] [-target NAME | -host H -port N -called-aet AE [-calling-aet AE] -lab] [-junit F] [-html F] [-json F] PLAN
   libredvt validate [-config FILE] [-json F] [-html F] FILE|DIR...
+  libredvt risks [-check]
   libredvt version`)
 }
 

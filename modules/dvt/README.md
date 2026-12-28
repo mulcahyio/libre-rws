@@ -77,6 +77,10 @@ The engines (dicom3tools, dicom-validator, pydicom, pynetdicom) are
 deliberately **not** the libraries LibreDCM uses, so a bug in LibreDCM's DICOM
 stack cannot hide in its own test (DVT-SRS-080).
 
+**Known risks:** read [KNOWN-RISKS.md](KNOWN-RISKS.md) before you rely on a result.
+The web interface shows a warning after login until you accept it for that version;
+`libredvt risks` prints the document.
+
 ## Run it
 
 ```sh

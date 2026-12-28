@@ -23,16 +23,18 @@ modality and PACS/RIS emulators and certificate management: 0.5.
 - [x] **P** Wording of the scope split and its merge approved (2026-12-27,
   decision-log entry 80, PR #126)
 - [ ] SRS, architecture, risk file, cybersecurity file and SOUP list current.
-  The v0.4 residual-risk statement (`risk-management.md` §7) is a draft;
-  **P** approves it
+  The v0.4 residual-risk statement (`risk-management.md` §7) is approved
+  (2026-12-28, decision-log entry 84)
 - [ ] `trace.py`, `needs.py`: early, with the split: 144 of 144 active LibreDVT
   requirements verified, every requirement traced to a user need
 - [ ] `govulncheck ./...`: early, CI run 52151984049: no vulnerabilities found
 - [ ] SBOM of the release build: made for rc.2 (evidence, `system/`), to be made again
 - [x] rc.2 built and its image checks repeated, 2026-12-28: all passed
   ([evidence](../dhf/libredvt/evidence/v0.4-rc2/README.md))
-- [ ] **P** Known vulnerabilities of the image accepted; assessment in
-  `cybersecurity.md`
+- [ ] rc.3 built and tested: LibreDVT's web interface and the image changed after rc.2
+- [ ] Known-risks document reviewed for 0.4.0; **P** approves its text and levels
+- [x] **P** Known vulnerabilities of the image accepted 2026-12-28 (decision-log
+  entry 84); assessment in `cybersecurity.md`
   ([evidence](../dhf/libredvt/evidence/v0.4-rc/README.md), F2)
 - [ ] CBOM: early, 0 problems; attach `cbom-libredvt.cdx.json`
 - [ ] Open anomalies reviewed, each with a safety assessment (table below;
