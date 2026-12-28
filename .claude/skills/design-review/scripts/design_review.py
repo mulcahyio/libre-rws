@@ -17,6 +17,7 @@ by fixed rules and writes the record, so no step needs the coordinator's opinion
 import argparse
 import concurrent.futures as cf
 import datetime as dt
+import fnmatch
 import hashlib
 import html
 import json
@@ -256,10 +257,30 @@ def cmd_packet(a):
     for k in m.get("not_supplied", {}):
         if k in covered:
             die(f"{k} is both supplied and not supplied")
+    # Evidence next to a supplied file: every file is supplied, or left out with a reason that the reviewers see.
+    given, folders = {it["path"] for it in m["items"]}, set()
+    for path in given:
+        parts_ = pathlib.PurePosixPath(path).parts
+        if "evidence" in parts_[:-2]:
+            folders.add("/".join(parts_[:parts_.index("evidence") + 2]) + "/")
+    listed = git("ls-tree", "-r", "-z", "--name-only", commit).decode().split("\0")
+    beside = [f for f in listed if f.startswith(tuple(folders)) and f not in given] if folders else []
+    omitted = m.get("left_out", {})
+    forgotten = [f for f in beside if not any(fnmatch.fnmatchcase(f, g) and why.strip() for g, why in omitted.items())]
+    if forgotten:
+        die(f"{len(forgotten)} evidence files are neither supplied nor explained: " + ", ".join(forgotten[:20]) + (" ..." if len(forgotten) > 20 else "")
+            + '. Add them as items, or give the reason under "left_out" (path or pattern: reason).')
+    for g in omitted:
+        if not any(fnmatch.fnmatchcase(f, g) for f in listed):
+            die(f"left_out: {g} matches no file in {commit[:7]}")
+        if any(fnmatch.fnmatchcase(f, g) for f in given):
+            die(f"left_out: {g} matches a file that is supplied")
     questions = {k: v for t in m["review_types"] for k, v in checks[t]["questions"].items()}
     left_out = "".join(f"- {inputs.get(k, k)}: {v}\n" for k, v in m.get("not_supplied", {}).items())
     packet = (f"# Review material\n\nDesign under review: {m['design']}\nCommit: {commit}\nReview: {', '.join(m['review_types'])}\n\n"
               + (f"Required inputs that are not supplied, with the reason given:\n{left_out}\n" if left_out else "")
+              + ("Evidence files that exist in the repository but are not supplied, with the reason given:\n"
+                 + "".join(f"- {g}: {why}\n" for g, why in omitted.items()) + "\n" if omitted else "")
               + "\n".join(parts))
     m.update(commit=commit, items=items, inputs=inputs, questions=questions, packet_sha256=sha(packet), created=now())
     save(d / "manifest.json", m)
@@ -515,6 +536,9 @@ def cmd_record(a):
     if m.get("not_supplied"):
         para("Required inputs that were not supplied:")
         table(["Input", "Reason"], [[m["inputs"].get(k, k), v] for k, v in m["not_supplied"].items()])
+    if m.get("left_out"):
+        para("Evidence files that exist in the repository but were not supplied:")
+        table(["File or pattern", "Reason"], [[g, why] for g, why in m["left_out"].items()])
     miss = [[k, x] for k, r in sorted(r1.items()) for x in r["answer"]["missing_material"]]
     if miss:
         para("Material the reviewers missed:")

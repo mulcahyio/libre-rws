@@ -52,6 +52,7 @@ Write a manifest like `references/manifest.example.json` (`manifest.libredvt-0.4
 `design_review.py packet DIR --repo REPO --commit REV --manifest FILE`
 
 - It reads the files from the commit, not from the working copy, and stops if an input that the SOP requires has neither a document nor a reason.
+- It also stops if an evidence folder has files that are neither supplied nor explained. Give each a reason under `left_out` (path or pattern); the reviewers and the record see it. "Too large" is a reason, "not needed" isn't. Follow links to records outside the folder yourself, such as `manual-verification.md`; the script doesn't check them.
 - Choose by the list of inputs, not by what looks good. Include failures, open points and accepted risks; leaving them out would bias the review more than any opinion of yours.
 - Everything in the packet goes to three outside companies. Say so before the first run, with the list of files. Public repository files are fine once the user has asked for the review. For anything private, ask first. Never include patient data, keys or personal notes.
 - Every round sends the whole packet to each model. Tell the user the size the script prints if it is over 200k tokens, and check it against the models' limits.

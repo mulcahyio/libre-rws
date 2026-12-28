@@ -174,6 +174,28 @@ class Review(unittest.TestCase):
         self.git("commit", "-qam", "y")
         self.assertIn("key or token", self.packet(ok=False))
 
+    def test_evidence_beside_a_supplied_file_needs_a_reason(self):
+        e = self.t / "repo" / "docs" / "evidence" / "rc1"
+        (e / "system").mkdir(parents=True)
+        (e / "README.md").write_text("Summary\n")
+        (e / "system" / "wire.log").write_text("raw\n")
+        self.git("add", "docs")
+        self.git("commit", "-qm", "evidence")
+        self.man["items"].append({"path": "docs/evidence/rc1/README.md", "covers": []})
+        self.assertIn("docs/evidence/rc1/system/wire.log", self.packet(ok=False))
+        self.man["left_out"] = {"docs/evidence/rc1/system/*": " "}
+        self.assertIn("neither supplied nor explained", self.packet(ok=False))
+        self.man["left_out"] = {"docs/evidence/rc1/system/*": "too long", "docs/evidence/rc9/*": "typo"}
+        self.assertIn("matches no file", self.packet(ok=False))
+        self.man["left_out"] = {"docs/evidence/rc1/*": "too long"}
+        self.assertIn("file that is supplied", self.packet(ok=False))
+        self.man["left_out"] = {"docs/evidence/rc1/system/*": "too long"}
+        self.to_votes()
+        self.assertIn("- docs/evidence/rc1/system/*: too long", (self.t / "d" / "packet.md").read_text())
+        self.run_tool("vote", "CFG")
+        self.run_tool("vote", "CFG")
+        self.assertIn("| docs/evidence/rc1/system/* | too long |", self.finish()[0])
+
     def test_claude_is_no_reviewer(self):
         self.cfg["reviewers"][0]["model"] = "anthropic/claude-x"
         self.packet()
