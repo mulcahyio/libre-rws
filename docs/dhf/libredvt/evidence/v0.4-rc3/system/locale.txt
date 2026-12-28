@@ -1,0 +1,11 @@
+env: {'LANG': 'C.UTF-8'}
+'' -> b'C.UTF-8' MB_CUR_MAX 6
+'C' -> b'C' MB_CUR_MAX 1
+'C.UTF-8' -> b'C.UTF-8' MB_CUR_MAX 6
+'he_IL' -> None MB_CUR_MAX 6
+'he_IL.CP1255' -> None MB_CUR_MAX 6
+'yi_US' -> None MB_CUR_MAX 6
+'yi_US.CP1255' -> None MB_CUR_MAX 6
+'vi_VN.CP1258' -> None MB_CUR_MAX 6
+'he_IL.UTF-8' -> None MB_CUR_MAX 6
+locale files: ['/usr/lib/locale/C.utf8'] charmaps: False gconv: ['/usr/lib/x86_64-linux-gnu/gconv/CP1255.so']

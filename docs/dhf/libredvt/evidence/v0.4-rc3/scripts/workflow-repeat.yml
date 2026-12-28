@@ -1,0 +1,27 @@
+# Validation branch only. The engine tests failed once while one job of run
+# 52343858255 built its test image; that build ran in quiet mode, so the test is
+# not known. Same tests, same way, eight times, with the whole log.
+name: libredvt-rc3-repeat
+on:
+  push:
+    branches: ["validate/libredvt-0.4.0-rc.3"]
+    paths: [".github/workflows/libredvt-rc3-repeat.yml"]
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  repeat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: {n: [1, 2, 3, 4, 5, 6, 7, 8]}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set +e; docker build -f deploy/docker/Dockerfile.dvt --target test --progress plain -t t . > log 2>&1; rc=$?
+          grep -c -- '--- PASS' log; tail -3 log
+          [ $rc = 0 ] || { echo "== FAILED"; grep -n -B25 -A25 -- '--- FAIL' log | head -300; }
+          exit $rc

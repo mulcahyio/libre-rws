@@ -823,19 +823,19 @@ have refused over-long UIDs from real modalities).
 ## LibreDVT 0.4 release candidate (2026-12-28)
 
 **DRAFT, waiting for approval.** Written by Claude; evidence in
+[`v0.4-rc3`](../../dhf/libredvt/evidence/v0.4-rc3/README.md),
 [`v0.4-rc2`](../../dhf/libredvt/evidence/v0.4-rc2/README.md) and
 [`v0.4-rc`](../../dhf/libredvt/evidence/v0.4-rc/README.md).
 
 - **Intended use:** as for v0.3, plus Modality Worklist queries (`mwl`) and
   Modality Performed Procedure Step (`mpps`) against lab systems.
-- **Risk: high.** As for v0.3, plus DVT-HAZ-015, -016, -017 and -019.
-- **Configuration:** `master` `63a01fd`, image `libre/dvt:0.4.0-rc.2`, unmodified
+- **Risk: high.** As for v0.3, plus DVT-HAZ-015, -016, -017, -019 and -020.
+- **Configuration:** `master` `79c4526`, image `libre/dvt:0.4.0-rc.3`, unmodified
   `Dockerfile.dvt`; packages as in 0.3.0, without `pip` and with a newer glibc.
-- **Results:** 240 engine tests passed; 144 of 144 active requirements verified;
-  489 of 489 injected faults caught (24 on rc.2, 465 on rc.1 with the same product
-  code); all system checks passed; no difference from 0.3.0 in 12 plan runs.
+- **Results:** 247 engine tests passed; 148 of 148 active requirements verified;
+  517 of 517 injected faults caught; all system checks passed; no difference from 0.3.0 in 12 plan runs.
 - **Known vulnerabilities of the base image:** accepted 2026-12-28 (decision-log
   entry 84).
-- **Open:** rc.3, because the known-risks document and warning came after rc.2.
-  Independent review and signature.
-- **Conclusion (proposal):** fit for v0.4 use once rc.3 has passed.
+- **Open:** the engine tests failed once in 76 runs, cause not known (rc.3
+  evidence, F1). Independent review and signature.
+- **Conclusion (proposal):** fit for v0.4 use, if F1 is accepted or explained.
