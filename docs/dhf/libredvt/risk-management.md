@@ -324,7 +324,7 @@ do not arise in 0.4.0.
 | DVT-HAZ-013 changed verdicts | 12 plan runs against 0.3.0 rebuilt from its tag: 0 differences. The changes made on purpose are listed in the evidence | The comparison covers the bundled plans, not every user plan | Acceptable; the release notes list the changes |
 | DVT-HAZ-006, -007 | As in §6; 0 leaks, planted keys caught | As in §6 | Acceptable |
 | DVT-HAZ-001…005, -008…-010, -012 | Unchanged controls; tests pass, all their faults caught | As in §3, §5 and §6 | Acceptable |
-| DVT-HAZ-020 known limits not noticed (**row added 2026-12-28 for rc.3, DRAFT for approval**) | Document in the image identical to the approved one; warning after login tested in a real browser on rc.3; the image build stops when the document names another version (`evidence/v0.4-rc3/`) | A user can accept the warning without reading; users of the command line see no warning | Acceptable |
+| DVT-HAZ-020 known limits not noticed (row added for rc.3, approved 2026-12-28, decision-log entry 90) | Document in the image identical to the approved one; warning after login tested in a real browser on rc.3; the image build stops when the document names another version (`evidence/v0.4-rc3/`) | A user can accept the warning without reading; users of the command line see no warning | Acceptable |
 
 **Known vulnerabilities of the base image:** 16 rated HIGH, none with a fix in
 Debian 13. Assessed in `cybersecurity.md` (intake of 2026-12-28): the glibc flaw

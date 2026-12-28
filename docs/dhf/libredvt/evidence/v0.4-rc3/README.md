@@ -1,6 +1,6 @@
 # Evidence: LibreDVT 0.4.0 release candidate 3
 
-**DRAFT, waiting for approval.** Written 2026-12-28 by Claude. Requested by
+**Approved 2026-12-28** (PR #133, decision-log entry 90). Written 2026-12-28 by Claude. Requested by
 Patrick Mulcahy on 2026-12-28 ("Upon completion, build and test LibreDVT 0.4.0
 rc.3"). Nothing is tagged or released.
 
@@ -57,6 +57,9 @@ in the script that aims it again. M18 never applied. "Card 3" of the v0.2 group
 stops at its old time limit; the run that counts is `mutation-v02-card3`.
 
 ## F1: the engine tests failed once (open)
+
+Accepted as a documented open point for 0.4.0 by Patrick Mulcahy on 2026-12-28
+(decision-log entry 89). The cause is still not known.
 
 The job of the v0.3 revocation faults builds the test image, and this build runs
 the engine tests. `go test` ended with an error there, after 13 minutes

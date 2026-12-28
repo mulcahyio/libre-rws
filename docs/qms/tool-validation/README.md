@@ -822,7 +822,7 @@ have refused over-long UIDs from real modalities).
 
 ## LibreDVT 0.4 release candidate (2026-12-28)
 
-**DRAFT, waiting for approval.** Written by Claude; evidence in
+**Approved 2026-12-28** (decision-log entry 90); signature outstanding. Written by Claude; evidence in
 [`v0.4-rc3`](../../dhf/libredvt/evidence/v0.4-rc3/README.md),
 [`v0.4-rc2`](../../dhf/libredvt/evidence/v0.4-rc2/README.md) and
 [`v0.4-rc`](../../dhf/libredvt/evidence/v0.4-rc/README.md).
@@ -837,5 +837,6 @@ have refused over-long UIDs from real modalities).
 - **Known vulnerabilities of the base image:** accepted 2026-12-28 (decision-log
   entry 84).
 - **Open:** the engine tests failed once in 76 runs, cause not known (rc.3
-  evidence, F1). Independent review and signature.
-- **Conclusion (proposal):** fit for v0.4 use, if F1 is accepted or explained.
+  evidence, F1); accepted as a documented open point (entry 89). Independent review
+  and signature.
+- **Conclusion:** fit for v0.4 use.
