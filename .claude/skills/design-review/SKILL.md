@@ -1,0 +1,83 @@
+---
+name: design-review
+description: Run a formal design review (DR-1 requirements, DR-2 design, DR-3 release) with a panel of three outside AI models (Gemini, ChatGPT and Grok), with Claude only as neutral coordinator, and write the result to a Google Doc ready for signature. Use this whenever the user asks for a design review, release review, DR-1, DR-2 or DR-3, "have the other models review this", a multi-model or independent AI review of a design, release or QMS document, or asks for review minutes for a release, even if they don't name the models.
+---
+
+# Design review by a panel of three AI models
+
+Three models from three other vendors review the same material alone, vote on each other's findings, and advise. You coordinate. People decide and sign.
+
+## Your role: coordinator, not reviewer
+
+You may have written the work under review, so your opinion would spoil the review. That's why the script, not you, sends the prompts, counts the votes and writes the record. What is left for you:
+
+- **Do:** choose the documents by the SOP's list of inputs, group findings on the same issue, write the summary, and pass reasons between reviewers through the voting rounds.
+- **Don't:** add, drop, reword, rate or answer a finding; tell a reviewer what you think; steer a new round towards a result; say in chat or in the record whether the panel is right. If you notice a problem yourself, or think a finding is wrong, tell the user that you have something outside the review and let them decide. Don't put it in the record.
+- **If the user asks what you think of a finding,** remind them that they asked you to stay out of it, and offer to put the question to the panel.
+
+Never play a missing reviewer, and never put another Claude model on the panel. Two reviewers are not a panel: stop and say so.
+
+## What it can't do
+
+By this QMS an AI tool can never be an approver or the independent reviewer (`docs/qms/quality-manual.md`). So the result is advice plus a record that is ready for signature. Never tell the user that the independent review is done. Read `references/requirements.md` before you start: it maps each requirement to what this skill does and what people still do.
+
+## Steps
+
+The script is `scripts/design_review.py` in this skill (Python 3, no packages). Keep one folder per review, outside the repository until the user wants it filed.
+
+### 1. Agree the scope
+
+Find out which design, which stage (`DR-1`, `DR-2`, `DR-3`, or several for a small release) and which commit. Take these from the conversation or the release record if they are there. Read the module's current SOP section on design reviews; it may have changed.
+
+### 2. Check access to the three models
+
+Copy `references/panel.example.json` and run `models CONFIG`. It lists what each service offers. Pick each vendor's most capable general model from that list, not from memory, because names change. Tell the user which three you picked.
+
+- Blocked host or missing key: in a cloud session use `update_environment` for hosts and `request_credential` for keys (`api.openai.com` and `api.x.ai`: Authorization, Bearer; `generativelanguage.googleapis.com`: header `x-goog-api-key`, no prefix). Never ask for a key in the chat or write one to a file. On the user's own computer the script reads `OPENAI_API_KEY`, `XAI_API_KEY` and `GEMINI_API_KEY`.
+- With one OpenRouter key, `"api": "openrouter"` works for all three. The record then shows that route.
+
+### 3. Build the packet
+
+Write a manifest like `references/manifest.example.json`, then:
+
+`design_review.py packet DIR --repo REPO --commit REV --manifest FILE`
+
+- It reads the files from the commit, not from the working copy, and stops if an input that the SOP requires has neither a document nor a reason.
+- Choose by the list of inputs, not by what looks good. Include failures, open points and accepted risks; leaving them out would bias the review more than any opinion of yours.
+- Everything in the packet goes to three outside companies. Say so before the first run, with the list of files. Public repository files are fine once the user has asked for the review. For anything private, ask first. Never include patient data, keys or personal notes.
+- Every round sends the whole packet to each model. Tell the user the size the script prints if it is over 200k tokens, and check it against the models' limits.
+
+### 4. Round 1: independent reviews
+
+`design_review.py review DIR CONFIG`. If a model fails, fix the cause and run it again; finished answers are kept.
+
+### 5. Group the findings
+
+`design_review.py merge DIR` lists all findings and writes `groups.json` with one group each. Put two findings in one group only if one fix would settle both. If in doubt, leave them apart. The script refuses to drop a finding, and reviewers can object to a group.
+
+### 6. Voting rounds
+
+`design_review.py vote DIR CONFIG`, up to three times, while something is open. Reviewers see all findings and reasons, not the names. If a reviewer says that a group mixes issues, split it in `groups.json` before the next round.
+
+Agreement needs the same answer from all three. What is still open after round three stays open in the record. Don't run more rounds to wear a reviewer down: a real disagreement is what the people who decide need to see.
+
+### 7. Summary
+
+Write `DIR/summary.md`: three to six short paragraphs on what was reviewed, what the panel agreed, where it disagreed and what it advises. Name the group (G3) or reviewer (A, B, C) for each statement. Use the panel's severity words and no judging words of your own.
+
+Then `design_review.py confirm DIR CONFIG`: the reviewers check the summary. Correct what they say is wrong if the votes bear it out, and run it again, at most twice. Objections that remain are printed in the record.
+
+### 8. Record and Google Doc
+
+1. `design_review.py record DIR` writes `record.html` and `record.md`.
+2. Create a Google Doc from `record.html` with the Drive connector (`create_file`, content type `text/html`, title `DR-<date> <design> design review DRAFT`). If two accounts are connected, use the one that owns the QMS folder. Put it in the user's QMS area, not in `03 Design Reviews (signed)`, which is for signed records.
+3. Read the Doc back and compare it with `record.md`: number of findings, votes, tables, empty decision and signature fields. Leave owner, due date, decision and signatures empty.
+4. Don't share the Doc with anyone.
+
+### 9. Report
+
+Give the user the link, the panel's advice in one line, the counts (agreed, rejected, not agreed, by severity), and what is left for people: owners and dates, the decision, the signature, the independent human reviewer, one issue per action, and filing. Offer to file the minutes in `docs/dhf/<module>/reviews/` through a draft pull request and to open the issues. Do neither unasked.
+
+## Keep the evidence
+
+`DIR` holds the packet, every prompt, the raw replies, the votes and the model versions. The record is worth little without it. Ask where to file it before a temporary machine goes away.

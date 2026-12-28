@@ -1,0 +1,50 @@
+{
+ "DR-1": {
+  "inputs": {
+   "intended_use": "Intended use and user needs",
+   "requirements": "Requirements (SRS), new and changed",
+   "risk_analysis": "Risk analysis update"
+  },
+  "questions": {
+   "R1": "Are the requirements complete for the intended use and user needs, including functional, performance, interface, security, usability and regulatory needs?",
+   "R2": "Are the requirements clear, testable and free of conflicts?",
+   "R3": "Are the hazards of the new and changed functions identified, and does every risk control have a requirement?"
+  }
+ },
+ "DR-2": {
+  "inputs": {
+   "architecture": "Architecture and design changes",
+   "risk_file": "Risk management file",
+   "cybersecurity": "Cybersecurity file",
+   "anomalies": "Anomaly list (open issues)",
+   "test_results": "Unit and integration test results"
+  },
+  "questions": {
+   "D1": "Can the design, as described, meet the requirements?",
+   "D2": "Are the risk controls built into the design and effective, and are the remaining risks stated and justified?",
+   "D3": "Does the design handle the security threats that apply to it?",
+   "D4": "Do the unit and integration results support the design, and are the methods and acceptance criteria adequate?",
+   "D5": "Are the open anomalies assessed for their effect on safety and on the results the product gives?"
+  }
+ },
+ "DR-3": {
+  "inputs": {
+   "release_record": "Release record draft",
+   "system_test": "System test report",
+   "trace": "Trace matrix",
+   "sbom": "SBOM (software parts list)",
+   "vulnerabilities": "Vulnerability assessment",
+   "anomalies": "Anomaly list (open issues)",
+   "risk_report": "Risk management report",
+   "labeling": "User documents, known risks and release notes"
+  },
+  "questions": {
+   "L1": "Do the system test results show that this exact build meets its requirements, with every requirement traced to a passing test?",
+   "L2": "Are the known vulnerabilities and third-party parts assessed, and is the assessment sound?",
+   "L3": "Are failures, deviations and open points in the evidence disclosed and justified?",
+   "L4": "Are the remaining risks acceptable by the stated criteria, and disclosed to users?",
+   "L5": "Do the user documents and release notes say what the product does and doesn't do, in agreement with the evidence?",
+   "L6": "Is anything still missing that has to be done before release?"
+  }
+ }
+}
