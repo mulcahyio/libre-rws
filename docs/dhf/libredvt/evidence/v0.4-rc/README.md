@@ -4,9 +4,6 @@
 or released, and no product code was changed. Build and validation were
 requested by Patrick Mulcahy on 2026-12-28 ("Build and test rc.1").
 
-**Pending: mutant W4 (v0.3 revocation) is still running; it is counted below as
-caught and this line goes when its log is here.**
-
 **Result:** every engine test and system check passed. Fault injection caught 487
 of 489 faults; the 2 others are a gap in the tests, not a wrong result of
 LibreDVT (*Findings*, F1).
