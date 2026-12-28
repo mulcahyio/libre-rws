@@ -36,6 +36,8 @@
 | 1.21 | 2026-12-27 | Entry 79 added: 0.4 is split; Storage Commitment, the emulators and certificate management move to 0.5. Entries 29, 40, 41 and 49 marked where it changes them | Claude, on Patrick Mulcahy's decision of 2026-12-27 |
 | 1.22 | 2026-12-27 | Entry 80 added: wording of the split approved | Claude, on Patrick Mulcahy's approval of 2026-12-27 |
 | 1.23 | 2026-12-28 | Entry 81 added: wording of the wider classical offers approved | Claude, on Patrick Mulcahy's approval of 2026-12-28 |
+| 1.24 | 2026-12-28 | Catch-up row: entries 82 to 90 (validation of rc.1 to rc.3, risk acceptance, known-risks document, fast-refusal fix, F1) were added in PRs #129 to #133 without a version row | Claude |
+| 1.25 | 2026-12-28 | Entry 91 added: design reviews done with AI are internal checks. Entries 92 and 93 added afterwards for two earlier decisions that had no entry | Claude, on Patrick Mulcahy's request of 2026-12-28 |
 
 ## Rules
 
@@ -479,3 +481,24 @@ Source: Patrick Mulcahy on 2026-12-28 in this session, verbatim: "I accept the u
 |---|---|---|---|
 | 89 | Finding F1 of rc.3 (the engine tests failed once in 76 runs, cause not known) is accepted as a documented open point for 0.4.0. Validation runs keep the full test log from now on | Final | `evidence/v0.4-rc3/`, release record |
 | 90 | PR #133 is approved and merged: the rc.3 evidence, the tool-validation entry and the row for DVT-HAZ-020 in the residual-risk statement. No tag, release or signature | Final | `risk-management.md` §7, `docs/qms/tool-validation/README.md` |
+
+## Design reviews done with AI (2026-12-28)
+
+Source: Patrick Mulcahy on 2026-12-28, in another Claude session. That session recorded the decision at 23:40 UTC in the project notes, and in the design-review skill (draft PR #137). His original words were not available here, so the entry gives the content and is not a quotation. He then asked for this entry (23:47 UTC, worded by Claude, sent with his confirmation).
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 91 | Design reviews done with AI are internal checks and stay out of the public repository. The human review under the QMS goes into the repository when it takes place | Final | design-review skill (draft PR #137) |
+
+## Two earlier decisions, recorded afterwards (2026-12-28)
+
+These decisions had no entry of their own. They were carried out at the time.
+
+Source of entry 92: Patrick Mulcahy on 2026-12-27 (23:33 UTC), in the Claude session that wrote PR #127, verbatim: "yes". It answered: "Should I prepare that fix for the remaining post-quantum wrong pass as a draft PR, so it can go into LibreDVT 0.4.0?"
+
+Source of entry 93: Patrick Mulcahy on 2026-12-28 (04:51 UTC), verbatim: "Build and test rc.1", in another Claude chat, copied to this session by the server together with the question: "Should it build 0.4.0-rc.1 and run the full validation, without tagging or releasing anything?"
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 92 | The fix for the remaining `tls_pq` false pass is prepared for 0.4.0. Its wording and merge: entry 81 | Final | PR #127 |
+| 93 | rc.1 is built and validated. No tag or release | Final | `evidence/v0.4-rc/` |
