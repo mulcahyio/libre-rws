@@ -1,0 +1,12 @@
+baseline go: pass
+baseline worker: pass
+W1 A-ABORT counted as a rejection: killed :: --- FAIL: TestRealV01RejectReadsTheRJ (71.27s)
+W2 close without an answer counted as a rejection: killed :: --- FAIL: TestRealV01RejectReadsTheRJ (69.26s)
+W3 A-ASSOCIATE-AC counted as a rejection: killed :: --- FAIL: TestRealV01RejectReadsTheRJ (68.61s)
+W4 RJ fields not reported: killed :: --- FAIL: TestRealV01RejectReadsTheRJ (1.22s)
+W5 RJ source and reason swapped: killed :: --- FAIL: TestRealV01RejectReadsTheRJ (1.21s)
+W6 garbage answer counted as a rejection: killed :: --- FAIL: TestRealV01RejectReadsTheRJ (68.87s)
+G1 runner: no-rejection check removed: killed :: --- FAIL: TestEchoAndRejectFailures (0.00s)
+G2 runner: missing RJ fields accepted: killed :: --- FAIL: TestEchoAndRejectFailures (0.00s)
+G3 runner: accepted association not failed: killed :: --- FAIL: TestEchoAndRejectFailures (0.00s)
+total 9: killed 9, survived 0, invalid 0; files restored byte-identical: yes

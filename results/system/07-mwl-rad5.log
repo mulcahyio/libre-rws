@@ -1,0 +1,45 @@
+commit ecc1da12a1997d0e2cbe316d3509260412d6f8d8, 2026-12-28T17:18:21Z
+image libre/dvt:0.4.0-rc.3 sha256:390b8ca22740dacbb1dec8757cd71eab004af0a2c23ee8c8b8299b7d470aa9aa
+image dvt-rc-dcmtk-trixie sha256:3b3bdb668f44accc41c6f64693baba494ef2dba83336526e8a3dbc3b347518fe
+image orthancteam/orthanc:26.11.1@sha256:25738bcd515926ac8d33cacf09729a410a32c0a65d6cb8e61bd86fce81a4cd30 sha256:25738bcd515926ac8d33cacf09729a410a32c0a65d6cb8e61bd86fce81a4cd30
+== ort
+ort-ok: exit 0, as stated: yes
+ort-prod-ok: exit 0, as stated: yes
+ort-RAD5ACC: exit 1, as stated: yes
+ort-RAD5ACC-plain: exit 0, as stated: yes
+ort-RAD5REQ: exit 1, as stated: yes
+ort-RAD5REQ-plain: exit 0, as stated: yes
+ort-RAD5PROT: exit 1, as stated: yes
+ort-RAD5PROT-plain: exit 0, as stated: yes
+ort-RAD5REAS: exit 1, as stated: yes
+ort-RAD5REAS-plain: exit 0, as stated: yes
+ort-RAD5TWO: exit 1, as stated: yes
+ort-RAD5TWO-plain: exit 0, as stated: yes
+ort-RAD5OTHER: exit 1, as stated: yes
+ort-RAD5OTHER-plain: exit 0, as stated: yes
+ort-prod-bad: exit 1, as stated: yes
+== wl
+wl-ok: exit 0, as stated: yes
+wl-prod-ok: exit 0, as stated: yes
+wl-RAD5ACC: exit 1, as stated: yes
+wl-RAD5ACC-plain: exit 0, as stated: yes
+wl-RAD5REQ: exit 0, as stated: yes
+wl-RAD5REQ-plain: exit 0, as stated: yes
+wl-RAD5PROT: exit 0, as stated: yes
+wl-RAD5PROT-plain: exit 0, as stated: yes
+wl-RAD5REAS: exit 0, as stated: yes
+wl-RAD5REAS-plain: exit 0, as stated: yes
+wl-RAD5TWO: exit 1, as stated: yes
+wl-RAD5TWO-plain: exit 0, as stated: yes
+wl-RAD5OTHER: exit 1, as stated: yes
+wl-RAD5OTHER-plain: exit 0, as stated: yes
+wl-prod-bad: exit 1, as stated: yes
+== the query as DCMTK decoded it
+requests by (Code Meaning, reason code sequence): {(3, 1): 9, (0, 0): 6}
+== returned values in the artefacts
+wl-prod-ok: in 0 files
+wl-prod-bad: in 0 files
+ort-prod-ok: in 0 files
+ort-prod-bad: in 0 files
+wl-ok (lab, negative control): in 2 files
+not as stated: 0

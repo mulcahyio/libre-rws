@@ -1,0 +1,462 @@
+17:30:57.301 INFO  - Start TCP Listener on 0.0.0.0/0.0.0.0:11112
+17:32:11.098 INFO  - Accept connection SSLSocket[hostname=172.18.0.2, port=42208, Session(1798479057325|SSL_NULL_WITH_NULL_NULL)]
+17:32:11.104 DEBUG - /172.18.0.12:11112<-/172.18.0.2:42208(1): enter state: Sta2 - Transport connection open
+17:32:11.131 INFO  - /172.18.0.12:11112<-/172.18.0.2:42208(1): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:11.131 INFO  - /172.18.0.12:11112<-/172.18.0.2:42208(1): close SSLSocket[hostname=172.18.0.2, port=42208, Session(1798479057325|SSL_NULL_WITH_NULL_NULL)]
+17:32:11.131 DEBUG - /172.18.0.12:11112<-/172.18.0.2:42208(1): enter state: Sta1 - Idle
+17:32:11.194 INFO  - Accept connection SSLSocket[hostname=172.18.0.2, port=42222, Session(1798479131105|SSL_NULL_WITH_NULL_NULL)]
+17:32:11.195 DEBUG - /172.18.0.12:11112<-/172.18.0.2:42222(2): enter state: Sta2 - Transport connection open
+17:32:11.197 INFO  - /172.18.0.12:11112<-/172.18.0.2:42222(2): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:11.197 INFO  - /172.18.0.12:11112<-/172.18.0.2:42222(2): close SSLSocket[hostname=172.18.0.2, port=42222, Session(1798479131105|SSL_NULL_WITH_NULL_NULL)]
+17:32:11.197 DEBUG - /172.18.0.12:11112<-/172.18.0.2:42222(2): enter state: Sta1 - Idle
+17:32:11.262 INFO  - Accept connection SSLSocket[hostname=172.18.0.2, port=42224, Session(1798479131195|SSL_NULL_WITH_NULL_NULL)]
+17:32:11.262 DEBUG - /172.18.0.12:11112<-/172.18.0.2:42224(3): enter state: Sta2 - Transport connection open
+17:32:11.265 INFO  - /172.18.0.12:11112<-/172.18.0.2:42224(3): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:11.265 INFO  - /172.18.0.12:11112<-/172.18.0.2:42224(3): close SSLSocket[hostname=172.18.0.2, port=42224, Session(1798479131195|SSL_NULL_WITH_NULL_NULL)]
+17:32:11.265 DEBUG - /172.18.0.12:11112<-/172.18.0.2:42224(3): enter state: Sta1 - Idle
+17:32:11.327 INFO  - Accept connection SSLSocket[hostname=172.18.0.2, port=42226, Session(1798479131262|SSL_NULL_WITH_NULL_NULL)]
+17:32:11.327 DEBUG - /172.18.0.12:11112<-/172.18.0.2:42226(4): enter state: Sta2 - Transport connection open
+17:32:11.331 INFO  - /172.18.0.12:11112<-/172.18.0.2:42226(4): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:11.331 INFO  - /172.18.0.12:11112<-/172.18.0.2:42226(4): close SSLSocket[hostname=172.18.0.2, port=42226, Session(1798479131262|SSL_NULL_WITH_NULL_NULL)]
+17:32:11.331 DEBUG - /172.18.0.12:11112<-/172.18.0.2:42226(4): enter state: Sta1 - Idle
+17:32:11.397 INFO  - Accept connection SSLSocket[hostname=172.18.0.2, port=42234, Session(1798479131328|SSL_NULL_WITH_NULL_NULL)]
+17:32:11.397 DEBUG - /172.18.0.12:11112<-/172.18.0.2:42234(5): enter state: Sta2 - Transport connection open
+17:32:11.400 INFO  - /172.18.0.12:11112<-/172.18.0.2:42234(5): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:11.401 INFO  - /172.18.0.12:11112<-/172.18.0.2:42234(5): close SSLSocket[hostname=172.18.0.2, port=42234, Session(1798479131328|SSL_NULL_WITH_NULL_NULL)]
+17:32:11.401 DEBUG - /172.18.0.12:11112<-/172.18.0.2:42234(5): enter state: Sta1 - Idle
+17:32:11.465 INFO  - Accept connection SSLSocket[hostname=172.18.0.2, port=42246, Session(1798479131397|SSL_NULL_WITH_NULL_NULL)]
+17:32:11.465 DEBUG - /172.18.0.12:11112<-/172.18.0.2:42246(6): enter state: Sta2 - Transport connection open
+17:32:11.467 INFO  - /172.18.0.12:11112<-/172.18.0.2:42246(6): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:11.467 INFO  - /172.18.0.12:11112<-/172.18.0.2:42246(6): close SSLSocket[hostname=172.18.0.2, port=42246, Session(1798479131397|SSL_NULL_WITH_NULL_NULL)]
+17:32:11.467 DEBUG - /172.18.0.12:11112<-/172.18.0.2:42246(6): enter state: Sta1 - Idle
+17:32:11.530 INFO  - Accept connection SSLSocket[hostname=172.18.0.2, port=42260, Session(1798479131465|SSL_NULL_WITH_NULL_NULL)]
+17:32:11.530 DEBUG - /172.18.0.12:11112<-/172.18.0.2:42260(7): enter state: Sta2 - Transport connection open
+17:32:11.531 INFO  - /172.18.0.12:11112<-/172.18.0.2:42260(7): i/o exception: javax.net.ssl.SSLHandshakeException: (protocol_version) Client requested protocol TLSv1.2 is not enabled or supported in server context in State: Sta2 - Transport connection open
+17:32:11.531 INFO  - /172.18.0.12:11112<-/172.18.0.2:42260(7): close SSLSocket[hostname=172.18.0.2, port=42260, Session(1798479131465|SSL_NULL_WITH_NULL_NULL)]
+17:32:11.531 DEBUG - /172.18.0.12:11112<-/172.18.0.2:42260(7): enter state: Sta1 - Idle
+17:32:11.604 INFO  - Accept connection SSLSocket[hostname=172.18.0.2, port=42264, Session(1798479131530|SSL_NULL_WITH_NULL_NULL)]
+17:32:11.604 DEBUG - /172.18.0.12:11112<-/172.18.0.2:42264(8): enter state: Sta2 - Transport connection open
+17:32:11.606 INFO  - /172.18.0.12:11112<-/172.18.0.2:42264(8): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:11.606 INFO  - /172.18.0.12:11112<-/172.18.0.2:42264(8): close SSLSocket[hostname=172.18.0.2, port=42264, Session(1798479131530|SSL_NULL_WITH_NULL_NULL)]
+17:32:11.606 DEBUG - /172.18.0.12:11112<-/172.18.0.2:42264(8): enter state: Sta1 - Idle
+17:32:13.126 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=32881, Session(1798479131604|SSL_NULL_WITH_NULL_NULL)]
+17:32:13.126 DEBUG - /172.18.0.12:11112<-/172.18.0.3:32881(9): enter state: Sta2 - Transport connection open
+17:32:13.128 INFO  - /172.18.0.12:11112<-/172.18.0.3:32881(9): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:13.128 INFO  - /172.18.0.12:11112<-/172.18.0.3:32881(9): close SSLSocket[hostname=172.18.0.3, port=32881, Session(1798479131604|SSL_NULL_WITH_NULL_NULL)]
+17:32:13.128 DEBUG - /172.18.0.12:11112<-/172.18.0.3:32881(9): enter state: Sta1 - Idle
+17:32:13.584 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=37662, Session(1798479133126|SSL_NULL_WITH_NULL_NULL)]
+17:32:13.584 DEBUG - /172.18.0.12:11112<-/172.18.0.3:37662(10): enter state: Sta2 - Transport connection open
+17:32:13.586 INFO  - /172.18.0.12:11112<-/172.18.0.3:37662(10): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:13.586 INFO  - /172.18.0.12:11112<-/172.18.0.3:37662(10): close SSLSocket[hostname=172.18.0.3, port=37662, Session(1798479133126|SSL_NULL_WITH_NULL_NULL)]
+17:32:13.586 DEBUG - /172.18.0.12:11112<-/172.18.0.3:37662(10): enter state: Sta1 - Idle
+17:32:13.920 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=37676, Session(1798479133584|SSL_NULL_WITH_NULL_NULL)]
+17:32:13.921 DEBUG - /172.18.0.12:11112<-/172.18.0.3:37676(11): enter state: Sta2 - Transport connection open
+17:32:13.923 INFO  - /172.18.0.12:11112<-/172.18.0.3:37676(11): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:13.923 INFO  - /172.18.0.12:11112<-/172.18.0.3:37676(11): close SSLSocket[hostname=172.18.0.3, port=37676, Session(1798479133584|SSL_NULL_WITH_NULL_NULL)]
+17:32:13.923 DEBUG - /172.18.0.12:11112<-/172.18.0.3:37676(11): enter state: Sta1 - Idle
+17:32:14.256 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=37690, Session(1798479133921|SSL_NULL_WITH_NULL_NULL)]
+17:32:14.256 DEBUG - /172.18.0.12:11112<-/172.18.0.3:37690(12): enter state: Sta2 - Transport connection open
+17:32:14.322 INFO  - /172.18.0.12:11112<-/172.18.0.3:37690(12): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+17:32:14.322 INFO  - /172.18.0.12:11112<-/172.18.0.3:37690(12): close SSLSocket[hostname=172.18.0.3, port=37690, Session(1798479134260|TLS_AES_256_GCM_SHA384)]
+17:32:14.323 DEBUG - /172.18.0.12:11112<-/172.18.0.3:37690(12): enter state: Sta1 - Idle
+17:32:14.657 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=37700, Session(1798479134257|SSL_NULL_WITH_NULL_NULL)]
+17:32:14.657 DEBUG - /172.18.0.12:11112<-/172.18.0.3:37700(13): enter state: Sta2 - Transport connection open
+17:32:14.680 INFO  - /172.18.0.12:11112<-/172.18.0.3:37700(13): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+17:32:14.680 INFO  - /172.18.0.12:11112<-/172.18.0.3:37700(13): close SSLSocket[hostname=172.18.0.3, port=37700, Session(1798479134658|TLS_AES_256_GCM_SHA384)]
+17:32:14.681 DEBUG - /172.18.0.12:11112<-/172.18.0.3:37700(13): enter state: Sta1 - Idle
+17:32:15.025 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=37704, Session(1798479134657|SSL_NULL_WITH_NULL_NULL)]
+17:32:15.025 DEBUG - /172.18.0.12:11112<-/172.18.0.3:37704(14): enter state: Sta2 - Transport connection open
+17:32:15.025 INFO  - /172.18.0.12:11112<-/172.18.0.3:37704(14): i/o exception: javax.net.ssl.SSLHandshakeException: (protocol_version) Client requested protocol TLSv1.2 is not enabled or supported in server context in State: Sta2 - Transport connection open
+17:32:15.026 INFO  - /172.18.0.12:11112<-/172.18.0.3:37704(14): close SSLSocket[hostname=172.18.0.3, port=37704, Session(1798479134657|SSL_NULL_WITH_NULL_NULL)]
+17:32:15.026 DEBUG - /172.18.0.12:11112<-/172.18.0.3:37704(14): enter state: Sta1 - Idle
+17:32:15.360 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=37706, Session(1798479135025|SSL_NULL_WITH_NULL_NULL)]
+17:32:15.360 DEBUG - /172.18.0.12:11112<-/172.18.0.3:37706(15): enter state: Sta2 - Transport connection open
+17:32:15.362 INFO  - /172.18.0.12:11112<-/172.18.0.3:37706(15): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:15.362 INFO  - /172.18.0.12:11112<-/172.18.0.3:37706(15): close SSLSocket[hostname=172.18.0.3, port=37706, Session(1798479135025|SSL_NULL_WITH_NULL_NULL)]
+17:32:15.362 DEBUG - /172.18.0.12:11112<-/172.18.0.3:37706(15): enter state: Sta1 - Idle
+17:32:15.698 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=37718, Session(1798479135360|SSL_NULL_WITH_NULL_NULL)]
+17:32:15.698 DEBUG - /172.18.0.12:11112<-/172.18.0.3:37718(16): enter state: Sta2 - Transport connection open
+17:32:15.700 INFO  - /172.18.0.12:11112<-/172.18.0.3:37718(16): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:15.700 INFO  - /172.18.0.12:11112<-/172.18.0.3:37718(16): close SSLSocket[hostname=172.18.0.3, port=37718, Session(1798479135360|SSL_NULL_WITH_NULL_NULL)]
+17:32:15.700 DEBUG - /172.18.0.12:11112<-/172.18.0.3:37718(16): enter state: Sta1 - Idle
+17:32:17.219 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=45063, Session(1798479135698|SSL_NULL_WITH_NULL_NULL)]
+17:32:17.220 DEBUG - /172.18.0.12:11112<-/172.18.0.3:45063(17): enter state: Sta2 - Transport connection open
+17:32:17.221 INFO  - /172.18.0.12:11112<-/172.18.0.3:45063(17): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:17.221 INFO  - /172.18.0.12:11112<-/172.18.0.3:45063(17): close SSLSocket[hostname=172.18.0.3, port=45063, Session(1798479135698|SSL_NULL_WITH_NULL_NULL)]
+17:32:17.221 DEBUG - /172.18.0.12:11112<-/172.18.0.3:45063(17): enter state: Sta1 - Idle
+17:32:17.680 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=37730, Session(1798479137220|SSL_NULL_WITH_NULL_NULL)]
+17:32:17.680 DEBUG - /172.18.0.12:11112<-/172.18.0.3:37730(18): enter state: Sta2 - Transport connection open
+17:32:17.682 INFO  - /172.18.0.12:11112<-/172.18.0.3:37730(18): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:17.682 INFO  - /172.18.0.12:11112<-/172.18.0.3:37730(18): close SSLSocket[hostname=172.18.0.3, port=37730, Session(1798479137220|SSL_NULL_WITH_NULL_NULL)]
+17:32:17.682 DEBUG - /172.18.0.12:11112<-/172.18.0.3:37730(18): enter state: Sta1 - Idle
+17:32:18.013 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=37738, Session(1798479137681|SSL_NULL_WITH_NULL_NULL)]
+17:32:18.013 DEBUG - /172.18.0.12:11112<-/172.18.0.3:37738(19): enter state: Sta2 - Transport connection open
+17:32:18.015 INFO  - /172.18.0.12:11112<-/172.18.0.3:37738(19): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:18.015 INFO  - /172.18.0.12:11112<-/172.18.0.3:37738(19): close SSLSocket[hostname=172.18.0.3, port=37738, Session(1798479137681|SSL_NULL_WITH_NULL_NULL)]
+17:32:18.015 DEBUG - /172.18.0.12:11112<-/172.18.0.3:37738(19): enter state: Sta1 - Idle
+17:32:18.349 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=37742, Session(1798479138014|SSL_NULL_WITH_NULL_NULL)]
+17:32:18.349 DEBUG - /172.18.0.12:11112<-/172.18.0.3:37742(20): enter state: Sta2 - Transport connection open
+17:32:18.371 INFO  - /172.18.0.12:11112<-/172.18.0.3:37742(20): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+17:32:18.371 INFO  - /172.18.0.12:11112<-/172.18.0.3:37742(20): close SSLSocket[hostname=172.18.0.3, port=37742, Session(1798479138351|TLS_AES_256_GCM_SHA384)]
+17:32:18.372 DEBUG - /172.18.0.12:11112<-/172.18.0.3:37742(20): enter state: Sta1 - Idle
+17:32:18.711 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=37746, Session(1798479138349|SSL_NULL_WITH_NULL_NULL)]
+17:32:18.711 DEBUG - /172.18.0.12:11112<-/172.18.0.3:37746(21): enter state: Sta2 - Transport connection open
+17:32:18.729 INFO  - /172.18.0.12:11112<-/172.18.0.3:37746(21): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+17:32:18.730 INFO  - /172.18.0.12:11112<-/172.18.0.3:37746(21): close SSLSocket[hostname=172.18.0.3, port=37746, Session(1798479138712|TLS_AES_256_GCM_SHA384)]
+17:32:18.730 DEBUG - /172.18.0.12:11112<-/172.18.0.3:37746(21): enter state: Sta1 - Idle
+17:32:19.078 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=37756, Session(1798479138712|SSL_NULL_WITH_NULL_NULL)]
+17:32:19.078 DEBUG - /172.18.0.12:11112<-/172.18.0.3:37756(22): enter state: Sta2 - Transport connection open
+17:32:19.079 INFO  - /172.18.0.12:11112<-/172.18.0.3:37756(22): i/o exception: javax.net.ssl.SSLHandshakeException: (protocol_version) Client requested protocol TLSv1.2 is not enabled or supported in server context in State: Sta2 - Transport connection open
+17:32:19.079 INFO  - /172.18.0.12:11112<-/172.18.0.3:37756(22): close SSLSocket[hostname=172.18.0.3, port=37756, Session(1798479138712|SSL_NULL_WITH_NULL_NULL)]
+17:32:19.079 DEBUG - /172.18.0.12:11112<-/172.18.0.3:37756(22): enter state: Sta1 - Idle
+17:32:19.417 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=47944, Session(1798479139078|SSL_NULL_WITH_NULL_NULL)]
+17:32:19.417 DEBUG - /172.18.0.12:11112<-/172.18.0.3:47944(23): enter state: Sta2 - Transport connection open
+17:32:19.419 INFO  - /172.18.0.12:11112<-/172.18.0.3:47944(23): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:19.419 INFO  - /172.18.0.12:11112<-/172.18.0.3:47944(23): close SSLSocket[hostname=172.18.0.3, port=47944, Session(1798479139078|SSL_NULL_WITH_NULL_NULL)]
+17:32:19.419 DEBUG - /172.18.0.12:11112<-/172.18.0.3:47944(23): enter state: Sta1 - Idle
+17:32:19.751 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=47960, Session(1798479139418|SSL_NULL_WITH_NULL_NULL)]
+17:32:19.751 DEBUG - /172.18.0.12:11112<-/172.18.0.3:47960(24): enter state: Sta2 - Transport connection open
+17:32:19.752 INFO  - /172.18.0.12:11112<-/172.18.0.3:47960(24): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:19.753 INFO  - /172.18.0.12:11112<-/172.18.0.3:47960(24): close SSLSocket[hostname=172.18.0.3, port=47960, Session(1798479139418|SSL_NULL_WITH_NULL_NULL)]
+17:32:19.753 DEBUG - /172.18.0.12:11112<-/172.18.0.3:47960(24): enter state: Sta1 - Idle
+17:32:21.286 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=45911, Session(1798479139751|SSL_NULL_WITH_NULL_NULL)]
+17:32:21.286 DEBUG - /172.18.0.12:11112<-/172.18.0.3:45911(25): enter state: Sta2 - Transport connection open
+17:32:21.288 INFO  - /172.18.0.12:11112<-/172.18.0.3:45911(25): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:21.288 INFO  - /172.18.0.12:11112<-/172.18.0.3:45911(25): close SSLSocket[hostname=172.18.0.3, port=45911, Session(1798479139751|SSL_NULL_WITH_NULL_NULL)]
+17:32:21.288 DEBUG - /172.18.0.12:11112<-/172.18.0.3:45911(25): enter state: Sta1 - Idle
+17:32:21.740 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=47962, Session(1798479141288|SSL_NULL_WITH_NULL_NULL)]
+17:32:21.741 DEBUG - /172.18.0.12:11112<-/172.18.0.3:47962(26): enter state: Sta2 - Transport connection open
+17:32:21.742 INFO  - /172.18.0.12:11112<-/172.18.0.3:47962(26): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:21.742 INFO  - /172.18.0.12:11112<-/172.18.0.3:47962(26): close SSLSocket[hostname=172.18.0.3, port=47962, Session(1798479141288|SSL_NULL_WITH_NULL_NULL)]
+17:32:21.742 DEBUG - /172.18.0.12:11112<-/172.18.0.3:47962(26): enter state: Sta1 - Idle
+17:32:22.072 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=47968, Session(1798479141741|SSL_NULL_WITH_NULL_NULL)]
+17:32:22.072 DEBUG - /172.18.0.12:11112<-/172.18.0.3:47968(27): enter state: Sta2 - Transport connection open
+17:32:22.074 INFO  - /172.18.0.12:11112<-/172.18.0.3:47968(27): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:22.074 INFO  - /172.18.0.12:11112<-/172.18.0.3:47968(27): close SSLSocket[hostname=172.18.0.3, port=47968, Session(1798479141741|SSL_NULL_WITH_NULL_NULL)]
+17:32:22.074 DEBUG - /172.18.0.12:11112<-/172.18.0.3:47968(27): enter state: Sta1 - Idle
+17:32:22.405 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=47974, Session(1798479142073|SSL_NULL_WITH_NULL_NULL)]
+17:32:22.406 DEBUG - /172.18.0.12:11112<-/172.18.0.3:47974(28): enter state: Sta2 - Transport connection open
+17:32:22.429 INFO  - /172.18.0.12:11112<-/172.18.0.3:47974(28): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+17:32:22.429 INFO  - /172.18.0.12:11112<-/172.18.0.3:47974(28): close SSLSocket[hostname=172.18.0.3, port=47974, Session(1798479142408|TLS_AES_256_GCM_SHA384)]
+17:32:22.429 DEBUG - /172.18.0.12:11112<-/172.18.0.3:47974(28): enter state: Sta1 - Idle
+17:32:22.763 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=47982, Session(1798479142406|SSL_NULL_WITH_NULL_NULL)]
+17:32:22.763 DEBUG - /172.18.0.12:11112<-/172.18.0.3:47982(29): enter state: Sta2 - Transport connection open
+17:32:22.780 INFO  - /172.18.0.12:11112<-/172.18.0.3:47982(29): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+17:32:22.780 INFO  - /172.18.0.12:11112<-/172.18.0.3:47982(29): close SSLSocket[hostname=172.18.0.3, port=47982, Session(1798479142764|TLS_AES_256_GCM_SHA384)]
+17:32:22.780 DEBUG - /172.18.0.12:11112<-/172.18.0.3:47982(29): enter state: Sta1 - Idle
+17:32:23.122 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=47992, Session(1798479142763|SSL_NULL_WITH_NULL_NULL)]
+17:32:23.123 DEBUG - /172.18.0.12:11112<-/172.18.0.3:47992(30): enter state: Sta2 - Transport connection open
+17:32:23.124 INFO  - /172.18.0.12:11112<-/172.18.0.3:47992(30): i/o exception: javax.net.ssl.SSLHandshakeException: (protocol_version) Client requested protocol TLSv1.2 is not enabled or supported in server context in State: Sta2 - Transport connection open
+17:32:23.124 INFO  - /172.18.0.12:11112<-/172.18.0.3:47992(30): close SSLSocket[hostname=172.18.0.3, port=47992, Session(1798479142763|SSL_NULL_WITH_NULL_NULL)]
+17:32:23.124 DEBUG - /172.18.0.12:11112<-/172.18.0.3:47992(30): enter state: Sta1 - Idle
+17:32:23.456 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=48000, Session(1798479143123|SSL_NULL_WITH_NULL_NULL)]
+17:32:23.456 DEBUG - /172.18.0.12:11112<-/172.18.0.3:48000(31): enter state: Sta2 - Transport connection open
+17:32:23.457 INFO  - /172.18.0.12:11112<-/172.18.0.3:48000(31): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:23.457 INFO  - /172.18.0.12:11112<-/172.18.0.3:48000(31): close SSLSocket[hostname=172.18.0.3, port=48000, Session(1798479143123|SSL_NULL_WITH_NULL_NULL)]
+17:32:23.457 DEBUG - /172.18.0.12:11112<-/172.18.0.3:48000(31): enter state: Sta1 - Idle
+17:32:23.799 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=48016, Session(1798479143456|SSL_NULL_WITH_NULL_NULL)]
+17:32:23.799 DEBUG - /172.18.0.12:11112<-/172.18.0.3:48016(32): enter state: Sta2 - Transport connection open
+17:32:23.800 INFO  - /172.18.0.12:11112<-/172.18.0.3:48016(32): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:23.800 INFO  - /172.18.0.12:11112<-/172.18.0.3:48016(32): close SSLSocket[hostname=172.18.0.3, port=48016, Session(1798479143456|SSL_NULL_WITH_NULL_NULL)]
+17:32:23.800 DEBUG - /172.18.0.12:11112<-/172.18.0.3:48016(32): enter state: Sta1 - Idle
+17:32:25.322 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=42477, Session(1798479143799|SSL_NULL_WITH_NULL_NULL)]
+17:32:25.322 DEBUG - /172.18.0.12:11112<-/172.18.0.3:42477(33): enter state: Sta2 - Transport connection open
+17:32:25.324 INFO  - /172.18.0.12:11112<-/172.18.0.3:42477(33): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:25.324 INFO  - /172.18.0.12:11112<-/172.18.0.3:42477(33): close SSLSocket[hostname=172.18.0.3, port=42477, Session(1798479143799|SSL_NULL_WITH_NULL_NULL)]
+17:32:25.324 DEBUG - /172.18.0.12:11112<-/172.18.0.3:42477(33): enter state: Sta1 - Idle
+17:32:25.794 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=48028, Session(1798479145322|SSL_NULL_WITH_NULL_NULL)]
+17:32:25.794 DEBUG - /172.18.0.12:11112<-/172.18.0.3:48028(34): enter state: Sta2 - Transport connection open
+17:32:25.795 INFO  - /172.18.0.12:11112<-/172.18.0.3:48028(34): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:25.796 INFO  - /172.18.0.12:11112<-/172.18.0.3:48028(34): close SSLSocket[hostname=172.18.0.3, port=48028, Session(1798479145322|SSL_NULL_WITH_NULL_NULL)]
+17:32:25.796 DEBUG - /172.18.0.12:11112<-/172.18.0.3:48028(34): enter state: Sta1 - Idle
+17:32:26.142 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=48038, Session(1798479145794|SSL_NULL_WITH_NULL_NULL)]
+17:32:26.142 DEBUG - /172.18.0.12:11112<-/172.18.0.3:48038(35): enter state: Sta2 - Transport connection open
+17:32:26.144 INFO  - /172.18.0.12:11112<-/172.18.0.3:48038(35): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:26.144 INFO  - /172.18.0.12:11112<-/172.18.0.3:48038(35): close SSLSocket[hostname=172.18.0.3, port=48038, Session(1798479145794|SSL_NULL_WITH_NULL_NULL)]
+17:32:26.144 DEBUG - /172.18.0.12:11112<-/172.18.0.3:48038(35): enter state: Sta1 - Idle
+17:32:26.490 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=48054, Session(1798479146142|SSL_NULL_WITH_NULL_NULL)]
+17:32:26.490 DEBUG - /172.18.0.12:11112<-/172.18.0.3:48054(36): enter state: Sta2 - Transport connection open
+17:32:26.513 INFO  - /172.18.0.12:11112<-/172.18.0.3:48054(36): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+17:32:26.513 INFO  - /172.18.0.12:11112<-/172.18.0.3:48054(36): close SSLSocket[hostname=172.18.0.3, port=48054, Session(1798479146493|TLS_AES_256_GCM_SHA384)]
+17:32:26.513 DEBUG - /172.18.0.12:11112<-/172.18.0.3:48054(36): enter state: Sta1 - Idle
+17:32:26.876 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=48058, Session(1798479146490|SSL_NULL_WITH_NULL_NULL)]
+17:32:26.876 DEBUG - /172.18.0.12:11112<-/172.18.0.3:48058(37): enter state: Sta2 - Transport connection open
+17:32:26.893 INFO  - /172.18.0.12:11112<-/172.18.0.3:48058(37): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+17:32:26.893 INFO  - /172.18.0.12:11112<-/172.18.0.3:48058(37): close SSLSocket[hostname=172.18.0.3, port=48058, Session(1798479146877|TLS_AES_256_GCM_SHA384)]
+17:32:26.894 DEBUG - /172.18.0.12:11112<-/172.18.0.3:48058(37): enter state: Sta1 - Idle
+17:32:27.232 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=48064, Session(1798479146876|SSL_NULL_WITH_NULL_NULL)]
+17:32:27.233 DEBUG - /172.18.0.12:11112<-/172.18.0.3:48064(38): enter state: Sta2 - Transport connection open
+17:32:27.233 INFO  - /172.18.0.12:11112<-/172.18.0.3:48064(38): i/o exception: javax.net.ssl.SSLHandshakeException: (protocol_version) Client requested protocol TLSv1.2 is not enabled or supported in server context in State: Sta2 - Transport connection open
+17:32:27.233 INFO  - /172.18.0.12:11112<-/172.18.0.3:48064(38): close SSLSocket[hostname=172.18.0.3, port=48064, Session(1798479146876|SSL_NULL_WITH_NULL_NULL)]
+17:32:27.233 DEBUG - /172.18.0.12:11112<-/172.18.0.3:48064(38): enter state: Sta1 - Idle
+17:32:27.580 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=48068, Session(1798479147233|SSL_NULL_WITH_NULL_NULL)]
+17:32:27.580 DEBUG - /172.18.0.12:11112<-/172.18.0.3:48068(39): enter state: Sta2 - Transport connection open
+17:32:27.581 INFO  - /172.18.0.12:11112<-/172.18.0.3:48068(39): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:27.581 INFO  - /172.18.0.12:11112<-/172.18.0.3:48068(39): close SSLSocket[hostname=172.18.0.3, port=48068, Session(1798479147233|SSL_NULL_WITH_NULL_NULL)]
+17:32:27.581 DEBUG - /172.18.0.12:11112<-/172.18.0.3:48068(39): enter state: Sta1 - Idle
+17:32:27.920 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=48070, Session(1798479147580|SSL_NULL_WITH_NULL_NULL)]
+17:32:27.920 DEBUG - /172.18.0.12:11112<-/172.18.0.3:48070(40): enter state: Sta2 - Transport connection open
+17:32:27.921 INFO  - /172.18.0.12:11112<-/172.18.0.3:48070(40): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:27.921 INFO  - /172.18.0.12:11112<-/172.18.0.3:48070(40): close SSLSocket[hostname=172.18.0.3, port=48070, Session(1798479147580|SSL_NULL_WITH_NULL_NULL)]
+17:32:27.921 DEBUG - /172.18.0.12:11112<-/172.18.0.3:48070(40): enter state: Sta1 - Idle
+17:32:29.458 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=39099, Session(1798479147920|SSL_NULL_WITH_NULL_NULL)]
+17:32:29.458 DEBUG - /172.18.0.12:11112<-/172.18.0.3:39099(41): enter state: Sta2 - Transport connection open
+17:32:29.460 INFO  - /172.18.0.12:11112<-/172.18.0.3:39099(41): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:29.460 INFO  - /172.18.0.12:11112<-/172.18.0.3:39099(41): close SSLSocket[hostname=172.18.0.3, port=39099, Session(1798479147920|SSL_NULL_WITH_NULL_NULL)]
+17:32:29.460 DEBUG - /172.18.0.12:11112<-/172.18.0.3:39099(41): enter state: Sta1 - Idle
+17:32:29.914 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41052, Session(1798479149459|SSL_NULL_WITH_NULL_NULL)]
+17:32:29.914 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41052(42): enter state: Sta2 - Transport connection open
+17:32:29.915 INFO  - /172.18.0.12:11112<-/172.18.0.3:41052(42): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:29.915 INFO  - /172.18.0.12:11112<-/172.18.0.3:41052(42): close SSLSocket[hostname=172.18.0.3, port=41052, Session(1798479149459|SSL_NULL_WITH_NULL_NULL)]
+17:32:29.915 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41052(42): enter state: Sta1 - Idle
+17:32:30.250 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41058, Session(1798479149914|SSL_NULL_WITH_NULL_NULL)]
+17:32:30.250 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41058(43): enter state: Sta2 - Transport connection open
+17:32:30.251 INFO  - /172.18.0.12:11112<-/172.18.0.3:41058(43): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:30.251 INFO  - /172.18.0.12:11112<-/172.18.0.3:41058(43): close SSLSocket[hostname=172.18.0.3, port=41058, Session(1798479149914|SSL_NULL_WITH_NULL_NULL)]
+17:32:30.251 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41058(43): enter state: Sta1 - Idle
+17:32:30.583 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41066, Session(1798479150250|SSL_NULL_WITH_NULL_NULL)]
+17:32:30.584 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41066(44): enter state: Sta2 - Transport connection open
+17:32:30.604 INFO  - /172.18.0.12:11112<-/172.18.0.3:41066(44): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+17:32:30.604 INFO  - /172.18.0.12:11112<-/172.18.0.3:41066(44): close SSLSocket[hostname=172.18.0.3, port=41066, Session(1798479150585|TLS_AES_256_GCM_SHA384)]
+17:32:30.605 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41066(44): enter state: Sta1 - Idle
+17:32:30.947 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41068, Session(1798479150584|SSL_NULL_WITH_NULL_NULL)]
+17:32:30.948 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41068(45): enter state: Sta2 - Transport connection open
+17:32:30.966 INFO  - /172.18.0.12:11112<-/172.18.0.3:41068(45): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+17:32:30.966 INFO  - /172.18.0.12:11112<-/172.18.0.3:41068(45): close SSLSocket[hostname=172.18.0.3, port=41068, Session(1798479150949|TLS_AES_256_GCM_SHA384)]
+17:32:30.966 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41068(45): enter state: Sta1 - Idle
+17:32:31.310 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41078, Session(1798479150948|SSL_NULL_WITH_NULL_NULL)]
+17:32:31.310 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41078(46): enter state: Sta2 - Transport connection open
+17:32:31.311 INFO  - /172.18.0.12:11112<-/172.18.0.3:41078(46): i/o exception: javax.net.ssl.SSLHandshakeException: (protocol_version) Client requested protocol TLSv1.2 is not enabled or supported in server context in State: Sta2 - Transport connection open
+17:32:31.311 INFO  - /172.18.0.12:11112<-/172.18.0.3:41078(46): close SSLSocket[hostname=172.18.0.3, port=41078, Session(1798479150948|SSL_NULL_WITH_NULL_NULL)]
+17:32:31.311 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41078(46): enter state: Sta1 - Idle
+17:32:31.646 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41080, Session(1798479151311|SSL_NULL_WITH_NULL_NULL)]
+17:32:31.647 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41080(47): enter state: Sta2 - Transport connection open
+17:32:31.648 INFO  - /172.18.0.12:11112<-/172.18.0.3:41080(47): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:31.648 INFO  - /172.18.0.12:11112<-/172.18.0.3:41080(47): close SSLSocket[hostname=172.18.0.3, port=41080, Session(1798479151311|SSL_NULL_WITH_NULL_NULL)]
+17:32:31.648 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41080(47): enter state: Sta1 - Idle
+17:32:31.984 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41094, Session(1798479151647|SSL_NULL_WITH_NULL_NULL)]
+17:32:31.985 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41094(48): enter state: Sta2 - Transport connection open
+17:32:31.989 INFO  - /172.18.0.12:11112<-/172.18.0.3:41094(48): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:31.989 INFO  - /172.18.0.12:11112<-/172.18.0.3:41094(48): close SSLSocket[hostname=172.18.0.3, port=41094, Session(1798479151647|SSL_NULL_WITH_NULL_NULL)]
+17:32:31.989 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41094(48): enter state: Sta1 - Idle
+17:32:32.326 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41106, Session(1798479151985|SSL_NULL_WITH_NULL_NULL)]
+17:32:32.326 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41106(49): enter state: Sta2 - Transport connection open
+17:32:32.340 INFO  - /172.18.0.12:11112<-/172.18.0.3:41106(49): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:32.340 INFO  - /172.18.0.12:11112<-/172.18.0.3:41106(49): close SSLSocket[hostname=172.18.0.3, port=41106, Session(1798479151985|SSL_NULL_WITH_NULL_NULL)]
+17:32:32.340 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41106(49): enter state: Sta1 - Idle
+17:32:32.674 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41122, Session(1798479152326|SSL_NULL_WITH_NULL_NULL)]
+17:32:32.674 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41122(50): enter state: Sta2 - Transport connection open
+17:32:32.676 INFO  - /172.18.0.12:11112<-/172.18.0.3:41122(50): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) Unexpected key_share extension in HelloRetryRequest in State: Sta2 - Transport connection open
+17:32:32.676 INFO  - /172.18.0.12:11112<-/172.18.0.3:41122(50): close SSLSocket[hostname=172.18.0.3, port=41122, Session(1798479152326|SSL_NULL_WITH_NULL_NULL)]
+17:32:32.676 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41122(50): enter state: Sta1 - Idle
+17:32:33.009 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41126, Session(1798479152674|SSL_NULL_WITH_NULL_NULL)]
+17:32:33.010 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41126(51): enter state: Sta2 - Transport connection open
+17:32:33.025 INFO  - /172.18.0.12:11112<-/172.18.0.3:41126(51): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+17:32:33.025 INFO  - /172.18.0.12:11112<-/172.18.0.3:41126(51): close SSLSocket[hostname=172.18.0.3, port=41126, Session(1798479153012|TLS_AES_256_GCM_SHA384)]
+17:32:33.027 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41126(51): enter state: Sta1 - Idle
+17:32:33.366 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41132, Session(1798479153010|SSL_NULL_WITH_NULL_NULL)]
+17:32:33.367 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41132(52): enter state: Sta2 - Transport connection open
+17:32:33.368 INFO  - /172.18.0.12:11112<-/172.18.0.3:41132(52): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:33.368 INFO  - /172.18.0.12:11112<-/172.18.0.3:41132(52): close SSLSocket[hostname=172.18.0.3, port=41132, Session(1798479153010|SSL_NULL_WITH_NULL_NULL)]
+17:32:33.368 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41132(52): enter state: Sta1 - Idle
+17:32:33.710 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41146, Session(1798479153367|SSL_NULL_WITH_NULL_NULL)]
+17:32:33.710 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41146(53): enter state: Sta2 - Transport connection open
+17:32:33.711 INFO  - /172.18.0.12:11112<-/172.18.0.3:41146(53): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:33.711 INFO  - /172.18.0.12:11112<-/172.18.0.3:41146(53): close SSLSocket[hostname=172.18.0.3, port=41146, Session(1798479153367|SSL_NULL_WITH_NULL_NULL)]
+17:32:33.711 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41146(53): enter state: Sta1 - Idle
+17:32:35.224 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=42415, Session(1798479153710|SSL_NULL_WITH_NULL_NULL)]
+17:32:35.225 DEBUG - /172.18.0.12:11112<-/172.18.0.3:42415(54): enter state: Sta2 - Transport connection open
+17:32:35.226 INFO  - /172.18.0.12:11112<-/172.18.0.3:42415(54): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:35.226 INFO  - /172.18.0.12:11112<-/172.18.0.3:42415(54): close SSLSocket[hostname=172.18.0.3, port=42415, Session(1798479153710|SSL_NULL_WITH_NULL_NULL)]
+17:32:35.226 DEBUG - /172.18.0.12:11112<-/172.18.0.3:42415(54): enter state: Sta1 - Idle
+17:32:35.675 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41152, Session(1798479155225|SSL_NULL_WITH_NULL_NULL)]
+17:32:35.676 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41152(55): enter state: Sta2 - Transport connection open
+17:32:35.677 INFO  - /172.18.0.12:11112<-/172.18.0.3:41152(55): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:35.677 INFO  - /172.18.0.12:11112<-/172.18.0.3:41152(55): close SSLSocket[hostname=172.18.0.3, port=41152, Session(1798479155225|SSL_NULL_WITH_NULL_NULL)]
+17:32:35.677 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41152(55): enter state: Sta1 - Idle
+17:32:36.013 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41154, Session(1798479155676|SSL_NULL_WITH_NULL_NULL)]
+17:32:36.013 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41154(56): enter state: Sta2 - Transport connection open
+17:32:36.014 INFO  - /172.18.0.12:11112<-/172.18.0.3:41154(56): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:36.015 INFO  - /172.18.0.12:11112<-/172.18.0.3:41154(56): close SSLSocket[hostname=172.18.0.3, port=41154, Session(1798479155676|SSL_NULL_WITH_NULL_NULL)]
+17:32:36.015 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41154(56): enter state: Sta1 - Idle
+17:32:36.346 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41162, Session(1798479156013|SSL_NULL_WITH_NULL_NULL)]
+17:32:36.346 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41162(57): enter state: Sta2 - Transport connection open
+17:32:36.359 INFO  - /172.18.0.12:11112<-/172.18.0.3:41162(57): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+17:32:36.359 INFO  - /172.18.0.12:11112<-/172.18.0.3:41162(57): close SSLSocket[hostname=172.18.0.3, port=41162, Session(1798479156348|TLS_AES_256_GCM_SHA384)]
+17:32:36.360 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41162(57): enter state: Sta1 - Idle
+17:32:36.690 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41178, Session(1798479156346|SSL_NULL_WITH_NULL_NULL)]
+17:32:36.690 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41178(58): enter state: Sta2 - Transport connection open
+17:32:36.704 INFO  - /172.18.0.12:11112<-/172.18.0.3:41178(58): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+17:32:36.704 INFO  - /172.18.0.12:11112<-/172.18.0.3:41178(58): close SSLSocket[hostname=172.18.0.3, port=41178, Session(1798479156691|TLS_AES_256_GCM_SHA384)]
+17:32:36.704 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41178(58): enter state: Sta1 - Idle
+17:32:37.041 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41194, Session(1798479156691|SSL_NULL_WITH_NULL_NULL)]
+17:32:37.041 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41194(59): enter state: Sta2 - Transport connection open
+17:32:37.042 INFO  - /172.18.0.12:11112<-/172.18.0.3:41194(59): i/o exception: javax.net.ssl.SSLHandshakeException: (protocol_version) Client requested protocol TLSv1.2 is not enabled or supported in server context in State: Sta2 - Transport connection open
+17:32:37.042 INFO  - /172.18.0.12:11112<-/172.18.0.3:41194(59): close SSLSocket[hostname=172.18.0.3, port=41194, Session(1798479156691|SSL_NULL_WITH_NULL_NULL)]
+17:32:37.042 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41194(59): enter state: Sta1 - Idle
+17:32:37.373 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41202, Session(1798479157041|SSL_NULL_WITH_NULL_NULL)]
+17:32:37.373 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41202(60): enter state: Sta2 - Transport connection open
+17:32:37.374 INFO  - /172.18.0.12:11112<-/172.18.0.3:41202(60): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:37.374 INFO  - /172.18.0.12:11112<-/172.18.0.3:41202(60): close SSLSocket[hostname=172.18.0.3, port=41202, Session(1798479157041|SSL_NULL_WITH_NULL_NULL)]
+17:32:37.374 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41202(60): enter state: Sta1 - Idle
+17:32:37.704 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41214, Session(1798479157373|SSL_NULL_WITH_NULL_NULL)]
+17:32:37.704 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41214(61): enter state: Sta2 - Transport connection open
+17:32:37.708 INFO  - /172.18.0.12:11112<-/172.18.0.3:41214(61): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:37.708 INFO  - /172.18.0.12:11112<-/172.18.0.3:41214(61): close SSLSocket[hostname=172.18.0.3, port=41214, Session(1798479157373|SSL_NULL_WITH_NULL_NULL)]
+17:32:37.708 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41214(61): enter state: Sta1 - Idle
+17:32:38.038 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41226, Session(1798479157704|SSL_NULL_WITH_NULL_NULL)]
+17:32:38.038 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41226(62): enter state: Sta2 - Transport connection open
+17:32:38.052 INFO  - /172.18.0.12:11112<-/172.18.0.3:41226(62): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:38.052 INFO  - /172.18.0.12:11112<-/172.18.0.3:41226(62): close SSLSocket[hostname=172.18.0.3, port=41226, Session(1798479157704|SSL_NULL_WITH_NULL_NULL)]
+17:32:38.052 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41226(62): enter state: Sta1 - Idle
+17:32:38.387 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41228, Session(1798479158038|SSL_NULL_WITH_NULL_NULL)]
+17:32:38.387 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41228(63): enter state: Sta2 - Transport connection open
+17:32:38.389 INFO  - /172.18.0.12:11112<-/172.18.0.3:41228(63): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) Unexpected key_share extension in HelloRetryRequest in State: Sta2 - Transport connection open
+17:32:38.389 INFO  - /172.18.0.12:11112<-/172.18.0.3:41228(63): close SSLSocket[hostname=172.18.0.3, port=41228, Session(1798479158038|SSL_NULL_WITH_NULL_NULL)]
+17:32:38.389 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41228(63): enter state: Sta1 - Idle
+17:32:38.719 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41244, Session(1798479158387|SSL_NULL_WITH_NULL_NULL)]
+17:32:38.720 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41244(64): enter state: Sta2 - Transport connection open
+17:32:38.736 INFO  - /172.18.0.12:11112<-/172.18.0.3:41244(64): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+17:32:38.736 INFO  - /172.18.0.12:11112<-/172.18.0.3:41244(64): close SSLSocket[hostname=172.18.0.3, port=41244, Session(1798479158723|TLS_AES_256_GCM_SHA384)]
+17:32:38.736 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41244(64): enter state: Sta1 - Idle
+17:32:39.081 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=41256, Session(1798479158720|SSL_NULL_WITH_NULL_NULL)]
+17:32:39.081 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41256(65): enter state: Sta2 - Transport connection open
+17:32:39.082 INFO  - /172.18.0.12:11112<-/172.18.0.3:41256(65): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:39.082 INFO  - /172.18.0.12:11112<-/172.18.0.3:41256(65): close SSLSocket[hostname=172.18.0.3, port=41256, Session(1798479158720|SSL_NULL_WITH_NULL_NULL)]
+17:32:39.082 DEBUG - /172.18.0.12:11112<-/172.18.0.3:41256(65): enter state: Sta1 - Idle
+17:32:39.413 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=49842, Session(1798479159081|SSL_NULL_WITH_NULL_NULL)]
+17:32:39.413 DEBUG - /172.18.0.12:11112<-/172.18.0.3:49842(66): enter state: Sta2 - Transport connection open
+17:32:39.414 INFO  - /172.18.0.12:11112<-/172.18.0.3:49842(66): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:39.414 INFO  - /172.18.0.12:11112<-/172.18.0.3:49842(66): close SSLSocket[hostname=172.18.0.3, port=49842, Session(1798479159081|SSL_NULL_WITH_NULL_NULL)]
+17:32:39.415 DEBUG - /172.18.0.12:11112<-/172.18.0.3:49842(66): enter state: Sta1 - Idle
+17:32:40.927 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=45593, Session(1798479159414|SSL_NULL_WITH_NULL_NULL)]
+17:32:40.928 DEBUG - /172.18.0.12:11112<-/172.18.0.3:45593(67): enter state: Sta2 - Transport connection open
+17:32:40.929 INFO  - /172.18.0.12:11112<-/172.18.0.3:45593(67): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:40.929 INFO  - /172.18.0.12:11112<-/172.18.0.3:45593(67): close SSLSocket[hostname=172.18.0.3, port=45593, Session(1798479159414|SSL_NULL_WITH_NULL_NULL)]
+17:32:40.929 DEBUG - /172.18.0.12:11112<-/172.18.0.3:45593(67): enter state: Sta1 - Idle
+17:32:41.374 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=49858, Session(1798479160928|SSL_NULL_WITH_NULL_NULL)]
+17:32:41.374 DEBUG - /172.18.0.12:11112<-/172.18.0.3:49858(68): enter state: Sta2 - Transport connection open
+17:32:41.375 INFO  - /172.18.0.12:11112<-/172.18.0.3:49858(68): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:41.375 INFO  - /172.18.0.12:11112<-/172.18.0.3:49858(68): close SSLSocket[hostname=172.18.0.3, port=49858, Session(1798479160928|SSL_NULL_WITH_NULL_NULL)]
+17:32:41.375 DEBUG - /172.18.0.12:11112<-/172.18.0.3:49858(68): enter state: Sta1 - Idle
+17:32:41.705 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=49860, Session(1798479161374|SSL_NULL_WITH_NULL_NULL)]
+17:32:41.705 DEBUG - /172.18.0.12:11112<-/172.18.0.3:49860(69): enter state: Sta2 - Transport connection open
+17:32:41.706 INFO  - /172.18.0.12:11112<-/172.18.0.3:49860(69): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:41.707 INFO  - /172.18.0.12:11112<-/172.18.0.3:49860(69): close SSLSocket[hostname=172.18.0.3, port=49860, Session(1798479161374|SSL_NULL_WITH_NULL_NULL)]
+17:32:41.707 DEBUG - /172.18.0.12:11112<-/172.18.0.3:49860(69): enter state: Sta1 - Idle
+17:32:42.044 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=49866, Session(1798479161705|SSL_NULL_WITH_NULL_NULL)]
+17:32:42.044 DEBUG - /172.18.0.12:11112<-/172.18.0.3:49866(70): enter state: Sta2 - Transport connection open
+17:32:42.058 INFO  - /172.18.0.12:11112<-/172.18.0.3:49866(70): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+17:32:42.059 INFO  - /172.18.0.12:11112<-/172.18.0.3:49866(70): close SSLSocket[hostname=172.18.0.3, port=49866, Session(1798479162045|TLS_AES_256_GCM_SHA384)]
+17:32:42.059 DEBUG - /172.18.0.12:11112<-/172.18.0.3:49866(70): enter state: Sta1 - Idle
+17:32:42.394 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=49872, Session(1798479162044|SSL_NULL_WITH_NULL_NULL)]
+17:32:42.395 DEBUG - /172.18.0.12:11112<-/172.18.0.3:49872(71): enter state: Sta2 - Transport connection open
+17:32:42.408 INFO  - /172.18.0.12:11112<-/172.18.0.3:49872(71): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+17:32:42.408 INFO  - /172.18.0.12:11112<-/172.18.0.3:49872(71): close SSLSocket[hostname=172.18.0.3, port=49872, Session(1798479162395|TLS_AES_256_GCM_SHA384)]
+17:32:42.408 DEBUG - /172.18.0.12:11112<-/172.18.0.3:49872(71): enter state: Sta1 - Idle
+17:32:42.749 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=49884, Session(1798479162395|SSL_NULL_WITH_NULL_NULL)]
+17:32:42.749 DEBUG - /172.18.0.12:11112<-/172.18.0.3:49884(72): enter state: Sta2 - Transport connection open
+17:32:42.749 INFO  - /172.18.0.12:11112<-/172.18.0.3:49884(72): i/o exception: javax.net.ssl.SSLHandshakeException: (protocol_version) Client requested protocol TLSv1.2 is not enabled or supported in server context in State: Sta2 - Transport connection open
+17:32:42.749 INFO  - /172.18.0.12:11112<-/172.18.0.3:49884(72): close SSLSocket[hostname=172.18.0.3, port=49884, Session(1798479162395|SSL_NULL_WITH_NULL_NULL)]
+17:32:42.749 DEBUG - /172.18.0.12:11112<-/172.18.0.3:49884(72): enter state: Sta1 - Idle
+17:32:43.089 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=49894, Session(1798479162749|SSL_NULL_WITH_NULL_NULL)]
+17:32:43.089 DEBUG - /172.18.0.12:11112<-/172.18.0.3:49894(73): enter state: Sta2 - Transport connection open
+17:32:43.090 INFO  - /172.18.0.12:11112<-/172.18.0.3:49894(73): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:43.090 INFO  - /172.18.0.12:11112<-/172.18.0.3:49894(73): close SSLSocket[hostname=172.18.0.3, port=49894, Session(1798479162749|SSL_NULL_WITH_NULL_NULL)]
+17:32:43.090 DEBUG - /172.18.0.12:11112<-/172.18.0.3:49894(73): enter state: Sta1 - Idle
+17:32:43.429 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=49906, Session(1798479163089|SSL_NULL_WITH_NULL_NULL)]
+17:32:43.429 DEBUG - /172.18.0.12:11112<-/172.18.0.3:49906(74): enter state: Sta2 - Transport connection open
+17:32:43.433 INFO  - /172.18.0.12:11112<-/172.18.0.3:49906(74): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:43.433 INFO  - /172.18.0.12:11112<-/172.18.0.3:49906(74): close SSLSocket[hostname=172.18.0.3, port=49906, Session(1798479163089|SSL_NULL_WITH_NULL_NULL)]
+17:32:43.433 DEBUG - /172.18.0.12:11112<-/172.18.0.3:49906(74): enter state: Sta1 - Idle
+17:32:43.769 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=49920, Session(1798479163429|SSL_NULL_WITH_NULL_NULL)]
+17:32:43.769 DEBUG - /172.18.0.12:11112<-/172.18.0.3:49920(75): enter state: Sta2 - Transport connection open
+17:32:43.784 INFO  - /172.18.0.12:11112<-/172.18.0.3:49920(75): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:43.784 INFO  - /172.18.0.12:11112<-/172.18.0.3:49920(75): close SSLSocket[hostname=172.18.0.3, port=49920, Session(1798479163429|SSL_NULL_WITH_NULL_NULL)]
+17:32:43.784 DEBUG - /172.18.0.12:11112<-/172.18.0.3:49920(75): enter state: Sta1 - Idle
+17:32:44.122 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=49936, Session(1798479163770|SSL_NULL_WITH_NULL_NULL)]
+17:32:44.122 DEBUG - /172.18.0.12:11112<-/172.18.0.3:49936(76): enter state: Sta2 - Transport connection open
+17:32:44.124 INFO  - /172.18.0.12:11112<-/172.18.0.3:49936(76): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) Unexpected key_share extension in HelloRetryRequest in State: Sta2 - Transport connection open
+17:32:44.124 INFO  - /172.18.0.12:11112<-/172.18.0.3:49936(76): close SSLSocket[hostname=172.18.0.3, port=49936, Session(1798479163770|SSL_NULL_WITH_NULL_NULL)]
+17:32:44.124 DEBUG - /172.18.0.12:11112<-/172.18.0.3:49936(76): enter state: Sta1 - Idle
+17:32:44.462 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=49946, Session(1798479164122|SSL_NULL_WITH_NULL_NULL)]
+17:32:44.462 DEBUG - /172.18.0.12:11112<-/172.18.0.3:49946(77): enter state: Sta2 - Transport connection open
+17:32:44.476 INFO  - /172.18.0.12:11112<-/172.18.0.3:49946(77): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+17:32:44.477 INFO  - /172.18.0.12:11112<-/172.18.0.3:49946(77): close SSLSocket[hostname=172.18.0.3, port=49946, Session(1798479164464|TLS_AES_256_GCM_SHA384)]
+17:32:44.477 DEBUG - /172.18.0.12:11112<-/172.18.0.3:49946(77): enter state: Sta1 - Idle
+17:32:44.811 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=49960, Session(1798479164462|SSL_NULL_WITH_NULL_NULL)]
+17:32:44.812 DEBUG - /172.18.0.12:11112<-/172.18.0.3:49960(78): enter state: Sta2 - Transport connection open
+17:32:44.813 INFO  - /172.18.0.12:11112<-/172.18.0.3:49960(78): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:44.813 INFO  - /172.18.0.12:11112<-/172.18.0.3:49960(78): close SSLSocket[hostname=172.18.0.3, port=49960, Session(1798479164462|SSL_NULL_WITH_NULL_NULL)]
+17:32:44.813 DEBUG - /172.18.0.12:11112<-/172.18.0.3:49960(78): enter state: Sta1 - Idle
+17:32:45.149 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=49970, Session(1798479164812|SSL_NULL_WITH_NULL_NULL)]
+17:32:45.150 DEBUG - /172.18.0.12:11112<-/172.18.0.3:49970(79): enter state: Sta2 - Transport connection open
+17:32:45.151 INFO  - /172.18.0.12:11112<-/172.18.0.3:49970(79): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:45.151 INFO  - /172.18.0.12:11112<-/172.18.0.3:49970(79): close SSLSocket[hostname=172.18.0.3, port=49970, Session(1798479164812|SSL_NULL_WITH_NULL_NULL)]
+17:32:45.151 DEBUG - /172.18.0.12:11112<-/172.18.0.3:49970(79): enter state: Sta1 - Idle
+17:32:46.695 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=35599, Session(1798479165150|SSL_NULL_WITH_NULL_NULL)]
+17:32:46.695 DEBUG - /172.18.0.12:11112<-/172.18.0.3:35599(80): enter state: Sta2 - Transport connection open
+17:32:46.696 INFO  - /172.18.0.12:11112<-/172.18.0.3:35599(80): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:46.696 INFO  - /172.18.0.12:11112<-/172.18.0.3:35599(80): close SSLSocket[hostname=172.18.0.3, port=35599, Session(1798479165150|SSL_NULL_WITH_NULL_NULL)]
+17:32:46.696 DEBUG - /172.18.0.12:11112<-/172.18.0.3:35599(80): enter state: Sta1 - Idle
+17:32:47.159 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=49984, Session(1798479166695|SSL_NULL_WITH_NULL_NULL)]
+17:32:47.159 DEBUG - /172.18.0.12:11112<-/172.18.0.3:49984(81): enter state: Sta2 - Transport connection open
+17:32:47.160 INFO  - /172.18.0.12:11112<-/172.18.0.3:49984(81): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:47.161 INFO  - /172.18.0.12:11112<-/172.18.0.3:49984(81): close SSLSocket[hostname=172.18.0.3, port=49984, Session(1798479166695|SSL_NULL_WITH_NULL_NULL)]
+17:32:47.161 DEBUG - /172.18.0.12:11112<-/172.18.0.3:49984(81): enter state: Sta1 - Idle
+17:32:47.495 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=49998, Session(1798479167159|SSL_NULL_WITH_NULL_NULL)]
+17:32:47.495 DEBUG - /172.18.0.12:11112<-/172.18.0.3:49998(82): enter state: Sta2 - Transport connection open
+17:32:47.497 INFO  - /172.18.0.12:11112<-/172.18.0.3:49998(82): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:47.497 INFO  - /172.18.0.12:11112<-/172.18.0.3:49998(82): close SSLSocket[hostname=172.18.0.3, port=49998, Session(1798479167159|SSL_NULL_WITH_NULL_NULL)]
+17:32:47.497 DEBUG - /172.18.0.12:11112<-/172.18.0.3:49998(82): enter state: Sta1 - Idle
+17:32:47.836 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=50006, Session(1798479167495|SSL_NULL_WITH_NULL_NULL)]
+17:32:47.837 DEBUG - /172.18.0.12:11112<-/172.18.0.3:50006(83): enter state: Sta2 - Transport connection open
+17:32:47.850 INFO  - /172.18.0.12:11112<-/172.18.0.3:50006(83): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+17:32:47.850 INFO  - /172.18.0.12:11112<-/172.18.0.3:50006(83): close SSLSocket[hostname=172.18.0.3, port=50006, Session(1798479167838|TLS_AES_256_GCM_SHA384)]
+17:32:47.850 DEBUG - /172.18.0.12:11112<-/172.18.0.3:50006(83): enter state: Sta1 - Idle
+17:32:48.192 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=50014, Session(1798479167837|SSL_NULL_WITH_NULL_NULL)]
+17:32:48.192 DEBUG - /172.18.0.12:11112<-/172.18.0.3:50014(84): enter state: Sta2 - Transport connection open
+17:32:48.204 INFO  - /172.18.0.12:11112<-/172.18.0.3:50014(84): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+17:32:48.204 INFO  - /172.18.0.12:11112<-/172.18.0.3:50014(84): close SSLSocket[hostname=172.18.0.3, port=50014, Session(1798479168192|TLS_AES_256_GCM_SHA384)]
+17:32:48.204 DEBUG - /172.18.0.12:11112<-/172.18.0.3:50014(84): enter state: Sta1 - Idle
+17:32:48.544 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=50020, Session(1798479168192|SSL_NULL_WITH_NULL_NULL)]
+17:32:48.544 DEBUG - /172.18.0.12:11112<-/172.18.0.3:50020(85): enter state: Sta2 - Transport connection open
+17:32:48.544 INFO  - /172.18.0.12:11112<-/172.18.0.3:50020(85): i/o exception: javax.net.ssl.SSLHandshakeException: (protocol_version) Client requested protocol TLSv1.2 is not enabled or supported in server context in State: Sta2 - Transport connection open
+17:32:48.544 INFO  - /172.18.0.12:11112<-/172.18.0.3:50020(85): close SSLSocket[hostname=172.18.0.3, port=50020, Session(1798479168192|SSL_NULL_WITH_NULL_NULL)]
+17:32:48.544 DEBUG - /172.18.0.12:11112<-/172.18.0.3:50020(85): enter state: Sta1 - Idle
+17:32:48.874 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=50030, Session(1798479168544|SSL_NULL_WITH_NULL_NULL)]
+17:32:48.874 DEBUG - /172.18.0.12:11112<-/172.18.0.3:50030(86): enter state: Sta2 - Transport connection open
+17:32:48.875 INFO  - /172.18.0.12:11112<-/172.18.0.3:50030(86): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:48.875 INFO  - /172.18.0.12:11112<-/172.18.0.3:50030(86): close SSLSocket[hostname=172.18.0.3, port=50030, Session(1798479168544|SSL_NULL_WITH_NULL_NULL)]
+17:32:48.875 DEBUG - /172.18.0.12:11112<-/172.18.0.3:50030(86): enter state: Sta1 - Idle
+17:32:49.211 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=52308, Session(1798479168874|SSL_NULL_WITH_NULL_NULL)]
+17:32:49.211 DEBUG - /172.18.0.12:11112<-/172.18.0.3:52308(87): enter state: Sta2 - Transport connection open
+17:32:49.215 INFO  - /172.18.0.12:11112<-/172.18.0.3:52308(87): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:49.215 INFO  - /172.18.0.12:11112<-/172.18.0.3:52308(87): close SSLSocket[hostname=172.18.0.3, port=52308, Session(1798479168874|SSL_NULL_WITH_NULL_NULL)]
+17:32:49.215 DEBUG - /172.18.0.12:11112<-/172.18.0.3:52308(87): enter state: Sta1 - Idle
+17:32:49.552 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=52320, Session(1798479169211|SSL_NULL_WITH_NULL_NULL)]
+17:32:49.552 DEBUG - /172.18.0.12:11112<-/172.18.0.3:52320(88): enter state: Sta2 - Transport connection open
+17:32:49.565 INFO  - /172.18.0.12:11112<-/172.18.0.3:52320(88): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:49.566 INFO  - /172.18.0.12:11112<-/172.18.0.3:52320(88): close SSLSocket[hostname=172.18.0.3, port=52320, Session(1798479169211|SSL_NULL_WITH_NULL_NULL)]
+17:32:49.566 DEBUG - /172.18.0.12:11112<-/172.18.0.3:52320(88): enter state: Sta1 - Idle
+17:32:49.903 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=52336, Session(1798479169552|SSL_NULL_WITH_NULL_NULL)]
+17:32:49.903 DEBUG - /172.18.0.12:11112<-/172.18.0.3:52336(89): enter state: Sta2 - Transport connection open
+17:32:49.905 INFO  - /172.18.0.12:11112<-/172.18.0.3:52336(89): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) Unexpected key_share extension in HelloRetryRequest in State: Sta2 - Transport connection open
+17:32:49.905 INFO  - /172.18.0.12:11112<-/172.18.0.3:52336(89): close SSLSocket[hostname=172.18.0.3, port=52336, Session(1798479169552|SSL_NULL_WITH_NULL_NULL)]
+17:32:49.905 DEBUG - /172.18.0.12:11112<-/172.18.0.3:52336(89): enter state: Sta1 - Idle
+17:32:50.238 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=52352, Session(1798479169903|SSL_NULL_WITH_NULL_NULL)]
+17:32:50.238 DEBUG - /172.18.0.12:11112<-/172.18.0.3:52352(90): enter state: Sta2 - Transport connection open
+17:32:50.251 INFO  - /172.18.0.12:11112<-/172.18.0.3:52352(90): i/o exception: java.io.EOFException in State: Sta2 - Transport connection open
+17:32:50.251 INFO  - /172.18.0.12:11112<-/172.18.0.3:52352(90): close SSLSocket[hostname=172.18.0.3, port=52352, Session(1798479170239|TLS_AES_256_GCM_SHA384)]
+17:32:50.251 DEBUG - /172.18.0.12:11112<-/172.18.0.3:52352(90): enter state: Sta1 - Idle
+17:32:50.587 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=52366, Session(1798479170238|SSL_NULL_WITH_NULL_NULL)]
+17:32:50.587 DEBUG - /172.18.0.12:11112<-/172.18.0.3:52366(91): enter state: Sta2 - Transport connection open
+17:32:50.588 INFO  - /172.18.0.12:11112<-/172.18.0.3:52366(91): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:50.588 INFO  - /172.18.0.12:11112<-/172.18.0.3:52366(91): close SSLSocket[hostname=172.18.0.3, port=52366, Session(1798479170238|SSL_NULL_WITH_NULL_NULL)]
+17:32:50.588 DEBUG - /172.18.0.12:11112<-/172.18.0.3:52366(91): enter state: Sta1 - Idle
+17:32:50.922 INFO  - Accept connection SSLSocket[hostname=172.18.0.3, port=52380, Session(1798479170587|SSL_NULL_WITH_NULL_NULL)]
+17:32:50.922 DEBUG - /172.18.0.12:11112<-/172.18.0.3:52380(92): enter state: Sta2 - Transport connection open
+17:32:50.923 INFO  - /172.18.0.12:11112<-/172.18.0.3:52380(92): i/o exception: javax.net.ssl.SSLProtocolException: (unexpected_message) No common named group in State: Sta2 - Transport connection open
+17:32:50.923 INFO  - /172.18.0.12:11112<-/172.18.0.3:52380(92): close SSLSocket[hostname=172.18.0.3, port=52380, Session(1798479170587|SSL_NULL_WITH_NULL_NULL)]
+17:32:50.923 DEBUG - /172.18.0.12:11112<-/172.18.0.3:52380(92): enter state: Sta1 - Idle
+NOTE: Picked up JDK_JAVA_OPTIONS: -Djdk.tls.namedGroups=SecP384r1MLKEM1024

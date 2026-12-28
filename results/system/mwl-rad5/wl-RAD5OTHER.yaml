@@ -1,0 +1,5 @@
+name: wl-RAD5OTHER
+target: wl-lab
+timeout: 10s
+steps:
+  - {id: q, type: mwl, station_aet: RAD5OTHER, start_date: 20261223, min_items: 1, profile: ihe-rad-5}

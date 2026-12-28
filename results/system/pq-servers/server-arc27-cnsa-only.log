@@ -1,0 +1,120 @@
+'/docker-entrypoint.d/configuration/dcm4chee-arc-logstash.xml' -> '/opt/wildfly/standalone/configuration/dcm4chee-arc-logstash.xml'
+'/docker-entrypoint.d/configuration/dcm4chee-arc-ui-logstash.xml' -> '/opt/wildfly/standalone/configuration/dcm4chee-arc-ui-logstash.xml'
+'/docker-entrypoint.d/configuration/dcm4chee-arc-ui.xml' -> '/opt/wildfly/standalone/configuration/dcm4chee-arc-ui.xml'
+'/docker-entrypoint.d/configuration/dcm4chee-arc.xml' -> '/opt/wildfly/standalone/configuration/dcm4chee-arc.xml'
+'/docker-entrypoint.d/configuration/standalone-full-ha.xml' -> '/opt/wildfly/standalone/configuration/standalone-full-ha.xml'
+'/docker-entrypoint.d/configuration/standalone-full.xml' -> '/opt/wildfly/standalone/configuration/standalone-full.xml'
+'/docker-entrypoint.d/configuration/standalone-ha.xml' -> '/opt/wildfly/standalone/configuration/standalone-ha.xml'
+'/docker-entrypoint.d/configuration/standalone-load-balancer.xml' -> '/opt/wildfly/standalone/configuration/standalone-load-balancer.xml'
+'/docker-entrypoint.d/configuration/standalone-microprofile-ha.xml' -> '/opt/wildfly/standalone/configuration/standalone-microprofile-ha.xml'
+'/docker-entrypoint.d/configuration/standalone-microprofile.xml' -> '/opt/wildfly/standalone/configuration/standalone-microprofile.xml'
+'/docker-entrypoint.d/configuration/standalone.xml' -> '/opt/wildfly/standalone/configuration/standalone.xml'
+'/docker-entrypoint.d/configuration/application-roles.properties' -> '/opt/wildfly/standalone/configuration/application-roles.properties'
+'/docker-entrypoint.d/configuration/application-users.properties' -> '/opt/wildfly/standalone/configuration/application-users.properties'
+'/docker-entrypoint.d/configuration/logging.properties' -> '/opt/wildfly/standalone/configuration/logging.properties'
+'/docker-entrypoint.d/configuration/mgmt-groups.properties' -> '/opt/wildfly/standalone/configuration/mgmt-groups.properties'
+'/docker-entrypoint.d/configuration/mgmt-users.properties' -> '/opt/wildfly/standalone/configuration/mgmt-users.properties'
+'/docker-entrypoint.d/configuration/dcm4chee-arc' -> '/opt/wildfly/standalone/configuration/dcm4chee-arc'
+'/docker-entrypoint.d/configuration/dcm4chee-arc/ldap.properties' -> '/opt/wildfly/standalone/configuration/dcm4chee-arc/ldap.properties'
+'/docker-entrypoint.d/configuration/keystores' -> '/opt/wildfly/standalone/configuration/keystores'
+'/docker-entrypoint.d/configuration/keystores/cacerts.p12' -> '/opt/wildfly/standalone/configuration/keystores/cacerts.p12'
+'/docker-entrypoint.d/configuration/keystores/key.p12' -> '/opt/wildfly/standalone/configuration/keystores/key.p12'
+'/docker-entrypoint.d/configuration/resources' -> '/opt/wildfly/standalone/configuration/resources'
+'/docker-entrypoint.d/configuration/resources/img' -> '/opt/wildfly/standalone/configuration/resources/img'
+'/docker-entrypoint.d/configuration/resources/img/bg.jpg' -> '/opt/wildfly/standalone/configuration/resources/img/bg.jpg'
+'/docker-entrypoint.d/configuration/resources/img/logo.png' -> '/opt/wildfly/standalone/configuration/resources/img/logo.png'
+'/docker-entrypoint.d/deployments' -> '/opt/wildfly/standalone/deployments'
+'/docker-entrypoint.d/deployments/README.txt' -> '/opt/wildfly/standalone/deployments/README.txt'
+'/docker-entrypoint.d/deployments/dcm4chee-arc-ear-5.36.0-psql.ear' -> '/opt/wildfly/standalone/deployments/dcm4chee-arc-ear-5.36.0-psql.ear'
+'/docker-entrypoint.d/deployments/dcm4chee-arc-ui2-5.36.0.war' -> '/opt/wildfly/standalone/deployments/dcm4chee-arc-ui2-5.36.0.war'
+chown -R wildfly:wildfly /opt/wildfly/standalone
+Waiting for ldap.test:389 ...
+done
+Waiting for db-arc27-cnsa-only.test:5432 ...
+done
+Starting Wildfly 42.0.0.Final
+=========================================================================
+
+  JBoss Bootstrap Environment
+
+  JBOSS_HOME: /opt/wildfly
+
+  JAVA: /opt/jdk/bin/java
+
+  JAVA_OPTS:  @"/opt/wildfly/bin/jdk.serialFilter" -Xms64m -Xmx512m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true  --add-exports=java.desktop/sun.awt=ALL-UNNAMED --add-exports=java.naming/com.sun.jndi.ldap=ALL-UNNAMED --add-exports=java.naming/com.sun.jndi.url.ldap=ALL-UNNAMED --add-exports=java.naming/com.sun.jndi.url.ldaps=ALL-UNNAMED --add-exports=jdk.naming.dns/com.sun.jndi.dns=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.security=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/sun.reflect.annotation=ALL-UNNAMED --add-opens=java.management/javax.management=ALL-UNNAMED --add-opens=java.naming/javax.naming=ALL-UNNAMED
+
+=========================================================================
+
+[0m17:40:35,903 INFO  [org.jboss.modules] (main) JBoss Modules version 2.1.6.Final
+[0m[0m17:40:37,563 INFO  [org.jboss.msc] (main) JBoss MSC version 1.5.6.Final
+[0m[0m17:40:37,901 INFO  [org.jboss.as] (MSC service thread 1-3) WFLYSRV0049: WildFly 42.0.0.Final (WildFly Core 34.0.0.Final) starting
+[0m[0m17:40:40,082 INFO  [org.wildfly.security] (Controller Boot Thread) ELY00001: WildFly Elytron version 2.9.4.Final
+[0m[0m17:40:41,611 INFO  [org.jboss.as.repository] (ServerService Thread Pool -- 12) WFLYDR0001: Content added at location /opt/wildfly/standalone/data/content/7d/11fcb12e657c82a5fe09e158673d233b6700ed/content
+[0m[0m17:40:41,794 INFO  [org.jboss.as.repository] (ServerService Thread Pool -- 12) WFLYDR0001: Content added at location /opt/wildfly/standalone/data/content/93/8dc5c58ea1687865cb7c481bcc594297f3a116/content
+[0m[0m17:40:41,839 INFO  [org.jboss.as.server] (Controller Boot Thread) WFLYSRV0041: Creating http management service using socket-binding (management-http) and secure-socket-binding (management-https)
+[0m[0m17:40:41,868 INFO  [org.xnio] (MSC service thread 1-4) XNIO version 3.8.16.Final
+[0m[0m17:40:41,889 INFO  [org.xnio.nio] (MSC service thread 1-4) XNIO NIO Implementation Version 3.8.16.Final
+[0m[0m17:40:42,011 INFO  [org.wildfly.extension.elytron.oidc._private] (ServerService Thread Pool -- 54) WFLYOIDC0001: Activating WildFly Elytron OIDC Subsystem
+[0m[0m17:40:42,028 INFO  [org.jboss.as.clustering.infinispan] (ServerService Thread Pool -- 56) WFLYCLINF0001: Activating Infinispan subsystem.
+[0m[0m17:40:42,044 INFO  [org.wildfly.extension.health] (ServerService Thread Pool -- 55) WFLYHEALTH0001: Activating Base Health Subsystem
+[0m[0m17:40:42,052 INFO  [org.jboss.as.jaxrs] (ServerService Thread Pool -- 59) WFLYRS0016: RESTEasy version 7.0.5.Final
+[0m[0m17:40:42,200 INFO  [org.jboss.as.jsf] (ServerService Thread Pool -- 64) WFLYJSF0007: Activated the following Jakarta Server Faces Implementations: [main]
+[0m[0m17:40:42,205 INFO  [org.wildfly.extension.microprofile.jwt.smallrye] (ServerService Thread Pool -- 68) WFLYJWT0001: Activating MicroProfile JWT Subsystem
+[0m[33m17:40:42,222 WARN  [org.jboss.as.txn] (ServerService Thread Pool -- 75) WFLYTX0013: The node-identifier attribute on the /subsystem=transactions is set to the default value. This is a danger for environments running multiple servers. Please make sure the attribute value is unique.
+[0m[0m17:40:42,228 INFO  [org.jboss.as.naming] (ServerService Thread Pool -- 69) WFLYNAM0001: Activating Naming Subsystem
+[0m[0m17:40:42,273 INFO  [org.jboss.remoting] (MSC service thread 1-2) JBoss Remoting version 5.0.32.Final
+[0m[0m17:40:42,277 INFO  [org.wildfly.extension.microprofile.config.smallrye] (ServerService Thread Pool -- 67) WFLYCONF0001: Activating MicroProfile Config Subsystem
+[0m[0m17:40:42,291 INFO  [org.wildfly.extension.io] (ServerService Thread Pool -- 57) WFLYIO001: Worker 'default' has auto-configured to 8 IO threads with 64 max task threads based on your 4 available processors
+[0m[0m17:40:42,318 INFO  [org.jboss.as.webservices] (ServerService Thread Pool -- 77) WFLYWS0002: Activating WebServices Extension
+[0m[0m17:40:42,355 INFO  [org.wildfly.extension.metrics] (ServerService Thread Pool -- 66) WFLYMETRICS0001: Activating Base Metrics Subsystem
+[0m[0m17:40:42,392 INFO  [org.jboss.as.connector] (MSC service thread 1-3) WFLYJCA0009: Starting Jakarta Connectors Subsystem (WildFly/IronJacamar 3.0.22.Final)
+[0m[0m17:40:42,435 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-9) WFLYSRV0027: Starting deployment of "dcm4chee-arc-ui2-5.36.0.war" (runtime-name: "dcm4chee-arc-ui2-5.36.0.war")
+[0m[0m17:40:42,439 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-4) WFLYSRV0027: Starting deployment of "dcm4chee-arc-ear-5.36.0-psql.ear" (runtime-name: "dcm4chee-arc-ear-5.36.0-psql.ear")
+[0m[0m17:40:42,514 INFO  [org.jboss.as.naming] (MSC service thread 1-7) WFLYNAM0003: Starting Naming Service
+[0m[0m17:40:42,532 INFO  [org.jboss.as.mail.extension] (MSC service thread 1-5) WFLYMAIL0001: Bound mail session [java:jboss/mail/Default]
+[0m[0m17:40:42,696 INFO  [org.jboss.as.connector.subsystems.datasources] (ServerService Thread Pool -- 45) WFLYJCA0004: Deploying JDBC-compliant driver class org.h2.Driver (version 2.4)
+[0m[0m17:40:42,808 INFO  [org.jboss.as.connector.deployers.jdbc] (MSC service thread 1-2) WFLYJCA0018: Started Driver service with driver-name = h2
+[0m[0m17:40:43,023 INFO  [org.jboss.as.connector.subsystems.datasources] (ServerService Thread Pool -- 45) WFLYJCA0005: Deploying non-JDBC-compliant driver class org.postgresql.Driver (version 42.7)
+[0m[0m17:40:43,026 INFO  [org.jboss.as.connector.deployers.jdbc] (MSC service thread 1-6) WFLYJCA0018: Started Driver service with driver-name = psql
+[0m[0m17:40:43,153 INFO  [org.jboss.as.ejb3] (MSC service thread 1-7) WFLYEJB0481: Strict pool slsb-strict-max-pool is using a max instance size of 64 (per class), which is derived from thread worker pool sizing.
+[0m[0m17:40:43,154 INFO  [org.jboss.as.ejb3] (MSC service thread 1-3) WFLYEJB0482: Strict pool mdb-strict-max-pool is using a max instance size of 16 (per class), which is derived from the number of CPUs on this host.
+[0m[0m17:40:43,330 INFO  [org.wildfly.extension.undertow] (MSC service thread 1-8) WFLYUT0003: Undertow 2.4.4.Final starting
+[0m[0m17:40:43,462 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 76) WFLYUT0112: The value 'require-host-http11' attribute in the '/subsystem=undertow/server=default-server/http-listener=default' resource is 'false', which will be ignored. The server now always enforces the RFC 9112 requirement that HTTP/1.1 request messages include a Host header.
+[0m[0m17:40:43,509 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 76) WFLYUT0112: The value 'require-host-http11' attribute in the '/subsystem=undertow/server=default-server/https-listener=https' resource is 'false', which will be ignored. The server now always enforces the RFC 9112 requirement that HTTP/1.1 request messages include a Host header.
+[0m[33m17:40:43,655 WARN  [org.wildfly.extension.elytron] (MSC service thread 1-3) WFLYELY00024: Certificate [entrustrootcertificationauthority] in KeyStore is not valid: java.security.cert.CertificateExpiredException: NotAfter: Fri Nov 27 20:53:42 UTC 2026
+	at java.base/sun.security.x509.CertificateValidity.valid(CertificateValidity.java:182)
+	at java.base/sun.security.x509.X509CertImpl.checkValidity(X509CertImpl.java:534)
+	at java.base/sun.security.x509.X509CertImpl.checkValidity(X509CertImpl.java:507)
+	at org.wildfly.extension.elytron@34.0.0.Final//org.wildfly.extension.elytron.KeyStoreService.checkCertificatesValidity(KeyStoreService.java:217)
+	at org.wildfly.extension.elytron@34.0.0.Final//org.wildfly.extension.elytron.KeyStoreService.start(KeyStoreService.java:179)
+	at org.jboss.msc@1.5.6.Final//org.jboss.msc.service.ServiceControllerImpl$StartTask.startService(ServiceControllerImpl.java:1553)
+	at org.jboss.msc@1.5.6.Final//org.jboss.msc.service.ServiceControllerImpl$StartTask.execute(ServiceControllerImpl.java:1516)
+	at org.jboss.msc@1.5.6.Final//org.jboss.msc.service.ServiceControllerImpl$ControllerTask.run(ServiceControllerImpl.java:1374)
+	at org.jboss.threads@3.9.2//org.jboss.threads.ContextHandler$1.runWith(ContextHandler.java:18)
+	at org.jboss.threads@3.9.2//org.jboss.threads.EnhancedQueueExecutor$Task.doRunWith(EnhancedQueueExecutor.java:2651)
+	at org.jboss.threads@3.9.2//org.jboss.threads.EnhancedQueueExecutor$Task.run(EnhancedQueueExecutor.java:2630)
+	at org.jboss.threads@3.9.2//org.jboss.threads.EnhancedQueueExecutor.runThreadBody(EnhancedQueueExecutor.java:1694)
+	at org.jboss.threads@3.9.2//org.jboss.threads.EnhancedQueueExecutor$ThreadBody.run(EnhancedQueueExecutor.java:1589)
+	at java.base/java.lang.Thread.run(Thread.java:1527)
+
+[0m[0m17:40:43,917 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 76) WFLYUT0014: Creating file handler for path '/opt/wildfly/welcome-content' with options [directory-listing: 'false', follow-symlink: 'false', case-sensitive: 'true', safe-symlink-paths: '[]']
+[0m[0m17:40:43,937 INFO  [org.wildfly.extension.undertow] (MSC service thread 1-3) WFLYUT0012: Started server default-server.
+[0m[0m17:40:43,938 INFO  [org.wildfly.extension.undertow] (MSC service thread 1-2) Queuing requests.
+[0m[0m17:40:43,939 INFO  [org.wildfly.extension.undertow] (MSC service thread 1-2) WFLYUT0018: Host default-host starting
+[0m[0m17:40:43,977 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 76) WFLYUT0014: Creating file handler for path '/opt/wildfly/standalone/configuration/resources' with options [directory-listing: 'false', follow-symlink: 'false', case-sensitive: 'true', safe-symlink-paths: '[]']
+[0m[0m17:40:44,131 INFO  [org.wildfly.extension.undertow] (MSC service thread 1-8) WFLYUT0006: Undertow HTTP listener default listening on 0.0.0.0:8080
+[0m[0m17:40:44,222 INFO  [org.wildfly.extension.undertow] (MSC service thread 1-5) WFLYUT0006: Undertow HTTPS listener https listening on 0.0.0.0:8443
+[0m[0m17:40:44,246 INFO  [org.jboss.as.connector.subsystems.datasources.AbstractDataSourceService$AS7DataSourceDeployer] (MSC service thread 1-9) IJ020018: Enabling <validate-on-match> for java:/PacsDS
+Importing keystore /opt/wildfly/standalone/configuration/keystores/cacerts.p12 to /opt/jdk/lib/security/cacerts...
+Entry for alias mykey successfully imported.
+Import command completed:  1 entries successfully imported, 0 entries failed or cancelled
+NOTE: Picked up JDK_JAVA_OPTIONS: -Djdk.tls.namedGroups=SecP384r1MLKEM1024
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by org.jboss.marshalling.FieldSetter (jar:file:/opt/wildfly/modules/system/layers/base/org/jboss/marshalling/main/jboss-marshalling-2.3.0.jar!/)
+WARNING: Please consider reporting this to the maintainers of class org.jboss.marshalling.FieldSetter
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::loadLibrary has been called by com.sun.medialib.codec.jiio.Util$1 in an unnamed module (jar:file:/opt/wildfly/modules/com/sun/media/imageio/main/clibwrapper_jiio-1.2-pre-dr-b04.jar!/)
+WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+

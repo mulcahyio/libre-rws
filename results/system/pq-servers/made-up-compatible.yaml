@@ -1,0 +1,5 @@
+name: compatible
+target: x
+timeout: 15s
+steps:
+  - {id: pq, type: tls_pq, level: compatible}

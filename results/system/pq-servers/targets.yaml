@@ -1,0 +1,23 @@
+targets:
+  - {name: storescp21-normal, class: lab, protocol: dimse, host: storescp21-normal.test, port: 11112, called_aet: DCM4CHEE, calling_aet: LIBREDVT, tls: {ca_file: /pki/ca.crt, server_name: server.test}}
+  - {name: storescp25-normal, class: lab, protocol: dimse, host: storescp25-normal.test, port: 11112, called_aet: DCM4CHEE, calling_aet: LIBREDVT, tls: {ca_file: /pki/ca.crt, server_name: server.test}}
+  - {name: storescp25-pq-only, class: lab, protocol: dimse, host: storescp25-pq-only.test, port: 11112, called_aet: DCM4CHEE, calling_aet: LIBREDVT, tls: {ca_file: /pki/ca.crt, server_name: server.test}}
+  - {name: storescp25-cnsa-only, class: lab, protocol: dimse, host: storescp25-cnsa-only.test, port: 11112, called_aet: DCM4CHEE, calling_aet: LIBREDVT, tls: {ca_file: /pki/ca.crt, server_name: server.test}}
+  - {name: storescp27-normal, class: lab, protocol: dimse, host: storescp27-normal.test, port: 11112, called_aet: DCM4CHEE, calling_aet: LIBREDVT, tls: {ca_file: /pki/ca.crt, server_name: server.test}}
+  - {name: storescp27-pq-only, class: lab, protocol: dimse, host: storescp27-pq-only.test, port: 11112, called_aet: DCM4CHEE, calling_aet: LIBREDVT, tls: {ca_file: /pki/ca.crt, server_name: server.test}}
+  - {name: storescp27-cnsa-only, class: lab, protocol: dimse, host: storescp27-cnsa-only.test, port: 11112, called_aet: DCM4CHEE, calling_aet: LIBREDVT, tls: {ca_file: /pki/ca.crt, server_name: server.test}}
+  - {name: storescp28-normal, class: lab, protocol: dimse, host: storescp28-normal.test, port: 11112, called_aet: DCM4CHEE, calling_aet: LIBREDVT, tls: {ca_file: /pki/ca.crt, server_name: server.test}}
+  - {name: storescp28-pq-only, class: lab, protocol: dimse, host: storescp28-pq-only.test, port: 11112, called_aet: DCM4CHEE, calling_aet: LIBREDVT, tls: {ca_file: /pki/ca.crt, server_name: server.test}}
+  - {name: storescp28-cnsa-only, class: lab, protocol: dimse, host: storescp28-cnsa-only.test, port: 11112, called_aet: DCM4CHEE, calling_aet: LIBREDVT, tls: {ca_file: /pki/ca.crt, server_name: server.test}}
+  - {name: arc21-normal, class: lab, protocol: dimse, host: arc21-normal.test, port: 2762, called_aet: DCM4CHEE, calling_aet: LIBREDVT, tls: {ca_file: /pki/ca.crt, server_name: server.test}}
+  - {name: arc25-normal, class: lab, protocol: dimse, host: arc25-normal.test, port: 2762, called_aet: DCM4CHEE, calling_aet: LIBREDVT, tls: {ca_file: /pki/ca.crt, server_name: server.test}}
+  - {name: arc25-pq-only, class: lab, protocol: dimse, host: arc25-pq-only.test, port: 2762, called_aet: DCM4CHEE, calling_aet: LIBREDVT, tls: {ca_file: /pki/ca.crt, server_name: server.test}}
+  - {name: arc25-cnsa-only, class: lab, protocol: dimse, host: arc25-cnsa-only.test, port: 2762, called_aet: DCM4CHEE, calling_aet: LIBREDVT, tls: {ca_file: /pki/ca.crt, server_name: server.test}}
+  - {name: arc27-normal, class: lab, protocol: dimse, host: arc27-normal.test, port: 2762, called_aet: DCM4CHEE, calling_aet: LIBREDVT, tls: {ca_file: /pki/ca.crt, server_name: server.test}}
+  - {name: arc27-pq-only, class: lab, protocol: dimse, host: arc27-pq-only.test, port: 2762, called_aet: DCM4CHEE, calling_aet: LIBREDVT, tls: {ca_file: /pki/ca.crt, server_name: server.test}}
+  - {name: arc27-cnsa-only, class: lab, protocol: dimse, host: arc27-cnsa-only.test, port: 2762, called_aet: DCM4CHEE, calling_aet: LIBREDVT, tls: {ca_file: /pki/ca.crt, server_name: server.test}}
+  - {name: faulty-40, class: lab, protocol: dimse, host: faulty-40.test, port: 11112, called_aet: DCM4CHEE, calling_aet: LIBREDVT, tls: {ca_file: /pki/ca.crt, server_name: server.test}}
+  - {name: faulty-71, class: lab, protocol: dimse, host: faulty-71.test, port: 11112, called_aet: DCM4CHEE, calling_aet: LIBREDVT, tls: {ca_file: /pki/ca.crt, server_name: server.test}}
+  - {name: faulty-10, class: lab, protocol: dimse, host: faulty-10.test, port: 11112, called_aet: DCM4CHEE, calling_aet: LIBREDVT, tls: {ca_file: /pki/ca.crt, server_name: server.test}}
+  - {name: x448, class: lab, protocol: dimse, host: x448.test, port: 11112, called_aet: DCM4CHEE, calling_aet: LIBREDVT, tls: {ca_file: /pki/ca.crt, server_name: server.test}}
+  - {name: brainpool, class: lab, protocol: dimse, host: brainpool.test, port: 11112, called_aet: DCM4CHEE, calling_aet: LIBREDVT, tls: {ca_file: /pki/ca.crt, server_name: server.test}}

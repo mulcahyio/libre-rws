@@ -1,0 +1,422 @@
+{
+  "id": "20261228-173934-3e652ba1",
+  "plan": "cnsa",
+  "plan_sha256": "dc0c8a38f89e1342a81dee51e35396f6d43c39a53dc0f706a3f76176a2e47cb4",
+  "target": "arc25-pq-only",
+  "target_desc": "arc25-pq-only (arc25-pq-only.test:2762, called AE DCM4CHEE, calling AE LIBREDVT, TLS 1.2+, class lab)",
+  "target_info": {
+    "name": "arc25-pq-only",
+    "class": "lab",
+    "protocol": "dimse",
+    "endpoint": "arc25-pq-only.test:2762"
+  },
+  "started": "2026-12-28T17:39:34.658953592Z",
+  "finished": "2026-12-28T17:39:40.363649838Z",
+  "steps": [
+    {
+      "id": "use",
+      "type": "echo",
+      "status": "passed",
+      "messages": [
+        "TLS: TLSv1.3 TLS_AES_256_GCM_SHA384, certificate verified; peer subject \"O=LibreDVT TEST,CN=TEST server\", issuer \"O=LibreDVT TEST,CN=TEST CA\", SAN DNS [server.test], SAN IP [], valid 2026-12-28T17:28:48.000Z to 2027-01-01T17:28:48.000Z, SHA-256 414ca3c2860ed4e996bb290b73dda90b5d22f4494495696a7b119fd0a7839fa7; client certificate offered: false",
+        "C-ECHO status 0x0000 (Success)"
+      ],
+      "started": "2026-12-28T17:39:35.551351277Z",
+      "duration": 614266862,
+      "details": "{\"associated\": true, \"status\": 0, \"tls\": {\"cipher\": \"TLS_AES_256_GCM_SHA384\", \"client_cert_sent\": false, \"peer\": {\"issuer\": \"O=LibreDVT TEST,CN=TEST CA\", \"not_after\": \"2027-01-01T17:28:48.000Z\", \"not_before\": \"2026-12-28T17:28:48.000Z\", \"san_dns\": [\"server.test\"], \"san_ip\": [], \"sha256\": \"414ca3c2860ed4e996bb290b73dda90b5d22f4494495696a7b119fd0a7839fa7\", \"subject\": \"O=LibreDVT TEST,CN=TEST server\"}, \"verified\": true, \"version\": \"TLSv1.3\"}}\n"
+    },
+    {
+      "id": "pq",
+      "type": "tls_pq",
+      "status": "passed",
+      "messages": [
+        "Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps.",
+        "probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-28T17:39:36Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384",
+        "probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-28T17:39:36Z: refused by the target (TLS alert 10)",
+        "probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-28T17:39:37Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384",
+        "probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-28T17:39:37Z: TLSv1.3, group SecP384r1MLKEM1024 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384",
+        "probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1:x448:brainpoolP256r1:brainpoolP384r1:brainpoolP512r1:secp256k1:secp224r1:secp224k1:sect233k1:sect233r1:sect239k1:sect283k1:sect283r1:sect409k1:sect409r1:sect571k1:sect571r1 on TLS 1.2 only) at 2026-12-28T17:39:37Z: refused by the target (TLS alert 70)",
+        "probe classical-keys (offered *x25519:*secp256r1:*secp384r1:*secp521r1:x448:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192) at 2026-12-28T17:39:38Z: refused by the target (TLS alert 10)",
+        "probe classical-keys-2 (offered *x448:*ffdhe2048:*ffdhe3072:*ffdhe4096) at 2026-12-28T17:39:38Z: refused by the target (TLS alert 10)",
+        "probe classical-keys-3 (offered *ffdhe6144:*ffdhe8192:*brainpoolP256r1tls13:*brainpoolP384r1tls13) at 2026-12-28T17:39:38Z: refused by the target (TLS alert 10)",
+        "probe classical-keys-4 (offered *brainpoolP512r1tls13) at 2026-12-28T17:39:39Z: refused by the target (TLS alert 10)",
+        "probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-28T17:39:39Z: TLSv1.3, group X25519MLKEM768 (pq-hybrid), cipher TLS_AES_256_GCM_SHA384",
+        "4 assertion(s) checked; verdict pass"
+      ],
+      "started": "2026-12-28T17:39:36.165639739Z",
+      "duration": 3508867605,
+      "details": {
+        "classical": "{\"argv\": [\"s_client\", \"-connect\", \"arc25-pq-only.test:2762\", \"-nocommands\", \"-no_ticket\", \"-showcerts\", \"-verify_return_error\", \"-min_protocol\", \"TLSv1.2\", \"-groups\", \"x25519:secp256r1:secp384r1:secp521r1\", \"-servername\", \"server.test\", \"-verify_hostname\", \"server.test\", \"-CAfile\", \"/pki/ca.crt\"], \"ciphersuites\": \"\", \"client_cert_sent\": false, \"duration_ms\": 20, \"ended_by\": \"probe\", \"endpoint\": \"arc25-pq-only.test:2762\", \"exit\": 1, \"groups\": \"x25519:secp256r1:secp384r1:secp521r1\", \"offer\": \"classical\", \"started\": \"2026-12-28T17:39:36.827Z\", \"stderr\": \"Connecting to 172.18.0.13\\n80578A33647F0000:error:0A0003F2:SSL routines:ssl3_read_bytes:ssl/tls alert unexpected message:../ssl/record/rec_layer_s3.c:918:SSL alert number 10\\n\", \"stdout\": \"CONNECTED(00000003)\\n---\\nno peer certificate available\\n---\\nNo client certificate CA names sent\\nNegotiated TLS1.3 group: \u003cNULL\u003e\\n---\\nSSL handshake has read 7 bytes and written 321 bytes\\nVerification: OK\\n---\\nNew, (NONE), Cipher is (NONE)\\nProtocol: TLSv1.3\\nThis TLS version forbids renegotiation.\\nCompression: NONE\\nExpansion: NONE\\nNo ALPN negotiated\\nEarly data was not sent\\nVerify return code: 0 (ok)\\n---\\n\", \"ticket\": false, \"timed_out\": false, \"tls_max\": \"\", \"truncated\": false, \"waited_ms\": 0}\n",
+        "classical-keys": "{\"argv\": [\"s_client\", \"-connect\", \"arc25-pq-only.test:2762\", \"-nocommands\", \"-no_ticket\", \"-showcerts\", \"-verify_return_error\", \"-min_protocol\", \"TLSv1.2\", \"-groups\", \"*x25519:*secp256r1:*secp384r1:*secp521r1:x448:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192\", \"-servername\", \"server.test\", \"-verify_hostname\", \"server.test\", \"-CAfile\", \"/pki/ca.crt\"], \"ciphersuites\": \"\", \"client_cert_sent\": false, \"duration_ms\": 20, \"ended_by\": \"probe\", \"endpoint\": \"arc25-pq-only.test:2762\", \"exit\": 1, \"groups\": \"*x25519:*secp256r1:*secp384r1:*secp521r1:x448:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192\", \"offer\": \"classical-keys\", \"started\": \"2026-12-28T17:39:38.255Z\", \"stderr\": \"Connecting to 172.18.0.13\\n8047299E2E7F0000:error:0A0003F2:SSL routines:ssl3_read_bytes:ssl/tls alert unexpected message:../ssl/record/rec_layer_s3.c:918:SSL alert number 10\\n\", \"stdout\": \"CONNECTED(00000003)\\n---\\nno peer certificate available\\n---\\nNo client certificate CA names sent\\nNegotiated TLS1.3 group: \u003cNULL\u003e\\n---\\nSSL handshake has read 7 bytes and written 640 bytes\\nVerification: OK\\n---\\nNew, (NONE), Cipher is (NONE)\\nProtocol: TLSv1.3\\nThis TLS version forbids renegotiation.\\nCompression: NONE\\nExpansion: NONE\\nNo ALPN negotiated\\nEarly data was not sent\\nVerify return code: 0 (ok)\\n---\\n\", \"ticket\": false, \"timed_out\": false, \"tls_max\": \"\", \"truncated\": false, \"waited_ms\": 0}\n",
+        "classical-keys-2": "{\"argv\": [\"s_client\", \"-connect\", \"arc25-pq-only.test:2762\", \"-nocommands\", \"-no_ticket\", \"-showcerts\", \"-verify_return_error\", \"-min_protocol\", \"TLSv1.2\", \"-groups\", \"*x448:*ffdhe2048:*ffdhe3072:*ffdhe4096\", \"-servername\", \"server.test\", \"-verify_hostname\", \"server.test\", \"-CAfile\", \"/pki/ca.crt\"], \"ciphersuites\": \"\", \"client_cert_sent\": false, \"duration_ms\": 23, \"ended_by\": \"probe\", \"endpoint\": \"arc25-pq-only.test:2762\", \"exit\": 1, \"groups\": \"*x448:*ffdhe2048:*ffdhe3072:*ffdhe4096\", \"offer\": \"classical-keys-2\", \"started\": \"2026-12-28T17:39:38.594Z\", \"stderr\": \"Connecting to 172.18.0.13\\n80A71858107F0000:error:0A0003F2:SSL routines:ssl3_read_bytes:ssl/tls alert unexpected message:../ssl/record/rec_layer_s3.c:918:SSL alert number 10\\n\", \"stdout\": \"CONNECTED(00000003)\\n---\\nno peer certificate available\\n---\\nNo client certificate CA names sent\\nNegotiated TLS1.3 group: \u003cNULL\u003e\\n---\\nSSL handshake has read 7 bytes and written 1509 bytes\\nVerification: OK\\n---\\nNew, (NONE), Cipher is (NONE)\\nProtocol: TLSv1.3\\nThis TLS version forbids renegotiation.\\nCompression: NONE\\nExpansion: NONE\\nNo ALPN negotiated\\nEarly data was not sent\\nVerify return code: 0 (ok)\\n---\\n\", \"ticket\": false, \"timed_out\": false, \"tls_max\": \"\", \"truncated\": false, \"waited_ms\": 0}\n",
+        "classical-keys-3": "{\"argv\": [\"s_client\", \"-connect\", \"arc25-pq-only.test:2762\", \"-nocommands\", \"-no_ticket\", \"-showcerts\", \"-verify_return_error\", \"-min_protocol\", \"TLSv1.2\", \"-groups\", \"*ffdhe6144:*ffdhe8192:*brainpoolP256r1tls13:*brainpoolP384r1tls13\", \"-servername\", \"server.test\", \"-verify_hostname\", \"server.test\", \"-CAfile\", \"/pki/ca.crt\"], \"ciphersuites\": \"\", \"client_cert_sent\": false, \"duration_ms\": 33, \"ended_by\": \"probe\", \"endpoint\": \"arc25-pq-only.test:2762\", \"exit\": 1, \"groups\": \"*ffdhe6144:*ffdhe8192:*brainpoolP256r1tls13:*brainpoolP384r1tls13\", \"offer\": \"classical-keys-3\", \"started\": \"2026-12-28T17:39:38.942Z\", \"stderr\": \"Connecting to 172.18.0.13\\n8087F368E87F0000:error:0A0003F2:SSL routines:ssl3_read_bytes:ssl/tls alert unexpected message:../ssl/record/rec_layer_s3.c:918:SSL alert number 10\\n\", \"stdout\": \"CONNECTED(00000003)\\n---\\nno peer certificate available\\n---\\nNo client certificate CA names sent\\nNegotiated TLS1.3 group: \u003cNULL\u003e\\n---\\nSSL handshake has read 7 bytes and written 2255 bytes\\nVerification: OK\\n---\\nNew, (NONE), Cipher is (NONE)\\nProtocol: TLSv1.3\\nThis TLS version forbids renegotiation.\\nCompression: NONE\\nExpansion: NONE\\nNo ALPN negotiated\\nEarly data was not sent\\nVerify return code: 0 (ok)\\n---\\n\", \"ticket\": false, \"timed_out\": false, \"tls_max\": \"\", \"truncated\": false, \"waited_ms\": 0}\n",
+        "classical-keys-4": "{\"argv\": [\"s_client\", \"-connect\", \"arc25-pq-only.test:2762\", \"-nocommands\", \"-no_ticket\", \"-showcerts\", \"-verify_return_error\", \"-min_protocol\", \"TLSv1.2\", \"-groups\", \"*brainpoolP512r1tls13\", \"-servername\", \"server.test\", \"-verify_hostname\", \"server.test\", \"-CAfile\", \"/pki/ca.crt\"], \"ciphersuites\": \"\", \"client_cert_sent\": false, \"duration_ms\": 21, \"ended_by\": \"probe\", \"endpoint\": \"arc25-pq-only.test:2762\", \"exit\": 1, \"groups\": \"*brainpoolP512r1tls13\", \"offer\": \"classical-keys-4\", \"started\": \"2026-12-28T17:39:39.294Z\", \"stderr\": \"Connecting to 172.18.0.13\\n80874A34777F0000:error:0A0003F2:SSL routines:ssl3_read_bytes:ssl/tls alert unexpected message:../ssl/record/rec_layer_s3.c:918:SSL alert number 10\\n\", \"stdout\": \"CONNECTED(00000003)\\n---\\nno peer certificate available\\n---\\nNo client certificate CA names sent\\nNegotiated TLS1.3 group: \u003cNULL\u003e\\n---\\nSSL handshake has read 7 bytes and written 412 bytes\\nVerification: OK\\n---\\nNew, (NONE), Cipher is (NONE)\\nProtocol: TLSv1.3\\nThis TLS version forbids renegotiation.\\nCompression: NONE\\nExpansion: NONE\\nNo ALPN negotiated\\nEarly data was not sent\\nVerify return code: 0 (ok)\\n---\\n\", \"ticket\": false, \"timed_out\": false, \"tls_max\": \"\", \"truncated\": false, \"waited_ms\": 0}\n",
+        "cnsa": "{\"argv\": [\"s_client\", \"-connect\", \"arc25-pq-only.test:2762\", \"-nocommands\", \"-no_ticket\", \"-showcerts\", \"-verify_return_error\", \"-min_protocol\", \"TLSv1.2\", \"-groups\", \"SecP384r1MLKEM1024:MLKEM1024\", \"-ciphersuites\", \"TLS_AES_256_GCM_SHA384\", \"-servername\", \"server.test\", \"-verify_hostname\", \"server.test\", \"-CAfile\", \"/pki/ca.crt\"], \"ciphersuites\": \"TLS_AES_256_GCM_SHA384\", \"client_cert_sent\": false, \"duration_ms\": 31, \"ended_by\": \"probe\", \"endpoint\": \"arc25-pq-only.test:2762\", \"exit\": 0, \"groups\": \"SecP384r1MLKEM1024:MLKEM1024\", \"offer\": \"cnsa\", \"started\": \"2026-12-28T17:39:37.553Z\", \"stderr\": \"Connecting to 172.18.0.13\\ndepth=1 O=LibreDVT TEST, CN=TEST CA\\nverify return:1\\ndepth=0 O=LibreDVT TEST, CN=TEST server\\nverify return:1\\nDONE\\n\", \"stdout\": \"CONNECTED(00000003)\\n---\\nCertificate chain\\n 0 s:O=LibreDVT TEST, CN=TEST server\\n   i:O=LibreDVT TEST, CN=TEST CA\\n   a:PKEY: EC, (secp384r1); sigalg: ecdsa-with-SHA384\\n   v:NotBefore: Dec 28 17:28:48 2026 GMT; NotAfter: Jan  1 17:28:48 2027 GMT\\n-----BEGIN CERTIFICATE-----\\nMIICITCCAaagAwIBAgIUBbA6BXLyR1Np60Og/4f13RjFhlMwCgYIKoZIzj0EAwMw\\nKjEWMBQGA1UECgwNTGlicmVEVlQgVEVTVDEQMA4GA1UEAwwHVEVTVCBDQTAeFw0y\\nNjEyMjgxNzI4NDhaFw0yNzAxMDExNzI4NDhaMC4xFjAUBgNVBAoMDUxpYnJlRFZU\\nIFRFU1QxFDASBgNVBAMMC1RFU1Qgc2VydmVyMHYwEAYHKoZIzj0CAQYFK4EEACID\\nYgAE5eY1GemkODa4G+18WhCd9MfzEw0vese115LjfmDL3I8I8ujDBjn8+cyd5zNi\\nmHu3yTG/BH3zj3f1iiq6BSf5Ot5/xOgFnWGzQdy+iuYprBXzdW9g19s9nWWRhEgM\\ntt4Yo4GIMIGFMBYGA1UdEQQPMA2CC3NlcnZlci50ZXN0MBMGA1UdJQQMMAoGCCsG\\nAQUFBwMBMAkGA1UdEwQCMAAwCwYDVR0PBAQDAgeAMB0GA1UdDgQWBBTVOeI2cMa3\\nVFlsFzt+D6lOmAZgKDAfBgNVHSMEGDAWgBQ6d5VYzHNXjCH0HWvPOZP2gQfDozAK\\nBggqhkjOPQQDAwNpADBmAjEA7QS59pgyqY3Yxa/aqehtQBLOCn4NpSeb+7RQH4sE\\nWncOBCHCmCFuTMZZNs4zdZ0VAjEAuoVXxtMBlmjxaoYEwS7upyY5AYq2Lpp5+a9U\\nasd8KY6ZgCnvEimtlms7S8Lsz8kX\\n-----END CERTIFICATE-----\\n---\\nServer certificate\\nsubject=O=LibreDVT TEST, CN=TEST server\\nissuer=O=LibreDVT TEST, CN=TEST CA\\n---\\nNo client certificate CA names sent\\nPeer signing digest: SHA384\\nPeer signature type: ecdsa_secp384r1_sha384\\nNegotiated TLS1.3 group: SecP384r1MLKEM1024\\n---\\nSSL handshake has read 2661 bytes and written 2018 bytes\\nVerification: OK\\nVerified peername: server.test\\n---\\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\\nProtocol: TLSv1.3\\nServer public key is 384 bit\\nThis TLS version forbids renegotiation.\\nCompression: NONE\\nExpansion: NONE\\nNo ALPN negotiated\\nEarly data was not sent\\nVerify return code: 0 (ok)\\n---\\n\", \"ticket\": false, \"timed_out\": false, \"tls_max\": \"\", \"truncated\": false, \"waited_ms\": 0}\n",
+        "control": "{\"argv\": [\"s_client\", \"-connect\", \"arc25-pq-only.test:2762\", \"-nocommands\", \"-no_ticket\", \"-showcerts\", \"-verify_return_error\", \"-min_protocol\", \"TLSv1.2\", \"-groups\", \"X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024\", \"-servername\", \"server.test\", \"-verify_hostname\", \"server.test\", \"-CAfile\", \"/pki/ca.crt\"], \"ciphersuites\": \"\", \"client_cert_sent\": false, \"duration_ms\": 27, \"ended_by\": \"probe\", \"endpoint\": \"arc25-pq-only.test:2762\", \"exit\": 0, \"groups\": \"X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024\", \"offer\": \"pq\", \"started\": \"2026-12-28T17:39:39.634Z\", \"stderr\": \"Connecting to 172.18.0.13\\ndepth=1 O=LibreDVT TEST, CN=TEST CA\\nverify return:1\\ndepth=0 O=LibreDVT TEST, CN=TEST server\\nverify return:1\\nDONE\\n\", \"stdout\": \"CONNECTED(00000003)\\n---\\nCertificate chain\\n 0 s:O=LibreDVT TEST, CN=TEST server\\n   i:O=LibreDVT TEST, CN=TEST CA\\n   a:PKEY: EC, (secp384r1); sigalg: ecdsa-with-SHA384\\n   v:NotBefore: Dec 28 17:28:48 2026 GMT; NotAfter: Jan  1 17:28:48 2027 GMT\\n-----BEGIN CERTIFICATE-----\\nMIICITCCAaagAwIBAgIUBbA6BXLyR1Np60Og/4f13RjFhlMwCgYIKoZIzj0EAwMw\\nKjEWMBQGA1UECgwNTGlicmVEVlQgVEVTVDEQMA4GA1UEAwwHVEVTVCBDQTAeFw0y\\nNjEyMjgxNzI4NDhaFw0yNzAxMDExNzI4NDhaMC4xFjAUBgNVBAoMDUxpYnJlRFZU\\nIFRFU1QxFDASBgNVBAMMC1RFU1Qgc2VydmVyMHYwEAYHKoZIzj0CAQYFK4EEACID\\nYgAE5eY1GemkODa4G+18WhCd9MfzEw0vese115LjfmDL3I8I8ujDBjn8+cyd5zNi\\nmHu3yTG/BH3zj3f1iiq6BSf5Ot5/xOgFnWGzQdy+iuYprBXzdW9g19s9nWWRhEgM\\ntt4Yo4GIMIGFMBYGA1UdEQQPMA2CC3NlcnZlci50ZXN0MBMGA1UdJQQMMAoGCCsG\\nAQUFBwMBMAkGA1UdEwQCMAAwCwYDVR0PBAQDAgeAMB0GA1UdDgQWBBTVOeI2cMa3\\nVFlsFzt+D6lOmAZgKDAfBgNVHSMEGDAWgBQ6d5VYzHNXjCH0HWvPOZP2gQfDozAK\\nBggqhkjOPQQDAwNpADBmAjEA7QS59pgyqY3Yxa/aqehtQBLOCn4NpSeb+7RQH4sE\\nWncOBCHCmCFuTMZZNs4zdZ0VAjEAuoVXxtMBlmjxaoYEwS7upyY5AYq2Lpp5+a9U\\nasd8KY6ZgCnvEimtlms7S8Lsz8kX\\n-----END CERTIFICATE-----\\n---\\nServer certificate\\nsubject=O=LibreDVT TEST, CN=TEST server\\nissuer=O=LibreDVT TEST, CN=TEST CA\\n---\\nNo client certificate CA names sent\\nPeer signing digest: SHA384\\nPeer signature type: ecdsa_secp384r1_sha384\\nNegotiated TLS1.3 group: X25519MLKEM768\\n---\\nSSL handshake has read 2117 bytes and written 1575 bytes\\nVerification: OK\\nVerified peername: server.test\\n---\\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\\nProtocol: TLSv1.3\\nServer public key is 384 bit\\nThis TLS version forbids renegotiation.\\nCompression: NONE\\nExpansion: NONE\\nNo ALPN negotiated\\nEarly data was not sent\\nVerify return code: 0 (ok)\\n---\\n\", \"ticket\": false, \"timed_out\": false, \"tls_max\": \"\", \"truncated\": false, \"waited_ms\": 0}\n",
+        "default": "{\"argv\": [\"s_client\", \"-connect\", \"arc25-pq-only.test:2762\", \"-nocommands\", \"-no_ticket\", \"-showcerts\", \"-verify_return_error\", \"-min_protocol\", \"TLSv1.2\", \"-groups\", \"*X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072\", \"-servername\", \"server.test\", \"-verify_hostname\", \"server.test\", \"-CAfile\", \"/pki/ca.crt\"], \"ciphersuites\": \"\", \"client_cert_sent\": false, \"duration_ms\": 28, \"ended_by\": \"probe\", \"endpoint\": \"arc25-pq-only.test:2762\", \"exit\": 0, \"groups\": \"*X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072\", \"offer\": \"default\", \"started\": \"2026-12-28T17:39:36.467Z\", \"stderr\": \"Connecting to 172.18.0.13\\ndepth=1 O=LibreDVT TEST, CN=TEST CA\\nverify return:1\\ndepth=0 O=LibreDVT TEST, CN=TEST server\\nverify return:1\\nDONE\\n\", \"stdout\": \"CONNECTED(00000003)\\n---\\nCertificate chain\\n 0 s:O=LibreDVT TEST, CN=TEST server\\n   i:O=LibreDVT TEST, CN=TEST CA\\n   a:PKEY: EC, (secp384r1); sigalg: ecdsa-with-SHA384\\n   v:NotBefore: Dec 28 17:28:48 2026 GMT; NotAfter: Jan  1 17:28:48 2027 GMT\\n-----BEGIN CERTIFICATE-----\\nMIICITCCAaagAwIBAgIUBbA6BXLyR1Np60Og/4f13RjFhlMwCgYIKoZIzj0EAwMw\\nKjEWMBQGA1UECgwNTGlicmVEVlQgVEVTVDEQMA4GA1UEAwwHVEVTVCBDQTAeFw0y\\nNjEyMjgxNzI4NDhaFw0yNzAxMDExNzI4NDhaMC4xFjAUBgNVBAoMDUxpYnJlRFZU\\nIFRFU1QxFDASBgNVBAMMC1RFU1Qgc2VydmVyMHYwEAYHKoZIzj0CAQYFK4EEACID\\nYgAE5eY1GemkODa4G+18WhCd9MfzEw0vese115LjfmDL3I8I8ujDBjn8+cyd5zNi\\nmHu3yTG/BH3zj3f1iiq6BSf5Ot5/xOgFnWGzQdy+iuYprBXzdW9g19s9nWWRhEgM\\ntt4Yo4GIMIGFMBYGA1UdEQQPMA2CC3NlcnZlci50ZXN0MBMGA1UdJQQMMAoGCCsG\\nAQUFBwMBMAkGA1UdEwQCMAAwCwYDVR0PBAQDAgeAMB0GA1UdDgQWBBTVOeI2cMa3\\nVFlsFzt+D6lOmAZgKDAfBgNVHSMEGDAWgBQ6d5VYzHNXjCH0HWvPOZP2gQfDozAK\\nBggqhkjOPQQDAwNpADBmAjEA7QS59pgyqY3Yxa/aqehtQBLOCn4NpSeb+7RQH4sE\\nWncOBCHCmCFuTMZZNs4zdZ0VAjEAuoVXxtMBlmjxaoYEwS7upyY5AYq2Lpp5+a9U\\nasd8KY6ZgCnvEimtlms7S8Lsz8kX\\n-----END CERTIFICATE-----\\n---\\nServer certificate\\nsubject=O=LibreDVT TEST, CN=TEST server\\nissuer=O=LibreDVT TEST, CN=TEST CA\\n---\\nNo client certificate CA names sent\\nPeer signing digest: SHA384\\nPeer signature type: ecdsa_secp384r1_sha384\\nNegotiated TLS1.3 group: X25519MLKEM768\\n---\\nSSL handshake has read 2116 bytes and written 1629 bytes\\nVerification: OK\\nVerified peername: server.test\\n---\\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\\nProtocol: TLSv1.3\\nServer public key is 384 bit\\nThis TLS version forbids renegotiation.\\nCompression: NONE\\nExpansion: NONE\\nNo ALPN negotiated\\nEarly data was not sent\\nVerify return code: 0 (ok)\\n---\\n\", \"ticket\": false, \"timed_out\": false, \"tls_max\": \"\", \"truncated\": false, \"waited_ms\": 0}\n",
+        "pq": "{\"argv\": [\"s_client\", \"-connect\", \"arc25-pq-only.test:2762\", \"-nocommands\", \"-no_ticket\", \"-showcerts\", \"-verify_return_error\", \"-min_protocol\", \"TLSv1.2\", \"-groups\", \"X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024\", \"-servername\", \"server.test\", \"-verify_hostname\", \"server.test\", \"-CAfile\", \"/pki/ca.crt\"], \"ciphersuites\": \"\", \"client_cert_sent\": false, \"duration_ms\": 27, \"ended_by\": \"probe\", \"endpoint\": \"arc25-pq-only.test:2762\", \"exit\": 0, \"groups\": \"X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024\", \"offer\": \"pq\", \"started\": \"2026-12-28T17:39:37.175Z\", \"stderr\": \"Connecting to 172.18.0.13\\ndepth=1 O=LibreDVT TEST, CN=TEST CA\\nverify return:1\\ndepth=0 O=LibreDVT TEST, CN=TEST server\\nverify return:1\\nDONE\\n\", \"stdout\": \"CONNECTED(00000003)\\n---\\nCertificate chain\\n 0 s:O=LibreDVT TEST, CN=TEST server\\n   i:O=LibreDVT TEST, CN=TEST CA\\n   a:PKEY: EC, (secp384r1); sigalg: ecdsa-with-SHA384\\n   v:NotBefore: Dec 28 17:28:48 2026 GMT; NotAfter: Jan  1 17:28:48 2027 GMT\\n-----BEGIN CERTIFICATE-----\\nMIICITCCAaagAwIBAgIUBbA6BXLyR1Np60Og/4f13RjFhlMwCgYIKoZIzj0EAwMw\\nKjEWMBQGA1UECgwNTGlicmVEVlQgVEVTVDEQMA4GA1UEAwwHVEVTVCBDQTAeFw0y\\nNjEyMjgxNzI4NDhaFw0yNzAxMDExNzI4NDhaMC4xFjAUBgNVBAoMDUxpYnJlRFZU\\nIFRFU1QxFDASBgNVBAMMC1RFU1Qgc2VydmVyMHYwEAYHKoZIzj0CAQYFK4EEACID\\nYgAE5eY1GemkODa4G+18WhCd9MfzEw0vese115LjfmDL3I8I8ujDBjn8+cyd5zNi\\nmHu3yTG/BH3zj3f1iiq6BSf5Ot5/xOgFnWGzQdy+iuYprBXzdW9g19s9nWWRhEgM\\ntt4Yo4GIMIGFMBYGA1UdEQQPMA2CC3NlcnZlci50ZXN0MBMGA1UdJQQMMAoGCCsG\\nAQUFBwMBMAkGA1UdEwQCMAAwCwYDVR0PBAQDAgeAMB0GA1UdDgQWBBTVOeI2cMa3\\nVFlsFzt+D6lOmAZgKDAfBgNVHSMEGDAWgBQ6d5VYzHNXjCH0HWvPOZP2gQfDozAK\\nBggqhkjOPQQDAwNpADBmAjEA7QS59pgyqY3Yxa/aqehtQBLOCn4NpSeb+7RQH4sE\\nWncOBCHCmCFuTMZZNs4zdZ0VAjEAuoVXxtMBlmjxaoYEwS7upyY5AYq2Lpp5+a9U\\nasd8KY6ZgCnvEimtlms7S8Lsz8kX\\n-----END CERTIFICATE-----\\n---\\nServer certificate\\nsubject=O=LibreDVT TEST, CN=TEST server\\nissuer=O=LibreDVT TEST, CN=TEST CA\\n---\\nNo client certificate CA names sent\\nPeer signing digest: SHA384\\nPeer signature type: ecdsa_secp384r1_sha384\\nNegotiated TLS1.3 group: X25519MLKEM768\\n---\\nSSL handshake has read 2117 bytes and written 1575 bytes\\nVerification: OK\\nVerified peername: server.test\\n---\\nNew, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384\\nProtocol: TLSv1.3\\nServer public key is 384 bit\\nThis TLS version forbids renegotiation.\\nCompression: NONE\\nExpansion: NONE\\nNo ALPN negotiated\\nEarly data was not sent\\nVerify return code: 0 (ok)\\n---\\n\", \"ticket\": false, \"timed_out\": false, \"tls_max\": \"\", \"truncated\": false, \"waited_ms\": 0}\n",
+        "tls12": "{\"argv\": [\"s_client\", \"-connect\", \"arc25-pq-only.test:2762\", \"-nocommands\", \"-no_ticket\", \"-showcerts\", \"-verify_return_error\", \"-min_protocol\", \"TLSv1.2\", \"-groups\", \"x25519:secp256r1:secp384r1:secp521r1:x448:brainpoolP256r1:brainpoolP384r1:brainpoolP512r1:secp256k1:secp224r1:secp224k1:sect233k1:sect233r1:sect239k1:sect283k1:sect283r1:sect409k1:sect409r1:sect571k1:sect571r1\", \"-max_protocol\", \"TLSv1.2\", \"-servername\", \"server.test\", \"-verify_hostname\", \"server.test\", \"-CAfile\", \"/pki/ca.crt\"], \"ciphersuites\": \"\", \"client_cert_sent\": false, \"duration_ms\": 19, \"ended_by\": \"probe\", \"endpoint\": \"arc25-pq-only.test:2762\", \"exit\": 1, \"groups\": \"x25519:secp256r1:secp384r1:secp521r1:x448:brainpoolP256r1:brainpoolP384r1:brainpoolP512r1:secp256k1:secp224r1:secp224k1:sect233k1:sect233r1:sect239k1:sect283k1:sect283r1:sect409k1:sect409r1:sect571k1:sect571r1\", \"offer\": \"tls12\", \"started\": \"2026-12-28T17:39:37.903Z\", \"stderr\": \"Connecting to 172.18.0.13\\n8017BE71CD7F0000:error:0A00042E:SSL routines:ssl3_read_bytes:tlsv1 alert protocol version:../ssl/record/rec_layer_s3.c:918:SSL alert number 70\\n\", \"stdout\": \"CONNECTED(00000003)\\n---\\nno peer certificate available\\n---\\nNo client certificate CA names sent\\n---\\nSSL handshake has read 7 bytes and written 237 bytes\\nVerification: OK\\n---\\nNew, (NONE), Cipher is (NONE)\\nProtocol: TLSv1.2\\nSecure Renegotiation IS NOT supported\\nCompression: NONE\\nExpansion: NONE\\nNo ALPN negotiated\\nVerify return code: 0 (ok)\\n---\\n\", \"ticket\": false, \"timed_out\": false, \"tls_max\": \"1.2\", \"truncated\": false, \"waited_ms\": 0}\n"
+      },
+      "verdict": "pass",
+      "evidence": {
+        "schema": "libredvt.evidence/1",
+        "target": {
+          "name": "arc25-pq-only",
+          "class": "lab",
+          "protocol": "dimse",
+          "endpoint": "arc25-pq-only.test:2762"
+        },
+        "exchanges": [
+          {
+            "seq": 1,
+            "protocol": "tls",
+            "operation": "TLS-PROBE",
+            "endpoint": "arc25-pq-only.test:2762",
+            "started": "2026-12-28T17:39:36.467Z",
+            "duration_ms": 28,
+            "outcome": "completed",
+            "probe": {
+              "offer": "default",
+              "groups": "*X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072",
+              "outcome": "completed",
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "group": "X25519MLKEM768",
+              "group_class": "pq-hybrid",
+              "group_source": "Negotiated TLS1.3 group",
+              "signature_type": "ecdsa_secp384r1_sha384",
+              "signature_type_status": "ok",
+              "signature_type_class": "classical",
+              "authentication": "classical",
+              "certificates": [
+                {
+                  "subject": "CN=TEST server,O=LibreDVT TEST",
+                  "key": "EC P-384",
+                  "signature": "ECDSA-SHA384",
+                  "status": "ok",
+                  "cnsa": true,
+                  "auth_class": "classical",
+                  "sha256": "414ca3c2860ed4e996bb290b73dda90b5d22f4494495696a7b119fd0a7839fa7"
+                }
+              ],
+              "client_cert_sent": false
+            }
+          },
+          {
+            "seq": 2,
+            "protocol": "tls",
+            "operation": "TLS-PROBE",
+            "endpoint": "arc25-pq-only.test:2762",
+            "started": "2026-12-28T17:39:36.827Z",
+            "duration_ms": 20,
+            "outcome": "refused",
+            "probe": {
+              "offer": "classical",
+              "groups": "x25519:secp256r1:secp384r1:secp521r1",
+              "outcome": "refused",
+              "detail": "the target refused the offer (TLS alert 10, unexpected_message)",
+              "alert": 10,
+              "client_cert_sent": false
+            }
+          },
+          {
+            "seq": 3,
+            "protocol": "tls",
+            "operation": "TLS-PROBE",
+            "endpoint": "arc25-pq-only.test:2762",
+            "started": "2026-12-28T17:39:37.175Z",
+            "duration_ms": 27,
+            "outcome": "completed",
+            "probe": {
+              "offer": "pq",
+              "groups": "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024",
+              "outcome": "completed",
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "group": "X25519MLKEM768",
+              "group_class": "pq-hybrid",
+              "group_source": "Negotiated TLS1.3 group",
+              "signature_type": "ecdsa_secp384r1_sha384",
+              "signature_type_status": "ok",
+              "signature_type_class": "classical",
+              "authentication": "classical",
+              "certificates": [
+                {
+                  "subject": "CN=TEST server,O=LibreDVT TEST",
+                  "key": "EC P-384",
+                  "signature": "ECDSA-SHA384",
+                  "status": "ok",
+                  "cnsa": true,
+                  "auth_class": "classical",
+                  "sha256": "414ca3c2860ed4e996bb290b73dda90b5d22f4494495696a7b119fd0a7839fa7"
+                }
+              ],
+              "client_cert_sent": false
+            }
+          },
+          {
+            "seq": 4,
+            "protocol": "tls",
+            "operation": "TLS-PROBE",
+            "endpoint": "arc25-pq-only.test:2762",
+            "started": "2026-12-28T17:39:37.553Z",
+            "duration_ms": 31,
+            "outcome": "completed",
+            "probe": {
+              "offer": "cnsa",
+              "groups": "SecP384r1MLKEM1024:MLKEM1024",
+              "ciphersuites": "TLS_AES_256_GCM_SHA384",
+              "outcome": "completed",
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "group": "SecP384r1MLKEM1024",
+              "group_class": "pq-hybrid",
+              "group_source": "Negotiated TLS1.3 group",
+              "signature_type": "ecdsa_secp384r1_sha384",
+              "signature_type_status": "ok",
+              "signature_type_class": "classical",
+              "authentication": "classical",
+              "certificates": [
+                {
+                  "subject": "CN=TEST server,O=LibreDVT TEST",
+                  "key": "EC P-384",
+                  "signature": "ECDSA-SHA384",
+                  "status": "ok",
+                  "cnsa": true,
+                  "auth_class": "classical",
+                  "sha256": "414ca3c2860ed4e996bb290b73dda90b5d22f4494495696a7b119fd0a7839fa7"
+                }
+              ],
+              "client_cert_sent": false
+            }
+          },
+          {
+            "seq": 5,
+            "protocol": "tls",
+            "operation": "TLS-PROBE",
+            "endpoint": "arc25-pq-only.test:2762",
+            "started": "2026-12-28T17:39:37.903Z",
+            "duration_ms": 19,
+            "outcome": "refused",
+            "probe": {
+              "offer": "tls12",
+              "groups": "x25519:secp256r1:secp384r1:secp521r1:x448:brainpoolP256r1:brainpoolP384r1:brainpoolP512r1:secp256k1:secp224r1:secp224k1:sect233k1:sect233r1:sect239k1:sect283k1:sect283r1:sect409k1:sect409r1:sect571k1:sect571r1",
+              "tls_max": "1.2",
+              "outcome": "refused",
+              "detail": "the target refused TLS 1.2 (TLS alert 70, protocol_version)",
+              "alert": 70,
+              "client_cert_sent": false
+            }
+          },
+          {
+            "seq": 6,
+            "protocol": "tls",
+            "operation": "TLS-PROBE",
+            "endpoint": "arc25-pq-only.test:2762",
+            "started": "2026-12-28T17:39:38.255Z",
+            "duration_ms": 20,
+            "outcome": "refused",
+            "probe": {
+              "offer": "classical-keys",
+              "groups": "*x25519:*secp256r1:*secp384r1:*secp521r1:x448:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192",
+              "outcome": "refused",
+              "detail": "the target refused the offer (TLS alert 10, unexpected_message)",
+              "alert": 10,
+              "client_cert_sent": false
+            }
+          },
+          {
+            "seq": 7,
+            "protocol": "tls",
+            "operation": "TLS-PROBE",
+            "endpoint": "arc25-pq-only.test:2762",
+            "started": "2026-12-28T17:39:38.594Z",
+            "duration_ms": 23,
+            "outcome": "refused",
+            "probe": {
+              "offer": "classical-keys-2",
+              "groups": "*x448:*ffdhe2048:*ffdhe3072:*ffdhe4096",
+              "outcome": "refused",
+              "detail": "the target refused the offer (TLS alert 10, unexpected_message)",
+              "alert": 10,
+              "client_cert_sent": false
+            }
+          },
+          {
+            "seq": 8,
+            "protocol": "tls",
+            "operation": "TLS-PROBE",
+            "endpoint": "arc25-pq-only.test:2762",
+            "started": "2026-12-28T17:39:38.942Z",
+            "duration_ms": 33,
+            "outcome": "refused",
+            "probe": {
+              "offer": "classical-keys-3",
+              "groups": "*ffdhe6144:*ffdhe8192:*brainpoolP256r1tls13:*brainpoolP384r1tls13",
+              "outcome": "refused",
+              "detail": "the target refused the offer (TLS alert 10, unexpected_message)",
+              "alert": 10,
+              "client_cert_sent": false
+            }
+          },
+          {
+            "seq": 9,
+            "protocol": "tls",
+            "operation": "TLS-PROBE",
+            "endpoint": "arc25-pq-only.test:2762",
+            "started": "2026-12-28T17:39:39.294Z",
+            "duration_ms": 21,
+            "outcome": "refused",
+            "probe": {
+              "offer": "classical-keys-4",
+              "groups": "*brainpoolP512r1tls13",
+              "outcome": "refused",
+              "detail": "the target refused the offer (TLS alert 10, unexpected_message)",
+              "alert": 10,
+              "client_cert_sent": false
+            }
+          },
+          {
+            "seq": 10,
+            "protocol": "tls",
+            "operation": "TLS-PROBE",
+            "endpoint": "arc25-pq-only.test:2762",
+            "started": "2026-12-28T17:39:39.634Z",
+            "duration_ms": 27,
+            "outcome": "completed",
+            "probe": {
+              "offer": "pq",
+              "groups": "X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024",
+              "outcome": "completed",
+              "version": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "group": "X25519MLKEM768",
+              "group_class": "pq-hybrid",
+              "group_source": "Negotiated TLS1.3 group",
+              "signature_type": "ecdsa_secp384r1_sha384",
+              "signature_type_status": "ok",
+              "signature_type_class": "classical",
+              "authentication": "classical",
+              "certificates": [
+                {
+                  "subject": "CN=TEST server,O=LibreDVT TEST",
+                  "key": "EC P-384",
+                  "signature": "ECDSA-SHA384",
+                  "status": "ok",
+                  "cnsa": true,
+                  "auth_class": "classical",
+                  "sha256": "414ca3c2860ed4e996bb290b73dda90b5d22f4494495696a7b119fd0a7839fa7"
+                }
+              ],
+              "client_cert_sent": false
+            }
+          }
+        ],
+        "assertions": [
+          {
+            "id": "tls_pq.cnsa_group",
+            "subject": "cnsa offer",
+            "expected": "SecP384r1MLKEM1024 or MLKEM1024",
+            "actual": "SecP384r1MLKEM1024 (pq-hybrid)",
+            "outcome": "pass"
+          },
+          {
+            "id": "tls_pq.cnsa_cipher",
+            "subject": "cnsa offer",
+            "expected": "TLS_AES_256_GCM_SHA384",
+            "actual": "TLS_AES_256_GCM_SHA384",
+            "outcome": "pass"
+          },
+          {
+            "id": "tls_pq.classical_refused",
+            "subject": "classical offer",
+            "expected": "refused, with and without key shares, between completed pq or cnsa probes",
+            "actual": "refused, confirmed by the classical-keys offers",
+            "outcome": "pass"
+          },
+          {
+            "id": "tls_pq.tls12_refused",
+            "subject": "tls12 offer",
+            "expected": "refused, after a completed pq or cnsa probe",
+            "actual": "refused",
+            "outcome": "pass"
+          }
+        ],
+        "redactions": 0
+      }
+    }
+  ],
+  "versions": {
+    "dicom-validator": "0.9.0",
+    "dicom3tools": "1.00.snapshot.20260927113651",
+    "libredvt": "0.4.0-rc.3",
+    "openssl-library": "OpenSSL 3.5.10 1 Dec 2026",
+    "openssl-tls-groups": "secp256r1:secp384r1:secp521r1:x25519:x448:brainpoolP256r1tls13:brainpoolP384r1tls13:brainpoolP512r1tls13:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192:MLKEM512:MLKEM768:MLKEM1024:SecP256r1MLKEM768:X25519MLKEM768:SecP384r1MLKEM1024",
+    "openssl-tls12-groups": "sect163k1:sect163r1:sect163r2:sect193r1:sect193r2:sect233k1:sect233r1:sect239k1:sect283k1:sect283r1:sect409k1:sect409r1:sect571k1:sect571r1:secp160k1:secp160r1:secp160r2:secp192k1:secp192r1:secp224k1:secp224r1:secp256k1:secp256r1:secp384r1:secp521r1:brainpoolP256r1:brainpoolP384r1:brainpoolP512r1:x25519:x448",
+    "openssl-tool": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+    "pydicom": "3.0.2",
+    "pynetdicom": "3.0.4",
+    "python": "3.12.16",
+    "standard-edition": "2026d",
+    "worker": "0.2.0"
+  },
+  "verdict": "pass",
+  "identity_probe": {
+    "endpoint": "arc25-pq-only.test:2762",
+    "started": "2026-12-28T17:39:40.324Z",
+    "probe": {
+      "offer": "default",
+      "groups": "*X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072",
+      "outcome": "completed",
+      "version": "TLSv1.3",
+      "cipher": "TLS_AES_256_GCM_SHA384",
+      "group": "X25519MLKEM768",
+      "group_class": "pq-hybrid",
+      "group_source": "Negotiated TLS1.3 group",
+      "signature_type": "ecdsa_secp384r1_sha384",
+      "signature_type_status": "ok",
+      "signature_type_class": "classical",
+      "authentication": "classical",
+      "certificates": [
+        {
+          "subject": "CN=TEST server,O=LibreDVT TEST",
+          "key": "EC P-384",
+          "signature": "ECDSA-SHA384",
+          "status": "ok",
+          "cnsa": true,
+          "auth_class": "classical",
+          "sha256": "414ca3c2860ed4e996bb290b73dda90b5d22f4494495696a7b119fd0a7839fa7"
+        }
+      ],
+      "client_cert_sent": false
+    }
+  },
+  "tls_settings": {
+    "min_version": "1.2",
+    "legacy_ciphers": "refuse",
+    "old_version_probes": "allowed",
+    "move_client_cert": "required",
+    "client_cert": false,
+    "trust": "configured CA file",
+    "revocation": "check",
+    "revocation_lookups": "off",
+    "crl_files": 0
+  },
+  "revocation": {
+    "endpoint": "arc25-pq-only.test:2762",
+    "started": "2026-12-28T17:39:39.674530217Z",
+    "policy": "check",
+    "lookups": false,
+    "status": "no_source",
+    "leaf_sha256": "414ca3c2860ed4e996bb290b73dda90b5d22f4494495696a7b119fd0a7839fa7",
+    "probed": true,
+    "stapled": false,
+    "certificates": [
+      {
+        "subject": "CN=TEST server,O=LibreDVT TEST",
+        "sha256": "414ca3c2860ed4e996bb290b73dda90b5d22f4494495696a7b119fd0a7839fa7",
+        "status": "no_source"
+      }
+    ]
+  }
+}

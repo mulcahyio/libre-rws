@@ -1,0 +1,16 @@
+after login 1 focus: Read Risk Document
+tab order [
+  'Close',
+  'LibreDVT\n  \n    Resu',
+  'Accept',
+  'Read Risk Document',
+  'Close',
+  'LibreDVT\n  \n    Resu'
+]
+page behind blocked true
+doc url http://127.0.0.1:18095/known-risks rows 13 popup still open 1
+after close 0
+next login 1
+after accept 0
+login after accept 0
+console []

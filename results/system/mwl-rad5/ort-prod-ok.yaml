@@ -1,0 +1,5 @@
+name: ort-prod-ok
+target: ort-prod
+timeout: 10s
+steps:
+  - {id: q, type: mwl, station_aet: RAD5OK, start_date: 20261223, min_items: 1, profile: ihe-rad-5}

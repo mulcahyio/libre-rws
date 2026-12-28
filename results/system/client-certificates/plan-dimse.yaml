@@ -1,0 +1,6 @@
+name: client certificate, DIMSE
+target: x
+timeout: 15s
+steps:
+  - {id: pq, type: tls_pq, level: compatible}
+  - {id: use, type: echo}

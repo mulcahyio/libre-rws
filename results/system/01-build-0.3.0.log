@@ -1,0 +1,198 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.dvt
+#1 transferring dockerfile: 4.58kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.3s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f
+#4 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 DONE 0.0s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 96B done
+#6 DONE 0.0s
+
+#7 [build 1/8] FROM docker.io/library/golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f
+#7 resolve docker.io/library/golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f 0.0s done
+#7 DONE 0.0s
+
+#8 [engines 1/8] FROM docker.io/library/python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#8 resolve docker.io/library/python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.0s done
+#8 CACHED
+
+#9 [internal] load build context
+#9 transferring context: 3.75MB 0.1s done
+#9 DONE 0.1s
+
+#10 [build 4/8] COPY third_party/ third_party/
+#10 CACHED
+
+#11 [build 2/8] WORKDIR /src
+#11 CACHED
+
+#12 [build 3/8] COPY go.mod go.sum ./
+#12 CACHED
+
+#13 [build 5/8] RUN go mod download
+#13 CACHED
+
+#14 [build 6/8] COPY platform/ platform/
+#14 DONE 0.1s
+
+#15 [build 7/8] COPY modules/ modules/
+#15 DONE 0.1s
+
+#16 [engines 2/8] RUN apt-get update  && apt-get install -y --no-install-recommends --only-upgrade       openssl=3.5.10-1~deb13u1 libssl3t64=3.5.10-1~deb13u1       openssl-provider-legacy=3.5.10-1~deb13u1       libzstd1=1.5.7+dfsg-1+deb13u1       login.defs=1:4.17.5-0+deb13u1 passwd=1:4.17.5-0+deb13u1  && rm -rf /var/lib/apt/lists/*
+#16 0.271 Hit:1 http://deb.debian.org/debian trixie InRelease
+#16 0.271 Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+#16 0.277 Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+#16 0.305 Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9679 kB]
+#16 0.368 Get:5 http://deb.debian.org/debian trixie-updates/main amd64 Packages [1108 B]
+#16 0.369 Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [324 kB]
+#16 1.185 Fetched 10.1 MB in 1s (10.8 MB/s)
+#16 1.185 Reading package lists...
+#16 1.947 Reading package lists...
+#16 2.582 Building dependency tree...
+#16 2.752 Reading state information...
+#16 3.025 The following packages will be upgraded:
+#16 3.026   libssl3t64 libzstd1 login.defs openssl openssl-provider-legacy passwd
+#16 3.094 6 upgraded, 0 newly installed, 0 to remove and 2 not upgraded.
+#16 3.094 Need to get 6040 kB of archives.
+#16 3.094 After this operation, 12.3 kB of additional disk space will be used.
+#16 3.094 Get:1 http://deb.debian.org/debian-security trixie-security/main amd64 login.defs all 1:4.17.5-0+deb13u1 [186 kB]
+#16 3.105 Get:2 http://deb.debian.org/debian-security trixie-security/main amd64 passwd amd64 1:4.17.5-0+deb13u1 [1227 kB]
+#16 3.122 Get:3 http://deb.debian.org/debian-security trixie-security/main amd64 openssl-provider-legacy amd64 3.5.10-1~deb13u1 [326 kB]
+#16 3.123 Get:4 http://deb.debian.org/debian-security trixie-security/main amd64 libzstd1 amd64 1.5.7+dfsg-1+deb13u1 [304 kB]
+#16 3.127 Get:5 http://deb.debian.org/debian-security trixie-security/main amd64 libssl3t64 amd64 3.5.10-1~deb13u1 [2472 kB]
+#16 3.133 Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 openssl amd64 3.5.10-1~deb13u1 [1524 kB]
+#16 3.344 debconf: unable to initialize frontend: Dialog
+#16 3.344 debconf: (TERM is not set, so the dialog frontend is not usable.)
+#16 3.344 debconf: falling back to frontend: Readline
+#16 3.345 debconf: unable to initialize frontend: Readline
+#16 3.345 debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 6.)
+#16 3.345 debconf: falling back to frontend: Teletype
+#16 3.355 debconf: unable to initialize frontend: Teletype
+#16 3.355 debconf: (This frontend requires a controlling tty.)
+#16 3.355 debconf: falling back to frontend: Noninteractive
+#16 4.263 Fetched 6040 kB in 0s (72.8 MB/s)
+#16 4.280 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5657 files and directories currently installed.)
+#16 4.288 Preparing to unpack .../login.defs_1%3a4.17.5-0+deb13u1_all.deb ...
+#16 4.291 Unpacking login.defs (1:4.17.5-0+deb13u1) over (1:4.17.4-2) ...
+#16 4.317 Setting up login.defs (1:4.17.5-0+deb13u1) ...
+#16 4.341 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5657 files and directories currently installed.)
+#16 4.347 Preparing to unpack .../passwd_1%3a4.17.5-0+deb13u1_amd64.deb ...
+#16 4.360 Unpacking passwd (1:4.17.5-0+deb13u1) over (1:4.17.4-2) ...
+#16 4.458 Setting up passwd (1:4.17.5-0+deb13u1) ...
+#16 4.526 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5657 files and directories currently installed.)
+#16 4.538 Preparing to unpack .../openssl-provider-legacy_3.5.10-1~deb13u1_amd64.deb ...
+#16 4.542 Unpacking openssl-provider-legacy (3.5.10-1~deb13u1) over (3.5.9-1~deb13u1) ...
+#16 4.579 Setting up openssl-provider-legacy (3.5.10-1~deb13u1) ...
+#16 4.615 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5657 files and directories currently installed.)
+#16 4.630 Preparing to unpack .../libzstd1_1.5.7+dfsg-1+deb13u1_amd64.deb ...
+#16 4.633 Unpacking libzstd1:amd64 (1.5.7+dfsg-1+deb13u1) over (1.5.7+dfsg-1) ...
+#16 4.696 Setting up libzstd1:amd64 (1.5.7+dfsg-1+deb13u1) ...
+#16 4.734 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5657 files and directories currently installed.)
+#16 4.743 Preparing to unpack .../libssl3t64_3.5.10-1~deb13u1_amd64.deb ...
+#16 4.749 Unpacking libssl3t64:amd64 (3.5.10-1~deb13u1) over (3.5.9-1~deb13u1) ...
+#16 4.925 Setting up libssl3t64:amd64 (3.5.10-1~deb13u1) ...
+#16 4.969 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 5657 files and directories currently installed.)
+#16 4.973 Preparing to unpack .../openssl_3.5.10-1~deb13u1_amd64.deb ...
+#16 4.977 Unpacking openssl (3.5.10-1~deb13u1) over (3.5.9-1~deb13u1) ...
+#16 5.110 Setting up openssl (3.5.10-1~deb13u1) ...
+#16 5.119 Processing triggers for libc-bin (2.41-12+deb13u5) ...
+#16 DONE 5.3s
+
+#17 [build 8/8] RUN go build -ldflags "-s -w -X main.version=0.3.0" -o /out/libredvt ./modules/dvt/cmd/libredvt
+#17 ...
+
+#18 [engines 3/8] COPY modules/dvt/worker/requirements.txt /opt/libredvt/worker/requirements.txt
+#18 DONE 0.0s
+
+#19 [engines 4/8] RUN pip install --no-deps -r /opt/libredvt/worker/requirements.txt && pip check
+#19 2.221 Collecting dicom3tools==20260927 (from -r /opt/libredvt/worker/requirements.txt (line 4))
+#19 2.274   Downloading dicom3tools-20260927-py3-none-manylinux_2_17_x86_64.whl.metadata (18 kB)
+#19 2.301 Collecting dicom-validator==0.9.0 (from -r /opt/libredvt/worker/requirements.txt (line 5))
+#19 2.309   Downloading dicom_validator-0.9.0-py3-none-any.whl.metadata (13 kB)
+#19 2.337 Collecting pydicom==3.0.2 (from -r /opt/libredvt/worker/requirements.txt (line 6))
+#19 2.344   Downloading pydicom-3.0.2-py3-none-any.whl.metadata (9.4 kB)
+#19 2.372 Collecting pynetdicom==3.0.4 (from -r /opt/libredvt/worker/requirements.txt (line 7))
+#19 2.384   Downloading pynetdicom-3.0.4-py3-none-any.whl.metadata (24 kB)
+#19 2.851 Collecting lxml==6.1.3 (from -r /opt/libredvt/worker/requirements.txt (line 9))
+#19 2.861   Downloading lxml-6.1.3-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (3.3 kB)
+#19 2.906 Collecting pyparsing==3.3.3 (from -r /opt/libredvt/worker/requirements.txt (line 10))
+#19 2.916   Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+#19 2.940 Downloading dicom3tools-20260927-py3-none-manylinux_2_17_x86_64.whl (35.6 MB)
+#19 3.224    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.6/35.6 MB 130.8 MB/s eta 0:00:00
+#19 3.236 Downloading dicom_validator-0.9.0-py3-none-any.whl (90 kB)
+#19 3.247 Downloading pydicom-3.0.2-py3-none-any.whl (2.4 MB)
+#19 3.259    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.4/2.4 MB 338.3 MB/s eta 0:00:00
+#19 3.273 Downloading pynetdicom-3.0.4-py3-none-any.whl (1.7 MB)
+#19 3.283    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 250.2 MB/s eta 0:00:00
+#19 3.293 Downloading lxml-6.1.3-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.2 MB)
+#19 3.316    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.2/5.2 MB 304.7 MB/s eta 0:00:00
+#19 3.325 Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+#19 3.380 Installing collected packages: pyparsing, pynetdicom, pydicom, lxml, dicom3tools, dicom-validator
+#19 6.797 Successfully installed dicom-validator-0.9.0 dicom3tools-20260927 lxml-6.1.3 pydicom-3.0.2 pynetdicom-3.0.4 pyparsing-3.3.3
+#19 6.800 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#19 8.377 No broken requirements found.
+#19 DONE 9.0s
+
+#17 [build 8/8] RUN go build -ldflags "-s -w -X main.version=0.3.0" -o /out/libredvt ./modules/dvt/cmd/libredvt
+#17 ...
+
+#20 [engines 5/8] COPY modules/dvt/worker/build_assets.py /opt/libredvt/worker/build_assets.py
+#20 DONE 0.0s
+
+#21 [engines 6/8] RUN python /opt/libredvt/worker/build_assets.py /opt/libredvt "2026d"
+#21 1.176 Getting DICOM editions...
+#21 1.576 Downloading DICOM spec 2026d PS3.3...
+#21 3.028 Downloading DICOM spec 2026d PS3.4...
+#21 4.063 Downloading DICOM spec 2026d PS3.6...
+#21 ...
+
+#17 [build 8/8] RUN go build -ldflags "-s -w -X main.version=0.3.0" -o /out/libredvt ./modules/dvt/cmd/libredvt
+#17 DONE 19.0s
+
+#21 [engines 6/8] RUN python /opt/libredvt/worker/build_assets.py /opt/libredvt "2026d"
+#21 5.284 Creating JSON excerpts from docbook files - this may take a while...
+#21 29.04 Parsing docbooks took 23.8 seconds.
+#21 29.18 Writing json files took 0.1 seconds.
+#21 29.18 Done!
+#21 29.18 Using DICOM edition 2026d
+#21 29.22 standard 2026d -> /opt/libredvt/standard/2026d/json
+#21 29.22 fixtures: ['ct_explicit_le.dcm', 'ct_j2k.dcm', 'mr_jpeg_ls.dcm', 'mr_rle.dcm', 'sc_jpeg_baseline.dcm', 'sc_jpeg_lossless.dcm']
+#21 DONE 29.6s
+
+#22 [engines 7/8] COPY modules/dvt/worker/libredvt_worker.py /opt/libredvt/worker/libredvt_worker.py
+#22 DONE 0.0s
+
+#23 [engines 8/8] COPY modules/dvt/plans/ /opt/libredvt/plans/
+#23 DONE 0.0s
+
+#24 [stage-3 1/2] RUN useradd --system --uid 10001 --home-dir /var/lib/libredvt --shell /usr/sbin/nologin libredvt  && mkdir -p /var/lib/libredvt && chown 10001:10001 /var/lib/libredvt
+#24 0.153 useradd warning: libredvt's uid 10001 is greater than SYS_UID_MAX 999
+#24 DONE 0.2s
+
+#25 [stage-3 2/2] COPY --from=build /out/libredvt /usr/local/bin/libredvt
+#25 DONE 0.0s
+
+#26 exporting to image
+#26 exporting layers
+#26 exporting layers 6.1s done
+#26 exporting manifest sha256:24963590a13c1ed9798b01c8b5b8422df630d675722b0774c0c8d5700f79ffa0 done
+#26 exporting config sha256:690fcba0c167cf1d43c0275ea3192772974fa80de87d0e240be6335be4674b53 done
+#26 exporting attestation manifest sha256:f351518cce9c2942a6a79614760a5583824c410b7485264a9e3fe8f458da7937 done
+#26 exporting manifest list sha256:4a7ccc84aecf47c133248e07fab35ccb28a446999b49a0bb90b844ed05e1453d done
+#26 naming to docker.io/libre/dvt:0.3.0 done
+#26 unpacking to docker.io/libre/dvt:0.3.0
+#26 unpacking to docker.io/libre/dvt:0.3.0 1.0s done
+#26 DONE 7.1s
