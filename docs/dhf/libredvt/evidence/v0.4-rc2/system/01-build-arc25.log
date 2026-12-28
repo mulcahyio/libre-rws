@@ -1,0 +1,45 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from dcm4chee.Dockerfile
+#1 transferring dockerfile: 366B done
+#1 WARN: InvalidDefaultArgInFrom: Default value for ARG ${JDK} results in empty or invalid base image name (line 4)
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/amazoncorretto:25
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/dcm4che/dcm4chee-arc-psql:5.36.0
+#3 DONE 0.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [jdk 1/2] FROM docker.io/library/amazoncorretto:25@sha256:6b8f2610069582f5557c131bb2bfd43054340ebdba96057fab5fbd07b20e6bcc
+#5 resolve docker.io/library/amazoncorretto:25@sha256:6b8f2610069582f5557c131bb2bfd43054340ebdba96057fab5fbd07b20e6bcc done
+#5 DONE 0.0s
+
+#6 [jdk 2/2] RUN mv "/usr/lib/jvm/java-25-amazon-corretto" /jdk
+#6 CACHED
+
+#7 [stage-1 1/2] FROM docker.io/dcm4che/dcm4chee-arc-psql:5.36.0@sha256:1021cf98440c72defdaf9dffde5a4e3a9a27ae58bab88fa7778b349daf494029
+#7 resolve docker.io/dcm4che/dcm4chee-arc-psql:5.36.0@sha256:1021cf98440c72defdaf9dffde5a4e3a9a27ae58bab88fa7778b349daf494029 done
+#7 CACHED
+
+#8 [stage-1 2/2] COPY --from=jdk /jdk /opt/jdk
+#8 DONE 3.5s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 7.2s done
+#9 exporting manifest sha256:8e2defe9d2a3e4afc90dff9fe58c6be693d2db48e9752d7b8e8f7e7a7becf58e 0.0s done
+#9 exporting config sha256:426f295c227b4bebc8b09a6b3227710f794b9b78b397da859bc0cc5a45ab553e 0.0s done
+#9 exporting attestation manifest sha256:e659b92d95d25037f1a8e4e909d9557ea219bee617b596d2ee51c08e9843cdab done
+#9 exporting manifest list sha256:c80ae67457a5e9a6b5af4505e5640f5c0d509ff23d18a657a02155674068acc5 done
+#9 naming to docker.io/library/xc-arc:25 done
+#9 unpacking to docker.io/library/xc-arc:25
+#9 unpacking to docker.io/library/xc-arc:25 0.9s done
+#9 DONE 8.1s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - InvalidDefaultArgInFrom: Default value for ARG ${JDK} results in empty or invalid base image name (line 4)

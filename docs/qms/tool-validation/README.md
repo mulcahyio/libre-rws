@@ -823,16 +823,17 @@ have refused over-long UIDs from real modalities).
 ## LibreDVT 0.4 release candidate (2026-12-28)
 
 **DRAFT, waiting for approval.** Written by Claude; evidence in
+[`v0.4-rc2`](../../dhf/libredvt/evidence/v0.4-rc2/README.md) and
 [`v0.4-rc`](../../dhf/libredvt/evidence/v0.4-rc/README.md).
 
 - **Intended use:** as for v0.3, plus Modality Worklist queries (`mwl`) and
   Modality Performed Procedure Step (`mpps`) against lab systems.
 - **Risk: high.** As for v0.3, plus DVT-HAZ-015, -016, -017 and -019.
-- **Configuration:** `master` `aafd738`, image `libre/dvt:0.4.0-rc.1`, unmodified
-  `Dockerfile.dvt`; the same 98 packages as 0.3.0.
+- **Configuration:** `master` `63a01fd`, image `libre/dvt:0.4.0-rc.2`, unmodified
+  `Dockerfile.dvt`; packages as in 0.3.0, without `pip` and with a newer glibc.
 - **Results:** 240 engine tests passed; 144 of 144 active requirements verified;
-  487 of 489 injected faults caught; all system checks passed; no difference from
-  0.3.0 in 12 plan runs.
-- **Open:** a gap in the tests (F1) and the known vulnerabilities of the base image
-  (F2), both in the evidence. Independent review and signature.
-- **Conclusion (proposal):** fit for v0.4 use once F2 is decided.
+  489 of 489 injected faults caught (24 on rc.2, 465 on rc.1 with the same product
+  code); all system checks passed; no difference from 0.3.0 in 12 plan runs.
+- **Open:** acceptance of the known vulnerabilities of the base image
+  (`cybersecurity.md`). Independent review and signature.
+- **Conclusion (proposal):** fit for v0.4 use once they are accepted.

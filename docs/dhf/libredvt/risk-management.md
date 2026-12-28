@@ -306,13 +306,13 @@ and on the operator rules of §5.
 
 ## 7. v0.4 residual risk (DRAFT, waiting for approval)
 
-Statement for LibreDVT 0.4.0-rc.1, written 2026-12-28 by Claude. Evidence:
-`evidence/v0.4-rc/README.md`. Scope: decision-log entry 79; DVT-HAZ-014 and -018
+Statement for LibreDVT 0.4.0-rc.2, written 2026-12-28 by Claude. Evidence:
+`evidence/v0.4-rc2/README.md` and `evidence/v0.4-rc/README.md`. Scope: decision-log entry 79; DVT-HAZ-014 and -018
 do not arise in 0.4.0.
 
 | Hazard | Controls verified | What remains | Residual risk |
 |---|---|---|---|
-| DVT-HAZ-011 false post-quantum claim | As in §6. A refused classical offer counts only when four more offers, with a key share for every classical TLS 1.3 group OpenSSL 3.5 knows, are refused too and a post-quantum probe succeeds afterwards; a rejected client certificate fails the step. 156 runs against Java, DCMTK and faulty test servers and 320 with client certificates: all criteria met; 18 of 18 probes agree with the wire | A server that accepts only a group OpenSSL 3.5 cannot offer is not found. Two faults in the first of the four offers are not caught by a test; the later offers cover the same groups. Wrong failures remain: a server that accepts only SecP384r1MLKEM1024, and LibreDCM at `tls_policy: cnsa` (issue #120) | Acceptable; the limits are in the user manual and the conformance statement |
+| DVT-HAZ-011 false post-quantum claim | As in §6. A refused classical offer counts only when four more offers, with a key share for every classical TLS 1.3 group OpenSSL 3.5 knows, are refused too and a post-quantum probe succeeds afterwards; a rejected client certificate fails the step. 156 runs against Java, DCMTK and faulty test servers and 320 with client certificates: all criteria met; 18 of 18 probes agree with the wire | A server that accepts only a group OpenSSL 3.5 cannot offer is not found. Wrong failures remain: a server that accepts only SecP384r1MLKEM1024, and LibreDCM at `tls_policy: cnsa` (issue #120) | Acceptable; the limits are in the user manual and the conformance statement |
 | DVT-HAZ-015 wrong worklist result | Every returned item checked against the keys; DCMTK and Orthanc, wire check with 0 differences; every worklist fault caught | Only the required matching keys are used; a result shows the items the target returned in that run. RAD-5 is the only IHE profile checked | Acceptable |
 | DVT-HAZ-016 false pass on MPPS | Refusals, duplicates and changes after the final state tested; servers that accept everything fail; wire and stored files agree | The stored content is not read back, so a server that answers Success and loses the data is not found; the report says so | Acceptable |
 | DVT-HAZ-017 test data in a clinical system | `mpps` only against `lab` targets; test IDs always hold a letter; UIDs under a test arc | Depends on the operator classifying the target correctly | Acceptable with the operating rules of §5 |
@@ -321,7 +321,9 @@ do not arise in 0.4.0.
 | DVT-HAZ-006, -007 | As in §6; 0 leaks, planted keys caught | As in §6 | Acceptable |
 | DVT-HAZ-001…005, -008…-010, -012 | Unchanged controls; tests pass, all their faults caught | As in §3, §5 and §6 | Acceptable |
 
-**Not covered by this statement:** the known vulnerabilities of the base image
-(evidence, F2). One of them, in glibc, needs an assessment before the release.
+**Known vulnerabilities of the base image:** 16 rated HIGH, none with a fix in
+Debian 13. Assessed in `cybersecurity.md` (intake of 2026-12-28): the glibc flaw
+cannot be reached in the image as shipped, and LibreDVT does not run the other
+packages. Proposal: acceptable, with a new check at each release.
 
-**Overall (proposal):** acceptable for the intended use, once F2 is decided.
+**Overall (proposal):** acceptable for the intended use.

@@ -1,0 +1,144 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.dvt
+#1 DONE 0.0s
+
+#1 [internal] load build definition from Dockerfile.dvt
+#1 transferring dockerfile: 4.69kB done
+#1 DONE 0.0s
+
+#2 resolve image config for docker-image://docker.io/docker/dockerfile:1
+#2 DONE 0.1s
+
+#3 docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#3 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 done
+#3 CACHED
+
+#4 [internal] load metadata for docker.io/library/python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#4 DONE 0.0s
+
+#5 [internal] load metadata for docker.io/library/golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f
+#5 DONE 0.0s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 96B done
+#6 DONE 0.0s
+
+#7 [build 1/8] FROM docker.io/library/golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f
+#7 resolve docker.io/library/golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f done
+#7 DONE 0.0s
+
+#8 [engines 1/8] FROM docker.io/library/python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#8 resolve docker.io/library/python:3.12-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 done
+#8 DONE 0.0s
+
+#9 [internal] load build context
+#9 transferring context: 3.99MB 0.0s done
+#9 DONE 0.0s
+
+#10 [engines 2/8] RUN apt-get update  && apt-get install -y --no-install-recommends --only-upgrade       openssl=3.5.10-1~deb13u1 libssl3t64=3.5.10-1~deb13u1       openssl-provider-legacy=3.5.10-1~deb13u1       libzstd1=1.5.7+dfsg-1+deb13u1       login.defs=1:4.17.5-0+deb13u1 passwd=1:4.17.5-0+deb13u1  && rm -rf /var/lib/apt/lists/*
+#10 CACHED
+
+#11 [build 4/8] COPY third_party/ third_party/
+#11 CACHED
+
+#12 [build 2/8] WORKDIR /src
+#12 CACHED
+
+#13 [build 5/8] RUN go mod download
+#13 CACHED
+
+#14 [build 3/8] COPY go.mod go.sum ./
+#14 CACHED
+
+#15 [build 6/8] COPY platform/ platform/
+#15 CACHED
+
+#16 [engines 3/8] COPY modules/dvt/worker/requirements.txt /opt/libredvt/worker/requirements.txt
+#16 DONE 0.1s
+
+#17 [build 7/8] COPY modules/ modules/
+#17 DONE 0.1s
+
+#18 [build 8/8] RUN go build -ldflags "-s -w -X main.version=742ddf2" -o /out/libredvt ./modules/dvt/cmd/libredvt
+#18 ...
+
+#19 [engines 4/8] RUN pip install --no-deps -r /opt/libredvt/worker/requirements.txt && pip check
+#19 1.185 Collecting dicom3tools==20260927 (from -r /opt/libredvt/worker/requirements.txt (line 4))
+#19 1.202   Downloading dicom3tools-20260927-py3-none-manylinux_2_17_x86_64.whl.metadata (18 kB)
+#19 1.210 Collecting dicom-validator==0.9.0 (from -r /opt/libredvt/worker/requirements.txt (line 5))
+#19 1.213   Downloading dicom_validator-0.9.0-py3-none-any.whl.metadata (13 kB)
+#19 1.220 Collecting pydicom==3.0.2 (from -r /opt/libredvt/worker/requirements.txt (line 6))
+#19 1.223   Downloading pydicom-3.0.2-py3-none-any.whl.metadata (9.4 kB)
+#19 1.235 Collecting pynetdicom==3.0.4 (from -r /opt/libredvt/worker/requirements.txt (line 7))
+#19 1.237   Downloading pynetdicom-3.0.4-py3-none-any.whl.metadata (24 kB)
+#19 1.391 Collecting lxml==6.1.3 (from -r /opt/libredvt/worker/requirements.txt (line 9))
+#19 1.394   Downloading lxml-6.1.3-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (3.3 kB)
+#19 1.406 Collecting pyparsing==3.3.3 (from -r /opt/libredvt/worker/requirements.txt (line 10))
+#19 1.409   Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+#19 1.414 Downloading dicom3tools-20260927-py3-none-manylinux_2_17_x86_64.whl (35.6 MB)
+#19 1.487    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.6/35.6 MB 520.1 MB/s eta 0:00:00
+#19 1.489 Downloading dicom_validator-0.9.0-py3-none-any.whl (90 kB)
+#19 1.494 Downloading pydicom-3.0.2-py3-none-any.whl (2.4 MB)
+#19 1.500    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.4/2.4 MB 1.1 GB/s eta 0:00:00
+#19 1.504 Downloading pynetdicom-3.0.4-py3-none-any.whl (1.7 MB)
+#19 1.507    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 887.6 MB/s eta 0:00:00
+#19 1.511 Downloading lxml-6.1.3-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.2 MB)
+#19 1.520    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.2/5.2 MB 613.8 MB/s eta 0:00:00
+#19 1.523 Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+#19 1.553 Installing collected packages: pyparsing, pynetdicom, pydicom, lxml, dicom3tools, dicom-validator
+#19 3.456 Successfully installed dicom-validator-0.9.0 dicom3tools-20260927 lxml-6.1.3 pydicom-3.0.2 pynetdicom-3.0.4 pyparsing-3.3.3
+#19 3.456 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#19 4.402 No broken requirements found.
+#19 DONE 6.1s
+
+#18 [build 8/8] RUN go build -ldflags "-s -w -X main.version=742ddf2" -o /out/libredvt ./modules/dvt/cmd/libredvt
+#18 ...
+
+#20 [engines 5/8] COPY modules/dvt/worker/build_assets.py /opt/libredvt/worker/build_assets.py
+#20 DONE 0.1s
+
+#21 [engines 6/8] RUN python /opt/libredvt/worker/build_assets.py /opt/libredvt "2026d"
+#21 0.726 Getting DICOM editions...
+#21 0.949 Downloading DICOM spec 2026d PS3.3...
+#21 1.530 Downloading DICOM spec 2026d PS3.4...
+#21 2.012 Downloading DICOM spec 2026d PS3.6...
+#21 2.509 Creating JSON excerpts from docbook files - this may take a while...
+#21 ...
+
+#18 [build 8/8] RUN go build -ldflags "-s -w -X main.version=742ddf2" -o /out/libredvt ./modules/dvt/cmd/libredvt
+#18 DONE 12.0s
+
+#21 [engines 6/8] RUN python /opt/libredvt/worker/build_assets.py /opt/libredvt "2026d"
+#21 26.64 Parsing docbooks took 24.1 seconds.
+#21 26.72 Writing json files took 0.1 seconds.
+#21 26.72 Done!
+#21 26.72 Using DICOM edition 2026d
+#21 26.74 standard 2026d -> /opt/libredvt/standard/2026d/json
+#21 26.74 fixtures: ['ct_explicit_le.dcm', 'ct_j2k.dcm', 'mr_jpeg_ls.dcm', 'mr_rle.dcm', 'sc_jpeg_baseline.dcm', 'sc_jpeg_lossless.dcm']
+#21 DONE 27.1s
+
+#22 [engines 7/8] COPY modules/dvt/worker/libredvt_worker.py /opt/libredvt/worker/libredvt_worker.py
+#22 DONE 0.0s
+
+#23 [engines 8/8] COPY modules/dvt/plans/ /opt/libredvt/plans/
+#23 DONE 0.0s
+
+#24 [stage-3 1/2] RUN useradd --system --uid 10001 --home-dir /var/lib/libredvt --shell /usr/sbin/nologin libredvt  && mkdir -p /var/lib/libredvt && chown 10001:10001 /var/lib/libredvt
+#24 0.099 useradd warning: libredvt's uid 10001 is greater than SYS_UID_MAX 999
+#24 DONE 0.1s
+
+#25 [stage-3 2/2] COPY --from=build /out/libredvt /usr/local/bin/libredvt
+#25 DONE 0.0s
+
+#26 exporting to image
+#26 exporting layers
+#26 exporting layers 4.0s done
+#26 exporting manifest sha256:a8d529c6610a4602e350d77e4bd4df5c646aae2d4efbaabceca8a9daf26f8ac1 done
+#26 exporting config sha256:b66c8807e4c457215d94449ec1620cd405ad22558715698ea40d4afd1dda0b79 done
+#26 exporting attestation manifest sha256:56cce82d1ded0c13a90b3d76fac4379571cee7025e9e122de4d6e7e18a4470ba done
+#26 exporting manifest list sha256:408cac4e3c644f03bcb23021b4686060ffef0a77e8aacda8dcc62301ba73fe97 done
+#26 naming to docker.io/library/dvt-xc:old done
+#26 unpacking to docker.io/library/dvt-xc:old
+#26 unpacking to docker.io/library/dvt-xc:old 0.6s done
+#26 DONE 4.7s

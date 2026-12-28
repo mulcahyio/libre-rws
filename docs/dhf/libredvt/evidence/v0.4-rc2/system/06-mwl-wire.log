@@ -1,0 +1,17 @@
+commit 5c55e66489583e8e7ed71980635f3e283e7887a9, 2026-12-28T14:31:16Z
+image libre/dvt:0.4.0-rc.2 sha256:55e200d7bc10a95635d2eecf27fed0bbd823e155652da8d0fa9b990f17041e0e
+image dvt-rc-dcmtk-trixie sha256:a92144342051a173ffd0d6d502f2c6258c3ceda69e4654566e6f3604437f8b3e
+image nicolaka/netshoot@sha256:7c6d613e96cbd29bc74f2d1d35035eeb2ec5e7b1cfbbc3277bd697bc3db7b40a sha256:7c6d613e96cbd29bc74f2d1d35035eeb2ec5e7b1cfbbc3277bd697bc3db7b40a
+tcpdump version 4.99.6
+TShark (Wireshark) 4.6.9 (Git commit 2d548b197c75).
+wire-range: exit 0 :: verdict: pass (wire-range)
+wire-limit: exit 1 :: verdict: fail (wire-limit)
+wire-prod: exit 0 :: verdict: pass (wire-prod)
+wire-range-run.json: 1 sent, 3 received, 43 query elements, 68 attributes of 2 item(s), 34 with a value on the wire, masked: False, differences: 0
+wire-limit-run.json: 2 sent, 3 received, 43 query elements, 34 attributes of 1 item(s), 17 with a value on the wire, masked: False, differences: 0
+wire-prod-run.json: 1 sent, 3 received, 43 query elements, 68 attributes of 2 item(s), 34 with a value on the wire, masked: True, differences: 0
+negative control, another status: 1 difference(s) as expected
+negative control, another key value: 1 difference(s) as expected
+negative control, another returned value: 1 difference(s) as expected
+negative control, an attribute reported absent: 1 difference(s) as expected
+problems: 0

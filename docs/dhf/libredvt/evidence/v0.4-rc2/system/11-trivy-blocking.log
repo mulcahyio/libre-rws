@@ -1,0 +1,31 @@
+Unable to find image 'aquasec/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb' locally
+docker.io/aquasec/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb: Pulling from aquasec/trivy
+ac09fd37397a: Pulling fs layer
+d7953b8bb0ca: Pulling fs layer
+9f087194f4fe: Pulling fs layer
+7b229517ed22: Pulling fs layer
+ac09fd37397a: Download complete
+9f087194f4fe: Download complete
+7b229517ed22: Download complete
+44136fa355b3: Already exists
+6c05e03aa58d: Download complete
+d7953b8bb0ca: Download complete
+dea6bfcf7d25: Download complete
+7b229517ed22: Pull complete
+9f087194f4fe: Pull complete
+ac09fd37397a: Pull complete
+d7953b8bb0ca: Pull complete
+Digest: sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+Status: Downloaded newer image for aquasec/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+
+Report Summary
+
+┌────────────────────────────────────┬────────┬─────────────────┬─────────┐
+│               Target               │  Type  │ Vulnerabilities │ Secrets │
+├────────────────────────────────────┼────────┼─────────────────┼─────────┤
+│ libre/dvt:0.4.0-rc.2 (debian 13.8) │ debian │        0        │    -    │
+└────────────────────────────────────┴────────┴─────────────────┴─────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
