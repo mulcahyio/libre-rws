@@ -15,7 +15,7 @@ modality and PACS/RIS emulators and certificate management: 0.5.
 - [x] **P** The remaining false pass of `tls_pq` is fixed before the release
   candidate (Patrick Mulcahy, 2026-12-27). Built
   ([evidence](../dhf/libredvt/evidence/v0.4-pq-classical-groups/README.md));
-  its wording and merge wait for approval.
+  its wording and merge approved 2026-12-28 (decision log, entry 81).
 
 ## Before tagging
 

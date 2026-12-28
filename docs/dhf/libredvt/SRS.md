@@ -268,7 +268,7 @@ these three changes were approved the same day (decision-log entry 73).
 
 On 2026-12-27 DVT-SRS-174 and -189 and the offer definitions were widened once
 more, to close the false pass left over then (`evidence/v0.4-pq-classical-groups/`).
-**This new wording waits for approval.**
+Patrick Mulcahy approved this wording on 2026-12-28 (decision log, entry 81).
 
 ## 15. Per-target TLS settings (decisions 13–15)
 
