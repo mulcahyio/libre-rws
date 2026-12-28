@@ -13,6 +13,6 @@ Sources: ISO 13485:2016 §7.3.5 and §4.2.5, and in this repository SOP-DEV-QMS-
 | Decision | **Not covered.** The panel gives advice | QA approver decides |
 | Record: design under review, participants with roles, date, items, findings, actions with owners, decision | `record.html` and `record.md` | Complete, sign, and file as below |
 
-Filing, after the decision: minutes in `docs/dhf/<module>/reviews/DR-<date>.md` through a pull request, the signed PDF in the Drive folder `03 Design Reviews (signed)`, and one issue per action.
+Filing: the AI review is an internal check and stays out of the public repository, with its record and all files. The human review is filed as the SOP says: minutes in `docs/dhf/<module>/reviews/DR-<date>.md` through a pull request, the signed PDF in the Drive folder `03 Design Reviews (signed)`, and one issue per action.
 
 The three AI services are tools that produce a record. SOP-DEV-QMS-0006 (suppliers) and SOP-DEV-QMS-0011 (tool validation) ask for an entry for each. Check whether they have one, and tell the user if not.

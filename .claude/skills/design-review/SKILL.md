@@ -86,8 +86,8 @@ Then `design_review.py confirm DIR CONFIG`: the reviewers check the summary. Cor
 
 ### 9. Report
 
-Give the user the link, the panel's advice in one line, the counts (agreed, rejected, not agreed, by severity), and what is left for people: owners and dates, the decision, the signature, the independent human reviewer, one issue per action, and filing. Offer to file the minutes in `docs/dhf/<module>/reviews/` through a draft pull request and to open the issues. Do neither unasked.
+Give the user the link, the panel's advice in one line, the counts (agreed, rejected, not agreed, by severity), and what is left for people: owners and dates, the decision, the signature, the independent human reviewer, one issue per action, and filing. Offer to open the issues, but don't do it unasked.
 
 ## Keep the evidence
 
-`DIR` holds the packet, every prompt, the raw replies, the votes and the model versions. The record is worth little without it. Ask where to file it before a temporary machine goes away.
+`DIR` holds the packet, every prompt, the raw replies, the votes and the model versions. The record is worth little without it. **Never put it, the record or the panel's results into the repository, an issue or a pull request:** the repository is public, and AI reviews are internal checks (Patrick Mulcahy, 2026-12-28). Keep them in the private QMS area of Drive. Only the human review under the QMS goes into the repository. Ask where to file the folder before a temporary machine goes away.
