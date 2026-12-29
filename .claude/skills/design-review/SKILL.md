@@ -52,6 +52,7 @@ Write a manifest like `references/manifest.example.json` (`manifest.libredvt-0.4
 `design_review.py packet DIR --repo REPO --commit REV --manifest FILE`
 
 - It reads the files from the commit, not from the working copy, and stops if an input that the SOP requires has neither a document nor a reason.
+- It also stops if an evidence folder has files that are neither supplied nor explained. Give each a reason under `left_out` (path or pattern); the reviewers and the record see it. "Too large" is a reason, "not needed" isn't. Follow links to records outside the folder yourself, such as `manual-verification.md`; the script doesn't check them.
 - Choose by the list of inputs, not by what looks good. Include failures, open points and accepted risks; leaving them out would bias the review more than any opinion of yours.
 - Everything in the packet goes to three outside companies. Say so before the first run, with the list of files. Public repository files are fine once the user has asked for the review. For anything private, ask first. Never include patient data, keys or personal notes.
 - Every round sends the whole packet to each model. Tell the user the size the script prints if it is over 200k tokens, and check it against the models' limits.
@@ -85,8 +86,8 @@ Then `design_review.py confirm DIR CONFIG`: the reviewers check the summary. Cor
 
 ### 9. Report
 
-Give the user the link, the panel's advice in one line, the counts (agreed, rejected, not agreed, by severity), and what is left for people: owners and dates, the decision, the signature, the independent human reviewer, one issue per action, and filing. Offer to file the minutes in `docs/dhf/<module>/reviews/` through a draft pull request and to open the issues. Do neither unasked.
+Give the user the link, the panel's advice in one line, the counts (agreed, rejected, not agreed, by severity), and what is left for people: owners and dates, the decision, the signature, the independent human reviewer, one issue per action, and filing. Offer to open the issues, but don't do it unasked.
 
 ## Keep the evidence
 
-`DIR` holds the packet, every prompt, the raw replies, the votes and the model versions. The record is worth little without it. Ask where to file it before a temporary machine goes away.
+`DIR` holds the packet, every prompt, the raw replies, the votes and the model versions. The record is worth little without it. **Never put it, the record or the panel's results into the repository, an issue or a pull request:** the repository is public, and AI reviews are internal checks (Patrick Mulcahy, 2026-12-28). Keep them in the private QMS area of Drive. Only the human review under the QMS goes into the repository. Ask where to file the folder before a temporary machine goes away.
