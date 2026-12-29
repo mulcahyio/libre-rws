@@ -17,6 +17,9 @@ and tick each item. A release without a complete record is not a release.
 
 ## Verification of the exact build
 - [ ] Container image built from the tag; image digest recorded
+- [ ] Builds that run tests kept their full log (never `docker build -q`)
+- [ ] Image of every release candidate and of the release saved (`docker save`) with its SHA-256, before the machine or CI runner that built it is gone
+- [ ] CI results used as evidence committed the same day (GitHub deletes CI artifacts after 90 days)
 - [ ] `make vet test` and `make test-postgres` (and S3 suite) pass on the tag; logs archived
 - [ ] System tests: DCMTK conformance and LibreDVT conformance plan, both passing (incl. JPEG, JPEG 2000, RLE, JPEG-LS); LibreDVT engine positive controls pass, cluster failover, NATS outage, installer upgrade from previous release (Linux and Windows)
 - [ ] Signed test report written
@@ -34,4 +37,5 @@ and tick each item. A release without a complete record is not a release.
 
 ## After release
 - [ ] Artifacts archived (image digest, binaries, SBOM, record) as the device master record
+- [ ] Offline mirror made and logged in the [records index](records-index.md): repository, issues and pull requests, export of Drive `LibreRWS/QMS` (SOP-DEV-QMS-0001 §7.3)
 - [ ] Vault project note updated with a handoff

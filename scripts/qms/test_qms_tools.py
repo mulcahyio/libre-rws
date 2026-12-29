@@ -8,6 +8,7 @@ behaviour (exit status and messages) without touching this repository.
     python3 -m unittest scripts/qms/test_qms_tools.py -v
 """
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -457,6 +458,26 @@ class CbomTests(unittest.TestCase):
         rc, out = self.r.run("cbom.py", "--write", "o")
         self.assertEqual(rc, 1, out)
         self.assertFalse((self.r.dir / "o").exists())
+
+
+class QuietBuildTests(unittest.TestCase):
+    """A quiet build hides which test failed (LibreDVT 0.4.0-rc.3, finding F1)."""
+
+    QUIET = re.compile(r"docker build\b[^\n|;&]*\s(-q|--quiet)\b")
+
+    def bad(self, text):
+        # Dockerfile.sigtest runs no tests while it is built.
+        return [m[0] for m in self.QUIET.finditer(text) if "Dockerfile.sigtest" not in text[m.start():text.find("\n", m.start())]]
+
+    def test_check_sees_a_quiet_build(self):
+        self.assertTrue(self.bad("docker build -q -f deploy/docker/Dockerfile.dvt .\n"))
+        self.assertTrue(self.bad("docker build -f deploy/docker/Dockerfile.dvt --quiet .\n"))
+        self.assertFalse(self.bad("docker build --progress plain -f deploy/docker/Dockerfile.dvt .\n"))
+
+    def test_no_quiet_build_in_live_scripts(self):
+        files = [f for d in ("scripts", ".github/workflows") for f in (REPO / d).rglob("*") if f.suffix in (".sh", ".yml", ".yaml")]
+        self.assertTrue(files)
+        self.assertEqual([], [(str(f.relative_to(REPO)), b) for f in files for b in self.bad(f.read_text(encoding="utf-8"))])
 
 
 if __name__ == "__main__":
