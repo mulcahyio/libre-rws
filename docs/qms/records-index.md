@@ -28,6 +28,7 @@ exists). Subfolders: 01 Training, 02 Suppliers, 03 Design Reviews (signed),
 | Date | Content | Kept | Not included |
 |---|---|---|---|
 | 2026-12-28 | Mirror of the repository (`master` at `3d7e663`, checked with `git fsck`); issues, pull requests, comments and releases as JSON; images `libre/dvt:0.2.0` (`sha256:148b5561…8326f`) and `libre/dvt:0.3.0` (`sha256:11a7e808…17e59`), each with the image ID of its release record. `SHA256SUMS` over all files | Second disk of the build computer | Export of Drive `LibreRWS/QMS`; files attached to the GitHub releases. **The mirror is incomplete until the Drive export is added** |
+| 2026-12-29 | Added to the mirror of 2026-12-28: Google Drive download of the QMS folder, made by Patrick Mulcahy on 2026-12-28. It holds the 8 files and 10 subfolders that Drive lists; the signed PDFs of REC-0001 and REC-0003 to REC-0006 match the SHA-256 values above. A Google Doc is held as a Word file. Also added: the wet-signed PDF of REC-0002, downloaded on 2026-12-29 from the owner's other Drive, where it still is (see its row); it matches the SHA-256 value above. Before the files were added, the earlier contents were checked again: image archives, image IDs, `git fsck` and the JSON exports. `SHA256SUMS` made again over all files | Same place | Files attached to the GitHub releases |
 
 Record types: training, supplier evaluation/contract, design review (signed),
 release record (signed), management review, internal audit, CAPA,
