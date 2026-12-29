@@ -87,7 +87,7 @@ the certificate-management design inputs (issue #69).
 | DVT-HAZ-019 | **Real patient data in LibreDVT's records** (extends DVT-HAZ-003, -010) | A production worklist returns names, birth dates and orders; a device under test sends a real study to the emulator | Patient data in reports, the results store or a client's audit file; privacy breach | DVT-SRS-191 (narrow query, no patient keys), -192 (values dropped in the worker, checked in Go), -265 (unmarked objects refused and not written) |
 
 | DVT-HAZ-020 | **Known limit not known to the user**: a user relies on a result, or opens LibreDVT to a network, without knowing a risk that is documented elsewhere | Risks spread over several files that are not in the image; the list of another version shipped | A wrong decision from a correct-looking result; exposed data | DVT-SRS-280 to -283. What remains: a user can press *Accept* or *Close* without reading, and the command line shows no warning |
-| DVT-HAZ-021 (**PROPOSED 2026-12-28, not approved**) | **Action that cannot be traced to a person** (known risk KR-11) | Everyone logs in with the same admin password. Runs and reports name no person. The log has the IP address of a login, but not of a run or a deletion; the deletion of a target is not logged | A failed result is deleted and only the passing repeat is filed; a wrong target class (DVT-HAZ-002) or an accepted warning cannot be followed up; the password stays known to someone who has left | DVT-SRS-061 to -063 (login, rate limit, 127.0.0.1 by default); DVT-SRS-044 (report with time, plan checksum and versions). No requirement gives traceability to a person. Proposed operating rule: §7 |
+| DVT-HAZ-021 (added and approved by Patrick Mulcahy 2026-12-28, decision-log entry 99) | **Action that cannot be traced to a person** (known risk KR-11) | Everyone logs in with the same admin password. Runs and reports name no person. The log has the IP address of a login, but not of a run or a deletion; the deletion of a target is not logged | A failed result is deleted and only the passing repeat is filed; a wrong target class (DVT-HAZ-002) or an accepted warning cannot be followed up; the password stays known to someone who has left | DVT-SRS-061 to -063 (login, rate limit, 127.0.0.1 by default); DVT-SRS-044 (report with time, plan checksum and versions). No requirement gives traceability to a person. Operating rule: §7 |
 
 v0.4 assurance activities (added to §4 when the cards are built):
 
@@ -326,13 +326,13 @@ do not arise in 0.4.0.
 | DVT-HAZ-006, -007 | As in §6; 0 leaks, planted keys caught | As in §6 | Acceptable |
 | DVT-HAZ-001…005, -008…-010, -012 | Unchanged controls; tests pass, all their faults caught | As in §3, §5 and §6 | Acceptable |
 | DVT-HAZ-020 known limits not noticed (row added for rc.3, approved 2026-12-28, decision-log entry 90) | Document in the image identical to the approved one; warning after login tested in a real browser on rc.3; the image build stops when the document names another version (`evidence/v0.4-rc3/`) | A user can accept the warning without reading; users of the command line see no warning | Acceptable |
-| DVT-HAZ-021 actions not traceable to a person (**row PROPOSED 2026-12-28, not approved, not part of the approval above**) | None tested; the gap was confirmed in the code of rc.3 | Within a group that shares the password, nobody can prove who ran, deleted or accepted something | Proposed: acceptable for 0.4.0 with this operating rule: one person is responsible for each installation; whoever files a report as a record names the tester, and also files failed runs of the same test; the password is changed when someone leaves. User accounts and an audit trail are the lasting solution |
+| DVT-HAZ-021 actions not traceable to a person (row added and approved 2026-12-28, decision-log entry 99) | None tested; the gap was confirmed in the code of rc.3 | Within a group that shares the password, nobody can prove who ran, deleted or accepted something | Acceptable for 0.4.0 with this operating rule: one person is responsible for each installation; whoever files a report as a record names the tester, and also files failed runs of the same test; the password is changed when someone leaves. User accounts and an audit trail are the lasting solution |
 
 **Known vulnerabilities of the base image:** 16 rated HIGH, none with a fix in
 Debian 13. Assessed in `cybersecurity.md` (intake of 2026-12-28): the glibc flaw
 cannot be reached in the image as shipped, and LibreDVT does not run the other
 packages. Accepted, with a new check at each release.
-The 180 entries not rated HIGH were not part of this acceptance. Their assessment is
-**proposed, not approved**: `evidence/v0.4-rc3-scan-assessment/`.
+The 180 entries not rated HIGH were not part of this acceptance. They were
+assessed and accepted afterwards (decision-log entry 98): `evidence/v0.4-rc3-scan-assessment/`.
 
 **Overall:** acceptable for the intended use.

@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Status | **PROPOSED, waits for Patrick Mulcahy's approval** |
+| Status | **Approved by Patrick Mulcahy on 2026-12-28** (decision-log entry 98) |
 | Written | 2026-12-28 by Claude, after the approval of the remaining risk (decision-log entry 84), which covered the 16 vulnerabilities rated HIGH only |
 | Scan | [`11-trivy-full.log`](../v0.4-rc3/system/11-trivy-full.log): 83 MEDIUM, 68 LOW, 29 UNKNOWN (not rated yet); 116 different vulnerabilities; none has a fix in Debian 13 |
 | Every entry | [`table.md`](table.md), made by [`assess.py`](assess.py), which stops at an entry without an assessment |
@@ -50,7 +50,7 @@ LibreDVT's data directory.
 - Not every type of test step was run for the list of loaded libraries.
 - LibreDVT was not attacked with these vulnerabilities.
 
-## Proposed decision
+## Decision
 
-Accept the 180 entries for 0.4.0. Scan and assess again at each release and update a package
+The 180 entries are accepted for 0.4.0. Scan and assess again at each release and update a package
 when Debian has a fix. For the four C++ entries, search the dicom3tools source for the next version.

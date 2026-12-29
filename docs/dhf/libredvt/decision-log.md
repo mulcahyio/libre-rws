@@ -39,6 +39,7 @@
 | 1.24 | 2026-12-28 | Catch-up row: entries 82 to 90 (validation of rc.1 to rc.3, risk acceptance, known-risks document, fast-refusal fix, F1) were added in PRs #129 to #133 without a version row | Claude |
 | 1.25 | 2026-12-28 | Entry 91 added: design reviews done with AI are internal checks. Entries 92 and 93 added afterwards for two earlier decisions that had no entry | Claude, on Patrick Mulcahy's request of 2026-12-28 |
 | 1.26 | 2026-12-28 | Entries 94 to 97 added afterwards for four decisions of 2026-12-27 that had no entry | Claude, on Patrick Mulcahy's request of 2026-12-28 |
+| 1.27 | 2026-12-28 | Entries 98 to 100 added: remaining scan entries and shared admin password assessed and accepted | Claude, on Patrick Mulcahy's approval of 2026-12-28 |
 
 ## Rules
 
@@ -520,3 +521,13 @@ Source of entries 96 and 97: Patrick Mulcahy on 2026-12-27 (17:08 UTC), in anoth
 | 95 | The wrong failure of Java servers that accept only post-quantum connections is handled in three steps: reproduce it on real DICOM servers, build a second check of a refused offer as a draft, and repeat all tests; at most 10 attempts. Approval of the result: entry 73 | Final | `evidence/v0.4-pq-refusal-confirm/`, PR #119 |
 | 96 | The wording of PR #121 is approved: the `tls_pq` section and the known 0.3.0 defects in the LibreDVT manual, and the corrected `cnsa` entry in LibreDCM's conformance statement (§11.2.5) | Final | `modules/dvt/README.md`, LibreDCM's `dicom-conformance-statement.md` |
 | 97 | LibreDVT gets its own DICOM Conformance Statement, in a pull request of its own. This approved no wording; for that see entry 78 | Final | `dicom-conformance-statement.md`, PR #122 |
+
+## Remaining scan entries and shared password (2026-12-28)
+
+Source: Patrick Mulcahy on 2026-12-28 in this session, verbatim: "I approve both assessments and I approve the PR #139 merge into master once its checks pass". It answered: "Do you approve both assessments, including the password operating rule, and should I merge PR #139 into `master` once its checks pass?"
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 98 | The 180 scan entries of rc.3 not rated HIGH are accepted for 0.4.0, four C++ flaws that are not ruled out for the DICOM validators included. New scan and assessment at each release | Final | `evidence/v0.4-rc3-scan-assessment/`, `cybersecurity.md` |
+| 99 | DVT-HAZ-021 (shared admin password) is acceptable for 0.4.0 with the operating rule: one responsible person per installation; reports filed as records name the tester; failed runs are filed too; the password is changed when someone leaves | Final | `risk-management.md` §2.3 and §7 |
+| 100 | PR #139 is merged once its checks pass. No tag, release or signature | Final | PR #139 |
