@@ -537,6 +537,18 @@ Found by the full Trivy report of the release candidate
 | sqlite, util-linux, ncurses, dpkg, perl, acl, systemd (HIGH, no fix) | The worker and its libraries do not load sqlite (checked in a running worker). LibreDVT starts only the worker, the DICOM validators and `openssl`, as uid 10001 |
 | Follow-up | Upgrade glibc again when Debian fixes CVE-2026-146838; re-check the list at each release. Do not add locales to the image before that |
 
+### Vulnerability intake: entries of 0.4.0-rc.3 not rated HIGH (2026-12-28)
+
+Every entry with its reason: [evidence](evidence/v0.4-rc3-scan-assessment/README.md).
+
+| Item | Detail |
+|---|---|
+| Found | 180 entries of the full Trivy report of rc.3 (83 MEDIUM, 68 LOW, 29 not rated), 116 different vulnerabilities. None has a fix in Debian 13 |
+| Not used | 90 vulnerabilities are in programs and libraries LibreDVT neither starts nor loads |
+| Used in part | 22 are in glibc, OpenSSL, the C++ library, util-linux, xz and bzip2, but the affected function is not used or a condition is missing. Example: CVE-2026-120664 (OpenSSL) needs a program that goes on after a certificate error; every `s_client` call has `-verify_return_error` |
+| Not ruled out | 4 are in C++ headers (CVE-2026-102010, -114691, -115455, -115456). `dciodvfy` and `dcentvfy` may contain the code. A crash gives an engine error, never a pass; both run as uid 10001 |
+| Decision | Accepted for 0.4.0 (approved by Patrick Mulcahy 2026-12-28, decision-log entry 98); scan and assess again at each release; search the dicom3tools source for the four C++ flaws for the next version |
+
 ## Static analysis (2026-11-10)
 
 gosec v2.30.0 on `modules/dvt`: 26 findings, triaged to 0 open. Fixed: file
