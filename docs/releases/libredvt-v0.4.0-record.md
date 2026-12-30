@@ -46,8 +46,8 @@ modality and PACS/RIS emulators and certificate management: 0.5.
 - [x] **P** The 12 vulnerabilities that are new since the rc.3 scan accepted 2026-12-30
   (decision-log entry 103). None has a fix; assessment in the [evidence](../dhf/libredvt/evidence/v0.4-final/README.md)
 - [ ] CBOM: final build, 0 problems; attach `cbom-libredvt.cdx.json` (evidence, `checklist/`)
-- [ ] Open anomalies reviewed, each with a safety assessment (table below;
-  **P** accepts them)
+- [x] Open anomalies reviewed, each with a safety assessment (table below). **P** accepted
+  those that are not fixed (2026-12-28 and 2026-12-30, decision-log entries 89, 102 and 108)
 - [x] Base images pinned by digest: yes for `Dockerfile.dvt`. Go version of the final
   build: 1.27.5
 - [ ] Watch items (entry 44) re-checked on the release day. Looked up on 2026-12-27 and
@@ -108,19 +108,19 @@ modality and PACS/RIS emulators and certificate management: 0.5.
 
 ## Open anomalies
 
-The assessments are proposals. LibreDVT is not a medical device; "effect" is
+LibreDVT is not a medical device; "effect" is
 the effect on a test result.
 
-| Issue | What | In 0.3.0 | Effect | Proposal |
+| Issue | What | In 0.3.0 | Effect | Decision |
 |---|---|---|---|---|
 | [#120](https://github.com/mulcahyio/libre-rws/issues/120) | `tls_pq` can pass at `pq-required` and `cnsa` although the server accepts classical key exchange: brainpool groups, a server that needs a key share for X448 or a finite-field group, or a group on TLS 1.2 only that LibreDVT does not offer | yes, and more cases | **False pass** (DVT-HAZ-011) | Fixed, see *Decide first*. What OpenSSL 3.5 cannot offer stays a stated limit |
-| #120 | LibreDVT cannot connect to a target that accepts only SecP384r1MLKEM1024 | yes | Fails, never passes | Release with it; documented |
-| #120 | `cnsa` fails wrongly against LibreDCM at `tls_policy: cnsa` | yes | Wrong failure | Release with it; documented |
+| #120 | LibreDVT cannot connect to a target that accepts only SecP384r1MLKEM1024 | yes | Fails, never passes | Accepted 2026-12-30, entry 108; documented |
+| #120 | `cnsa` fails wrongly against LibreDCM at `tls_policy: cnsa` | yes | Wrong failure | Accepted 2026-12-30, entry 108; documented |
 | rc.1, F1 | No test notices when X448 or ffdhe8192 is missing from the first `classical-keys` offer | no | None expected; later offers cover both groups | Fixed: the test compares the whole list |
 | PR #131, CI | A server that rejects or aborts an association at once can be shown as "association aborted" or "no response" (race in pynetdicom 3.0.4) | very likely, same library version | Wrong reason; the step fails either way | Fixed ([evidence](../dhf/libredvt/evidence/v0.4-fast-refusal/README.md)) |
 | rc.3, F1 | The engine tests failed once in 76 runs; the log does not name the test | not known | Not known; 67 repeats found nothing | Accepted as a documented open point, entry 89 ([evidence](../dhf/libredvt/evidence/v0.4-rc3/README.md)) |
 | [#99](https://github.com/mulcahyio/libre-rws/issues/99) | LibreDCM test `TestDICOMTLSPolicyLevels` fails now and then: it reads the counter of refused connections too early. Failed once in the final build | not checked | None on LibreDVT; the code is LibreDCM's, and every connection was refused as required | Accepted 2026-12-30, entry 102; correct the test afterwards ([evidence](../dhf/libredvt/evidence/v0.4-final/README.md)) |
-| [#103](https://github.com/mulcahyio/libre-rws/issues/103) | A client key in OpenSSL's default ML-DSA format is refused with a misleading message | yes | Fails before connecting | Release with it; name it in the release notes |
+| [#103](https://github.com/mulcahyio/libre-rws/issues/103) | A client key in OpenSSL's default ML-DSA format is refused with a misleading message | yes | Fails before connecting | Accepted 2026-12-30, entry 108; named in the release notes |
 
 **Decisions still open** (decision log, interim defaults since 2026-12-01, unchanged in 0.4.0; **P** decides):
 17 (HTTP 400 on DICOMweb counts as a refusal), 21 (up to 64 KiB of a response in HTML reports of
