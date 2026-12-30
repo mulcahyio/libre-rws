@@ -1,0 +1,189 @@
+commit 1270f15aa4f5744452495f66400f87fa658461e7 2026-12-30T17:01:05+00:00
+under test: LibreDVT 0.4.0 | before the fix: LibreDVT 742ddf2
+
+new dcm4che / trusted: tls_pq {'pass with warnings': 10}, second step {'passed': 10}
+  10 x [{"default": "completed:accepted", "classical": "completed:accepted", "pq": "refused", "cnsa": "refused", "tls12": "completed:accepted"}, {}]
+  reference client: success  I: Received Echo Response (Success)
+
+new dcm4che / untrusted: tls_pq {'fail': 10}, second step {'failed': 10}
+  10 x [{"default": "completed:rejected", "classical": "completed:rejected", "pq": "refused", "cnsa": "refused", "tls12": "problem:rejected"}, {"default": 46, "classical": 46, "tls12": 46}]
+  reference client: refused  F: Association Request Failed: 0006:0317 Peer aborted Association (or never connected)
+  server log, 60 line(s), first: 17:02:20.765 INFO  - /172.18.0.6:11112<-/172.18.0.8:52590(83): i/o exception: javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderExcepti
+
+new dcm4che / expired: tls_pq {'fail': 10}, second step {'failed': 10}
+  10 x [{"default": "completed:rejected", "classical": "completed:rejected", "pq": "refused", "cnsa": "refused", "tls12": "problem:rejected"}, {"default": 46, "classical": 46, "tls12": 46}]
+  reference client: refused  F: Association Request Failed: 0006:0317 Peer aborted Association (or never connected)
+  server log, 60 line(s), first: 17:03:27.538 INFO  - /172.18.0.6:11112<-/172.18.0.8:40052(164): i/o exception: javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path validation failed: java.security.cert.CertPathValidatorException: validi
+
+new dcm4che / none: tls_pq {'fail': 10}, second step {'failed': 10}
+  10 x [{"default": "completed:rejected", "classical": "completed:rejected", "pq": "refused", "cnsa": "refused", "tls12": "problem:rejected"}, {"default": 116, "classical": 116, "tls12": 40}]
+  reference client: refused  F: Association Request Failed: 0006:0317 Peer aborted Association (or never connected)
+  server log, 60 line(s), first: 17:04:11.449 INFO  - /172.18.0.6:11112<-/172.18.0.8:35472(245): i/o exception: javax.net.ssl.SSLHandshakeException: (certificate_required) Empty client certificate chain in State: Sta2 - Transport connection open
+
+new dcm4che-open / untrusted: tls_pq {'pass with warnings': 10}, second step {'passed': 10}
+  10 x [{"default": "completed", "classical": "completed", "pq": "refused", "cnsa": "refused", "tls12": "completed"}, {}]
+  reference client: success  I: Received Echo Response (Success)
+
+new dcm4che-open / none: tls_pq {'pass with warnings': 10}, second step {'passed': 10}
+  10 x [{"default": "completed", "classical": "completed", "pq": "refused", "cnsa": "refused", "tls12": "completed"}, {}]
+  reference client: success  I: Received Echo Response (Success)
+
+new dcmtk / trusted: tls_pq {'pass with warnings': 10}, second step {'passed': 10}
+  10 x [{"default": "completed:accepted", "classical": "completed:accepted", "pq": "refused", "cnsa": "refused", "tls12": "completed:accepted"}, {}]
+  reference client: success  I: Received Echo Response (Success)
+
+new dcmtk / untrusted: tls_pq {'fail': 10}, second step {'failed': 10}
+  10 x [{"default": "completed:rejected", "classical": "completed:rejected", "pq": "refused", "cnsa": "refused", "tls12": "problem:rejected"}, {"default": 48, "classical": 48, "tls12": 48}]
+  reference client: refused  F: Association Request Failed: 0006:0317 Peer aborted Association (or never connected)
+  server log, 60 line(s), first: E: Receiving Association failed: 000b:0886 TLS error: certificate verify failed
+
+new dcmtk / expired: tls_pq {'fail': 10}, second step {'failed': 10}
+  10 x [{"default": "completed:rejected", "classical": "completed:rejected", "pq": "refused", "cnsa": "refused", "tls12": "problem:rejected"}, {"default": 45, "classical": 45, "tls12": 45}]
+  reference client: refused  F: Association Request Failed: 0006:0317 Peer aborted Association (or never connected)
+  server log, 60 line(s), first: E: Receiving Association failed: 000b:0886 TLS error: certificate verify failed
+
+new dcmtk / none: tls_pq {'fail': 10}, second step {'failed': 10}
+  10 x [{"default": "completed:rejected", "classical": "completed:rejected", "pq": "refused", "cnsa": "refused", "tls12": "problem:rejected"}, {"default": 116, "classical": 116, "tls12": 40}]
+  reference client: refused  F: Association Request Failed: 0006:0317 Peer aborted Association (or never connected)
+  server log, 60 line(s), first: E: Receiving Association failed: 000b:08c7 TLS error: peer did not return a certificate
+
+new dcmtk-open / untrusted: tls_pq {'pass with warnings': 10}, second step {'passed': 10}
+  10 x [{"default": "completed", "classical": "completed", "pq": "refused", "cnsa": "refused", "tls12": "completed"}, {}]
+  reference client: success  I: Received Echo Response (Success)
+
+new dcmtk-open / none: tls_pq {'pass with warnings': 10}, second step {'passed': 10}
+  10 x [{"default": "completed", "classical": "completed", "pq": "refused", "cnsa": "refused", "tls12": "completed"}, {}]
+  reference client: success  I: Received Echo Response (Success)
+
+new orthanc / trusted: tls_pq {'pass with warnings': 10}, second step {'passed': 10}
+  10 x [{"default": "completed:accepted", "classical": "completed:accepted", "pq": "refused", "cnsa": "refused", "tls12": "refused"}, {}]
+  reference client: success  I: Received Echo Response (Success)
+
+new orthanc / untrusted: tls_pq {'fail': 10}, second step {'failed': 10}
+  10 x [{"default": "completed:rejected", "classical": "completed:rejected", "pq": "refused", "cnsa": "refused", "tls12": "refused"}, {"default": 48, "classical": 48}]
+  reference client: refused  F: Association Request Failed: 0006:031d TCP I/O Error (Connection reset by peer) occurred in routine: sendAssociationRQTCP
+  server log, 50 line(s), first: E1230 17:02:19.828767     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+
+new orthanc / expired: tls_pq {'fail': 10}, second step {'failed': 10}
+  10 x [{"default": "completed:rejected", "classical": "completed:rejected", "pq": "refused", "cnsa": "refused", "tls12": "refused"}, {"default": 45, "classical": 45}]
+  reference client: refused  F: Association Request Failed: 0006:0317 Peer aborted Association (or never connected)
+  server log, 50 line(s), first: E1230 17:03:26.244761     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+
+new orthanc / none: tls_pq {'fail': 10}, second step {'failed': 10}
+  10 x [{"default": "completed:rejected", "classical": "completed:rejected", "pq": "refused", "cnsa": "refused", "tls12": "refused"}, {"default": 116, "classical": 116}]
+  reference client: refused  F: Association Request Failed: 0006:0317 Peer aborted Association (or never connected)
+  server log, 50 line(s), first: E1230 17:04:10.702974     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+
+new orthanc-web / trusted: tls_pq {'pass with warnings': 10}, second step {'pass': 10}
+  10 x [{"default": "completed:accepted", "classical": "completed:accepted", "pq": "completed:accepted", "cnsa": "refused", "tls12": "completed:accepted"}, {}]
+  reference client: success  200
+  server log: 10 request(s) served
+
+new orthanc-web / untrusted: tls_pq {'fail': 10}, second step {'fail': 10}
+  10 x [{"default": "completed:rejected", "classical": "completed:rejected", "pq": "completed:rejected", "cnsa": "refused", "tls12": "problem:rejected"}, {"default": 48, "classical": 48, "pq": 48, "tls12": 48}]
+  reference client: refused  000 curl: (56) OpenSSL SSL_read: OpenSSL/3.5.9: error:0A000418:SSL routines::tlsv1 alert unknown ca, errno 0
+  server log: 0 request(s) served
+
+new orthanc-web / expired: tls_pq {'fail': 10}, second step {'fail': 10}
+  10 x [{"default": "completed:rejected", "classical": "completed:rejected", "pq": "completed:rejected", "cnsa": "refused", "tls12": "problem:rejected"}, {"default": 45, "classical": 45, "pq": 45, "tls12": 45}]
+  reference client: refused  000 curl: (55) Send failure: Broken pipe
+  server log: 0 request(s) served
+
+new orthanc-web / none: tls_pq {'fail': 10}, second step {'fail': 10}
+  10 x [{"default": "completed:rejected", "classical": "completed:rejected", "pq": "completed:rejected", "cnsa": "refused", "tls12": "problem:rejected"}, {"default": 116, "classical": 116, "pq": 116, "tls12": 40}]
+  reference client: refused  000 curl: (55) Send failure: Broken pipe
+  server log: 0 request(s) served
+
+old dcm4che / untrusted: tls_pq {'fail': 10}, second step {'failed': 10}
+   2 x [{"default": "problem", "classical": "problem", "pq": "problem", "cnsa": "problem", "tls12": "problem"}, {}]
+   3 x [{"default": "completed", "classical": "problem", "pq": "problem", "cnsa": "problem", "tls12": "problem"}, {}]
+   2 x [{"default": "problem", "classical": "completed", "pq": "problem", "cnsa": "problem", "tls12": "problem"}, {}]
+   3 x [{"default": "completed", "classical": "completed", "pq": "problem", "cnsa": "problem", "tls12": "problem"}, {}]
+  server log, 60 line(s), first: 17:04:55.003 INFO  - /172.18.0.6:11112<-/172.18.0.9:40474(326): i/o exception: javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderExcept
+
+old dcm4che / expired: tls_pq {'fail': 10}, second step {'failed': 10}
+   3 x [{"default": "problem", "classical": "problem", "pq": "problem", "cnsa": "problem", "tls12": "problem"}, {}]
+   1 x [{"default": "problem", "classical": "completed", "pq": "problem", "cnsa": "problem", "tls12": "problem"}, {}]
+   4 x [{"default": "completed", "classical": "problem", "pq": "problem", "cnsa": "problem", "tls12": "problem"}, {}]
+   2 x [{"default": "completed", "classical": "completed", "pq": "problem", "cnsa": "problem", "tls12": "problem"}, {}]
+  server log, 60 line(s), first: 17:05:38.899 INFO  - /172.18.0.6:11112<-/172.18.0.9:53658(406): i/o exception: javax.net.ssl.SSLHandshakeException: (certificate_unknown) PKIX path validation failed: java.security.cert.CertPathValidatorException: validi
+
+old dcm4che / none: tls_pq {'fail': 10}, second step {'failed': 10}
+   3 x [{"default": "problem", "classical": "problem", "pq": "problem", "cnsa": "problem", "tls12": "problem"}, {}]
+   3 x [{"default": "completed", "classical": "completed", "pq": "problem", "cnsa": "problem", "tls12": "problem"}, {}]
+   3 x [{"default": "problem", "classical": "completed", "pq": "problem", "cnsa": "problem", "tls12": "problem"}, {}]
+   1 x [{"default": "completed", "classical": "problem", "pq": "problem", "cnsa": "problem", "tls12": "problem"}, {}]
+  server log, 60 line(s), first: 17:06:23.368 INFO  - /172.18.0.6:11112<-/172.18.0.9:33188(486): i/o exception: javax.net.ssl.SSLHandshakeException: (certificate_required) Empty client certificate chain in State: Sta2 - Transport connection open
+
+old dcmtk / untrusted: tls_pq {'fail': 10}, second step {'failed': 10}
+   1 x [{"default": "completed", "classical": "completed", "pq": "refused", "cnsa": "refused", "tls12": "problem"}, {}]
+   5 x [{"default": "problem", "classical": "completed", "pq": "refused", "cnsa": "refused", "tls12": "problem"}, {}]
+   2 x [{"default": "completed", "classical": "problem", "pq": "refused", "cnsa": "refused", "tls12": "problem"}, {}]
+   2 x [{"default": "problem", "classical": "problem", "pq": "refused", "cnsa": "refused", "tls12": "problem"}, {}]
+  server log, 60 line(s), first: E: Receiving Association failed: 000b:0886 TLS error: certificate verify failed
+
+old dcmtk / expired: tls_pq {'fail': 10}, second step {'failed': 10}
+   4 x [{"default": "problem", "classical": "completed", "pq": "refused", "cnsa": "refused", "tls12": "problem"}, {}]
+   5 x [{"default": "problem", "classical": "problem", "pq": "refused", "cnsa": "refused", "tls12": "problem"}, {}]
+   1 x [{"default": "completed", "classical": "problem", "pq": "refused", "cnsa": "refused", "tls12": "problem"}, {}]
+  server log, 60 line(s), first: E: Receiving Association failed: 000b:0886 TLS error: certificate verify failed
+
+old dcmtk / none: tls_pq {'fail': 10}, second step {'failed': 10}
+   8 x [{"default": "problem", "classical": "problem", "pq": "refused", "cnsa": "refused", "tls12": "problem"}, {}]
+   1 x [{"default": "problem", "classical": "completed", "pq": "refused", "cnsa": "refused", "tls12": "problem"}, {}]
+   1 x [{"default": "completed", "classical": "problem", "pq": "refused", "cnsa": "refused", "tls12": "problem"}, {}]
+  server log, 60 line(s), first: E: Receiving Association failed: 000b:08c7 TLS error: peer did not return a certificate
+
+old orthanc / untrusted: tls_pq {'fail': 10}, second step {'failed': 10}
+   8 x [{"default": "problem", "classical": "problem", "pq": "refused", "cnsa": "refused", "tls12": "refused"}, {}]
+   1 x [{"default": "completed", "classical": "problem", "pq": "refused", "cnsa": "refused", "tls12": "refused"}, {}]
+   1 x [{"default": "problem", "classical": "completed", "pq": "refused", "cnsa": "refused", "tls12": "refused"}, {}]
+  server log, 50 line(s), first: E1230 17:04:54.251246     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+
+old orthanc / expired: tls_pq {'fail': 9, 'pass with warnings': 1}, second step {'failed': 10}
+   7 x [{"default": "problem", "classical": "problem", "pq": "refused", "cnsa": "refused", "tls12": "refused"}, {}]
+   2 x [{"default": "completed", "classical": "problem", "pq": "refused", "cnsa": "refused", "tls12": "refused"}, {}]
+   1 x [{"default": "completed", "classical": "completed", "pq": "refused", "cnsa": "refused", "tls12": "refused"}, {}]
+  server log, 50 line(s), first: E1230 17:05:37.981016     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+
+old orthanc / none: tls_pq {'fail': 10}, second step {'failed': 10}
+   2 x [{"default": "completed", "classical": "problem", "pq": "refused", "cnsa": "refused", "tls12": "refused"}, {}]
+   8 x [{"default": "problem", "classical": "problem", "pq": "refused", "cnsa": "refused", "tls12": "refused"}, {}]
+  server log, 50 line(s), first: E1230 17:06:22.777852     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+
+old orthanc-web / untrusted: tls_pq {'fail': 10}, second step {'fail': 10}
+   3 x [{"default": "problem", "classical": "problem", "pq": "problem", "cnsa": "refused", "tls12": "problem"}, {}]
+   1 x [{"default": "completed", "classical": "completed", "pq": "completed", "cnsa": "refused", "tls12": "problem"}, {}]
+   1 x [{"default": "problem", "classical": "completed", "pq": "problem", "cnsa": "refused", "tls12": "problem"}, {}]
+   2 x [{"default": "completed", "classical": "completed", "pq": "problem", "cnsa": "refused", "tls12": "problem"}, {}]
+   1 x [{"default": "completed", "classical": "problem", "pq": "problem", "cnsa": "refused", "tls12": "problem"}, {}]
+   1 x [{"default": "problem", "classical": "completed", "pq": "completed", "cnsa": "refused", "tls12": "problem"}, {}]
+   1 x [{"default": "problem", "classical": "problem", "pq": "completed", "cnsa": "refused", "tls12": "problem"}, {}]
+  server log: 0 request(s) served
+
+old orthanc-web / expired: tls_pq {'fail': 10}, second step {'fail': 10}
+   3 x [{"default": "problem", "classical": "problem", "pq": "completed", "cnsa": "refused", "tls12": "problem"}, {}]
+   3 x [{"default": "completed", "classical": "completed", "pq": "completed", "cnsa": "refused", "tls12": "problem"}, {}]
+   2 x [{"default": "completed", "classical": "completed", "pq": "problem", "cnsa": "refused", "tls12": "problem"}, {}]
+   1 x [{"default": "completed", "classical": "problem", "pq": "problem", "cnsa": "refused", "tls12": "problem"}, {}]
+   1 x [{"default": "problem", "classical": "problem", "pq": "problem", "cnsa": "refused", "tls12": "problem"}, {}]
+  server log: 0 request(s) served
+
+old orthanc-web / none: tls_pq {'fail': 10}, second step {'fail': 10}
+   3 x [{"default": "problem", "classical": "completed", "pq": "problem", "cnsa": "refused", "tls12": "problem"}, {}]
+   6 x [{"default": "problem", "classical": "problem", "pq": "problem", "cnsa": "refused", "tls12": "problem"}, {}]
+   1 x [{"default": "problem", "classical": "problem", "pq": "completed", "cnsa": "refused", "tls12": "problem"}, {}]
+  server log: 0 request(s) served
+
+== criteria
+run: met
+C1: met
+C2: met
+C3: met
+C4: met
+C5: met
+C6: met
+C7: met
+C8: met
+C9: met
+320 runs; attempt PASSED

@@ -1,0 +1,10 @@
+/home/runner/work/_temp/out/test-build.log:353:#36 29.02   line 3: field filez not found in type plan.Step
+/home/runner/work/_temp/out/test-build.log:381:#36 29.02   line 2: field token not found in type store.Auth
+/home/runner/work/_temp/out/test-build.log:720:#36 809.6     dicomweb_engines_test.go:249:   q            fail     fail qido.json http://127.0.0.1:37545/dicom-web/studies?PatientID=1CT1: expected JSON array of DICOM JSON objects, got invalid not JSON: JSONDecodeError PS3.18 Annex F | fail qido.uid.p
+/home/runner/work/_temp/out/test-build.log:722:#36 809.6     dicomweb_engines_test.go:249:   q            fail     fail qido.content_type http://127.0.0.1:33473/dicom-web/studies?PatientID=1CT1: expected application/dicom+json, got text/html  | fail qido.json http://127.0.0.1:33473/dicom-web/studies
+/home/runner/work/_temp/out/test-build.log:780:#36 809.6     dicomweb_engines_test.go:301:   w            fail     protocol error: http://127.0.0.1:34239/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322 part 1: not a DICOM Part 10 object: InvalidDicomError | fail wado.uid.set 1.3.6.1.4.
+/home/runner/work/_temp/out/test-build.log:861:#36 809.6     dicomweb_engines_test.go:363:   s            fail     protocol error: http://127.0.0.1:33977/dicom-web/studies: the STOW-RS response is not a DICOM JSON object (invalid not JSON: JSONDecodeError) | fail stow.instance.referenced 1.3.6.1.4.1
+/home/runner/work/_temp/out/test-build.log:951:#36 809.6     dicomweb_engines_test.go:498:   qido-none    fail     fail qido.none http://127.0.0.1:44567/dicom-web/studies?PatientID=NOBODY: expected 204, or 200 with an empty JSON array, got 500, invalid, 0 object(s)  | 1 search request(s), 0 object(s
+/home/runner/work/_temp/out/v04/mwl-mpps.log:41:Go and engines mutants listed: 114, text not found once: 0
+/home/runner/work/_temp/out/v04/mwl-mpps.log:78:P09 rules not applied: killed :: --- FAIL: TestMwlProfileRAD5
+/home/runner/work/_temp/out/v04/mwl-mpps.log:117:M30 few random digits: INVALID :: does not compile

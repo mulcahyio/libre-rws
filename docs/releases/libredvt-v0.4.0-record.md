@@ -2,10 +2,11 @@
 
 **DRAFT, not a release.** Prepared 2026-12-27 by Claude from the
 [release checklist](../qms/release-checklist.md) for the scope of decision-log
-entry 79. Nothing is tagged or approved; rc.1 to rc.3 were
-built for validation only. A tick means done and checked;
-"early" means checked on `master` `8b89ff9` and to be repeated on the release
-commit. **P** marks what only Patrick Mulcahy can do.
+entry 79. Updated 2026-12-30 with the final build before the tag (`master` `746f7d8`,
+[evidence](../dhf/libredvt/evidence/v0.4-final/README.md)). Nothing is tagged; rc.1 to rc.3 and
+the final build were made for validation only. A tick means done and checked;
+"final build" means checked on `746f7d8`. If the tag is on a later commit, that
+commit may add documents only, or the checks are repeated. **P** marks what only Patrick Mulcahy can do.
 
 **Scope:** the `mwl` and `mpps` steps, test IDs, the corrected post-quantum and
 client-certificate checks, the conformance statement. Storage Commitment, the
@@ -25,10 +26,11 @@ modality and PACS/RIS emulators and certificate management: 0.5.
 - [ ] SRS, architecture, risk file, cybersecurity file and SOUP list current.
   The v0.4 residual-risk statement (`risk-management.md` §7) is approved
   (2026-12-28, decision-log entry 84)
-- [ ] `trace.py`, `needs.py`: early, with rc.3: 148 of 148 active LibreDVT
+- [x] `trace.py`, `needs.py`: final build: 148 of 148 active LibreDVT
   requirements verified, every requirement traced to a user need
-- [ ] `govulncheck ./...`: early, CI run 52151984049: no vulnerabilities found
-- [ ] SBOM of the release build: made for rc.3 (evidence, `system/`), to be made again
+- [x] `govulncheck ./...`: final build: no vulnerabilities found
+- [ ] SBOM of the release build: made for the final build (evidence, `system/`; the same
+  99 components as rc.3), to be made again from the tag
 - [x] rc.2 built and its image checks repeated, 2026-12-28: all passed
   ([evidence](../dhf/libredvt/evidence/v0.4-rc2/README.md))
 - [x] rc.3 built and tested, 2026-12-28: all checks passed
@@ -40,20 +42,24 @@ modality and PACS/RIS emulators and certificate management: 0.5.
 - [x] **P** Known vulnerabilities of the image accepted 2026-12-28 (decision-log
   entry 84); assessment in `cybersecurity.md`
   ([evidence](../dhf/libredvt/evidence/v0.4-rc/README.md), F2)
-- [ ] CBOM: early, 0 problems; attach `cbom-libredvt.cdx.json`
+- [ ] **P** The 12 vulnerabilities that are new since the rc.3 scan accepted. None has a fix;
+  proposed assessment in the [evidence](../dhf/libredvt/evidence/v0.4-final/README.md)
+- [ ] CBOM: final build, 0 problems; attach `cbom-libredvt.cdx.json` (evidence, `checklist/`)
 - [ ] Open anomalies reviewed, each with a safety assessment (table below;
   **P** accepts them)
-- [ ] Base images pinned by digest: yes for `Dockerfile.dvt`; record the Go
-  version of the release build
-- [ ] Watch items (entry 44) re-checked on the release day. First look on
-  2026-12-27, from web search, not from the publishers' own status pages:
-  - Supplement 254: no sign of a final text; in June 2026 it was being
-    prepared for public comment. The minutes call it "Digital Signature and
-    Media Storage Security Update", while entry 44 follows it for TLS: check
+- [x] Base images pinned by digest: yes for `Dockerfile.dvt`. Go version of the final
+  build: 1.27.5
+- [ ] Watch items (entry 44) re-checked on the release day. Looked up on 2026-12-27 and
+  2026-12-30 by web search, not on the publishers' own status pages. Nothing final is published:
+  - Supplement 254: still a draft; in June 2026 it was being
+    [prepared for public comment](https://dicom.nema.org/DICOM/minutes/WG-06/2026/WG-06-2026-06-01-mtg-Mins.pdf).
+    It covers digital signatures and media storage, while entry 44 follows it for TLS: check
     that the number is still the right one.
   - `draft-ietf-tls-mlkem`: approved by the IESG in September 2026, then
-    reported on hold at the RFC Editor. Not an RFC.
-  - CISA minimum elements for a CBOM: not published; expected by March 2027.
+    [put on hold](https://quantakrypto.com/news/2026-09-27/ietf-holds-ml-kem-tls-draft-for-review).
+    No report that the hold was lifted. Not an RFC.
+  - CISA minimum elements for a CBOM: not published;
+    [expected by March 2027](https://www.opsmx.com/blog/executive-order-14412-pqc-deadlines-and-cbom-requirements/).
 
 ## Verification of the exact build
 
@@ -64,10 +70,15 @@ modality and PACS/RIS emulators and certificate management: 0.5.
   purpose are listed in the evidence
 - [x] LibreDVT conformance plan against LibreDCM, and LibreDVT's engine
   positive controls: pass (rc.3)
+- [x] Final build before the tag, 2026-12-30: all LibreDVT checks passed, 517 of 517 injected
+  faults caught ([evidence](../dhf/libredvt/evidence/v0.4-final/README.md)). `go test -race`
+  failed on one LibreDCM test (#99, table below); `vet` and the normal test run passed.
+  Full logs kept; image saved, SHA-256 in the evidence
 - [ ] Image built from the tag, digest recorded; `make vet test` on the tag
+- [ ] Image of the release saved with its SHA-256
 - [ ] Not applicable, LibreDCM only: PostgreSQL and S3 suites, cluster
   failover, NATS outage, installer upgrade
-- [ ] Test report written; **P** signs it
+- [ ] **P** Test report signed. Written: [draft](libredvt-v0.4.0-test-report.md)
 
 ## Review and release
 
@@ -75,7 +86,8 @@ modality and PACS/RIS emulators and certificate management: 0.5.
 - [ ] Release notes, CHANGELOG section 0.4.0, security notes. Notes: draft
   [`libredvt-v0.4.0-rc.3.md`](libredvt-v0.4.0-rc.3.md). The conformance statement is
   version 0.5 (approved, entry 81)
-- [ ] `libredvt version` shows 0.4.0; associations show `LIBREDVT_0_4`
+- [ ] `libredvt version` shows 0.4.0; associations show `LIBREDVT_0_4`: both true for the
+  final build, to be repeated from the tag
 - [ ] `SHA256SUMS` over every asset, source archive included
 - [ ] **P** Tag `libredvt-v0.4.0` and `SHA256SUMS` signed
   (`release-sign.sh tag`, `sums`)
@@ -88,6 +100,7 @@ modality and PACS/RIS emulators and certificate management: 0.5.
 ## After release
 
 - [ ] Artifacts archived
+- [ ] Offline mirror made and logged in the records index
 - [ ] Vault note updated
 
 ## Open anomalies
@@ -103,4 +116,5 @@ the effect on a test result.
 | rc.1, F1 | No test notices when X448 or ffdhe8192 is missing from the first `classical-keys` offer | no | None expected; later offers cover both groups | Fixed: the test compares the whole list |
 | PR #131, CI | A server that rejects or aborts an association at once can be shown as "association aborted" or "no response" (race in pynetdicom 3.0.4) | very likely, same library version | Wrong reason; the step fails either way | Fixed ([evidence](../dhf/libredvt/evidence/v0.4-fast-refusal/README.md)) |
 | rc.3, F1 | The engine tests failed once in 76 runs; the log does not name the test | not known | Not known; 67 repeats found nothing | Accepted as a documented open point, entry 89 ([evidence](../dhf/libredvt/evidence/v0.4-rc3/README.md)) |
+| [#99](https://github.com/mulcahyio/libre-rws/issues/99) | LibreDCM test `TestDICOMTLSPolicyLevels` fails now and then: it reads the counter of refused connections too early. Failed once in the final build | not checked | None on LibreDVT; the code is LibreDCM's, and every connection was refused as required | Release with it; correct the test afterwards ([evidence](../dhf/libredvt/evidence/v0.4-final/README.md)) |
 | [#103](https://github.com/mulcahyio/libre-rws/issues/103) | A client key in OpenSSL's default ML-DSA format is refused with a misleading message | yes | Fails before connecting | Release with it; name it in the release notes |
