@@ -32,7 +32,7 @@ synthetic and marked as a test.
 
 Planned for v0.5 (decision-log entry 79): Storage Commitment, and playing the
 modality against a lab PACS/RIS or the PACS/RIS against a lab modality (UN-15,
-UN-16).
+UN-16), and managing LibreDVT's own certificates and keys.
 
 LibreDVT is **not** a medical device and not part of the LibreRWS product. It
 is not used on patient data, for diagnosis, or to operate a clinical system.

@@ -23,7 +23,8 @@ modality and PACS/RIS emulators and certificate management: 0.5.
 
 - [x] **P** Wording of the scope split and its merge approved (2026-12-27,
   decision-log entry 80, PR #126)
-- [ ] SRS, architecture, risk file, cybersecurity file and SOUP list current.
+- [x] SRS, architecture, risk file, cybersecurity file and SOUP list current
+  (decision-log entries 106 and 107).
   The v0.4 residual-risk statement (`risk-management.md` §7) is approved
   (2026-12-28, decision-log entry 84)
 - [x] `trace.py`, `needs.py`: final build: 148 of 148 active LibreDVT
@@ -120,3 +121,8 @@ the effect on a test result.
 | rc.3, F1 | The engine tests failed once in 76 runs; the log does not name the test | not known | Not known; 67 repeats found nothing | Accepted as a documented open point, entry 89 ([evidence](../dhf/libredvt/evidence/v0.4-rc3/README.md)) |
 | [#99](https://github.com/mulcahyio/libre-rws/issues/99) | LibreDCM test `TestDICOMTLSPolicyLevels` fails now and then: it reads the counter of refused connections too early. Failed once in the final build | not checked | None on LibreDVT; the code is LibreDCM's, and every connection was refused as required | Accepted 2026-12-30, entry 102; correct the test afterwards ([evidence](../dhf/libredvt/evidence/v0.4-final/README.md)) |
 | [#103](https://github.com/mulcahyio/libre-rws/issues/103) | A client key in OpenSSL's default ML-DSA format is refused with a misleading message | yes | Fails before connecting | Release with it; name it in the release notes |
+
+**Decisions still open** (decision log, interim defaults since 2026-12-01, unchanged in 0.4.0; **P** decides):
+17 (HTTP 400 on DICOMweb counts as a refusal), 21 (up to 64 KiB of a response in HTML reports of
+user plans), 22 (files outside `secrets_dir` refused when a target is saved), 23 (any TLS field turns
+TLS on). Entry 4 is not used by LibreDVT.
