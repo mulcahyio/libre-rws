@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | DHF-DVT-EVIDENCE |
-| Status | **Built and verified for 0.4.0.** Approved for 0.4.0 by the merge of the pull request that changed this line (SOP-DEV-QMS-0001 §5.3; decision-log entry 105). "DRAFT" in the sections below is the state when each was written; parts for 0.5 stay drafts (written 2026-11-19 by Hermes/Claude for issue #34) |
+| Status | **Built and verified for 0.4.0.** Approved for 0.4.0 by the merge of the pull request that changed this line (SOP-DEV-QMS-0001 §5.3; decision-log entry 106). "DRAFT" in the sections below is the state when each was written; parts for 0.5 stay drafts (written 2026-11-19 by Hermes/Claude for issue #34) |
 | Related | `SRS.md` (DVT-SRS-143, -144, -145, -152), `plan-schema.md`, `architecture.md`, `risk-management.md` (DVT-HAZ-001, -004, -007, -009) |
 
 ## 1. Purpose

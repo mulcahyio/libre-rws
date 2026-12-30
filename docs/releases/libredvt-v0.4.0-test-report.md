@@ -53,8 +53,8 @@ be checked again before the release.
 
 ## Conclusion (proposed)
 
-LibreDVT 0.4.0 meets its requirements and is fit for release, once the open points
-above are accepted.
+LibreDVT 0.4.0 meets its requirements and is fit for release with the open points
+above.
 
 ## Signature
 

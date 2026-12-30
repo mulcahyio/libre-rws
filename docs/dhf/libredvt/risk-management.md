@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | DHF-DVT-RISK |
-| Status | **Built and verified for 0.4.0.** Approved for 0.4.0 by the merge of the pull request that changed this line (SOP-DEV-QMS-0001 §5.3; decision-log entry 105). "DRAFT" in the sections below is the state when each was written; parts for 0.5 stay drafts (written 2026-11-10 by Hermes/Claude). The v0.2 residual-risk statement (§5) was **approved by Patrick Mulcahy on 2026-12-01** (decision 24, [decision log](decision-log.md)). The v0.3 residual-risk statement (§6) was **approved by him in chat on 2026-12-18** (decision 47; wet-signed 2026-12-19, REC-0005) |
+| Status | **Built and verified for 0.4.0.** Approved for 0.4.0 by the merge of the pull request that changed this line (SOP-DEV-QMS-0001 §5.3; decision-log entry 106). "DRAFT" in the sections below is the state when each was written; parts for 0.5 stay drafts (written 2026-11-10 by Hermes/Claude). The v0.2 residual-risk statement (§5) was **approved by Patrick Mulcahy on 2026-12-01** (decision 24, [decision log](decision-log.md)). The v0.3 residual-risk statement (§6) was **approved by him in chat on 2026-12-18** (decision 47; wet-signed 2026-12-19, REC-0005) |
 | Procedure | SOP-DEV-QMS-0011 (risk-based tool validation); SOP-DEV-QMS-0003 used for the structure only |
 | Related | `SRS.md`, `architecture.md`, `docs/qms/tool-validation/README.md` (LibreDVT section), [`decision-log.md`](decision-log.md) (DHF-DVT-DECLOG, Patrick Mulcahy's decisions of 2026-12-01; source Google Doc `105SeQ3hOAHBQeHPIZ_1NC2hrXDQPKRECYsxDBy0_gpo`, last edited 2026-12-01 09:55 EST) |
 

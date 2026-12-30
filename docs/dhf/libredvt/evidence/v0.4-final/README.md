@@ -1,6 +1,6 @@
 # Evidence: LibreDVT 0.4.0, final build before the tag
 
-**DRAFT for approval.** Written 2026-12-30 by Claude. Requested by Patrick Mulcahy
+**Approved 2026-12-30** (PR #142, decision-log entry 104). Written 2026-12-30 by Claude. Requested by Patrick Mulcahy
 on 2026-12-30: build 0.4.0 from `master`, repeat the rc.3 validation and add the
 checks of the release checklist. Nothing is tagged, signed or released.
 
@@ -77,7 +77,8 @@ later. The test reads the counter at once. Shown in a temporary copy (`finding/`
 | Same delay, test waits for the counter | 5 of 5 runs passed |
 
 **Effect:** every connection was refused as required; only the counter lags. LibreDVT does
-not contain this code. **Proposal:** correct the test after the release (#99).
+not contain this code. **Accepted** as an open anomaly for 0.4.0
+(decision-log entry 102); the test is corrected later (#99).
 
 ## rc.3, F1: the engine-test failure with an unknown cause
 
@@ -98,7 +99,9 @@ entries of rc.3 (entry 98). Both entries ask for a new scan and assessment at ea
 The packages did not change; the list of known vulnerabilities did. **12 are new**, none rated yet.
 Eight others were only rated: seven of sqlite MEDIUM, and CVE-2026-120664 (OpenSSL) LOW instead of MEDIUM.
 
-| New | Package | Proposed assessment |
+The 12 are accepted for 0.4.0 (decision-log entry 103).
+
+| New | Package | Assessment |
 |---|---|---|
 | CVE-2026-161338, -161339, -162305, -162306, -162307, -162312 | sqlite | LibreDVT does not use it |
 | CVE-2026-147836, -147837 | perl | LibreDVT does not use it. The publisher gives no description yet |

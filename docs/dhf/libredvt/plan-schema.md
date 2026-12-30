@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | DHF-DVT-SCHEMA |
-| Status | **Built and verified for 0.4.0.** Approved for 0.4.0 by the merge of the pull request that changed this line (SOP-DEV-QMS-0001 §5.3; decision-log entry 105). "DRAFT" in the sections below is the state when each was written; parts for 0.5 stay drafts (written 2026-11-19 by Hermes/Claude for issue #34; §6 added 2026-12-23 for v0.4, issue #102) |
+| Status | **Built and verified for 0.4.0.** Approved for 0.4.0 by the merge of the pull request that changed this line (SOP-DEV-QMS-0001 §5.3; decision-log entry 106). "DRAFT" in the sections below is the state when each was written; parts for 0.5 stay drafts (written 2026-11-19 by Hermes/Claude for issue #34; §6 added 2026-12-23 for v0.4, issue #102) |
 | Related | `SRS.md` §3 and §6–§12, `evidence-model.md`, `architecture.md`, `cybersecurity.md` |
 
 This document fixes the v0.2 schema before code, so the later cards
