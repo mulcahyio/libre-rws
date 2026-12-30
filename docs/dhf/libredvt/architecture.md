@@ -70,7 +70,8 @@ Python worker `modules/dvt/worker/libredvt_worker.py`: one process per
 request, arguments on the command line, one JSON document on stdout, non-zero
 exit only for worker failures (a failed DICOM check is a normal JSON result).
 Commands: `versions`, `probe`, `iod`, `echo`, `store`, `find`, `move`,
-`reject`. The worker never decides a verdict; Go applies the rules, so the
+`reject`, `compare`; since v0.2 `associate`, `tls-probe`, `fetch`, `qido`, `wado`,
+`stow`; since v0.3 `pq-probe`, `revocation-probe`; since v0.4 `mwl`, `mpps`. The worker never decides a verdict; Go applies the rules, so the
 pass/fail logic lives in one tested place. Network commands also get
 `--impl-uid`/`--impl-version`: LibreDVT's own Implementation Class UID and
 Version Name, computed in Go from the build version (`engine.Implementation`,
@@ -136,6 +137,9 @@ LibreDVT is a QMS tool, so these are recorded as tool configuration items
 | pyparsing | 3.3.3 | indirect, dicom-validator | MIT |
 | go.yaml.in/yaml/v3 | already a libre-rws dependency | plan parsing | MIT/Apache-2.0 |
 | golang.org/x/crypto (package `ocsp` only) | v0.60.0, already a libre-rws dependency (LibreWT); no change to `go.mod`/`go.sum` | parse and verify OCSP responses for revocation (LibreDVT 0.3, issue #67, DVT-SRS-180); its missing responder-EKU check is done by LibreDVT itself (decision log entry 37) | BSD-3 |
+
+`golang.org/x/net` (v0.64.0) is in `go.mod` for other parts of the repository. It is not
+compiled into LibreDVT (`go version -m`, 2026-12-30), so it is not in the table.
 
 All are compatible with LibreDVT's Apache-2.0 licence. DVTk (LGPL) and
 Wireshark (GPL) are not used in v0.1.
@@ -469,6 +473,9 @@ ephemeral key) is recorded as key exchange `RSA`, class `classical`.
   certificate fields, it is not the TLS stack under test, and the key
   types are checked against certificates made by OpenSSL (`s_server`
   peers, recorded fixtures) as well as by Go.
+- *Added in 0.4:* the revocation handshake (`revocation-probe`, §8.4) asks for an uncompressed
+  certificate (`s_client -no_rx_cert_comp`). Java 27 compresses its certificates for a
+  client that allows it (RFC 8879), and the output then shows no Certificate message.
 - The *Endpoint identity* probe (DVT-SRS-170) is information only and is
   never an input to a verdict.
 
@@ -590,6 +597,7 @@ Test only, never in the image (decision log entry 55):
 | Item | Version | Use | Licence |
 |---|---|---|---|
 | DCMTK | 3.6.9 (Debian trixie) | `wlmscpfs`; `findscu -W` against the emulator | BSD |
+| DCMTK, other versions | 3.6.7 (OpenSSL 3.0, as in §7) and 3.7.0 (conda-forge, OpenSSL 3.5.10) | TLS peers for `tls_pq`, the comparison with 0.3.0 and client certificates | BSD |
 | Orthanc | the image already used since 0.2 (1.13.1, `sha256:25738bcd…`), with its Worklists plugin | worklist; commitment as SCP and as SCU | GPL-3.0 / AGPL-3.0 |
 | dcm4che tools (new) | `dcm4che/dcm4che-tools:5.35.1@sha256:b5a622b6e2050ca24c38788b5defa71347bfc9f76e3aa467266d4d8cc9bbd6ce` | `mppsscp`; `dcmqrscp` (the only peer here that reports on the same association); `mppsscu`, `modality` and `findscu` against the emulator | MPL-1.1 / GPL-2.0 / LGPL-2.1 |
 | Go peer `internal/fakepeer` | this repository | scripted wrong answers for the positive controls | — |

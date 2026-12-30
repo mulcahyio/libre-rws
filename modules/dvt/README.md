@@ -40,7 +40,8 @@ as verification records, so it is validated as a high-risk tool
 >
 > Development builds (version `dev`, `ci`, `0.4.0-dev`, a local build) identify on the
 > DICOM network as `1.3.6.1.4.1.67686.1.3.1.0.0` / `LIBREDVT_DEV`; released
-> builds send `LIBREDVT_<major>_<minor>` (e.g. `LIBREDVT_0_2`).
+> builds, tagged pre-releases such as `0.4.0-rc.1` included, send
+> `LIBREDVT_<major>_<minor>` (e.g. `LIBREDVT_0_4`).
 
 ## What it does
 
@@ -244,7 +245,8 @@ dcm4chee-arc-light 5.36.0.
   and the other steps cannot connect, even when `cnsa` passes.
 - `cnsa` fails with alert 42 on a target that accepts the CNSA group but
   refuses AES-128 only after the handshake, as LibreDCM does at
-  `tls_policy: cnsa`.
+  `tls_policy: cnsa`. The `cnsa` offer has AES-256 only; the `default` and `pq`
+  offers also have AES-128, and LibreDCM picks it.
 - Commercial PACS and hardware devices have not been tested.
 
 ### DICOMweb tests (v0.2)

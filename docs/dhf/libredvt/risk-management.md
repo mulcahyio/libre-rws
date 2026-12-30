@@ -27,7 +27,7 @@ change of LibreDVT or its engines (§4).
 | DVT-HAZ-001 | **False pass**: LibreDVT reports pass for a defective object or service | Engine not run, crashed or timed out and the result was read as "no findings"; parser misses a finding; network step reads a failure status as success; step skipped; tester shares a bug with LibreDCM (same library) | A defective LibreDCM build or non-conformant object is accepted as verified | DVT-SRS-002/003/004, -006, -007, -009, -021…-025, -027, -029, -030, -041, -042, -080; positive controls in the tool validation (§4) |
 | DVT-HAZ-002 | **Destructive test against a production system**: test data stored into, or moves triggered on, a clinical PACS | Wrong target selected; target registered without a class | Test images mixed with patient studies in a clinical archive; load on a clinical system | DVT-SRS-020 (missing class = production), DVT-SRS-028 (store/move only against `lab`) |
 | DVT-HAZ-003 | **Exposure of patient data** | Real images uploaded despite the policy; web UI reachable from the network without login; reports with PHI shared | Privacy breach | DVT-SRS-061, -062, -063 (localhost by default), -045 (delete), -066 (warning); policy: synthetic data only (SDP §4.1 rule 7) |
-| DVT-HAZ-004 | **Wrong result attribution**: a finding attached to the wrong file or step, or a plan run differently from what was written | Output parsing errors; lenient plan parsing ignores a typo (e.g. `verfies:`) | A record says a requirement was verified when it was not | DVT-SRS-005 (raw output kept), DVT-SRS-040 (strict plan parsing), parser unit tests |
+| DVT-HAZ-004 | **Wrong result attribution**: a finding attached to the wrong file or step, or a plan run differently from what was written | Output parsing errors; lenient plan parsing ignores a typo (e.g. `verfies:`) | A record says a requirement was verified when it was not | DVT-SRS-005 (raw output kept), DVT-SRS-040 (strict plan parsing), DVT-SRS-207 (the report names the RAD-5 revision), parser unit tests |
 | DVT-HAZ-005 | **Unreproducible or stale result**: the record does not say which tool versions and standard edition produced it, or the standard changes between runs | Floating versions; runtime download of the standard | A record cannot be reproduced or audited | DVT-SRS-008, -044, -064, -065 |
 
 ### 2.1 v0.2 hazards (DRAFT for approval)
@@ -68,7 +68,7 @@ response, unreachable responder); a 0.2.0-vs-0.3 comparison run of every
 bundled plan and positive control; mutation checks on the parser, the
 refusal rule and the revocation rule.
 
-### 2.3 v0.4 hazards: workflow services (DRAFT)
+### 2.3 v0.4 hazards: workflow services and use of the tool (DRAFT)
 
 Added 2026-12-23 by Hermes/Claude (issue #102, card W0) from decision log
 entry 57 and the design spike `evidence/v0.4-design/`. The requirements are
@@ -85,7 +85,6 @@ the certificate-management design inputs (issue #69).
 | DVT-HAZ-017 | **Test workflow data in a clinical RIS or PACS** (extends DVT-HAZ-002, -008) | Target class wrong or missing; synthetic images filed under a real patient's order; an MPPS instance left IN PROGRESS | A real order shown as started or completed; test images in a patient's study | DVT-SRS-020, -190 (lab only), -193 (test marker, own UID arc), -199 (both, for the 0.5 steps), -226 to -228 (test IDs with letters, never reused; arc checked), -194 (only marked worklist items), -225 (clean-up), -263, -269 |
 | DVT-HAZ-018 | **Open listener**: the emulator or the commitment listener accepts data from an unknown system, stays open outside a run, or hangs | Any AE title accepted; no limits; listener left behind after a crash; a malformed request stops the listener thread without an error (seen in the spike with pynetdicom 3.0.4) | Unwanted data stored, disk filled, a run that waits without end or passes although the listener was dead | DVT-SRS-199, -242, -260, -261, -262, -265, -266 (reports only to the target's host); port published on 127.0.0.1 by default (DVT-SRS-063) |
 | DVT-HAZ-019 | **Real patient data in LibreDVT's records** (extends DVT-HAZ-003, -010) | A production worklist returns names, birth dates and orders; a device under test sends a real study to the emulator | Patient data in reports, the results store or a client's audit file; privacy breach | DVT-SRS-191 (narrow query, no patient keys), -192 (values dropped in the worker, checked in Go), -265 (unmarked objects refused and not written) |
-
 | DVT-HAZ-020 | **Known limit not known to the user**: a user relies on a result, or opens LibreDVT to a network, without knowing a risk that is documented elsewhere | Risks spread over several files that are not in the image; the list of another version shipped | A wrong decision from a correct-looking result; exposed data | DVT-SRS-280 to -283. What remains: a user can press *Accept* or *Close* without reading, and the command line shows no warning |
 | DVT-HAZ-021 (added and approved by Patrick Mulcahy 2026-12-28, decision-log entry 99) | **Action that cannot be traced to a person** (known risk KR-11) | Everyone logs in with the same admin password. Runs and reports name no person. The log has the IP address of a login, but not of a run or a deletion; the deletion of a target is not logged | A failed result is deleted and only the passing repeat is filed; a wrong target class (DVT-HAZ-002) or an accepted warning cannot be followed up; the password stays known to someone who has left | DVT-SRS-061 to -063 (login, rate limit, 127.0.0.1 by default); DVT-SRS-044 (report with time, plan checksum and versions). No requirement gives traceability to a person. Operating rule: §7 |
 
@@ -336,6 +335,16 @@ do not arise in 0.4.0.
 engine tests failed once in 76 runs of rc.3. The failing test and the cause are not
 known, and a rare fault in LibreDVT is not excluded (`evidence/v0.4-rc3/`, F1).
 Accepted as an open point in decision-log entry 89; now also told to users (KR-14).
+
+**Known risks KR-10 and KR-12:** both belong to DVT-HAZ-003. KR-10 is that uploaded files are
+stored unencrypted, KR-12 that the web interface uses HTTP without a certificate. Controls:
+DVT-SRS-045 (delete), -061 to -063 (login, 127.0.0.1 by default), -066 (warning) and synthetic
+data only. The assessment does not change.
+
+**Decisions still open:** entries 17, 21, 22 and 23 of the decision log are interim defaults since
+2026-12-01. They apply in 0.4.0 unchanged. Two can affect a result or data: a plain HTTP server that
+answers 400 counts as refusing clear text (17), and HTML reports of a user's own plans can hold
+up to 64 KiB of a response (21).
 
 **Known vulnerabilities of the base image:** 16 rated HIGH, none with a fix in
 Debian 13. Assessed in `cybersecurity.md` (intake of 2026-12-28): the glibc flaw

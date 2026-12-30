@@ -41,6 +41,10 @@ The full list with risk levels is in
 - `cnsa` fails wrongly against LibreDCM at `tls_policy: cnsa`.
 - A client key in OpenSSL's default ML-DSA format is refused with a misleading
   message ([#103](https://github.com/mulcahyio/libre-rws/issues/103)).
+- The built-in Storage SCP prefers an uncompressed transfer syntax when a sender offers
+  several in one presentation context, so the sender may decompress.
+- Uploaded files are stored unencrypted (KR-10), everyone uses the same admin password (KR-11),
+  and the web interface uses HTTP unless a certificate is set up (KR-12).
 - The engine tests failed once in 76 runs during validation. The failing test and
   the cause are not known (KR-14).
 - The base image has known vulnerabilities without a fix in Debian; the assessment

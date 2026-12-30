@@ -43,6 +43,7 @@
 | 1.28 | 2026-12-30 | Entry 101 added: user documents for 0.4 and known risks KR-14 and KR-15 approved | Claude, on Patrick Mulcahy's approval of 2026-12-30 |
 | 1.29 | 2026-12-30 | Entries 102 to 104 added: issue #99 and 12 new vulnerabilities accepted for 0.4.0; evidence of the final build approved | Claude, on Patrick Mulcahy's approval of 2026-12-30 |
 | 1.30 | 2026-12-30 | Entries 105 and 106 added: independent review deferred, status lines corrected | Claude, on Patrick Mulcahy's decisions of 2026-12-30 |
+| 1.31 | 2026-12-30 | Entry 107 added: small corrections in the 0.4 documents. Entry 72 marked as superseded in part by entry 73 | Claude, on Patrick Mulcahy's request of 2026-12-30 |
 
 ## Rules
 
@@ -374,7 +375,7 @@ Source: Patrick Mulcahy on 2026-12-27 (passed on at 01:20 UTC), answering "Do yo
 
 | # | Decision | Status | Where applied |
 |---|---|---|---|
-| 72 | DVT-SRS-173 is approved: TLS alert 10 counts as a refusal of the `pq` and `cnsa` offers only. A Java server that accepts only post-quantum groups may therefore fail `pq-required` and `cnsa` wrongly; this limit was stated with the question | Final | DVT-SRS-173, `evidence/v0.4-tls-client-auth-thirdparty/` |
+| 72 | DVT-SRS-173 is approved: TLS alert 10 counts as a refusal of the `pq` and `cnsa` offers only. A Java server that accepts only post-quantum groups may therefore fail `pq-required` and `cnsa` wrongly; this limit was stated with the question | Final; superseded in part by entry 73 (alerts 10 and 71; the limit for Java servers) | DVT-SRS-173, `evidence/v0.4-tls-client-auth-thirdparty/` |
 
 ## A refused classical offer is confirmed before it counts (2026-12-27, PR #119)
 
@@ -563,3 +564,11 @@ Source of entry 105: Patrick Mulcahy on 2026-12-30 (10:32 EST), in the same call
 |---|---|---|---|
 | 105 | LibreDVT 0.4.0 is released before an independent design review. The record of the design review states that no independent reviewer took part. The independent review is still due before the QMS baseline is declared and before any submission | Final | release record, design review record |
 | 106 | The outdated status lines and the parts table of the design documents are corrected before the tag. The merge of that pull request approves the documents for 0.4.0. No tag, release or signature | Final | the seven design documents of LibreDVT |
+
+## Small corrections in the 0.4 documents (2026-12-30)
+
+Source: Patrick Mulcahy in the Claude chat on 2026-12-30, verbatim: "Yes fix the gaps". The question was whether to correct small gaps in the documents in a draft pull request for review, before the tag.
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 107 | Small gaps in the 0.4 documents are corrected before the tag. The merge of that pull request approves the wording. The interim defaults of entries 17, 21, 22 and 23 stay open. No program change, tag, release or signature | Final | architecture, SRS, intended use, risk file, cybersecurity file, manual, release notes, release record |
