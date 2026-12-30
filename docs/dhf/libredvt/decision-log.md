@@ -44,6 +44,7 @@
 | 1.29 | 2026-12-30 | Entries 102 to 104 added: issue #99 and 12 new vulnerabilities accepted for 0.4.0; evidence of the final build approved | Claude, on Patrick Mulcahy's approval of 2026-12-30 |
 | 1.30 | 2026-12-30 | Entries 105 and 106 added: independent review deferred, status lines corrected | Claude, on Patrick Mulcahy's decisions of 2026-12-30 |
 | 1.31 | 2026-12-30 | Entry 107 added: small corrections in the 0.4 documents. Entry 72 marked as superseded in part by entry 73 | Claude, on Patrick Mulcahy's request of 2026-12-30 |
+| 1.32 | 2026-12-30 | Entry 108 added: three known problems accepted for 0.4.0 | Claude, on Patrick Mulcahy's decision of 2026-12-30 |
 
 ## Rules
 
@@ -572,3 +573,11 @@ Source: Patrick Mulcahy in the Claude chat on 2026-12-30, verbatim: "Yes fix the
 | # | Decision | Status | Where applied |
 |---|---|---|---|
 | 107 | Small gaps in the 0.4 documents are corrected before the tag. The merge of that pull request approves the wording. The interim defaults of entries 17, 21, 22 and 23 stay open. No program change, tag, release or signature | Final | architecture, SRS, intended use, risk file, cybersecurity file, manual, release notes, release record |
+
+## Known problems accepted for 0.4.0 (2026-12-30)
+
+Source: Patrick Mulcahy in the Claude chat on 2026-12-30, verbatim: "I accept the three known problems for 0.4.0". The question named the three problems below and that none of them can produce a false pass.
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 108 | LibreDVT 0.4.0 is released with three known problems: it cannot connect to a target that accepts only SecP384r1MLKEM1024 (#120); `cnsa` fails wrongly against LibreDCM at `tls_policy: cnsa` (#120); a client key in OpenSSL's default ML-DSA format is refused with a misleading message (#103). Each ends in a failure, never in a false pass. Both issues stay open. No tag, release or signature | Final | release record, release notes |
