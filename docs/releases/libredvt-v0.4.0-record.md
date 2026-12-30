@@ -42,8 +42,8 @@ modality and PACS/RIS emulators and certificate management: 0.5.
 - [x] **P** Known vulnerabilities of the image accepted 2026-12-28 (decision-log
   entry 84); assessment in `cybersecurity.md`
   ([evidence](../dhf/libredvt/evidence/v0.4-rc/README.md), F2)
-- [ ] **P** The 12 vulnerabilities that are new since the rc.3 scan accepted. None has a fix;
-  proposed assessment in the [evidence](../dhf/libredvt/evidence/v0.4-final/README.md)
+- [x] **P** The 12 vulnerabilities that are new since the rc.3 scan accepted 2026-12-30
+  (decision-log entry 103). None has a fix; assessment in the [evidence](../dhf/libredvt/evidence/v0.4-final/README.md)
 - [ ] CBOM: final build, 0 problems; attach `cbom-libredvt.cdx.json` (evidence, `checklist/`)
 - [ ] Open anomalies reviewed, each with a safety assessment (table below;
   **P** accepts them)
@@ -116,5 +116,5 @@ the effect on a test result.
 | rc.1, F1 | No test notices when X448 or ffdhe8192 is missing from the first `classical-keys` offer | no | None expected; later offers cover both groups | Fixed: the test compares the whole list |
 | PR #131, CI | A server that rejects or aborts an association at once can be shown as "association aborted" or "no response" (race in pynetdicom 3.0.4) | very likely, same library version | Wrong reason; the step fails either way | Fixed ([evidence](../dhf/libredvt/evidence/v0.4-fast-refusal/README.md)) |
 | rc.3, F1 | The engine tests failed once in 76 runs; the log does not name the test | not known | Not known; 67 repeats found nothing | Accepted as a documented open point, entry 89 ([evidence](../dhf/libredvt/evidence/v0.4-rc3/README.md)) |
-| [#99](https://github.com/mulcahyio/libre-rws/issues/99) | LibreDCM test `TestDICOMTLSPolicyLevels` fails now and then: it reads the counter of refused connections too early. Failed once in the final build | not checked | None on LibreDVT; the code is LibreDCM's, and every connection was refused as required | Release with it; correct the test afterwards ([evidence](../dhf/libredvt/evidence/v0.4-final/README.md)) |
+| [#99](https://github.com/mulcahyio/libre-rws/issues/99) | LibreDCM test `TestDICOMTLSPolicyLevels` fails now and then: it reads the counter of refused connections too early. Failed once in the final build | not checked | None on LibreDVT; the code is LibreDCM's, and every connection was refused as required | Accepted 2026-12-30, entry 102; correct the test afterwards ([evidence](../dhf/libredvt/evidence/v0.4-final/README.md)) |
 | [#103](https://github.com/mulcahyio/libre-rws/issues/103) | A client key in OpenSSL's default ML-DSA format is refused with a misleading message | yes | Fails before connecting | Release with it; name it in the release notes |

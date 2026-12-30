@@ -839,4 +839,7 @@ have refused over-long UIDs from real modalities).
 - **Open:** the engine tests failed once in 76 runs, cause not known (rc.3
   evidence, F1); accepted as a documented open point (entry 89). Independent review
   and signature.
+- **Final build before the tag** (2026-12-30, `master` `746f7d8`, same program code as rc.3): the
+  same results; F1 did not come back
+  ([`v0.4-final`](../../dhf/libredvt/evidence/v0.4-final/README.md), entry 104).
 - **Conclusion:** fit for v0.4 use.
