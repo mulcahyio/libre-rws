@@ -321,12 +321,17 @@ do not arise in 0.4.0.
 | DVT-HAZ-015 wrong worklist result | Every returned item checked against the keys; DCMTK and Orthanc, wire check with 0 differences; every worklist fault caught | Only the required matching keys are used; a result shows the items the target returned in that run. RAD-5 is the only IHE profile checked | Acceptable |
 | DVT-HAZ-016 false pass on MPPS | Refusals, duplicates and changes after the final state tested; servers that accept everything fail; wire and stored files agree | The stored content is not read back, so a server that answers Success and loses the data is not found; the report says so | Acceptable |
 | DVT-HAZ-017 test data in a clinical system | `mpps` only against `lab` targets; test IDs always hold a letter; UIDs under a test arc | Depends on the operator classifying the target correctly | Acceptable with the operating rules of §5 |
-| DVT-HAZ-019 patient data in the records | Values of a production worklist are dropped in the worker; found in 0 files, control in the lab class found | Attribute names and counts are kept | Acceptable |
+| DVT-HAZ-019 patient data in the records | Values of a production worklist are dropped in the worker; found in 0 files, control in the lab class found | Attribute names and counts are kept. Dropping the values does not protect the network: without TLS the query carries patient data in the clear (KR-15; added and approved 2026-12-30, decision-log entry 101) | Acceptable |
 | DVT-HAZ-013 changed verdicts | 12 plan runs against 0.3.0 rebuilt from its tag: 0 differences. The changes made on purpose are listed in the evidence | The comparison covers the bundled plans, not every user plan | Acceptable; the release notes list the changes |
 | DVT-HAZ-006, -007 | As in §6; 0 leaks, planted keys caught | As in §6 | Acceptable |
 | DVT-HAZ-001…005, -008…-010, -012 | Unchanged controls; tests pass, all their faults caught | As in §3, §5 and §6 | Acceptable |
 | DVT-HAZ-020 known limits not noticed (row added for rc.3, approved 2026-12-28, decision-log entry 90) | Document in the image identical to the approved one; warning after login tested in a real browser on rc.3; the image build stops when the document names another version (`evidence/v0.4-rc3/`) | A user can accept the warning without reading; users of the command line see no warning | Acceptable |
 | DVT-HAZ-021 actions not traceable to a person (row added and approved 2026-12-28, decision-log entry 99) | None tested; the gap was confirmed in the code of rc.3 | Within a group that shares the password, nobody can prove who ran, deleted or accepted something | Acceptable for 0.4.0 with this operating rule: one person is responsible for each installation; whoever files a report as a record names the tester, and also files failed runs of the same test; the password is changed when someone leaves. User accounts and an audit trail are the lasting solution |
+
+**Unexplained test failure** (added and approved 2026-12-30, decision-log entry 101): the
+engine tests failed once in 76 runs of rc.3. The failing test and the cause are not
+known, and a rare fault in LibreDVT is not excluded (`evidence/v0.4-rc3/`, F1).
+Accepted as an open point in decision-log entry 89; now also told to users (KR-14).
 
 **Known vulnerabilities of the base image:** 16 rated HIGH, none with a fix in
 Debian 13. Assessed in `cybersecurity.md` (intake of 2026-12-28): the glibc flaw

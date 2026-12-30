@@ -8,7 +8,8 @@ Evidence: [`v0.4-rc3`](../dhf/libredvt/evidence/v0.4-rc3/README.md).
 
 - **`mwl` step:** queries a Modality Worklist and checks every returned item, with
   an optional IHE RAD-5 profile. Patient values from a production system are not
-  kept.
+  kept in reports or stored results. Without TLS they still cross the network
+  unencrypted (KR-15).
 - **`mpps` step:** creates, changes and completes a procedure step on a lab
   system and checks that the server refuses what it must refuse.
 - **Test IDs:** prefix with letters, number range and UID arc can be set, so test
@@ -40,6 +41,8 @@ The full list with risk levels is in
 - `cnsa` fails wrongly against LibreDCM at `tls_policy: cnsa`.
 - A client key in OpenSSL's default ML-DSA format is refused with a misleading
   message ([#103](https://github.com/mulcahyio/libre-rws/issues/103)).
+- The engine tests failed once in 76 runs during validation. The failing test and
+  the cause are not known (KR-14).
 - The base image has known vulnerabilities without a fix in Debian; the assessment
   is in [`cybersecurity.md`](../dhf/libredvt/cybersecurity.md).
 - Storage Commitment, emulators and certificate management: planned for 0.5.

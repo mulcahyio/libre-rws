@@ -14,6 +14,11 @@ QMS and retrospective design-file work for LibreDCM (Kanban board
 LibreDCM's behaviour unless stated.
 
 ### Added
+- **LibreDVT: user documents brought up to date for 0.4.** The manual describes the
+  `mwl` and `mpps` steps, their limits on production systems, and what a passed
+  `move` step shows about the transfer syntax. Two known risks are new: one
+  unexplained test failure during validation (KR-14), and patient data on the
+  network when a production worklist is queried without TLS (KR-15).
 - **QMS: evidence can't get lost unnoticed.** `release-verify.sh` no longer builds in
   quiet mode, which hid the name of a failed test in LibreDVT 0.4.0-rc.3, and saves
   the images it built. A test refuses quiet builds in scripts and workflows. The
