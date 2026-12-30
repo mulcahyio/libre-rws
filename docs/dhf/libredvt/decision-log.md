@@ -42,6 +42,7 @@
 | 1.27 | 2026-12-28 | Entries 98 to 100 added: remaining scan entries and shared admin password assessed and accepted | Claude, on Patrick Mulcahy's approval of 2026-12-28 |
 | 1.28 | 2026-12-30 | Entry 101 added: user documents for 0.4 and known risks KR-14 and KR-15 approved | Claude, on Patrick Mulcahy's approval of 2026-12-30 |
 | 1.29 | 2026-12-30 | Entries 102 to 104 added: issue #99 and 12 new vulnerabilities accepted for 0.4.0; evidence of the final build approved | Claude, on Patrick Mulcahy's approval of 2026-12-30 |
+| 1.30 | 2026-12-30 | Entries 105 and 106 added: independent review deferred, status lines corrected | Claude, on Patrick Mulcahy's decisions of 2026-12-30 |
 
 ## Rules
 
@@ -551,3 +552,14 @@ Source: Patrick Mulcahy on 2026-12-30 (18:16 UTC), in a text written by Claude i
 | 102 | Issue #99 (the LibreDCM test `TestDICOMTLSPolicyLevels` reads its counter too early) is accepted as an open anomaly for LibreDVT 0.4.0 | Final | 0.4.0 release record, `evidence/v0.4-final/` |
 | 103 | The 12 vulnerabilities in the Debian packages of the image that are new since the rc.3 scan are accepted for 0.4.0. New scan and assessment at each release, as in entries 84 and 98 | Final | `cybersecurity.md`, `evidence/v0.4-final/` |
 | 104 | PR #142 (evidence of the final build, test report, release record) is approved and merged once its checks pass. No tag, signature or release | Final | PR #142 |
+
+## Independent review and status lines of 0.4.0 (2026-12-30)
+
+Source of entry 106: Patrick Mulcahy on 2026-12-30 (13:08 EST), in a voice call with Claude, verbatim: "Yes to all three." In the call the question was: "accept the Libre DCM timing test failure as a known issue, accept the 12 container vulnerabilities, and fix those outdated lines in a draft pull request before tagging?" A longer version was in the chat. The first two answers are the decisions already recorded as entries 102 and 103.
+
+Source of entry 105: Patrick Mulcahy on 2026-12-30 (10:32 EST), in the same call, verbatim: "Actually, I'm going to push independent review. The idea is just to get this software out into the wild. See if we can get some people using it. Prior to the independent review." When the review is due comes from SOP-DEV-QMS-0002 §6, not from his words.
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 105 | LibreDVT 0.4.0 is released before an independent design review. The record of the design review states that no independent reviewer took part. The independent review is still due before the QMS baseline is declared and before any submission | Final | release record, design review record |
+| 106 | The outdated status lines and the parts table of the design documents are corrected before the tag. The merge of that pull request approves the documents for 0.4.0. No tag, release or signature | Final | the seven design documents of LibreDVT |

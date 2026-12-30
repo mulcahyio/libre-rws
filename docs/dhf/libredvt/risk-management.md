@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | DHF-DVT-RISK |
-| Status | **Approved design inputs; implementation pending** (written 2026-11-10 by Hermes/Claude). The v0.2 residual-risk statement (§5) was **approved by Patrick Mulcahy on 2026-12-01** (decision 24, [decision log](decision-log.md)). The v0.3 residual-risk statement (§6) was **approved by him in chat on 2026-12-18** (decision 47; wet-signed 2026-12-19, REC-0005) |
+| Status | **Built and verified for 0.4.0.** Approved for 0.4.0 by the merge of the pull request that changed this line (SOP-DEV-QMS-0001 §5.3; decision-log entry 106). "DRAFT" in the sections below is the state when each was written; parts for 0.5 stay drafts (written 2026-11-10 by Hermes/Claude). The v0.2 residual-risk statement (§5) was **approved by Patrick Mulcahy on 2026-12-01** (decision 24, [decision log](decision-log.md)). The v0.3 residual-risk statement (§6) was **approved by him in chat on 2026-12-18** (decision 47; wet-signed 2026-12-19, REC-0005) |
 | Procedure | SOP-DEV-QMS-0011 (risk-based tool validation); SOP-DEV-QMS-0003 used for the structure only |
 | Related | `SRS.md`, `architecture.md`, `docs/qms/tool-validation/README.md` (LibreDVT section), [`decision-log.md`](decision-log.md) (DHF-DVT-DECLOG, Patrick Mulcahy's decisions of 2026-12-01; source Google Doc `105SeQ3hOAHBQeHPIZ_1NC2hrXDQPKRECYsxDBy0_gpo`, last edited 2026-12-01 09:55 EST) |
 
@@ -114,7 +114,8 @@ Status 2026-12-25 (card W2, DRAFT for approval): done for the `mpps` step as
 well, results in `evidence/v0.4-mpps/`, except the artefact search for
 production values, which does not apply because the step never runs outside
 the lab class. DVT-SRS-220…225 are `Active`. DVT-SRS-190, -193 and -194 are
-verified for `mpps` and stay `Draft` until the later steps they cover exist.
+verified for `mpps` and stay `Draft` until the later steps they cover exist
+(changed on 2026-12-27, see below).
 
 Status 2026-12-27 (decision-log entry 79): 0.4.0 has
 `mwl` and `mpps` only. DVT-SRS-190 and -193 to -198 now cover these two and are
@@ -310,9 +311,12 @@ and on the operator rules of §5.
 ## 7. v0.4 residual risk (approved 2026-12-28)
 
 **Approved by Patrick Mulcahy on 2026-12-28**, the known vulnerabilities included
-(decision-log entry 84). Statement for LibreDVT 0.4.0-rc.2, written 2026-12-28 by
-Claude; DVT-HAZ-020 (§2.3) was added afterwards and is not part of it. Evidence:
-`evidence/v0.4-rc2/README.md` and `evidence/v0.4-rc/README.md`. Scope: decision-log entry 79; DVT-HAZ-014 and -018
+(decision-log entry 84). Statement for LibreDVT 0.4.0, written 2026-12-28 by Claude
+for rc.2. The rows for DVT-HAZ-020 and -021 were added and approved afterwards. Since
+rc.2 the program changed in two ways: the known-risks document with its warning, and
+the fix for fast rejections. rc.3 and the final build tested both. Evidence:
+`evidence/v0.4-final/`, `evidence/v0.4-rc3/`, `evidence/v0.4-rc2/README.md` and
+`evidence/v0.4-rc/README.md`. Scope: decision-log entry 79; DVT-HAZ-014 and -018
 do not arise in 0.4.0.
 
 | Hazard | Controls verified | What remains | Residual risk |
@@ -339,5 +343,7 @@ cannot be reached in the image as shipped, and LibreDVT does not run the other
 packages. Accepted, with a new check at each release.
 The 180 entries not rated HIGH were not part of this acceptance. They were
 assessed and accepted afterwards (decision-log entry 98): `evidence/v0.4-rc3-scan-assessment/`.
+The 12 vulnerabilities that are new in the scan of the final build were accepted on
+2026-12-30 (entry 103): `evidence/v0.4-final/`.
 
 **Overall:** acceptable for the intended use.

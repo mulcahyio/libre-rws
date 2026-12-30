@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | DHF-DVT-CYBER |
-| Status | **Approved design inputs; implementation pending** (written 2026-11-10 by Hermes/Claude) |
+| Status | **Built and verified for 0.4.0.** Approved for 0.4.0 by the merge of the pull request that changed this line (SOP-DEV-QMS-0001 §5.3; decision-log entry 106). "DRAFT" in the sections below is the state when each was written; parts for 0.5 stay drafts (written 2026-11-10 by Hermes/Claude) |
 | Related | `risk-management.md` (DVT-HAZ-002, DVT-HAZ-003), `architecture.md`, [`decision-log.md`](decision-log.md) (decisions of 2026-12-01) |
 
 LibreDVT is an internal test tool, not a cyber device under FD&C §524B. It
@@ -357,8 +357,8 @@ SDP §4.2 cryptography rule.
   data only (intended use). Recorded, not changed.
 - Default of `revocation` is `check` (decision log entry 30, 2026-12-11):
   a revoked certificate fails, an undeterminable status warns; `require`
-  per target fails on unknown status too. Until 0.3 ships, the v0.2
-  limitation (no revocation check) stands.
+  per target fails on unknown status too. LibreDVT 0.2 does
+  not check revocation; 0.3 and later do.
 - ML-DSA certificates are not tested in 0.3 (no peer to test against yet;
   LS-PQC-PLAN-001 L9).
 ### Vulnerability intake: Go 1.26.12 and base image OS packages (issue #51, 2026-12-11, DRAFT for approval)
@@ -549,16 +549,18 @@ Every entry with its reason: [evidence](evidence/v0.4-rc3-scan-assessment/README
 | Not ruled out | 4 are in C++ headers (CVE-2026-102010, -114691, -115455, -115456). `dciodvfy` and `dcentvfy` may contain the code. A crash gives an engine error, never a pass; both run as uid 10001 |
 | Decision | Accepted for 0.4.0 (approved by Patrick Mulcahy 2026-12-28, decision-log entry 98); scan and assess again at each release; search the dicom3tools source for the four C++ flaws for the next version |
 
-### Vulnerability intake: final build of 0.4.0 before the tag (2026-12-30)
+### Vulnerability intake: new entries in the scan of the final 0.4.0 build (2026-12-30)
 
-Every entry with its reason: [evidence](evidence/v0.4-final/README.md#vulnerability-scan).
+The packages are those of rc.3; the list of known vulnerabilities grew. Reasons:
+[evidence](evidence/v0.4-final/README.md#vulnerability-scan).
 
 | Item | Detail |
 |---|---|
-| Found | 253 entries in the full Trivy report; the packages are those of rc.3. 12 vulnerabilities are new, not rated yet and without a fix in Debian 13 |
-| Not used | 8: six in sqlite, two in perl (no description published yet) |
-| Used in part | 4 in OpenSSL (CVE-2026-107495, -72896, -133887, -136763): need direct use of CCM, X9.31 signatures or a GOST engine. LibreDVT uses none of these |
-| Decision | Accepted for 0.4.0 (approved by Patrick Mulcahy 2026-12-30, decision-log entry 103); scan and assess again at each release |
+| Found | 253 entries in the full Trivy report. 12 vulnerabilities are new, none rated yet, none with a fix in Debian 13 |
+| sqlite | CVE-2026-161338, -161339, -162305, -162306, -162307, -162312. LibreDVT does not use sqlite |
+| perl | CVE-2026-147836, -147837. LibreDVT does not use perl. The publisher gives no description yet |
+| OpenSSL | CVE-2026-107495, -72896, -133887, -136763. Each needs a function or an engine that LibreDVT does not use |
+| Decision | Accepted for 0.4.0 (Patrick Mulcahy 2026-12-30, decision-log entry 103); scan and assess again at each release |
 
 ## Static analysis (2026-11-10)
 
