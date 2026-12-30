@@ -1,0 +1,22 @@
+known risks: LibreDVT 0.4.0, checked for 0.4.0
+after login 1 focus: Read Risk Document
+tab order [
+  'Close',
+  'LibreDVT\n  \n    Resu',
+  'Accept',
+  'Read Risk Document',
+  'Close',
+  'LibreDVT\n  \n    Resu'
+]
+page behind blocked true
+doc url http://127.0.0.1:18095/known-risks rows 15 popup still open 1
+after close 0
+next login 1
+after accept 0
+login after accept 0
+console []
+{"time":"2026-12-30T17:17:58.393327364Z","level":"INFO","msg":"known risks","answer":"close","version":"0.4.0","ip":"172.17.0.1"}
+{"time":"2026-12-30T17:17:58.493845524Z","level":"INFO","msg":"login","ip":"172.17.0.1"}
+{"time":"2026-12-30T17:17:58.560182202Z","level":"INFO","msg":"known risks","answer":"accept","version":"0.4.0","ip":"172.17.0.1"}
+{"time":"2026-12-30T17:17:58.643036426Z","level":"INFO","msg":"login","ip":"172.17.0.1"}
+{"time":"2026-12-30T17:17:58.726723058Z","level":"INFO","msg":"login","ip":"172.17.0.1"}

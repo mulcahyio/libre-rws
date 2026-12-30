@@ -1,0 +1,23 @@
+== mutation check 2026-12-30 17:10:56 UTC, head 1270f15aa4f5744452495f66400f87fa658461e7
+baseline Go unit tests: rc=0
+baseline real-engine tests (TestReal*): rc=1
+	/usr/local/go/src/net/fd_unix.go:149 +0x29
+      net.(*TCPListener).accept(0x7c4d16e0880)
+      	/usr/local/go/src/net/tcpsock_posix.go:159 +0x1b
+      net.(*TCPListener).Accept(0x7c4d16e0880)
+      	/usr/local/go/src/net/tcpsock.go:387 +0x30
+      net/http.(*Server).Serve(0x7c4d18c2dc0, {0x10c9b08, 0x7c4d16e0880})
+      	/usr/local/go/src/net/http/server.go:3578 +0x379
+      github.com/mulcahyio/libre-rws/modules/dvt/internal/fakepeer.StartWeb.func1()
+      	/src/modules/dvt/internal/fakepeer/web.go:152 +0x25
+      created by github.com/mulcahyio/libre-rws/modules/dvt/internal/fakepeer.StartWeb in goroutine 2660
+      	/src/modules/dvt/internal/fakepeer/web.go:152 +0x4b0
+      goroutine 2677 [select]:
+      os/exec.(*Cmd).watchCtx(0x7c4d1744ea0, 0x7c4d14f6700)
+      	/usr/local/go/src/os/exec/exec.go:808 +0xb0
+      created by os/exec.(*Cmd).Start in goroutine 2660
+      	/usr/local/go/src/os/exec/exec.go:794 +0x8f3
+      FAIL	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	300.012s
+      FAIL
+      go: downloading go.yaml.in/yaml/v3 v3.0.5
+      go: downloading golang.org/x/crypto v0.60.0

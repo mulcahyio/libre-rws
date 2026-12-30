@@ -1,0 +1,173 @@
+== mutation check 2026-12-30 17:03:34 UTC, head 1270f15aa4f5744452495f66400f87fa658461e7
+baseline Go unit tests: rc=0
+baseline real-engine tests (TestReal*): rc=0
+G1 ignore a rejected context (Go assertion): KILLED (rc=1)
+          runner_assoc_test.go:137: rejected context accepted: verdict pass
+          runner_assoc_test.go:137: accepted context rejected: verdict pass
+          runner_assoc_test.go:141: context missing from AC: failed "problem:protocol", want "fail:assoc.context.result,problem:protocol"
+      FAIL
+      FAIL	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	0.010s
+      FAIL
+G2 accept TLS 1.1 in a tls_reject probe (Go verdict): KILLED (rc=1)
+          runner_assoc_test.go:314: handshake_completed: pass, want fail
+          runner_assoc_test.go:314: cert_verify_failed: pass, want fail
+          runner_assoc_test.go:360: dicomweb tls_version handshake_completed 0: pass [tls-probe-web]
+      FAIL
+      FAIL	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	0.045s
+      FAIL
+G3 failed release counted as a clean pass: KILLED (rc=1)
+      --- FAIL: TestAssociateAbortCloseGarbageTimeoutAndRelease (0.00s)
+          runner_assoc_test.go:229: abort on release, checks passed: pass [10 assertion(s) checked; verdict pass association accepted; max PDU 16384, Implementation Class UID "1.2.3.9", Version Name "PEER_1"]
+      FAIL
+      FAIL	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	0.005s
+      FAIL
+G4 A-ASSOCIATE-RJ values not compared: KILLED (rc=1)
+          runner_assoc_test.go:190: other reason: verdict pass
+          runner_assoc_test.go:190: other source: verdict pass
+          runner_assoc_test.go:190: transient result: verdict pass
+      FAIL
+      FAIL	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	0.005s
+      FAIL
+G5 context missing from the A-ASSOCIATE-AC not a protocol error: KILLED (rc=1)
+      --- FAIL: TestAssociatePositiveControls (0.00s)
+          runner_assoc_test.go:141: context missing from AC: failed "fail:assoc.context.result", want "fail:assoc.context.result,problem:protocol"
+      FAIL
+      FAIL	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	0.007s
+      FAIL
+G6 max PDU expectation ignored: KILLED (rc=1)
+      --- FAIL: TestAssociatePositiveControls (0.00s)
+          runner_assoc_test.go:137: max pdu: verdict pass
+      FAIL
+      FAIL	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	0.007s
+      FAIL
+G7 missing role reply read as the expected roles: KILLED (rc=1)
+      --- FAIL: TestAssociatePositiveControls (0.00s)
+          runner_assoc_test.go:137: no role reply: verdict pass
+      FAIL
+      FAIL	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	0.007s
+      FAIL
+G8 v0.1 step passes without verified TLS facts (clear-text fallback): KILLED (rc=1)
+      testing.tRunner(0x33fdb7cc6fc8, 0xdd7338)
+      	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195 +0xea
+      created by testing.(*T).Run in goroutine 1
+      	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2260 +0x4d4
+      FAIL	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	0.018s
+      FAIL
+G9 TLS move without Storage SCP certificate allowed: KILLED (rc=1)
+      --- FAIL: TestTLSMoveNeedsSCPCertificate (0.01s)
+          runner_assoc_test.go:372: no SCP certificate: fail calls [] [configuration error, nothing was sent: scp_tls_cert: file not readable]
+      FAIL
+      FAIL	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	0.009s
+      FAIL
+G10 associate output schema not checked: KILLED (rc=1)
+          assoc_test.go:94: error without kind: accepted
+      --- FAIL: TestAssociateTLSArgumentsArePathsOnly (0.01s)
+          assoc_test.go:122: TLS target without handshake: <nil>
+      FAIL
+      FAIL	github.com/mulcahyio/libre-rws/modules/dvt/internal/engine	4.094s
+      FAIL
+G11 probe that sent a client certificate accepted: KILLED (rc=1)
+      --- FAIL: TestTLSProbeOutputSchemaAndNoCredentials (4.05s)
+          assoc_test.go:191: client cert sent: accepted
+      FAIL
+      FAIL	github.com/mulcahyio/libre-rws/modules/dvt/internal/engine	4.079s
+      FAIL
+G12 client certificate/key pair not checked before connecting: KILLED (rc=1)
+      --- FAIL: TestLoadSecretsChecksCAAndClientKeyPair (0.01s)
+          target_test.go:333: mismatched key: want "do not form a usable pair", got <nil>
+          target_test.go:333: key is a cert: want "do not form a usable pair", got <nil>
+      FAIL
+      FAIL	github.com/mulcahyio/libre-rws/modules/dvt/internal/store	0.009s
+      FAIL
+G13 a verification bypass added to non-test code: KILLED (rc=1)
+      --- FAIL: TestNoTLSVerificationBypass (0.01s)
+          arch_test.go:103: internal/engine/assoc.go holds "InsecureSkipVerify": no code path may weaken TLS verification (DVT-SRS-103)
+          arch_test.go:103: internal/engine/assoc.go holds "InsecureSkip": no code path may weaken TLS verification (DVT-SRS-103)
+      FAIL
+      FAIL	github.com/mulcahyio/libre-rws/modules/dvt/cmd/libredvt	0.015s
+      FAIL
+G14 probe passed the client key: MUTANT NOT APPLIED (pattern count 0)
+P1 host-name check off (worker), policy guard removed too: KILLED (rc=1)
+          assoc_engines_test.go:340: DNS name only in CN: the peer received an A-ASSOCIATE-RQ after a failed handshake
+          assoc_engines_test.go:335: wrong server_name: pass with warnings TLS: TLSv1.3 TLS_AES_128_GCM_SHA256, certificate verified; peer subject "O=LibreDVT test PKI,CN=peer", issuer "O=LibreDVT test PKI,CN=test-root-ca", SAN DNS [peer.test], SAN IP [127.0.0.1], valid 2026-12-30T16:11:13.000Z to 2026-12-31T17:11:13.000Z, SHA-256 e2c3d5d277c8889a149a87a98a86d5b01c0fcdf989a53d647a4877fd6919bd4a; client certificate offered: false | association accepted; max PDU 16384, Implementation Class UID "1.3.6.1.4.1.67686.9.3.1", Version Name "FAKEPEER_1" | warn tls.revocation 127.0.0.1:40063: expected not revoked, got undetermined status could not be determined: revocation probe handshake failed: certificate verification: 62 (hostname mismatch) | 4 assertion(s) checked; verdict pass with warnings
+          assoc_engines_test.go:340: wrong server_name: the peer received an A-ASSOCIATE-RQ after a failed handshake
+      FAIL
+      FAIL	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	19.341s
+      FAIL
+P2 Common Name fallback (worker), policy guard removed too: KILLED (rc=1)
+      --- FAIL: TestRealTLSVerification (18.41s)
+          assoc_engines_test.go:335: DNS name only in CN: pass 3 assertion(s) checked; verdict pass | TLS: TLSv1.3 TLS_AES_128_GCM_SHA256, certificate verified; peer subject "O=LibreDVT test PKI,CN=peer.test", issuer "O=LibreDVT test PKI,CN=test-root-ca", SAN DNS [], SAN IP [], valid 2026-12-30T16:11:33.000Z to 2026-12-31T17:11:33.000Z, SHA-256 6152dbb70457b9a2d90229c8b3cfbb4445974d13591e89b01a0160f3ee8cb652; client certificate offered: false | association accepted; max PDU 16384, Implementation Class UID "1.3.6.1.4.1.67686.9.3.1", Version Name "FAKEPEER_1"
+          assoc_engines_test.go:340: DNS name only in CN: the peer received an A-ASSOCIATE-RQ after a failed handshake
+      FAIL
+      FAIL	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	18.414s
+      FAIL
+P3 accept TLS 1.1 (worker minimum version), policy guard removed too: KILLED (rc=1)
+      --- FAIL: TestRealTLSVersions (6.91s)
+          assoc_engines_test.go:363: TLS 1.1 only server: pass with warnings TLS: TLSv1.1 ECDHE-ECDSA-AES128-SHA, certificate verified; peer subject "O=LibreDVT test PKI,CN=peer", issuer "O=LibreDVT test PKI,CN=test-root-ca", SAN DNS [peer.test], SAN IP [127.0.0.1], valid 2026-12-30T16:11:52.000Z to 2026-12-31T17:11:52.000Z, SHA-256 75837d67df60bd68641fa74dd74e57b765ecf80a3560b314c060b9ece47c04b5; client certificate offered: false | association accepted; max PDU 16384, Implementation Class UID "1.3.6.1.4.1.67686.9.3.1", Version Name "FAKEPEER_1" | warn tls.revocation 127.0.0.1:38721: expected not revoked, got undetermined status could not be determined: revocation probe handshake failed: openssl exit 1 | 4 assertion(s) checked; verdict pass with warnings
+          assoc_engines_test.go:368: TLS 1.1 only server: handshake "", RQ true: plaintext or old-version traffic reached the peer
+      FAIL
+      FAIL	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	6.918s
+      FAIL
+P4 rejected presentation context reported as accepted (worker): KILLED (rc=1)
+      --- FAIL: TestRealAssociateNegotiation (0.94s)
+          assoc_engines_test.go:102: matching peer: fail fail assoc.context.result context 5 (1.2.3.4.5): expected rejected, got accepted  | association accepted; max PDU 16384, Implementation Class UID "1.2.3.9", Version Name "PEER_1"
+      FAIL
+      FAIL	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	0.942s
+      FAIL
+P5 old-version handshake reported as refused (worker probe): KILLED (rc=1)
+      --- FAIL: TestRealTLSReject (11.67s)
+          assoc_engines_test.go:474: TLS 1.0 accepted: pass [{ID:tls_reject.refused Subject:TLS 1.0 only Expected:refused Actual:refused Outcome:pass Message:handshake_alert: handshake completed with TLSv1}] 1 assertion(s) checked; verdict pass
+          assoc_engines_test.go:474: TLS 1.1 accepted: pass [{ID:tls_reject.refused Subject:TLS 1.1 only Expected:refused Actual:refused Outcome:pass Message:handshake_alert: handshake completed with TLSv1.1}] 1 assertion(s) checked; verdict pass
+      FAIL
+      FAIL	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	11.677s
+      FAIL
+P6 Storage SCP accepts targets without a client certificate: KILLED (rc=1)
+      --- FAIL: TestRealSCPTLSDuringMove (6.78s)
+          assoc_engines_test.go:530: no client certificate: sub-association accepted true (want false), SCP connections [{Peer:127.0.0.1:59490 Started:2026-12-30T17:12:13.850Z Outcome:completed Error: TLS:0x385b44232190}], sub &{Error: Answer:2 Released:true}
+      FAIL
+      FAIL	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	6.789s
+      FAIL
+P7 abort on release recorded as released: KILLED (rc=1)
+      --- FAIL: TestRealAssociateNegotiation (14.90s)
+          assoc_engines_test.go:172: aborts on release (passes): pass, findings "" (want "warn:assoc.release"): 10 assertion(s) checked; verdict pass | association accepted; max PDU 16384, Implementation Class UID "1.2.3.9", Version Name "PEER_1"
+      FAIL
+      FAIL	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	14.907s
+      FAIL
+P8 A-ABORT answer reported as a rejection (worker): KILLED (rc=1)
+      --- FAIL: TestRealAssociateRejectAbortCloseGarbageSilence (8.02s)
+          assoc_engines_test.go:216: abort: fail [] fail assoc.result 127.0.0.1:34051: expected accepted, got rejected  | association rejected; max PDU 0, Implementation Class UID "", Version Name ""
+      FAIL
+      FAIL	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	8.024s
+      FAIL
+P9 expired certificate accepted (verification off in the worker's trust load): KILLED (rc=1)
+          assoc_engines_test.go:340: not yet valid: the peer received an A-ASSOCIATE-RQ after a failed handshake
+          assoc_engines_test.go:335: expired: pass with warnings TLS: TLSv1.3 TLS_AES_128_GCM_SHA256, certificate verified; peer subject "O=LibreDVT test PKI,CN=peer", issuer "O=LibreDVT test PKI,CN=test-root-ca", SAN DNS [], SAN IP [127.0.0.1], valid 2026-12-28T17:12:44.000Z to 2026-12-29T17:12:44.000Z, SHA-256 e9417f0870751a6549227c745d2b23d68e5ea8c5a5bdd0f35f2e506b8fabea1f; client certificate offered: false | association accepted; max PDU 16384, Implementation Class UID "1.3.6.1.4.1.67686.9.3.1", Version Name "FAKEPEER_1" | warn tls.revocation 127.0.0.1:38861: expected not revoked, got undetermined status could not be determined: revocation probe handshake failed: certificate verification: 10 (certificate has expired) | 4 assertion(s) checked; verdict pass with warnings
+          assoc_engines_test.go:340: expired: the peer received an A-ASSOCIATE-RQ after a failed handshake
+      FAIL
+      FAIL	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	18.339s
+      FAIL
+worktree clean after run: yes
+== 22 of 23 mutants killed
+   KILLED       G1 ignore a rejected context (Go assertion)
+   KILLED       G2 accept TLS 1.1 in a tls_reject probe (Go verdict)
+   KILLED       G3 failed release counted as a clean pass
+   KILLED       G4 A-ASSOCIATE-RJ values not compared
+   KILLED       G5 context missing from the A-ASSOCIATE-AC not a protocol error
+   KILLED       G6 max PDU expectation ignored
+   KILLED       G7 missing role reply read as the expected roles
+   KILLED       G8 v0.1 step passes without verified TLS facts (clear-text fallback)
+   KILLED       G9 TLS move without Storage SCP certificate allowed
+   KILLED       G10 associate output schema not checked
+   KILLED       G11 probe that sent a client certificate accepted
+   KILLED       G12 client certificate/key pair not checked before connecting
+   KILLED       G13 a verification bypass added to non-test code
+   NOT APPLIED  G14 probe passed the client key
+   KILLED       P1 host-name check off (worker), policy guard removed too
+   KILLED       P2 Common Name fallback (worker), policy guard removed too
+   KILLED       P3 accept TLS 1.1 (worker minimum version), policy guard removed too
+   KILLED       P4 rejected presentation context reported as accepted (worker)
+   KILLED       P5 old-version handshake reported as refused (worker probe)
+   KILLED       P6 Storage SCP accepts targets without a client certificate
+   KILLED       P7 abort on release recorded as released
+   KILLED       P8 A-ABORT answer reported as a rejection (worker)
+   KILLED       P9 expired certificate accepted (verification off in the worker's trust load)

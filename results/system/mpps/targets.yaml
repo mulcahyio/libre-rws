@@ -1,0 +1,4 @@
+targets:
+  - {name: strict, class: lab, protocol: dimse, host: strict, port: 11112, called_aet: MPPSSCP, calling_aet: DVTMOD}
+  - {name: lax, class: lab, protocol: dimse, host: lax, port: 11112, called_aet: MPPSSCP, calling_aet: DVTMOD}
+  - {name: deaf, class: lab, protocol: dimse, host: deaf, port: 11112, called_aet: MPPSSCP, calling_aet: DVTMOD}

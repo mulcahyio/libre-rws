@@ -1,0 +1,11 @@
+go-version exit 0 :: go version go1.27.5 linux/amd64
+vet exit 0 :: go vet ./modules/... ./platform/...
+test exit 0 :: ok  	github.com/mulcahyio/libre-rws/platform/tlspolicy	0.007s
+test-race exit 1 :: FAIL
+govulncheck exit 0 :: No vulnerabilities found.
+cbom exit 0 :: wrote out/cbom/cbom-librekey.cdx.json (7 assets)
+trace exit 0 :: Requirements: 169 (148 active). Active with verification: 148. Active without verification: 0. Tags pointing at unknown IDs: 0. Tags pointing at retired IDs: 0.
+needs exit 0 :: User needs: 17. Requirements: 169 (168 not retired). Not traced to a need: 0. Unknown or retired citations: 0.
+dcs exit 0 :: dcs: dimse 7, storage 170, transfer syntaxes 14, settings 23, patient keys 5, study keys 14, series keys 16, image keys 18; 0 problems
+mdlinks exit 0 :: checked 159 files, 0 broken links
+qms-tools exit 0 :: OK

@@ -1,0 +1,6 @@
+name: phases
+target: strict
+timeout: 10s
+steps:
+  - {id: a, type: mpps, phase: start}
+  - {id: z, type: mpps, phase: finish, start: a}

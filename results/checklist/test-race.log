@@ -1,0 +1,43 @@
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/cmd/libredcm	3.858s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/blob	1.101s
+?   	github.com/mulcahyio/libre-rws/modules/dicom/internal/buildinfo	[no test files]
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/control	8.221s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/dcm	1.547s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/events	1.353s
+{"time":"2026-12-30T16:53:51.7196433Z","level":"INFO","msg":"DICOM listener started","module":"LibreDCM","node":"ring-test","component":"dimse","addr":"127.0.0.1:33025","ae_title":"RWS_TEST","tls":false}
+{"time":"2026-12-30T16:53:51.719821444Z","level":"INFO","msg":"scp accepted connection","module":"LibreDCM","node":"ring-test","component":"dimse","remote":"127.0.0.1:46490"}
+{"time":"2026-12-30T16:53:51.730253995Z","level":"INFO","msg":"audit","module":"LibreDCM","node":"ring-test","component":"dimse","audit":true,"event":"DICOMInstancesTransferred.received","outcome":"success","calling_ae":"MODALITY","called_ae":"RWS_TEST","remote":"127.0.0.1:46490","study":"1.3.6.1.4.1.67686.9.1.71","patient_id":"P001","sop_instance_uid":"1.3.6.1.4.1.67686.9.1.71.1.1"}
+{"time":"2026-12-30T16:53:51.967705954Z","level":"INFO","msg":"DICOM listener started","module":"LibreDCM","node":"ring-test","component":"dimse","addr":"127.0.0.1:33237","ae_title":"RWS_TEST","tls":false}
+{"time":"2026-12-30T16:53:51.967843588Z","level":"INFO","msg":"scp accepted connection","module":"LibreDCM","node":"ring-test","component":"dimse","remote":"127.0.0.1:36420"}
+{"time":"2026-12-30T16:53:52.083160272Z","level":"INFO","msg":"audit","module":"LibreDCM","node":"ring-test","component":"dimse","audit":true,"event":"DICOMInstancesTransferred.received","outcome":"success","calling_ae":"MODALITY","called_ae":"RWS_TEST","remote":"127.0.0.1:36420","study":"1.3.6.1.4.1.67686.9.1.72","patient_id":"","sop_instance_uid":"1.3.6.1.4.1.67686.9.1.72.1.1"}
+{"time":"2026-12-30T16:53:52.267629634Z","level":"INFO","msg":"DICOM listener started","module":"LibreDCM","node":"ring-test","component":"dimse","addr":"127.0.0.1:43521","ae_title":"RWS_TEST","tls":false}
+{"time":"2026-12-30T16:53:52.267787098Z","level":"INFO","msg":"scp accepted connection","module":"LibreDCM","node":"ring-test","component":"dimse","remote":"127.0.0.1:56976"}
+--- FAIL: TestDICOMTLSPolicyLevels (0.68s)
+    --- FAIL: TestDICOMTLSPolicyLevels/level=cnsa (0.06s)
+        tlspolicy_test.go:136: counted 5 refused handshakes, want 6
+FAIL
+FAIL	github.com/mulcahyio/libre-rws/modules/dicom/internal/gateway	6.458s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/index	3.572s
+ok  	github.com/mulcahyio/libre-rws/modules/dicom/internal/licensing	1.096s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt	1.015s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/cmd/libredvt	1.775s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/engine	54.652s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/fakepeer	1.977s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/plan	1.088s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/redact	1.014s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/report	1.462s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/result	1.018s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/runner	10.263s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/store	1.144s
+ok  	github.com/mulcahyio/libre-rws/modules/dvt/internal/web	1.268s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/cmd/librewt	4.492s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/accounts	1.491s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/dcmclient	1.305s
+?   	github.com/mulcahyio/libre-rws/modules/wt/internal/fakedcm	[no test files]
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/fleet	1.561s
+ok  	github.com/mulcahyio/libre-rws/modules/wt/internal/web	20.737s
+ok  	github.com/mulcahyio/libre-rws/platform/config	1.016s
+ok  	github.com/mulcahyio/libre-rws/platform/dicomuid	3.245s
+ok  	github.com/mulcahyio/libre-rws/platform/runtime	1.278s
+ok  	github.com/mulcahyio/libre-rws/platform/tlspolicy	1.020s
+FAIL

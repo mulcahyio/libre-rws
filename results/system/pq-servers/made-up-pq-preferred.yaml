@@ -1,0 +1,5 @@
+name: pq-preferred
+target: x
+timeout: 15s
+steps:
+  - {id: pq, type: tls_pq, level: pq-preferred}

@@ -1,0 +1,3151 @@
+Frame 4: Packet, 308 bytes on wire (2464 bits), 308 bytes captured (2464 bits)
+    Encapsulation type: Linux cooked-mode capture v2 (210)
+    Arrival Time: Dec 30, 2026 16:59:57.398517000 UTC
+    UTC Arrival Time: Dec 30, 2026 16:59:57.398517000 UTC
+    Epoch Arrival Time: 1798649997.398517000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 414.000 microseconds]
+    [Time since reference or first frame: 448.000 microseconds]
+    Frame Number: 4
+    Frame Length: 308 bytes (2464 bits)
+    Capture Length: 308 bytes (2464 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: sll:ethertype:ip:tcp:dicom]
+    Character encoding: ASCII (0)
+Linux cooked capture v2
+    Protocol: IPv4 (0x0800)
+    Reserved: 0000
+    Interface index: 2
+    Link-layer address type: Ethernet (1)
+    Packet type: Unicast to us (0)
+    Link-layer address length: 6
+    Source: 26:bf:22:42:af:04 (26:bf:22:42:af:04)
+    Unused: 0000
+Internet Protocol Version 4, Src: 172.18.0.3, Dst: 172.18.0.2
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 288
+    Identification: 0xc02d (49197)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: TCP (6)
+    Header Checksum: 0x2181 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 172.18.0.3
+    Destination Address: 172.18.0.2
+    [Stream index: 0]
+Transmission Control Protocol, Src Port: 45433, Dst Port: 11112, Seq: 1, Ack: 1, Len: 236
+    Source Port: 45433
+    Destination Port: 11112
+    [Stream index: 0]
+    [Stream Packet Number: 4]
+    [Conversation completeness: Incomplete, ESTABLISHED (7)]
+        ..0. .... = RST: Absent
+        ...0 .... = FIN: Absent
+        .... 0... = Data: Absent
+        .... .1.. = ACK: Present
+        .... ..1. = SYN-ACK: Present
+        .... ...1 = SYN: Present
+        [Completeness Flags: ···ASS]
+    [TCP Segment Len: 236]
+    Sequence Number: 1    (relative sequence number)
+    Sequence Number (raw): 2432510584
+    [Next Sequence Number: 237    (relative sequence number)]
+    Acknowledgment Number: 1    (relative ack number)
+    Acknowledgment number (raw): 1429364571
+    1000 .... = Header Length: 32 bytes (8)
+    Flags: 0x018 (PSH, ACK)
+        000. .... .... = Reserved: Not set
+        ...0 .... .... = Accurate ECN: Not set
+        .... 0... .... = Congestion Window Reduced: Not set
+        .... .0.. .... = ECN-Echo: Not set
+        .... ..0. .... = Urgent: Not set
+        .... ...1 .... = Acknowledgment: Set
+        .... .... 1... = Push: Set
+        .... .... .0.. = Reset: Not set
+        .... .... ..0. = Syn: Not set
+        .... .... ...0 = Fin: Not set
+        [TCP Flags: ·······AP···]
+    Window: 63
+    [Calculated window size: 64512]
+    [Window size scaling factor: 1024]
+    Checksum: 0x593c [unverified]
+    [Checksum Status: Unverified]
+    Urgent Pointer: 0
+    Options: (12 bytes), No-Operation (NOP), No-Operation (NOP), Timestamps
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - Timestamps: TSval 1847923179, TSecr 3709998078
+            Kind: Time Stamp Option (8)
+            Length: 10
+            Timestamp value: 1847923179
+            Timestamp echo reply: 3709998078
+    [Timestamps]
+        [Time since first frame in this TCP stream: 448.000 microseconds]
+        [Time since previous frame in this TCP stream: 414.000 microseconds]
+    [SEQ/ACK analysis]
+        [iRTT: 34.000 microseconds]
+        [Bytes in flight: 236]
+        [Bytes sent since last PSH flag: 236]
+    [Client Contiguous Streams: 1]
+    [Server Contiguous Streams: 1]
+    TCP payload (236 bytes)
+DICOM, A-ASSOCIATE request DVTMOD --> WLM
+    PDU Type: ASSOC Request (0x01)
+    PDU Length: 230
+    A-ASSOCIATE request DVTMOD --> WLM
+        Protocol Version: 1
+        Called  AE Title: WLM             
+        Calling AE Title: DVTMOD          
+        Application Context: DICOM Application Context Name (1.2.840.10008.3.1.1.1)
+            Item Type: Application Context (0x10)
+            Item Length: 21
+            Application Context: DICOM Application Context Name (1.2.840.10008.3.1.1.1)
+        Presentation Context: Modality Worklist Information Model - FIND (1.2.840.10008.5.1.4.31)
+            Item Type: Presentation Context (0x20)
+            Item Length: 74
+            Context ID: 0x01
+            Abstract Syntax: Modality Worklist Information Model - FIND (1.2.840.10008.5.1.4.31)
+                Item Type: Abstract Syntax (0x30)
+                Item Length: 22
+                Abstract Syntax: Modality Worklist Information Model - FIND (1.2.840.10008.5.1.4.31)
+            Transfer Syntax: Implicit VR Little Endian: Default Transfer Syntax for DICOM (1.2.840.10008.1.2)
+                Item Type: Transfer Syntax (0x40)
+                Item Length: 17
+                Transfer Syntax: Implicit VR Little Endian: Default Transfer Syntax for DICOM (1.2.840.10008.1.2)
+            Transfer Syntax: Explicit VR Little Endian (1.2.840.10008.1.2.1)
+                Item Type: Transfer Syntax (0x40)
+                Item Length: 19
+                Transfer Syntax: Explicit VR Little Endian (1.2.840.10008.1.2.1)
+        User Info: Max PDU Length 16382, Implementation UID 1.3.6.1.4.1.67686.1.3.1.0.4, Version LIBREDVT_0_4
+            Item Type: User Info (0x50)
+            Item Length: 55
+            Max PDU Length: 16382
+                Item Type: Max Length (0x51)
+                Item Length: 4
+                Max PDU Length: 16382
+            Implementation UID: 1.3.6.1.4.1.67686.1.3.1.0.4
+                Item Type: Implementation Class UID (0x52)
+                Item Length: 27
+                Implementation Class UID: 1.3.6.1.4.1.67686.1.3.1.0.4
+            Implementation Version: LIBREDVT_0_4
+                Item Type: Implementation Version (0x55)
+                Item Length: 12
+                Implementation Version: LIBREDVT_0_4
+
+Frame 6: Packet, 264 bytes on wire (2112 bits), 264 bytes captured (2112 bits)
+    Encapsulation type: Linux cooked-mode capture v2 (210)
+    Arrival Time: Dec 30, 2026 16:59:57.398702000 UTC
+    UTC Arrival Time: Dec 30, 2026 16:59:57.398702000 UTC
+    Epoch Arrival Time: 1798649997.398702000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 176.000 microseconds]
+    [Time delta from previous displayed frame: 185.000 microseconds]
+    [Time since reference or first frame: 633.000 microseconds]
+    Frame Number: 6
+    Frame Length: 264 bytes (2112 bits)
+    Capture Length: 264 bytes (2112 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: sll:ethertype:ip:tcp:dicom]
+    Character encoding: ASCII (0)
+Linux cooked capture v2
+    Protocol: IPv4 (0x0800)
+    Reserved: 0000
+    Interface index: 2
+    Link-layer address type: Ethernet (1)
+    Packet type: Sent by us (4)
+    Link-layer address length: 6
+    Source: 62:35:e1:bd:ce:ff (62:35:e1:bd:ce:ff)
+    Unused: 0000
+Internet Protocol Version 4, Src: 172.18.0.2, Dst: 172.18.0.3
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 244
+    Identification: 0x33f0 (13296)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: TCP (6)
+    Header Checksum: 0xadea [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 172.18.0.2
+    Destination Address: 172.18.0.3
+    [Stream index: 0]
+Transmission Control Protocol, Src Port: 11112, Dst Port: 45433, Seq: 1, Ack: 237, Len: 192
+    Source Port: 11112
+    Destination Port: 45433
+    [Stream index: 0]
+    [Stream Packet Number: 6]
+    [Conversation completeness: Incomplete, DATA (15)]
+        ..0. .... = RST: Absent
+        ...0 .... = FIN: Absent
+        .... 1... = Data: Present
+        .... .1.. = ACK: Present
+        .... ..1. = SYN-ACK: Present
+        .... ...1 = SYN: Present
+        [Completeness Flags: ··DASS]
+    [TCP Segment Len: 192]
+    Sequence Number: 1    (relative sequence number)
+    Sequence Number (raw): 1429364571
+    [Next Sequence Number: 193    (relative sequence number)]
+    Acknowledgment Number: 237    (relative ack number)
+    Acknowledgment number (raw): 2432510820
+    1000 .... = Header Length: 32 bytes (8)
+    Flags: 0x018 (PSH, ACK)
+        000. .... .... = Reserved: Not set
+        ...0 .... .... = Accurate ECN: Not set
+        .... 0... .... = Congestion Window Reduced: Not set
+        .... .0.. .... = ECN-Echo: Not set
+        .... ..0. .... = Urgent: Not set
+        .... ...1 .... = Acknowledgment: Set
+        .... .... 1... = Push: Set
+        .... .... .0.. = Reset: Not set
+        .... .... ..0. = Syn: Not set
+        .... .... ...0 = Fin: Not set
+        [TCP Flags: ·······AP···]
+    Window: 64
+    [Calculated window size: 65536]
+    [Window size scaling factor: 1024]
+    Checksum: 0x5910 [unverified]
+    [Checksum Status: Unverified]
+    Urgent Pointer: 0
+    Options: (12 bytes), No-Operation (NOP), No-Operation (NOP), Timestamps
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - Timestamps: TSval 3709998079, TSecr 1847923179
+            Kind: Time Stamp Option (8)
+            Length: 10
+            Timestamp value: 3709998079
+            Timestamp echo reply: 1847923179
+    [Timestamps]
+        [Time since first frame in this TCP stream: 633.000 microseconds]
+        [Time since previous frame in this TCP stream: 176.000 microseconds]
+    [SEQ/ACK analysis]
+        [iRTT: 34.000 microseconds]
+        [Bytes in flight: 192]
+        [Bytes sent since last PSH flag: 192]
+    [Client Contiguous Streams: 1]
+    [Server Contiguous Streams: 1]
+    TCP payload (192 bytes)
+DICOM, A-ASSOCIATE accept  DVTMOD <-- WLM
+    PDU Type: ASSOC Accept (0x02)
+    PDU Length: 186
+    A-ASSOCIATE accept  DVTMOD <-- WLM
+        Protocol Version: 1
+        Called  AE Title: WLM             
+        Calling AE Title: DVTMOD          
+        Application Context: DICOM Application Context Name (1.2.840.10008.3.1.1.1)
+            Item Type: Application Context (0x10)
+            Item Length: 21
+            Application Context: DICOM Application Context Name (1.2.840.10008.3.1.1.1)
+        Presentation Context: ID 0x01, Accept, Explicit VR Little Endian, Modality Worklist Information Model - FIND
+            Item Type: Presentation Context Reply (0x21)
+            Item Length: 27
+            Context ID: 0x01
+            Result: Accept (0x0)
+            Transfer Syntax: Explicit VR Little Endian (1.2.840.10008.1.2.1)
+                Item Type: Transfer Syntax (0x40)
+                Item Length: 19
+                Transfer Syntax: Explicit VR Little Endian (1.2.840.10008.1.2.1)
+        User Info: Max PDU Length 16384, Implementation UID 1.2.276.0.7230010.3.0.3.6.9, Version OFFIS_DCMTK_369
+            Item Type: User Info (0x50)
+            Item Length: 58
+            Max PDU Length: 16384
+                Item Type: Max Length (0x51)
+                Item Length: 4
+                Max PDU Length: 16384
+            Implementation UID: 1.2.276.0.7230010.3.0.3.6.9
+                Item Type: Implementation Class UID (0x52)
+                Item Length: 27
+                Implementation Class UID: 1.2.276.0.7230010.3.0.3.6.9
+            Implementation Version: OFFIS_DCMTK_369
+                Item Type: Implementation Version (0x55)
+                Item Length: 15
+                Implementation Version: OFFIS_DCMTK_369
+
+Frame 8: Packet, 166 bytes on wire (1328 bits), 166 bytes captured (1328 bits)
+    Encapsulation type: Linux cooked-mode capture v2 (210)
+    Arrival Time: Dec 30, 2026 16:59:57.402377000 UTC
+    UTC Arrival Time: Dec 30, 2026 16:59:57.402377000 UTC
+    Epoch Arrival Time: 1798649997.402377000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 3.654000 milliseconds]
+    [Time delta from previous displayed frame: 3.675000 milliseconds]
+    [Time since reference or first frame: 4.308000 milliseconds]
+    Frame Number: 8
+    Frame Length: 166 bytes (1328 bits)
+    Capture Length: 166 bytes (1328 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: sll:ethertype:ip:tcp:dicom]
+    Character encoding: ASCII (0)
+Linux cooked capture v2
+    Protocol: IPv4 (0x0800)
+    Reserved: 0000
+    Interface index: 2
+    Link-layer address type: Ethernet (1)
+    Packet type: Unicast to us (0)
+    Link-layer address length: 6
+    Source: 26:bf:22:42:af:04 (26:bf:22:42:af:04)
+    Unused: 0000
+Internet Protocol Version 4, Src: 172.18.0.3, Dst: 172.18.0.2
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 146
+    Identification: 0xc02f (49199)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: TCP (6)
+    Header Checksum: 0x220d [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 172.18.0.3
+    Destination Address: 172.18.0.2
+    [Stream index: 0]
+Transmission Control Protocol, Src Port: 45433, Dst Port: 11112, Seq: 237, Ack: 193, Len: 94
+    Source Port: 45433
+    Destination Port: 11112
+    [Stream index: 0]
+    [Stream Packet Number: 8]
+    [Conversation completeness: Incomplete, DATA (15)]
+        ..0. .... = RST: Absent
+        ...0 .... = FIN: Absent
+        .... 1... = Data: Present
+        .... .1.. = ACK: Present
+        .... ..1. = SYN-ACK: Present
+        .... ...1 = SYN: Present
+        [Completeness Flags: ··DASS]
+    [TCP Segment Len: 94]
+    Sequence Number: 237    (relative sequence number)
+    Sequence Number (raw): 2432510820
+    [Next Sequence Number: 331    (relative sequence number)]
+    Acknowledgment Number: 193    (relative ack number)
+    Acknowledgment number (raw): 1429364763
+    1000 .... = Header Length: 32 bytes (8)
+    Flags: 0x018 (PSH, ACK)
+        000. .... .... = Reserved: Not set
+        ...0 .... .... = Accurate ECN: Not set
+        .... 0... .... = Congestion Window Reduced: Not set
+        .... .0.. .... = ECN-Echo: Not set
+        .... ..0. .... = Urgent: Not set
+        .... ...1 .... = Acknowledgment: Set
+        .... .... 1... = Push: Set
+        .... .... .0.. = Reset: Not set
+        .... .... ..0. = Syn: Not set
+        .... .... ...0 = Fin: Not set
+        [TCP Flags: ·······AP···]
+    Window: 63
+    [Calculated window size: 64512]
+    [Window size scaling factor: 1024]
+    Checksum: 0x58ae [unverified]
+    [Checksum Status: Unverified]
+    Urgent Pointer: 0
+    Options: (12 bytes), No-Operation (NOP), No-Operation (NOP), Timestamps
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - Timestamps: TSval 1847923183, TSecr 3709998079
+            Kind: Time Stamp Option (8)
+            Length: 10
+            Timestamp value: 1847923183
+            Timestamp echo reply: 3709998079
+    [Timestamps]
+        [Time since first frame in this TCP stream: 4.308000 milliseconds]
+        [Time since previous frame in this TCP stream: 3.654000 milliseconds]
+    [SEQ/ACK analysis]
+        [iRTT: 34.000 microseconds]
+        [Bytes in flight: 94]
+        [Bytes sent since last PSH flag: 94]
+    [Client Contiguous Streams: 1]
+    [Server Contiguous Streams: 1]
+    TCP payload (94 bytes)
+DICOM, C-FIND-RQ ID=1
+    PDU Type: Data (0x04)
+    PDU Length: 88
+    PDV, C-FIND-RQ ID=1
+        PDV Length: 84
+        Context: 0x01 (Explicit VR Little Endian, Modality Worklist Information Model - FIND)
+        Flags: 0x03 (Command, Last Fragment)
+        (0000,0000)          4 Command Group Length                          70
+        (0000,0002)         22 Affected SOP Class UID                        1.2.840.10008.5.1.4.31 (Modality Worklist Information Model - FIND)
+        (0000,0100)          2 Command Field                                 C-FIND-RQ
+        (0000,0110)          2 Message ID                                    1
+        (0000,0700)          2 Priority                                      2
+        (0000,0800)          2 Command Data Set Type                         1
+
+Frame 10: Packet, 512 bytes on wire (4096 bits), 512 bytes captured (4096 bits)
+    Encapsulation type: Linux cooked-mode capture v2 (210)
+    Arrival Time: Dec 30, 2026 16:59:57.442559000 UTC
+    UTC Arrival Time: Dec 30, 2026 16:59:57.442559000 UTC
+    Epoch Arrival Time: 1798649997.442559000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 29.000 microseconds]
+    [Time delta from previous displayed frame: 40.182000 milliseconds]
+    [Time since reference or first frame: 44.490000 milliseconds]
+    Frame Number: 10
+    Frame Length: 512 bytes (4096 bits)
+    Capture Length: 512 bytes (4096 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: sll:ethertype:ip:tcp:dicom]
+    Character encoding: ASCII (0)
+Linux cooked capture v2
+    Protocol: IPv4 (0x0800)
+    Reserved: 0000
+    Interface index: 2
+    Link-layer address type: Ethernet (1)
+    Packet type: Unicast to us (0)
+    Link-layer address length: 6
+    Source: 26:bf:22:42:af:04 (26:bf:22:42:af:04)
+    Unused: 0000
+Internet Protocol Version 4, Src: 172.18.0.3, Dst: 172.18.0.2
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 492
+    Identification: 0xc030 (49200)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: TCP (6)
+    Header Checksum: 0x20b2 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 172.18.0.3
+    Destination Address: 172.18.0.2
+    [Stream index: 0]
+Transmission Control Protocol, Src Port: 45433, Dst Port: 11112, Seq: 331, Ack: 193, Len: 440
+    Source Port: 45433
+    Destination Port: 11112
+    [Stream index: 0]
+    [Stream Packet Number: 10]
+    [Conversation completeness: Incomplete, DATA (15)]
+        ..0. .... = RST: Absent
+        ...0 .... = FIN: Absent
+        .... 1... = Data: Present
+        .... .1.. = ACK: Present
+        .... ..1. = SYN-ACK: Present
+        .... ...1 = SYN: Present
+        [Completeness Flags: ··DASS]
+    [TCP Segment Len: 440]
+    Sequence Number: 331    (relative sequence number)
+    Sequence Number (raw): 2432510914
+    [Next Sequence Number: 771    (relative sequence number)]
+    Acknowledgment Number: 193    (relative ack number)
+    Acknowledgment number (raw): 1429364763
+    1000 .... = Header Length: 32 bytes (8)
+    Flags: 0x018 (PSH, ACK)
+        000. .... .... = Reserved: Not set
+        ...0 .... .... = Accurate ECN: Not set
+        .... 0... .... = Congestion Window Reduced: Not set
+        .... .0.. .... = ECN-Echo: Not set
+        .... ..0. .... = Urgent: Not set
+        .... ...1 .... = Acknowledgment: Set
+        .... .... 1... = Push: Set
+        .... .... .0.. = Reset: Not set
+        .... .... ..0. = Syn: Not set
+        .... .... ...0 = Fin: Not set
+        [TCP Flags: ·······AP···]
+    Window: 63
+    [Calculated window size: 64512]
+    [Window size scaling factor: 1024]
+    Checksum: 0x5a08 [unverified]
+    [Checksum Status: Unverified]
+    Urgent Pointer: 0
+    Options: (12 bytes), No-Operation (NOP), No-Operation (NOP), Timestamps
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - Timestamps: TSval 1847923224, TSecr 3709998123
+            Kind: Time Stamp Option (8)
+            Length: 10
+            Timestamp value: 1847923224
+            Timestamp echo reply: 3709998123
+    [Timestamps]
+        [Time since first frame in this TCP stream: 44.490000 milliseconds]
+        [Time since previous frame in this TCP stream: 29.000 microseconds]
+    [SEQ/ACK analysis]
+        [iRTT: 34.000 microseconds]
+        [Bytes in flight: 440]
+        [Bytes sent since last PSH flag: 440]
+    [Client Contiguous Streams: 1]
+    [Server Contiguous Streams: 1]
+    TCP payload (440 bytes)
+DICOM, C-FIND-RQ-DATA
+    PDU Type: Data (0x04)
+    PDU Length: 434
+    PDV, C-FIND-RQ-DATA
+        PDV Length: 430
+        Context: 0x01 (Explicit VR Little Endian, Modality Worklist Information Model - FIND)
+        Flags: 0x02 (Data, Last Fragment)
+        (0008,0050)          0 Accession Number                              [SH] <Empty>
+        (0008,0090)          0 Referring Physician's Name                    [PN] <Empty>
+        (0008,1110)         24 Referenced Study Sequence                     [SQ] 
+            (fffe,e000)         16 Item                                          [UL] 
+                (0008,1150)          0 Referenced SOP Class UID                      [UI] <Empty>
+                (0008,1155)          0 Referenced SOP Instance UID                   [UI] <Empty>
+        (0008,1120)         24 Referenced Patient Sequence                   [SQ] 
+            (fffe,e000)         16 Item                                          [UL] 
+                (0008,1150)          0 Referenced SOP Class UID                      [UI] <Empty>
+                (0008,1155)          0 Referenced SOP Instance UID                   [UI] <Empty>
+        (0010,0010)          0 Patient's Name                                [PN] <Empty>
+        (0010,0020)          0 Patient ID                                    [LO] <Empty>
+        (0010,0030)          0 Patient's Birth Date                          [DA] <Empty>
+        (0010,0040)          0 Patient's Sex                                 [CS] <Empty>
+        (0010,1030)          0 Patient's Weight                              [DS] <Empty>
+        (0010,2000)          0 Medical Alerts                                [LO] <Empty>
+        (0010,2110)          0 Allergies                                     [LO] <Empty>
+        (0010,21c0)          0 Pregnancy Status                              [US] <Empty>
+        (0020,000d)          0 Study Instance UID                            [UI] <Empty>
+        (0032,1032)          0 Requesting Physician                          [PN] <Empty>
+        (0032,1060)          0 Requested Procedure Description               [LO] <Empty>
+        (0032,1064)         24 Requested Procedure Code Sequence             [SQ] 
+            (fffe,e000)         16 Item                                          [UL] 
+                (0008,0100)          0 Code Value                                    [SH] <Empty>
+                (0008,0102)          0 Coding Scheme Designator                      [SH] <Empty>
+        (0038,0010)          0 Admission ID                                  [LO] <Empty>
+        (0038,0050)          0 Special Needs                                 [LO] <Empty>
+        (0038,0300)          0 Current Patient Location                      [LO] <Empty>
+        (0038,0500)          0 Patient State                                 [LO] <Empty>
+        (0040,0100)        140 Scheduled Procedure Step Sequence             [SQ] 
+            (fffe,e000)        132 Item                                          [UL] 
+                (0008,0060)          0 Modality                                      [CS] <Empty>
+                (0040,0001)          6 Scheduled Station AE Title                    [AE] DVTMOD
+                (0040,0002)         18 Scheduled Procedure Step Start Date           [DA] 20261223-20261224 
+                (0040,0003)          0 Scheduled Procedure Step Start Time           [TM] <Empty>
+                (0040,0006)          0 Scheduled Performing Physician's Name         [PN] <Empty>
+                (0040,0007)          0 Scheduled Procedure Step Description          [LO] <Empty>
+                (0040,0008)         24 Scheduled Protocol Code Sequence              [SQ] 
+                    (fffe,e000)         16 Item                                          [UL] 
+                        (0008,0100)          0 Code Value                                    [SH] <Empty>
+                        (0008,0102)          0 Coding Scheme Designator                      [SH] <Empty>
+                (0040,0009)          0 Scheduled Procedure Step ID                   [SH] <Empty>
+                (0040,0010)          0 Scheduled Station Name                        [SH] <Empty>
+                (0040,0011)          0 Scheduled Procedure Step Location             [SH] <Empty>
+        (0040,1001)          0 Requested Procedure ID                        [SH] <Empty>
+        (0040,1003)          0 Requested Procedure Priority                  [SH] <Empty>
+        (0040,1004)          0 Patient Transport Arrangements                [LO] <Empty>
+        (0040,3001)          0 Confidentiality Constraint on Patient Data De [LO] <Empty>
+
+Frame 14: Packet, 1286 bytes on wire (10288 bits), 1286 bytes captured (10288 bits)
+    Encapsulation type: Linux cooked-mode capture v2 (210)
+    Arrival Time: Dec 30, 2026 16:59:57.484561000 UTC
+    UTC Arrival Time: Dec 30, 2026 16:59:57.484561000 UTC
+    Epoch Arrival Time: 1798649997.484561000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 14.000 microseconds]
+    [Time delta from previous displayed frame: 42.002000 milliseconds]
+    [Time since reference or first frame: 86.492000 milliseconds]
+    Frame Number: 14
+    Frame Length: 1286 bytes (10288 bits)
+    Capture Length: 1286 bytes (10288 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: sll:ethertype:ip:tcp:dicom:dicom]
+    Character encoding: ASCII (0)
+Linux cooked capture v2
+    Protocol: IPv4 (0x0800)
+    Reserved: 0000
+    Interface index: 2
+    Link-layer address type: Ethernet (1)
+    Packet type: Sent by us (4)
+    Link-layer address length: 6
+    Source: 62:35:e1:bd:ce:ff (62:35:e1:bd:ce:ff)
+    Unused: 0000
+Internet Protocol Version 4, Src: 172.18.0.2, Dst: 172.18.0.3
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 1266
+    Identification: 0x33f4 (13300)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: TCP (6)
+    Header Checksum: 0xa9e8 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 172.18.0.2
+    Destination Address: 172.18.0.3
+    [Stream index: 0]
+Transmission Control Protocol, Src Port: 11112, Dst Port: 45433, Seq: 205, Ack: 771, Len: 1214
+    Source Port: 11112
+    Destination Port: 45433
+    [Stream index: 0]
+    [Stream Packet Number: 14]
+    [Conversation completeness: Incomplete, DATA (15)]
+        ..0. .... = RST: Absent
+        ...0 .... = FIN: Absent
+        .... 1... = Data: Present
+        .... .1.. = ACK: Present
+        .... ..1. = SYN-ACK: Present
+        .... ...1 = SYN: Present
+        [Completeness Flags: ··DASS]
+    [TCP Segment Len: 1214]
+    Sequence Number: 205    (relative sequence number)
+    Sequence Number (raw): 1429364775
+    [Next Sequence Number: 1419    (relative sequence number)]
+    Acknowledgment Number: 771    (relative ack number)
+    Acknowledgment number (raw): 2432511354
+    1000 .... = Header Length: 32 bytes (8)
+    Flags: 0x018 (PSH, ACK)
+        000. .... .... = Reserved: Not set
+        ...0 .... .... = Accurate ECN: Not set
+        .... 0... .... = Congestion Window Reduced: Not set
+        .... .0.. .... = ECN-Echo: Not set
+        .... ..0. .... = Urgent: Not set
+        .... ...1 .... = Acknowledgment: Set
+        .... .... 1... = Push: Set
+        .... .... .0.. = Reset: Not set
+        .... .... ..0. = Syn: Not set
+        .... .... ...0 = Fin: Not set
+        [TCP Flags: ·······AP···]
+    Window: 64
+    [Calculated window size: 65536]
+    [Window size scaling factor: 1024]
+    Checksum: 0x5d0e [unverified]
+    [Checksum Status: Unverified]
+    Urgent Pointer: 0
+    Options: (12 bytes), No-Operation (NOP), No-Operation (NOP), Timestamps
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - Timestamps: TSval 3709998165, TSecr 1847923266
+            Kind: Time Stamp Option (8)
+            Length: 10
+            Timestamp value: 3709998165
+            Timestamp echo reply: 1847923266
+    [Timestamps]
+        [Time since first frame in this TCP stream: 86.492000 milliseconds]
+        [Time since previous frame in this TCP stream: 14.000 microseconds]
+    [SEQ/ACK analysis]
+        [iRTT: 34.000 microseconds]
+        [Bytes in flight: 1214]
+        [Bytes sent since last PSH flag: 1214]
+    [Client Contiguous Streams: 1]
+    [Server Contiguous Streams: 1]
+    TCP payload (1214 bytes)
+    TCP segment data (82 bytes)
+[2 Reassembled TCP Segments (94 bytes): #12(12), #14(82)]
+    [Frame: 12, payload: 0-11 (12 bytes)]
+    [Frame: 14, payload: 12-93 (82 bytes)]
+    [Segment count: 2]
+    [Reassembled TCP length: 94]
+    [Reassembled TCP Data: 0400000000580000005401030000000004000000460000000000020016000000312e322e3834302e31303030382e352e312e342e3331000000010200000020800000200102000000010000000008020000000100000000090200000000ff]
+DICOM, C-FIND-RSP ID=1
+    PDU Type: Data (0x04)
+    PDU Length: 88
+    PDV, C-FIND-RSP ID=1
+        PDV Length: 84
+        Context: 0x01 (Explicit VR Little Endian, Modality Worklist Information Model - FIND)
+        Flags: 0x03 (Command, Last Fragment)
+        (0000,0000)          4 Command Group Length                          70
+        (0000,0002)         22 Affected SOP Class UID                        1.2.840.10008.5.1.4.31 (Modality Worklist Information Model - FIND)
+        (0000,0100)          2 Command Field                                 C-FIND-RSP
+        (0000,0120)          2 Message ID Being Responded To                 1
+        (0000,0800)          2 Command Data Set Type                         1
+        (0000,0900)          2 Status                                        Current Match is supplied. Sub-operations are continuing (0xff00)
+DICOM, C-FIND-RSP-DATA
+    PDU Type: Data (0x04)
+    PDU Length: 466
+    PDV, C-FIND-RSP-DATA
+        PDV Length: 462
+        Context: 0x01 (Explicit VR Little Endian, Modality Worklist Information Model - FIND)
+        Flags: 0x02 (Data, Last Fragment)
+        (0008,0005)         10 Specific Character Set                        [CS] ISO_IR 100
+        (0008,0050)          6 Accession Number                              [SH] ZQXA1 
+        (0008,0090)         16 Referring Physician's Name                    [PN] LIBREDVT^ZQXDOC 
+        (0008,1110)          0 Referenced Study Sequence                     [SQ] <Empty>
+        (0008,1120)          0 Referenced Patient Sequence                   [SQ] <Empty>
+        (0010,0010)         18 Patient's Name                                [PN] LIBREDVT^ZQXJ�rg1 
+        (0010,0020)          6 Patient ID                                    [LO] ZQXID1
+        (0010,0030)          8 Patient's Birth Date                          [DA] 19010203
+        (0010,0040)          2 Patient's Sex                                 [CS] O 
+        (0010,1030)          0 Patient's Weight                              [DS] <Empty>
+        (0010,2000)          0 Medical Alerts                                [LO] <Empty>
+        (0010,2110)          0 Allergies                                     [LO] <Empty>
+        (0010,21c0)          2 Pregnancy Status                              [US] 4
+        (0020,000d)         28 Study Instance UID                            [UI] 1.3.6.1.4.1.67686.9.3.1000.1
+        (0032,1032)         16 Requesting Physician                          [PN] LIBREDVT^ZQXDOC 
+        (0032,1060)         14 Requested Procedure Description               [LO] ZQX PROCEDURE 
+        (0038,0010)          0 Admission ID                                  [LO] <Empty>
+        (0038,0050)          0 Special Needs                                 [LO] <Empty>
+        (0038,0300)          0 Current Patient Location                      [LO] <Empty>
+        (0038,0500)          0 Patient State                                 [LO] <Empty>
+        (0040,0100)        116 Scheduled Procedure Step Sequence             [SQ] 
+            (fffe,e000)        108 Item                                          [UL] 
+                (0008,0060)          2 Modality                                      [CS] CT
+                (0040,0001)          6 Scheduled Station AE Title                    [AE] DVTMOD
+                (0040,0002)          8 Scheduled Procedure Step Start Date           [DA] 20261223
+                (0040,0003)          6 Scheduled Procedure Step Start Time           [TM] 090000
+                (0040,0006)          0 Scheduled Performing Physician's Name         [PN] <Empty>
+                (0040,0007)          8 Scheduled Procedure Step Description          [LO] ZQX STEP
+                (0040,0009)          6 Scheduled Procedure Step ID                   [SH] ZQXS1 
+                (0040,0010)          0 Scheduled Station Name                        [SH] <Empty>
+                (0040,0011)          0 Scheduled Procedure Step Location             [SH] <Empty>
+        (0040,1001)          6 Requested Procedure ID                        [SH] ZQXR1 
+        (0040,1003)          0 Requested Procedure Priority                  [SH] <Empty>
+        (0040,1004)          0 Patient Transport Arrangements                [LO] <Empty>
+        (0040,3001)          0 Confidentiality Constraint on Patient Data De [LO] <Empty>
+DICOM, C-FIND-RSP ID=1
+    PDU Type: Data (0x04)
+    PDU Length: 88
+    PDV, C-FIND-RSP ID=1
+        PDV Length: 84
+        Context: 0x01 (Explicit VR Little Endian, Modality Worklist Information Model - FIND)
+        Flags: 0x03 (Command, Last Fragment)
+        (0000,0000)          4 Command Group Length                          70
+        (0000,0002)         22 Affected SOP Class UID                        1.2.840.10008.5.1.4.31 (Modality Worklist Information Model - FIND)
+        (0000,0100)          2 Command Field                                 C-FIND-RSP
+        (0000,0120)          2 Message ID Being Responded To                 1
+        (0000,0800)          2 Command Data Set Type                         1
+        (0000,0900)          2 Status                                        Current Match is supplied. Sub-operations are continuing (0xff00)
+DICOM, C-FIND-RSP-DATA
+    PDU Type: Data (0x04)
+    PDU Length: 466
+    PDV, C-FIND-RSP-DATA
+        PDV Length: 462
+        Context: 0x01 (Explicit VR Little Endian, Modality Worklist Information Model - FIND)
+        Flags: 0x02 (Data, Last Fragment)
+        (0008,0005)         10 Specific Character Set                        [CS] ISO_IR 100
+        (0008,0050)          6 Accession Number                              [SH] ZQXA2 
+        (0008,0090)         16 Referring Physician's Name                    [PN] LIBREDVT^ZQXDOC 
+        (0008,1110)          0 Referenced Study Sequence                     [SQ] <Empty>
+        (0008,1120)          0 Referenced Patient Sequence                   [SQ] <Empty>
+        (0010,0010)         18 Patient's Name                                [PN] LIBREDVT^ZQXJ�rg2 
+        (0010,0020)          6 Patient ID                                    [LO] ZQXID2
+        (0010,0030)          8 Patient's Birth Date                          [DA] 19010203
+        (0010,0040)          2 Patient's Sex                                 [CS] O 
+        (0010,1030)          0 Patient's Weight                              [DS] <Empty>
+        (0010,2000)          0 Medical Alerts                                [LO] <Empty>
+        (0010,2110)          0 Allergies                                     [LO] <Empty>
+        (0010,21c0)          2 Pregnancy Status                              [US] 4
+        (0020,000d)         28 Study Instance UID                            [UI] 1.3.6.1.4.1.67686.9.3.1000.2
+        (0032,1032)         16 Requesting Physician                          [PN] LIBREDVT^ZQXDOC 
+        (0032,1060)         14 Requested Procedure Description               [LO] ZQX PROCEDURE 
+        (0038,0010)          0 Admission ID                                  [LO] <Empty>
+        (0038,0050)          0 Special Needs                                 [LO] <Empty>
+        (0038,0300)          0 Current Patient Location                      [LO] <Empty>
+        (0038,0500)          0 Patient State                                 [LO] <Empty>
+        (0040,0100)        116 Scheduled Procedure Step Sequence             [SQ] 
+            (fffe,e000)        108 Item                                          [UL] 
+                (0008,0060)          2 Modality                                      [CS] CT
+                (0040,0001)          6 Scheduled Station AE Title                    [AE] DVTMOD
+                (0040,0002)          8 Scheduled Procedure Step Start Date           [DA] 20261224
+                (0040,0003)          6 Scheduled Procedure Step Start Time           [TM] 090000
+                (0040,0006)          0 Scheduled Performing Physician's Name         [PN] <Empty>
+                (0040,0007)          8 Scheduled Procedure Step Description          [LO] ZQX STEP
+                (0040,0009)          6 Scheduled Procedure Step ID                   [SH] ZQXS2 
+                (0040,0010)          0 Scheduled Station Name                        [SH] <Empty>
+                (0040,0011)          0 Scheduled Procedure Step Location             [SH] <Empty>
+        (0040,1001)          6 Requested Procedure ID                        [SH] ZQXR2 
+        (0040,1003)          0 Requested Procedure Priority                  [SH] <Empty>
+        (0040,1004)          0 Patient Transport Arrangements                [LO] <Empty>
+        (0040,3001)          0 Confidentiality Constraint on Patient Data De [LO] <Empty>
+DICOM, C-FIND-RSP ID=1 (Success)
+    PDU Type: Data (0x04)
+    PDU Length: 88
+    PDV, C-FIND-RSP ID=1 (Success)
+        PDV Length: 84
+        Context: 0x01 (Explicit VR Little Endian, Modality Worklist Information Model - FIND)
+        Flags: 0x03 (Command, Last Fragment)
+        (0000,0000)          4 Command Group Length                          70
+        (0000,0002)         22 Affected SOP Class UID                        1.2.840.10008.5.1.4.31 (Modality Worklist Information Model - FIND)
+        (0000,0100)          2 Command Field                                 C-FIND-RSP
+        (0000,0120)          2 Message ID Being Responded To                 1
+        (0000,0800)          2 Command Data Set Type                         257
+        (0000,0900)          2 Status                                        Success (0x00)
+
+Frame 16: Packet, 82 bytes on wire (656 bits), 82 bytes captured (656 bits)
+    Encapsulation type: Linux cooked-mode capture v2 (210)
+    Arrival Time: Dec 30, 2026 16:59:57.488143000 UTC
+    UTC Arrival Time: Dec 30, 2026 16:59:57.488143000 UTC
+    Epoch Arrival Time: 1798649997.488143000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 3.571000 milliseconds]
+    [Time delta from previous displayed frame: 3.582000 milliseconds]
+    [Time since reference or first frame: 90.074000 milliseconds]
+    Frame Number: 16
+    Frame Length: 82 bytes (656 bits)
+    Capture Length: 82 bytes (656 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: sll:ethertype:ip:tcp:dicom]
+    Character encoding: ASCII (0)
+Linux cooked capture v2
+    Protocol: IPv4 (0x0800)
+    Reserved: 0000
+    Interface index: 2
+    Link-layer address type: Ethernet (1)
+    Packet type: Unicast to us (0)
+    Link-layer address length: 6
+    Source: 26:bf:22:42:af:04 (26:bf:22:42:af:04)
+    Unused: 0000
+Internet Protocol Version 4, Src: 172.18.0.3, Dst: 172.18.0.2
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 62
+    Identification: 0xc033 (49203)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: TCP (6)
+    Header Checksum: 0x225d [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 172.18.0.3
+    Destination Address: 172.18.0.2
+    [Stream index: 0]
+Transmission Control Protocol, Src Port: 45433, Dst Port: 11112, Seq: 771, Ack: 1419, Len: 10
+    Source Port: 45433
+    Destination Port: 11112
+    [Stream index: 0]
+    [Stream Packet Number: 16]
+    [Conversation completeness: Incomplete, DATA (15)]
+        ..0. .... = RST: Absent
+        ...0 .... = FIN: Absent
+        .... 1... = Data: Present
+        .... .1.. = ACK: Present
+        .... ..1. = SYN-ACK: Present
+        .... ...1 = SYN: Present
+        [Completeness Flags: ··DASS]
+    [TCP Segment Len: 10]
+    Sequence Number: 771    (relative sequence number)
+    Sequence Number (raw): 2432511354
+    [Next Sequence Number: 781    (relative sequence number)]
+    Acknowledgment Number: 1419    (relative ack number)
+    Acknowledgment number (raw): 1429365989
+    1000 .... = Header Length: 32 bytes (8)
+    Flags: 0x018 (PSH, ACK)
+        000. .... .... = Reserved: Not set
+        ...0 .... .... = Accurate ECN: Not set
+        .... 0... .... = Congestion Window Reduced: Not set
+        .... .0.. .... = ECN-Echo: Not set
+        .... ..0. .... = Urgent: Not set
+        .... ...1 .... = Acknowledgment: Set
+        .... .... 1... = Push: Set
+        .... .... .0.. = Reset: Not set
+        .... .... ..0. = Syn: Not set
+        .... .... ...0 = Fin: Not set
+        [TCP Flags: ·······AP···]
+    Window: 66
+    [Calculated window size: 67584]
+    [Window size scaling factor: 1024]
+    Checksum: 0x585a [unverified]
+    [Checksum Status: Unverified]
+    Urgent Pointer: 0
+    Options: (12 bytes), No-Operation (NOP), No-Operation (NOP), Timestamps
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - Timestamps: TSval 1847923269, TSecr 3709998165
+            Kind: Time Stamp Option (8)
+            Length: 10
+            Timestamp value: 1847923269
+            Timestamp echo reply: 3709998165
+    [Timestamps]
+        [Time since first frame in this TCP stream: 90.074000 milliseconds]
+        [Time since previous frame in this TCP stream: 3.571000 milliseconds]
+    [SEQ/ACK analysis]
+        [iRTT: 34.000 microseconds]
+        [Bytes in flight: 10]
+        [Bytes sent since last PSH flag: 10]
+    [Client Contiguous Streams: 1]
+    [Server Contiguous Streams: 1]
+    TCP payload (10 bytes)
+DICOM, A-RELEASE request
+    PDU Type: RELEASE Request (0x05)
+    PDU Length: 4
+    A-RELEASE request
+
+Frame 17: Packet, 82 bytes on wire (656 bits), 82 bytes captured (656 bits)
+    Encapsulation type: Linux cooked-mode capture v2 (210)
+    Arrival Time: Dec 30, 2026 16:59:57.488213000 UTC
+    UTC Arrival Time: Dec 30, 2026 16:59:57.488213000 UTC
+    Epoch Arrival Time: 1798649997.488213000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 70.000 microseconds]
+    [Time delta from previous displayed frame: 70.000 microseconds]
+    [Time since reference or first frame: 90.144000 milliseconds]
+    Frame Number: 17
+    Frame Length: 82 bytes (656 bits)
+    Capture Length: 82 bytes (656 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: sll:ethertype:ip:tcp:dicom]
+    Character encoding: ASCII (0)
+Linux cooked capture v2
+    Protocol: IPv4 (0x0800)
+    Reserved: 0000
+    Interface index: 2
+    Link-layer address type: Ethernet (1)
+    Packet type: Sent by us (4)
+    Link-layer address length: 6
+    Source: 62:35:e1:bd:ce:ff (62:35:e1:bd:ce:ff)
+    Unused: 0000
+Internet Protocol Version 4, Src: 172.18.0.2, Dst: 172.18.0.3
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 62
+    Identification: 0x33f5 (13301)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: TCP (6)
+    Header Checksum: 0xae9b [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 172.18.0.2
+    Destination Address: 172.18.0.3
+    [Stream index: 0]
+Transmission Control Protocol, Src Port: 11112, Dst Port: 45433, Seq: 1419, Ack: 781, Len: 10
+    Source Port: 11112
+    Destination Port: 45433
+    [Stream index: 0]
+    [Stream Packet Number: 17]
+    [Conversation completeness: Incomplete, DATA (15)]
+        ..0. .... = RST: Absent
+        ...0 .... = FIN: Absent
+        .... 1... = Data: Present
+        .... .1.. = ACK: Present
+        .... ..1. = SYN-ACK: Present
+        .... ...1 = SYN: Present
+        [Completeness Flags: ··DASS]
+    [TCP Segment Len: 10]
+    Sequence Number: 1419    (relative sequence number)
+    Sequence Number (raw): 1429365989
+    [Next Sequence Number: 1429    (relative sequence number)]
+    Acknowledgment Number: 781    (relative ack number)
+    Acknowledgment number (raw): 2432511364
+    1000 .... = Header Length: 32 bytes (8)
+    Flags: 0x018 (PSH, ACK)
+        000. .... .... = Reserved: Not set
+        ...0 .... .... = Accurate ECN: Not set
+        .... 0... .... = Congestion Window Reduced: Not set
+        .... .0.. .... = ECN-Echo: Not set
+        .... ..0. .... = Urgent: Not set
+        .... ...1 .... = Acknowledgment: Set
+        .... .... 1... = Push: Set
+        .... .... .0.. = Reset: Not set
+        .... .... ..0. = Syn: Not set
+        .... .... ...0 = Fin: Not set
+        [TCP Flags: ·······AP···]
+    Window: 64
+    [Calculated window size: 65536]
+    [Window size scaling factor: 1024]
+    Checksum: 0x585a [unverified]
+    [Checksum Status: Unverified]
+    Urgent Pointer: 0
+    Options: (12 bytes), No-Operation (NOP), No-Operation (NOP), Timestamps
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - Timestamps: TSval 3709998168, TSecr 1847923269
+            Kind: Time Stamp Option (8)
+            Length: 10
+            Timestamp value: 3709998168
+            Timestamp echo reply: 1847923269
+    [Timestamps]
+        [Time since first frame in this TCP stream: 90.144000 milliseconds]
+        [Time since previous frame in this TCP stream: 70.000 microseconds]
+    [SEQ/ACK analysis]
+        [This is an ACK to the segment in frame: 16]
+        [The RTT to ACK the segment was: 70.000 microseconds]
+        [iRTT: 34.000 microseconds]
+        [Bytes in flight: 10]
+        [Bytes sent since last PSH flag: 10]
+    [Client Contiguous Streams: 1]
+    [Server Contiguous Streams: 1]
+    TCP payload (10 bytes)
+DICOM, A-RELEASE response
+    PDU Type: RELEASE Response (0x06)
+    PDU Length: 4
+    A-RELEASE response
+
+Frame 24: Packet, 308 bytes on wire (2464 bits), 308 bytes captured (2464 bits)
+    Encapsulation type: Linux cooked-mode capture v2 (210)
+    Arrival Time: Dec 30, 2026 16:59:58.751300000 UTC
+    UTC Arrival Time: Dec 30, 2026 16:59:58.751300000 UTC
+    Epoch Arrival Time: 1798649998.751300000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 260.000 microseconds]
+    [Time delta from previous displayed frame: 1.263087000 seconds]
+    [Time since reference or first frame: 1.353231000 seconds]
+    Frame Number: 24
+    Frame Length: 308 bytes (2464 bits)
+    Capture Length: 308 bytes (2464 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: sll:ethertype:ip:tcp:dicom]
+    Character encoding: ASCII (0)
+Linux cooked capture v2
+    Protocol: IPv4 (0x0800)
+    Reserved: 0000
+    Interface index: 2
+    Link-layer address type: Ethernet (1)
+    Packet type: Unicast to us (0)
+    Link-layer address length: 6
+    Source: b6:92:6e:63:ac:b6 (b6:92:6e:63:ac:b6)
+    Unused: 0000
+Internet Protocol Version 4, Src: 172.18.0.3, Dst: 172.18.0.2
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 288
+    Identification: 0x7a0f (31247)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: TCP (6)
+    Header Checksum: 0x679f [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 172.18.0.3
+    Destination Address: 172.18.0.2
+    [Stream index: 0]
+Transmission Control Protocol, Src Port: 37157, Dst Port: 11112, Seq: 1, Ack: 1, Len: 236
+    Source Port: 37157
+    Destination Port: 11112
+    [Stream index: 1]
+    [Stream Packet Number: 4]
+    [Conversation completeness: Incomplete, ESTABLISHED (7)]
+        ..0. .... = RST: Absent
+        ...0 .... = FIN: Absent
+        .... 0... = Data: Absent
+        .... .1.. = ACK: Present
+        .... ..1. = SYN-ACK: Present
+        .... ...1 = SYN: Present
+        [Completeness Flags: ···ASS]
+    [TCP Segment Len: 236]
+    Sequence Number: 1    (relative sequence number)
+    Sequence Number (raw): 3695752284
+    [Next Sequence Number: 237    (relative sequence number)]
+    Acknowledgment Number: 1    (relative ack number)
+    Acknowledgment number (raw): 2305630262
+    1000 .... = Header Length: 32 bytes (8)
+    Flags: 0x018 (PSH, ACK)
+        000. .... .... = Reserved: Not set
+        ...0 .... .... = Accurate ECN: Not set
+        .... 0... .... = Congestion Window Reduced: Not set
+        .... .0.. .... = ECN-Echo: Not set
+        .... ..0. .... = Urgent: Not set
+        .... ...1 .... = Acknowledgment: Set
+        .... .... 1... = Push: Set
+        .... .... .0.. = Reset: Not set
+        .... .... ..0. = Syn: Not set
+        .... .... ...0 = Fin: Not set
+        [TCP Flags: ·······AP···]
+    Window: 63
+    [Calculated window size: 64512]
+    [Window size scaling factor: 1024]
+    Checksum: 0x593c [unverified]
+    [Checksum Status: Unverified]
+    Urgent Pointer: 0
+    Options: (12 bytes), No-Operation (NOP), No-Operation (NOP), Timestamps
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - Timestamps: TSval 1856639347, TSecr 3552716092
+            Kind: Time Stamp Option (8)
+            Length: 10
+            Timestamp value: 1856639347
+            Timestamp echo reply: 3552716092
+    [Timestamps]
+        [Time since first frame in this TCP stream: 288.000 microseconds]
+        [Time since previous frame in this TCP stream: 260.000 microseconds]
+    [SEQ/ACK analysis]
+        [iRTT: 28.000 microseconds]
+        [Bytes in flight: 236]
+        [Bytes sent since last PSH flag: 236]
+    [Client Contiguous Streams: 1]
+    [Server Contiguous Streams: 1]
+    TCP payload (236 bytes)
+DICOM, A-ASSOCIATE request DVTMOD --> WLM
+    PDU Type: ASSOC Request (0x01)
+    PDU Length: 230
+    A-ASSOCIATE request DVTMOD --> WLM
+        Protocol Version: 1
+        Called  AE Title: WLM             
+        Calling AE Title: DVTMOD          
+        Application Context: DICOM Application Context Name (1.2.840.10008.3.1.1.1)
+            Item Type: Application Context (0x10)
+            Item Length: 21
+            Application Context: DICOM Application Context Name (1.2.840.10008.3.1.1.1)
+        Presentation Context: Modality Worklist Information Model - FIND (1.2.840.10008.5.1.4.31)
+            Item Type: Presentation Context (0x20)
+            Item Length: 74
+            Context ID: 0x01
+            Abstract Syntax: Modality Worklist Information Model - FIND (1.2.840.10008.5.1.4.31)
+                Item Type: Abstract Syntax (0x30)
+                Item Length: 22
+                Abstract Syntax: Modality Worklist Information Model - FIND (1.2.840.10008.5.1.4.31)
+            Transfer Syntax: Implicit VR Little Endian: Default Transfer Syntax for DICOM (1.2.840.10008.1.2)
+                Item Type: Transfer Syntax (0x40)
+                Item Length: 17
+                Transfer Syntax: Implicit VR Little Endian: Default Transfer Syntax for DICOM (1.2.840.10008.1.2)
+            Transfer Syntax: Explicit VR Little Endian (1.2.840.10008.1.2.1)
+                Item Type: Transfer Syntax (0x40)
+                Item Length: 19
+                Transfer Syntax: Explicit VR Little Endian (1.2.840.10008.1.2.1)
+        User Info: Max PDU Length 16382, Implementation UID 1.3.6.1.4.1.67686.1.3.1.0.4, Version LIBREDVT_0_4
+            Item Type: User Info (0x50)
+            Item Length: 55
+            Max PDU Length: 16382
+                Item Type: Max Length (0x51)
+                Item Length: 4
+                Max PDU Length: 16382
+            Implementation UID: 1.3.6.1.4.1.67686.1.3.1.0.4
+                Item Type: Implementation Class UID (0x52)
+                Item Length: 27
+                Implementation Class UID: 1.3.6.1.4.1.67686.1.3.1.0.4
+            Implementation Version: LIBREDVT_0_4
+                Item Type: Implementation Version (0x55)
+                Item Length: 12
+                Implementation Version: LIBREDVT_0_4
+
+Frame 26: Packet, 264 bytes on wire (2112 bits), 264 bytes captured (2112 bits)
+    Encapsulation type: Linux cooked-mode capture v2 (210)
+    Arrival Time: Dec 30, 2026 16:59:58.751393000 UTC
+    UTC Arrival Time: Dec 30, 2026 16:59:58.751393000 UTC
+    Epoch Arrival Time: 1798649998.751393000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 86.000 microseconds]
+    [Time delta from previous displayed frame: 93.000 microseconds]
+    [Time since reference or first frame: 1.353324000 seconds]
+    Frame Number: 26
+    Frame Length: 264 bytes (2112 bits)
+    Capture Length: 264 bytes (2112 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: sll:ethertype:ip:tcp:dicom]
+    Character encoding: ASCII (0)
+Linux cooked capture v2
+    Protocol: IPv4 (0x0800)
+    Reserved: 0000
+    Interface index: 2
+    Link-layer address type: Ethernet (1)
+    Packet type: Sent by us (4)
+    Link-layer address length: 6
+    Source: 62:35:e1:bd:ce:ff (62:35:e1:bd:ce:ff)
+    Unused: 0000
+Internet Protocol Version 4, Src: 172.18.0.2, Dst: 172.18.0.3
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 244
+    Identification: 0x84ca (33994)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: TCP (6)
+    Header Checksum: 0x5d10 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 172.18.0.2
+    Destination Address: 172.18.0.3
+    [Stream index: 0]
+Transmission Control Protocol, Src Port: 11112, Dst Port: 37157, Seq: 1, Ack: 237, Len: 192
+    Source Port: 11112
+    Destination Port: 37157
+    [Stream index: 1]
+    [Stream Packet Number: 6]
+    [Conversation completeness: Incomplete, DATA (15)]
+        ..0. .... = RST: Absent
+        ...0 .... = FIN: Absent
+        .... 1... = Data: Present
+        .... .1.. = ACK: Present
+        .... ..1. = SYN-ACK: Present
+        .... ...1 = SYN: Present
+        [Completeness Flags: ··DASS]
+    [TCP Segment Len: 192]
+    Sequence Number: 1    (relative sequence number)
+    Sequence Number (raw): 2305630262
+    [Next Sequence Number: 193    (relative sequence number)]
+    Acknowledgment Number: 237    (relative ack number)
+    Acknowledgment number (raw): 3695752520
+    1000 .... = Header Length: 32 bytes (8)
+    Flags: 0x018 (PSH, ACK)
+        000. .... .... = Reserved: Not set
+        ...0 .... .... = Accurate ECN: Not set
+        .... 0... .... = Congestion Window Reduced: Not set
+        .... .0.. .... = ECN-Echo: Not set
+        .... ..0. .... = Urgent: Not set
+        .... ...1 .... = Acknowledgment: Set
+        .... .... 1... = Push: Set
+        .... .... .0.. = Reset: Not set
+        .... .... ..0. = Syn: Not set
+        .... .... ...0 = Fin: Not set
+        [TCP Flags: ·······AP···]
+    Window: 64
+    [Calculated window size: 65536]
+    [Window size scaling factor: 1024]
+    Checksum: 0x5910 [unverified]
+    [Checksum Status: Unverified]
+    Urgent Pointer: 0
+    Options: (12 bytes), No-Operation (NOP), No-Operation (NOP), Timestamps
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - Timestamps: TSval 3552716092, TSecr 1856639347
+            Kind: Time Stamp Option (8)
+            Length: 10
+            Timestamp value: 3552716092
+            Timestamp echo reply: 1856639347
+    [Timestamps]
+        [Time since first frame in this TCP stream: 381.000 microseconds]
+        [Time since previous frame in this TCP stream: 86.000 microseconds]
+    [SEQ/ACK analysis]
+        [iRTT: 28.000 microseconds]
+        [Bytes in flight: 192]
+        [Bytes sent since last PSH flag: 192]
+    [Client Contiguous Streams: 1]
+    [Server Contiguous Streams: 1]
+    TCP payload (192 bytes)
+DICOM, A-ASSOCIATE accept  DVTMOD <-- WLM
+    PDU Type: ASSOC Accept (0x02)
+    PDU Length: 186
+    A-ASSOCIATE accept  DVTMOD <-- WLM
+        Protocol Version: 1
+        Called  AE Title: WLM             
+        Calling AE Title: DVTMOD          
+        Application Context: DICOM Application Context Name (1.2.840.10008.3.1.1.1)
+            Item Type: Application Context (0x10)
+            Item Length: 21
+            Application Context: DICOM Application Context Name (1.2.840.10008.3.1.1.1)
+        Presentation Context: ID 0x01, Accept, Explicit VR Little Endian, Modality Worklist Information Model - FIND
+            Item Type: Presentation Context Reply (0x21)
+            Item Length: 27
+            Context ID: 0x01
+            Result: Accept (0x0)
+            Transfer Syntax: Explicit VR Little Endian (1.2.840.10008.1.2.1)
+                Item Type: Transfer Syntax (0x40)
+                Item Length: 19
+                Transfer Syntax: Explicit VR Little Endian (1.2.840.10008.1.2.1)
+        User Info: Max PDU Length 16384, Implementation UID 1.2.276.0.7230010.3.0.3.6.9, Version OFFIS_DCMTK_369
+            Item Type: User Info (0x50)
+            Item Length: 58
+            Max PDU Length: 16384
+                Item Type: Max Length (0x51)
+                Item Length: 4
+                Max PDU Length: 16384
+            Implementation UID: 1.2.276.0.7230010.3.0.3.6.9
+                Item Type: Implementation Class UID (0x52)
+                Item Length: 27
+                Implementation Class UID: 1.2.276.0.7230010.3.0.3.6.9
+            Implementation Version: OFFIS_DCMTK_369
+                Item Type: Implementation Version (0x55)
+                Item Length: 15
+                Implementation Version: OFFIS_DCMTK_369
+
+Frame 28: Packet, 166 bytes on wire (1328 bits), 166 bytes captured (1328 bits)
+    Encapsulation type: Linux cooked-mode capture v2 (210)
+    Arrival Time: Dec 30, 2026 16:59:58.755009000 UTC
+    UTC Arrival Time: Dec 30, 2026 16:59:58.755009000 UTC
+    Epoch Arrival Time: 1798649998.755009000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 3.595000 milliseconds]
+    [Time delta from previous displayed frame: 3.616000 milliseconds]
+    [Time since reference or first frame: 1.356940000 seconds]
+    Frame Number: 28
+    Frame Length: 166 bytes (1328 bits)
+    Capture Length: 166 bytes (1328 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: sll:ethertype:ip:tcp:dicom]
+    Character encoding: ASCII (0)
+Linux cooked capture v2
+    Protocol: IPv4 (0x0800)
+    Reserved: 0000
+    Interface index: 2
+    Link-layer address type: Ethernet (1)
+    Packet type: Unicast to us (0)
+    Link-layer address length: 6
+    Source: b6:92:6e:63:ac:b6 (b6:92:6e:63:ac:b6)
+    Unused: 0000
+Internet Protocol Version 4, Src: 172.18.0.3, Dst: 172.18.0.2
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 146
+    Identification: 0x7a11 (31249)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: TCP (6)
+    Header Checksum: 0x682b [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 172.18.0.3
+    Destination Address: 172.18.0.2
+    [Stream index: 0]
+Transmission Control Protocol, Src Port: 37157, Dst Port: 11112, Seq: 237, Ack: 193, Len: 94
+    Source Port: 37157
+    Destination Port: 11112
+    [Stream index: 1]
+    [Stream Packet Number: 8]
+    [Conversation completeness: Incomplete, DATA (15)]
+        ..0. .... = RST: Absent
+        ...0 .... = FIN: Absent
+        .... 1... = Data: Present
+        .... .1.. = ACK: Present
+        .... ..1. = SYN-ACK: Present
+        .... ...1 = SYN: Present
+        [Completeness Flags: ··DASS]
+    [TCP Segment Len: 94]
+    Sequence Number: 237    (relative sequence number)
+    Sequence Number (raw): 3695752520
+    [Next Sequence Number: 331    (relative sequence number)]
+    Acknowledgment Number: 193    (relative ack number)
+    Acknowledgment number (raw): 2305630454
+    1000 .... = Header Length: 32 bytes (8)
+    Flags: 0x018 (PSH, ACK)
+        000. .... .... = Reserved: Not set
+        ...0 .... .... = Accurate ECN: Not set
+        .... 0... .... = Congestion Window Reduced: Not set
+        .... .0.. .... = ECN-Echo: Not set
+        .... ..0. .... = Urgent: Not set
+        .... ...1 .... = Acknowledgment: Set
+        .... .... 1... = Push: Set
+        .... .... .0.. = Reset: Not set
+        .... .... ..0. = Syn: Not set
+        .... .... ...0 = Fin: Not set
+        [TCP Flags: ·······AP···]
+    Window: 63
+    [Calculated window size: 64512]
+    [Window size scaling factor: 1024]
+    Checksum: 0x58ae [unverified]
+    [Checksum Status: Unverified]
+    Urgent Pointer: 0
+    Options: (12 bytes), No-Operation (NOP), No-Operation (NOP), Timestamps
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - Timestamps: TSval 1856639351, TSecr 3552716092
+            Kind: Time Stamp Option (8)
+            Length: 10
+            Timestamp value: 1856639351
+            Timestamp echo reply: 3552716092
+    [Timestamps]
+        [Time since first frame in this TCP stream: 3.997000 milliseconds]
+        [Time since previous frame in this TCP stream: 3.595000 milliseconds]
+    [SEQ/ACK analysis]
+        [iRTT: 28.000 microseconds]
+        [Bytes in flight: 94]
+        [Bytes sent since last PSH flag: 94]
+    [Client Contiguous Streams: 1]
+    [Server Contiguous Streams: 1]
+    TCP payload (94 bytes)
+DICOM, C-FIND-RQ ID=1
+    PDU Type: Data (0x04)
+    PDU Length: 88
+    PDV, C-FIND-RQ ID=1
+        PDV Length: 84
+        Context: 0x01 (Explicit VR Little Endian, Modality Worklist Information Model - FIND)
+        Flags: 0x03 (Command, Last Fragment)
+        (0000,0000)          4 Command Group Length                          70
+        (0000,0002)         22 Affected SOP Class UID                        1.2.840.10008.5.1.4.31 (Modality Worklist Information Model - FIND)
+        (0000,0100)          2 Command Field                                 C-FIND-RQ
+        (0000,0110)          2 Message ID                                    1
+        (0000,0700)          2 Priority                                      2
+        (0000,0800)          2 Command Data Set Type                         1
+
+Frame 30: Packet, 512 bytes on wire (4096 bits), 512 bytes captured (4096 bits)
+    Encapsulation type: Linux cooked-mode capture v2 (210)
+    Arrival Time: Dec 30, 2026 16:59:58.795537000 UTC
+    UTC Arrival Time: Dec 30, 2026 16:59:58.795537000 UTC
+    Epoch Arrival Time: 1798649998.795537000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 18.000 microseconds]
+    [Time delta from previous displayed frame: 40.528000 milliseconds]
+    [Time since reference or first frame: 1.397468000 seconds]
+    Frame Number: 30
+    Frame Length: 512 bytes (4096 bits)
+    Capture Length: 512 bytes (4096 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: sll:ethertype:ip:tcp:dicom]
+    Character encoding: ASCII (0)
+Linux cooked capture v2
+    Protocol: IPv4 (0x0800)
+    Reserved: 0000
+    Interface index: 2
+    Link-layer address type: Ethernet (1)
+    Packet type: Unicast to us (0)
+    Link-layer address length: 6
+    Source: b6:92:6e:63:ac:b6 (b6:92:6e:63:ac:b6)
+    Unused: 0000
+Internet Protocol Version 4, Src: 172.18.0.3, Dst: 172.18.0.2
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 492
+    Identification: 0x7a12 (31250)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: TCP (6)
+    Header Checksum: 0x66d0 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 172.18.0.3
+    Destination Address: 172.18.0.2
+    [Stream index: 0]
+Transmission Control Protocol, Src Port: 37157, Dst Port: 11112, Seq: 331, Ack: 193, Len: 440
+    Source Port: 37157
+    Destination Port: 11112
+    [Stream index: 1]
+    [Stream Packet Number: 10]
+    [Conversation completeness: Incomplete, DATA (15)]
+        ..0. .... = RST: Absent
+        ...0 .... = FIN: Absent
+        .... 1... = Data: Present
+        .... .1.. = ACK: Present
+        .... ..1. = SYN-ACK: Present
+        .... ...1 = SYN: Present
+        [Completeness Flags: ··DASS]
+    [TCP Segment Len: 440]
+    Sequence Number: 331    (relative sequence number)
+    Sequence Number (raw): 3695752614
+    [Next Sequence Number: 771    (relative sequence number)]
+    Acknowledgment Number: 193    (relative ack number)
+    Acknowledgment number (raw): 2305630454
+    1000 .... = Header Length: 32 bytes (8)
+    Flags: 0x018 (PSH, ACK)
+        000. .... .... = Reserved: Not set
+        ...0 .... .... = Accurate ECN: Not set
+        .... 0... .... = Congestion Window Reduced: Not set
+        .... .0.. .... = ECN-Echo: Not set
+        .... ..0. .... = Urgent: Not set
+        .... ...1 .... = Acknowledgment: Set
+        .... .... 1... = Push: Set
+        .... .... .0.. = Reset: Not set
+        .... .... ..0. = Syn: Not set
+        .... .... ...0 = Fin: Not set
+        [TCP Flags: ·······AP···]
+    Window: 63
+    [Calculated window size: 64512]
+    [Window size scaling factor: 1024]
+    Checksum: 0x5a08 [unverified]
+    [Checksum Status: Unverified]
+    Urgent Pointer: 0
+    Options: (12 bytes), No-Operation (NOP), No-Operation (NOP), Timestamps
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - Timestamps: TSval 1856639392, TSecr 3552716137
+            Kind: Time Stamp Option (8)
+            Length: 10
+            Timestamp value: 1856639392
+            Timestamp echo reply: 3552716137
+    [Timestamps]
+        [Time since first frame in this TCP stream: 44.525000 milliseconds]
+        [Time since previous frame in this TCP stream: 18.000 microseconds]
+    [SEQ/ACK analysis]
+        [iRTT: 28.000 microseconds]
+        [Bytes in flight: 440]
+        [Bytes sent since last PSH flag: 440]
+    [Client Contiguous Streams: 1]
+    [Server Contiguous Streams: 1]
+    TCP payload (440 bytes)
+DICOM, C-FIND-RQ-DATA
+    PDU Type: Data (0x04)
+    PDU Length: 434
+    PDV, C-FIND-RQ-DATA
+        PDV Length: 430
+        Context: 0x01 (Explicit VR Little Endian, Modality Worklist Information Model - FIND)
+        Flags: 0x02 (Data, Last Fragment)
+        (0008,0050)          0 Accession Number                              [SH] <Empty>
+        (0008,0090)          0 Referring Physician's Name                    [PN] <Empty>
+        (0008,1110)         24 Referenced Study Sequence                     [SQ] 
+            (fffe,e000)         16 Item                                          [UL] 
+                (0008,1150)          0 Referenced SOP Class UID                      [UI] <Empty>
+                (0008,1155)          0 Referenced SOP Instance UID                   [UI] <Empty>
+        (0008,1120)         24 Referenced Patient Sequence                   [SQ] 
+            (fffe,e000)         16 Item                                          [UL] 
+                (0008,1150)          0 Referenced SOP Class UID                      [UI] <Empty>
+                (0008,1155)          0 Referenced SOP Instance UID                   [UI] <Empty>
+        (0010,0010)          0 Patient's Name                                [PN] <Empty>
+        (0010,0020)          0 Patient ID                                    [LO] <Empty>
+        (0010,0030)          0 Patient's Birth Date                          [DA] <Empty>
+        (0010,0040)          0 Patient's Sex                                 [CS] <Empty>
+        (0010,1030)          0 Patient's Weight                              [DS] <Empty>
+        (0010,2000)          0 Medical Alerts                                [LO] <Empty>
+        (0010,2110)          0 Allergies                                     [LO] <Empty>
+        (0010,21c0)          0 Pregnancy Status                              [US] <Empty>
+        (0020,000d)          0 Study Instance UID                            [UI] <Empty>
+        (0032,1032)          0 Requesting Physician                          [PN] <Empty>
+        (0032,1060)          0 Requested Procedure Description               [LO] <Empty>
+        (0032,1064)         24 Requested Procedure Code Sequence             [SQ] 
+            (fffe,e000)         16 Item                                          [UL] 
+                (0008,0100)          0 Code Value                                    [SH] <Empty>
+                (0008,0102)          0 Coding Scheme Designator                      [SH] <Empty>
+        (0038,0010)          0 Admission ID                                  [LO] <Empty>
+        (0038,0050)          0 Special Needs                                 [LO] <Empty>
+        (0038,0300)          0 Current Patient Location                      [LO] <Empty>
+        (0038,0500)          0 Patient State                                 [LO] <Empty>
+        (0040,0100)        140 Scheduled Procedure Step Sequence             [SQ] 
+            (fffe,e000)        132 Item                                          [UL] 
+                (0008,0060)          0 Modality                                      [CS] <Empty>
+                (0040,0001)          6 Scheduled Station AE Title                    [AE] DVTMOD
+                (0040,0002)         18 Scheduled Procedure Step Start Date           [DA] 20261223-20261224 
+                (0040,0003)          0 Scheduled Procedure Step Start Time           [TM] <Empty>
+                (0040,0006)          0 Scheduled Performing Physician's Name         [PN] <Empty>
+                (0040,0007)          0 Scheduled Procedure Step Description          [LO] <Empty>
+                (0040,0008)         24 Scheduled Protocol Code Sequence              [SQ] 
+                    (fffe,e000)         16 Item                                          [UL] 
+                        (0008,0100)          0 Code Value                                    [SH] <Empty>
+                        (0008,0102)          0 Coding Scheme Designator                      [SH] <Empty>
+                (0040,0009)          0 Scheduled Procedure Step ID                   [SH] <Empty>
+                (0040,0010)          0 Scheduled Station Name                        [SH] <Empty>
+                (0040,0011)          0 Scheduled Procedure Step Location             [SH] <Empty>
+        (0040,1001)          0 Requested Procedure ID                        [SH] <Empty>
+        (0040,1003)          0 Requested Procedure Priority                  [SH] <Empty>
+        (0040,1004)          0 Patient Transport Arrangements                [LO] <Empty>
+        (0040,3001)          0 Confidentiality Constraint on Patient Data De [LO] <Empty>
+
+Frame 34: Packet, 1286 bytes on wire (10288 bits), 1286 bytes captured (10288 bits)
+    Encapsulation type: Linux cooked-mode capture v2 (210)
+    Arrival Time: Dec 30, 2026 16:59:58.837557000 UTC
+    UTC Arrival Time: Dec 30, 2026 16:59:58.837557000 UTC
+    Epoch Arrival Time: 1798649998.837557000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 12.000 microseconds]
+    [Time delta from previous displayed frame: 42.020000 milliseconds]
+    [Time since reference or first frame: 1.439488000 seconds]
+    Frame Number: 34
+    Frame Length: 1286 bytes (10288 bits)
+    Capture Length: 1286 bytes (10288 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: sll:ethertype:ip:tcp:dicom:dicom]
+    Character encoding: ASCII (0)
+Linux cooked capture v2
+    Protocol: IPv4 (0x0800)
+    Reserved: 0000
+    Interface index: 2
+    Link-layer address type: Ethernet (1)
+    Packet type: Sent by us (4)
+    Link-layer address length: 6
+    Source: 62:35:e1:bd:ce:ff (62:35:e1:bd:ce:ff)
+    Unused: 0000
+Internet Protocol Version 4, Src: 172.18.0.2, Dst: 172.18.0.3
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 1266
+    Identification: 0x84ce (33998)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: TCP (6)
+    Header Checksum: 0x590e [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 172.18.0.2
+    Destination Address: 172.18.0.3
+    [Stream index: 0]
+Transmission Control Protocol, Src Port: 11112, Dst Port: 37157, Seq: 205, Ack: 771, Len: 1214
+    Source Port: 11112
+    Destination Port: 37157
+    [Stream index: 1]
+    [Stream Packet Number: 14]
+    [Conversation completeness: Incomplete, DATA (15)]
+        ..0. .... = RST: Absent
+        ...0 .... = FIN: Absent
+        .... 1... = Data: Present
+        .... .1.. = ACK: Present
+        .... ..1. = SYN-ACK: Present
+        .... ...1 = SYN: Present
+        [Completeness Flags: ··DASS]
+    [TCP Segment Len: 1214]
+    Sequence Number: 205    (relative sequence number)
+    Sequence Number (raw): 2305630466
+    [Next Sequence Number: 1419    (relative sequence number)]
+    Acknowledgment Number: 771    (relative ack number)
+    Acknowledgment number (raw): 3695753054
+    1000 .... = Header Length: 32 bytes (8)
+    Flags: 0x018 (PSH, ACK)
+        000. .... .... = Reserved: Not set
+        ...0 .... .... = Accurate ECN: Not set
+        .... 0... .... = Congestion Window Reduced: Not set
+        .... .0.. .... = ECN-Echo: Not set
+        .... ..0. .... = Urgent: Not set
+        .... ...1 .... = Acknowledgment: Set
+        .... .... 1... = Push: Set
+        .... .... .0.. = Reset: Not set
+        .... .... ..0. = Syn: Not set
+        .... .... ...0 = Fin: Not set
+        [TCP Flags: ·······AP···]
+    Window: 64
+    [Calculated window size: 65536]
+    [Window size scaling factor: 1024]
+    Checksum: 0x5d0e [unverified]
+    [Checksum Status: Unverified]
+    Urgent Pointer: 0
+    Options: (12 bytes), No-Operation (NOP), No-Operation (NOP), Timestamps
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - Timestamps: TSval 3552716179, TSecr 1856639434
+            Kind: Time Stamp Option (8)
+            Length: 10
+            Timestamp value: 3552716179
+            Timestamp echo reply: 1856639434
+    [Timestamps]
+        [Time since first frame in this TCP stream: 86.545000 milliseconds]
+        [Time since previous frame in this TCP stream: 12.000 microseconds]
+    [SEQ/ACK analysis]
+        [iRTT: 28.000 microseconds]
+        [Bytes in flight: 1214]
+        [Bytes sent since last PSH flag: 1214]
+    [Client Contiguous Streams: 1]
+    [Server Contiguous Streams: 1]
+    TCP payload (1214 bytes)
+    TCP segment data (82 bytes)
+[2 Reassembled TCP Segments (94 bytes): #32(12), #34(82)]
+    [Frame: 32, payload: 0-11 (12 bytes)]
+    [Frame: 34, payload: 12-93 (82 bytes)]
+    [Segment count: 2]
+    [Reassembled TCP length: 94]
+    [Reassembled TCP Data: 0400000000580000005401030000000004000000460000000000020016000000312e322e3834302e31303030382e352e312e342e3331000000010200000020800000200102000000010000000008020000000100000000090200000000ff]
+DICOM, C-FIND-RSP ID=1
+    PDU Type: Data (0x04)
+    PDU Length: 88
+    PDV, C-FIND-RSP ID=1
+        PDV Length: 84
+        Context: 0x01 (Explicit VR Little Endian, Modality Worklist Information Model - FIND)
+        Flags: 0x03 (Command, Last Fragment)
+        (0000,0000)          4 Command Group Length                          70
+        (0000,0002)         22 Affected SOP Class UID                        1.2.840.10008.5.1.4.31 (Modality Worklist Information Model - FIND)
+        (0000,0100)          2 Command Field                                 C-FIND-RSP
+        (0000,0120)          2 Message ID Being Responded To                 1
+        (0000,0800)          2 Command Data Set Type                         1
+        (0000,0900)          2 Status                                        Current Match is supplied. Sub-operations are continuing (0xff00)
+DICOM, C-FIND-RSP-DATA
+    PDU Type: Data (0x04)
+    PDU Length: 466
+    PDV, C-FIND-RSP-DATA
+        PDV Length: 462
+        Context: 0x01 (Explicit VR Little Endian, Modality Worklist Information Model - FIND)
+        Flags: 0x02 (Data, Last Fragment)
+        (0008,0005)         10 Specific Character Set                        [CS] ISO_IR 100
+        (0008,0050)          6 Accession Number                              [SH] ZQXA1 
+        (0008,0090)         16 Referring Physician's Name                    [PN] LIBREDVT^ZQXDOC 
+        (0008,1110)          0 Referenced Study Sequence                     [SQ] <Empty>
+        (0008,1120)          0 Referenced Patient Sequence                   [SQ] <Empty>
+        (0010,0010)         18 Patient's Name                                [PN] LIBREDVT^ZQXJ�rg1 
+        (0010,0020)          6 Patient ID                                    [LO] ZQXID1
+        (0010,0030)          8 Patient's Birth Date                          [DA] 19010203
+        (0010,0040)          2 Patient's Sex                                 [CS] O 
+        (0010,1030)          0 Patient's Weight                              [DS] <Empty>
+        (0010,2000)          0 Medical Alerts                                [LO] <Empty>
+        (0010,2110)          0 Allergies                                     [LO] <Empty>
+        (0010,21c0)          2 Pregnancy Status                              [US] 4
+        (0020,000d)         28 Study Instance UID                            [UI] 1.3.6.1.4.1.67686.9.3.1000.1
+        (0032,1032)         16 Requesting Physician                          [PN] LIBREDVT^ZQXDOC 
+        (0032,1060)         14 Requested Procedure Description               [LO] ZQX PROCEDURE 
+        (0038,0010)          0 Admission ID                                  [LO] <Empty>
+        (0038,0050)          0 Special Needs                                 [LO] <Empty>
+        (0038,0300)          0 Current Patient Location                      [LO] <Empty>
+        (0038,0500)          0 Patient State                                 [LO] <Empty>
+        (0040,0100)        116 Scheduled Procedure Step Sequence             [SQ] 
+            (fffe,e000)        108 Item                                          [UL] 
+                (0008,0060)          2 Modality                                      [CS] CT
+                (0040,0001)          6 Scheduled Station AE Title                    [AE] DVTMOD
+                (0040,0002)          8 Scheduled Procedure Step Start Date           [DA] 20261223
+                (0040,0003)          6 Scheduled Procedure Step Start Time           [TM] 090000
+                (0040,0006)          0 Scheduled Performing Physician's Name         [PN] <Empty>
+                (0040,0007)          8 Scheduled Procedure Step Description          [LO] ZQX STEP
+                (0040,0009)          6 Scheduled Procedure Step ID                   [SH] ZQXS1 
+                (0040,0010)          0 Scheduled Station Name                        [SH] <Empty>
+                (0040,0011)          0 Scheduled Procedure Step Location             [SH] <Empty>
+        (0040,1001)          6 Requested Procedure ID                        [SH] ZQXR1 
+        (0040,1003)          0 Requested Procedure Priority                  [SH] <Empty>
+        (0040,1004)          0 Patient Transport Arrangements                [LO] <Empty>
+        (0040,3001)          0 Confidentiality Constraint on Patient Data De [LO] <Empty>
+DICOM, C-FIND-RSP ID=1
+    PDU Type: Data (0x04)
+    PDU Length: 88
+    PDV, C-FIND-RSP ID=1
+        PDV Length: 84
+        Context: 0x01 (Explicit VR Little Endian, Modality Worklist Information Model - FIND)
+        Flags: 0x03 (Command, Last Fragment)
+        (0000,0000)          4 Command Group Length                          70
+        (0000,0002)         22 Affected SOP Class UID                        1.2.840.10008.5.1.4.31 (Modality Worklist Information Model - FIND)
+        (0000,0100)          2 Command Field                                 C-FIND-RSP
+        (0000,0120)          2 Message ID Being Responded To                 1
+        (0000,0800)          2 Command Data Set Type                         1
+        (0000,0900)          2 Status                                        Current Match is supplied. Sub-operations are continuing (0xff00)
+DICOM, C-FIND-RSP-DATA
+    PDU Type: Data (0x04)
+    PDU Length: 466
+    PDV, C-FIND-RSP-DATA
+        PDV Length: 462
+        Context: 0x01 (Explicit VR Little Endian, Modality Worklist Information Model - FIND)
+        Flags: 0x02 (Data, Last Fragment)
+        (0008,0005)         10 Specific Character Set                        [CS] ISO_IR 100
+        (0008,0050)          6 Accession Number                              [SH] ZQXA2 
+        (0008,0090)         16 Referring Physician's Name                    [PN] LIBREDVT^ZQXDOC 
+        (0008,1110)          0 Referenced Study Sequence                     [SQ] <Empty>
+        (0008,1120)          0 Referenced Patient Sequence                   [SQ] <Empty>
+        (0010,0010)         18 Patient's Name                                [PN] LIBREDVT^ZQXJ�rg2 
+        (0010,0020)          6 Patient ID                                    [LO] ZQXID2
+        (0010,0030)          8 Patient's Birth Date                          [DA] 19010203
+        (0010,0040)          2 Patient's Sex                                 [CS] O 
+        (0010,1030)          0 Patient's Weight                              [DS] <Empty>
+        (0010,2000)          0 Medical Alerts                                [LO] <Empty>
+        (0010,2110)          0 Allergies                                     [LO] <Empty>
+        (0010,21c0)          2 Pregnancy Status                              [US] 4
+        (0020,000d)         28 Study Instance UID                            [UI] 1.3.6.1.4.1.67686.9.3.1000.2
+        (0032,1032)         16 Requesting Physician                          [PN] LIBREDVT^ZQXDOC 
+        (0032,1060)         14 Requested Procedure Description               [LO] ZQX PROCEDURE 
+        (0038,0010)          0 Admission ID                                  [LO] <Empty>
+        (0038,0050)          0 Special Needs                                 [LO] <Empty>
+        (0038,0300)          0 Current Patient Location                      [LO] <Empty>
+        (0038,0500)          0 Patient State                                 [LO] <Empty>
+        (0040,0100)        116 Scheduled Procedure Step Sequence             [SQ] 
+            (fffe,e000)        108 Item                                          [UL] 
+                (0008,0060)          2 Modality                                      [CS] CT
+                (0040,0001)          6 Scheduled Station AE Title                    [AE] DVTMOD
+                (0040,0002)          8 Scheduled Procedure Step Start Date           [DA] 20261224
+                (0040,0003)          6 Scheduled Procedure Step Start Time           [TM] 090000
+                (0040,0006)          0 Scheduled Performing Physician's Name         [PN] <Empty>
+                (0040,0007)          8 Scheduled Procedure Step Description          [LO] ZQX STEP
+                (0040,0009)          6 Scheduled Procedure Step ID                   [SH] ZQXS2 
+                (0040,0010)          0 Scheduled Station Name                        [SH] <Empty>
+                (0040,0011)          0 Scheduled Procedure Step Location             [SH] <Empty>
+        (0040,1001)          6 Requested Procedure ID                        [SH] ZQXR2 
+        (0040,1003)          0 Requested Procedure Priority                  [SH] <Empty>
+        (0040,1004)          0 Patient Transport Arrangements                [LO] <Empty>
+        (0040,3001)          0 Confidentiality Constraint on Patient Data De [LO] <Empty>
+DICOM, C-FIND-RSP ID=1 (Success)
+    PDU Type: Data (0x04)
+    PDU Length: 88
+    PDV, C-FIND-RSP ID=1 (Success)
+        PDV Length: 84
+        Context: 0x01 (Explicit VR Little Endian, Modality Worklist Information Model - FIND)
+        Flags: 0x03 (Command, Last Fragment)
+        (0000,0000)          4 Command Group Length                          70
+        (0000,0002)         22 Affected SOP Class UID                        1.2.840.10008.5.1.4.31 (Modality Worklist Information Model - FIND)
+        (0000,0100)          2 Command Field                                 C-FIND-RSP
+        (0000,0120)          2 Message ID Being Responded To                 1
+        (0000,0800)          2 Command Data Set Type                         257
+        (0000,0900)          2 Status                                        Success (0x00)
+
+Frame 36: Packet, 126 bytes on wire (1008 bits), 126 bytes captured (1008 bits)
+    Encapsulation type: Linux cooked-mode capture v2 (210)
+    Arrival Time: Dec 30, 2026 16:59:58.840712000 UTC
+    UTC Arrival Time: Dec 30, 2026 16:59:58.840712000 UTC
+    Epoch Arrival Time: 1798649998.840712000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 3.145000 milliseconds]
+    [Time delta from previous displayed frame: 3.155000 milliseconds]
+    [Time since reference or first frame: 1.442643000 seconds]
+    Frame Number: 36
+    Frame Length: 126 bytes (1008 bits)
+    Capture Length: 126 bytes (1008 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: sll:ethertype:ip:tcp:dicom]
+    Character encoding: ASCII (0)
+Linux cooked capture v2
+    Protocol: IPv4 (0x0800)
+    Reserved: 0000
+    Interface index: 2
+    Link-layer address type: Ethernet (1)
+    Packet type: Unicast to us (0)
+    Link-layer address length: 6
+    Source: b6:92:6e:63:ac:b6 (b6:92:6e:63:ac:b6)
+    Unused: 0000
+Internet Protocol Version 4, Src: 172.18.0.3, Dst: 172.18.0.2
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 106
+    Identification: 0x7a15 (31253)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: TCP (6)
+    Header Checksum: 0x684f [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 172.18.0.3
+    Destination Address: 172.18.0.2
+    [Stream index: 0]
+Transmission Control Protocol, Src Port: 37157, Dst Port: 11112, Seq: 771, Ack: 1419, Len: 54
+    Source Port: 37157
+    Destination Port: 11112
+    [Stream index: 1]
+    [Stream Packet Number: 16]
+    [Conversation completeness: Incomplete, DATA (15)]
+        ..0. .... = RST: Absent
+        ...0 .... = FIN: Absent
+        .... 1... = Data: Present
+        .... .1.. = ACK: Present
+        .... ..1. = SYN-ACK: Present
+        .... ...1 = SYN: Present
+        [Completeness Flags: ··DASS]
+    [TCP Segment Len: 54]
+    Sequence Number: 771    (relative sequence number)
+    Sequence Number (raw): 3695753054
+    [Next Sequence Number: 825    (relative sequence number)]
+    Acknowledgment Number: 1419    (relative ack number)
+    Acknowledgment number (raw): 2305631680
+    1000 .... = Header Length: 32 bytes (8)
+    Flags: 0x018 (PSH, ACK)
+        000. .... .... = Reserved: Not set
+        ...0 .... .... = Accurate ECN: Not set
+        .... 0... .... = Congestion Window Reduced: Not set
+        .... .0.. .... = ECN-Echo: Not set
+        .... ..0. .... = Urgent: Not set
+        .... ...1 .... = Acknowledgment: Set
+        .... .... 1... = Push: Set
+        .... .... .0.. = Reset: Not set
+        .... .... ..0. = Syn: Not set
+        .... .... ...0 = Fin: Not set
+        [TCP Flags: ·······AP···]
+    Window: 66
+    [Calculated window size: 67584]
+    [Window size scaling factor: 1024]
+    Checksum: 0x5886 [unverified]
+    [Checksum Status: Unverified]
+    Urgent Pointer: 0
+    Options: (12 bytes), No-Operation (NOP), No-Operation (NOP), Timestamps
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - Timestamps: TSval 1856639437, TSecr 3552716179
+            Kind: Time Stamp Option (8)
+            Length: 10
+            Timestamp value: 1856639437
+            Timestamp echo reply: 3552716179
+    [Timestamps]
+        [Time since first frame in this TCP stream: 89.700000 milliseconds]
+        [Time since previous frame in this TCP stream: 3.145000 milliseconds]
+    [SEQ/ACK analysis]
+        [iRTT: 28.000 microseconds]
+        [Bytes in flight: 54]
+        [Bytes sent since last PSH flag: 54]
+    [Client Contiguous Streams: 1]
+    [Server Contiguous Streams: 1]
+    TCP payload (54 bytes)
+DICOM, C-CANCEL-RQ ID=1
+    PDU Type: Data (0x04)
+    PDU Length: 48
+    PDV, C-CANCEL-RQ ID=1
+        PDV Length: 44
+        Context: 0x01 (Explicit VR Little Endian, Modality Worklist Information Model - FIND)
+        Flags: 0x03 (Command, Last Fragment)
+        (0000,0000)          4 Command Group Length                          30
+        (0000,0100)          2 Command Field                                 C-CANCEL-RQ
+        (0000,0120)          2 Message ID Being Responded To                 1
+        (0000,0800)          2 Command Data Set Type                         257
+
+Frame 38: Packet, 82 bytes on wire (656 bits), 82 bytes captured (656 bits)
+    Encapsulation type: Linux cooked-mode capture v2 (210)
+    Arrival Time: Dec 30, 2026 16:59:58.881530000 UTC
+    UTC Arrival Time: Dec 30, 2026 16:59:58.881530000 UTC
+    Epoch Arrival Time: 1798649998.881530000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 14.000 microseconds]
+    [Time delta from previous displayed frame: 40.818000 milliseconds]
+    [Time since reference or first frame: 1.483461000 seconds]
+    Frame Number: 38
+    Frame Length: 82 bytes (656 bits)
+    Capture Length: 82 bytes (656 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: sll:ethertype:ip:tcp:dicom]
+    Character encoding: ASCII (0)
+Linux cooked capture v2
+    Protocol: IPv4 (0x0800)
+    Reserved: 0000
+    Interface index: 2
+    Link-layer address type: Ethernet (1)
+    Packet type: Unicast to us (0)
+    Link-layer address length: 6
+    Source: b6:92:6e:63:ac:b6 (b6:92:6e:63:ac:b6)
+    Unused: 0000
+Internet Protocol Version 4, Src: 172.18.0.3, Dst: 172.18.0.2
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 62
+    Identification: 0x7a16 (31254)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: TCP (6)
+    Header Checksum: 0x687a [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 172.18.0.3
+    Destination Address: 172.18.0.2
+    [Stream index: 0]
+Transmission Control Protocol, Src Port: 37157, Dst Port: 11112, Seq: 825, Ack: 1419, Len: 10
+    Source Port: 37157
+    Destination Port: 11112
+    [Stream index: 1]
+    [Stream Packet Number: 18]
+    [Conversation completeness: Incomplete, DATA (15)]
+        ..0. .... = RST: Absent
+        ...0 .... = FIN: Absent
+        .... 1... = Data: Present
+        .... .1.. = ACK: Present
+        .... ..1. = SYN-ACK: Present
+        .... ...1 = SYN: Present
+        [Completeness Flags: ··DASS]
+    [TCP Segment Len: 10]
+    Sequence Number: 825    (relative sequence number)
+    Sequence Number (raw): 3695753108
+    [Next Sequence Number: 835    (relative sequence number)]
+    Acknowledgment Number: 1419    (relative ack number)
+    Acknowledgment number (raw): 2305631680
+    1000 .... = Header Length: 32 bytes (8)
+    Flags: 0x018 (PSH, ACK)
+        000. .... .... = Reserved: Not set
+        ...0 .... .... = Accurate ECN: Not set
+        .... 0... .... = Congestion Window Reduced: Not set
+        .... .0.. .... = ECN-Echo: Not set
+        .... ..0. .... = Urgent: Not set
+        .... ...1 .... = Acknowledgment: Set
+        .... .... 1... = Push: Set
+        .... .... .0.. = Reset: Not set
+        .... .... ..0. = Syn: Not set
+        .... .... ...0 = Fin: Not set
+        [TCP Flags: ·······AP···]
+    Window: 66
+    [Calculated window size: 67584]
+    [Window size scaling factor: 1024]
+    Checksum: 0x585a [unverified]
+    [Checksum Status: Unverified]
+    Urgent Pointer: 0
+    Options: (12 bytes), No-Operation (NOP), No-Operation (NOP), Timestamps
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - Timestamps: TSval 1856639478, TSecr 3552716223
+            Kind: Time Stamp Option (8)
+            Length: 10
+            Timestamp value: 1856639478
+            Timestamp echo reply: 3552716223
+    [Timestamps]
+        [Time since first frame in this TCP stream: 130.518000 milliseconds]
+        [Time since previous frame in this TCP stream: 14.000 microseconds]
+    [SEQ/ACK analysis]
+        [iRTT: 28.000 microseconds]
+        [Bytes in flight: 10]
+        [Bytes sent since last PSH flag: 10]
+    [Client Contiguous Streams: 1]
+    [Server Contiguous Streams: 1]
+    TCP payload (10 bytes)
+DICOM, A-RELEASE request
+    PDU Type: RELEASE Request (0x05)
+    PDU Length: 4
+    A-RELEASE request
+
+Frame 40: Packet, 82 bytes on wire (656 bits), 82 bytes captured (656 bits)
+    Encapsulation type: Linux cooked-mode capture v2 (210)
+    Arrival Time: Dec 30, 2026 16:59:58.881560000 UTC
+    UTC Arrival Time: Dec 30, 2026 16:59:58.881560000 UTC
+    Epoch Arrival Time: 1798649998.881560000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 26.000 microseconds]
+    [Time delta from previous displayed frame: 30.000 microseconds]
+    [Time since reference or first frame: 1.483491000 seconds]
+    Frame Number: 40
+    Frame Length: 82 bytes (656 bits)
+    Capture Length: 82 bytes (656 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: sll:ethertype:ip:tcp:dicom]
+    Character encoding: ASCII (0)
+Linux cooked capture v2
+    Protocol: IPv4 (0x0800)
+    Reserved: 0000
+    Interface index: 2
+    Link-layer address type: Ethernet (1)
+    Packet type: Sent by us (4)
+    Link-layer address length: 6
+    Source: 62:35:e1:bd:ce:ff (62:35:e1:bd:ce:ff)
+    Unused: 0000
+Internet Protocol Version 4, Src: 172.18.0.2, Dst: 172.18.0.3
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 62
+    Identification: 0x84d1 (34001)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: TCP (6)
+    Header Checksum: 0x5dbf [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 172.18.0.2
+    Destination Address: 172.18.0.3
+    [Stream index: 0]
+Transmission Control Protocol, Src Port: 11112, Dst Port: 37157, Seq: 1419, Ack: 835, Len: 10
+    Source Port: 11112
+    Destination Port: 37157
+    [Stream index: 1]
+    [Stream Packet Number: 20]
+    [Conversation completeness: Incomplete, DATA (15)]
+        ..0. .... = RST: Absent
+        ...0 .... = FIN: Absent
+        .... 1... = Data: Present
+        .... .1.. = ACK: Present
+        .... ..1. = SYN-ACK: Present
+        .... ...1 = SYN: Present
+        [Completeness Flags: ··DASS]
+    [TCP Segment Len: 10]
+    Sequence Number: 1419    (relative sequence number)
+    Sequence Number (raw): 2305631680
+    [Next Sequence Number: 1429    (relative sequence number)]
+    Acknowledgment Number: 835    (relative ack number)
+    Acknowledgment number (raw): 3695753118
+    1000 .... = Header Length: 32 bytes (8)
+    Flags: 0x018 (PSH, ACK)
+        000. .... .... = Reserved: Not set
+        ...0 .... .... = Accurate ECN: Not set
+        .... 0... .... = Congestion Window Reduced: Not set
+        .... .0.. .... = ECN-Echo: Not set
+        .... ..0. .... = Urgent: Not set
+        .... ...1 .... = Acknowledgment: Set
+        .... .... 1... = Push: Set
+        .... .... .0.. = Reset: Not set
+        .... .... ..0. = Syn: Not set
+        .... .... ...0 = Fin: Not set
+        [TCP Flags: ·······AP···]
+    Window: 64
+    [Calculated window size: 65536]
+    [Window size scaling factor: 1024]
+    Checksum: 0x585a [unverified]
+    [Checksum Status: Unverified]
+    Urgent Pointer: 0
+    Options: (12 bytes), No-Operation (NOP), No-Operation (NOP), Timestamps
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - Timestamps: TSval 3552716223, TSecr 1856639478
+            Kind: Time Stamp Option (8)
+            Length: 10
+            Timestamp value: 3552716223
+            Timestamp echo reply: 1856639478
+    [Timestamps]
+        [Time since first frame in this TCP stream: 130.548000 milliseconds]
+        [Time since previous frame in this TCP stream: 26.000 microseconds]
+    [SEQ/ACK analysis]
+        [iRTT: 28.000 microseconds]
+        [Bytes in flight: 10]
+        [Bytes sent since last PSH flag: 10]
+    [Client Contiguous Streams: 1]
+    [Server Contiguous Streams: 1]
+    TCP payload (10 bytes)
+DICOM, A-RELEASE response
+    PDU Type: RELEASE Response (0x06)
+    PDU Length: 4
+    A-RELEASE response
+
+Frame 47: Packet, 308 bytes on wire (2464 bits), 308 bytes captured (2464 bits)
+    Encapsulation type: Linux cooked-mode capture v2 (210)
+    Arrival Time: Dec 30, 2026 17:00:00.142155000 UTC
+    UTC Arrival Time: Dec 30, 2026 17:00:00.142155000 UTC
+    Epoch Arrival Time: 1798650000.142155000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 224.000 microseconds]
+    [Time delta from previous displayed frame: 1.260595000 seconds]
+    [Time since reference or first frame: 2.744086000 seconds]
+    Frame Number: 47
+    Frame Length: 308 bytes (2464 bits)
+    Capture Length: 308 bytes (2464 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: sll:ethertype:ip:tcp:dicom]
+    Character encoding: ASCII (0)
+Linux cooked capture v2
+    Protocol: IPv4 (0x0800)
+    Reserved: 0000
+    Interface index: 2
+    Link-layer address type: Ethernet (1)
+    Packet type: Unicast to us (0)
+    Link-layer address length: 6
+    Source: 86:6b:0b:a7:b7:8d (86:6b:0b:a7:b7:8d)
+    Unused: 0000
+Internet Protocol Version 4, Src: 172.18.0.3, Dst: 172.18.0.2
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 288
+    Identification: 0xbad6 (47830)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: TCP (6)
+    Header Checksum: 0x26d8 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 172.18.0.3
+    Destination Address: 172.18.0.2
+    [Stream index: 0]
+Transmission Control Protocol, Src Port: 40489, Dst Port: 11112, Seq: 1, Ack: 1, Len: 236
+    Source Port: 40489
+    Destination Port: 11112
+    [Stream index: 2]
+    [Stream Packet Number: 4]
+    [Conversation completeness: Incomplete, ESTABLISHED (7)]
+        ..0. .... = RST: Absent
+        ...0 .... = FIN: Absent
+        .... 0... = Data: Absent
+        .... .1.. = ACK: Present
+        .... ..1. = SYN-ACK: Present
+        .... ...1 = SYN: Present
+        [Completeness Flags: ···ASS]
+    [TCP Segment Len: 236]
+    Sequence Number: 1    (relative sequence number)
+    Sequence Number (raw): 1994716391
+    [Next Sequence Number: 237    (relative sequence number)]
+    Acknowledgment Number: 1    (relative ack number)
+    Acknowledgment number (raw): 3877994153
+    1000 .... = Header Length: 32 bytes (8)
+    Flags: 0x018 (PSH, ACK)
+        000. .... .... = Reserved: Not set
+        ...0 .... .... = Accurate ECN: Not set
+        .... 0... .... = Congestion Window Reduced: Not set
+        .... .0.. .... = ECN-Echo: Not set
+        .... ..0. .... = Urgent: Not set
+        .... ...1 .... = Acknowledgment: Set
+        .... .... 1... = Push: Set
+        .... .... .0.. = Reset: Not set
+        .... .... ..0. = Syn: Not set
+        .... .... ...0 = Fin: Not set
+        [TCP Flags: ·······AP···]
+    Window: 63
+    [Calculated window size: 64512]
+    [Window size scaling factor: 1024]
+    Checksum: 0x593c [unverified]
+    [Checksum Status: Unverified]
+    Urgent Pointer: 0
+    Options: (12 bytes), No-Operation (NOP), No-Operation (NOP), Timestamps
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - Timestamps: TSval 3042001809, TSecr 2919992859
+            Kind: Time Stamp Option (8)
+            Length: 10
+            Timestamp value: 3042001809
+            Timestamp echo reply: 2919992859
+    [Timestamps]
+        [Time since first frame in this TCP stream: 254.000 microseconds]
+        [Time since previous frame in this TCP stream: 224.000 microseconds]
+    [SEQ/ACK analysis]
+        [iRTT: 30.000 microseconds]
+        [Bytes in flight: 236]
+        [Bytes sent since last PSH flag: 236]
+    [Client Contiguous Streams: 1]
+    [Server Contiguous Streams: 1]
+    TCP payload (236 bytes)
+DICOM, A-ASSOCIATE request DVTMOD --> WLM
+    PDU Type: ASSOC Request (0x01)
+    PDU Length: 230
+    A-ASSOCIATE request DVTMOD --> WLM
+        Protocol Version: 1
+        Called  AE Title: WLM             
+        Calling AE Title: DVTMOD          
+        Application Context: DICOM Application Context Name (1.2.840.10008.3.1.1.1)
+            Item Type: Application Context (0x10)
+            Item Length: 21
+            Application Context: DICOM Application Context Name (1.2.840.10008.3.1.1.1)
+        Presentation Context: Modality Worklist Information Model - FIND (1.2.840.10008.5.1.4.31)
+            Item Type: Presentation Context (0x20)
+            Item Length: 74
+            Context ID: 0x01
+            Abstract Syntax: Modality Worklist Information Model - FIND (1.2.840.10008.5.1.4.31)
+                Item Type: Abstract Syntax (0x30)
+                Item Length: 22
+                Abstract Syntax: Modality Worklist Information Model - FIND (1.2.840.10008.5.1.4.31)
+            Transfer Syntax: Implicit VR Little Endian: Default Transfer Syntax for DICOM (1.2.840.10008.1.2)
+                Item Type: Transfer Syntax (0x40)
+                Item Length: 17
+                Transfer Syntax: Implicit VR Little Endian: Default Transfer Syntax for DICOM (1.2.840.10008.1.2)
+            Transfer Syntax: Explicit VR Little Endian (1.2.840.10008.1.2.1)
+                Item Type: Transfer Syntax (0x40)
+                Item Length: 19
+                Transfer Syntax: Explicit VR Little Endian (1.2.840.10008.1.2.1)
+        User Info: Max PDU Length 16382, Implementation UID 1.3.6.1.4.1.67686.1.3.1.0.4, Version LIBREDVT_0_4
+            Item Type: User Info (0x50)
+            Item Length: 55
+            Max PDU Length: 16382
+                Item Type: Max Length (0x51)
+                Item Length: 4
+                Max PDU Length: 16382
+            Implementation UID: 1.3.6.1.4.1.67686.1.3.1.0.4
+                Item Type: Implementation Class UID (0x52)
+                Item Length: 27
+                Implementation Class UID: 1.3.6.1.4.1.67686.1.3.1.0.4
+            Implementation Version: LIBREDVT_0_4
+                Item Type: Implementation Version (0x55)
+                Item Length: 12
+                Implementation Version: LIBREDVT_0_4
+
+Frame 49: Packet, 264 bytes on wire (2112 bits), 264 bytes captured (2112 bits)
+    Encapsulation type: Linux cooked-mode capture v2 (210)
+    Arrival Time: Dec 30, 2026 17:00:00.142263000 UTC
+    UTC Arrival Time: Dec 30, 2026 17:00:00.142263000 UTC
+    Epoch Arrival Time: 1798650000.142263000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 101.000 microseconds]
+    [Time delta from previous displayed frame: 108.000 microseconds]
+    [Time since reference or first frame: 2.744194000 seconds]
+    Frame Number: 49
+    Frame Length: 264 bytes (2112 bits)
+    Capture Length: 264 bytes (2112 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: sll:ethertype:ip:tcp:dicom]
+    Character encoding: ASCII (0)
+Linux cooked capture v2
+    Protocol: IPv4 (0x0800)
+    Reserved: 0000
+    Interface index: 2
+    Link-layer address type: Ethernet (1)
+    Packet type: Sent by us (4)
+    Link-layer address length: 6
+    Source: 62:35:e1:bd:ce:ff (62:35:e1:bd:ce:ff)
+    Unused: 0000
+Internet Protocol Version 4, Src: 172.18.0.2, Dst: 172.18.0.3
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 244
+    Identification: 0xc935 (51509)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: TCP (6)
+    Header Checksum: 0x18a5 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 172.18.0.2
+    Destination Address: 172.18.0.3
+    [Stream index: 0]
+Transmission Control Protocol, Src Port: 11112, Dst Port: 40489, Seq: 1, Ack: 237, Len: 192
+    Source Port: 11112
+    Destination Port: 40489
+    [Stream index: 2]
+    [Stream Packet Number: 6]
+    [Conversation completeness: Incomplete, DATA (15)]
+        ..0. .... = RST: Absent
+        ...0 .... = FIN: Absent
+        .... 1... = Data: Present
+        .... .1.. = ACK: Present
+        .... ..1. = SYN-ACK: Present
+        .... ...1 = SYN: Present
+        [Completeness Flags: ··DASS]
+    [TCP Segment Len: 192]
+    Sequence Number: 1    (relative sequence number)
+    Sequence Number (raw): 3877994153
+    [Next Sequence Number: 193    (relative sequence number)]
+    Acknowledgment Number: 237    (relative ack number)
+    Acknowledgment number (raw): 1994716627
+    1000 .... = Header Length: 32 bytes (8)
+    Flags: 0x018 (PSH, ACK)
+        000. .... .... = Reserved: Not set
+        ...0 .... .... = Accurate ECN: Not set
+        .... 0... .... = Congestion Window Reduced: Not set
+        .... .0.. .... = ECN-Echo: Not set
+        .... ..0. .... = Urgent: Not set
+        .... ...1 .... = Acknowledgment: Set
+        .... .... 1... = Push: Set
+        .... .... .0.. = Reset: Not set
+        .... .... ..0. = Syn: Not set
+        .... .... ...0 = Fin: Not set
+        [TCP Flags: ·······AP···]
+    Window: 64
+    [Calculated window size: 65536]
+    [Window size scaling factor: 1024]
+    Checksum: 0x5910 [unverified]
+    [Checksum Status: Unverified]
+    Urgent Pointer: 0
+    Options: (12 bytes), No-Operation (NOP), No-Operation (NOP), Timestamps
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - Timestamps: TSval 2919992859, TSecr 3042001809
+            Kind: Time Stamp Option (8)
+            Length: 10
+            Timestamp value: 2919992859
+            Timestamp echo reply: 3042001809
+    [Timestamps]
+        [Time since first frame in this TCP stream: 362.000 microseconds]
+        [Time since previous frame in this TCP stream: 101.000 microseconds]
+    [SEQ/ACK analysis]
+        [iRTT: 30.000 microseconds]
+        [Bytes in flight: 192]
+        [Bytes sent since last PSH flag: 192]
+    [Client Contiguous Streams: 1]
+    [Server Contiguous Streams: 1]
+    TCP payload (192 bytes)
+DICOM, A-ASSOCIATE accept  DVTMOD <-- WLM
+    PDU Type: ASSOC Accept (0x02)
+    PDU Length: 186
+    A-ASSOCIATE accept  DVTMOD <-- WLM
+        Protocol Version: 1
+        Called  AE Title: WLM             
+        Calling AE Title: DVTMOD          
+        Application Context: DICOM Application Context Name (1.2.840.10008.3.1.1.1)
+            Item Type: Application Context (0x10)
+            Item Length: 21
+            Application Context: DICOM Application Context Name (1.2.840.10008.3.1.1.1)
+        Presentation Context: ID 0x01, Accept, Explicit VR Little Endian, Modality Worklist Information Model - FIND
+            Item Type: Presentation Context Reply (0x21)
+            Item Length: 27
+            Context ID: 0x01
+            Result: Accept (0x0)
+            Transfer Syntax: Explicit VR Little Endian (1.2.840.10008.1.2.1)
+                Item Type: Transfer Syntax (0x40)
+                Item Length: 19
+                Transfer Syntax: Explicit VR Little Endian (1.2.840.10008.1.2.1)
+        User Info: Max PDU Length 16384, Implementation UID 1.2.276.0.7230010.3.0.3.6.9, Version OFFIS_DCMTK_369
+            Item Type: User Info (0x50)
+            Item Length: 58
+            Max PDU Length: 16384
+                Item Type: Max Length (0x51)
+                Item Length: 4
+                Max PDU Length: 16384
+            Implementation UID: 1.2.276.0.7230010.3.0.3.6.9
+                Item Type: Implementation Class UID (0x52)
+                Item Length: 27
+                Implementation Class UID: 1.2.276.0.7230010.3.0.3.6.9
+            Implementation Version: OFFIS_DCMTK_369
+                Item Type: Implementation Version (0x55)
+                Item Length: 15
+                Implementation Version: OFFIS_DCMTK_369
+
+Frame 51: Packet, 166 bytes on wire (1328 bits), 166 bytes captured (1328 bits)
+    Encapsulation type: Linux cooked-mode capture v2 (210)
+    Arrival Time: Dec 30, 2026 17:00:00.145022000 UTC
+    UTC Arrival Time: Dec 30, 2026 17:00:00.145022000 UTC
+    Epoch Arrival Time: 1798650000.145022000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 2.750000 milliseconds]
+    [Time delta from previous displayed frame: 2.759000 milliseconds]
+    [Time since reference or first frame: 2.746953000 seconds]
+    Frame Number: 51
+    Frame Length: 166 bytes (1328 bits)
+    Capture Length: 166 bytes (1328 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: sll:ethertype:ip:tcp:dicom]
+    Character encoding: ASCII (0)
+Linux cooked capture v2
+    Protocol: IPv4 (0x0800)
+    Reserved: 0000
+    Interface index: 2
+    Link-layer address type: Ethernet (1)
+    Packet type: Unicast to us (0)
+    Link-layer address length: 6
+    Source: 86:6b:0b:a7:b7:8d (86:6b:0b:a7:b7:8d)
+    Unused: 0000
+Internet Protocol Version 4, Src: 172.18.0.3, Dst: 172.18.0.2
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 146
+    Identification: 0xbad8 (47832)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: TCP (6)
+    Header Checksum: 0x2764 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 172.18.0.3
+    Destination Address: 172.18.0.2
+    [Stream index: 0]
+Transmission Control Protocol, Src Port: 40489, Dst Port: 11112, Seq: 237, Ack: 193, Len: 94
+    Source Port: 40489
+    Destination Port: 11112
+    [Stream index: 2]
+    [Stream Packet Number: 8]
+    [Conversation completeness: Incomplete, DATA (15)]
+        ..0. .... = RST: Absent
+        ...0 .... = FIN: Absent
+        .... 1... = Data: Present
+        .... .1.. = ACK: Present
+        .... ..1. = SYN-ACK: Present
+        .... ...1 = SYN: Present
+        [Completeness Flags: ··DASS]
+    [TCP Segment Len: 94]
+    Sequence Number: 237    (relative sequence number)
+    Sequence Number (raw): 1994716627
+    [Next Sequence Number: 331    (relative sequence number)]
+    Acknowledgment Number: 193    (relative ack number)
+    Acknowledgment number (raw): 3877994345
+    1000 .... = Header Length: 32 bytes (8)
+    Flags: 0x018 (PSH, ACK)
+        000. .... .... = Reserved: Not set
+        ...0 .... .... = Accurate ECN: Not set
+        .... 0... .... = Congestion Window Reduced: Not set
+        .... .0.. .... = ECN-Echo: Not set
+        .... ..0. .... = Urgent: Not set
+        .... ...1 .... = Acknowledgment: Set
+        .... .... 1... = Push: Set
+        .... .... .0.. = Reset: Not set
+        .... .... ..0. = Syn: Not set
+        .... .... ...0 = Fin: Not set
+        [TCP Flags: ·······AP···]
+    Window: 63
+    [Calculated window size: 64512]
+    [Window size scaling factor: 1024]
+    Checksum: 0x58ae [unverified]
+    [Checksum Status: Unverified]
+    Urgent Pointer: 0
+    Options: (12 bytes), No-Operation (NOP), No-Operation (NOP), Timestamps
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - Timestamps: TSval 3042001812, TSecr 2919992859
+            Kind: Time Stamp Option (8)
+            Length: 10
+            Timestamp value: 3042001812
+            Timestamp echo reply: 2919992859
+    [Timestamps]
+        [Time since first frame in this TCP stream: 3.121000 milliseconds]
+        [Time since previous frame in this TCP stream: 2.750000 milliseconds]
+    [SEQ/ACK analysis]
+        [iRTT: 30.000 microseconds]
+        [Bytes in flight: 94]
+        [Bytes sent since last PSH flag: 94]
+    [Client Contiguous Streams: 1]
+    [Server Contiguous Streams: 1]
+    TCP payload (94 bytes)
+DICOM, C-FIND-RQ ID=1
+    PDU Type: Data (0x04)
+    PDU Length: 88
+    PDV, C-FIND-RQ ID=1
+        PDV Length: 84
+        Context: 0x01 (Explicit VR Little Endian, Modality Worklist Information Model - FIND)
+        Flags: 0x03 (Command, Last Fragment)
+        (0000,0000)          4 Command Group Length                          70
+        (0000,0002)         22 Affected SOP Class UID                        1.2.840.10008.5.1.4.31 (Modality Worklist Information Model - FIND)
+        (0000,0100)          2 Command Field                                 C-FIND-RQ
+        (0000,0110)          2 Message ID                                    1
+        (0000,0700)          2 Priority                                      2
+        (0000,0800)          2 Command Data Set Type                         1
+
+Frame 53: Packet, 512 bytes on wire (4096 bits), 512 bytes captured (4096 bits)
+    Encapsulation type: Linux cooked-mode capture v2 (210)
+    Arrival Time: Dec 30, 2026 17:00:00.185532000 UTC
+    UTC Arrival Time: Dec 30, 2026 17:00:00.185532000 UTC
+    Epoch Arrival Time: 1798650000.185532000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 13.000 microseconds]
+    [Time delta from previous displayed frame: 40.510000 milliseconds]
+    [Time since reference or first frame: 2.787463000 seconds]
+    Frame Number: 53
+    Frame Length: 512 bytes (4096 bits)
+    Capture Length: 512 bytes (4096 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: sll:ethertype:ip:tcp:dicom]
+    Character encoding: ASCII (0)
+Linux cooked capture v2
+    Protocol: IPv4 (0x0800)
+    Reserved: 0000
+    Interface index: 2
+    Link-layer address type: Ethernet (1)
+    Packet type: Unicast to us (0)
+    Link-layer address length: 6
+    Source: 86:6b:0b:a7:b7:8d (86:6b:0b:a7:b7:8d)
+    Unused: 0000
+Internet Protocol Version 4, Src: 172.18.0.3, Dst: 172.18.0.2
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 492
+    Identification: 0xbad9 (47833)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: TCP (6)
+    Header Checksum: 0x2609 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 172.18.0.3
+    Destination Address: 172.18.0.2
+    [Stream index: 0]
+Transmission Control Protocol, Src Port: 40489, Dst Port: 11112, Seq: 331, Ack: 193, Len: 440
+    Source Port: 40489
+    Destination Port: 11112
+    [Stream index: 2]
+    [Stream Packet Number: 10]
+    [Conversation completeness: Incomplete, DATA (15)]
+        ..0. .... = RST: Absent
+        ...0 .... = FIN: Absent
+        .... 1... = Data: Present
+        .... .1.. = ACK: Present
+        .... ..1. = SYN-ACK: Present
+        .... ...1 = SYN: Present
+        [Completeness Flags: ··DASS]
+    [TCP Segment Len: 440]
+    Sequence Number: 331    (relative sequence number)
+    Sequence Number (raw): 1994716721
+    [Next Sequence Number: 771    (relative sequence number)]
+    Acknowledgment Number: 193    (relative ack number)
+    Acknowledgment number (raw): 3877994345
+    1000 .... = Header Length: 32 bytes (8)
+    Flags: 0x018 (PSH, ACK)
+        000. .... .... = Reserved: Not set
+        ...0 .... .... = Accurate ECN: Not set
+        .... 0... .... = Congestion Window Reduced: Not set
+        .... .0.. .... = ECN-Echo: Not set
+        .... ..0. .... = Urgent: Not set
+        .... ...1 .... = Acknowledgment: Set
+        .... .... 1... = Push: Set
+        .... .... .0.. = Reset: Not set
+        .... .... ..0. = Syn: Not set
+        .... .... ...0 = Fin: Not set
+        [TCP Flags: ·······AP···]
+    Window: 63
+    [Calculated window size: 64512]
+    [Window size scaling factor: 1024]
+    Checksum: 0x5a08 [unverified]
+    [Checksum Status: Unverified]
+    Urgent Pointer: 0
+    Options: (12 bytes), No-Operation (NOP), No-Operation (NOP), Timestamps
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - Timestamps: TSval 3042001853, TSecr 2919992903
+            Kind: Time Stamp Option (8)
+            Length: 10
+            Timestamp value: 3042001853
+            Timestamp echo reply: 2919992903
+    [Timestamps]
+        [Time since first frame in this TCP stream: 43.631000 milliseconds]
+        [Time since previous frame in this TCP stream: 13.000 microseconds]
+    [SEQ/ACK analysis]
+        [iRTT: 30.000 microseconds]
+        [Bytes in flight: 440]
+        [Bytes sent since last PSH flag: 440]
+    [Client Contiguous Streams: 1]
+    [Server Contiguous Streams: 1]
+    TCP payload (440 bytes)
+DICOM, C-FIND-RQ-DATA
+    PDU Type: Data (0x04)
+    PDU Length: 434
+    PDV, C-FIND-RQ-DATA
+        PDV Length: 430
+        Context: 0x01 (Explicit VR Little Endian, Modality Worklist Information Model - FIND)
+        Flags: 0x02 (Data, Last Fragment)
+        (0008,0050)          0 Accession Number                              [SH] <Empty>
+        (0008,0090)          0 Referring Physician's Name                    [PN] <Empty>
+        (0008,1110)         24 Referenced Study Sequence                     [SQ] 
+            (fffe,e000)         16 Item                                          [UL] 
+                (0008,1150)          0 Referenced SOP Class UID                      [UI] <Empty>
+                (0008,1155)          0 Referenced SOP Instance UID                   [UI] <Empty>
+        (0008,1120)         24 Referenced Patient Sequence                   [SQ] 
+            (fffe,e000)         16 Item                                          [UL] 
+                (0008,1150)          0 Referenced SOP Class UID                      [UI] <Empty>
+                (0008,1155)          0 Referenced SOP Instance UID                   [UI] <Empty>
+        (0010,0010)          0 Patient's Name                                [PN] <Empty>
+        (0010,0020)          0 Patient ID                                    [LO] <Empty>
+        (0010,0030)          0 Patient's Birth Date                          [DA] <Empty>
+        (0010,0040)          0 Patient's Sex                                 [CS] <Empty>
+        (0010,1030)          0 Patient's Weight                              [DS] <Empty>
+        (0010,2000)          0 Medical Alerts                                [LO] <Empty>
+        (0010,2110)          0 Allergies                                     [LO] <Empty>
+        (0010,21c0)          0 Pregnancy Status                              [US] <Empty>
+        (0020,000d)          0 Study Instance UID                            [UI] <Empty>
+        (0032,1032)          0 Requesting Physician                          [PN] <Empty>
+        (0032,1060)          0 Requested Procedure Description               [LO] <Empty>
+        (0032,1064)         24 Requested Procedure Code Sequence             [SQ] 
+            (fffe,e000)         16 Item                                          [UL] 
+                (0008,0100)          0 Code Value                                    [SH] <Empty>
+                (0008,0102)          0 Coding Scheme Designator                      [SH] <Empty>
+        (0038,0010)          0 Admission ID                                  [LO] <Empty>
+        (0038,0050)          0 Special Needs                                 [LO] <Empty>
+        (0038,0300)          0 Current Patient Location                      [LO] <Empty>
+        (0038,0500)          0 Patient State                                 [LO] <Empty>
+        (0040,0100)        140 Scheduled Procedure Step Sequence             [SQ] 
+            (fffe,e000)        132 Item                                          [UL] 
+                (0008,0060)          0 Modality                                      [CS] <Empty>
+                (0040,0001)          6 Scheduled Station AE Title                    [AE] DVTMOD
+                (0040,0002)         18 Scheduled Procedure Step Start Date           [DA] 20261223-20261224 
+                (0040,0003)          0 Scheduled Procedure Step Start Time           [TM] <Empty>
+                (0040,0006)          0 Scheduled Performing Physician's Name         [PN] <Empty>
+                (0040,0007)          0 Scheduled Procedure Step Description          [LO] <Empty>
+                (0040,0008)         24 Scheduled Protocol Code Sequence              [SQ] 
+                    (fffe,e000)         16 Item                                          [UL] 
+                        (0008,0100)          0 Code Value                                    [SH] <Empty>
+                        (0008,0102)          0 Coding Scheme Designator                      [SH] <Empty>
+                (0040,0009)          0 Scheduled Procedure Step ID                   [SH] <Empty>
+                (0040,0010)          0 Scheduled Station Name                        [SH] <Empty>
+                (0040,0011)          0 Scheduled Procedure Step Location             [SH] <Empty>
+        (0040,1001)          0 Requested Procedure ID                        [SH] <Empty>
+        (0040,1003)          0 Requested Procedure Priority                  [SH] <Empty>
+        (0040,1004)          0 Patient Transport Arrangements                [LO] <Empty>
+        (0040,3001)          0 Confidentiality Constraint on Patient Data De [LO] <Empty>
+
+Frame 57: Packet, 1286 bytes on wire (10288 bits), 1286 bytes captured (10288 bits)
+    Encapsulation type: Linux cooked-mode capture v2 (210)
+    Arrival Time: Dec 30, 2026 17:00:00.227553000 UTC
+    UTC Arrival Time: Dec 30, 2026 17:00:00.227553000 UTC
+    Epoch Arrival Time: 1798650000.227553000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 13.000 microseconds]
+    [Time delta from previous displayed frame: 42.021000 milliseconds]
+    [Time since reference or first frame: 2.829484000 seconds]
+    Frame Number: 57
+    Frame Length: 1286 bytes (10288 bits)
+    Capture Length: 1286 bytes (10288 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: sll:ethertype:ip:tcp:dicom:dicom]
+    Character encoding: ASCII (0)
+Linux cooked capture v2
+    Protocol: IPv4 (0x0800)
+    Reserved: 0000
+    Interface index: 2
+    Link-layer address type: Ethernet (1)
+    Packet type: Sent by us (4)
+    Link-layer address length: 6
+    Source: 62:35:e1:bd:ce:ff (62:35:e1:bd:ce:ff)
+    Unused: 0000
+Internet Protocol Version 4, Src: 172.18.0.2, Dst: 172.18.0.3
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 1266
+    Identification: 0xc939 (51513)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: TCP (6)
+    Header Checksum: 0x14a3 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 172.18.0.2
+    Destination Address: 172.18.0.3
+    [Stream index: 0]
+Transmission Control Protocol, Src Port: 11112, Dst Port: 40489, Seq: 205, Ack: 771, Len: 1214
+    Source Port: 11112
+    Destination Port: 40489
+    [Stream index: 2]
+    [Stream Packet Number: 14]
+    [Conversation completeness: Incomplete, DATA (15)]
+        ..0. .... = RST: Absent
+        ...0 .... = FIN: Absent
+        .... 1... = Data: Present
+        .... .1.. = ACK: Present
+        .... ..1. = SYN-ACK: Present
+        .... ...1 = SYN: Present
+        [Completeness Flags: ··DASS]
+    [TCP Segment Len: 1214]
+    Sequence Number: 205    (relative sequence number)
+    Sequence Number (raw): 3877994357
+    [Next Sequence Number: 1419    (relative sequence number)]
+    Acknowledgment Number: 771    (relative ack number)
+    Acknowledgment number (raw): 1994717161
+    1000 .... = Header Length: 32 bytes (8)
+    Flags: 0x018 (PSH, ACK)
+        000. .... .... = Reserved: Not set
+        ...0 .... .... = Accurate ECN: Not set
+        .... 0... .... = Congestion Window Reduced: Not set
+        .... .0.. .... = ECN-Echo: Not set
+        .... ..0. .... = Urgent: Not set
+        .... ...1 .... = Acknowledgment: Set
+        .... .... 1... = Push: Set
+        .... .... .0.. = Reset: Not set
+        .... .... ..0. = Syn: Not set
+        .... .... ...0 = Fin: Not set
+        [TCP Flags: ·······AP···]
+    Window: 64
+    [Calculated window size: 65536]
+    [Window size scaling factor: 1024]
+    Checksum: 0x5d0e [unverified]
+    [Checksum Status: Unverified]
+    Urgent Pointer: 0
+    Options: (12 bytes), No-Operation (NOP), No-Operation (NOP), Timestamps
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - Timestamps: TSval 2919992945, TSecr 3042001895
+            Kind: Time Stamp Option (8)
+            Length: 10
+            Timestamp value: 2919992945
+            Timestamp echo reply: 3042001895
+    [Timestamps]
+        [Time since first frame in this TCP stream: 85.652000 milliseconds]
+        [Time since previous frame in this TCP stream: 13.000 microseconds]
+    [SEQ/ACK analysis]
+        [iRTT: 30.000 microseconds]
+        [Bytes in flight: 1214]
+        [Bytes sent since last PSH flag: 1214]
+    [Client Contiguous Streams: 1]
+    [Server Contiguous Streams: 1]
+    TCP payload (1214 bytes)
+    TCP segment data (82 bytes)
+[2 Reassembled TCP Segments (94 bytes): #55(12), #57(82)]
+    [Frame: 55, payload: 0-11 (12 bytes)]
+    [Frame: 57, payload: 12-93 (82 bytes)]
+    [Segment count: 2]
+    [Reassembled TCP length: 94]
+    [Reassembled TCP Data: 0400000000580000005401030000000004000000460000000000020016000000312e322e3834302e31303030382e352e312e342e3331000000010200000020800000200102000000010000000008020000000100000000090200000000ff]
+DICOM, C-FIND-RSP ID=1
+    PDU Type: Data (0x04)
+    PDU Length: 88
+    PDV, C-FIND-RSP ID=1
+        PDV Length: 84
+        Context: 0x01 (Explicit VR Little Endian, Modality Worklist Information Model - FIND)
+        Flags: 0x03 (Command, Last Fragment)
+        (0000,0000)          4 Command Group Length                          70
+        (0000,0002)         22 Affected SOP Class UID                        1.2.840.10008.5.1.4.31 (Modality Worklist Information Model - FIND)
+        (0000,0100)          2 Command Field                                 C-FIND-RSP
+        (0000,0120)          2 Message ID Being Responded To                 1
+        (0000,0800)          2 Command Data Set Type                         1
+        (0000,0900)          2 Status                                        Current Match is supplied. Sub-operations are continuing (0xff00)
+DICOM, C-FIND-RSP-DATA
+    PDU Type: Data (0x04)
+    PDU Length: 466
+    PDV, C-FIND-RSP-DATA
+        PDV Length: 462
+        Context: 0x01 (Explicit VR Little Endian, Modality Worklist Information Model - FIND)
+        Flags: 0x02 (Data, Last Fragment)
+        (0008,0005)         10 Specific Character Set                        [CS] ISO_IR 100
+        (0008,0050)          6 Accession Number                              [SH] ZQXA1 
+        (0008,0090)         16 Referring Physician's Name                    [PN] LIBREDVT^ZQXDOC 
+        (0008,1110)          0 Referenced Study Sequence                     [SQ] <Empty>
+        (0008,1120)          0 Referenced Patient Sequence                   [SQ] <Empty>
+        (0010,0010)         18 Patient's Name                                [PN] LIBREDVT^ZQXJ�rg1 
+        (0010,0020)          6 Patient ID                                    [LO] ZQXID1
+        (0010,0030)          8 Patient's Birth Date                          [DA] 19010203
+        (0010,0040)          2 Patient's Sex                                 [CS] O 
+        (0010,1030)          0 Patient's Weight                              [DS] <Empty>
+        (0010,2000)          0 Medical Alerts                                [LO] <Empty>
+        (0010,2110)          0 Allergies                                     [LO] <Empty>
+        (0010,21c0)          2 Pregnancy Status                              [US] 4
+        (0020,000d)         28 Study Instance UID                            [UI] 1.3.6.1.4.1.67686.9.3.1000.1
+        (0032,1032)         16 Requesting Physician                          [PN] LIBREDVT^ZQXDOC 
+        (0032,1060)         14 Requested Procedure Description               [LO] ZQX PROCEDURE 
+        (0038,0010)          0 Admission ID                                  [LO] <Empty>
+        (0038,0050)          0 Special Needs                                 [LO] <Empty>
+        (0038,0300)          0 Current Patient Location                      [LO] <Empty>
+        (0038,0500)          0 Patient State                                 [LO] <Empty>
+        (0040,0100)        116 Scheduled Procedure Step Sequence             [SQ] 
+            (fffe,e000)        108 Item                                          [UL] 
+                (0008,0060)          2 Modality                                      [CS] CT
+                (0040,0001)          6 Scheduled Station AE Title                    [AE] DVTMOD
+                (0040,0002)          8 Scheduled Procedure Step Start Date           [DA] 20261223
+                (0040,0003)          6 Scheduled Procedure Step Start Time           [TM] 090000
+                (0040,0006)          0 Scheduled Performing Physician's Name         [PN] <Empty>
+                (0040,0007)          8 Scheduled Procedure Step Description          [LO] ZQX STEP
+                (0040,0009)          6 Scheduled Procedure Step ID                   [SH] ZQXS1 
+                (0040,0010)          0 Scheduled Station Name                        [SH] <Empty>
+                (0040,0011)          0 Scheduled Procedure Step Location             [SH] <Empty>
+        (0040,1001)          6 Requested Procedure ID                        [SH] ZQXR1 
+        (0040,1003)          0 Requested Procedure Priority                  [SH] <Empty>
+        (0040,1004)          0 Patient Transport Arrangements                [LO] <Empty>
+        (0040,3001)          0 Confidentiality Constraint on Patient Data De [LO] <Empty>
+DICOM, C-FIND-RSP ID=1
+    PDU Type: Data (0x04)
+    PDU Length: 88
+    PDV, C-FIND-RSP ID=1
+        PDV Length: 84
+        Context: 0x01 (Explicit VR Little Endian, Modality Worklist Information Model - FIND)
+        Flags: 0x03 (Command, Last Fragment)
+        (0000,0000)          4 Command Group Length                          70
+        (0000,0002)         22 Affected SOP Class UID                        1.2.840.10008.5.1.4.31 (Modality Worklist Information Model - FIND)
+        (0000,0100)          2 Command Field                                 C-FIND-RSP
+        (0000,0120)          2 Message ID Being Responded To                 1
+        (0000,0800)          2 Command Data Set Type                         1
+        (0000,0900)          2 Status                                        Current Match is supplied. Sub-operations are continuing (0xff00)
+DICOM, C-FIND-RSP-DATA
+    PDU Type: Data (0x04)
+    PDU Length: 466
+    PDV, C-FIND-RSP-DATA
+        PDV Length: 462
+        Context: 0x01 (Explicit VR Little Endian, Modality Worklist Information Model - FIND)
+        Flags: 0x02 (Data, Last Fragment)
+        (0008,0005)         10 Specific Character Set                        [CS] ISO_IR 100
+        (0008,0050)          6 Accession Number                              [SH] ZQXA2 
+        (0008,0090)         16 Referring Physician's Name                    [PN] LIBREDVT^ZQXDOC 
+        (0008,1110)          0 Referenced Study Sequence                     [SQ] <Empty>
+        (0008,1120)          0 Referenced Patient Sequence                   [SQ] <Empty>
+        (0010,0010)         18 Patient's Name                                [PN] LIBREDVT^ZQXJ�rg2 
+        (0010,0020)          6 Patient ID                                    [LO] ZQXID2
+        (0010,0030)          8 Patient's Birth Date                          [DA] 19010203
+        (0010,0040)          2 Patient's Sex                                 [CS] O 
+        (0010,1030)          0 Patient's Weight                              [DS] <Empty>
+        (0010,2000)          0 Medical Alerts                                [LO] <Empty>
+        (0010,2110)          0 Allergies                                     [LO] <Empty>
+        (0010,21c0)          2 Pregnancy Status                              [US] 4
+        (0020,000d)         28 Study Instance UID                            [UI] 1.3.6.1.4.1.67686.9.3.1000.2
+        (0032,1032)         16 Requesting Physician                          [PN] LIBREDVT^ZQXDOC 
+        (0032,1060)         14 Requested Procedure Description               [LO] ZQX PROCEDURE 
+        (0038,0010)          0 Admission ID                                  [LO] <Empty>
+        (0038,0050)          0 Special Needs                                 [LO] <Empty>
+        (0038,0300)          0 Current Patient Location                      [LO] <Empty>
+        (0038,0500)          0 Patient State                                 [LO] <Empty>
+        (0040,0100)        116 Scheduled Procedure Step Sequence             [SQ] 
+            (fffe,e000)        108 Item                                          [UL] 
+                (0008,0060)          2 Modality                                      [CS] CT
+                (0040,0001)          6 Scheduled Station AE Title                    [AE] DVTMOD
+                (0040,0002)          8 Scheduled Procedure Step Start Date           [DA] 20261224
+                (0040,0003)          6 Scheduled Procedure Step Start Time           [TM] 090000
+                (0040,0006)          0 Scheduled Performing Physician's Name         [PN] <Empty>
+                (0040,0007)          8 Scheduled Procedure Step Description          [LO] ZQX STEP
+                (0040,0009)          6 Scheduled Procedure Step ID                   [SH] ZQXS2 
+                (0040,0010)          0 Scheduled Station Name                        [SH] <Empty>
+                (0040,0011)          0 Scheduled Procedure Step Location             [SH] <Empty>
+        (0040,1001)          6 Requested Procedure ID                        [SH] ZQXR2 
+        (0040,1003)          0 Requested Procedure Priority                  [SH] <Empty>
+        (0040,1004)          0 Patient Transport Arrangements                [LO] <Empty>
+        (0040,3001)          0 Confidentiality Constraint on Patient Data De [LO] <Empty>
+DICOM, C-FIND-RSP ID=1 (Success)
+    PDU Type: Data (0x04)
+    PDU Length: 88
+    PDV, C-FIND-RSP ID=1 (Success)
+        PDV Length: 84
+        Context: 0x01 (Explicit VR Little Endian, Modality Worklist Information Model - FIND)
+        Flags: 0x03 (Command, Last Fragment)
+        (0000,0000)          4 Command Group Length                          70
+        (0000,0002)         22 Affected SOP Class UID                        1.2.840.10008.5.1.4.31 (Modality Worklist Information Model - FIND)
+        (0000,0100)          2 Command Field                                 C-FIND-RSP
+        (0000,0120)          2 Message ID Being Responded To                 1
+        (0000,0800)          2 Command Data Set Type                         257
+        (0000,0900)          2 Status                                        Success (0x00)
+
+Frame 59: Packet, 82 bytes on wire (656 bits), 82 bytes captured (656 bits)
+    Encapsulation type: Linux cooked-mode capture v2 (210)
+    Arrival Time: Dec 30, 2026 17:00:00.231847000 UTC
+    UTC Arrival Time: Dec 30, 2026 17:00:00.231847000 UTC
+    Epoch Arrival Time: 1798650000.231847000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 4.284000 milliseconds]
+    [Time delta from previous displayed frame: 4.294000 milliseconds]
+    [Time since reference or first frame: 2.833778000 seconds]
+    Frame Number: 59
+    Frame Length: 82 bytes (656 bits)
+    Capture Length: 82 bytes (656 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: sll:ethertype:ip:tcp:dicom]
+    Character encoding: ASCII (0)
+Linux cooked capture v2
+    Protocol: IPv4 (0x0800)
+    Reserved: 0000
+    Interface index: 2
+    Link-layer address type: Ethernet (1)
+    Packet type: Unicast to us (0)
+    Link-layer address length: 6
+    Source: 86:6b:0b:a7:b7:8d (86:6b:0b:a7:b7:8d)
+    Unused: 0000
+Internet Protocol Version 4, Src: 172.18.0.3, Dst: 172.18.0.2
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 62
+    Identification: 0xbadc (47836)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: TCP (6)
+    Header Checksum: 0x27b4 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 172.18.0.3
+    Destination Address: 172.18.0.2
+    [Stream index: 0]
+Transmission Control Protocol, Src Port: 40489, Dst Port: 11112, Seq: 771, Ack: 1419, Len: 10
+    Source Port: 40489
+    Destination Port: 11112
+    [Stream index: 2]
+    [Stream Packet Number: 16]
+    [Conversation completeness: Incomplete, DATA (15)]
+        ..0. .... = RST: Absent
+        ...0 .... = FIN: Absent
+        .... 1... = Data: Present
+        .... .1.. = ACK: Present
+        .... ..1. = SYN-ACK: Present
+        .... ...1 = SYN: Present
+        [Completeness Flags: ··DASS]
+    [TCP Segment Len: 10]
+    Sequence Number: 771    (relative sequence number)
+    Sequence Number (raw): 1994717161
+    [Next Sequence Number: 781    (relative sequence number)]
+    Acknowledgment Number: 1419    (relative ack number)
+    Acknowledgment number (raw): 3877995571
+    1000 .... = Header Length: 32 bytes (8)
+    Flags: 0x018 (PSH, ACK)
+        000. .... .... = Reserved: Not set
+        ...0 .... .... = Accurate ECN: Not set
+        .... 0... .... = Congestion Window Reduced: Not set
+        .... .0.. .... = ECN-Echo: Not set
+        .... ..0. .... = Urgent: Not set
+        .... ...1 .... = Acknowledgment: Set
+        .... .... 1... = Push: Set
+        .... .... .0.. = Reset: Not set
+        .... .... ..0. = Syn: Not set
+        .... .... ...0 = Fin: Not set
+        [TCP Flags: ·······AP···]
+    Window: 66
+    [Calculated window size: 67584]
+    [Window size scaling factor: 1024]
+    Checksum: 0x585a [unverified]
+    [Checksum Status: Unverified]
+    Urgent Pointer: 0
+    Options: (12 bytes), No-Operation (NOP), No-Operation (NOP), Timestamps
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - Timestamps: TSval 3042001899, TSecr 2919992945
+            Kind: Time Stamp Option (8)
+            Length: 10
+            Timestamp value: 3042001899
+            Timestamp echo reply: 2919992945
+    [Timestamps]
+        [Time since first frame in this TCP stream: 89.946000 milliseconds]
+        [Time since previous frame in this TCP stream: 4.284000 milliseconds]
+    [SEQ/ACK analysis]
+        [iRTT: 30.000 microseconds]
+        [Bytes in flight: 10]
+        [Bytes sent since last PSH flag: 10]
+    [Client Contiguous Streams: 1]
+    [Server Contiguous Streams: 1]
+    TCP payload (10 bytes)
+DICOM, A-RELEASE request
+    PDU Type: RELEASE Request (0x05)
+    PDU Length: 4
+    A-RELEASE request
+
+Frame 60: Packet, 82 bytes on wire (656 bits), 82 bytes captured (656 bits)
+    Encapsulation type: Linux cooked-mode capture v2 (210)
+    Arrival Time: Dec 30, 2026 17:00:00.231912000 UTC
+    UTC Arrival Time: Dec 30, 2026 17:00:00.231912000 UTC
+    Epoch Arrival Time: 1798650000.231912000
+    [Time shift for this packet: 0.000000000 seconds]
+    [Time delta from previous captured frame: 65.000 microseconds]
+    [Time delta from previous displayed frame: 65.000 microseconds]
+    [Time since reference or first frame: 2.833843000 seconds]
+    Frame Number: 60
+    Frame Length: 82 bytes (656 bits)
+    Capture Length: 82 bytes (656 bits)
+    [Frame is marked: False]
+    [Frame is ignored: False]
+    [Protocols in frame: sll:ethertype:ip:tcp:dicom]
+    Character encoding: ASCII (0)
+Linux cooked capture v2
+    Protocol: IPv4 (0x0800)
+    Reserved: 0000
+    Interface index: 2
+    Link-layer address type: Ethernet (1)
+    Packet type: Sent by us (4)
+    Link-layer address length: 6
+    Source: 62:35:e1:bd:ce:ff (62:35:e1:bd:ce:ff)
+    Unused: 0000
+Internet Protocol Version 4, Src: 172.18.0.2, Dst: 172.18.0.3
+    0100 .... = Version: 4
+    .... 0101 = Header Length: 20 bytes (5)
+    Differentiated Services Field: 0x00 (DSCP: CS0, ECN: Not-ECT)
+        0000 00.. = Differentiated Services Codepoint: Default (0)
+        .... ..00 = Explicit Congestion Notification: Not ECN-Capable Transport (0)
+    Total Length: 62
+    Identification: 0xc93a (51514)
+    010. .... = Flags: 0x2, Don't fragment
+        0... .... = Reserved bit: Not set
+        .1.. .... = Don't fragment: Set
+        ..0. .... = More fragments: Not set
+    ...0 0000 0000 0000 = Fragment Offset: 0
+    Time to Live: 64
+    Protocol: TCP (6)
+    Header Checksum: 0x1956 [validation disabled]
+    [Header checksum status: Unverified]
+    Source Address: 172.18.0.2
+    Destination Address: 172.18.0.3
+    [Stream index: 0]
+Transmission Control Protocol, Src Port: 11112, Dst Port: 40489, Seq: 1419, Ack: 781, Len: 10
+    Source Port: 11112
+    Destination Port: 40489
+    [Stream index: 2]
+    [Stream Packet Number: 17]
+    [Conversation completeness: Incomplete, DATA (15)]
+        ..0. .... = RST: Absent
+        ...0 .... = FIN: Absent
+        .... 1... = Data: Present
+        .... .1.. = ACK: Present
+        .... ..1. = SYN-ACK: Present
+        .... ...1 = SYN: Present
+        [Completeness Flags: ··DASS]
+    [TCP Segment Len: 10]
+    Sequence Number: 1419    (relative sequence number)
+    Sequence Number (raw): 3877995571
+    [Next Sequence Number: 1429    (relative sequence number)]
+    Acknowledgment Number: 781    (relative ack number)
+    Acknowledgment number (raw): 1994717171
+    1000 .... = Header Length: 32 bytes (8)
+    Flags: 0x018 (PSH, ACK)
+        000. .... .... = Reserved: Not set
+        ...0 .... .... = Accurate ECN: Not set
+        .... 0... .... = Congestion Window Reduced: Not set
+        .... .0.. .... = ECN-Echo: Not set
+        .... ..0. .... = Urgent: Not set
+        .... ...1 .... = Acknowledgment: Set
+        .... .... 1... = Push: Set
+        .... .... .0.. = Reset: Not set
+        .... .... ..0. = Syn: Not set
+        .... .... ...0 = Fin: Not set
+        [TCP Flags: ·······AP···]
+    Window: 64
+    [Calculated window size: 65536]
+    [Window size scaling factor: 1024]
+    Checksum: 0x585a [unverified]
+    [Checksum Status: Unverified]
+    Urgent Pointer: 0
+    Options: (12 bytes), No-Operation (NOP), No-Operation (NOP), Timestamps
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - No-Operation (NOP)
+            Kind: No-Operation (1)
+        TCP Option - Timestamps: TSval 2919992949, TSecr 3042001899
+            Kind: Time Stamp Option (8)
+            Length: 10
+            Timestamp value: 2919992949
+            Timestamp echo reply: 3042001899
+    [Timestamps]
+        [Time since first frame in this TCP stream: 90.011000 milliseconds]
+        [Time since previous frame in this TCP stream: 65.000 microseconds]
+    [SEQ/ACK analysis]
+        [This is an ACK to the segment in frame: 59]
+        [The RTT to ACK the segment was: 65.000 microseconds]
+        [iRTT: 30.000 microseconds]
+        [Bytes in flight: 10]
+        [Bytes sent since last PSH flag: 10]
+    [Client Contiguous Streams: 1]
+    [Server Contiguous Streams: 1]
+    TCP payload (10 bytes)
+DICOM, A-RELEASE response
+    PDU Type: RELEASE Response (0x06)
+    PDU Length: 4
+    A-RELEASE response
+

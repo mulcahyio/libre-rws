@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="LibreDVT" tests="2" failures="2" time="4.149">
+  <testsuite name="client certificate, DICOMweb" tests="2" failures="2" timestamp="2026-12-30T17:04:47Z" time="4.149">
+    <properties>
+      <property name="run_id" value="20261230-170447-f42c64ce"></property>
+      <property name="plan_sha256" value="497617a2e4e8b5993806859e9cbb721ef3964e3ef2f990cebcec3fa8bc8e8f86"></property>
+      <property name="target" value="orthanc-web-untrusted (dicomweb https://orthanc-web.test:8042/dicom-web, auth none, class lab)"></property>
+      <property name="verdict" value="fail"></property>
+      <property name="target.name" value="orthanc-web-untrusted"></property>
+      <property name="target.protocol" value="dicomweb"></property>
+      <property name="target.endpoint" value="https://orthanc-web.test:8042/dicom-web"></property>
+      <property name="target.class" value="lab"></property>
+      <property name="identity.tls_versions" value="TLSv1.3"></property>
+      <property name="identity.cipher_suites" value="TLS_AES_256_GCM_SHA384"></property>
+      <property name="identity.cert.1.subject" value="O=LibreDVT TEST,CN=TEST orthanc-web"></property>
+      <property name="identity.cert.1.issuer" value="O=LibreDVT TEST,CN=TEST CA A"></property>
+      <property name="identity.cert.1.san_dns" value="orthanc-web.test"></property>
+      <property name="identity.cert.1.san_ip" value=""></property>
+      <property name="identity.cert.1.not_before" value="2026-12-29T17:01:05.000Z"></property>
+      <property name="identity.cert.1.not_after" value="2027-01-04T17:01:05.000Z"></property>
+      <property name="identity.cert.1.sha256" value="f945e374815db0d65943764103dd60d8d08e4e7380e952736a497e0cef34d8d3"></property>
+      <property name="identity.cert.1.verified" value="yes"></property>
+      <property name="identity.cert.1.at_run" value="valid at the start of the run, 4 day(s) left"></property>
+      <property name="identity.key_exchange" value="not determined (problem: the target sent TLS alert 48)"></property>
+      <property name="identity.key_exchange.statement" value="Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps."></property>
+      <property name="tls_settings" value="TLS 1.2 or later; legacy cipher suites: refuse; old-version probes: allowed; client certificate: yes; trust: configured CA file; revocation: check (lookups off, 0 CRL file(s))"></property>
+      <property name="tls.handshake_failures" value="0"></property>
+      <property name="revocation" value="not checked: no revocation source (no CRL file, no lookups allowed, no OCSP response stapled) (policy check, OCSP response stapled: no)"></property>
+      <property name="revocation.status" value="no_source"></property>
+      <property name="revocation.certificate.1" value="CN=TEST orthanc-web,O=LibreDVT TEST: no_source"></property>
+      <property name="version.dicom-validator" value="0.9.0"></property>
+      <property name="version.dicom3tools" value="1.00.snapshot.20260927113651"></property>
+      <property name="version.libredvt" value="742ddf2"></property>
+      <property name="version.openssl-library" value="OpenSSL 3.5.10 1 Dec 2026"></property>
+      <property name="version.openssl-tls-groups" value="secp256r1:secp384r1:secp521r1:x25519:x448:brainpoolP256r1tls13:brainpoolP384r1tls13:brainpoolP512r1tls13:ffdhe2048:ffdhe3072:ffdhe4096:ffdhe6144:ffdhe8192:MLKEM512:MLKEM768:MLKEM1024:SecP256r1MLKEM768:X25519MLKEM768:SecP384r1MLKEM1024"></property>
+      <property name="version.openssl-tool" value="OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)"></property>
+      <property name="version.pydicom" value="3.0.2"></property>
+      <property name="version.pynetdicom" value="3.0.4"></property>
+      <property name="version.python" value="3.12.16"></property>
+      <property name="version.standard-edition" value="2026d"></property>
+      <property name="version.worker" value="0.2.0"></property>
+    </properties>
+    <testcase name="pq" classname="libredvt.tls_pq" time="1.848">
+      <properties>
+        <property name="verdict" value="fail"></property>
+        <property name="assertions" value="0 passed, 0 warned, 0 failed"></property>
+        <property name="target.protocol" value="dicomweb"></property>
+        <property name="target.endpoint" value="https://orthanc-web.test:8042/dicom-web"></property>
+        <property name="exchange.1" value="tls TLS-PROBE orthanc-web.test:8042: error (offer default: no result tls error: the target sent TLS alert 48)"></property>
+        <property name="exchange.1.probe.offer" value="default"></property>
+        <property name="exchange.1.probe.offered_groups" value="*X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072"></property>
+        <property name="exchange.1.probe.outcome" value="problem"></property>
+        <property name="exchange.1.probe.alert" value="48"></property>
+        <property name="exchange.2" value="tls TLS-PROBE orthanc-web.test:8042: error (offer classical: no result tls error: the target sent TLS alert 48)"></property>
+        <property name="exchange.2.probe.offer" value="classical"></property>
+        <property name="exchange.2.probe.offered_groups" value="x25519:secp256r1:secp384r1:secp521r1"></property>
+        <property name="exchange.2.probe.outcome" value="problem"></property>
+        <property name="exchange.2.probe.alert" value="48"></property>
+        <property name="exchange.3" value="tls TLS-PROBE orthanc-web.test:8042: error (offer pq: no result tls error: the target sent TLS alert 48)"></property>
+        <property name="exchange.3.probe.offer" value="pq"></property>
+        <property name="exchange.3.probe.offered_groups" value="X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024"></property>
+        <property name="exchange.3.probe.outcome" value="problem"></property>
+        <property name="exchange.3.probe.alert" value="48"></property>
+        <property name="exchange.4" value="tls TLS-PROBE orthanc-web.test:8042: refused (offer cnsa: refused (TLS alert 40))"></property>
+        <property name="exchange.4.probe.offer" value="cnsa"></property>
+        <property name="exchange.4.probe.offered_groups" value="SecP384r1MLKEM1024:MLKEM1024"></property>
+        <property name="exchange.4.probe.outcome" value="refused"></property>
+        <property name="exchange.4.probe.offered_ciphersuites" value="TLS_AES_256_GCM_SHA384"></property>
+        <property name="exchange.4.probe.alert" value="40"></property>
+        <property name="exchange.5" value="tls TLS-PROBE orthanc-web.test:8042: error (offer tls12: no result tls error: the target sent TLS alert 48)"></property>
+        <property name="exchange.5.probe.offer" value="tls12"></property>
+        <property name="exchange.5.probe.offered_groups" value="x25519:secp256r1:secp384r1:secp521r1"></property>
+        <property name="exchange.5.probe.outcome" value="problem"></property>
+        <property name="exchange.5.probe.alert" value="48"></property>
+        <property name="problem.1" value="tls: probe default: the target sent TLS alert 48"></property>
+        <property name="problem.2" value="tls: probe classical: the target sent TLS alert 48"></property>
+        <property name="problem.3" value="tls: probe pq: the target sent TLS alert 48"></property>
+        <property name="problem.4" value="tls: probe tls12: the target sent TLS alert 48"></property>
+      </properties>
+      <failure message="Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps." type="failed">Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps.&#xA;probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-30T17:04:48Z: no result: the target sent TLS alert 48&#xA;probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-30T17:04:49Z: no result: the target sent TLS alert 48&#xA;probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-30T17:04:49Z: no result: the target sent TLS alert 48&#xA;probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-30T17:04:50Z: refused by the target (TLS alert 40)&#xA;probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-30T17:04:50Z: no result: the target sent TLS alert 48&#xA;tls error: probe default: the target sent TLS alert 48&#xA;tls error: probe classical: the target sent TLS alert 48&#xA;tls error: probe pq: the target sent TLS alert 48&#xA;tls error: probe tls12: the target sent TLS alert 48</failure>
+      <system-out>Key-exchange results come from probe handshakes LibreDVT made only to observe what the target negotiates; they are not the connections of other steps.&#xA;probe default (offered *X25519MLKEM768/*x25519:secp256r1/x448:secp384r1:secp521r1/ffdhe2048:ffdhe3072) at 2026-12-30T17:04:48Z: no result: the target sent TLS alert 48&#xA;probe classical (offered x25519:secp256r1:secp384r1:secp521r1) at 2026-12-30T17:04:49Z: no result: the target sent TLS alert 48&#xA;probe pq (offered X25519MLKEM768:SecP256r1MLKEM768:SecP384r1MLKEM1024) at 2026-12-30T17:04:49Z: no result: the target sent TLS alert 48&#xA;probe cnsa (offered SecP384r1MLKEM1024:MLKEM1024 with TLS_AES_256_GCM_SHA384) at 2026-12-30T17:04:50Z: refused by the target (TLS alert 40)&#xA;probe tls12 (offered x25519:secp256r1:secp384r1:secp521r1 on TLS 1.2 only) at 2026-12-30T17:04:50Z: no result: the target sent TLS alert 48&#xA;tls error: probe default: the target sent TLS alert 48&#xA;tls error: probe classical: the target sent TLS alert 48&#xA;tls error: probe pq: the target sent TLS alert 48&#xA;tls error: probe tls12: the target sent TLS alert 48&#xA;assertions:</system-out>
+    </testcase>
+    <testcase name="use" classname="libredvt.qido" time="0.554">
+      <properties>
+        <property name="verdict" value="fail"></property>
+        <property name="assertions" value="0 passed, 0 warned, 0 failed"></property>
+        <property name="target.protocol" value="dicomweb"></property>
+        <property name="target.endpoint" value="https://orthanc-web.test:8042/dicom-web"></property>
+        <property name="exchange.1" value="http GET https://orthanc-web.test:8042/dicom-web/studies?PatientID=NOBODY-LIBREDVT: error (TLSv1.3 connection_closed error: the connection was reset (BrokenPipeError))"></property>
+        <property name="exchange.1.tls.version" value="TLSv1.3"></property>
+        <property name="exchange.1.tls.cipher" value="TLS_AES_256_GCM_SHA384"></property>
+        <property name="exchange.1.tls.verified" value="yes"></property>
+        <property name="exchange.1.tls.client_cert_sent" value="yes"></property>
+        <property name="exchange.1.tls.peer_subject" value="O=LibreDVT TEST,CN=TEST orthanc-web"></property>
+        <property name="exchange.1.tls.peer_issuer" value="O=LibreDVT TEST,CN=TEST CA A"></property>
+        <property name="exchange.1.tls.peer_not_after" value="2027-01-04T17:01:05.000Z"></property>
+        <property name="exchange.1.tls.peer_sha256" value="f945e374815db0d65943764103dd60d8d08e4e7380e952736a497e0cef34d8d3"></property>
+        <property name="problem.1" value="connection_closed: GET https://orthanc-web.test:8042/dicom-web/studies?PatientID=NOBODY-LIBREDVT: the connection was reset (BrokenPipeError)"></property>
+      </properties>
+      <failure message="connection_closed error: GET https://orthanc-web.test:8042/dicom-web/studies?PatientID=NOBODY-LIBREDVT: the connection was reset (BrokenPipeError)" type="failed">connection_closed error: GET https://orthanc-web.test:8042/dicom-web/studies?PatientID=NOBODY-LIBREDVT: the connection was reset (BrokenPipeError)&#xA;1 search request(s), 0 object(s) returned at level studies&#xA;TLS: TLSv1.3 TLS_AES_256_GCM_SHA384, certificate verified; peer subject &#34;O=LibreDVT TEST,CN=TEST orthanc-web&#34;, issuer &#34;O=LibreDVT TEST,CN=TEST CA A&#34;, SAN DNS [orthanc-web.test], SAN IP [], valid 2026-12-29T17:01:05.000Z to 2027-01-04T17:01:05.000Z, SHA-256 f945e374815db0d65943764103dd60d8d08e4e7380e952736a497e0cef34d8d3; client certificate offered: true</failure>
+      <system-out>connection_closed error: GET https://orthanc-web.test:8042/dicom-web/studies?PatientID=NOBODY-LIBREDVT: the connection was reset (BrokenPipeError)&#xA;1 search request(s), 0 object(s) returned at level studies&#xA;TLS: TLSv1.3 TLS_AES_256_GCM_SHA384, certificate verified; peer subject &#34;O=LibreDVT TEST,CN=TEST orthanc-web&#34;, issuer &#34;O=LibreDVT TEST,CN=TEST CA A&#34;, SAN DNS [orthanc-web.test], SAN IP [], valid 2026-12-29T17:01:05.000Z to 2027-01-04T17:01:05.000Z, SHA-256 f945e374815db0d65943764103dd60d8d08e4e7380e952736a497e0cef34d8d3; client certificate offered: true&#xA;assertions:</system-out>
+    </testcase>
+  </testsuite>
+</testsuites>

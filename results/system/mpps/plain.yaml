@@ -1,0 +1,5 @@
+name: plain
+target: strict
+timeout: 10s
+steps:
+  - {id: m, type: mpps, refusals: false}

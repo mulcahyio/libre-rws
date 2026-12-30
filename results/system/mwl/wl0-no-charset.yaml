@@ -1,0 +1,5 @@
+name: wl0-no-charset
+target: wl0-lab
+timeout: 10s
+steps:
+  - {id: q, type: mwl, station_aet: DVTMOD, start_date: 20261223, modality: CT, expect_items: [{sps_id: ZQXS1}]}

@@ -1,0 +1,18 @@
+/home/runner/work/_temp/out/test-build.log:372:#36 24.52   line 3: field filez not found in type plan.Step
+/home/runner/work/_temp/out/test-build.log:400:#36 24.52   line 2: field token not found in type store.Auth
+/home/runner/work/_temp/out/test-build.log:739:#36 715.7     dicomweb_engines_test.go:249:   q            fail     fail qido.json http://127.0.0.1:42535/dicom-web/studies?PatientID=1CT1: expected JSON array of DICOM JSON objects, got invalid not JSON: JSONDecodeError PS3.18 Annex F | fail qido.uid.p
+/home/runner/work/_temp/out/test-build.log:741:#36 715.7     dicomweb_engines_test.go:249:   q            fail     fail qido.content_type http://127.0.0.1:33235/dicom-web/studies?PatientID=1CT1: expected application/dicom+json, got text/html  | fail qido.json http://127.0.0.1:33235/dicom-web/studies
+/home/runner/work/_temp/out/test-build.log:799:#36 715.7     dicomweb_engines_test.go:301:   w            fail     protocol error: http://127.0.0.1:46703/dicom-web/studies/1.3.6.1.4.1.5962.1.2.1.20040119072730.12322 part 1: not a DICOM Part 10 object: InvalidDicomError | fail wado.uid.set 1.3.6.1.4.
+/home/runner/work/_temp/out/test-build.log:880:#36 715.7     dicomweb_engines_test.go:363:   s            fail     protocol error: http://127.0.0.1:45185/dicom-web/studies: the STOW-RS response is not a DICOM JSON object (invalid not JSON: JSONDecodeError) | fail stow.instance.referenced 1.3.6.1.4.1
+/home/runner/work/_temp/out/test-build.log:970:#36 715.7     dicomweb_engines_test.go:498:   qido-none    fail     fail qido.none http://127.0.0.1:36729/dicom-web/studies?PatientID=NOBODY: expected 204, or 200 with an empty JSON array, got 500, invalid, 0 object(s)  | 1 search request(s), 0 object(s
+/home/runner/work/_temp/out/v03/L4c-fix.log:8:C06 worker echo not checked: INVALID (text found 0 times)
+/home/runner/work/_temp/out/v03/L4c-pq.log:8:M08 any TLS alert counted as a refusal: INVALID (text found 0 times)
+/home/runner/work/_temp/out/v03/L4c-pq.log:12:M12 missing group accepted: INVALID (text found 0 times)
+/home/runner/work/_temp/out/v03/L4c-pq.log:17:M17 classical refusal credited without a completed pq probe: INVALID (text found 0 times)
+/home/runner/work/_temp/out/v03/L4c-pq.log:20:M20 cnsa level accepts any group: INVALID (text found 0 times)
+/home/runner/work/_temp/out/v03/L4c-pq.log:22:M22 OpenSSL check skipped: INVALID (text found 0 times)
+/home/runner/work/_temp/out/v03/L4c-pq.log:25:M25 identity probe on a target without TLS: INVALID (text found 2 times)
+/home/runner/work/_temp/out/v03/L4d-tls.log:10:M06 tls_reject probe connections checked: INVALID (text found 0 times)
+/home/runner/work/_temp/out/v03/L4e-revoc.log:37:R10 v0.1 failure not applied: killed :: --- FAIL: TestRevocationInRun (0.03s)
+/home/runner/work/_temp/out/v03/L4e-revoc.log:44:W4 no OCSP status requested: INVALID (text found 0 times)
+/home/runner/work/_temp/out/v03/L4f-pqaudit.log:12:R02 tls12 refusal credited without a pq probe: INVALID (text found 0 times)

@@ -1,0 +1,806 @@
+Generating random hostid in /etc/hostid: a53ceb8f
+
+Startup command: exec "Orthanc --verbose /tmp/orthanc.json"
+W1230 17:01:06.777568             MAIN main.cpp:2545] Orthanc version: 1.13.1
+W1230 17:01:06.777640             MAIN main.cpp:2550] This binary includes the following patch to a third-party library: civetweb-1.16.patch
+I1230 17:01:06.777644             MAIN main.cpp:2582] Architecture: 64-bit, little endian
+W1230 17:01:06.778236             MAIN OrthancConfiguration.cpp:79] Reading the configuration file: /tmp/orthanc.json
+W1230 17:01:06.778315             MAIN OrthancConfiguration.cpp:791] The paths in the Orthanc configuration will be interpreted relative to folder: /tmp
+I1230 17:01:06.778325             MAIN Toolbox.cpp:1917] Using locale: "en_US.UTF-8" for case-insensitive comparison of strings
+I1230 17:01:06.778467             MAIN Toolbox.cpp:2248] OpenSSL version: OpenSSL 3.5.9 29 Sep 2026
+I1230 17:01:06.778967             MAIN FromDcmtkBridge.cpp:1193] (dicom) Using DCMTK version: 371
+I1230 17:01:06.779007             MAIN FromDcmtkBridge.cpp:1201] (dicom) Loading the embedded dictionaries
+I1230 17:01:06.785711             MAIN FromDcmtkBridge.cpp:1213] (dicom) Loading the embedded dictionary of private tags
+I1230 17:01:06.789045             MAIN FromDcmtkBridge.cpp:3473] (dicom) Registering JPEG Lossless codecs in DCMTK
+I1230 17:01:06.789069             MAIN FromDcmtkBridge.cpp:3481] (dicom) Registering JPEG codecs in DCMTK
+I1230 17:01:06.789086             MAIN FromDcmtkBridge.cpp:3488] (dicom) Registering RLE codecs in DCMTK
+I1230 17:01:06.789112             MAIN OrthancFramework.cpp:98] (dicom) Your version of DCMTK (371) matches or exceeds the recommended version for this version of Orthanc (371)
+I1230 17:01:06.789123             MAIN Enumerations.cpp:2458] Default encoding for DICOM was changed to: Latin1
+I1230 17:01:06.793873             MAIN OrthancInitialization.cpp:391] Calling mallopt(M_ARENA_MAX, 5)
+W1230 17:01:06.794023             MAIN main.cpp:1037] Loading plugin(s) from: "/run/orthanc/plugins"
+W1230 17:01:06.794059             MAIN PluginsManager.cpp:259] Inexistent path to plugins: /run/orthanc/plugins
+W1230 17:01:06.794079             MAIN main.cpp:1037] Loading plugin(s) from: "/usr/share/orthanc/plugins"
+I1230 17:01:06.794106             MAIN PluginsManager.cpp:306] (plugins) Scanning folder /usr/share/orthanc/plugins for plugins
+I1230 17:01:06.794178             MAIN PluginsManager.cpp:329] (plugins) Found a shared library: "/usr/share/orthanc/plugins/libOrthancDicomWeb.so"
+W1230 17:01:06.794605             MAIN PluginsManager.cpp:287] Registering plugin 'dicom-web' (version 1.24)
+W1230 17:01:06.794654             MAIN dicom-web:/Plugin.cpp:619] Performance warning in DICOMweb: The plugin was compiled against Orthanc SDK <= 1.5.6. STOW and WADO chunked transfers will be entirely stored in RAM.
+I1230 17:01:06.794763             MAIN dicom-web:/Configuration.cpp:336] The DICOMweb plugin reads the DICOMweb servers from the configuration file
+W1230 17:01:06.794773             MAIN dicom-web:/Plugin.cpp:641] URI to the DICOMweb REST API: /dicom-web/
+I1230 17:01:06.794777             MAIN OrthancPlugins.cpp:3062] (plugins) Plugin has registered a REST callback for chunked streams on: /dicom-web/studies
+I1230 17:01:06.794787             MAIN OrthancPlugins.cpp:3062] (plugins) Plugin has registered a REST callback for chunked streams on: /dicom-web/studies/([^/]*)
+I1230 17:01:06.794795             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/instances
+I1230 17:01:06.794800             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/series
+I1230 17:01:06.794805             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/instances
+I1230 17:01:06.794810             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/metadata
+I1230 17:01:06.794816             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/series
+I1230 17:01:06.794821             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/series/([^/]*)
+I1230 17:01:06.794828             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/series/([^/]*)/instances
+I1230 17:01:06.794834             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/series/([^/]*)/instances/([^/]*)
+I1230 17:01:06.794840             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/series/([^/]*)/instances/([^/]*)/bulk/(.*)
+I1230 17:01:06.794847             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/series/([^/]*)/instances/([^/]*)/metadata
+I1230 17:01:06.794853             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/series/([^/]*)/metadata
+I1230 17:01:06.794859             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/series/([^/]*)/instances/([^/]*)/frames
+I1230 17:01:06.794866             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/series/([^/]*)/instances/([^/]*)/frames/([^/]*)
+I1230 17:01:06.794873             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/servers
+I1230 17:01:06.794877             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/servers/([^/]*)
+I1230 17:01:06.794882             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/servers/([^/]*)/retrieve
+I1230 17:01:06.794887             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/servers/([^/]*)/wado
+I1230 17:01:06.794892             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/servers/([^/]*)/stow
+I1230 17:01:06.794898             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/servers/([^/]*)/get
+I1230 17:01:06.794903             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/servers/([^/]*)/qido
+I1230 17:01:06.794908             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/servers/([^/]*)/delete
+I1230 17:01:06.794912             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/app/libs/(.*)
+I1230 17:01:06.794917             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/info
+I1230 17:01:06.794921             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/rendered
+I1230 17:01:06.794926             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/series/([^/]*)/rendered
+I1230 17:01:06.794931             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/series/([^/]*)/instances/([^/]*)/rendered
+I1230 17:01:06.794938             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/series/([^/]*)/instances/([^/]*)/frames/([^/]*)/rendered
+I1230 17:01:06.794946             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/thumbnail
+I1230 17:01:06.794951             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/series/([^/]*)/thumbnail
+I1230 17:01:06.794957             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/series/([^/]*)/instances/([^/]*)/thumbnail
+I1230 17:01:06.794963             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/studies/([^/]*)/series/([^/]*)/instances/([^/]*)/frames/([^/]*)/thumbnail
+I1230 17:01:06.794971             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /studies/([^/]*)/update-dicomweb-cache
+I1230 17:01:06.794976             MAIN OrthancPlugins.cpp:3089] (plugins) Plugin has registered an OnChange callback
+I1230 17:01:06.794980             MAIN OrthancPlugins.cpp:3326] (plugins) Plugin has registered a callback to refresh its metrics
+I1230 17:01:06.794990             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /dicom-web/app/client/(.*)
+W1230 17:01:06.795065             MAIN dicom-web:/Plugin.cpp:754] DICOMweb public root: /dicom-web/
+W1230 17:01:06.795070             MAIN dicom-web:/Plugin.cpp:756] The DICOMweb plugin will use 1 threads to load DICOM files for WADO-RS queries
+W1230 17:01:06.795073             MAIN dicom-web:/Plugin.cpp:770] URI to the WADO-URI API: /wado
+I1230 17:01:06.795076             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /wado
+I1230 17:01:06.795092             MAIN PluginsManager.cpp:329] (plugins) Found a shared library: "/usr/share/orthanc/plugins/libOrthancExplorer2.so"
+W1230 17:01:06.800292             MAIN PluginsManager.cpp:287] Registering plugin 'orthanc-explorer-2' (version 1.15.1)
+W1230 17:01:06.800610             MAIN PluginsManager.cpp:159] Root URI to the Orthanc-Explorer 2 application: /ui/
+I1230 17:01:06.800623             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /ui/app/customizable/custom.css
+I1230 17:01:06.800633             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /ui/app/assets/(.*)
+I1230 17:01:06.800640             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /ui/app/index.html
+I1230 17:01:06.800648             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /ui/app/token-landing.html
+I1230 17:01:06.800664             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /ui/app/retrieve-and-view.html
+I1230 17:01:06.800669             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /ui/app/inbox.html
+I1230 17:01:06.800674             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /ui/app/favicon.ico
+I1230 17:01:06.800706             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /ui/app/(.*)
+I1230 17:01:06.800712             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /ui/app
+I1230 17:01:06.800722             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /ui/api/configuration
+I1230 17:01:06.800727             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /ui/api/pre-login-configuration
+I1230 17:01:06.800734             MAIN OrthancPlugins.cpp:3045] (plugins) Plugin has registered a REST callback without mutual exclusion on: /
+I1230 17:01:06.800741             MAIN OrthancPlugins.cpp:3089] (plugins) Plugin has registered an OnChange callback
+I1230 17:01:06.800804             MAIN PluginsManager.cpp:329] (plugins) Found a shared library: "/usr/share/orthanc/plugins/libOrthancGdcm.so"
+W1230 17:01:06.809564             MAIN PluginsManager.cpp:287] Registering plugin 'gdcm' (version 1.8)
+I1230 17:01:06.809585             MAIN PluginsManager.cpp:163] (plugins) Initializing the decoder/transcoder of medical images using GDCM
+W1230 17:01:06.809706             MAIN PluginsManager.cpp:159] Gdcm.RestrictTransferSyntaxes configuration is set and not empty, Orthanc will use GDCM to transcode SOME transfer syntaxes:
+W1230 17:01:06.809712             MAIN PluginsManager.cpp:159] Orthanc will use GDCM to decode transfer syntax: 1.2.840.10008.1.2.4.90
+W1230 17:01:06.809715             MAIN PluginsManager.cpp:159] Orthanc will use GDCM to decode transfer syntax: 1.2.840.10008.1.2.4.91
+W1230 17:01:06.809719             MAIN PluginsManager.cpp:159] Orthanc will use GDCM to decode transfer syntax: 1.2.840.10008.1.2.4.92
+W1230 17:01:06.809722             MAIN PluginsManager.cpp:159] Orthanc will use GDCM to decode transfer syntax: 1.2.840.10008.1.2.4.93
+W1230 17:01:06.809726             MAIN PluginsManager.cpp:159] Throttling GDCM to 4 concurrent thread(s)
+W1230 17:01:06.809734             MAIN PluginsManager.cpp:159] Version of GDCM: 3.0.24
+I1230 17:01:06.809741             MAIN OrthancPlugins.cpp:3228] (plugins) Plugin has registered a callback to decode DICOM images (1 decoder(s) now active)
+I1230 17:01:06.809746             MAIN OrthancPlugins.cpp:3241] (plugins) Plugin has registered a callback to transcode DICOM images (1 transcoder(s) now active)
+W1230 17:01:06.809764             MAIN OrthancInitialization.cpp:442] SQLite index directory: /var/lib/orthanc/db
+W1230 17:01:06.810102             MAIN OrthancInitialization.cpp:529] Storage directory: /var/lib/orthanc/db
+I1230 17:01:06.810912             MAIN SQLiteDatabaseWrapper.cpp:2805] Creating the database
+I1230 17:01:06.812805             MAIN SQLiteDatabaseWrapper.cpp:2827] Version of the Orthanc database: 6
+W1230 17:01:06.812875             MAIN HttpClient.cpp:1210] HTTPS will use the CA certificates from this file: "/etc/ssl/certs/ca-certificates.crt"
+I1230 17:01:06.812884             MAIN HttpClient.cpp:517] (http) Setting the default timeout for HTTP client connections: 60 seconds
+I1230 17:01:06.812890             MAIN HttpClient.cpp:501] (http) Setting the default proxy for HTTP client connections: 
+I1230 17:01:06.812900             MAIN DicomAssociationParameters.cpp:398] (dicom) Default timeout for DICOM connections if Orthanc acts as SCU (client): 10 seconds (0 = no timeout)
+I1230 17:01:06.812938             MAIN DicomAssociationParameters.cpp:414] (dicom) Setting the default TLS certificate for DICOM SCU connections: /pki/orthanc.key (key), /pki/orthanc.crt (certificate)
+I1230 17:01:06.812953             MAIN DicomAssociationParameters.cpp:457] (dicom) Setting the default trusted certificates for DICOM SCU connections: /pki/ca-a.crt
+I1230 17:01:06.812971             MAIN DcmtkTranscoder.cpp:80] Default quality for lossy transcoding using DCMTK is set to: 90
+I1230 17:01:06.813076             MAIN LuaJobManager.cpp:69] (lua) Lua: DICOM associations will be closed after 5 seconds of inactivity
+I1230 17:01:06.813114         DB-FLUSH ServerIndex.cpp:289] Starting the database flushing thread (sleep = 10 seconds)
+I1230 17:01:06.813140     UNSTABLE-MON ServerIndex.cpp:475] Starting the monitor for stable resources (stable age = 60)
+I1230 17:01:06.813302             MAIN LuaScripting.cpp:998] Initializing Lua for the event handler
+W1230 17:01:06.813427             MAIN LuaContext.cpp:95] Lua says: Lua toolbox installed
+I1230 17:01:06.813437             MAIN LuaJobManager.cpp:69] (lua) Lua: DICOM associations will be closed after 5 seconds of inactivity
+I1230 17:01:06.813523             MAIN LuaScripting.cpp:998] Initializing Lua for the event handler
+W1230 17:01:06.813615             MAIN LuaContext.cpp:95] Lua says: Lua toolbox installed
+I1230 17:01:06.813639             MAIN ServerContext.cpp:637] Automated transcoding of incoming DICOM instances is disabled
+I1230 17:01:06.813658             MAIN ServerContext.cpp:644] (dicom) Deidentification of log contents (notably for DIMSE queries) is enabled
+I1230 17:01:06.813663             MAIN ServerContext.cpp:648] (dicom) Version of DICOM standard used for deidentification is 2023b
+I1230 17:01:06.813777             MAIN ServerContext.cpp:667] (dicom) Preferred transfer syntax for Orthanc C-STORE SCU: 1.2.840.10008.1.2.1
+I1230 17:01:06.813988             MAIN ServerContext.cpp:711] Starting memory trimming thread at 30 seconds interval
+W1230 17:01:06.814040             MAIN ServerContext.cpp:526] Performance option "MaximumStorageCacheSize" is not defined in your configuration, setting it to 128MB. Depending on the available memory on the system, you may want to adapt this value.
+W1230 17:01:06.814047             MAIN ServerContext.cpp:757] Performance option "StorageLoaderThreadsCount" is not defined in your configuration, setting it to 4, based on the "ConcurrentJobs" option clamped to the range [4,50]
+I1230 17:01:06.814053             MAIN ServerContext.cpp:769] Performance option "TranscoderThreadsCount" is set to 4
+I1230 17:01:06.814058             MAIN ServerContext.cpp:772] Performance option "DicomParserThreadsCount" is set to 2
+W1230 17:01:06.814065             MAIN ServerContext.cpp:526] Performance option "StorageMemoryCapacity" is not defined in your configuration, setting it to 512MB. Depending on the available memory on the system, you may want to adapt this value.
+W1230 17:01:06.814070             MAIN ServerContext.cpp:526] Performance option "DicomParserMemoryCapacity" is not defined in your configuration, setting it to 256MB. Depending on the available memory on the system, you may want to adapt this value.
+W1230 17:01:06.814075             MAIN ServerContext.cpp:526] Performance option "DicomParserCacheSize" is not defined in your configuration, setting it to 256MB. Depending on the available memory on the system, you may want to adapt this value.
+W1230 17:01:06.814079             MAIN ServerContext.cpp:526] Performance option "TranscoderMemoryCapacity" is not defined in your configuration, setting it to 256MB. Depending on the available memory on the system, you may want to adapt this value.
+W1230 17:01:06.814084             MAIN ServerContext.cpp:526] Performance option "TranscoderCacheSize" is not defined in your configuration, setting it to 256MB. Depending on the available memory on the system, you may want to adapt this value.
+W1230 17:01:06.814090             MAIN ServerContext.cpp:526] Performance option "SequentialDicomReaderWindowCapacity" is not defined in your configuration, setting it to 128MB. Depending on the available memory on the system, you may want to adapt this value.
+W1230 17:01:06.814095             MAIN ServerContext.cpp:783] Performance option "SequentialDicomReaderThreadsCount" is not defined in your configuration, setting it to the same value as "StorageLoaderThreadsCount": 4
+W1230 17:01:06.814100             MAIN ServerContext.cpp:806] Performance option "SequentialDicomReaderWindowSize" is not defined in your configuration, setting it to 4
+W1230 17:01:06.814420             MAIN ServerContext.cpp:1003] Patient level is enabled
+W1230 17:01:06.814477             MAIN ServerContext.cpp:994] Disk compression is disabled
+I1230 17:01:06.814483             MAIN ServerContext.cpp:1919] Storing MD5 for attachments: yes
+W1230 17:01:06.814489             MAIN ServerIndex.cpp:402] No limit on the number of stored patients
+W1230 17:01:06.814520             MAIN ServerIndex.cpp:422] No limit on the size of the storage area
+I1230 17:01:06.814778             MAIN ServerContext.cpp:469] The last execution of Orthanc has archived no job
+W1230 17:01:06.814838             MAIN JobsEngine.cpp:280] The jobs engine has started with 2 threads
+I1230 17:01:06.814840    JOBS-WORKER-0 JobsEngine.cpp:131] (jobs) Worker thread 0 has started
+I1230 17:01:06.814962             MAIN DicomServer.cpp:142] (dicom) Setting timeout for DICOM connections if Orthanc acts as SCP (server): 30 seconds (0 = no timeout)
+I1230 17:01:06.814971             MAIN DicomServer.cpp:531] (dicom) Setting the TLS certificate for DICOM SCP connections: /pki/orthanc.key (key), /pki/orthanc.crt (certificate)
+I1230 17:01:06.814844    JOBS-WORKER-1 JobsEngine.cpp:131] (jobs) Worker thread 1 has started
+I1230 17:01:06.815007             MAIN DicomServer.cpp:581] (dicom) Setting the trusted certificates for DICOM SCP connections: /pki/ca-a.crt
+I1230 17:01:06.815104             MAIN DicomServer.cpp:414] (dicom) Orthanc SCP will use DICOM TLS
+I1230 17:01:06.815117             MAIN DicomTls.cpp:147] (dicom) Initializing DICOM TLS for Orthanc SCP
+I1230 17:01:06.817340             MAIN DicomServer.cpp:438] (dicom) The embedded DICOM server will use 4 threads
+W1230 17:01:06.817611             MAIN main.cpp:1531] DICOM server listening with AET SERVER on port: 4242
+I1230 17:01:06.817613     DICOM-SERVER DicomServer.cpp:67] (dicom) DICOM server started
+I1230 17:01:06.817670             MAIN HttpServer.cpp:1784] (http) This Orthanc server uses CivetWeb as its embedded HTTP server
+I1230 17:01:06.817680             MAIN HttpServer.cpp:2364] (http) The embedded HTTP server will use 50 threads
+I1230 17:01:06.817686             MAIN HttpServer.cpp:2200] (http) HTTP keep alive is enabled
+I1230 17:01:06.817689             MAIN HttpServer.cpp:2214] (http) HTTP keep alive Timeout is now 1 seconds
+W1230 17:01:06.817693             MAIN HttpServer.cpp:2283] HTTP compression is disabled
+I1230 17:01:06.817695             MAIN HttpServer.cpp:2377] (http) TCP_NODELAY for the HTTP sockets is set to true
+I1230 17:01:06.817698             MAIN HttpServer.cpp:2397] (http) Request timeout in the HTTP server is set to 30 seconds
+W1230 17:01:06.817701             MAIN main.cpp:1207] Limiting the maximum body size in HTTP requests to 8192MB
+W1230 17:01:06.817704             MAIN main.cpp:1219] Limiting on the maximum file size uncompressed from ZIP/gzip archives to 4096MB
+W1230 17:01:06.817711             MAIN main.cpp:1239] ====> Remote access is enabled while user authentication is explicitly disabled, your setup is POSSIBLY INSECURE <====
+I1230 17:01:06.817803             MAIN main.cpp:1356] Version of Lua: Lua 5.4
+W1230 17:01:06.817824             MAIN main.cpp:1367] Remote LUA script execution is disabled
+W1230 17:01:06.817827             MAIN main.cpp:1379] REST API cannot write to the file system because the "RestApiWriteToFileSystemEnabled" configuration is set to false.  The URI /instances/../export is disabled.  This is the most secure configuration.
+I1230 17:01:06.817834             MAIN HttpServer.cpp:2444] (http) Branching WebDAV bucket at: /webdav
+I1230 17:01:06.817838             MAIN HttpServer.cpp:1840] (http) Starting embedded Web server using Civetweb
+I1230 17:01:06.818752             MAIN OrthancWebDav.cpp:1701] Starting the WebDAV upload thread
+W1230 17:01:06.818841             MAIN HttpServer.cpp:2028] HTTP server listening on port: 8042 (HTTPS encryption is disabled, remote access is allowed)
+W1230 17:01:06.818906             MAIN main.cpp:1049] Orthanc has started
+I1230 17:01:06.818976             MAIN OrthancPlugins.cpp:3594] (plugins) Plugin making REST GET call on URI /system (built-in API)
+I1230 17:01:06.819205             MAIN dicom-web:/Plugin.cpp:494] Orthanc supports ExtendedFind.
+I1230 17:01:06.819223             MAIN OrthancPlugins.cpp:3594] (plugins) Plugin making REST GET call on URI /plugins (built-in API)
+I1230 17:01:06.819249             MAIN OrthancPlugins.cpp:3594] (plugins) Plugin making REST GET call on URI /plugins/dicom-web (built-in API)
+I1230 17:01:06.819283             MAIN OrthancPlugins.cpp:3594] (plugins) Plugin making REST GET call on URI /plugins/gdcm (built-in API)
+I1230 17:01:06.819305             MAIN OrthancPlugins.cpp:3594] (plugins) Plugin making REST GET call on URI /plugins/orthanc-explorer-2 (built-in API)
+I1230 17:01:06.819334             MAIN LuaScripting.cpp:1108] Starting the Lua engine
+E1230 17:01:08.128465     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: unexpected eof while reading
+E1230 17:01:10.608166     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:01:11.268768     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:01:11.992921     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:01:12.534957     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:01:13.043681     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+I1230 17:01:13.916695     DICOM-SERVER CommandDispatcher.cpp:350] (dicom) Association Received from AET LIBREDVT on IP 172.18.0.8
+I1230 17:01:13.916841     DICOM-SERVER main.cpp:434] Incoming connection from AET LIBREDVT on IP 172.18.0.8, calling AET SERVER
+I1230 17:01:13.918633     DICOM-SERVER CommandDispatcher.cpp:691] (dicom) Association Acknowledged (Max Send PDV: 16370) to AET LIBREDVT on IP 172.18.0.8
+I1230 17:01:13.922641          DICOM-3 main.cpp:469] Incoming Echo request from AET LIBREDVT on IP 172.18.0.8, calling AET SERVER
+I1230 17:01:13.922662          DICOM-3 CommandDispatcher.cpp:988] (dicom) Received Echo Request
+I1230 17:01:13.924446          DICOM-3 CommandDispatcher.cpp:956] (dicom) Finishing association with AET LIBREDVT on IP 172.18.0.8: DUL Peer Requested Release
+I1230 17:01:13.924473          DICOM-3 CommandDispatcher.cpp:964] (dicom) Association Release with AET LIBREDVT on IP 172.18.0.8
+E1230 17:01:14.456906     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:01:14.893618     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:01:17.165621     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:01:17.912860     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:01:18.421740     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:01:18.965665     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:01:19.489573     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+I1230 17:01:20.457600     DICOM-SERVER CommandDispatcher.cpp:350] (dicom) Association Received from AET LIBREDVT on IP 172.18.0.8
+I1230 17:01:20.457793     DICOM-SERVER main.cpp:434] Incoming connection from AET LIBREDVT on IP 172.18.0.8, calling AET SERVER
+I1230 17:01:20.457870     DICOM-SERVER CommandDispatcher.cpp:691] (dicom) Association Acknowledged (Max Send PDV: 16370) to AET LIBREDVT on IP 172.18.0.8
+I1230 17:01:20.464930          DICOM-1 main.cpp:469] Incoming Echo request from AET LIBREDVT on IP 172.18.0.8, calling AET SERVER
+I1230 17:01:20.464958          DICOM-1 CommandDispatcher.cpp:988] (dicom) Received Echo Request
+I1230 17:01:20.467540          DICOM-1 CommandDispatcher.cpp:956] (dicom) Finishing association with AET LIBREDVT on IP 172.18.0.8: DUL Peer Requested Release
+I1230 17:01:20.467563          DICOM-1 CommandDispatcher.cpp:964] (dicom) Association Release with AET LIBREDVT on IP 172.18.0.8
+E1230 17:01:21.119353     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:01:21.797572     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:01:23.826642     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:01:24.481047     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:01:25.026690     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:01:25.566685     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:01:26.229825     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+I1230 17:01:27.139636     DICOM-SERVER CommandDispatcher.cpp:350] (dicom) Association Received from AET LIBREDVT on IP 172.18.0.8
+I1230 17:01:27.139755     DICOM-SERVER main.cpp:434] Incoming connection from AET LIBREDVT on IP 172.18.0.8, calling AET SERVER
+I1230 17:01:27.139818     DICOM-SERVER CommandDispatcher.cpp:691] (dicom) Association Acknowledged (Max Send PDV: 16370) to AET LIBREDVT on IP 172.18.0.8
+I1230 17:01:27.146133          DICOM-3 main.cpp:469] Incoming Echo request from AET LIBREDVT on IP 172.18.0.8, calling AET SERVER
+I1230 17:01:27.146166          DICOM-3 CommandDispatcher.cpp:988] (dicom) Received Echo Request
+I1230 17:01:27.148192          DICOM-3 CommandDispatcher.cpp:956] (dicom) Finishing association with AET LIBREDVT on IP 172.18.0.8: DUL Peer Requested Release
+I1230 17:01:27.148218          DICOM-3 CommandDispatcher.cpp:964] (dicom) Association Release with AET LIBREDVT on IP 172.18.0.8
+E1230 17:01:27.710335     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:01:28.250286     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:01:30.332179     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:01:30.835687     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:01:31.317719     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:01:31.854666     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:01:32.479758     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+I1230 17:01:33.431668     DICOM-SERVER CommandDispatcher.cpp:350] (dicom) Association Received from AET LIBREDVT on IP 172.18.0.8
+I1230 17:01:33.431878     DICOM-SERVER main.cpp:434] Incoming connection from AET LIBREDVT on IP 172.18.0.8, calling AET SERVER
+I1230 17:01:33.431955     DICOM-SERVER CommandDispatcher.cpp:691] (dicom) Association Acknowledged (Max Send PDV: 16370) to AET LIBREDVT on IP 172.18.0.8
+I1230 17:01:33.436545          DICOM-0 main.cpp:469] Incoming Echo request from AET LIBREDVT on IP 172.18.0.8, calling AET SERVER
+I1230 17:01:33.436569          DICOM-0 CommandDispatcher.cpp:988] (dicom) Received Echo Request
+I1230 17:01:33.438382          DICOM-0 CommandDispatcher.cpp:956] (dicom) Finishing association with AET LIBREDVT on IP 172.18.0.8: DUL Peer Requested Release
+I1230 17:01:33.438401          DICOM-0 CommandDispatcher.cpp:964] (dicom) Association Release with AET LIBREDVT on IP 172.18.0.8
+E1230 17:01:34.304115     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:01:34.777569     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:01:37.076562     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:01:37.857451     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:01:38.511684     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:01:39.243063     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:01:39.747035     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+I1230 17:01:40.631602     DICOM-SERVER CommandDispatcher.cpp:350] (dicom) Association Received from AET LIBREDVT on IP 172.18.0.8
+I1230 17:01:40.631721     DICOM-SERVER main.cpp:434] Incoming connection from AET LIBREDVT on IP 172.18.0.8, calling AET SERVER
+I1230 17:01:40.631770     DICOM-SERVER CommandDispatcher.cpp:691] (dicom) Association Acknowledged (Max Send PDV: 16370) to AET LIBREDVT on IP 172.18.0.8
+I1230 17:01:40.636324          DICOM-2 main.cpp:469] Incoming Echo request from AET LIBREDVT on IP 172.18.0.8, calling AET SERVER
+I1230 17:01:40.636348          DICOM-2 CommandDispatcher.cpp:988] (dicom) Received Echo Request
+I1230 17:01:40.638565          DICOM-2 CommandDispatcher.cpp:956] (dicom) Finishing association with AET LIBREDVT on IP 172.18.0.8: DUL Peer Requested Release
+I1230 17:01:40.638588          DICOM-2 CommandDispatcher.cpp:964] (dicom) Association Release with AET LIBREDVT on IP 172.18.0.8
+E1230 17:01:41.309432     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:01:41.933031     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:01:44.581852     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:01:45.243462     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:01:45.862452     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:01:46.555484     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:01:47.209916     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+I1230 17:01:48.089602     DICOM-SERVER CommandDispatcher.cpp:350] (dicom) Association Received from AET LIBREDVT on IP 172.18.0.8
+I1230 17:01:48.089911     DICOM-SERVER main.cpp:434] Incoming connection from AET LIBREDVT on IP 172.18.0.8, calling AET SERVER
+I1230 17:01:48.089969     DICOM-SERVER CommandDispatcher.cpp:691] (dicom) Association Acknowledged (Max Send PDV: 16370) to AET LIBREDVT on IP 172.18.0.8
+I1230 17:01:48.095706          DICOM-0 main.cpp:469] Incoming Echo request from AET LIBREDVT on IP 172.18.0.8, calling AET SERVER
+I1230 17:01:48.095730          DICOM-0 CommandDispatcher.cpp:988] (dicom) Received Echo Request
+I1230 17:01:48.097481          DICOM-0 CommandDispatcher.cpp:956] (dicom) Finishing association with AET LIBREDVT on IP 172.18.0.8: DUL Peer Requested Release
+I1230 17:01:48.097523          DICOM-0 CommandDispatcher.cpp:964] (dicom) Association Release with AET LIBREDVT on IP 172.18.0.8
+E1230 17:01:48.811653     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:01:49.640804     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:01:51.706363     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:01:52.286778     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:01:52.934211     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:01:53.462747     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:01:54.193796     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+I1230 17:01:55.034389     DICOM-SERVER CommandDispatcher.cpp:350] (dicom) Association Received from AET LIBREDVT on IP 172.18.0.8
+I1230 17:01:55.034602     DICOM-SERVER main.cpp:434] Incoming connection from AET LIBREDVT on IP 172.18.0.8, calling AET SERVER
+I1230 17:01:55.034676     DICOM-SERVER CommandDispatcher.cpp:691] (dicom) Association Acknowledged (Max Send PDV: 16370) to AET LIBREDVT on IP 172.18.0.8
+I1230 17:01:55.041715          DICOM-1 main.cpp:469] Incoming Echo request from AET LIBREDVT on IP 172.18.0.8, calling AET SERVER
+I1230 17:01:55.041743          DICOM-1 CommandDispatcher.cpp:988] (dicom) Received Echo Request
+I1230 17:01:55.043613          DICOM-1 CommandDispatcher.cpp:956] (dicom) Finishing association with AET LIBREDVT on IP 172.18.0.8: DUL Peer Requested Release
+I1230 17:01:55.043636          DICOM-1 CommandDispatcher.cpp:964] (dicom) Association Release with AET LIBREDVT on IP 172.18.0.8
+E1230 17:01:55.575577     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:01:56.214624     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:01:58.545800     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:01:59.066577     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:01:59.608566     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:02:00.257719     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:02:00.899101     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+I1230 17:02:01.721610     DICOM-SERVER CommandDispatcher.cpp:350] (dicom) Association Received from AET LIBREDVT on IP 172.18.0.8
+I1230 17:02:01.721806     DICOM-SERVER main.cpp:434] Incoming connection from AET LIBREDVT on IP 172.18.0.8, calling AET SERVER
+I1230 17:02:01.721887     DICOM-SERVER CommandDispatcher.cpp:691] (dicom) Association Acknowledged (Max Send PDV: 16370) to AET LIBREDVT on IP 172.18.0.8
+I1230 17:02:01.728733          DICOM-3 main.cpp:469] Incoming Echo request from AET LIBREDVT on IP 172.18.0.8, calling AET SERVER
+I1230 17:02:01.728758          DICOM-3 CommandDispatcher.cpp:988] (dicom) Received Echo Request
+I1230 17:02:01.730537          DICOM-3 CommandDispatcher.cpp:956] (dicom) Finishing association with AET LIBREDVT on IP 172.18.0.8: DUL Peer Requested Release
+I1230 17:02:01.730558          DICOM-3 CommandDispatcher.cpp:964] (dicom) Association Release with AET LIBREDVT on IP 172.18.0.8
+E1230 17:02:02.465976     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:02:03.088568     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:02:05.169578     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:02:05.793643     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:02:06.412796     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:02:06.897725     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:02:07.608445     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+I1230 17:02:08.629612     DICOM-SERVER CommandDispatcher.cpp:350] (dicom) Association Received from AET LIBREDVT on IP 172.18.0.8
+I1230 17:02:08.629739     DICOM-SERVER main.cpp:434] Incoming connection from AET LIBREDVT on IP 172.18.0.8, calling AET SERVER
+I1230 17:02:08.629788     DICOM-SERVER CommandDispatcher.cpp:691] (dicom) Association Acknowledged (Max Send PDV: 16370) to AET LIBREDVT on IP 172.18.0.8
+I1230 17:02:08.635123          DICOM-1 main.cpp:469] Incoming Echo request from AET LIBREDVT on IP 172.18.0.8, calling AET SERVER
+I1230 17:02:08.635151          DICOM-1 CommandDispatcher.cpp:988] (dicom) Received Echo Request
+I1230 17:02:08.637127          DICOM-1 CommandDispatcher.cpp:956] (dicom) Finishing association with AET LIBREDVT on IP 172.18.0.8: DUL Peer Requested Release
+I1230 17:02:08.637151          DICOM-1 CommandDispatcher.cpp:964] (dicom) Association Release with AET LIBREDVT on IP 172.18.0.8
+E1230 17:02:09.467131     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:02:10.219942     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:02:12.403644     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:02:12.969836     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:02:13.525776     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:02:13.996601     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:02:14.546795     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+I1230 17:02:15.643599     DICOM-SERVER CommandDispatcher.cpp:350] (dicom) Association Received from AET LIBREDVT on IP 172.18.0.8
+I1230 17:02:15.643765     DICOM-SERVER main.cpp:434] Incoming connection from AET LIBREDVT on IP 172.18.0.8, calling AET SERVER
+I1230 17:02:15.643824     DICOM-SERVER CommandDispatcher.cpp:691] (dicom) Association Acknowledged (Max Send PDV: 16370) to AET LIBREDVT on IP 172.18.0.8
+I1230 17:02:15.646883          DICOM-1 main.cpp:469] Incoming Echo request from AET LIBREDVT on IP 172.18.0.8, calling AET SERVER
+I1230 17:02:15.646946          DICOM-1 CommandDispatcher.cpp:988] (dicom) Received Echo Request
+I1230 17:02:15.648855          DICOM-1 CommandDispatcher.cpp:956] (dicom) Finishing association with AET LIBREDVT on IP 172.18.0.8: DUL Peer Requested Release
+I1230 17:02:15.648911          DICOM-1 CommandDispatcher.cpp:964] (dicom) Association Release with AET LIBREDVT on IP 172.18.0.8
+E1230 17:02:16.104146     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+E1230 17:02:16.650270     DICOM-SERVER CommandDispatcher.cpp:334] Association Received from an invalid AET (sanitized: ) on IP 172.18.0.8, rejecting the association
+I1230 17:02:17.836044     DICOM-SERVER CommandDispatcher.cpp:350] (dicom) Association Received from AET ECHOSCU on IP 172.18.0.10
+I1230 17:02:17.836150     DICOM-SERVER main.cpp:434] Incoming connection from AET ECHOSCU on IP 172.18.0.10, calling AET SERVER
+I1230 17:02:17.836178     DICOM-SERVER CommandDispatcher.cpp:691] (dicom) Association Acknowledged (Max Send PDV: 16372) to AET ECHOSCU on IP 172.18.0.10
+I1230 17:02:17.877708          DICOM-3 main.cpp:469] Incoming Echo request from AET ECHOSCU on IP 172.18.0.10, calling AET SERVER
+I1230 17:02:17.877746          DICOM-3 CommandDispatcher.cpp:988] (dicom) Received Echo Request
+I1230 17:02:17.878186          DICOM-0 CommandDispatcher.cpp:956] (dicom) Finishing association with AET ECHOSCU on IP 172.18.0.10: DUL Peer Requested Release
+I1230 17:02:17.878202          DICOM-0 CommandDispatcher.cpp:964] (dicom) Association Release with AET ECHOSCU on IP 172.18.0.10
+E1230 17:02:19.828767     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:02:20.372235     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:02:20.882430     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:02:21.518020     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:02:22.205091     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:02:23.161798     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:02:23.672758     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:02:24.244799     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:02:26.072429     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:02:26.847721     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:02:27.380059     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:02:27.938683     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:02:28.365231     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:02:29.493690     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:02:30.235367     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:02:30.786041     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:02:32.960818     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:02:33.550840     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:02:34.165685     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:02:34.664665     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:02:35.219323     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:02:36.098251     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:02:36.845794     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:02:37.549804     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:02:40.032977     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:02:40.485112     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:02:40.960203     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:02:41.527820     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:02:42.196216     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:02:43.092798     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:02:43.863804     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:02:44.565779     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:02:46.865454     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:02:47.436813     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:02:48.031030     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:02:48.706170     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:02:49.166787     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:02:50.099055     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:02:50.881807     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:02:51.491813     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:02:53.532814     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:02:54.124984     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:02:54.749330     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:02:55.144598     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:02:55.702160     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:02:56.587776     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:02:57.291292     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:02:57.895738     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:02:59.993555     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:00.437797     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:01.030797     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:03:01.675273     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:03:02.198949     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:03:03.126937     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:03.817799     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:04.356017     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:06.691305     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:07.381151     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:07.885677     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:03:08.465466     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:03:09.242020     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:03:10.112823     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:10.741822     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:11.290811     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:13.532723     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:14.088102     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:14.683933     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:03:15.287729     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:03:15.726231     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:03:16.738125     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:17.354821     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:17.944029     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:19.939773     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:20.565230     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:21.000242     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:03:21.604396     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:03:22.012831     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:03:22.847122     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:23.401056     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:23.872160     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:24.993254     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:26.244761     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:26.623887     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:27.066892     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:03:27.440185     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:03:27.812571     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:03:28.428187     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:28.839602     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:29.222895     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:30.673298     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:31.056130     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:31.426678     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:03:31.791618     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:03:32.166624     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:03:32.779789     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:33.190966     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:33.579316     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:35.024623     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:35.404284     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:35.769176     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:03:36.135204     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:03:36.513043     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:03:37.128481     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:37.539409     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:37.924491     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:39.489611     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:39.947695     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:40.352769     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:03:40.715670     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:03:41.076976     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:03:41.685424     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:42.096866     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:42.482917     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:43.932029     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:44.304080     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:44.681661     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:03:45.044680     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:03:45.409471     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:03:46.013402     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:46.408607     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:46.790305     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:48.212402     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:48.586928     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:48.948694     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:03:49.311805     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:03:49.682280     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:03:50.304892     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:50.711935     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:51.095464     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:52.565609     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:52.939717     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:53.300797     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:03:53.672647     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:03:54.043288     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:03:54.644875     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:55.046478     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:55.425376     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:56.854926     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:57.230764     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:57.592325     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:03:57.976529     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:03:58.339887     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:03:58.949877     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:59.362110     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:03:59.742207     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:04:01.160842     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:04:01.535144     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:04:01.897117     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:04:02.275254     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:04:02.654634     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:04:03.261401     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:04:03.665379     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:04:04.038897     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:04:05.429323     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:04:05.800234     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:04:06.162070     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:04:06.521064     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:04:06.881869     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:04:07.488383     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:04:07.885171     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:04:08.258897     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:04:09.383546     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:04:10.702974     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:11.073153     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:11.439671     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:04:11.800468     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:04:12.165263     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:04:12.771654     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:13.176876     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:13.554130     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:14.952634     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:15.325790     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:15.686231     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:04:16.045703     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:04:16.407809     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:04:17.014698     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:17.414614     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:17.787206     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:19.184261     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:19.558722     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:19.919880     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:04:20.283487     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:04:20.653911     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:04:21.258636     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:21.671626     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:22.047410     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:23.481006     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:23.851104     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:24.215451     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:04:24.578398     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:04:24.932715     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:04:25.536696     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:25.936261     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:26.308254     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:27.714785     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:28.087669     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:28.447299     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:04:28.807703     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:04:29.172277     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:04:29.774675     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:30.180371     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:30.550707     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:31.955913     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:32.327844     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:32.687529     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:04:33.047609     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:04:33.410267     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:04:34.020698     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:34.421068     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:34.792466     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:36.208114     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:36.584385     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:36.945284     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:04:37.313623     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:04:37.670412     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:04:38.278683     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:38.680852     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:39.056622     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:40.518641     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:40.977921     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:41.341820     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:04:41.698958     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:04:42.057742     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:04:42.661652     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:43.065619     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:43.441542     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:44.870861     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:45.244822     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:45.607643     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:04:45.969554     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:04:46.329488     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:04:46.889819     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:47.286249     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:47.659288     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:49.084785     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:49.467577     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:49.837223     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:04:50.210858     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:04:50.573224     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:04:51.180993     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:51.590276     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:51.978650     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:53.086396     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:04:54.251246     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:04:54.624717     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:04:54.987263     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:04:55.349640     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:04:55.709794     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:04:56.316847     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:04:56.722594     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:04:57.099174     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:04:58.491101     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:04:58.862523     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:04:59.224881     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:04:59.592458     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:04:59.961795     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:05:00.567229     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:00.975389     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:01.351916     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:02.785791     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:03.167332     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:03.534787     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:05:03.904601     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:05:04.272639     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:05:04.880798     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:05.284367     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:05.659331     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:07.083607     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:07.462288     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:07.829769     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:05:08.205691     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:05:08.571799     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:05:09.182165     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:09.591818     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:09.967097     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:11.582234     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:11.956534     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:12.322420     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:05:12.687603     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:05:13.054785     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:05:13.674134     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:14.083188     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:14.464735     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:15.895824     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:16.269985     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:16.636546     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:05:17.007436     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:05:17.372769     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:05:17.976805     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:18.382743     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:18.764021     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:20.197611     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:20.569799     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:20.931512     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:05:21.295659     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:05:21.661090     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:05:22.273771     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:22.681777     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:23.062769     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:24.497462     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:24.876953     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:25.254794     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:05:25.627618     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:05:25.991276     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:05:26.607193     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:27.013216     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:27.392390     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:28.833487     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:29.206390     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:29.520547     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:05:29.857025     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:05:30.109663     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:05:30.723834     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:31.136307     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:31.512034     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:32.947377     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:33.324937     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:33.694349     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:05:34.062157     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:05:34.420604     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:05:35.021820     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:35.422072     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:35.798564     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:37.981016     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:38.356692     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:38.727768     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:05:39.094038     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:05:39.461697     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:05:40.072609     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:40.536162     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:40.982765     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:42.511299     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:42.891274     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:43.267758     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:05:43.638946     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:05:44.004904     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:05:44.620120     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:45.034906     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:45.418123     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:46.862661     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:47.249541     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:47.620889     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:05:47.987968     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:05:48.363337     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:05:48.979349     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:49.398864     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:49.784837     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:51.212675     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:51.596092     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:51.965934     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:05:52.340696     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:05:52.710018     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:05:53.327779     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:53.751416     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:54.132721     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:55.577880     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:55.962770     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:56.329657     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:05:56.704737     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:05:57.076741     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:05:57.686113     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:58.100451     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:58.483534     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:05:59.923571     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:06:00.319547     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:06:00.684394     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:06:01.054436     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:06:01.425087     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:06:02.036617     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:06:02.447599     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:06:02.833260     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:06:04.266727     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:06:04.660836     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:06:05.030355     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:06:05.411873     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:06:05.780839     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:06:06.393836     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:06:06.802426     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:06:07.191283     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:06:08.628444     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:06:09.010529     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:06:09.378484     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:06:09.755938     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:06:10.129281     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:06:10.757486     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:06:11.254485     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:06:11.683369     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:06:13.164074     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:06:13.545268     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:06:13.912749     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:06:14.290457     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:06:14.657731     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:06:15.273958     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:06:15.683436     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:06:16.076768     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:06:17.537542     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:06:17.925593     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:06:18.299219     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:06:18.679043     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:06:19.053813     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:06:19.680158     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:06:20.101262     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:06:20.491316     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: certificate verify failed
+E1230 17:06:22.777852     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:23.160239     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:23.532276     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:06:23.899533     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:06:24.264878     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:06:24.879642     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:25.290033     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:25.672529     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:27.129333     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:27.513101     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:27.879934     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:06:28.260795     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:06:28.625885     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:06:29.241658     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:29.651639     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:30.037710     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:31.500624     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:31.880992     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:32.254468     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:06:32.623249     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:06:32.988777     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:06:33.601665     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:34.005195     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:34.384956     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:35.848641     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:36.224858     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:36.596115     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:06:36.962678     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:06:37.330115     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:06:37.947544     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:38.364352     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:38.760482     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:40.216009     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:40.592950     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:40.977668     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:06:41.452589     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:06:41.912766     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:06:42.655307     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:43.071186     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:43.451471     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:44.911336     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:45.290144     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:45.658269     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:06:46.025031     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:06:46.398988     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:06:47.019688     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:47.430168     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:47.814712     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:49.263054     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:49.648287     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:50.019749     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:06:50.386043     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:06:50.755370     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:06:51.368628     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:51.786147     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:52.174230     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:53.613658     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:53.997293     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:54.365196     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:06:54.733016     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:06:55.101830     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:06:55.713433     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:56.119925     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:56.502763     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:57.768072     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:58.107609     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:58.370636     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:06:58.640630     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:06:58.938772     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:06:59.455164     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:06:59.790006     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:07:00.160711     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:07:01.411469     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:07:01.737163     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:07:02.000228     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:07:02.255799     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no suitable key share
+E1230 17:07:02.589892     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: no shared cipher
+E1230 17:07:03.082269     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:07:03.479754     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate
+E1230 17:07:03.849186     DICOM-SERVER CommandDispatcher.cpp:283] Receiving Association failed: TLS error: peer did not return a certificate

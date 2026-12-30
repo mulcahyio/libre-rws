@@ -1,0 +1,45 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from dcm4chee.Dockerfile
+#1 transferring dockerfile: 366B done
+#1 WARN: InvalidDefaultArgInFrom: Default value for ARG ${JDK} results in empty or invalid base image name (line 4)
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/dcm4che/dcm4chee-arc-psql:5.36.0
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/amazoncorretto:27
+#3 DONE 0.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [jdk 1/2] FROM docker.io/library/amazoncorretto:27@sha256:eee9412d02d0755db3fb2593067106f77a0a8430054ac962161c8f0a364d58c5
+#5 resolve docker.io/library/amazoncorretto:27@sha256:eee9412d02d0755db3fb2593067106f77a0a8430054ac962161c8f0a364d58c5 done
+#5 DONE 0.0s
+
+#6 [jdk 2/2] RUN mv "/usr/lib/jvm/java-27-amazon-corretto" /jdk
+#6 CACHED
+
+#7 [stage-1 1/2] FROM docker.io/dcm4che/dcm4chee-arc-psql:5.36.0@sha256:1021cf98440c72defdaf9dffde5a4e3a9a27ae58bab88fa7778b349daf494029
+#7 resolve docker.io/dcm4che/dcm4chee-arc-psql:5.36.0@sha256:1021cf98440c72defdaf9dffde5a4e3a9a27ae58bab88fa7778b349daf494029 done
+#7 CACHED
+
+#8 [stage-1 2/2] COPY --from=jdk /jdk /opt/jdk
+#8 DONE 2.1s
+
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 8.0s done
+#9 exporting manifest sha256:ddc0895c9989756d87c35e4f6d856ed9989764f9e4b4ba03058964fe577268f3 done
+#9 exporting config sha256:05987884deb4b375960e65092c2081a73f12c1d38bae4431077b6faebbffa0b6 done
+#9 exporting attestation manifest sha256:331d729415a39128e1e816f357262f8920d73a8b70c4000c1dc1787eafbe94b3 done
+#9 exporting manifest list sha256:bdc7bad3d1d1a7f688d087081971cb6f2a1ab0a5337e32f34a61f9da2a940c30 done
+#9 naming to docker.io/library/xc-arc:27 done
+#9 unpacking to docker.io/library/xc-arc:27
+#9 unpacking to docker.io/library/xc-arc:27 1.2s done
+#9 DONE 9.2s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - InvalidDefaultArgInFrom: Default value for ARG ${JDK} results in empty or invalid base image name (line 4)
