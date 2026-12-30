@@ -549,6 +549,17 @@ Every entry with its reason: [evidence](evidence/v0.4-rc3-scan-assessment/README
 | Not ruled out | 4 are in C++ headers (CVE-2026-102010, -114691, -115455, -115456). `dciodvfy` and `dcentvfy` may contain the code. A crash gives an engine error, never a pass; both run as uid 10001 |
 | Decision | Accepted for 0.4.0 (approved by Patrick Mulcahy 2026-12-28, decision-log entry 98); scan and assess again at each release; search the dicom3tools source for the four C++ flaws for the next version |
 
+### Vulnerability intake: final build of 0.4.0 before the tag (2026-12-30)
+
+Every entry with its reason: [evidence](evidence/v0.4-final/README.md#vulnerability-scan).
+
+| Item | Detail |
+|---|---|
+| Found | 253 entries in the full Trivy report; the packages are those of rc.3. 12 vulnerabilities are new, not rated yet and without a fix in Debian 13 |
+| Not used | 8: six in sqlite, two in perl (no description published yet) |
+| Used in part | 4 in OpenSSL (CVE-2026-107495, -72896, -133887, -136763): need direct use of CCM, X9.31 signatures or a GOST engine. LibreDVT uses none of these |
+| Decision | Accepted for 0.4.0 (approved by Patrick Mulcahy 2026-12-30, decision-log entry 103); scan and assess again at each release |
+
 ## Static analysis (2026-11-10)
 
 gosec v2.30.0 on `modules/dvt`: 26 findings, triaged to 0 open. Fixed: file

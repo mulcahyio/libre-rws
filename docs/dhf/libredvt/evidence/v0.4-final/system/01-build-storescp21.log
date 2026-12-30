@@ -1,0 +1,90 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from storescp.Dockerfile
+#1 transferring dockerfile: 376B done
+#1 WARN: InvalidDefaultArgInFrom: Default value for ARG ${JDK} results in empty or invalid base image name (line 4)
+#1 DONE 0.0s
+
+#2 [auth] library/amazoncorretto:pull token for registry-1.docker.io
+#2 DONE 0.0s
+
+#3 [auth] dcm4che/dcm4che-tools:pull token for registry-1.docker.io
+#3 DONE 0.0s
+
+#4 [internal] load metadata for docker.io/library/amazoncorretto:21
+#4 DONE 0.3s
+
+#5 [internal] load metadata for docker.io/dcm4che/dcm4che-tools:5.35.1@sha256:b5a622b6e2050ca24c38788b5defa71347bfc9f76e3aa467266d4d8cc9bbd6ce
+#5 DONE 0.3s
+
+#6 [internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [stage-1 1/2] FROM docker.io/dcm4che/dcm4che-tools:5.35.1@sha256:b5a622b6e2050ca24c38788b5defa71347bfc9f76e3aa467266d4d8cc9bbd6ce
+#7 resolve docker.io/dcm4che/dcm4che-tools:5.35.1@sha256:b5a622b6e2050ca24c38788b5defa71347bfc9f76e3aa467266d4d8cc9bbd6ce done
+#7 sha256:c7e7051c054d53fd229d9eea502841c969976ce666eaf28a03dd22839b113c17 2.81MB / 2.81MB 0.1s done
+#7 sha256:13e1516b166137b33ea9d0d8521e0f73b5daa899f4dbd347873d12f5cb2636be 8.39MB / 84.01MB 0.2s
+#7 sha256:7443020b403141e1f17fca248791abf7bce88cad1fbf13bf52b35819044cb757 2.10MB / 170.44MB 0.2s
+#7 sha256:13e1516b166137b33ea9d0d8521e0f73b5daa899f4dbd347873d12f5cb2636be 27.26MB / 84.01MB 0.3s
+#7 sha256:7443020b403141e1f17fca248791abf7bce88cad1fbf13bf52b35819044cb757 27.26MB / 170.44MB 0.3s
+#7 sha256:13e1516b166137b33ea9d0d8521e0f73b5daa899f4dbd347873d12f5cb2636be 34.60MB / 84.01MB 0.5s
+#7 sha256:13e1516b166137b33ea9d0d8521e0f73b5daa899f4dbd347873d12f5cb2636be 58.72MB / 84.01MB 0.6s
+#7 sha256:7443020b403141e1f17fca248791abf7bce88cad1fbf13bf52b35819044cb757 58.72MB / 170.44MB 0.6s
+#7 sha256:13e1516b166137b33ea9d0d8521e0f73b5daa899f4dbd347873d12f5cb2636be 66.06MB / 84.01MB 0.8s
+#7 sha256:f206cad061713321049e1fe0c85223e018266fd8bccebf3156ef94c125bbd2e0 12.58MB / 54.58MB 0.2s
+#7 sha256:13e1516b166137b33ea9d0d8521e0f73b5daa899f4dbd347873d12f5cb2636be 84.01MB / 84.01MB 0.9s done
+#7 sha256:7443020b403141e1f17fca248791abf7bce88cad1fbf13bf52b35819044cb757 88.08MB / 170.44MB 0.9s
+#7 sha256:f206cad061713321049e1fe0c85223e018266fd8bccebf3156ef94c125bbd2e0 28.31MB / 54.58MB 0.3s
+#7 sha256:f206cad061713321049e1fe0c85223e018266fd8bccebf3156ef94c125bbd2e0 54.58MB / 54.58MB 0.6s done
+#7 sha256:7443020b403141e1f17fca248791abf7bce88cad1fbf13bf52b35819044cb757 118.49MB / 170.44MB 1.2s
+#7 extracting sha256:f206cad061713321049e1fe0c85223e018266fd8bccebf3156ef94c125bbd2e0
+#7 sha256:7443020b403141e1f17fca248791abf7bce88cad1fbf13bf52b35819044cb757 133.17MB / 170.44MB 1.4s
+#7 sha256:7443020b403141e1f17fca248791abf7bce88cad1fbf13bf52b35819044cb757 147.85MB / 170.44MB 1.5s
+#7 sha256:7443020b403141e1f17fca248791abf7bce88cad1fbf13bf52b35819044cb757 170.44MB / 170.44MB 1.8s
+#7 sha256:7443020b403141e1f17fca248791abf7bce88cad1fbf13bf52b35819044cb757 170.44MB / 170.44MB 1.9s done
+#7 extracting sha256:f206cad061713321049e1fe0c85223e018266fd8bccebf3156ef94c125bbd2e0 1.1s done
+#7 DONE 2.3s
+
+#8 [jdk 1/2] FROM docker.io/library/amazoncorretto:21@sha256:fc1249635192ffe79bd3ed02a7c8c66898c7008c56aa787d1aaca007e7dd3172
+#8 resolve docker.io/library/amazoncorretto:21@sha256:fc1249635192ffe79bd3ed02a7c8c66898c7008c56aa787d1aaca007e7dd3172 done
+#8 sha256:48616990467cc6d698889d6ec77ac718b0fb63aeca2c579903a353f58abac2bf 170.74MB / 170.74MB 1.8s done
+#8 sha256:eec942b454286701589dac3735e1f5021c46c7af2c24c0116d5cc4fe98400ebc 54.65MB / 54.65MB 0.6s done
+#8 extracting sha256:eec942b454286701589dac3735e1f5021c46c7af2c24c0116d5cc4fe98400ebc 1.1s done
+#8 extracting sha256:48616990467cc6d698889d6ec77ac718b0fb63aeca2c579903a353f58abac2bf
+#8 extracting sha256:48616990467cc6d698889d6ec77ac718b0fb63aeca2c579903a353f58abac2bf 1.4s done
+#8 DONE 3.2s
+
+#7 [stage-1 1/2] FROM docker.io/dcm4che/dcm4che-tools:5.35.1@sha256:b5a622b6e2050ca24c38788b5defa71347bfc9f76e3aa467266d4d8cc9bbd6ce
+#7 extracting sha256:7443020b403141e1f17fca248791abf7bce88cad1fbf13bf52b35819044cb757
+#7 extracting sha256:7443020b403141e1f17fca248791abf7bce88cad1fbf13bf52b35819044cb757 1.5s done
+#7 DONE 3.7s
+
+#9 [jdk 2/2] RUN mv "/usr/lib/jvm/java-21-amazon-corretto" /jdk
+#9 ...
+
+#7 [stage-1 1/2] FROM docker.io/dcm4che/dcm4che-tools:5.35.1@sha256:b5a622b6e2050ca24c38788b5defa71347bfc9f76e3aa467266d4d8cc9bbd6ce
+#7 extracting sha256:c7e7051c054d53fd229d9eea502841c969976ce666eaf28a03dd22839b113c17 0.1s done
+#7 extracting sha256:13e1516b166137b33ea9d0d8521e0f73b5daa899f4dbd347873d12f5cb2636be 0.8s done
+#7 DONE 4.6s
+
+#9 [jdk 2/2] RUN mv "/usr/lib/jvm/java-21-amazon-corretto" /jdk
+#9 DONE 4.3s
+
+#10 [stage-1 2/2] COPY --from=jdk /jdk /opt/jdk
+#10 DONE 2.0s
+
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 6.8s done
+#11 exporting manifest sha256:51c60691a43fdfcc7f6bf0fc820c580690232878af9d4d93ddfdf77a2144f825 done
+#11 exporting config sha256:4eefc8b4f6db1bbc77c84adf88511b6d82764f9a53d287f8cf0c38aa7596e236 done
+#11 exporting attestation manifest sha256:42f71e8d3ef78a7305c7fda2fa635caceada7a039c1b01be6ef4e00cfe584cba done
+#11 exporting manifest list sha256:d045e88207da9a13597bfd28f38bdba41a69992b26e349c3382e06f2811502dd done
+#11 naming to docker.io/library/xc-storescp:21 done
+#11 unpacking to docker.io/library/xc-storescp:21
+#11 unpacking to docker.io/library/xc-storescp:21 1.0s done
+#11 DONE 7.9s
+
+ [33m1 warning found (use docker --debug to expand):
+[0m - InvalidDefaultArgInFrom: Default value for ARG ${JDK} results in empty or invalid base image name (line 4)

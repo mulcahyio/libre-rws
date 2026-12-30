@@ -1,0 +1,156 @@
+# LibreDVT 0.4.0, validation of the final build before the tag. Lives on the
+# validation branch only (a copy is kept in docs/dhf/libredvt/evidence/v0.4-final/scripts/).
+# Publishes no image and no release: the image leaves the runner encrypted only.
+# Every build that runs tests keeps its full log (rc.3, F1).
+name: libredvt-0.4.0-final
+on:
+  push:
+    branches: ["validate/libredvt-0.4.0"]
+    paths: [".github/workflows/libredvt-final.yml"]
+permissions:
+  contents: read
+env:
+  H: docs/dhf/libredvt/evidence/v0.4-rc/scripts
+  SRC: 746f7d809656adda354432f5d04128a0dea23449
+defaults:
+  run:
+    shell: bash
+jobs:
+  engines:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - run: git diff --exit-code --stat "$SRC" -- modules deploy platform third_party go.mod go.sum
+      - run: |
+          mkdir -p out
+          docker build -f deploy/docker/Dockerfile.dvt --target test --progress plain -t libre/dvt-test:0.4-final . 2>&1 | tee out/engine-tests.log
+          test "${PIPESTATUS[0]}" -eq 0
+      - run: |
+          python3 $H/trace-evidence.py out/engine-tests.log > out/trace-evidence.md; rc=$?; tail -4 out/trace-evidence.md
+          grep -v -- '--- PASS: TestTLSPQLevels' out/engine-tests.log > nc.log
+          if python3 $H/trace-evidence.py nc.log > out/trace-negative-control.md; then echo "negative control NOT caught"; exit 1; fi
+          tail -3 out/trace-negative-control.md; exit $rc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: engines, path: out}
+  mutation:
+    # Every fault group again, nothing carried over from the release candidates.
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix: {group: [v02, v02-card3, v03, v03-w4, v04, go, risks-and-refusal]}
+    env:
+      IMG: libre/dvt-test:0.4-final
+      E: docs/dhf/libredvt/evidence
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-go@v5
+        with: {go-version: "1.27.5"}
+      - run: |
+          set +e
+          printf '#!/bin/sh\nexec go "$@"\n' | sudo tee /usr/local/bin/rws-go >/dev/null; sudo chmod +x /usr/local/bin/rws-go
+          mkdir -p "$RUNNER_TEMP/out" "$RUNNER_TEMP/work"
+          [ "${{ matrix.group }}" = go ] && exit 0
+          L="$RUNNER_TEMP/out/test-build.log"
+          docker build -f deploy/docker/Dockerfile.dvt --target test --progress plain -t $IMG . > "$L" 2>&1; rc=$?
+          grep -c -- '--- PASS' "$L"; [ $rc = 0 ] || { grep -n -B25 -A25 -- '--- FAIL\|^panic' "$L" | cut -c1-1500 | head -300; tail -20 "$L"; }
+          exit $rc
+      - if: contains(fromJSON('["v02","v03","v04"]'), matrix.group)
+        run: bash $H/mutation.sh ${{ matrix.group }} $IMG "$RUNNER_TEMP/out"
+      - if: matrix.group == 'v02-card3'
+        # as for rc.1: longer time limits, the runner package needs up to 10 minutes
+        run: |
+          docker run --rm -v rws-gocache:/cache --entrypoint chmod $IMG 777 /cache
+          sed -e 's/"-timeout", "300s"/"-timeout", "1200s"/' -e 's/timeout=600)/timeout=1500)/' $E/v0.2-assoc-tls/scripts/mutation.py > "$RUNNER_TEMP/work/mutation.py"
+          git worktree add -q --detach "$RUNNER_TEMP/wt" HEAD
+          python3 "$RUNNER_TEMP/work/mutation.py" "$RUNNER_TEMP/wt" $IMG "$RUNNER_TEMP/work/mutation.log" > /dev/null 2>&1 || true
+          cp "$RUNNER_TEMP/work/mutation.log" "$RUNNER_TEMP/out/card3-assoc-tls.log"; tail -30 "$RUNNER_TEMP/out/card3-assoc-tls.log"
+      - if: matrix.group == 'v03-w4'
+        # as for rc.1: W4 aimed at the line as it reads now
+        run: |
+          docker tag $IMG libre/dvt-devtest:pq
+          F=$E/v0.3-revocation/scripts/mutation-revocation.py
+          sed -i -e 's/"-no_ticket", "-status", "-msg",/"-no_ticket", "-no_rx_cert_comp", "-status", "-msg",/' -e 's/"-no_ticket", "-msg",/"-no_ticket", "-no_rx_cert_comp", "-msg",/' $F
+          python3 $F . 2>&1 | tee "$RUNNER_TEMP/out/L4e-revoc-w4-reaimed.log"
+          grep -q '^W4 .*: killed' "$RUNNER_TEMP/out/L4e-revoc-w4-reaimed.log"
+      - if: matrix.group == 'go'
+        run: |
+          set +e; bad=0; O="$RUNNER_TEMP/out"
+          t() { local n=$1; shift; "$@" > "$O/$n.log" 2>&1; local rc=$?; echo "$n exit $rc :: $(tail -1 "$O/$n.log")" | tee -a "$O/go-summary.log"; [ $rc = 0 ] || bad=1; }
+          t retarget python3 $H/mutation-retarget.py
+          t refusal python3 $H/mutation-reaim.py refusal
+          t client-auth-go python3 $H/mutation-reaim.py client-auth go
+          t classical-groups python3 $E/v0.4-pq-classical-groups/scripts/mutation.py
+          git status --porcelain -- modules; exit $bad
+      - if: matrix.group == 'risks-and-refusal'
+        run: |
+          O="$RUNNER_TEMP/out"
+          docker run --rm -v "$PWD/$E/v0.4-rc3/scripts":/s:ro -w /src $IMG python3 /s/mutation-fast-refusal.py 2>&1 | tee "$O/fast-refusal.log"
+          python3 $E/v0.4-known-risks/scripts/mutation.py . 2>&1 | tee "$O/known-risks.log"
+          grep -q '^22 of 22 killed' "$O/known-risks.log"; git diff --exit-code --stat -- modules deploy
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "mutation-${{ matrix.group }}", path: "${{ runner.temp }}/out"}
+  system:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - name: Make room for the Java servers
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL; df -h /
+      - run: bash docs/dhf/libredvt/evidence/v0.4-final/scripts/system.sh "$RUNNER_TEMP/out"
+      - run: sudo chmod -R a+rX "$RUNNER_TEMP/out"
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: system, path: "${{ runner.temp }}/out"}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: image-encrypted, path: "${{ runner.temp }}/image"}
+  checklist:
+    # Release checklist, items that need no image.
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: actions/setup-go@v5
+        with: {go-version: "1.27.5"}
+      - run: |
+          set +e; mkdir -p out; bad=0
+          t() { local n=$1; shift; "$@" > "out/$n.log" 2>&1; local rc=$?; echo "$n exit $rc :: $(tail -1 "out/$n.log" | cut -c1-200)" | tee -a out/summary.txt; [ $rc = 0 ] || { bad=1; tail -60 "out/$n.log"; }; }
+          t go-version go version
+          t vet make vet
+          t test go test -v -count=1 ./modules/... ./platform/...
+          t test-race go test -race -count=1 ./...
+          t govulncheck go run golang.org/x/vuln/cmd/govulncheck@v1.9.0 ./...
+          t cbom python3 scripts/qms/cbom.py --check --write out/cbom
+          t trace python3 scripts/qms/trace.py --module libredvt --prefix DVT --check
+          t needs python3 scripts/qms/needs.py --module libredvt --prefix DVT
+          t dcs python3 scripts/qms/dcs.py
+          t mdlinks python3 scripts/qms/mdlinks.py
+          t qms-tools python3 -m unittest scripts/qms/test_qms_tools.py
+          exit $bad
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: checklist, path: out}
+  collect:
+    # Results on a branch of their own, without workflow files.
+    needs: [engines, mutation, system, checklist]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: results}
+      - run: |
+          git init -q -b "validate-results/libredvt-0.4.0"
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add -f results; git commit -qm "Results of the LibreDVT 0.4.0 validation, run ${{ github.run_id }}"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "${{ github.token }}" | base64 -w0)" push "https://github.com/${{ github.repository }}" HEAD

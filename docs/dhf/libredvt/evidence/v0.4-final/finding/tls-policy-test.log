@@ -1,0 +1,99 @@
+== B-gap-widened
+--- FAIL: TestDICOMTLSPolicyLevels (0.50s)
+    --- FAIL: TestDICOMTLSPolicyLevels/level=pq-preferred (0.11s)
+        tlspolicy_test.go:136: counted 0 refused handshakes, want 2
+    --- FAIL: TestDICOMTLSPolicyLevels/level= (0.11s)
+        tlspolicy_test.go:136: counted 0 refused handshakes, want 2
+    --- FAIL: TestDICOMTLSPolicyLevels/level=pq-required (0.07s)
+        tlspolicy_test.go:136: counted 0 refused handshakes, want 4
+    --- FAIL: TestDICOMTLSPolicyLevels/level=cnsa (0.06s)
+        tlspolicy_test.go:136: counted 0 refused handshakes, want 6
+--- FAIL: TestDICOMTLSPolicyLevels (0.49s)
+    --- FAIL: TestDICOMTLSPolicyLevels/level=pq-preferred (0.11s)
+        tlspolicy_test.go:136: counted 0 refused handshakes, want 2
+    --- FAIL: TestDICOMTLSPolicyLevels/level= (0.11s)
+        tlspolicy_test.go:136: counted 0 refused handshakes, want 2
+    --- FAIL: TestDICOMTLSPolicyLevels/level=pq-required (0.07s)
+        tlspolicy_test.go:136: counted 0 refused handshakes, want 4
+    --- FAIL: TestDICOMTLSPolicyLevels/level=cnsa (0.06s)
+        tlspolicy_test.go:136: counted 0 refused handshakes, want 6
+--- FAIL: TestDICOMTLSPolicyLevels (0.49s)
+    --- FAIL: TestDICOMTLSPolicyLevels/level=pq-preferred (0.11s)
+        tlspolicy_test.go:136: counted 0 refused handshakes, want 2
+    --- FAIL: TestDICOMTLSPolicyLevels/level= (0.11s)
+        tlspolicy_test.go:136: counted 0 refused handshakes, want 2
+    --- FAIL: TestDICOMTLSPolicyLevels/level=pq-required (0.07s)
+        tlspolicy_test.go:136: counted 0 refused handshakes, want 4
+    --- FAIL: TestDICOMTLSPolicyLevels/level=cnsa (0.06s)
+        tlspolicy_test.go:136: counted 0 refused handshakes, want 6
+--- FAIL: TestDICOMTLSPolicyLevels (0.49s)
+    --- FAIL: TestDICOMTLSPolicyLevels/level=pq-preferred (0.11s)
+        tlspolicy_test.go:136: counted 0 refused handshakes, want 2
+    --- FAIL: TestDICOMTLSPolicyLevels/level= (0.11s)
+        tlspolicy_test.go:136: counted 0 refused handshakes, want 2
+    --- FAIL: TestDICOMTLSPolicyLevels/level=pq-required (0.07s)
+        tlspolicy_test.go:136: counted 0 refused handshakes, want 4
+    --- FAIL: TestDICOMTLSPolicyLevels/level=cnsa (0.06s)
+        tlspolicy_test.go:136: counted 0 refused handshakes, want 6
+--- FAIL: TestDICOMTLSPolicyLevels (0.91s)
+    --- FAIL: TestDICOMTLSPolicyLevels/level=pq-preferred (0.52s)
+        tlspolicy_test.go:136: counted 0 refused handshakes, want 2
+    --- FAIL: TestDICOMTLSPolicyLevels/level= (0.11s)
+        tlspolicy_test.go:136: counted 0 refused handshakes, want 2
+    --- FAIL: TestDICOMTLSPolicyLevels/level=pq-required (0.07s)
+        tlspolicy_test.go:136: counted 0 refused handshakes, want 4
+    --- FAIL: TestDICOMTLSPolicyLevels/level=cnsa (0.06s)
+        tlspolicy_test.go:136: counted 0 refused handshakes, want 6
+FAIL
+== C-widened-test-waits
+PASS
+== A-original-1
+--- FAIL: TestDICOMTLSPolicyLevels (1.68s)
+    --- FAIL: TestDICOMTLSPolicyLevels/level=cnsa (0.18s)
+        tlspolicy_test.go:136: counted 5 refused handshakes, want 6
+--- FAIL: TestDICOMTLSPolicyLevels (1.89s)
+    --- FAIL: TestDICOMTLSPolicyLevels/level=pq-preferred (0.47s)
+        tlspolicy_test.go:136: counted 1 refused handshakes, want 2
+--- FAIL: TestDICOMTLSPolicyLevels (1.25s)
+    --- FAIL: TestDICOMTLSPolicyLevels/level=pq-required (0.22s)
+        tlspolicy_test.go:136: counted 3 refused handshakes, want 4
+--- FAIL: TestDICOMTLSPolicyLevels (1.15s)
+    --- FAIL: TestDICOMTLSPolicyLevels/level=cnsa (0.22s)
+        tlspolicy_test.go:115: cnsa: cipher refusal not logged
+        tlspolicy_test.go:136: counted 5 refused handshakes, want 6
+--- FAIL: TestDICOMTLSPolicyLevels (1.52s)
+    --- FAIL: TestDICOMTLSPolicyLevels/level=pq-required (0.21s)
+        tlspolicy_test.go:136: counted 3 refused handshakes, want 4
+    --- FAIL: TestDICOMTLSPolicyLevels/level=cnsa (0.22s)
+        tlspolicy_test.go:136: counted 5 refused handshakes, want 6
+FAIL
+== A-original-2
+--- FAIL: TestDICOMTLSPolicyLevels (1.97s)
+    --- FAIL: TestDICOMTLSPolicyLevels/level=pq-required (0.24s)
+        tlspolicy_test.go:136: counted 3 refused handshakes, want 4
+FAIL
+== A-original-3
+--- FAIL: TestDICOMTLSPolicyLevels (1.54s)
+    --- FAIL: TestDICOMTLSPolicyLevels/level=pq-required (0.44s)
+        tlspolicy_test.go:136: counted 3 refused handshakes, want 4
+--- FAIL: TestDICOMTLSPolicyLevels (1.03s)
+    --- FAIL: TestDICOMTLSPolicyLevels/level=pq-preferred (0.25s)
+        tlspolicy_test.go:136: counted 1 refused handshakes, want 2
+--- FAIL: TestDICOMTLSPolicyLevels (1.62s)
+    --- FAIL: TestDICOMTLSPolicyLevels/level=cnsa (0.24s)
+        tlspolicy_test.go:136: counted 5 refused handshakes, want 6
+--- FAIL: TestDICOMTLSPolicyLevels (1.67s)
+    --- FAIL: TestDICOMTLSPolicyLevels/level=pq-required (0.29s)
+        tlspolicy_test.go:136: counted 3 refused handshakes, want 4
+FAIL
+== A-original-4
+--- FAIL: TestDICOMTLSPolicyLevels (1.30s)
+    --- FAIL: TestDICOMTLSPolicyLevels/level=cnsa (0.20s)
+        tlspolicy_test.go:136: counted 5 refused handshakes, want 6
+--- FAIL: TestDICOMTLSPolicyLevels (1.33s)
+    --- FAIL: TestDICOMTLSPolicyLevels/level=pq-required (0.19s)
+        tlspolicy_test.go:136: counted 3 refused handshakes, want 4
+--- FAIL: TestDICOMTLSPolicyLevels (1.53s)
+    --- FAIL: TestDICOMTLSPolicyLevels/level= (0.29s)
+        tlspolicy_test.go:136: counted 1 refused handshakes, want 2
+FAIL

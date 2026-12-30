@@ -41,6 +41,7 @@
 | 1.26 | 2026-12-28 | Entries 94 to 97 added afterwards for four decisions of 2026-12-27 that had no entry | Claude, on Patrick Mulcahy's request of 2026-12-28 |
 | 1.27 | 2026-12-28 | Entries 98 to 100 added: remaining scan entries and shared admin password assessed and accepted | Claude, on Patrick Mulcahy's approval of 2026-12-28 |
 | 1.28 | 2026-12-30 | Entry 101 added: user documents for 0.4 and known risks KR-14 and KR-15 approved | Claude, on Patrick Mulcahy's approval of 2026-12-30 |
+| 1.29 | 2026-12-30 | Entries 102 to 104 added: issue #99 and 12 new vulnerabilities accepted for 0.4.0; evidence of the final build approved | Claude, on Patrick Mulcahy's approval of 2026-12-30 |
 
 ## Rules
 
@@ -540,3 +541,13 @@ Source: Patrick Mulcahy on 2026-12-30 (10:37 EST), in a voice call with Claude, 
 | # | Decision | Status | Where applied |
 |---|---|---|---|
 | 101 | The wording of the 0.4 user documents is approved: the manual (`mwl`, `mpps`, limits on production systems, what a passed `move` shows), and the known risks KR-14 (unexplained test failure during validation) and KR-15 (worklist query to a clinical system without TLS), both Medium. It approves no merge, tag, release or signature | Final | `modules/dvt/README.md`, `modules/dvt/KNOWN-RISKS.md`, `risk-management.md` §7, rc.3 release notes |
+
+## Final build of 0.4.0 before the tag (2026-12-30)
+
+Source: Patrick Mulcahy on 2026-12-30 (18:16 UTC), in a text written by Claude in another chat, shown to Patrick Mulcahy and sent with their approval, verbatim: "Approve and merge #142. I accept issue #99 (the LibreDCM test that reads its counter too early) as an open anomaly for LibreDVT 0.4.0, and I accept the 12 newly listed vulnerabilities in the image's Debian packages for 0.4.0. Please record both decisions in PR #142 and merge it into master once its checks pass on that version. If a check fails, don't merge, and say what failed. This covers no tag, signature or release."
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 102 | Issue #99 (the LibreDCM test `TestDICOMTLSPolicyLevels` reads its counter too early) is accepted as an open anomaly for LibreDVT 0.4.0 | Final | 0.4.0 release record, `evidence/v0.4-final/` |
+| 103 | The 12 vulnerabilities in the Debian packages of the image that are new since the rc.3 scan are accepted for 0.4.0. New scan and assessment at each release, as in entries 84 and 98 | Final | `cybersecurity.md`, `evidence/v0.4-final/` |
+| 104 | PR #142 (evidence of the final build, test report, release record) is approved and merged once its checks pass. No tag, signature or release | Final | PR #142 |
