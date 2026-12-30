@@ -24,6 +24,7 @@ is not known to be usable against LibreDVT.
 | KR-06 | Low | LibreDVT cannot connect to a server that accepts only the key exchange SecP384r1MLKEM1024. The test fails although the server may be correct. | Support this group in all connections. |
 | KR-07 | Low | The strictest post-quantum level (`cnsa`) fails wrongly against LibreDCM when LibreDCM uses the TLS policy `cnsa`. | Correct the check together with KR-06. |
 | KR-08 | Low | A client key in OpenSSL's default ML-DSA format is refused with a misleading message. | Accept the format or correct the message. |
+| KR-14 | Medium | During the validation of 0.4.0 the automatic tests failed once in 76 runs. The log did not record which test, so the cause is not known. 67 repeats did not fail. A rare fault in LibreDVT that affects a result cannot be excluded. | Test runs now keep the full log, so a further failure can be traced. Repeat a test before an important decision. |
 
 ## Risks to systems and data
 
@@ -34,6 +35,7 @@ is not known to be usable against LibreDVT.
 | KR-11 | Medium | Everyone uses the same admin password. LibreDVT cannot show who ran a test, deleted a result or accepted this document. | Add user accounts and an audit trail. |
 | KR-12 | Medium | The web interface uses unencrypted HTTP unless a certificate is set up. If it is opened to a network that way, the password can be read. | Require HTTPS for any address other than the local computer. |
 | KR-13 | Low | The container image has 16 known vulnerabilities rated high by their publishers, without a fix in Debian 13 on 2026-12-28. The one in glibc cannot be reached in the image as shipped; LibreDVT does not run the other affected packages. Adding language packages to the image can change this. | Update the image when Debian publishes fixes; check again at each release. |
+| KR-15 | Medium | A worklist query to a clinical system without TLS sends real patient data over the network unencrypted. LibreDVT keeps no patient values from it, but this protects the reports, not the network. | Show a warning, or ask for confirmation, before such a query runs without TLS. |
 
 ## More information
 

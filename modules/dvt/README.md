@@ -12,37 +12,15 @@ LibreDVT is a quality-system tool, not a medical device. Its results are used
 as verification records, so it is validated as a high-risk tool
 (SOP-DEV-QMS-0011). Design file: [`docs/dhf/libredvt/`](../../docs/dhf/libredvt/SRS.md).
 
-> **v0.2 release candidate (0.2.0-rc.1).** Association
-> negotiation and DICOM TLS tests, DICOMweb QIDO-RS, WADO-RS and STOW-RS
-> tests, the web UI, command line, reports and example plans for them are
-> built and verified (cards DVT-0.2/1 to /6, issue #34); see the
-> [release notes](../../docs/releases/libredvt-v0.2.0-rc.1.md) and the
-> [v0.2 plan](../../docs/dhf/libredvt/v0.2-plan.md). Patrick Mulcahy
-> approved the v0.2 tool validation and residual-risk statement on
-> 2026-12-01 and the tag name `libredvt-v0.2.0`; use the v0.2 functions for
-> records or client work once that release is tagged. His decisions on the
-> defaults below are in the
-> [decision log](../../docs/dhf/libredvt/decision-log.md); several TLS and
-> report defaults are kept as they are while he evaluates them further.
+> **This manual describes LibreDVT 0.4.** A function marked v0.2, v0.3 or v0.4
+> was added in that version; the rest is from v0.1. What each version brought is in
+> the release notes in [`docs/releases/`](../../docs/releases/). Decisions on
+> defaults are in the [decision log](../../docs/dhf/libredvt/decision-log.md).
+> Storage Commitment, emulators and certificate management are planned for v0.5.
 >
-> **v0.3 release candidate (0.3.0-rc.1) = post-quantum readiness**
-> (decided 2026-12-11): worker on OpenSSL 3.5, negotiated key-exchange group
-> and certificate algorithms in every TLS report, the `tls_pq` step, the
-> *PQC readiness audit* plans, per-target TLS settings and certificate
-> revocation checking (CRL/OCSP) are built and verified (issue #91); see the
-> [release notes](../../docs/releases/libredvt-v0.3.0-rc.1.md) and the
-> [v0.3 plan](../../docs/dhf/libredvt/v0.3-plan.md). The v0.3 tool
-> validation was approved (wet-signed 2026-12-19, REC-0005) and LibreDVT
-> 0.3.0 was released on 2026-12-21 as the signed tag `libredvt-v0.3.0`.
-> Modality Worklist and MPPS are in v0.4. Storage Commitment, emulators and
-> certificate management are planned for v0.5; see the
-> [v0.4 plan](../../docs/dhf/libredvt/v0.4-plan.md).
-> The sections below describe v0.1 unless they say v0.2 or v0.3.
->
-> **Known limitation (v0.2):** LibreDVT 0.2 does **not** check certificate
-> revocation (CRL/OCSP). A revoked certificate that is otherwise valid
-> passes. State this in the scope of every audit made with 0.2. LibreDVT
-> 0.3 checks revocation (see *Association and TLS tests*).
+> **Audits made with 0.2:** LibreDVT 0.2 did not check certificate revocation
+> (CRL/OCSP), so a revoked certificate that was otherwise valid passed. LibreDVT
+> 0.3 and later check it (see *Association and TLS tests*).
 >
 > **Known defects of LibreDVT 0.3.0, fixed for 0.4:**
 >
@@ -64,14 +42,15 @@ as verification records, so it is validated as a high-risk tool
 > DICOM network as `1.3.6.1.4.1.67686.1.3.1.0.0` / `LIBREDVT_DEV`; released
 > builds send `LIBREDVT_<major>_<minor>` (e.g. `LIBREDVT_0_2`).
 
-## What it does (v0.1)
+## What it does
 
 | Area | What |
 |---|---|
 | Object validation | Files, folders or zip archives are checked with dicom3tools `dciodvfy` (IOD, encoding, VR/VM), pydicom `dicom-validator` (IOD rules from the DICOM standard 2026d) and, across all files, `dcentvfy` (consistent patient/study/series attributes). Non-DICOM files fail. If an engine cannot check a file, the file fails. |
 | Service tests | C-ECHO, C-STORE in each file's own transfer syntax, C-FIND (Study Root), C-MOVE to a built-in Storage SCP with a check that exactly the expected instances come back and their pixel data is byte-identical, and association rejection tests. |
+| Workflow tests (v0.4) | Modality Worklist queries (`mwl`) and Modality Performed Procedure Step (`mpps`); see *Worklist and MPPS tests*. |
 | Test plans | YAML plans with `verifies:` requirement IDs; strict parsing; JUnit XML and self-contained HTML reports; results history. |
-| Safety | Targets are `lab` or `production`; store and move steps only run against `lab`. A target without a class is `production`. |
+| Safety | Targets are `lab` or `production`; steps that write data (such as store, move and `mpps`) only run against `lab`; a worklist query may run against `production` within limits. A target without a class is `production`. |
 
 The engines (dicom3tools, dicom-validator, pydicom, pynetdicom) are
 deliberately **not** the libraries LibreDCM uses, so a bug in LibreDCM's DICOM
@@ -128,14 +107,14 @@ to a file holding it. Unknown fields, inline secrets (`token`, `password`,
 `private_key`) and switches that would turn off certificate checks are
 refused (exit 2).
 
-**v0.2 in progress (DRAFT).** Plans may already contain the v0.2 step types
+Since v0.2, plans may contain the step types
 `associate`, `tls_reject`, `qido`, `wado` and `stow`; they are checked
 strictly and against the target's protocol. `qido`, `wado` and `stow` run
 only against `lab` targets. Configured secrets never appear in reports, stored runs or
 process arguments; if one is found in any output it is replaced by
 `[REDACTED]` and the run fails.
 
-### Association and TLS tests (v0.2, DRAFT)
+### Association and TLS tests (v0.2)
 
 ```yaml
 name: Vendor PACS association and TLS
@@ -209,7 +188,7 @@ targets:
           revocation: require, crl_files: [/pki/lab-inter.crl]}
 ```
 
-### Post-quantum key exchange: `tls_pq` (v0.3, changed in v0.4, DRAFT)
+### Post-quantum key exchange: `tls_pq` (v0.3, changed in v0.4)
 
 ```yaml
 steps:
@@ -268,7 +247,7 @@ dcm4chee-arc-light 5.36.0.
   `tls_policy: cnsa`.
 - Commercial PACS and hardware devices have not been tested.
 
-### DICOMweb tests (v0.2, DRAFT)
+### DICOMweb tests (v0.2)
 
 ```yaml
 # targets.yaml (run -targets targets.yaml)
@@ -311,7 +290,7 @@ loopback host) and recorded as `[REDACTED]` everywhere. Retrieve URLs from
 STOW responses are recorded but never requested. `tls_reject` works on
 DICOMweb targets too.
 
-### Web UI, reports and example plans (v0.2, DRAFT)
+### Web UI, reports and example plans (v0.2)
 
 **Targets page.** Two forms: *DIMSE target* (host, port, AE titles, class,
 and an optional DICOM TLS block) and *DICOMweb target* (base URL, class,
@@ -372,7 +351,7 @@ Choose another target when you run a plan if yours has another name. Run
 audits only against systems you have written permission to test; plans that
 store images need a `lab` target.
 
-### Running a client audit safely (v0.2, DRAFT)
+### Running a client audit safely (v0.2)
 
 LibreDVT can audit another vendor's DICOM or DICOMweb system for a client
 (for example as a Mulcahy.io interoperability or TLS audit). It connects to
@@ -388,9 +367,13 @@ like this:
    `lab` only when it is a test system the client agreed may receive test
    images. Anything else is `production` (the default when no class is
    set): LibreDVT then refuses `store`, `move`, `stow`, `qido` and `wado`.
-   `echo`, `associate`, `tls_reject` and C-FIND still run against
-   production targets, so do not point them at a clinical system unless the
+   It also refuses `mpps`. `echo`, `associate`, `tls_reject`, `tls_pq`, C-FIND
+   and, within limits, `mwl` still run against production targets, so do not point them at a clinical system unless the
    consent says so.
+   A worklist query (`mwl`) on a production system returns **real patient
+   data**. LibreDVT drops the values and does not put them in the report, but
+   without TLS they cross the network unencrypted. Use a target with a `tls`
+   block, or get the client's written agreement to the clear-text query.
 3. **Synthetic data only.** The bundled plans use the public sample images
    in the image (no patient data). Never load real patient files into
    LibreDVT. Ask the client to delete the stored test studies afterwards, or
@@ -458,10 +441,58 @@ steps:
 | `reject` | `calling_aet` and/or `called_aet` | the association is rejected |
 | `store` | `files` | every file gets status Success (target must be `lab`) |
 | `find` | `studies` or `from_store` | every study is returned with a final Success |
-| `move` | `files`, or `studies` + `files`, or `from_store`; `compare_pixels` | final Success, exactly the expected instances received, pixel data and transfer syntax unchanged (target must be `lab`). Fails when the target calls LibreDVT's Storage SCP by another AE title than `LIBRE_DVT_SCP_AE` (v0.4) |
+| `move` | `files`, or `studies` + `files`, or `from_store`; `compare_pixels` | final Success, and exactly the expected instances received (target must be `lab`). With `compare_pixels`, the pixel data must also be identical, and compressed images must keep their transfer syntax. A change between uncompressed transfer syntaxes is noted, not failed, so a pass does not prove that the transfer syntax was kept. Fails when the target calls LibreDVT's Storage SCP by another AE title than `LIBRE_DVT_SCP_AE` (v0.4) |
+
+| `mwl` (v0.4) | see *Worklist and MPPS tests* | every returned item matches the keys, and the expected items are there |
+| `mpps` (v0.4) | see *Worklist and MPPS tests* | the procedure step is created and completed, and the server refuses what it must refuse (target must be `lab`) |
 
 File patterns are relative to the plan file and must each match at least one
 file. Unknown fields or step types reject the whole plan before anything runs.
+
+### Worklist and MPPS tests (v0.4)
+
+```yaml
+name: Worklist and MPPS on a lab system
+target: my-lab-ris
+steps:
+  - {id: worklist, type: mwl,  station_aet: CT1, start_date: today, min_items: 1}
+  - {id: mpps,     type: mpps, final: completed}
+```
+
+**`mwl`** queries the Modality Worklist and checks every returned item against the
+keys you gave.
+
+| Field | Meaning |
+|---|---|
+| `station_aet`, `start_date`, `start_time`, `modality`, `patient_id`, `patient_name`, `performing_physician` | matching keys; at least one is required. `start_date` is `YYYYMMDD`, a range `YYYYMMDD-YYYYMMDD`, or `today` |
+| `expect_items`, `min_items` or `expect_none` | what must come back; one of them is required |
+| `max_items` | the most items allowed, 1 to 1000 (default 100) |
+| `profile: ihe-rad-5` | also checks the return keys of IHE RAD-5 |
+
+On a `production` target the step runs only with `station_aet` and a `start_date` of at
+most 7 days, without `patient_id` or `patient_name`, and with `max_items` of at most
+100. Otherwise it fails and sends nothing. LibreDVT keeps no returned values from a
+production target, only whether each attribute was present, filled and matched.
+**That protects the report, not the network:** without TLS the answer crosses the
+network unencrypted, with real patient data.
+
+**`mpps`** creates a procedure step, completes or discontinues it, and checks that the
+server refuses changes it must refuse. It runs only against `lab` targets.
+
+| Field | Meaning |
+|---|---|
+| `final` | `completed` (default) or `discontinued` |
+| `from_worklist`, `item` | take patient and order from an earlier `mwl` step. Only an item with the test marker is used. Without it LibreDVT makes up a patient and order (see *Test IDs*) |
+| `from_store` | refer to the images of earlier `store` steps (default true) |
+| `phase`, `start` | split the step in two around a `store` |
+| `refusals` | test what the server must refuse (default true) |
+
+If a plan stops early, LibreDVT tries to set a step that is still in progress to
+discontinued. Check the lab system afterwards.
+
+A pass shows what the server answered in that run. It is not proof of IHE conformance.
+For `mpps`, LibreDVT does not read back what the server stored. All rules are in
+[`plan-schema.md`](../../docs/dhf/libredvt/plan-schema.md) §6.1 and §6.2.
 
 ## Settings
 

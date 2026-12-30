@@ -40,6 +40,7 @@
 | 1.25 | 2026-12-28 | Entry 91 added: design reviews done with AI are internal checks. Entries 92 and 93 added afterwards for two earlier decisions that had no entry | Claude, on Patrick Mulcahy's request of 2026-12-28 |
 | 1.26 | 2026-12-28 | Entries 94 to 97 added afterwards for four decisions of 2026-12-27 that had no entry | Claude, on Patrick Mulcahy's request of 2026-12-28 |
 | 1.27 | 2026-12-28 | Entries 98 to 100 added: remaining scan entries and shared admin password assessed and accepted | Claude, on Patrick Mulcahy's approval of 2026-12-28 |
+| 1.28 | 2026-12-30 | Entry 101 added: user documents for 0.4 and known risks KR-14 and KR-15 approved | Claude, on Patrick Mulcahy's approval of 2026-12-30 |
 
 ## Rules
 
@@ -531,3 +532,11 @@ Source: Patrick Mulcahy on 2026-12-28 in this session, verbatim: "I approve both
 | 98 | The 180 scan entries of rc.3 not rated HIGH are accepted for 0.4.0, four C++ flaws that are not ruled out for the DICOM validators included. New scan and assessment at each release | Final | `evidence/v0.4-rc3-scan-assessment/`, `cybersecurity.md` |
 | 99 | DVT-HAZ-021 (shared admin password) is acceptable for 0.4.0 with the operating rule: one responsible person per installation; reports filed as records name the tester; failed runs are filed too; the password is changed when someone leaves | Final | `risk-management.md` §2.3 and §7 |
 | 100 | PR #139 is merged once its checks pass. No tag, release or signature | Final | PR #139 |
+
+## User documents for 0.4 and two more known risks (2026-12-30)
+
+Source: Patrick Mulcahy on 2026-12-30 (10:37 EST), in a voice call with Claude, verbatim: "I approve." It answered: "Do you approve the wording and the two Medium ratings, and should this go up as a draft pull request?" In the call he heard a summary of the changes; the full text was in the chat as a patch file. Merging was not part of the question.
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 101 | The wording of the 0.4 user documents is approved: the manual (`mwl`, `mpps`, limits on production systems, what a passed `move` shows), and the known risks KR-14 (unexplained test failure during validation) and KR-15 (worklist query to a clinical system without TLS), both Medium. It approves no merge, tag, release or signature | Final | `modules/dvt/README.md`, `modules/dvt/KNOWN-RISKS.md`, `risk-management.md` §7, rc.3 release notes |

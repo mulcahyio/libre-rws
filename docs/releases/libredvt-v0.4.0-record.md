@@ -35,7 +35,8 @@ modality and PACS/RIS emulators and certificate management: 0.5.
   ([evidence](../dhf/libredvt/evidence/v0.4-rc3/README.md)). Open: F1, one engine-test
   failure in 76 runs with an unknown cause, accepted 2026-12-28 (entry 89)
 - [x] **P** Known-risks document for 0.4.0, its text and levels approved
-  2026-12-28 (decision-log entry 86)
+  2026-12-28 (decision-log entry 86); KR-14 and KR-15 added and approved
+  2026-12-30 (entry 101)
 - [x] **P** Known vulnerabilities of the image accepted 2026-12-28 (decision-log
   entry 84); assessment in `cybersecurity.md`
   ([evidence](../dhf/libredvt/evidence/v0.4-rc/README.md), F2)
