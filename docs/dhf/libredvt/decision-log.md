@@ -41,6 +41,7 @@
 | 1.26 | 2026-12-28 | Entries 94 to 97 added afterwards for four decisions of 2026-12-27 that had no entry | Claude, on Patrick Mulcahy's request of 2026-12-28 |
 | 1.27 | 2026-12-28 | Entries 98 to 100 added: remaining scan entries and shared admin password assessed and accepted | Claude, on Patrick Mulcahy's approval of 2026-12-28 |
 | 1.28 | 2026-12-30 | Entry 101 added: user documents for 0.4 and known risks KR-14 and KR-15 approved | Claude, on Patrick Mulcahy's approval of 2026-12-30 |
+| 1.29 | 2026-12-30 | Entries 102 to 105 added: issue #99 and 12 new vulnerabilities accepted, independent review deferred, status lines corrected | Claude, on Patrick Mulcahy's decisions of 2026-12-30 |
 
 ## Rules
 
@@ -540,3 +541,16 @@ Source: Patrick Mulcahy on 2026-12-30 (10:37 EST), in a voice call with Claude, 
 | # | Decision | Status | Where applied |
 |---|---|---|---|
 | 101 | The wording of the 0.4 user documents is approved: the manual (`mwl`, `mpps`, limits on production systems, what a passed `move` shows), and the known risks KR-14 (unexplained test failure during validation) and KR-15 (worklist query to a clinical system without TLS), both Medium. It approves no merge, tag, release or signature | Final | `modules/dvt/README.md`, `modules/dvt/KNOWN-RISKS.md`, `risk-management.md` §7, rc.3 release notes |
+
+## Open points of the final 0.4.0 build (2026-12-30)
+
+Source of entries 102, 103 and 105: Patrick Mulcahy on 2026-12-30 (13:08 EST), in a voice call with Claude, verbatim: "Yes to all three." In the call the question was: "accept the Libre DCM timing test failure as a known issue, accept the 12 container vulnerabilities, and fix those outdated lines in a draft pull request before tagging?" A longer version was in the chat.
+
+Source of entry 104: Patrick Mulcahy on 2026-12-30 (10:32 EST), in the same call, verbatim: "Actually, I'm going to push independent review. The idea is just to get this software out into the wild. See if we can get some people using it. Prior to the independent review." When the review is due comes from SOP-DEV-QMS-0002 §6, not from his words.
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 102 | The LibreDCM test `TestDICOMTLSPolicyLevels`, which failed once in the final build (issue #99), is accepted as a known issue for LibreDVT 0.4.0. The test is corrected afterwards | Final | release record, test report |
+| 103 | The 12 vulnerabilities that are new in the scan of the final build are accepted for 0.4.0. New scan and assessment at each release | Final | `cybersecurity.md`, `risk-management.md` §7, `evidence/v0.4-final/` |
+| 104 | LibreDVT 0.4.0 is released before an independent design review. The record of the design review states that no independent reviewer took part. The independent review is still due before the QMS baseline is declared and before any submission | Final | release record, design review record |
+| 105 | The outdated status lines and the parts table of the design documents are corrected before the tag. The merge of that pull request approves the documents for 0.4.0. No tag, release or signature | Final | the seven design documents of LibreDVT |

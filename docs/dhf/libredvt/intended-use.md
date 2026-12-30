@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Document | DHF-DVT-IU |
-| Status | **DRAFT for approval** (written 2026-11-10 by Hermes/Claude from Patrick Mulcahy's request and decisions of 2026-11-09/10; v0.2 additions 2026-11-19 from issue #34, decisions D1–D5; v0.4 additions 2026-12-23 from issue #102, decision log entries 49–62) |
+| Status | **Built and verified for 0.4.0.** Approved for 0.4.0 by the merge of the pull request that changed this line (SOP-DEV-QMS-0001 §5.3; decision-log entry 105). "DRAFT" in the sections below is the state when each was written; UN-15 and UN-16 and other parts for 0.5 stay drafts (written 2026-11-10 by Hermes/Claude from Patrick Mulcahy's request and decisions of 2026-11-09/10; v0.2 additions 2026-11-19 from issue #34, decisions D1–D5; v0.4 additions 2026-12-23 from issue #102, decision log entries 49–62) |
 | Related | `SRS.md`, `risk-management.md`, SOP-DEV-QMS-0011 §2 step 1 (intended use of a QMS tool) |
 
 ## 1. Intended use

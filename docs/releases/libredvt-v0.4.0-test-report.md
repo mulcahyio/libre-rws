@@ -37,11 +37,12 @@ that of the [release record](libredvt-v0.4.0-record.md).
 1. **Failed LibreDCM test** (`TestDICOMTLSPolicyLevels`, issue
    [#99](https://github.com/mulcahyio/libre-rws/issues/99)). The test reads a counter before
    LibreDCM has updated it. The cause is proven, and no product fault was found. LibreDVT does not
-   contain this code. Proposal: accept for 0.4.0, correct the test afterwards.
+   contain this code. Accepted for 0.4.0 on 2026-12-30
+   (decision-log entry 102); the test is corrected afterwards.
 2. **Engine-test failure of rc.3 with an unknown cause** (F1). It did not come back in seven
    complete runs. It stays open as accepted (decision-log entry 89).
 3. **12 new vulnerabilities without a fix** in packages of the image. None can be reached
-   through LibreDVT according to the proposed assessment in the evidence. To be accepted.
+   through LibreDVT according to the assessment in the evidence. Accepted on 2026-12-30 (entry 103).
 
 The other open anomalies are in the [release record](libredvt-v0.4.0-record.md).
 
