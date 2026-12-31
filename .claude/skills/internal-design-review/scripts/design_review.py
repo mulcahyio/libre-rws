@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Runs a design review by three outside AI models. Standard library only.
+"""Runs an Internal Design Review by three outside AI models. Standard library only.
 
 The coordinator (Claude) starts these steps and groups duplicates. The script
 sends the same material to every reviewer, checks the answers, counts the votes
@@ -462,7 +462,7 @@ def cmd_confirm(a):
         need(isinstance(o["accurate"], bool), "accurate must be true or false")
         need(isinstance(o["corrections"], list) and (o["accurate"] or o["corrections"]), "say what is wrong under corrections")
 
-    system = ("You are one of three reviewers of a design review. A coordinator who has no opinion of its own wrote a summary of the panel's results. "
+    system = ("You are one of three reviewers of an Internal Design Review. A coordinator who has no opinion of its own wrote a summary of the panel's results. "
               "Check only whether the summary states the panel's results correctly and neutrally: nothing added, left out, softened or made worse. "
               'Answer with one JSON object: {"accurate": true or false, "corrections": ["..."]}')
     lines = [f"# Summary\n\n{summary}\n\n# Results\n"]
@@ -517,7 +517,11 @@ def cmd_record(a):
     word = {"approve": "Approve", "approve_with_actions": "Approve with actions", "do_not_approve": "Do not approve",
             "agreed": "Agreed", "rejected": "Rejected by all", "open": "Not agreed",
             "met": "Met", "partly": "Partly met", "not_met": "Not met", "cannot_judge": "Can't judge"}
-    head(("TEST RUN, NOT A REVIEW. " if mock else "") + m["title"], 1)
+    name = "Internal Design Review"             # SOP-DEV-QMS-0002 section 6.1: never "design review" alone
+    title = m["title"] if m["title"].startswith(name) else f"{name}: {m['title']}"
+    head(("TEST RUN, NOT A REVIEW. " if mock else "") + title, 1)
+    para("INTERNAL DOCUMENT. This review was made by a panel of AI models. It is not the External Design Review by a human "
+         "third party that SOP-DEV-QMS-0002 section 6 requires, and it doesn't replace it.")
     para("DRAFT, not signed. The decision in section 10 is made by people; the AI panel only advises.")
     head("1. Design under review")
     table(["", ""], [["Design", m["design"]], ["Module", m["module"]], ["Commit", m["commit"]], ["Review", ", ".join(m["review_types"])],

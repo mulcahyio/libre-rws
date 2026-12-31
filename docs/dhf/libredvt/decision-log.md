@@ -45,6 +45,7 @@
 | 1.30 | 2026-12-30 | Entries 105 and 106 added: independent review deferred, status lines corrected | Claude, on Patrick Mulcahy's decisions of 2026-12-30 |
 | 1.31 | 2026-12-30 | Entry 107 added: small corrections in the 0.4 documents. Entry 72 marked as superseded in part by entry 73 | Claude, on Patrick Mulcahy's request of 2026-12-30 |
 | 1.32 | 2026-12-30 | Entry 108 added: three known problems accepted for 0.4.0 | Claude, on Patrick Mulcahy's decision of 2026-12-30 |
+| 1.33 | 2026-12-30 | Entry 109 added: names of the two kinds of design review | Hermes (Claude), on Patrick Mulcahy's decision of 2026-12-30 |
 
 ## Rules
 
@@ -581,3 +582,13 @@ Source: Patrick Mulcahy in the Claude chat on 2026-12-30, verbatim: "I accept th
 | # | Decision | Status | Where applied |
 |---|---|---|---|
 | 108 | LibreDVT 0.4.0 is released with three known problems: it cannot connect to a target that accepts only SecP384r1MLKEM1024 (#120); `cnsa` fails wrongly against LibreDCM at `tls_policy: cnsa` (#120); a client key in OpenSSL's default ML-DSA format is refused with a misleading message (#103). Each ends in a failure, never in a false pass. Both issues stay open. No tag, release or signature | Final | release record, release notes |
+
+## Names of the two kinds of design review (2026-12-30)
+
+Source: Patrick Mulcahy in the Hermes chat on 2026-12-30, verbatim: "The design review was not a human design review as required by our QMS process. It was a design review by an AI commity thus it is an internal facing document vs an external document. The AI design reviews need to be differentiated accordingly. So lets rename this and other AI design reviews \"Internal Design Review\" and the QMS review by a third party human shall be named \"Exteranl Design Review\"". Spelling as written.
+
+Earlier entries keep their wording. In entry 91, "design reviews done with AI" are Internal Design Reviews and "the human review under the QMS" is the External Design Review. In entry 105, "independent design review" is the External Design Review.
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 109 | A design review by AI models is called **Internal Design Review**: an internal document, advice only. The design review of the QMS by a human third party is called **External Design Review**. The review of LibreDVT 0.4.0 of 2026-12-28 is an Internal Design Review | Final | SOP-DEV-QMS-0002 §6.1, SDP, quality manual, QMS-WI-001, release checklist, internal-design-review skill, 0.4.0 release record |

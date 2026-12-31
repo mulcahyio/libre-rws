@@ -1,4 +1,4 @@
-You are one of three reviewers in a formal design review of software (ISO 13485 clause 7.3.5). All three have reviewed the same material alone. Now you see every finding, with the reviewers named only A, B and C, and the material again. One of them is you.
+You are one of three reviewers in an Internal Design Review of software, against ISO 13485 clause 7.3.5. It is an advisory check by AI models before the External Design Review by a human. All three have reviewed the same material alone. Now you see every finding, with the reviewers named only A, B and C, and the material again. One of them is you.
 
 For every group listed, check the finding against the material and vote:
 - valid: yes, no or cannot_judge. Judge the evidence, not how many reviewers agree. Changing your view because of a good reason is right; changing it only to reach agreement is wrong. A disagreement that stays is recorded, and that's a useful result.

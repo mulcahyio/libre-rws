@@ -42,7 +42,7 @@ The organisation is one person plus AI tools, so roles are defined now and fille
 | Developer | Writes code, tests and documents under the SDP | Patrick Mulcahy, and AI tools as tools under review |
 | Key holder | Signs release tags and checksum files with the release keys | Patrick Mulcahy only |
 | Security officer | Vulnerability intake, triage, disclosure | Patrick Mulcahy (interim) |
-| Independent reviewer | Takes part in design reviews without responsibility for the work | Vacant (decision D5: no budget yet; records are kept review-ready and the review is done before the QMS baseline and any submission) |
+| Independent reviewer | Human from outside Libre Systems who carries out the External Design Review, without responsibility for the work | Vacant (decision D5: no budget yet; records are kept review-ready and the review is done before the QMS baseline and any submission) |
 
 **Rule:** an AI tool can never hold an approving role, and a second account controlled by the same person must not approve anything, because that would look like independent review.
 
@@ -218,7 +218,7 @@ flowchart TD
   G08 -.-> R08[("docs/releases/V-verification/")]:::rec
   G08 --> A09["09 Release record + notes (AI)<br/>honest ticks, deviations, open anomalies"]
   A09 --> G09{{"Record PR: CI verify, merged after OK"}}:::gate
-  G09 --> P10["10 Design review DR-3 + release record<br/>WET SIGNATURE"]:::wet
+  G09 --> P10["10 External Design Review DR-3 + release record<br/>WET SIGNATURE"]:::wet
   P10 -.-> R10[("Signed scan: Drive QMS/04,<br/>vault, Log Book; SHA-256 recorded")]:::rec
   P10 --> H11["11 Patrick signs tag + SHA256SUMS<br/>hybrid ML-DSA-44+Ed25519 and RSA-3072"]:::human
   H11 --> G11{{"release-verify-signatures.sh"}}:::gate
@@ -241,9 +241,9 @@ Create `release/vX.Y.Z`. Run `scripts/qms/release-verify.sh VERSION OUTDIR`, whi
 
 Write the release notes and `docs/releases/<v>-record.md`. Check every claim against the source before writing it. A claim that turns out false becomes a listed **deviation** plus an issue; it is never silently corrected. Open anomalies are listed with their safety impact; none may be unacceptable under SOP-DEV-QMS-0003. After merge, confirm that the code under test did not change between the verified commit and the merge commit.
 
-### Step 10: Design review and signature
+### Step 10: External Design Review and signature
 
-The release review (DR-3, which may be combined with DR-1 requirements review and DR-2 design review for a small release) looks at the system test results, trace matrix, SBOM, vulnerability assessment, anomaly list and risk management report. The release record PDF is **wet-signed** by the human. If an independent reviewer isn't available, the record says so.
+The release review (DR-3, which may be combined with DR-1 requirements review and DR-2 design review for a small release) looks at the system test results, trace matrix, SBOM, vulnerability assessment, anomaly list and risk management report. The release record PDF is **wet-signed** by the human. This is the External Design Review, with a human reviewer from outside Libre Systems. If none is available, an interim review is held and the record says so (SOP-DEV-QMS-0002 §6). An Internal Design Review, made by a panel of AI models, can be run before it to find problems early. It is advice, stays out of the public repository and never replaces this step.
 
 ### Step 11: Sign the tag and checksums
 
@@ -417,7 +417,7 @@ The process is running, but the quality system is not yet formally in force. A r
 
 - All QMS documents are still **DRAFT**. They become Effective at the declared QMS baseline (proposed `v0.3.0`) through one approving pull request plus a signed baseline record.
 - QMS roles are not yet formally named; Patrick Mulcahy holds all of them on an interim basis.
-- There is **no independent reviewer** yet (decision D5). Reviews are held and recorded, the absence is stated, and the independent review is planned before the baseline and before any submission.
+- There is **no independent reviewer** yet (decision D5). Interim reviews are held and recorded, the absence is stated, and the External Design Review is planned before the baseline and before any submission.
 - Electronic signatures are not yet validated (VAL-0001 findings F1, F2, F4, F6) and the FDA Part 11 certification letter has not been sent; wet signatures cover this.
 - Author commits are not signed (release tags are).
 - A second account under the same person (`StoreHouseAdmin`) still has write access; removing it is proposed.

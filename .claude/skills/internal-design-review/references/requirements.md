@@ -1,5 +1,7 @@
 # What a design review has to satisfy
 
+The requirements below apply to the External Design Review (human third party, SOP-DEV-QMS-0002 §6.1). The Internal Design Review made with this skill prepares for it and never replaces it.
+
 Sources: ISO 13485:2016 §7.3.5 and §4.2.5, and in this repository SOP-DEV-QMS-0002 §6, `docs/qms/quality-manual.md` (roles), WI-001 step 10 and `docs/qms/release-checklist.md`. If the SOP and this table differ, the SOP wins; tell the user.
 
 | Requirement | How this skill covers it | What people still do |
@@ -13,6 +15,6 @@ Sources: ISO 13485:2016 §7.3.5 and §4.2.5, and in this repository SOP-DEV-QMS-
 | Decision | **Not covered.** The panel gives advice | QA approver decides |
 | Record: design under review, participants with roles, date, items, findings, actions with owners, decision | `record.html` and `record.md` | Complete, sign, and file as below |
 
-Filing: the AI review is an internal check and stays out of the public repository, with its record and all files. The human review is filed as the SOP says: minutes in `docs/dhf/<module>/reviews/DR-<date>.md` through a pull request, the signed PDF in the Drive folder `03 Design Reviews (signed)`, and one issue per action.
+Filing: the Internal Design Review is an internal check and stays out of the public repository, with its record and all files. The External Design Review is filed as the SOP says: minutes in `docs/dhf/<module>/reviews/DR-<date>.md` through a pull request, the signed PDF in the Drive folder `03 Design Reviews (signed)`, and one issue per action.
 
 The three AI services are tools that produce a record. SOP-DEV-QMS-0006 (suppliers) and SOP-DEV-QMS-0011 (tool validation) ask for an entry for each. Check whether they have one, and tell the user if not.
