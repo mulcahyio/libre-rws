@@ -1,9 +1,11 @@
 ---
-name: design-review
-description: Run a formal design review (DR-1 requirements, DR-2 design, DR-3 release) with a panel of three outside AI models (Gemini, ChatGPT and Grok), with Claude only as neutral coordinator, and write the result to a Google Doc ready for signature. Use this whenever the user asks for a design review, release review, DR-1, DR-2 or DR-3, "have the other models review this", a multi-model or independent AI review of a design, release or QMS document, or asks for review minutes for a release, even if they don't name the models.
+name: internal-design-review
+description: Run an Internal Design Review (DR-1 requirements, DR-2 design, DR-3 release) with a panel of three outside AI models (Gemini, ChatGPT and Grok), with Claude only as neutral coordinator, and write the result to a Google Doc ready for signature. It is an internal, advisory check, not the External Design Review by a human third party that the QMS requires. Use this whenever the user asks for an internal design review, an AI design review, a design review, release review, DR-1, DR-2 or DR-3, "have the other models review this", a multi-model or independent AI review of a design, release or QMS document, or asks for review minutes for a release, even if they don't name the models.
 ---
 
-# Design review by a panel of three AI models
+# Internal Design Review by a panel of three AI models
+
+**Names (Patrick Mulcahy, 2026-12-30; SOP-DEV-QMS-0002 §6.1):** a review by AI models is an *Internal Design Review*. The review by a human from outside Libre Systems is the *External Design Review*, and this skill can't do that one. Use the full names in every title, file name, record and message. Don't write "IDR". If the user asks for the External Design Review, say that it needs a human third party and offer this one as preparation.
 
 Three models from three other vendors review the same material alone, vote on each other's findings, and advise. You coordinate. People decide and sign.
 
@@ -19,7 +21,7 @@ Never play a missing reviewer, and never put another Claude model on the panel. 
 
 ## What it can't do
 
-By this QMS an AI tool can never be an approver or the independent reviewer (`docs/qms/quality-manual.md`). So the result is advice plus a record that is ready for signature. Never tell the user that the independent review is done. Read `references/requirements.md` before you start: it maps each requirement to what this skill does and what people still do.
+By this QMS an AI tool can never be an approver or the independent reviewer (`docs/qms/quality-manual.md`). So the result is advice plus a record that is ready for signature. Never tell the user that the independent review or the External Design Review is done. Read `references/requirements.md` before you start: it maps each requirement to what this skill does and what people still do.
 
 ## Steps
 
@@ -80,7 +82,7 @@ Then `design_review.py confirm DIR CONFIG`: the reviewers check the summary. Cor
 ### 8. Record and Google Doc
 
 1. `design_review.py record DIR` writes `record.html` and `record.md`.
-2. Create a Google Doc from `record.html` with the Drive connector (`create_file`, content type `text/html`, title `DR-<date> <design> design review DRAFT`). If two accounts are connected, use the one that owns the QMS folder. Put it in the user's QMS area, not in `03 Design Reviews (signed)`, which is for signed records.
+2. Create a Google Doc from `record.html` with the Drive connector (`create_file`, content type `text/html`, title `DR-<date> <design> Internal Design Review DRAFT`). If two accounts are connected, use the one that owns the QMS folder. Put it in the user's QMS area, not in `03 Design Reviews (signed)`, which is for signed records.
 3. Read the Doc back and compare it with `record.md`: number of findings, votes, tables, empty decision and signature fields. Leave owner, due date, decision and signatures empty.
 4. Don't share the Doc with anyone.
 
@@ -90,4 +92,4 @@ Give the user the link, the panel's advice in one line, the counts (agreed, reje
 
 ## Keep the evidence
 
-`DIR` holds the packet, every prompt, the raw replies, the votes and the model versions. The record is worth little without it. **Never put it, the record or the panel's results into the repository, an issue or a pull request:** the repository is public, and AI reviews are internal checks (Patrick Mulcahy, 2026-12-28). Keep them in the private QMS area of Drive. Only the human review under the QMS goes into the repository. Ask where to file the folder before a temporary machine goes away.
+`DIR` holds the packet, every prompt, the raw replies, the votes and the model versions. The record is worth little without it. **Never put it, the record or the panel's results into the repository, an issue or a pull request:** the repository is public, and AI reviews are internal checks (Patrick Mulcahy, 2026-12-28). Keep them in the private QMS area of Drive. Only the External Design Review goes into the repository. Ask where to file the folder before a temporary machine goes away.

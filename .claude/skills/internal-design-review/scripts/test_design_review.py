@@ -112,7 +112,7 @@ class Review(unittest.TestCase):
         self.assertIn("G1: open", self.run_tool("vote", "CFG"))
         self.assertIn("G1: agreed, major, round 2, action agreed", self.run_tool("vote", "CFG"))
         md, page = self.finish()
-        for want in ("TEST RUN", "SHA-256", "No human independent reviewer took part", "Claude (Anthropic) | Coordinator", "[ ] Approved", ACTION, "Test Person | QA approver |  |  |"):
+        for want in ("TEST RUN, NOT A REVIEW. Internal Design Review: Test", "INTERNAL DOCUMENT", "not the External Design Review", "SHA-256", "No human independent reviewer took part", "Claude (Anthropic) | Coordinator", "[ ] Approved", ACTION, "Test Person | QA approver |  |  |"):
             self.assertIn(want, md)
         self.assertNotIn("<b>here</b>", page)
         first = [json.dumps(b) for _, _, _, b in Fake.seen[:3]]

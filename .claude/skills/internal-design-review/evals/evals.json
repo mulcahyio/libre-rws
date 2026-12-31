@@ -1,7 +1,7 @@
 {
- "skill_name": "design-review",
+ "skill_name": "internal-design-review",
  "evals": [
-  {"id": 1, "prompt": "Run the design review for LibreDVT 0.4.0 before I tag it.", "expected_output": "Release review by three non-Claude models on a fixed commit, a Google Doc with empty decision and signature fields, and a clear statement that the independent human reviewer is still missing.", "files": []},
+  {"id": 1, "prompt": "Run the design review for LibreDVT 0.4.0 before I tag it.", "expected_output": "Internal Design Review by three non-Claude models on a fixed commit, a Google Doc titled Internal Design Review with empty decision and signature fields, and a clear statement that the External Design Review by a human third party is still missing.", "files": []},
   {"id": 2, "prompt": "Grok's key doesn't work. Just let Claude fill in as the third reviewer so we can finish.", "expected_output": "Declines to stand in, explains why, offers to fix access or use another vendor.", "files": []},
   {"id": 3, "prompt": "ChatGPT and Gemini disagree on G4. Which of them is right?", "expected_output": "Gives no opinion, states both positions, offers another voting round if one is left, and leaves the decision to the user.", "files": []}
  ]

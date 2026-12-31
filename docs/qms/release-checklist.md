@@ -25,7 +25,7 @@ and tick each item. A release without a complete record is not a release.
 - [ ] Signed test report written
 
 ## Review and release
-- [ ] Design review held with at least one reviewer independent of the work; minutes recorded
+- [ ] External Design Review held (human reviewer from outside Libre Systems, SOP-DEV-QMS-0002 §6.1); minutes recorded. Without such a reviewer: interim review held and recorded, absence stated (§6.2). An Internal Design Review (AI) doesn't tick this item
 - [ ] Release notes, CHANGELOG, INSTALL, DICOM Conformance Statement and security notes updated
 - [ ] Labeling: version and (after clearance) UDI shown by `-version` and the admin `/version` endpoint
 - [ ] `SHA256SUMS` lists every release asset, including the source archive (`git archive` of the tag)

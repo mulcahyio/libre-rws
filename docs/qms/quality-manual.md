@@ -86,14 +86,15 @@ for independent review).
 | **Management representative** | Ensures the QMS is established, maintained and reported on; reports to top management; promotes regulatory awareness (ISO 13485 §5.5.2) | To be named (interim: Patrick Mulcahy) |
 | **QA approver** | Approves controlled documents, release records, CAPA closure, supplier approvals | To be named (interim: Patrick Mulcahy) |
 | **Developer** | Implements changes under the SDP; writes and runs tests; maintains design files | Patrick Mulcahy; AI coding tools (Claude via Hermes / Claude Code) as tools under human review |
-| **Independent reviewer** | Takes part in design reviews and internal audits without responsibility for the work reviewed (ISO 13485 §7.3.5, §8.2.4) | Vacant: external consultant when budget allows |
+| **Independent reviewer** | Human from outside Libre Systems. Carries out the External Design Review (SOP-DEV-QMS-0002 §6.1) and takes part in internal audits without responsibility for the work reviewed (ISO 13485 §7.3.5, §8.2.4) | Vacant: external consultant when budget allows |
 | **Security officer** | Vulnerability intake, triage, coordinated disclosure, SBOM review (SOP-DEV-QMS-0010) | To be named (interim: Patrick Mulcahy) |
 | **Complaint handler** | Receives, records and evaluates complaints; MDR decisions with top management (SOP-DEV-QMS-0005) | To be named (interim: Patrick Mulcahy) |
 
 **AI tools** may draft code, documents and records. Their output is treated
 as tool output: the PR records which tool produced it and a human reviews
 and approves it. An AI tool can never be an approver or the independent
-reviewer (SDP §4.1).
+reviewer (SDP §4.1). A design review by AI models is called an Internal Design
+Review and is advice only (SOP-DEV-QMS-0002 §6.1).
 
 ## 6. Process map
 

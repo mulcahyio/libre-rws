@@ -14,6 +14,9 @@ QMS and retrospective design-file work for LibreDCM (Kanban board
 LibreDCM's behaviour unless stated.
 
 ### Added
+- **QMS: two names for two kinds of design review.** A review by a panel of AI models is an
+  Internal Design Review: advice, kept internal. The design review that the QMS requires, by a
+  human from outside Libre Systems, is the External Design Review (SOP-DEV-QMS-0002 §6.1).
 - **LibreDVT: user documents brought up to date for 0.4.** The manual describes the
   `mwl` and `mpps` steps, their limits on production systems, and what a passed
   `move` step shows about the transfer syntax. Two known risks are new: one

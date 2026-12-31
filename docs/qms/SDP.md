@@ -73,9 +73,10 @@ the unit at which design reviews, system testing and design transfer happen
 4. **Pull request** with every template section filled in.
 5. **Gates**: CI `verify` job green (vet, race tests, fork and client-copy
    tests, gosec, govulncheck, SBOM, trace check, user-need check, link
-   check), and approval by a human reviewer. For design reviews at
-   milestones, at least one reviewer is independent of the work being
-   reviewed (QMSR / ISO 13485 §7.3.5).
+   check), and approval by a human reviewer. The design review at a
+   milestone is the External Design Review, with a human reviewer from
+   outside Libre Systems (SOP-DEV-QMS-0002 §6.1; QMSR / ISO 13485 §7.3.5).
+   An Internal Design Review by AI models is advice and doesn't replace it.
 6. **Merge** (squash or merge commit; history is never rewritten on shared
    branches).
 
