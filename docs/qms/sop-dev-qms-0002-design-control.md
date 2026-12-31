@@ -98,8 +98,9 @@ is available (decision D5) reviews are held by the module lead and the QA
 approver and recorded, the absence is stated in the record, and the External
 Design Review is done retrospectively before any regulatory submission, for
 example to FDA.** The QMS baseline can be declared without it; the baseline
-record then names the reviews that are still missing. Such an interim review is not called an External
-Design Review, and an Internal Design Review doesn't count as one.
+record then names the reviews that are still missing. Such an interim review
+is not called an External Design Review, and an Internal Design Review doesn't
+count as one.
 
 ## 7. Design verification (§7.3.6)
 
