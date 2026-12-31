@@ -1,6 +1,6 @@
 # LibreDVT 0.4.0 release notes
 
-**DRAFT for approval.** Based on the notes of rc.3; prepared 2026-12-31 by Hermes (Claude).
+Approved by Patrick Mulcahy on 2026-12-31. Prepared by Hermes (Claude) from the notes of rc.3.
 Tag `libredvt-v0.4.0`, commit `7a9e0be`. LibreDVT is a quality-system tool (high risk), **not a
 medical device** and not for clinical use. No independent reviewer took part in its design review.
 Evidence: [release image](../dhf/libredvt/evidence/v0.4-release/README.md),

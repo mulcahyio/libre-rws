@@ -88,7 +88,7 @@ modality and PACS/RIS emulators and certificate management: 0.5.
   which is still due before the QMS baseline and before any submission (SOP-DEV-QMS-0002 §6; see
   entry 110). The Internal Design
   Review of 2026-12-28 (AI panel) is advice and doesn't tick this item (entry 109)
-- [ ] Release notes, CHANGELOG section 0.4.0, security notes. Written, wait for approval:
+- [x] Release notes, CHANGELOG section 0.4.0, security notes: approved 2026-12-31,
   [`libredvt-v0.4.0.md`](libredvt-v0.4.0.md). The conformance statement is
   version 0.5 (approved, entry 81)
 - [x] `libredvt version` shows 0.4.0; associations show `LIBREDVT_0_4` (image from the tag)
