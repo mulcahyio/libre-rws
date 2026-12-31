@@ -79,7 +79,9 @@ modality and PACS/RIS emulators and certificate management: 0.5.
 - [ ] Image of the release saved with its SHA-256
 - [ ] Not applicable, LibreDCM only: PostgreSQL and S3 suites, cluster
   failover, NATS outage, installer upgrade
-- [ ] **P** Test report signed. Written: [draft](libredvt-v0.4.0-test-report.md)
+- [x] **P** [Test report](libredvt-v0.4.0-test-report.md) signed 2026-12-30, outcome "Approved"
+  (DVT-REC-0.4.0-TEST v1.2, REC-0007 in the [records index](../qms/records-index.md)). The report
+  file keeps its "DRAFT" line, because the signed record cites its SHA-256
 
 ## Review and release
 
