@@ -1,10 +1,12 @@
 # LibreDVT 0.4.0 release record
 
-**DRAFT, not a release.** Prepared 2026-12-27 by Claude from the
+**Released.** The signed release record is DVT-REC-0.4.0-RELEASE v1.0 (REC-0009 in the
+[records index](../qms/records-index.md)); this file is its checklist. Prepared 2026-12-27 by Claude from the
 [release checklist](../qms/release-checklist.md) for the scope of decision-log
 entry 79. Updated 2026-12-30 with the final build before the tag (`master` `746f7d8`,
 [evidence](../dhf/libredvt/evidence/v0.4-final/README.md)). Tagged on 2026-12-31;
-the release image is built from the tag ([evidence](../dhf/libredvt/evidence/v0.4-release/README.md)). Not published yet.
+the release image is built from the tag ([evidence](../dhf/libredvt/evidence/v0.4-release/README.md)). Published on GitHub
+on 2026-12-31.
 rc.1 to rc.3 and the final build were made for validation only. A tick means done and checked;
 "final build" means checked on `746f7d8`. If the tag is on a later commit, that
 commit may add documents only, or the checks are repeated. **P** marks what only Patrick Mulcahy can do.
@@ -46,7 +48,7 @@ modality and PACS/RIS emulators and certificate management: 0.5.
   ([evidence](../dhf/libredvt/evidence/v0.4-rc/README.md), F2)
 - [x] **P** The 12 vulnerabilities that are new since the rc.3 scan accepted 2026-12-30
   (decision-log entry 103). None has a fix; assessment in the [evidence](../dhf/libredvt/evidence/v0.4-final/README.md)
-- [x] CBOM, made again at the tag: 0 problems, identical to the final build. To be attached to the release
+- [x] CBOM, made again at the tag: 0 problems, identical to the final build. Attached to the release
 - [x] Open anomalies reviewed, each with a safety assessment (table below). **P** accepted
   those that are not fixed (2026-12-28 and 2026-12-30, decision-log entries 89, 102 and 108)
 - [x] Base images pinned by digest: yes for `Dockerfile.dvt`. Go version of the final
@@ -94,20 +96,23 @@ modality and PACS/RIS emulators and certificate management: 0.5.
 - [x] `SHA256SUMS` over every asset, source archive included. This record is signed later and is indexed with
   its own SHA-256, as for 0.3.0
 - [x] **P** Tag `libredvt-v0.4.0` signed 2026-12-31 (tag object `05605c2`)
-- [ ] **P** `SHA256SUMS` signed (`release-sign.sh sums`)
-- [ ] Both signatures checked, output saved here. Tag: `GOOD tag libredvt-v0.4.0`, key
+- [x] **P** `SHA256SUMS` signed 2026-12-31 with the hybrid and the RSA-3072 key (`release-sign.sh sums`)
+- [x] Signatures checked. `SHA256SUMS`: `GOOD RSA-3072 signature`, key
+  `SHA256:3WES4pGhYZdIp/jn/LwXaoH1JQKRs3bN4qjeViUnZic`, and `GOOD ML-DSA-44+Ed25519 signature`, same key as the tag. Tag: `GOOD tag libredvt-v0.4.0`, key
   `SHA256:ppVmX+7TkhzJSYGrykdXMa5nRHiRrI9nXrP+qEGibhE`, checked locally and in a fresh clone
 - [x] **P** Signed tag pushed 2026-12-31 (decision-log entry 113)
-- [ ] **P** GitHub release with SBOM, CBOM, `SHA256SUMS`,
-  signatures and this record
-- [ ] Downloaded assets checked again
-- [ ] **P** This record approved (signature)
+- [x] **P** [GitHub release](https://github.com/mulcahyio/libre-rws/releases/tag/libredvt-v0.4.0) published
+  2026-12-31 06:28 UTC with source archive, SBOM, CBOM, scan report, `SHA256SUMS` and both signatures.
+  The signed record (REC-0009) is attached as a separate file
+- [x] Downloaded assets checked again 2026-12-31: signatures good, all SHA-256 match, source archive equal
+  to the tag
+- [x] **P** Release record signed 2026-12-31, outcome "Approved" (REC-0009)
 
 ## After release
 
 - [ ] Artifacts archived
 - [ ] Offline mirror made and logged in the records index
-- [ ] Vault note updated
+- [x] Vault note updated
 
 ## Open anomalies
 
