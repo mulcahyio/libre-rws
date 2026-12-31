@@ -46,6 +46,7 @@
 | 1.31 | 2026-12-30 | Entry 107 added: small corrections in the 0.4 documents. Entry 72 marked as superseded in part by entry 73 | Claude, on Patrick Mulcahy's request of 2026-12-30 |
 | 1.32 | 2026-12-30 | Entry 108 added: three known problems accepted for 0.4.0 | Claude, on Patrick Mulcahy's decision of 2026-12-30 |
 | 1.33 | 2026-12-30 | Entry 109 added: names of the two kinds of design review | Hermes (Claude), on Patrick Mulcahy's decision of 2026-12-30 |
+| 1.34 | 2026-12-31 | Entries 110 and 111 added from the signed design review of 0.4.0 (REC-0008) | Hermes (Claude) |
 
 ## Rules
 
@@ -592,3 +593,12 @@ Earlier entries keep their wording. In entry 91, "design reviews done with AI" a
 | # | Decision | Status | Where applied |
 |---|---|---|---|
 | 109 | A design review by AI models is called **Internal Design Review**: an internal document, advice only. The design review of the QMS by a human third party is called **External Design Review**. The review of LibreDVT 0.4.0 of 2026-12-28 is an Internal Design Review | Final | SOP-DEV-QMS-0002 §6.1, SDP, quality manual, QMS-WI-001, release checklist, internal-design-review skill, 0.4.0 release record |
+
+## Interim design review of 0.4.0 (2026-12-30)
+
+Source: Patrick Mulcahy, by hand in the signed minutes DVT-REC-0.4.0-REVIEW v1.0 (REC-0008, [copy](reviews/DR-2026-12-30.md)). On action 8, "Find a third-party reviewer and hold the External Design Review", he marked "Change" and wrote "Action #8 External Design Review not required at this stage" and "Action #8 External Design Review will be pushed until FDA clearance is started. TBD".
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 110 | The External Design Review is not required at this stage and is postponed until FDA clearance is started; date to be determined. SOP-DEV-QMS-0002 §6 also requires it before the QMS baseline is declared; that stays in force until the SOP is changed | Final for the release of 0.4.0; timing against the SOP open | 0.4.0 release record, `reviews/DR-2026-12-30.md` |
+| 111 | The design review of LibreDVT 0.4.0 has the outcome "Approved": 0.4.0 can go on to the signed tag. The open points are accepted, and the interim defaults of entries 17, 21, 22 and 23 are kept for 0.4.0. No tag or release | Final | 0.4.0 release record |
