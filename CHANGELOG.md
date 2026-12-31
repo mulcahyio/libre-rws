@@ -1027,6 +1027,9 @@ LibreDCM's behaviour unless stated.
   behaviour change: the example configuration decodes identically with both.
 
 ### Fixed
+- **LibreDCM test `TestDICOMTLSPolicyLevels`** no longer fails now and then (#99). It read the counter of
+  refused TLS connections before LibreDCM had updated it; it now waits for the count and still requires the
+  exact number. Test only, no change to LibreDCM.
 - **LibreDCM: development builds with a version number are told apart from
   releases.** A build such as `0.4.0-dev`, or one with commits after the tag,
   identified itself as `LIBREDCM_0_4` in associations and in the File Meta of
