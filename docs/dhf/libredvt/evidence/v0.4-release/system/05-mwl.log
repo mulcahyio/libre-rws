@@ -1,0 +1,39 @@
+commit 7a9e0be2b8f36db68624833b6ebf738c88151e6c, uncommitted files: 0, 2026-12-31T05:24:54Z
+image libre/dvt:0.4.0 sha256:49687f9d3ddf4ee13efd43df18066a4052e51e7bb9c33ae1599770520d261a91
+image dvt-rc-dcmtk-trixie sha256:2f7acefcf8b1128ce2194cfac298a48633d56f7217e053713a7220ef7abc7077
+image orthancteam/orthanc:26.11.1@sha256:25738bcd515926ac8d33cacf09729a410a32c0a65d6cb8e61bd86fce81a4cd30 sha256:25738bcd515926ac8d33cacf09729a410a32c0a65d6cb8e61bd86fce81a4cd30
+$dcmtk: wlmscpfs v3.6.9 2024-12-11 $
+== wlmscpfs
+wl-day: exit 0, as stated: yes
+wl-range: exit 0, as stated: yes
+wl-patient: exit 0, as stated: yes
+wl-none: exit 0, as stated: yes
+wl-none-minimum: exit 1, as stated: yes
+wl-wrong-item: exit 1, as stated: yes
+wl-limit: exit 1, as stated: yes
+wl-prod-masked: exit 0, as stated: yes
+wl-prod-refused: exit 1, as stated: yes
+== wlmscpfs without -csk: text without its character set must fail
+wl0-no-charset: exit 1, as stated: yes
+== Orthanc: the return-key check must fail and name what is missing
+ort-day: exit 1, as stated: yes
+ort-prod-masked: exit 1, as stated: yes
+== returned values in the artefacts
+wl-prod-masked: in 0 files
+ort-prod-masked: in 0 files
+wl-day (lab, negative control): in 2 files
+Orthanc: AdmissionID absent
+Orthanc: Allergies absent
+Orthanc: ConfidentialityConstraintOnPatientDataDescription absent
+Orthanc: CurrentPatientLocation absent
+Orthanc: MedicalAlerts absent
+Orthanc: PatientState absent
+Orthanc: PatientTransportArrangements absent
+Orthanc: PregnancyStatus absent
+Orthanc: ReferencedPatientSequence absent
+Orthanc: ReferencedStudySequence absent
+Orthanc: RequestedProcedurePriority absent
+Orthanc: ScheduledProcedureStepSequence.ScheduledProcedureStepLocation absent
+Orthanc: ScheduledProcedureStepSequence.ScheduledStationName absent
+Orthanc: SpecialNeeds absent
+not as stated: 0
