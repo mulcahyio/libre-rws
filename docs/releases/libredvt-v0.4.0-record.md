@@ -1,11 +1,12 @@
 # LibreDVT 0.4.0 release record
 
-**DRAFT until signed.** Prepared 2026-12-27 by Claude from the
+**Released.** The signed release record is DVT-REC-0.4.0-RELEASE v1.0 (REC-0009 in the
+[records index](../qms/records-index.md)); this file is its checklist. Prepared 2026-12-27 by Claude from the
 [release checklist](../qms/release-checklist.md) for the scope of decision-log
 entry 79. Updated 2026-12-30 with the final build before the tag (`master` `746f7d8`,
 [evidence](../dhf/libredvt/evidence/v0.4-final/README.md)). Tagged on 2026-12-31;
 the release image is built from the tag ([evidence](../dhf/libredvt/evidence/v0.4-release/README.md)). Published on GitHub
-on 2026-12-31. This record is not signed yet.
+on 2026-12-31.
 rc.1 to rc.3 and the final build were made for validation only. A tick means done and checked;
 "final build" means checked on `746f7d8`. If the tag is on a later commit, that
 commit may add documents only, or the checks are repeated. **P** marks what only Patrick Mulcahy can do.
@@ -102,16 +103,16 @@ modality and PACS/RIS emulators and certificate management: 0.5.
 - [x] **P** Signed tag pushed 2026-12-31 (decision-log entry 113)
 - [x] **P** [GitHub release](https://github.com/mulcahyio/libre-rws/releases/tag/libredvt-v0.4.0) published
   2026-12-31 06:28 UTC with source archive, SBOM, CBOM, scan report, `SHA256SUMS` and both signatures.
-  The signed record is attached after its signature
+  The signed record (REC-0009) is attached as a separate file
 - [x] Downloaded assets checked again 2026-12-31: signatures good, all SHA-256 match, source archive equal
   to the tag
-- [ ] **P** This record approved (signature)
+- [x] **P** Release record signed 2026-12-31, outcome "Approved" (REC-0009)
 
 ## After release
 
 - [ ] Artifacts archived
 - [ ] Offline mirror made and logged in the records index
-- [ ] Vault note updated
+- [x] Vault note updated
 
 ## Open anomalies
 
