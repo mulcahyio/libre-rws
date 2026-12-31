@@ -102,6 +102,25 @@ func TestDICOMTLSPolicyLevels(t *testing.T) {
 			if want == "" {
 				want = "pq-preferred"
 			}
+			// The client sees a refusal before the server has logged and counted
+			// it (issue #99): wait for the last count, then for any surplus one.
+			sum := func(class string) float64 {
+				var s float64
+				for _, m := range gatherMetrics(t, n.reg)["libre_tls_connections_total"].GetMetric() {
+					lab := map[string]string{}
+					for _, lp := range m.GetLabel() {
+						lab[lp.GetName()] = lp.GetValue()
+					}
+					if lab["endpoint"] == "dicom" && lab["class"] == class {
+						s += m.GetCounter().GetValue()
+					}
+				}
+				return s
+			}
+			for end := time.Now().Add(5 * time.Second); int(sum("refused")) < refused && time.Now().Before(end); {
+				time.Sleep(20 * time.Millisecond)
+			}
+			time.Sleep(100 * time.Millisecond)
 			log := waitLog(t, buf, fmt.Sprintf("tls_policy=%s", want))
 			if c.accept[offerP384.name] && !strings.Contains(log, "msg=\"DICOM TLS connection\"") {
 				t.Error("no DICOM TLS connection log line")
@@ -115,20 +134,6 @@ func TestDICOMTLSPolicyLevels(t *testing.T) {
 				t.Error("cnsa: cipher refusal not logged")
 			}
 			// Counted: every accepted connection by group/class, every refused one as refused.
-			mfs := gatherMetrics(t, n.reg)
-			sum := func(class string) float64 {
-				var s float64
-				for _, m := range mfs["libre_tls_connections_total"].GetMetric() {
-					lab := map[string]string{}
-					for _, lp := range m.GetLabel() {
-						lab[lp.GetName()] = lp.GetValue()
-					}
-					if lab["endpoint"] == "dicom" && lab["class"] == class {
-						s += m.GetCounter().GetValue()
-					}
-				}
-				return s
-			}
 			if got := sum("hybrid") + sum("classical"); int(got) != accepted {
 				t.Errorf("counted %v accepted connections, want %d", got, accepted)
 			}
