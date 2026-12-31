@@ -1,0 +1,69 @@
+sha256:49687f9d3ddf4ee13efd43df18066a4052e51e7bb9c33ae1599770520d261a91 [dvt-xc:new libre/dvt:0.4.0] 492361792
+sha256:11a7e808aa2f92c4a1530a9cb60c8a074a1bf66b2f1c73c7ff27af9f0ed17e59 [libre/dvt:0.3.0] 468083622
+sha256:0772f78f8ed013d3726affc07e80fe1c4d624463a98d004a8aa758a365b2f7c1 [dvt-xc:old] 468424688
+sha256:f170465d87999ca8f74bae83499f26c1fb40e9082868532ec847a411ced9bcd1 [libre/dcm:dvt-0.4-final] 73813241
+sha256:c44b0a0de76852d1d823759c9ae883e85304b2227be8c91c6651f3edbe9d9bdb [rws-e2e-dcmtk:latest] 222223578
+sha256:f5bdfd070ce055e7699e4870fad1850275783e68b659b72c1e1a8a1d9cfb6db3 [dvt-rc-dcmtk-trixie:latest] 173981129
+sha256:4a56450129e4ee02cb823d75a8fc925f5b16c7b82ad935f30818d2d952a2964e [dvt-xc-dcmtk:latest] 373362985
+LibreDVT 0.4.0
+LibreDVT 0.3.0
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+libssl3t64:amd64	3.5.10-1~deb13u1
+openssl	3.5.10-1~deb13u1
+openssl-provider-legacy	3.5.10-1~deb13u1
+[('dicom-validator', '0.9.0'), ('dicom3tools', '20260927'), ('lxml', '6.1.3'), ('pydicom', '3.0.2'), ('pynetdicom', '3.0.4'), ('pyparsing', '3.3.3')]
+dcb35982fb60949ec992ae183f70319f4dc07318bedfe58848b1d6584f1a77ee  /usr/local/bin/libredvt
+a40146bb126e5a0be7146b4a9d00ca20b2b8e7a8e92b188666babcd474703c2f  /opt/libredvt/worker/libredvt_worker.py
+Unable to find image 'golang:1.27.5-bookworm' locally
+1.27.5-bookworm: Pulling from library/golang
+4f4fb700ef54: Pulling fs layer
+7a0f09ed50fc: Pulling fs layer
+947a1ddac059: Pulling fs layer
+9dfc3a0a0d85: Pulling fs layer
+690722e8f1df: Pulling fs layer
+211ab87b9353: Pulling fs layer
+ed3691e25b33: Pulling fs layer
+690722e8f1df: Already exists
+4f4fb700ef54: Already exists
+4f4fb700ef54: Pull complete
+9dfc3a0a0d85: Download complete
+7a0f09ed50fc: Download complete
+7a0f09ed50fc: Pull complete
+211ab87b9353: Download complete
+e2da48279207: Download complete
+8e0f7e80abc1: Download complete
+ed3691e25b33: Download complete
+947a1ddac059: Download complete
+947a1ddac059: Pull complete
+ed3691e25b33: Pull complete
+211ab87b9353: Pull complete
+690722e8f1df: Pull complete
+9dfc3a0a0d85: Pull complete
+Digest: sha256:d545147393d9f53226bb60624f0f53a6173493c9d3eb456ec800e15b9152036e
+Status: Downloaded newer image for golang:1.27.5-bookworm
+/l: go1.27.5
+libc-bin	2.41-12+deb13u6
+libc6:amd64	2.41-12+deb13u6
+env: {'LANG': 'C.UTF-8'}
+'' -> b'C.UTF-8' MB_CUR_MAX 6
+'C' -> b'C' MB_CUR_MAX 1
+'C.UTF-8' -> b'C.UTF-8' MB_CUR_MAX 6
+'he_IL' -> None MB_CUR_MAX 6
+'he_IL.CP1255' -> None MB_CUR_MAX 6
+'yi_US' -> None MB_CUR_MAX 6
+'yi_US.CP1255' -> None MB_CUR_MAX 6
+'vi_VN.CP1258' -> None MB_CUR_MAX 6
+'he_IL.UTF-8' -> None MB_CUR_MAX 6
+locale files: ['/usr/lib/locale/C.utf8'] charmaps: False gconv: ['/usr/lib/x86_64-linux-gnu/gconv/CP1255.so']
+pass with warnings /opt/libredvt/plans/fixtures/ct_explicit_le.dcm
+    warning dciodvfy        PatientWeight(0010,1030)[1] Value is zero
+    warning dciodvfy        Laterality(0020,0060) is only permitted to be empty when actually unknown; should be absent (not empty) if an unpaired body part, and have a value if a paired body part
+    warning dicom-validator (FFFC,FFFC) Module General: (FFFC,FFFC) (Data Set Trailing Padding) is unexpected
+verdict: pass with warnings (1 files, 0 errors, 3 warnings, 0 engine errors)
+target: s (scp:11112, called AE SCP, calling AE LIBREDVT, class lab)
+passed   e                        echo      C-ECHO status 0x0000 (Success)
+verdict: pass (identity)
+D: Our Implementation Class UID:      1.2.276.0.7230010.3.0.3.6.9
+D: Our Implementation Version Name:   OFFIS_DCMTK_369
+D: Their Implementation Class UID:    1.3.6.1.4.1.67686.1.3.1.0.4
+D: Their Implementation Version Name: LIBREDVT_0_4

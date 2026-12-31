@@ -1163,6 +1163,17 @@ LibreDCM's behaviour unless stated.
   Trivy 0 fixed HIGH/CRITICAL in `libre/dvt`. Trace: 34 of 34 DVT
   requirements verified.
 
+## LibreDVT 0.4.0 (tag of 2026-12-31)
+
+Quality-system tool, not a medical device. Notes:
+[docs/releases/libredvt-v0.4.0.md](docs/releases/libredvt-v0.4.0.md). The details are in the LibreDVT 0.4
+entries under *Unreleased*, which stay there because LibreDCM and Libre WT are not part of this release.
+
+- New `mwl` and `mpps` steps, test-ID settings, known-risks document with a warning after login, DICOM
+  conformance statement.
+- `tls_pq`: finds more servers that still accept classical key exchange, and fails when the server
+  rejects the client certificate. **Repeat saved `tls_pq` runs of 0.3.0.**
+
 ## LibreDCM 0.2.0-beta.1 (2026-11-09)
 
 First release made under the QMS process (docs/qms/release-checklist.md).
