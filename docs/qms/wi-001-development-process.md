@@ -42,7 +42,7 @@ The organisation is one person plus AI tools, so roles are defined now and fille
 | Developer | Writes code, tests and documents under the SDP | Patrick Mulcahy, and AI tools as tools under review |
 | Key holder | Signs release tags and checksum files with the release keys | Patrick Mulcahy only |
 | Security officer | Vulnerability intake, triage, disclosure | Patrick Mulcahy (interim) |
-| Independent reviewer | Human from outside Libre Systems who carries out the External Design Review, without responsibility for the work | Vacant (decision D5: no budget yet; records are kept review-ready and the review is done before the QMS baseline and any submission) |
+| Independent reviewer | Human from outside Libre Systems who carries out the External Design Review, without responsibility for the work | Vacant (decision D5: no budget yet; records are kept review-ready and the review is done before any regulatory submission) |
 
 **Rule:** an AI tool can never hold an approving role, and a second account controlled by the same person must not approve anything, because that would look like independent review.
 
@@ -417,7 +417,7 @@ The process is running, but the quality system is not yet formally in force. A r
 
 - All QMS documents are still **DRAFT**. They become Effective at the declared QMS baseline (proposed `v0.3.0`) through one approving pull request plus a signed baseline record.
 - QMS roles are not yet formally named; Patrick Mulcahy holds all of them on an interim basis.
-- There is **no independent reviewer** yet (decision D5). Interim reviews are held and recorded, the absence is stated, and the External Design Review is planned before the baseline and before any submission.
+- There is **no independent reviewer** yet (decision D5). Interim reviews are held and recorded, the absence is stated, and the External Design Review is planned before any regulatory submission.
 - Electronic signatures are not yet validated (VAL-0001 findings F1, F2, F4, F6) and the FDA Part 11 certification letter has not been sent; wet signatures cover this.
 - Author commits are not signed (release tags are).
 - A second account under the same person (`StoreHouseAdmin`) still has write access; removing it is proposed.

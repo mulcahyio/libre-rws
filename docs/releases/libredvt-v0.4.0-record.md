@@ -85,8 +85,7 @@ modality and PACS/RIS emulators and certificate management: 0.5.
 - [x] **P** Interim design review held by Patrick Mulcahy 2026-12-30, outcome "Approved";
   [minutes](../dhf/libredvt/reviews/DR-2026-12-30.md) (REC-0008). No independent reviewer took
   part: he releases 0.4.0 before the External Design Review (2026-12-30, decision-log entry 105),
-  which is still due before the QMS baseline and before any submission (SOP-DEV-QMS-0002 §6; see
-  entry 110). The Internal Design
+  which is still due before any regulatory submission (SOP-DEV-QMS-0002 §6, entries 110 and 115). The Internal Design
   Review of 2026-12-28 (AI panel) is advice and doesn't tick this item (entry 109)
 - [x] Release notes, CHANGELOG section 0.4.0, security notes: approved 2026-12-31,
   [`libredvt-v0.4.0.md`](libredvt-v0.4.0.md). The conformance statement is
