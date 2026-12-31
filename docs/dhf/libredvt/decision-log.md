@@ -48,6 +48,7 @@
 | 1.33 | 2026-12-30 | Entry 109 added: names of the two kinds of design review | Hermes (Claude), on Patrick Mulcahy's decision of 2026-12-30 |
 | 1.34 | 2026-12-31 | Entries 110 and 111 added from the signed design review of 0.4.0 (REC-0008) | Hermes (Claude) |
 | 1.35 | 2026-12-31 | Entries 112 to 114 added: tag, three SQLite vulnerabilities, due date for entries 17, 21, 22 and 23 | Hermes (Claude), on Patrick Mulcahy's decisions of 2026-12-31 |
+| 1.36 | 2026-12-31 | Entry 115 added: External Design Review no longer due before the QMS baseline | Hermes (Claude), on Patrick Mulcahy's decision of 2026-12-31 |
 
 ## Rules
 
@@ -613,3 +614,11 @@ Source: Patrick Mulcahy in the Hermes chat on 2026-12-31, verbatim: "yes to all"
 | 112 | CVE-2026-162442 and CVE-2026-162672 (new) and CVE-2026-159452 (now rated HIGH), all in the SQLite package of the image, are accepted for 0.4.0. New scan and assessment at each release | Final | `evidence/v0.4-release/` |
 | 113 | The signed tag `libredvt-v0.4.0` on `7a9e0be` is pushed. No GitHub release yet | Final | 0.4.0 release record |
 | 114 | Entries 17, 21, 22 and 23 are decided before the 0.5 design inputs are approved (action 7 of the design review, REC-0008) | Final; the four entries stay interim until then | 0.4.0 release record |
+
+## When the External Design Review is due (2026-12-31)
+
+Source: Patrick Mulcahy in the Hermes chat on 2026-12-31, verbatim: "yes to all". One of the five questions was: "should I draft the change so the External Design Review is due before any FDA submission, but no longer before the QMS baseline?" It follows his handwritten change in REC-0008 (entry 110). The merge of the pull request approves the wording.
+
+| # | Decision | Status | Where applied |
+|---|---|---|---|
+| 115 | The External Design Review is due before any regulatory submission, no longer before the QMS baseline is declared. It replaces that part of entries 105 and 110. The review of the risk file and the first independent audit are not changed: SOP-DEV-QMS-0003 §9 and SOP-DEV-QMS-0008 still ask for them at or before the baseline | Final | SOP-DEV-QMS-0002 §6.2, QMS-WI-001, internal-design-review skill, 0.4.0 release record |

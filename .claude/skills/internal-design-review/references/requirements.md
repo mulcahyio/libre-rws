@@ -11,7 +11,7 @@ Sources: ISO 13485:2016 §7.3.5 and §4.2.5, and in this repository SOP-DEV-QMS-
 | Identifies and proposes necessary actions | Findings with proposed actions | Set owner and due date; open the issues |
 | Uses the inputs the SOP lists, with versions | The packet step stops if an input has no document and no reason; commit and SHA-256 per item | Agree with every "not supplied" |
 | Representatives of the functions concerned, and other specialists | The AI reviewers act as advisers | Module lead and QA approver take part |
-| **An independent reviewer** without responsibility for the work | **Not covered.** The quality manual says an AI tool can never be an approver or the independent reviewer | Name one, or record the absence (decision D5) and do the review later, before the QMS baseline and any submission |
+| **An independent reviewer** without responsibility for the work | **Not covered.** The quality manual says an AI tool can never be an approver or the independent reviewer | Name one, or record the absence (decision D5) and do the review later, before any regulatory submission |
 | Decision | **Not covered.** The panel gives advice | QA approver decides |
 | Record: design under review, participants with roles, date, items, findings, actions with owners, decision | `record.html` and `record.md` | Complete, sign, and file as below |
 
